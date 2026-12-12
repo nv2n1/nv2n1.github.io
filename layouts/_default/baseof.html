@@ -243,9 +243,19 @@
       overflow-x: auto;
     }
     th, td {
-      border: 1px solid #ccc;
-      padding: 0.4rem 0.7rem;
+      border: 1px solid #ddd;
+      padding: 0.45rem 0.8rem;
       text-align: left;
+      vertical-align: top;
+    }
+    /* content tables (posts, docs) get a header band and zebra rows;
+       scoped to article so the search page's Google CSE widget keeps
+       its own look */
+    article th {
+      background: #ececec;
+    }
+    article tbody tr:nth-child(even) {
+      background: #f7f7f7;
     }
     blockquote {
       border-left: 4px solid #ccc;
