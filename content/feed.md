@@ -1,13 +1,7 @@
 ---
 title: Feed
-layout: home
+layout: redirect
+sitemap: false
 url: /feed/
+redirect_to: /feed.xml
 ---
-
-<script>
-location.replace('/feed.xml');
-</script>
-
-## Feed
-
-This page has moved to [/feed.xml](/feed.xml).

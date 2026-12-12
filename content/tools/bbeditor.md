@@ -7,8 +7,6 @@ canonical: https://www.systutorials.com/tools/bbeditor/
 <script src="./jquery.min.js"></script>
 <script src="./jquery.wysibb.min.js"></script>
 <link rel="stylesheet" href="./theme/st/wbbtheme.css">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5988258742963952"
-     crossorigin="anonymous"></script>
 <script>
 $(document).ready(function() {
   $("#editor").css("height","320px");
