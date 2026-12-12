@@ -1,0 +1,440 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #333333;
+  --fg-prose: #4a4a4a;
+  --fg-muted: #666666;
+  --link: #0a58ca;
+  --border: #dddddd;
+  --border-strong: #cccccc;
+  --border-subtle: #ececec;
+  --code-inline-bg: rgba(0, 0, 0, 0.06);
+  --code-bg: #f4f5f7;
+  --table-head-bg: #ececec;
+  --table-stripe-bg: #f7f7f7;
+  --card-bg: #ffffff;
+  --btn-bg: rgba(255, 255, 255, 0.9);
+  --btn-hover-bg: #e9ecef;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --fg-prose: #c9d1d9;
+    --fg-muted: #8b949e;
+    --link: #58a6ff;
+    --border: #30363d;
+    --border-strong: #484f58;
+    --border-subtle: #21262d;
+    --code-inline-bg: rgba(110, 118, 129, 0.28);
+    --code-bg: #161b22;
+    --table-head-bg: #161b22;
+    --table-stripe-bg: #12161c;
+    --card-bg: #161b22;
+    --btn-bg: rgba(33, 38, 45, 0.92);
+    --btn-hover-bg: #30363d;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.7;
+  padding: 1.5rem 1rem 3rem;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+header.site {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+header.site .site-name {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+header.site nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+  justify-content: flex-end;
+}
+
+header.site nav a {
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin: 2.2rem 0 0.6rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 1.8rem 0 0.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--fg-prose);
+}
+
+a {
+  color: var(--link);
+}
+
+.academies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.academy {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+  background: var(--card-bg);
+}
+
+.academy h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.academy p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.academy .paths {
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+}
+
+.academy .explore {
+  margin-bottom: 0;
+}
+
+/* a list gets the same gap below it as a paragraph, so a paragraph
+   or an empty ad slot after a list does not touch it */
+ul, ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+ul.posts {
+  list-style: none;
+  padding-left: 0;
+}
+
+.recent-post {
+  margin-bottom: 1.2rem;
+}
+
+.recent-post h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+}
+
+.recent-post .meta {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+}
+
+ul.cat-grid {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.4rem 1.5rem;
+}
+
+ul.cat-grid span {
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+}
+
+.year-strip a {
+  margin-right: 0.9rem;
+  white-space: nowrap;
+}
+
+code, pre {
+  font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.92em;
+}
+
+:not(pre) > code {
+  background: var(--code-inline-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+}
+
+pre {
+  background: var(--code-bg);
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.code-wrap {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.code-wrap pre {
+  margin-bottom: 0;
+  padding-right: 4.5rem;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.78rem;
+  font-family: inherit;
+  color: var(--fg-muted);
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.copy-btn:hover {
+  color: var(--fg);
+  background: var(--btn-hover-bg);
+}
+
+details.toc {
+  margin: 0 0 1.6rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card-bg);
+}
+
+details.toc summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+details.toc nav#TableOfContents {
+  margin-top: 0.6rem;
+}
+
+details.toc nav#TableOfContents ul {
+  margin-bottom: 0.25rem;
+}
+
+ul.posts li {
+  margin-bottom: 0.45rem;
+}
+
+ul.posts time {
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+  display: inline-block;
+  min-width: 5.5rem;
+}
+
+footer.site {
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+  padding-top: 1rem;
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+footer.site a {
+  margin-left: 0;
+}
+
+.footer-msg {
+  margin-left: auto;
+}
+
+header.post-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.post-date, .post-author, .post-updated {
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+}
+
+nav.crumbs, .crumbs {
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.6rem;
+}
+
+/* AdSense slots: reserve the banner height so the page does not jump
+   when the ad loads; cap the width on desktop so no 970px unit lands
+   inside the text */
+.ad-slot {
+  margin: 2rem auto;
+  min-height: 100px;
+}
+
+/* in-content units use rectangle formats, 250 to 280px tall */
+.ad-slot.ad-in-content {
+  min-height: 250px;
+}
+
+/* blocked script or no fill: leave no hole */
+.ad-slot.ad-empty {
+  min-height: 0;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .ad-slot {
+    min-height: 90px;
+    max-width: 728px;
+  }
+}
+
+.keep-reading {
+  border-top: 1px solid var(--border);
+  margin-top: 2.5rem;
+  padding-top: 0.5rem;
+}
+
+.keep-reading h2 {
+  margin-top: 1rem;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 3rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* content tables (posts, docs) get a header band and zebra rows;
+   scoped to article so the search page's Google CSE widget keeps
+   its own look */
+article th {
+  background: var(--table-head-bg);
+}
+
+article tbody tr:nth-child(even) {
+  background: var(--table-stripe-bg);
+}
+
+blockquote {
+  border-left: 4px solid var(--border-quote);
+  padding-left: 1rem;
+  color: var(--fg-muted);
+  margin-bottom: 1rem;
+}
+
+/* Chroma syntax highlighting (Hugo github light + github-dark) */
+.bg { background-color: var(--code-bg); }
+.chroma { background-color: var(--code-bg); -webkit-text-size-adjust: none; }
+.chroma .err { color: #f6f8fa; background-color: #82071e; }
+.chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+.chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+.chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
+.chroma .hl { background-color: #dedede; }
+.chroma .lnt, .chroma .ln { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #7f7f7f; }
+.chroma .line { display: flex; }
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #cf222e; }
+.chroma .na, .chroma .nc, .chroma .nx, .chroma .ge, .chroma .go { color: #1f2328; }
+.chroma .no, .chroma .nd, .chroma .nt, .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .o, .chroma .ow, .chroma .or { color: #0550ae; }
+.chroma .ni, .chroma .nb, .chroma .nf, .chroma .fm { color: #6639ba; }
+.chroma .nl { color: #900; font-weight: bold; }
+.chroma .nn { color: #24292e; }
+.chroma .bp { color: #6a737d; }
+.chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .vm { color: #953800; }
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1 { color: #0a3069; }
+.chroma .ss { color: #032f62; }
+.chroma .p { color: #1f2328; }
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #57606a; }
+.chroma .gd { color: #82071e; background-color: #ffebe9; }
+.chroma .gi { color: #116329; background-color: #dafbe1; }
+.chroma .gl { text-decoration: underline; }
+.chroma .w { color: #8b949e; }
+
+@media (prefers-color-scheme: dark) {
+  .bg, .chroma { color: #e6edf3; background-color: var(--code-bg); }
+  .chroma .err { color: #f85149; background-color: transparent; }
+  .chroma .hl { background-color: #6e7681; }
+  .chroma .lnt { color: #737679; }
+  .chroma .ln { color: #6e7681; }
+  .chroma .k, .chroma .kd, .chroma .kn, .chroma .kr, .chroma .kt, .chroma .nn, .chroma .gt { color: #ff7b72; }
+  .chroma .kc, .chroma .kp, .chroma .no, .chroma .nl, .chroma .py, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .vm, .chroma .ld, .chroma .sa, .chroma .dl, .chroma .se, .chroma .sh, .chroma .sr, .chroma .gh, .chroma .gu { color: #79c0ff; }
+  .chroma .nc, .chroma .ne { color: #f0883e; font-weight: bold; }
+  .chroma .nd, .chroma .nf, .chroma .fm { color: #d2a8ff; font-weight: bold; }
+  .chroma .ni { color: #ffa657; }
+  .chroma .nx, .chroma .p { color: #e6edf3; }
+  .chroma .nt { color: #7ee787; }
+  .chroma .l, .chroma .s, .chroma .sb, .chroma .sc, .chroma .sd, .chroma .s2, .chroma .si, .chroma .sx, .chroma .s1, .chroma .ss, .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo { color: #a5d6ff; }
+  .chroma .o, .chroma .ow, .chroma .or { color: #ff7b72; font-weight: bold; }
+  .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1 { color: #8b949e; font-style: italic; }
+  .chroma .cs, .chroma .cp, .chroma .cpf { color: #8b949e; font-weight: bold; font-style: italic; }
+  .chroma .gd { color: #ffa198; background-color: #490202; }
+  .chroma .gi { color: #56d364; background-color: #0f5323; }
+  .chroma .go, .chroma .gp { color: #8b949e; }
+  .chroma .w { color: #6e7681; }
+}
