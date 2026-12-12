@@ -21,7 +21,7 @@ This post compares the four as they stand in December 2026: what each one actual
 | Maker | Anthropic | Anomaly (MIT license) | Anthropic | Google |
 | What it is | Terminal-first coding agent | Open-source coding agent | Chat app; its Code tab runs Claude Code | Agent-first platform: desktop app, IDE, CLI, SDK |
 | Models | Claude only | 200+ providers, including local models | Same engine as Claude Code | Gemini 4 family, plus Claude on paid tiers |
-| Entry price | Claude Pro at $20/month or API | Free tool, free models, or bring your own subscription | Chat is free; Code tab needs a paid plan | Free tier with weekly quota; Pro at $19.99 |
+| Entry price | Claude Pro at $20/month or API | Free tool, free models, or bring your own subscription | Chat is free; Code tab needs a paid plan | Free tier with weekly quota; Pro at $19.99/month |
 | Primary surface | Terminal `claude` | Terminal `opencode` | macOS/Windows/Linux app | Desktop app plus `agy` CLI |
 | Best for | Deep work on Claude models, CI | Model freedom, hackability, zero lock-in | Chat plus visual code review | Free visual multi-agent cockpit, browser testing |
 
@@ -35,7 +35,7 @@ Claude Code is Anthropic's coding agent. You describe an outcome, and it reads t
 
 It runs only Claude models: Opus 5.5 is the recommended default on paid plans, with Sonnet 5.5 and Haiku 5.5 alongside, and the Fable 5.2 model reserved for Max and Ultra subscribers. There is no free tier; access starts with Claude Pro at $20/month ($17 monthly on annual billing) or pay-per-token API billing, and enterprise deployments can run inference inside their own Amazon Bedrock, Google Cloud or Microsoft Foundry accounts.
 
-The feature set that has made it the default terminal agent: plan mode, subagents, background and cloud sessions, hooks, skills, plugins, MCP server support, managed code review on GitHub pull requests (Team and Enterprise), and a documented GitHub Actions and GitLab CI story. Project memory lives in `CLAUDE.md`, with `AGENTS.md` supported when no `CLAUDE.md` exists.
+The feature set that has made it the default terminal agent: plan mode, subagents, background and cloud sessions, hooks, skills, plugins, Model Context Protocol (MCP) server support, managed code review on GitHub pull requests (Team and Enterprise), and a documented GitHub Actions and GitLab CI story. Project memory lives in `CLAUDE.md`, with `AGENTS.md` supported when no `CLAUDE.md` exists.
 
 ### OpenCode
 
@@ -53,7 +53,7 @@ Claude Desktop is the native Claude app, and the confusion starts here, because 
 - **Cowork**: longer agentic work over folders and connected apps, the non-code sibling of a coding agent. Needs a paid plan.
 - **Code**: Claude Code itself, with a graphical interface: visual diff review with inline comments, a session sidebar where each session can run in its own git worktree, an integrated terminal and file editor, an app preview pane, image/PDF attachments and scheduled tasks. Needs a paid plan.
 
-Because the Code tab is the same engine as the CLI, your `CLAUDE.md`, settings, hooks, skills and MCP servers work identically in both. What differs is the loop around the engine: the desktop app is interactive only, so no `claude -p` scripting, no Agent SDK, and CI is out; the CLI keeps those plus the full permission-mode set and direct Bedrock/Vertex/Foundry support. Both draw from the same plan usage limits, so moving a task from the app to the terminal buys no extra quota.
+Because the Code tab is the same engine as the CLI, your `CLAUDE.md`, settings, hooks, skills and MCP servers work identically in both. What differs is the loop around the engine: the desktop app is interactive only, so no `claude -p` scripting, no Agent SDK, and CI is out; the CLI keeps those plus the full permission-mode set and direct Bedrock/Vertex/Foundry support. (One thing that does not differ: both draw from the same plan usage limits, covered in the cautions below.)
 
 The right mental model: Claude Desktop is an app you keep for chat and documents, and its Code tab is simply one of the places Claude Code runs.
 
@@ -71,7 +71,7 @@ Distinctive features: browser-in-the-loop agents that click through the UI they 
 
 This is the sharpest divide. Claude Code runs only Claude models; Antigravity runs Gemini with Claude available on paid tiers; OpenCode runs whatever you connect; Claude Desktop shares Claude Code's models.
 
-Independent agent-index measurements from late 2026 put the flagship configurations close on task scores: Antigravity CLI on Gemini 4 Neon at high reasoning effort scored within a point or two of Claude Code on Opus 5.5, while costing roughly half as much per task (about $6.86 versus $12.61 on the benchmark suite). Gemini 4 Hydrogen on the free plan was the cheapest configuration measured, around $4.45 per task equivalent, at a modest score gap. The pattern: Gemini wins on price, Claude still leads on the hardest multi-file tasks, and OpenCode's results are exactly the results of whichever model you point it at.
+Independent coding-agent benchmark indexes from late 2026 put the flagship configurations close on task scores: Antigravity CLI on Gemini 4 Neon at high reasoning effort scored within a point or two of Claude Code on Opus 5.5, while costing roughly half as much per task (about $6.86 versus $12.61 on the benchmark suite). Gemini 4 Hydrogen on the free plan was the cheapest configuration measured, around $4.45 per task equivalent, at a modest score gap. The pattern: Gemini wins on price, Claude still leads on the hardest multi-file tasks, and OpenCode's results are exactly the results of whichever model you point it at.
 
 ### Surfaces and workflow
 
@@ -98,7 +98,7 @@ For CI, Claude Code has the strongest story: an official GitHub Action, GitLab C
 
 | File | Claude Code | OpenCode | Claude Desktop | Antigravity |
 | --- | --- | --- | --- | --- |
-| Project instructions | `CLAUDE.md` (reads `AGENTS.md` as fallback) | `AGENTS.md` | `CLAUDE.md` (shared) | `AGENTS.md`, `GEMINI.md` |
+| Project instructions | `CLAUDE.md` (reads `AGENTS.md` as fallback) | `AGENTS.md` | `CLAUDE.md` (shared; same `AGENTS.md` fallback) | `AGENTS.md`, `GEMINI.md` |
 | Config | `~/.claude/settings.json`, `.mcp.json` | `opencode.jsonc` | Same files as CLI | `.agents/` config |
 | MCP | Yes | Yes | Yes (shared with CLI) | Yes |
 
