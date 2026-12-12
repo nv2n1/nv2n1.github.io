@@ -26,7 +26,7 @@ description: "griv – Gtk RIVchat"
 </dl>
 <h2>EXAMPLES</h2>
 <p> griv -n simon -u cassmodiah -p 16127<br/>
- griv &#8211;nick simon &#8211;user cassmodiah &#8211;port 16127 </p>
+ griv --nick simon --user cassmodiah --port 16127 </p>
 <h2>CONFIGURATION FILE</h2>
 <p> Configuration file is located at ~/.config/griv.conf </p>
 <h2>SEE ALSO</h2>

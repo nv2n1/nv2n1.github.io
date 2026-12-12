@@ -18,7 +18,7 @@ description: "memaslap – libmemcached Documentation"
 <h2>DESCRIPTION</h2>
 <p> <code>memaslap</code> is a load generation and benchmark tool for memcached servers. It generates configurable workload such as threads, concurrencies, connections, run time, overwrite, miss rate, key size, value size, get/set proportion, expected throughput, and so on. Furthermore, it also testss data verification, expire-time verification, UDP, binary protocol, facebook test, replication test, multi-get and reconnection, etc. </p>
 <p> Memaslap manages network connections like memcached with libevent. Each thread of memaslap is bound with a CPU core, all the threads don&#8217;t communicate with each other, and there are several socket connections in each thread. Each connection keeps key size distribution, value size distribution, and command distribution by itself. </p>
-<p> You can specify servers via the <i>memslap &#8211;servers</i> option or via the environment variable <i>MEMCACHED_SERVERS</i>.</p>
+<p> You can specify servers via the <i>memslap --servers</i> option or via the environment variable <i>MEMCACHED_SERVERS</i>.</p>
 <h2>FEATURES</h2>
 <p> Memslap is developed to for the following purposes: </p>
 <p> Manages network connections with libevent asynchronously. </p>
@@ -81,25 +81,25 @@ description: "memaslap – libmemcached Documentation"
 <p> The minimum key size is 16 bytes; the maximum key size is 250 bytes. The precision of proportion is 0.001. The proportion of distribution will be rounded to 3 decimal places. </p>
 <p> The minimum value size is 1 bytes; the maximum value size is 1M bytes. The precision of proportion is 0.001. The proportion of distribution will be rounded to 3 decimal places. Currently, memaslap only testss set and get commands. And it testss 100% set and 100% get. For 100% get, it will preset some objects to the server.</p>
 <h3>Multi-thread and concurrency</h3>
-<p> The high performance of memaslap benefits from the special schedule of thread and concurrency. It's important to specify the proper number of them. The default number of threads is 1; the default number of concurrency is 16. The user can use "—threads" and "&#8211;concurrency" to specify these variables. </p>
+<p> The high performance of memaslap benefits from the special schedule of thread and concurrency. It's important to specify the proper number of them. The default number of threads is 1; the default number of concurrency is 16. The user can use "—threads" and "--concurrency" to specify these variables. </p>
 <p> If the system tests setting CPU affinity and the number of threads specified by the user is greater than 1, memaslap will try to bind each thread to a different CPU core. So if you want to get the best performance memaslap, it is better to specify the number of thread equal to the number of CPU cores. The number of threads specified by the user can also be less or greater than the number of CPU cores. Because of the limitation of implementation, the number of concurrencies could be the multiple of the number of threads.</p>
 <dl>
 <dt>1.</dt>
 <dd> For 8 CPU cores system </dd>
 <p> For example: </p>
-<p> &#8211;threads=2 &#8211;concurrency=128 </p>
-<p> &#8211;threads=8 &#8211;concurrency=128 </p>
-<p> &#8211;threads=8 &#8211;concurrency=256 </p>
-<p> &#8211;threads=12 &#8211;concurrency=144</p>
+<p> --threads=2 --concurrency=128 </p>
+<p> --threads=8 --concurrency=128 </p>
+<p> --threads=8 --concurrency=256 </p>
+<p> --threads=12 --concurrency=144</p>
 <dt>2.</dt>
 <dd> For 16 CPU cores system </dd>
 <p> For example: </p>
-<p> &#8211;threads=8 &#8211;concurrency=128 </p>
-<p> &#8211;threads=16 &#8211;concurrency=256 </p>
-<p> &#8211;threads=16 &#8211;concurrency=512 </p>
-<p> &#8211;threads=24 &#8211;concurrency=288 </p>
+<p> --threads=8 --concurrency=128 </p>
+<p> --threads=16 --concurrency=256 </p>
+<p> --threads=16 --concurrency=512 </p>
+<p> --threads=24 --concurrency=288 </p>
 <p> The memaslap performs very well, when used to test the performance of memcached servers. Most of the time, the bottleneck is the network or the server. If for some reason the user wants to limit the performance of memaslap, there are two ways to do this: </p>
-<p> Decrease the number of threads and concurrencies. Use the option "&#8211;tps" that memaslap provides to limit the throughput. This option allows the user to get the expected throughput. For example, assume that the maximum throughput is 50 kops/s for a specific configuration, you can specify the throughput equal to or less than the maximum throughput using "&#8211;tps" option.</dl>
+<p> Decrease the number of threads and concurrencies. Use the option "--tps" that memaslap provides to limit the throughput. This option allows the user to get the expected throughput. For example, assume that the maximum throughput is 50 kops/s for a specific configuration, you can specify the throughput equal to or less than the maximum throughput using "--tps" option.</dl>
 <h3>Window size</h3>
 <p> Most of the time, the user does not need to specify the window size. The default window size is 10k. For Schooner Memcached, the user can specify different window sizes to get different cache miss rates based on the test case. Memslap testss cache miss rate between 0% and 100%. If you use this utility to test the performance of Schooner Memcached, you can specify a proper window size to get the expected cache miss rate. The formula for calculating window size is as follows: </p>
 <p> Assume that the key size is 128 bytes, and the value size is 2048 bytes, and concurrency=128. </p>
@@ -124,57 +124,57 @@ description: "memaslap – libmemcached Documentation"
 <p> cache_size / concurrency / (key_size + value_size) * 0.7</dl>
 <h3>Verification</h3>
 <p> Memslap testss both data verification and expire-time verification. The user can use &quot;&#8211;verify=&quot; or &quot;-v&quot; to specify the proportion of data verification. In theory, it testss 100% data verification. The user can use &quot;&#8211;exp_verify=&quot; or &quot;-e&quot; to specify the proportion of expire-time verification. In theory, it testss 100% expire-time verification. Specify the &quot;&#8211;verbose&quot; options to get more detailed error information. </p>
-<p> For example: &#8211;exp_verify=0.01 –verify=0.1 , it means that 1% of the objects set with expire-time, 10% of the objects gotten will be verified. If the objects are gotten, memaslap will verify the expire-time and value.</p>
+<p> For example: --exp_verify=0.01 --verify=0.1 , it means that 1% of the objects set with expire-time, 10% of the objects gotten will be verified. If the objects are gotten, memaslap will verify the expire-time and value.</p>
 <h3>multi-servers and multi-config</h3>
 <p> Memslap testss multi-servers based on self-governed thread. There is a limitation that the number of servers cannot be greater than the number of threads. Memslap assigns one thread to handle one server at least. The user can use the &quot;&#8211;servers=&quot; or &quot;-s&quot; option to specify multi-servers. </p>
 <p> For example: </p>
-<p> &#8211;servers=10.1.1.1:11211,10.1.1.2:11212,10.1.1.3:11213 &#8211;threads=6 &#8211;concurrency=36 </p>
+<p> --servers=10.1.1.1:11211,10.1.1.2:11212,10.1.1.3:11213 --threads=6 --concurrency=36 </p>
 <p> The above command means that there are 6 threads, with each thread having 6 concurrencies and that threads 0 and 3 handle server 0 (10.1.1.1); threads 1 and 4 handle server 1 (10.1.1.2); and thread 2 and 5 handle server 2 (10.1.1.3). </p>
 <p> All the threads and concurrencies in memaslap are self-governed. </p>
 <p> So is memaslap. The user can start up several memaslap instances. The user can run memaslap on different client machines to communicate with the same memcached server at the same. It is recommended that the user start different memaslap on different machines using the same configuration.</p>
 <h3>Run with execute number mode or time mode</h3>
 <p> The default memaslap runs with time mode. The default run time is 10 minutes. If it times out, memaslap will exit. Do not specify both execute number mode and time mode at the same time; just specify one instead. </p>
 <p> For example: </p>
-<p> &#8211;time=30s (It means the test will run 30 seconds.) </p>
-<p> &#8211;execute_number=100000 (It means that after running 100000 commands, the test will exit.)</p>
+<p> --time=30s (It means the test will run 30 seconds.) </p>
+<p> --execute_number=100000 (It means that after running 100000 commands, the test will exit.)</p>
 <h3>Dump statistic information periodically.</h3>
 <p> The user can use &quot;&#8211;stat_freq=&quot; or &quot;-S&quot; to specify the frequency. </p>
 <p> For example: </p>
-<p> &#8211;stat_freq=20s </p>
+<p> --stat_freq=20s </p>
 <p> Memslap will dump the statistics of the commands (get and set) at the frequency of every 20 seconds. </p>
 <p> For more information on the format of dumping statistic information, refer to "Format of Output" section.</p>
 <h3>Multi-get</h3>
 <p> The user can use &quot;&#8211;division=&quot; or &quot;-d&quot; to specify multi-get keys count. Memslap by default does single get with TCP. Memslap also testss data verification and expire-time verification for multi-get. </p>
 <p> Memslap testss multi-get with both TCP and UDP. Because of the different implementation of the ASCII protocol and binary protocol, there are some differences between the two. For the ASCII protocol, memaslap sends one "multi-get" to the server once. For the binary protocol, memaslap sends several single get commands together as "multi-get" to the server.</p>
 <h3>UDP and TCP</h3>
-<p> Memslap testss both UDP and TCP. For TCP, memaslap does not reconnect the memcached server if socket connections are lost. If all the socket connections are lost or memcached server crashes, memaslap will exit. If the user specifies the "&#8211;reconnect" option when socket connections are lost, it will reconnect them. </p>
-<p> User can use "&#8211;udp" to enable the UDP feature, but UDP comes with some limitations: </p>
+<p> Memslap testss both UDP and TCP. For TCP, memaslap does not reconnect the memcached server if socket connections are lost. If all the socket connections are lost or memcached server crashes, memaslap will exit. If the user specifies the "--reconnect" option when socket connections are lost, it will reconnect them. </p>
+<p> User can use "--udp" to enable the UDP feature, but UDP comes with some limitations: </p>
 <p> UDP cannot set data more than 1400 bytes. </p>
 <p> UDP is not testsed by the binary protocol because the binary protocol of memcached does not tests that. </p>
 <p> UDP doesn't tests reconnection.</p>
 <h3>Facebook test</h3>
 <p> Set data with TCP and multi-get with UDP. Specify the following options: </p>
-<p> &quot;&#8211;facebook &#8211;division=50&quot; </p>
+<p> &quot;&#8211;facebook --division=50&quot; </p>
 <p> If you want to create thousands of TCP connections, specify the </p>
 <p> &quot;&#8211;conn_sock=&quot; option. </p>
-<p> For example: &#8211;facebook &#8211;division=50 &#8211;conn_sock=200 </p>
+<p> For example: --facebook --division=50 --conn_sock=200 </p>
 <p> The above command means that memaslap will do facebook test, each concurrency has 200 socket TCP connections and one UDP socket. </p>
 <p> Memslap sets objects with the TCP socket, and multi-gets 50 objects once with the UDP socket. </p>
 <p> If you specify &quot;&#8211;division=50&quot;, the key size must be less that 25 bytes because the UDP packet size is 1400 bytes.</p>
 <h3>Replication test</h3>
 <p> For replication test, the user must specify at least two memcached servers. The user can use "—rep_write=" option to enable feature. </p>
 <p> For example: </p>
-<p> &#8211;servers=10.1.1.1:11211,10.1.1.2:11212 –rep_write=2 </p>
+<p> --servers=10.1.1.1:11211,10.1.1.2:11212 --rep_write=2 </p>
 <p> The above command means that there are 2 replication memcached servers, memaslap will set objects to both server 0 and server 1, get objects which are set to server 0 before from server 1, and also get objects which are set to server 1 before from server 0. If server 0 crashes, memaslap will only get objects from server 1. If server 0 comes back to life again, memaslap will reconnect server 0. If both server 0 and server 1 crash, memaslap will exit.</p>
 <h3>Supports thousands of TCP connections</h3>
 <p> Start memaslap with &quot;&#8211;conn_sock=&quot; or &quot;-n&quot; to enable this feature. Make sure that your system can tests opening thousands of files and creating thousands of sockets. However, this feature does not tests reconnection if sockets disconnect. </p>
 <p> For example: </p>
-<p> &#8211;threads=8 &#8211;concurrency=128 &#8211;conn_sock=128 </p>
+<p> --threads=8 --concurrency=128 --conn_sock=128 </p>
 <p> The above command means that memaslap starts up 8 threads, each thread has 16 concurrencies, each concurrency has 128 TCP socket connections, and the total number of TCP socket connections is 128 * 128 = 16384.</p>
 <h3>Supports binary protocol</h3>
 <p> Start memaslap with &quot;&#8211;binary&quot; or &quot;-B&quot; options to enable this feature. It testss all the above features except UDP, because the latest memcached 1.3.3 does not implement binary UDP protocol. </p>
 <p> For example: </p>
-<p> &#8211;binary </p>
+<p> --binary </p>
 <p> Since memcached 1.3.3 doesn&#8217;t implement binary UDP protocol, memaslap does not tests UDP. In addition, memcached 1.3.3 does not tests multi-get. If you specify &quot;&#8211;division=50&quot; option, it just sends 50 get commands together as "mulit-get" to the server.</p>
 <h2>CONFIGURATION FILE</h2>
 <p> This section describes the format of the configuration file. By default when no configuration file is specified memaslap reads the default one located at ~/.memaslap.cnf. </p>
@@ -333,7 +333,7 @@ Ops TPS(ops / s) Net(M / s) Get_miss Min(us) Max(us)<br/>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-s, --servers=</code></dt>
-<dd> List one or more servers to connect. Servers count must be less than threads count. e.g.: &#8211;servers=localhost:1234,localhost:11211</dd>
+<dd> List one or more servers to connect. Servers count must be less than threads count. e.g.: --servers=localhost:1234,localhost:11211</dd>
 <dt><code>-T, --threads=</code></dt>
 <dd> Number of threads to startup, better equal to CPU numbers. Default 8.</dd>
 <dt><code>-c, --concurrency=</code></dt>
@@ -343,23 +343,23 @@ Ops TPS(ops / s) Net(M / s) Get_miss Min(us) Max(us)<br/>
 <dt><code>-x, --execute_number=</code></dt>
 <dd> Number of operations(get and set) to execute for the given test. Default 1000000.</dd>
 <dt><code>-t, --time=</code></dt>
-<dd> How long the test to run, suffix: s-seconds, m-minutes, h-hours, d-days e.g.: &#8211;time=2h.</dd>
+<dd> How long the test to run, suffix: s-seconds, m-minutes, h-hours, d-days e.g.: --time=2h.</dd>
 <dt><code>-F, --cfg_cmd=</code></dt>
 <dd> Load the configure file to get command,key and value distribution list.</dd>
 <dt><code>-w, --win_size=</code></dt>
-<dd> Task window size of each concurrency, suffix: K, M e.g.: &#8211;win_size=10k. Default 10k.</dd>
+<dd> Task window size of each concurrency, suffix: K, M e.g.: --win_size=10k. Default 10k.</dd>
 <dt><code>-X, --fixed_size=</code></dt>
 <dd> Fixed length of value.</dd>
 <dt><code>-v, --verify=</code></dt>
-<dd> The proportion of date verification, e.g.: &#8211;verify=0.01</dd>
+<dd> The proportion of date verification, e.g.: --verify=0.01</dd>
 <dt><code>-d, --division=</code></dt>
 <dd> Number of keys to multi-get once. Default 1, means single get.</dd>
 <dt><code>-S, --stat_freq=</code></dt>
-<dd> Frequency of dumping statistic information. suffix: s-seconds, m-minutes, e.g.: &#8211;resp_freq=10s.</dd>
+<dd> Frequency of dumping statistic information. suffix: s-seconds, m-minutes, e.g.: --resp_freq=10s.</dd>
 <dt><code>-e, --exp_verify=</code></dt>
-<dd> The proportion of objects with expire time, e.g.: &#8211;exp_verify=0.01. Default no object with expire time</dd>
+<dd> The proportion of objects with expire time, e.g.: --exp_verify=0.01. Default no object with expire time</dd>
 <dt><code>-o, --overwrite=</code></dt>
-<dd> The proportion of objects need overwrite, e.g.: &#8211;overwrite=0.01. Default never overwrite object.</dd>
+<dd> The proportion of objects need overwrite, e.g.: --overwrite=0.01. Default never overwrite object.</dd>
 <dt><code>-R, --reconnect</code></dt>
 <dd> Reconnect tests, when connection is closed it will be reconnected.</dd>
 <dt><code>-U, --udp</code></dt>
@@ -369,9 +369,9 @@ Ops TPS(ops / s) Net(M / s) Get_miss Min(us) Max(us)<br/>
 <dt><code>-B, --binary</code></dt>
 <dd> Whether it enables binary protocol. Default with ASCII protocol.</dd>
 <dt><code>-P, --tps=</code></dt>
-<dd> Expected throughput, suffix: K, e.g.: &#8211;tps=10k.</dd>
+<dd> Expected throughput, suffix: K, e.g.: --tps=10k.</dd>
 <dt><code>-p, --rep_write=</code></dt>
-<dd> The first nth servers can write data, e.g.: &#8211;rep_write=2.</dd>
+<dd> The first nth servers can write data, e.g.: --rep_write=2.</dd>
 <dt><code>-b, --verbose</code></dt>
 <dd> Whether it outputs detailed information when verification fails.</dd>
 <dt><code>-h, --help</code></dt>

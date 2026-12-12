@@ -16,36 +16,36 @@ description: "gt5 – a diff-capable 'du-browser'"
 <p> If files are given on the commandline they are expected to be (optionally <i>gzip</i>/<i>bzip2</i>-compressed) logfiles of <code>du -akx /some/dir</code>. It is up to you to take care that the given directories/files represent the same directory. <i>gt5</i> will show lots of new files if you don&#8217;t. ;-)</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;cut-at float</dt>
+<dt>--cut-at float</dt>
 <dd> Files and directories that are below <i>float</i> percent of their parents are not shown. Default is <i>0.1</i>, gt5 will accept values between 0.01 and 30.</dd>
-<dt>&#8211;diff-dir directory</dt>
+<dt>--diff-dir directory</dt>
 <dd> Use <i>directory</i> instead of <i>~/.gt5-diffs/</i> to read/store du-logs. This switch is ignored if gt5 is only used with files.</dd>
-<dt>&#8211;discard</dt>
+<dt>--discard</dt>
 <dd> Do not save the current state, in other words: be able to diff against the old state again. This feature is disabled if gt5 is only used with files.</dd>
-<dt>&#8211;link-files</dt>
+<dt>--link-files</dt>
 <dd> Also insert links to files to access them from within gt5. This can be very handy if your browser is configured to handle the files MIME-type correctly. This feature is disabled if gt5 is only used with files.</dd>
-<dt>&#8211;max-depth int</dt>
+<dt>--max-depth int</dt>
 <dd> Do not show anything below a depth of <i>int</i> directories. Default is <i>5</i> (also see <code>BUGS</code> below).</dd>
-<dt>&#8211;max-lines int</dt>
+<dt>--max-lines int</dt>
 <dd> Only consider the <i>int</i> biggest files and directories within the output of <i>du</i>.</dd>
-<dt>&#8211;no-diffs</dt>
+<dt>--no-diffs</dt>
 <dd> Use this if you are not interested in the history of the directories processed, for example in /tmp.</dd>
-<dt>&#8211;save-as file</dt>
+<dt>--save-as file</dt>
 <dd> DEPRECATED, use <code>du -akx</code> or <code>du -ak</code> (see <code>--with-mounts</code>), save the output to a file and run gt5 against one (ore two) of these files later.</dd>
-<dt>&#8211;save-state</dt>
-<dd> Force saving current state, overwriting a previous <i>&#8211;discard</i>. (Some people seem to have gt5 aliased to <i>&#8216;gt5 &#8211;discard&#8217;</i>.)</dd>
-<dt>&#8211;with-mounts</dt>
+<dt>--save-state</dt>
+<dd> Force saving current state, overwriting a previous <i>--discard</i>. (Some people seem to have gt5 aliased to <i>&#8216;gt5 --discard&#8217;</i>.)</dd>
+<dt>--with-mounts</dt>
 <dd> By default gt5 calls <code>du</code> with <code>-akx</code> to ignore mounted filesystems. Use this to inspect mounted partitions too, i.e. call <code>du</code> with <code>-ak</code></dd></dl>
 <h2>HELPERS</h2>
 <p> If <i>gawk</i> or a <i>textbrowser</i> are missing and you want to install them into <i>~/bin </i>(or <i>/usr/local/bin </i>if you have write access there), <i>gt5</i> comes with the following helpers:</p>
 <dl>
-<dt>&#8211;get-gawk</dt>
+<dt>--get-gawk</dt>
 <dd> Download, compile and install a copy of <i>gawk</i>.</dd>
-<dt>&#8211;get-links</dt>
+<dt>--get-links</dt>
 <dd> Download, compile and install a copy of <i>links</i>.</dd>
-<dt>&#8211;get-links2</dt>
+<dt>--get-links2</dt>
 <dd> Download, compile and install a copy of <i>links2</i>.</dd>
-<dt>&#8211;get-elinks</dt>
+<dt>--get-elinks</dt>
 <dd> Download, compile and install a copy of <i>elinks</i>.</dd></dl>
 <h2>TEXTBROWSERS</h2>
 <p> It is recommended to use <i>links </i>with <i>gt5</i>. Other textbrowsers are also possible but there are several good reasons why links is given priority over the others:</p>

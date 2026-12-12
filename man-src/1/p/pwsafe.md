@@ -43,7 +43,7 @@ description: "pwsafe – commandline password database utility compatible with C
 <dt><code>--dbversion=[1|2]</code></dt>
 <dd> Specify the database&#8217;s version. Default is 2.</dd>
 <dt><code>-I, --case</code></dt>
-<dd> REGEX is case-sensative. Any uppercase character in REGEX implies &#8211;case.</dd>
+<dd> REGEX is case-sensative. Any uppercase character in REGEX implies --case.</dd>
 <dt><code>-l</code></dt>
 <dd> Show login and notes in list output.</dd>
 <dt><code>-u, --username</code></dt>
@@ -53,13 +53,13 @@ description: "pwsafe – commandline password database utility compatible with C
 <dt><code>-E, --echo</code></dt>
 <dd> Force echo&#8217;ing of entry to stdout. This is selected by default if $DISPLAY is not set.</dd>
 <dt><code>-o, --output=FILE</code></dt>
-<dd> Redirect username and password output to FILE. Implies &#8211;echo.</dd>
+<dd> Redirect username and password output to FILE. Implies --echo.</dd>
 <dt><code>-x, --xclip</code></dt>
 <dd> Force copying of username and password to X clipboard. This is selected by default if $DISPLAY is set.</dd>
 <dt><code>-d, --display=XDISPLAY</code></dt>
-<dd> Override $DISPLAY. Implies &#8211;xclip.</dd>
+<dd> Override $DISPLAY. Implies --xclip.</dd>
 <dt><code>-s, --selection={Primary,Secondary,Clipboard,Both}</code></dt>
-<dd> Select the X selection effected. Default is Both primary and clipboard. Implies &#8211;xclip.</dd>
+<dd> Select the X selection effected. Default is Both primary and clipboard. Implies --xclip.</dd>
 <dt><code>-G, --ignore=NAME [at] HOST</code></dt>
 <dd> Add NAME to windows or hosts that do not receive the selection. If just NAME is given it matches any host, and if just @HOST is given it matches any name.</dd>
 <dt><code>-v, --verbose</code></dt>
@@ -78,7 +78,7 @@ description: "pwsafe – commandline password database utility compatible with C
 <dt>PWSAFE_DEFAULT_USER</dt>
 <dd> Default user. Defaults to $USER or $LOGNAME.</dd>
 <dt>PWSAFE_IGNORE</dt>
-<dd> Overrides built-in &#8211;ignore list. &#8211;ignore overrides. Format is a list of &#8211;ignore arguments, seperated by colons (&#8216;:&#8217;).</dd>
+<dd> Overrides built-in --ignore list. --ignore overrides. Format is a list of --ignore arguments, seperated by colons (&#8216;:&#8217;).</dd>
 <dt>HOME</dt>
 <dd> Used to locate the default database &quot;~/.pwsafe.dat&quot; and default RANDFILE &quot;~/.rnd&quot;.</dd>
 <dt>RANDFILE</dt>
@@ -101,7 +101,7 @@ description: "pwsafe – commandline password database utility compatible with C
 <dl>
 <dt>Create $HOME/.pwsafe.dat.</dt>
 <dd>
-<p> pwsafe &#8211;createdb</p>
+<p> pwsafe --createdb</p>
 </dd><dt>Add an entry named &#8216;test&#8217;.</dt>
 <dd>
 <p> pwsafe -a test</p>
@@ -110,7 +110,7 @@ description: "pwsafe – commandline password database utility compatible with C
 <p> pwsafe -up test</p>
 </dd><dt>Upgrade a version passwordsafe version 1.7 database to version 2.0 (we do this by merging it with itself, but specifying version 2 output)</dt>
 <dd>
-<p> pwsafe &#8211;mergedb $HOME/.pwsafe.dat &#8211;dbversion 2</dd></dl>
+<p> pwsafe --mergedb $HOME/.pwsafe.dat --dbversion 2</dd></dl>
 <h2>AUTHOR</h2>
 <p> Nicolas S. Dade &lt;ndade [at] nsd.dyndns.org&gt;.</p>
 <h2>REPORTING BUGS</h2>

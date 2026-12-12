@@ -9,7 +9,7 @@ description: "system-config-keyboard – configure the keyboard layout of the sy
 
 <p>system-config-keyboard &#8211; configure the keyboard layout of the system</p>
 <h2>Synopsis</h2>
-<p><code>system-config-keyboard</code> [<i>&#8211;help</i>] [<i>&#8211;noui</i>] [<i>&#8211;text</i>] [<i>&lt;keyboardtype&gt;</i>]</p>
+<p><code>system-config-keyboard</code> [<i>--help</i>] [<i>--noui</i>] [<i>--text</i>] [<i>&lt;keyboardtype&gt;</i>]</p>
 <h2>Description</h2>
 <p><code>system-config-keyboard</code> is a graphical user interface that allows the user to change the default keyboard of the system.</p>
 <dl>

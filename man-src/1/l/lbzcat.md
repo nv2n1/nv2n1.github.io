@@ -51,7 +51,7 @@ description: "lbzip2 – parallel bzip2 utility"
 <dd> Be more verbose. Print more detailed information about (de)compression progress to standard error: before processing each file, print a message stating the names of input and output files; during (de)compression, print a rough percentage of completeness and estimated time of arrival (only if standard error is connected to a terminal); after processing each file print a message showing compression ratio, space savings, total compression time (wall time) and average (de)compression speed (bytes of plain data processed per second). </dd>
 <dt><code>-S</code></dt>
 <dd> Print condition variable statistics to standard error for each completed (de)compression operation. Useful in profiling. </dd>
-<dt><code>-q</code>, <code>--quiet</code>, <code>--repetitive-fast</code>, &#8211;repetitive-best<code>, </code>&#8211;exponential</dt>
+<dt><code>-q</code>, <code>--quiet</code>, <code>--repetitive-fast</code>, --repetitive-best<code>, </code>--exponential</dt>
 <dd> Accepted for compatibility with <code>bzip2</code>, otherwise ignored. </dd>
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print help on command-line usage on standard output and exit successfully. </dd>

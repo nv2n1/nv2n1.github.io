@@ -24,28 +24,28 @@ description: "icotool – Convert and create Win32 icon and cursor files"
 <dd> This option tells icotool that images from all icon/cursor files given on the command line are to be extracted. Filter options (see below) can be used to control what images that will be extracted.</dd>
 <dt><code>-l, --list</code></dt>
 <dd> This options tells icotool that images in all given icon/cursor files are to be listed. The output will look something like this: </dd>
-<p>&nbsp;&nbsp;&#8211;icon &#8211;index=1 &#8211;width=16 &#8211;height=16 &#8211;bit-depth=4 &#8211;palette-size=16<br/>
-&nbsp;&nbsp;&#8211;icon &#8211;index=2 &#8211;width=32 &#8211;height=32 &#8211;bit-depth=8 &#8211;palette-size=256</p>
+<p>&nbsp;&nbsp;&#8211;icon --index=1 --width=16 --height=16 --bit-depth=4 --palette-size=16<br/>
+&nbsp;&nbsp;&#8211;icon --index=2 --width=32 --height=32 --bit-depth=8 --palette-size=256</p>
 <dt><code>-c, --create</code></dt>
 <dd> This options tells icotool to create an icon/cursor file using all the PNG files given on the command line, in the order they were specified. The number of bits per pixel used in the icon/cursor file will depend on the number of colors used in the PNG file. (If the PNG image has an indexed palette, it doesn&#8217;t necessarily mean that the same palette will be used in the created icon/cursor file.)</dd>
 <dt><code>-i, --index=</code><i>N</i></dt>
 <dd> When listing or extracing files, this options tell icotool to list or extract only the N&#8217;th image in each file. The first image has index 1. </dd>
 <p> This option has no effect in create mode.</p>
 <dt><code>-w, --width=</code><i>PIXELS</i></dt>
-<dd> Similar to &#8211;index, but this option allows the image width to be matched instead. This option has no effect in create mode.</dd>
+<dd> Similar to --index, but this option allows the image width to be matched instead. This option has no effect in create mode.</dd>
 <dt><code>-h, --height=</code><i>PIXELS</i></dt>
-<dd> Similar to &#8211;index, but this option allows the image height to be matched instead. This option has no effect in create mode.</dd>
+<dd> Similar to --index, but this option allows the image height to be matched instead. This option has no effect in create mode.</dd>
 <dt><code>-b, --bit-depth=</code><i>COUNT</i></dt>
-<dd> Similar to &#8211;index, but this option allows the number of bits per pixel in the image to be matched instead. Valid values are 1, 2, 4, 8, 16, 24 and 32. </dd>
+<dd> Similar to --index, but this option allows the number of bits per pixel in the image to be matched instead. Valid values are 1, 2, 4, 8, 16, 24 and 32. </dd>
 <p> In create mode, this option will allow you to specify a minimum bit depth for images in the icon file. If you provide the option once it will apply to all input files. If you specify it multiple times, it will apply to all input files following a particular option; in that case you should specify a bit depth for all images.</p>
 <dt><code>-p, --palette-size=</code><i>PIXELS</i></dt>
-<dd> Similar to &#8211;index, but this option allows the number of colors in the image palette to be matched instead. Images with 24 or 32 bits in icon/cursor files do not have a palette, and will therefore have a palette size equal to 0. </dd>
+<dd> Similar to --index, but this option allows the number of colors in the image palette to be matched instead. Images with 24 or 32 bits in icon/cursor files do not have a palette, and will therefore have a palette size equal to 0. </dd>
 <p> This option has no effect in create mode.</p>
 <dt><code>-X, --hotspot-x=</code><i>COORD</i></dt>
-<dd> Similar to &#8211;index, but this option allows the x-coordinate of the hotspot to be matched. This option only has effect on cursor files. </dd>
+<dd> Similar to --index, but this option allows the x-coordinate of the hotspot to be matched. This option only has effect on cursor files. </dd>
 <p> In create mode, this can be used to specify the hotspot x-coordinate. If you provide the option once it will apply to all input files. If you specify it multiple times, it will apply to all input files following a particular option; in that case you should specify a hotspot coordinate for all images.</p>
 <dt><code>-Y, --hotspot-y=</code><i>COORD</i></dt>
-<dd> Similar to &#8211;index, but this option allows the y-coordinate of the hotspot to be matched. This option only has effect on cursor files. </dd>
+<dd> Similar to --index, but this option allows the y-coordinate of the hotspot to be matched. This option only has effect on cursor files. </dd>
 <p> In create mode, this can be used to specify the hotspot y-coordinate. If you provide the option once it will apply to all input files. If you specify it multiple times, it will apply to all input files following a particular option; in that case you should specify a hotspot coordinate for all images.</p>
 <dt><code>--icon</code></dt>
 <dd> This option specifies that only icon files are to be listed or extracted. In create mode, this option can be used to specify that an icon (instead of a cursor) is to be created. (This is default in create mode.)</dd>
@@ -67,17 +67,17 @@ description: "icotool – Convert and create Win32 icon and cursor files"
 <h2>EXAMPLES</h2>
 <p> List all images in the file `demo.ico&#8217;: </p>
 <p>&nbsp;&nbsp;$&nbsp;<code>icotool -l demo.ico</code><br/>
-&nbsp;&nbsp;&#8211;icon &#8211;index=1 &#8211;width=16 &#8211;height=16 &#8211;bit-depth=4 &#8211;palette-size=16<br/>
-&nbsp;&nbsp;&#8211;icon &#8211;index=2 &#8211;width=32 &#8211;height=32 &#8211;bit-depth=4 &#8211;palette-size=16<br/>
-&nbsp;&nbsp;&#8211;icon &#8211;index=3 &#8211;width=48 &#8211;height=48 &#8211;bit-depth=4 &#8211;palette-size=16<br/>
-&nbsp;&nbsp;&#8211;icon &#8211;index=4 &#8211;width=16 &#8211;height=16 &#8211;bit-depth=8 &#8211;palette-size=256<br/>
-&nbsp;&nbsp;&#8211;icon &#8211;index=5 &#8211;width=32 &#8211;height=32 &#8211;bit-depth=8 &#8211;palette-size=256<br/>
-&nbsp;&nbsp;&#8211;icon &#8211;index=6 &#8211;width=48 &#8211;height=48 &#8211;bit-depth=8 &#8211;palette-size=256 </p>
+&nbsp;&nbsp;&#8211;icon --index=1 --width=16 --height=16 --bit-depth=4 --palette-size=16<br/>
+&nbsp;&nbsp;&#8211;icon --index=2 --width=32 --height=32 --bit-depth=4 --palette-size=16<br/>
+&nbsp;&nbsp;&#8211;icon --index=3 --width=48 --height=48 --bit-depth=4 --palette-size=16<br/>
+&nbsp;&nbsp;&#8211;icon --index=4 --width=16 --height=16 --bit-depth=8 --palette-size=256<br/>
+&nbsp;&nbsp;&#8211;icon --index=5 --width=32 --height=32 --bit-depth=8 --palette-size=256<br/>
+&nbsp;&nbsp;&#8211;icon --index=6 --width=48 --height=48 --bit-depth=8 --palette-size=256 </p>
 <p> List only 16-color images in `demo.ico&#8217;: </p>
 <p>&nbsp;&nbsp;$&nbsp;<code>icotool -l --palette-size=16 demo.ico</code><br/>
-&nbsp;&nbsp;&#8211;icon &#8211;index=1 &#8211;width=16 &#8211;height=16 &#8211;bit-depth=4 &#8211;palette-size=16<br/>
-&nbsp;&nbsp;&#8211;icon &#8211;index=2 &#8211;width=32 &#8211;height=32 &#8211;bit-depth=4 &#8211;palette-size=16<br/>
-&nbsp;&nbsp;&#8211;icon &#8211;index=3 &#8211;width=48 &#8211;height=48 &#8211;bit-depth=4 &#8211;palette-size=16 </p>
+&nbsp;&nbsp;&#8211;icon --index=1 --width=16 --height=16 --bit-depth=4 --palette-size=16<br/>
+&nbsp;&nbsp;&#8211;icon --index=2 --width=32 --height=32 --bit-depth=4 --palette-size=16<br/>
+&nbsp;&nbsp;&#8211;icon --index=3 --width=48 --height=48 --bit-depth=4 --palette-size=16 </p>
 <p> Extract all images to current directory, naming the destination files `demo.ico_I_WxHxD.xpm&#8217;: </p>
 <p>&nbsp;&nbsp;$&nbsp;<code>icotool -x -o . demo.ico</code><br/>
 &nbsp;&nbsp;$&nbsp;<code>ls&nbsp;*.png</code><br/>

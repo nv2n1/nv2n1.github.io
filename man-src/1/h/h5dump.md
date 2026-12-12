@@ -14,7 +14,7 @@ description: "h5dump – Displays HDF5 file contents."
 <h2>DESCRIPTION</h2>
 <p> h5dump enables the user to examine the contents of an HDF5 file and dump those contents, in human readable form, to an ASCII file. </p>
 <p> h5dump dumps HDF5 file content to standard output. It can display the contents of the entire HDF5 file or selected objects, which can be groups, datasets, a subset of a dataset, links, attributes, or datatypes. </p>
-<p> The &#8211;header option displays object header information only. </p>
+<p> The --header option displays object header information only. </p>
 <p> Names are the absolute names of the objects. h5dump displays objects in the order same as the command order. If a name does not start with a slash, h5dump begins searching for the specified object starting at the root group. </p>
 <p> If an object is hard linked with multiple names, h5dump displays the content of the object in the first occurrence. Only the link information is displayed in later occurrences. </p>
 <p> h5dump assigns a name for any unnamed datatype in the form of #oid1:oid2, where oid1 and oid2 are the object identifiers assigned by the library. The unnamed types are displayed within the root group. </p>
@@ -27,9 +27,9 @@ description: "h5dump – Displays HDF5 file contents."
 <p> to display both /attr1 and /attr2. One must issue the following command:</p>
 <dl>
 <dd> CORRECT: h5dump -a /attr1 -a /attr2 foo.h5</dd></dl>
-<p> It&#8217;s possible to select the file driver with which to open the HDF5 file by using the &#8211;filedriver (-f) command-line option. Acceptable values for the &#8211;filedriver option are: &quot;sec2&quot;, &quot;family&quot;, &quot;split&quot;, &quot;multi&quot;, and &quot;stream&quot;. If the file driver flag isn&#8217;t specified, then the file will be opened with each driver in turn and in the order specified above until one driver succeeds in opening the file.</p>
+<p> It&#8217;s possible to select the file driver with which to open the HDF5 file by using the --filedriver (-f) command-line option. Acceptable values for the --filedriver option are: &quot;sec2&quot;, &quot;family&quot;, &quot;split&quot;, &quot;multi&quot;, and &quot;stream&quot;. If the file driver flag isn&#8217;t specified, then the file will be opened with each driver in turn and in the order specified above until one driver succeeds in opening the file.</p>
 <h2>XML OUTPUT</h2>
-<p> With the &#8211;xml option, h5dump generates XML output. This output contains a complete description of the file, marked up in XML. The XML conforms to the HDF5 Document Type Definition (DTD) available at <a rel="nofollow" href="http://hdf.ncsa.uiuc.edu/DTDs/HDF5-File.dtd.">http://hdf.ncsa.uiuc.edu/DTDs/HDF5-File.dtd.</a> </p>
+<p> With the --xml option, h5dump generates XML output. This output contains a complete description of the file, marked up in XML. The XML conforms to the HDF5 Document Type Definition (DTD) available at <a rel="nofollow" href="http://hdf.ncsa.uiuc.edu/DTDs/HDF5-File.dtd.">http://hdf.ncsa.uiuc.edu/DTDs/HDF5-File.dtd.</a> </p>
 <p> The XML output is suitable for use with other tools, including the HDF5 Java Tools.</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -101,7 +101,7 @@ description: "h5dump – Displays HDF5 file contents."
 <dd> A URI (as defined in [IETF RFC 2396], updated by [IETF RFC 2732]) that refers to the DTD to be used to validate the XML</dd></dl>
 <p> Subsetting paramaters can also be expressed in a convenient compact form, as follows:</p>
 <dl>
-<dd> &#8211;dataset=&quot;/foo/mydataset[START;STRIDE;COUNT;BLOCK]&quot;</dd></dl>
+<dd> --dataset=&quot;/foo/mydataset[START;STRIDE;COUNT;BLOCK]&quot;</dd></dl>
 <p> All of the semicolons (;) are required, even when a parameter value is not specified. When not specified, default parameter values are used. </p>
 <h2>EXAPLES</h2>
 <dl>
@@ -137,13 +137,13 @@ description: "h5dump – Displays HDF5 file contents."
 <dd> Producing an XML listing of the file bobo.h5:</dd>
 <dl>
 <dd>
-&nbsp;&nbsp;&nbsp;&nbsp;h5dump &#8211;xml bobo.h5&nbsp;&gt;&nbsp;bobo.h5.xml&nbsp;</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;h5dump --xml bobo.h5&nbsp;&gt;&nbsp;bobo.h5.xml&nbsp;</dd></dl>
 </dl>
 <dl>
 <dt>6.</dt>
 <dd> Dumping a subset of the dataset /GroupFoo/databar/ in the file quux.h5</dd>
 <dl>
-<dd> h5dump -d /GroupFoo/databar &#8211;start=&quot;1,1&quot; &#8211;stride=&quot;2,3&quot; &#8211;count=&quot;3,19&quot; &#8211;block=&quot;1,1&quot; quux.h5</dd></dl>
+<dd> h5dump -d /GroupFoo/databar --start=&quot;1,1&quot; --stride=&quot;2,3&quot; --count=&quot;3,19&quot; --block=&quot;1,1&quot; quux.h5</dd></dl>
 </dl>
 <dl>
 <dt>7.</dt>

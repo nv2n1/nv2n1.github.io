@@ -13,10 +13,10 @@ description: "integritysetup – manage dm-integrity (block level integrity) vol
 <h2>Description</h2>
 <p>Integritysetup is used to configure dm-integrity managed device-mapper mappings. Device-mapper integrity target provides read-write transparent integrity checking of block devices. The dm-integrity target emulates additional data integrity field per-sector. You can use this additional field directly with integritysetup utility, or indirectly (for authenticated encryption) through cryptsetup. Integritysetup supports these operations: <i>format</i> &lt;device&gt;</p>
 <dl>
-<dd>Formats &lt;device&gt; (calculates space and dm-integrity superblock and wipes the device). <code>&lt;options&gt;</code> can be [&#8211;data-device, &#8211;batch-mode, &#8211;no-wipe, &#8211;journal-size, &#8211;interleave-sectors, &#8211;tag-size, &#8211;integrity, &#8211;integrity-key-size, &#8211;integrity-key-file, &#8211;sector-size, &#8211;progress-frequency]  <i>open</i> &lt;device&gt; &lt;name&gt;<br/>
+<dd>Formats &lt;device&gt; (calculates space and dm-integrity superblock and wipes the device). <code>&lt;options&gt;</code> can be [--data-device, --batch-mode, --no-wipe, --journal-size, --interleave-sectors, --tag-size, --integrity, --integrity-key-size, --integrity-key-file, --sector-size, --progress-frequency]  <i>open</i> &lt;device&gt; &lt;name&gt;<br/>
  <i>create</i> &lt;name&gt; &lt;device&gt; (<code>OBSOLETE syntax</code>)</dd>
 <dl>
-<dd>Open a mapping with &lt;name&gt; backed by device &lt;device&gt;. <code>&lt;options&gt;</code> can be [&#8211;data-device, &#8211;batch-mode, &#8211;journal-watermark, &#8211;journal-commit-time, &#8211;buffer-sectors, &#8211;integrity, &#8211;integrity-key-size, &#8211;integrity-key-file, &#8211;integrity-no-journal, &#8211;integrity-recalculate, &#8211;integrity-recovery-mode]  <i>close</i> &lt;name&gt;</dd>
+<dd>Open a mapping with &lt;name&gt; backed by device &lt;device&gt;. <code>&lt;options&gt;</code> can be [--data-device, --batch-mode, --journal-watermark, --journal-commit-time, --buffer-sectors, --integrity, --integrity-key-size, --integrity-key-file, --integrity-no-journal, --integrity-recalculate, --integrity-recovery-mode]  <i>close</i> &lt;name&gt;</dd>
 <dl>
 <dd>Removes existing mapping &lt;name&gt;. For backward compatibility, there is <code>remove</code> command alias for the <code>close</code> command.</dd></dl>
 <p> <i>status</i> &lt;name&gt;</p>
@@ -79,7 +79,7 @@ description: "integritysetup – manage dm-integrity (block level integrity) vol
 <dd>Recovery mode (no journal, no tag checking).</dd>
 <dd><code>NOTE:</code> The following options are intended for testing purposes only. Using journal encryption does not make sense without encryption the data, these options are internally used in authenticated disk encryption with <code><a href="/docs/linux/man/8-cryptsetup/">cryptsetup</a>(8)</code>.</dd>
 <dt><code>--journal-integrity ALGORITHM</code></dt>
-<dd>Integrity algorithm for journal area. See &#8211;integrity option for detailed specification.</dd>
+<dd>Integrity algorithm for journal area. See --integrity option for detailed specification.</dd>
 <dt><code>--journal-integrity-key-size BYTES</code></dt>
 <dd>The size of the journal integrity key.</dd>
 <dt><code>--journal-integrity-key-file FILE</code></dt>
@@ -105,7 +105,7 @@ description: "integritysetup – manage dm-integrity (block level integrity) vol
 <h2>Examples</h2>
 <p>Format the device with default standalone mode (CRC32C): <code>integritysetup format &lt;device&gt;</code> Open the device with default parameters: <code>integritysetup open &lt;device&gt; test</code> Format the device in standalone mode for use with HMAC(SHA256): <code>integritysetup format &lt;device&gt; --tag-size 32 --integrity hmac-sha256 --integrity-key-file &lt;keyfile&gt; --integrity-key-size &lt;key_bytes&gt;</code> Open (activate) the device with HMAC(SHA256) and HMAC key in file: <code>integritysetup open &lt;device&gt; test --integrity hmac-sha256 --integrity-key-file &lt;keyfile&gt; --integrity-key-size &lt;key_bytes&gt;</code> Dump dm-integrity superblock information: <code>integritysetup dump &lt;device&gt;</code> </p>
 <h2>Reporting Bugs</h2>
-<p>Report bugs, including ones in the documentation, on the cryptsetup mailing list at &lt;dm-crypt [at] saout.de&gt; or in the &#8216;Issues&#8217; section on LUKS website. Please attach the output of the failed command with the &#8211;debug option added.</p>
+<p>Report bugs, including ones in the documentation, on the cryptsetup mailing list at &lt;dm-crypt [at] saout.de&gt; or in the &#8216;Issues&#8217; section on LUKS website. Please attach the output of the failed command with the --debug option added.</p>
 <h2>Authors</h2>
 <p>The integritysetup tool is written by Milan Broz &lt;gmazyland [at] gmail.com&gt; and is part of the cryptsetup project.</p>
 <h2>Copyright</h2>

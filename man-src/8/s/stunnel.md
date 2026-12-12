@@ -482,13 +482,13 @@ description: "stunnel – universal SSL tunnel"
 <dt>&bull;</dt>
 <dd>The file .rnd in your home directory, if RANDFILE not set.</dd>
 <dt>&bull;</dt>
-<dd>The file specified with &#8216;&#8211;with-random&#8217; at compile time.</dd>
+<dd>The file specified with &#8216;--with-random&#8217; at compile time.</dd>
 <dt>&bull;</dt>
 <dd>The contents of the screen if running on Windows.</dd>
 <dt>&bull;</dt>
 <dd>The egd socket specified with the <i></i><i>EGD</i><i></i> flag.</dd>
 <dt>&bull;</dt>
-<dd>The egd socket specified with &#8216;&#8211;with-egd-sock&#8217; at compile time.</dd>
+<dd>The egd socket specified with &#8216;--with-egd-sock&#8217; at compile time.</dd>
 <dt>&bull;</dt>
 <dd>The /dev/urandom device.</dd></dl>
 <p> With recent (<code>OpenSSL 0.9.5a</code> or later) version of SSL it will stop loading random data automatically when sufficient entropy has been gathered. With previous versions it will continue to gather from all the above sources since no SSL function exists to tell when enough data is available. </p>

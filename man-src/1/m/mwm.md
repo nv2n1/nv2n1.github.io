@@ -444,7 +444,7 @@ description: "mwm — The Motif Window Manager"
 </td>
 </tr>
 </table>
-<p> -The default is chosen based on the visual type of the screen. &#8211;Image name. See <code><a href="/docs/linux/man/3-xminstallimage/">XmInstallImage</a></code>(3). &#8212;X11 X Logical Font Description</p>
+<p> -The default is chosen based on the visual type of the screen. --Image name. See <code><a href="/docs/linux/man/3-xminstallimage/">XmInstallImage</a></code>(3). &#8212;X11 X Logical Font Description</p>
 <dl>
 <dt><i>background</i>&nbsp;(class&nbsp; <i>Background</i>)</dt>
 <dd> This resource specifies the background color. Any legal X color may be specified. The default value is chosen based on the visual type of the screen.</dd>
@@ -524,7 +524,7 @@ description: "mwm — The Motif Window Manager"
 </td>
 </tr>
 </table>
-<p> -The default is chosen based on the visual type of the screen. &#8211;See <code><a href="/docs/linux/man/3-xminstallimage/">XmInstallImage</a></code>(3).</p>
+<p> -The default is chosen based on the visual type of the screen. --See <code><a href="/docs/linux/man/3-xminstallimage/">XmInstallImage</a></code>(3).</p>
 <dl>
 <dt><i>activeBackground</i>&nbsp;(class&nbsp; <i>Background</i>)</dt>
 <dd> This resource specifies the background color of the <code>mwm</code> decoration when the window is active (has the keyboard focus). The default is chosen based on the visual type of the screen.</dd>

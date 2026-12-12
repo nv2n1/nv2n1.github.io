@@ -21,7 +21,7 @@ description: "shinken-broker – Shinken broker daemon"
 <dd>Show version number and exit</dd>
 <dl>
 </dl>
-<dt><code>-c </code>CONFIGFILE, &#8211;config CONFIGFILE</dt>
+<dt><code>-c </code>CONFIGFILE, --config CONFIGFILE</dt>
 <dd>Config file</dd>
 <dl>
 </dl>

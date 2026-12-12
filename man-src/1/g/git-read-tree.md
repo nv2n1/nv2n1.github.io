@@ -22,7 +22,7 @@ git read - tree[[-m[--trivial][--aggressive] | --reset | --prefix = &lt;prefix&g
 <p> -m</p>
 <dl>
 <dd> Perform a merge, not just a read. The command will refuse to run if your index file has unmerged entries, indicating that you have not finished previous merge you started.</dd></dl>
-<p> &#8211;reset</p>
+<p> --reset</p>
 <dl>
 <dd> Same as -m, except that unmerged entries are discarded instead of failing. When used with <code>-u</code>, updates leading to loss of working tree changes or untracked files or directories will not abort the operation.</dd></dl>
 <p> -u</p>
@@ -31,16 +31,16 @@ git read - tree[[-m[--trivial][--aggressive] | --reset | --prefix = &lt;prefix&g
 <p> -i</p>
 <dl>
 <dd> Usually a merge requires the index file as well as the files in the working tree to be up to date with the current head commit, in order not to lose local changes. This flag disables the check with the working tree and is meant to be used when creating a merge of trees that are not directly related to the current working tree status into a temporary index file.</dd></dl>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
 <dd> Check if the command would error out, without updating the index or the files in the working tree for real.</dd></dl>
 <p> -v</p>
 <dl>
 <dd> Show the progress of checking files out.</dd></dl>
-<p> &#8211;trivial</p>
+<p> --trivial</p>
 <dl>
 <dd> Restrict three-way merge by <i>git read-tree</i> to happen only if there is no file-level merging required, instead of resolving merge for trivial cases and leaving conflicting files unresolved in the index.</dd></dl>
-<p> &#8211;aggressive</p>
+<p> --aggressive</p>
 <dl>
 <dd> Usually a three-way merge by <i>git read-tree</i> resolves the merge for really trivial cases and leaves other cases unresolved in the index, so that porcelains can implement different merge policies. This flag makes the command resolve a few more cases internally: </dd>
 <dl>
@@ -50,22 +50,22 @@ git read - tree[[-m[--trivial][--aggressive] | --reset | --prefix = &lt;prefix&g
 <dl>
 <dd> &bull; when both sides add a path identically. The resolution is to add that path.</dd></dl>
 </dl>
-<p> &#8211;prefix=&lt;prefix&gt;</p>
+<p> --prefix=&lt;prefix&gt;</p>
 <dl>
 <dd> Keep the current index contents, and read the contents of the named tree-ish under the directory at <code>&lt;prefix&gt;</code>. The command will refuse to overwrite entries that already existed in the original index file.</dd></dl>
-<p> &#8211;index-output=&lt;file&gt;</p>
+<p> --index-output=&lt;file&gt;</p>
 <dl>
 <dd> Instead of writing the results out to <code>$GIT_INDEX_FILE</code>, write the resulting index in the named file. While the command is operating, the original index file is locked with the same mechanism as usual. The file must allow to be <a href="/docs/linux/man/2-rename/">rename</a>(2)ed into from a temporary file that is created next to the usual index file; typically this means it needs to be on the same filesystem as the index file itself, and you need write permission to the directories the index file and index output file are located in.</dd></dl>
 <p> &#8211;[no-]recurse-submodules</p>
 <dl>
-<dd> Using &#8211;recurse-submodules will update the content of all active submodules according to the commit recorded in the superproject by calling read-tree recursively, also setting the submodules&#8217; HEAD to be detached at that commit.</dd></dl>
-<p> &#8211;no-sparse-checkout</p>
+<dd> Using --recurse-submodules will update the content of all active submodules according to the commit recorded in the superproject by calling read-tree recursively, also setting the submodules&#8217; HEAD to be detached at that commit.</dd></dl>
+<p> --no-sparse-checkout</p>
 <dl>
 <dd> Disable sparse checkout support even if <code>core.sparseCheckout</code> is true.</dd></dl>
-<p> &#8211;empty</p>
+<p> --empty</p>
 <dl>
 <dd> Instead of reading tree object(s) into the index, just empty it.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Quiet, suppress feedback messages.</dd></dl>
 <p> &lt;tree-ish#&gt;</p>

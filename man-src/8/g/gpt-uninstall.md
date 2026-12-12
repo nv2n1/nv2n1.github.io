@@ -9,7 +9,7 @@ description: "gpt-uninstall – Uninstall any GPT package."
 
 <p><code>gpt-uninstall</code> &#8211; Uninstall any GPT package.</p>
 <h2>Synopsis</h2>
-<p>gpt-uninstall [&#8211;force &#8211;help -name ] pkgname-flavor-pkgtype</p>
+<p>gpt-uninstall [--force --help -name ] pkgname-flavor-pkgtype</p>
 <h2>Description</h2>
 <p><code>gpt-uninstall</code> will uninstall a package from the system.</p>
 <h2>Options</h2>

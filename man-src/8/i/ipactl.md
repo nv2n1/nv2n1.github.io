@@ -31,5 +31,5 @@ description: "ipactl – IPA Server Control Interface"
 <dt><code>--ignore-service-failures</code></dt>
 <dd>If any service start fails, do not rollback the services, continue with the operation</dd>
 <dt><code>-f</code>, <code>--force</code></dt>
-<dd>Force IPA to start. Combine options &#8211;skip-version-check and &#8211;ignore-service-failures </dd>
+<dd>Force IPA to start. Combine options --skip-version-check and --ignore-service-failures </dd>
 </dl>

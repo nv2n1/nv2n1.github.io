@@ -17,75 +17,75 @@ description: "oggenc – encode audio into the Ogg Vorbis format"
  Note that some old players mail fail to play streams with more than a single Vorbis stream (the so called &quot;Vorbis I&quot; simple profile). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Show command help.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Show the version number.</dd>
-<dt>-r, &#8211;raw</dt>
+<dt>-r, --raw</dt>
 <dd> Assume input data is raw little-endian audio data with no header information. If other options are not specified, defaults to 44.1kHz stereo 16 bit. See next three options for how to change this.</dd>
-<dt>-B n, &#8211;raw-bits=n</dt>
+<dt>-B n, --raw-bits=n</dt>
 <dd> Sets raw mode input sample size in bits. Default is 16.</dd>
-<dt>-C n, &#8211;raw-chan=n</dt>
+<dt>-C n, --raw-chan=n</dt>
 <dd> Sets raw mode input number of channels. Default is 2.</dd>
-<dt>-R n, &#8211;raw-rate=n</dt>
+<dt>-R n, --raw-rate=n</dt>
 <dd> Sets raw mode input samplerate. Default is 44100.</dd>
-<dt>&#8211;raw-endianness n</dt>
+<dt>--raw-endianness n</dt>
 <dd> Sets raw mode endianness to big endian (1) or little endian (0). Default is little endian.</dd>
-<dt>&#8211;utf8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt>
+<dt>--utf8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Informs oggenc that the Vorbis Comments are already encoded as UTF-8. Useful in situations where the shell is using some other encoding.</dd>
-<dt>-k, &#8211;skeleton</dt>
+<dt>-k, --skeleton</dt>
 <dd> Add a Skeleton bitstream. Important if the output Ogg is intended to carry multiplexed or chained streams. Output file uses .oga as file extension.</dd>
-<dt>&#8211;ignorelength</dt>
+<dt>--ignorelength</dt>
 <dd> Support for Wave files over 4 GB and stdin data streams.</dd>
-<dt>-Q, &#8211;quiet</dt>
+<dt>-Q, --quiet</dt>
 <dd> Quiet mode. No messages are displayed.</dd>
-<dt>-b n, &#8211;bitrate=n</dt>
-<dd> Sets target bitrate to n (in kb/s). The encoder will attempt to encode at approximately this bitrate. By default, this remains a VBR encoding. See the &#8211;managed option to force a managed bitrate encoding at the selected bitrate.</dd>
-<dt>-m n, &#8211;min-bitrate=n</dt>
-<dd> Sets minimum bitrate to n (in kb/s). Enables bitrate management mode (see &#8211;managed).</dd>
-<dt>-M n, &#8211;max-bitrate=n</dt>
-<dd> Sets maximum bitrate to n (in kb/s). Enables bitrate management mode (see &#8211;managed).</dd>
-<dt>&#8211;managed</dt>
+<dt>-b n, --bitrate=n</dt>
+<dd> Sets target bitrate to n (in kb/s). The encoder will attempt to encode at approximately this bitrate. By default, this remains a VBR encoding. See the --managed option to force a managed bitrate encoding at the selected bitrate.</dd>
+<dt>-m n, --min-bitrate=n</dt>
+<dd> Sets minimum bitrate to n (in kb/s). Enables bitrate management mode (see --managed).</dd>
+<dt>-M n, --max-bitrate=n</dt>
+<dd> Sets maximum bitrate to n (in kb/s). Enables bitrate management mode (see --managed).</dd>
+<dt>--managed</dt>
 <dd> Set bitrate management mode. This turns off the normal VBR encoding, but allows hard or soft bitrate constraints to be enforced by the encoder. This mode is much slower, and may also be lower quality. It is primarily useful for creating files for streaming.</dd>
-<dt>-q n, &#8211;quality=n</dt>
+<dt>-q n, --quality=n</dt>
 <dd> Sets encoding quality to n, between -1 (very low) and 10 (very high). This is the default mode of operation, with a default quality level of 3. Fractional quality levels such as 2.5 are permitted. Using this option allows the encoder to select an appropriate bitrate based on your desired quality level.</dd>
-<dt>&#8211;resample n</dt>
+<dt>--resample n</dt>
 <dd> Resample input to the given sample rate (in Hz) before encoding. Primarily useful for downsampling for lower-bitrate encoding.</dd>
-<dt>&#8211;downmix</dt>
+<dt>--downmix</dt>
 <dd> Downmix input from stereo to mono (has no effect on non-stereo streams). Useful for lower-bitrate encoding.</dd>
-<dt>&#8211;scale</dt>
+<dt>--scale</dt>
 <dd> Input scaling factor (helps with clipping inputs).</dd>
-<dt>&#8211;advanced-encode-option optionname=value</dt>
+<dt>--advanced-encode-option optionname=value</dt>
 <dd> Sets an advanced option. See the Advanced Options section for details.</dd>
-<dt>-s, &#8211;serial</dt>
+<dt>-s, --serial</dt>
 <dd> Forces a specific serial number in the output stream. This is primarily useful for testing.</dd>
-<dt>&#8211;discard-comments</dt>
+<dt>--discard-comments</dt>
 <dd> Prevents comments in FLAC and Ogg FLAC files from being copied to the output Ogg Vorbis file.</dd>
-<dt>-o output_file, &#8211;output=output_file</dt>
+<dt>-o output_file, --output=output_file</dt>
 <dd> Write the Ogg Vorbis stream to <i>output_file</i> (only valid if a single input file is specified). </dd>
-<dt>-n pattern, &#8211;names=pattern</dt>
+<dt>-n pattern, --names=pattern</dt>
 <dd> Produce filenames as this string, with %g, %a, %l, %n, %t, %d replaced by genre, artist, album, track number, title, and date, respectively (see below for specifying these). Also, %% gives a literal %.</dd>
-<dt>-X, &#8211;name-remove=s</dt>
+<dt>-X, --name-remove=s</dt>
 <dd> Remove the specified characters from parameters to the -n format string. This is useful to ensure legal filenames are generated.</dd>
-<dt>-P, &#8211;name-replace=s</dt>
-<dd> Replace characters removed by &#8211;name-remove with the characters specified. If this string is shorter than the &#8211;name-remove list, or is not specified, the extra characters are just removed. The default settings for this option, and the -X option above, are platform specific (and chosen to ensure legal filenames are generated for each platform). </dd>
-<dt>-c comment, &#8211;comment comment</dt>
+<dt>-P, --name-replace=s</dt>
+<dd> Replace characters removed by --name-remove with the characters specified. If this string is shorter than the --name-remove list, or is not specified, the extra characters are just removed. The default settings for this option, and the -X option above, are platform specific (and chosen to ensure legal filenames are generated for each platform). </dd>
+<dt>-c comment, --comment comment</dt>
 <dd> Add the string <i>comment</i> as an extra comment. This may be used multiple times, and all instances will be added to each of the input files specified. The argument should be in the form &quot;tag=value&quot;. </dd>
-<dt>-a artist, &#8211;artist artist</dt>
+<dt>-a artist, --artist artist</dt>
 <dd> Set the artist comment field in the comments to <i>artist.</i> </dd>
-<dt>-G genre, &#8211;genre genre</dt>
+<dt>-G genre, --genre genre</dt>
 <dd> Set the genre comment field in the comments to <i>genre.</i> </dd>
-<dt>-d date, &#8211;date date</dt>
+<dt>-d date, --date date</dt>
 <dd> Sets the date comment field to the given value. This should be the date of recording. </dd>
-<dt>-N n, &#8211;tracknum n</dt>
+<dt>-N n, --tracknum n</dt>
 <dd> Sets the track number comment field to the given value. </dd>
-<dt>-t title, &#8211;title title</dt>
+<dt>-t title, --title title</dt>
 <dd> Set the track title comment field to <i>title.</i> </dd>
-<dt>-l album, &#8211;album album</dt>
+<dt>-l album, --album album</dt>
 <dd> Set the album comment field to <i>album.</i> </dd>
-<dt>-L filename, &#8211;lyrics filename</dt>
+<dt>-L filename, --lyrics filename</dt>
 <dd> Loads lyrics from <i>filename</i> and encodes them into a Kate stream multiplexed with the Vorbis stream. Lyrics may be in LRC or SRT format, and should be encoded in UTF-8 or plain ASCII. Other encodings may be converted using tools such as iconv or recode. Alternatively, the same system as for comments will be used for conversion between encodings. So called &quot;enhanced LRC&quot; files are supported, and a simple karaoke style change will be saved with the lyrics. For more complex karaoke setups, <code><a href="/docs/linux/man/1-kateenc/">kateenc</a>(1)</code> should be used instead. When embedding lyrics, the default output file extention is &quot;.oga&quot;. Note that adding lyrics to a stream will automatically enable Skeleton (see the <code>-k</code> option for more information about Skeleton). </dd>
-<dt>-Y language-string, &#8211;lyrics-language language-string</dt>
+<dt>-Y language-string, --lyrics-language language-string</dt>
 <dd> Sets the language for the corresponding lyrics file to <i>language-string.</i> This should be an ISO 639-1 language code (eg, &quot;en&quot;), or a RFC 3066 language tag (eg, &quot;en_US&quot;), <code>not</code> a free form language name. Players will typically recognize this standard tag and display the language name in your own language. Note that the maximum length of this tag is 15 characters.</dd></dl>
 <p> Note that the <code>-a</code>, <code>-t</code>, <code>-l</code>, <code>-L</code>, and <code>-Y</code> options can be given multiple times. They will be applied, one to each file, in the order given. If there are fewer album, title, or artist comments given than there are input files, <code>oggenc</code> will reuse the final one for the remaining files, and issue a warning in the case of repeated titles. </p>
 <h2>ADVANCED ENCODER OPTIONS</h2>
@@ -96,11 +96,11 @@ description: "oggenc – encode audio into the Ogg Vorbis format"
 <dt>impulse_noisetune=N</dt>
 <dd> Set a noise floor bias N (range from -15. to 0.) for impulse blocks. A negative bias instructs the encoder to pay special attention to the crispness of transients in the encoded audio. The tradeoff for better transient response is a higher bitrate. </dd>
 <dt>bitrate_hard_max=N</dt>
-<dd> Set the allowed bitrate maximum for the encoded file to N kilobits per second. This bitrate may be exceeded only when there is spare bits in the bit reservoir; if the bit reservoir is exhausted, frames will be held under this value. This setting must be used with &#8211;managed to have any effect. </dd>
+<dd> Set the allowed bitrate maximum for the encoded file to N kilobits per second. This bitrate may be exceeded only when there is spare bits in the bit reservoir; if the bit reservoir is exhausted, frames will be held under this value. This setting must be used with --managed to have any effect. </dd>
 <dt>bitrate_hard_min=N</dt>
-<dd> Set the allowed bitrate minimum for the encoded file to N kilobits per second. This bitrate may be underrun only when the bit reservoir is not full; if the bit reservoir is full, frames will be held over this value; if it impossible to add bits constructively, the frame will be padded with zeroes. This setting must be used with &#8211;managed to have any effect. </dd>
+<dd> Set the allowed bitrate minimum for the encoded file to N kilobits per second. This bitrate may be underrun only when the bit reservoir is not full; if the bit reservoir is full, frames will be held over this value; if it impossible to add bits constructively, the frame will be padded with zeroes. This setting must be used with --managed to have any effect. </dd>
 <dt>bit_reservoir_bits=N</dt>
-<dd> Set the total size of the bit reservoir to N bits; the default size of the reservoir is equal to the nominal number of bits coded in one second (eg, a nominal 128kbps file will have a bit reservoir of 128000 bits by default). This option must be used with &#8211;managed to have any effect and affects only minimum and maximum bitrate management. Average bitrate encoding with no hard bitrate boundaries does not use a bit reservoir. </dd>
+<dd> Set the total size of the bit reservoir to N bits; the default size of the reservoir is equal to the nominal number of bits coded in one second (eg, a nominal 128kbps file will have a bit reservoir of 128000 bits by default). This option must be used with --managed to have any effect and affects only minimum and maximum bitrate management. Average bitrate encoding with no hard bitrate boundaries does not use a bit reservoir. </dd>
 <dt>bit_reservoir_bias=N</dt>
 <dd> Set the behavior bias of the bit reservoir (range: 0. to 1.). When set closer to 0, the bitrate manager attempts to hoard bits for future use in sudden bitrate increases (biasing toward better transient reproduction). When set closer to 1, the bitrate manager neglects transients in favor using bits for homogenous passages. In the middle, the manager uses a balanced approach. The default setting is .2, thus biasing slightly toward transient reproduction. </dd>
 <dt>bitrate_average=N</dt>
@@ -123,19 +123,19 @@ description: "oggenc – encode audio into the Ogg Vorbis format"
 <dd> oggenc infile.wav -b 256 -o out.ogg</dd></dl>
 <p> Specifying a maximum and average bitrate, and enforcing these:</p>
 <dl>
-<dd> oggenc infile.wav &#8211;managed -b 128 -M 160 -o out.ogg</dd></dl>
+<dd> oggenc infile.wav --managed -b 128 -M 160 -o out.ogg</dd></dl>
 <p> Specifying quality rather than bitrate (to a very high quality mode):</p>
 <dl>
 <dd> oggenc infile.wav -q 6 -o out.ogg</dd></dl>
 <p> Downsampling and downmixing to 11 kHz mono before encoding:</p>
 <dl>
-<dd> oggenc &#8211;resample 11025 &#8211;downmix infile.wav -q 1 -o out.ogg</dd></dl>
+<dd> oggenc --resample 11025 --downmix infile.wav -q 1 -o out.ogg</dd></dl>
 <p> Adding some info about the track:</p>
 <dl>
 <dd> oggenc somefile.wav -t &quot;The track title&quot; -a &quot;artist who performed this&quot; -l &quot;name of album&quot; -c &quot;OTHERFIELD=contents of some other field not explicitly supported&quot;</dd></dl>
 <p> Adding embedded lyrics:</p>
 <dl>
-<dd> oggenc somefile.wav &#8211;lyrics lyrics.lrc &#8211;lyrics-language en -o out.oga</dd></dl>
+<dd> oggenc somefile.wav --lyrics lyrics.lrc --lyrics-language en -o out.oga</dd></dl>
 <p> This encodes the three files, each with the same artist/album tag, but with different title tags on each one. The string given as an argument to -n is used to generate filenames, as shown in the section above. This example gives filenames like &quot;The Tea Party &#8211; Touch.ogg&quot;:</p>
 <dl>
 <dd> oggenc -b 192 -a &quot;The Tea Party&quot; -l &quot;Triptych&quot; -t &quot;Touch&quot; track01.wav -t &quot;Underground&quot; track02.wav -t &quot;Great Big Lie&quot; track03.wav -n &quot;%a &#8211; %t.ogg&quot;</dd></dl>

@@ -12,7 +12,7 @@ description: "greylist.conf – milter-greylist configuration file"
 <p><code>greylist.conf </code> configures <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> operation. The format is simple: each line contains a keyword and optional arguments. Any line starting with a # is considered as a comment and is ignored. Blank lines are ignored as well. Comments at the end of lines are accepted in some situations, but do not take them as granted. A statement can be continued on the next line by using a backslash. Anything after the backslash will be ignored.</p>
 <h2>Whitelist</h2>
 <p>The primary use of <code>greylist.conf</code> is to setup <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> whitelist. It also offers a handy blacklist feature. Access-lists (ACL) are used to do that. ACL enable the administrator to specify complex conditions on sender IP, sender DNS address, sender e-mail address, and recipient e-mail address. If support for DNSRBL was built-in, it is even possible to use DNSRBL in ACL. </p>
-<p> An access-list entry starts with the <i>racl</i> keyword followed by an optional id quoted string, then the <i>greylist</i>, <i>whitelist</i>, <i>blacklist</i>, or <i>continue</i> keyword, and by any set of the following clauses: <i>addr</i>, <i>domain</i>, <i>from</i>, <i>rcpt</i>, <i>rcptcount</i>, <i>helo</i>, <i>sm_macro</i>, <i>time</i>, <i>auth</i>, <i>tls</i>, <i>spf</i> (if build with SPF support), <i>geoip</i> (if build with GeoIP support), <i>p0f</i> (if build with p0f support), <i>ldapcheck</i> (if build with &#8211;with-openldap), <i>urlcheck</i> (if built with &#8211;with-libcurl), <i>dnsrbl</i> (if built with &#8211;enable-dnsrbl), and <i>nsupdate</i> (if supported by the DNS resolver). A message will match an ACL entry when it complies with all of its clauses. </p>
+<p> An access-list entry starts with the <i>racl</i> keyword followed by an optional id quoted string, then the <i>greylist</i>, <i>whitelist</i>, <i>blacklist</i>, or <i>continue</i> keyword, and by any set of the following clauses: <i>addr</i>, <i>domain</i>, <i>from</i>, <i>rcpt</i>, <i>rcptcount</i>, <i>helo</i>, <i>sm_macro</i>, <i>time</i>, <i>auth</i>, <i>tls</i>, <i>spf</i> (if build with SPF support), <i>geoip</i> (if build with GeoIP support), <i>p0f</i> (if build with p0f support), <i>ldapcheck</i> (if build with --with-openldap), <i>urlcheck</i> (if built with --with-libcurl), <i>dnsrbl</i> (if built with --enable-dnsrbl), and <i>nsupdate</i> (if supported by the DNS resolver). A message will match an ACL entry when it complies with all of its clauses. </p>
 <p> The <i>greylist</i>, <i>whitelist</i>, and <i>blacklist</i> keywords will cause the message to be respectively greylisted, accepted or rejected if all ACL clauses match, and ACL evaluation is terminated there. If an ACL with <i>continue</i> keyword does match, nothing is decided and next ACL are evaluated. </p>
 <p> Clauses can be negated, by prefixing them by the <i>not</i> keyword. Here is the detail of all possible clauses.</p>
 <dl>
@@ -215,7 +215,7 @@ racl whitelist default</pre>
 <p>&nbsp;&nbsp;racl greylist dnsrbl&nbsp;&quot;SORBS DUN&quot;&nbsp;delay 1h<br/>
 &nbsp;&nbsp;racl greylist default delay 15m</dl>
 <p> The definition of a DNSRBL starts by the <i>dnsrbl</i> keyword, followed by the quoted name of the DNSRBL, the DNS domain on which addresses should be looked up, and the answer we should consider as a positive hit. </p>
-<p> DNSRBL support is only available if enabled through the &#8211;enable-dnsrbl config flag. Please make sure <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> is linked against a thread-safe DNS resolver, otherwise it shall crash.</p>
+<p> DNSRBL support is only available if enabled through the --enable-dnsrbl config flag. Please make sure <code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8)</code> is linked against a thread-safe DNS resolver, otherwise it shall crash.</p>
 <h2>DNS updates</h2>
 <p>ACL are able to trigger a DNS update, which can be used to feed a DNSRBL. That functionnality is enabled at build time if the DNS resolver has DNS update support. </p>
 <p> Configuration is done with the <i>nsupdate</i> statement, which may be used several times, and the optionnal <i>tsig</i> statement, if you want ot use authenticated DNS update. Here is an example syntax:</p>
@@ -274,7 +274,7 @@ racl whitelist default</pre>
 <p> Here again, right hand side may be a quoted string, a number or another property. For the quoted string and property cases, a conversion is first made to an integer, using 0 as a value on failure. Note that no arithmetic evaluation occurs. For instance, the quoted string <i>341 + 134</i> will be evaluated as 0. </p>
 <p> The <code>log</code> ACL clause can be helpful when one need to figure what happens to property values during the ACL flow. See the <code>CUSTOM REPORT</code> section for more details.</p>
 <h2>URL checks</h2>
-<p><code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8) </code> is able to query external sources of information through various URL, if it was built with &#8211;with-libcurl. Here is an example:</p>
+<p><code><a href="/docs/linux/man/8-milter-greylist/">milter-greylist</a>(8) </code> is able to query external sources of information through various URL, if it was built with --with-libcurl. Here is an example:</p>
 <dl>
 <dd>&nbsp;&nbsp;urlcheck&nbsp;&quot;glusr&quot;&nbsp;&quot;<a rel="nofollow" href="http://www.example.net/mgl-config?rcpt=%r">http://www.example.net/mgl-config?rcpt=%r</a>&quot;&nbsp;5 </dd>
 <p>&nbsp;&nbsp;racl greylist urlcheck&nbsp;&quot;glusr&quot;&nbsp;delay 15m&nbsp;<br/>
@@ -333,7 +333,7 @@ racl whitelist default</pre>
 &nbsp;&nbsp;racl blacklist&nbsp;$dnsrbl&nbsp;&quot;RBL4&quot;&nbsp;dnsrbl&nbsp;&quot;RBL4&quot;</dl>
 <p> Note that when matching gathered properties, format strings and regex can be used.</p>
 <h2>Ldap Checks</h2>
-<p>If milter-greylist was built with &#8211;with-openldap, then you can also use <i>ldapcheck</i> for pulling information from an LDAP directory. This works exactly like <i>urlcheck</i>, except that properties are always collected: The <i>getprop</i> option is implicit. </p>
+<p>If milter-greylist was built with --with-openldap, then you can also use <i>ldapcheck</i> for pulling information from an LDAP directory. This works exactly like <i>urlcheck</i>, except that properties are always collected: The <i>getprop</i> option is implicit. </p>
 <p> A list of LDAP URL to use can be specified with the <i>ldapconf </i> keyword. The network timeout is optional.</p>
 <dl>
 <dd>&nbsp;&nbsp;ldapconf&nbsp;&quot;<a href="ldap://localhost">ldap://localhost</a>&nbsp;<a href="ldaps://ldap.example.net">ldaps://ldap.example.net</a>&quot;&nbsp;timeout 2s</dd></dl>

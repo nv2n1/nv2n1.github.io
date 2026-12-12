@@ -61,12 +61,12 @@ description: "mikmod – play soundtracker etc. modules on a Unix machine."
 <dd> Disable in-module backwards loops (default).</dd>
 <dt><code>-a</code></dt>
 <dt><code>--panning</code></dt>
-<dd> Process panning effects (default). This should be disabled (using &#8211;nopanning) for very old demo modules which use the panning effects for synchronization purposes.</dd>
+<dd> Process panning effects (default). This should be disabled (using --nopanning) for very old demo modules which use the panning effects for synchronization purposes.</dd>
 <dt><code>--nopanning</code></dt>
 <dd> Do not process panning effects.</dd>
 <dt><code>-x</code></dt>
 <dt><code>--protracker</code></dt>
-<dd> Enable protracker extended speed effect (default). This should be disabled (using &#8211;noprotracker) for very old demo modules which use the extended speed effect for synchronization purposes.</dd>
+<dd> Enable protracker extended speed effect (default). This should be disabled (using --noprotracker) for very old demo modules which use the extended speed effect for synchronization purposes.</dd>
 <dt><code>--noprotracker</code></dt>
 <dd> Disable protracker extended speed effect. </dd>
 </dl>

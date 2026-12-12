@@ -26,7 +26,7 @@ description: "kazehakase – Gecko based web browser using GTK"
 </dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>kazehakase &#8211;action &quot;KzWindowTabPopup/TabCopyTitle 1 3&quot;</dt>
+<dt>kazehakase --action &quot;KzWindowTabPopup/TabCopyTitle 1 3&quot;</dt>
 <dd> Copy the title of the 3rd tab in the 1st window. </dd>
 </dl>
 <h2>AUTHOR</h2>

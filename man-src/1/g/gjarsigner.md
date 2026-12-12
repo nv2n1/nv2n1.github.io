@@ -23,11 +23,11 @@ description: "gjarsigner – Java ARchive (JAR) file signing and verification to
 <dt><code>-verbose</code></dt>
 <dd> Use this option to force the tool to generate more verbose messages, during its processing.</dd>
 <dt><code>-internalsf</code></dt>
-<dd> When present, the tool will include &#8211;which otherwise it does not&#8212; the <tt>&quot;.SF&quot;</tt> file in the <tt>&quot;.DSA&quot;</tt> generated file.</dd>
+<dd> When present, the tool will include --which otherwise it does not&#8212; the <tt>&quot;.SF&quot;</tt> file in the <tt>&quot;.DSA&quot;</tt> generated file.</dd>
 <dt><code>-sectionsonly</code></dt>
-<dd> When present, the tool will include in the <tt>&quot;.SF&quot;</tt> generated file &#8211;which otherwise it does not&#8212; a header containing a hash of the whole manifest file. When that header is included, the tool can quickly check, during verification, if the hash (in the header) matches or not the manifest file.</dd>
+<dd> When present, the tool will include in the <tt>&quot;.SF&quot;</tt> generated file --which otherwise it does not&#8212; a header containing a hash of the whole manifest file. When that header is included, the tool can quickly check, during verification, if the hash (in the header) matches or not the manifest file.</dd>
 <dt><code>-provider </code><code>PROVIDER_CLASS_NAME</code></dt>
-<dd> A fully qualified class name of a <i>Security Provider</i> to add to the current list of <i>Security Providers</i> already installed in the JVM in-use. If a provider class is specified with this option, and was successfully added to the runtime &#8211;i.e. it was not already installed&#8212; then the tool will attempt to remove this <i>Security Provider</i> before exiting.</dd>
+<dd> A fully qualified class name of a <i>Security Provider</i> to add to the current list of <i>Security Providers</i> already installed in the JVM in-use. If a provider class is specified with this option, and was successfully added to the runtime --i.e. it was not already installed&#8212; then the tool will attempt to remove this <i>Security Provider</i> before exiting.</dd>
 <dt><code>-help</code></dt>
 <dd> Prints a help text similar to this one.</dd></dl>
 <p> <i>Signing options</i> </p>
@@ -35,7 +35,7 @@ description: "gjarsigner – Java ARchive (JAR) file signing and verification to
 <dl>
 <dt><code>-keystore</code> <i></i><i>URL</i><i></i></dt>
 <dd> Use this option to specify the location of the key store to use. The default value is a file URL referencing the file named <i>.keystore</i> located in the path returned by the call to <tt>&quot;java.lang.System#getProperty(String)&quot;</tt> using <tt>&quot;user.home&quot;</tt> as argument. </dd>
-<p> If a URL was specified, but was found to be malformed &#8211;e.g. missing protocol element&#8212; the tool will attempt to use the URL value as a file-name (with absolute or relative path-name) of a key store &#8211;as if the protocol was <tt>&quot;file:&quot;</tt>.</p>
+<p> If a URL was specified, but was found to be malformed --e.g. missing protocol element&#8212; the tool will attempt to use the URL value as a file-name (with absolute or relative path-name) of a key store --as if the protocol was <tt>&quot;file:&quot;</tt>.</p>
 <dt><code>-storetype</code> <i></i><i>STORE_TYPE</i><i></i></dt>
 <dd> Use this option to specify the type of the key store to use. The default value, if this option is omitted, is that of the property <tt>&quot;keystore.type&quot;</tt> in the security properties file, which is obtained by invoking the static method call <tt>&quot;getDefaultType()&quot;</tt> in <tt>&quot;java.security.KeyStore&quot;</tt>.</dd>
 <dt><code>-storepass</code> <i></i><i>PASSWORD</i><i></i></dt>

@@ -48,7 +48,7 @@ export BORG_REPO='<a href="ssh://user@host:port/path/to/repo'">ssh://user@host:p
 <p> Use <code>--error</code> to set ERROR log level &#8211; to get error and critical level output. </p>
 <p> Use <code>--critical</code> to set CRITICAL log level &#8211; to get critical level output. </p>
 <p> While you can set misc. log levels, do not expect that every command will give different output on different log levels &#8211; it&#8217;s just a possibility. </p>
-<p> <code>WARNING:</code> Options &#8211;critical and &#8211;error are provided for completeness, their usage is not recommended as you might miss important information. </p>
+<p> <code>WARNING:</code> Options --critical and --error are provided for completeness, their usage is not recommended as you might miss important information. </p>
 <p> <code>WARNING:</code> While some options (like <code>--stats</code> or <code>--list</code>) will emit more informational messages, you have to use INFO (or lower) log level to make them show up in log output. Use <code>-v</code> or a logging configuration.</p>
 <h3>Return codes</h3>
 <p> Borg can exit with the following return codes (rc): </p>
@@ -87,7 +87,7 @@ export BORG_REPO='<a href="ssh://user@host:port/path/to/repo'">ssh://user@host:p
 <dt><code>BORG_RELOCATED_REPO_ACCESS_IS_OK=no (or =yes)</code></dt>
 <dd> For &quot;Warning: The repository at location &#8230; was previously located at &#8230;&quot;</dd>
 <dt><code>BORG_CHECK_I_KNOW_WHAT_I_AM_DOING=NO (or =YES)</code></dt>
-<dd> For &quot;Warning: &#8216;check &#8211;repair&#8217; is an experimental feature that might result in data loss.&quot;</dd>
+<dd> For &quot;Warning: &#8216;check --repair&#8217; is an experimental feature that might result in data loss.&quot;</dd>
 <dt><code>BORG_DELETE_I_KNOW_WHAT_I_AM_DOING=NO (or =YES)</code></dt>
 <dd> For &quot;You requested to completely DELETE the repository <i>including</i> all archives it contains:&quot; </dd>
 <p> Note: answers are case sensitive. setting an invalid answer value might either give the default answer or ask you interactively, depending on whether retries are allowed (they by default are allowed). So please test your scripts interactively before making them a non-interactive script.</p>
@@ -199,16 +199,16 @@ $ borg init / path / to / repo<br/>
 <p> So better use a long passphrase made from simple ascii chars than one that includes non-ascii stuff or characters that are hard/impossible to enter on a different keyboard layout. </p>
 <p> You can change your passphrase for existing repos at any time, it won&#8217;t affect the encryption/decryption key or other secrets.</dl>
 <h2>BORG CREATE</h2>
-<p>usage: borg create [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info] [&#8211;debug]<br/>
-                   [&#8211;lock-wait N] [&#8211;show-rc] [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                   [&#8211;remote-path PATH] [-s] [-p] [&#8211;list]<br/>
-                   [&#8211;filter STATUSCHARS] [-e PATTERN]<br/>
-                   [&#8211;exclude-from EXCLUDEFILE] [&#8211;exclude-caches]<br/>
-                   [&#8211;exclude-if-present FILENAME] [&#8211;keep-tag-files]<br/>
-                   [-c SECONDS] [-x] [&#8211;numeric-owner] [&#8211;noatime] [&#8211;noctime]<br/>
-                   [&#8211;timestamp yyyy-mm-ddThh:mm:ss]<br/>
-                   [&#8211;chunker-params CHUNK_MIN_EXP,CHUNK_MAX_EXP,HASH_MASK_BITS,HASH_WINDOW_SIZE]<br/>
-                   [&#8211;ignore-inode] [-C COMPRESSION] [&#8211;read-special] [-n]<br/>
+<p>usage: borg create [-h] [--critical] [--error] [--warning] [--info] [--debug]<br/>
+                   [--lock-wait N] [--show-rc] [--no-files-cache] [--umask M]<br/>
+                   [--remote-path PATH] [-s] [-p] [--list]<br/>
+                   [--filter STATUSCHARS] [-e PATTERN]<br/>
+                   [--exclude-from EXCLUDEFILE] [--exclude-caches]<br/>
+                   [--exclude-if-present FILENAME] [--keep-tag-files]<br/>
+                   [-c SECONDS] [-x] [--numeric-owner] [--noatime] [--noctime]<br/>
+                   [--timestamp yyyy-mm-ddThh:mm:ss]<br/>
+                   [--chunker-params CHUNK_MIN_EXP,CHUNK_MAX_EXP,HASH_MASK_BITS,HASH_WINDOW_SIZE]<br/>
+                   [--ignore-inode] [-C COMPRESSION] [--read-special] [-n]<br/>
                    ARCHIVE PATH [PATH &#8230;]<br/>
 Create new archive<br/>
 positional arguments:<br/>
@@ -216,65 +216,65 @@ positional arguments:<br/>
                         directory name)<br/>
   PATH                  paths to archive<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
-  -s, &#8211;stats           print statistics for the created archive<br/>
-  -p, &#8211;progress        show progress display while creating the archive,<br/>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
+  -s, --stats           print statistics for the created archive<br/>
+  -p, --progress        show progress display while creating the archive,<br/>
                         showing Original, Compressed and Deduplicated sizes,<br/>
                         followed by the Number of files seen and the path<br/>
                         being processed, default: False<br/>
-  &#8211;list                output verbose list of items (files, dirs, &#8230;)<br/>
-  &#8211;filter STATUSCHARS  only display items with the given status characters<br/>
-  -e PATTERN, &#8211;exclude PATTERN<br/>
+  --list                output verbose list of items (files, dirs, &#8230;)<br/>
+  --filter STATUSCHARS  only display items with the given status characters<br/>
+  -e PATTERN, --exclude PATTERN<br/>
                         exclude paths matching PATTERN<br/>
-  &#8211;exclude-from EXCLUDEFILE<br/>
+  --exclude-from EXCLUDEFILE<br/>
                         read exclude patterns from EXCLUDEFILE, one per line<br/>
-  &#8211;exclude-caches      exclude directories that contain a CACHEDIR.TAG file<br/>
+  --exclude-caches      exclude directories that contain a CACHEDIR.TAG file<br/>
                         (http://www.brynosaurus.com/cachedir/spec.html)<br/>
-  &#8211;exclude-if-present FILENAME<br/>
+  --exclude-if-present FILENAME<br/>
                         exclude directories that contain the specified file<br/>
-  &#8211;keep-tag-files      keep tag files of excluded caches/directories<br/>
-  -c SECONDS, &#8211;checkpoint-interval SECONDS<br/>
+  --keep-tag-files      keep tag files of excluded caches/directories<br/>
+  -c SECONDS, --checkpoint-interval SECONDS<br/>
                         write checkpoint every SECONDS seconds (Default: 300)<br/>
-  -x, &#8211;one-file-system<br/>
+  -x, --one-file-system<br/>
                         stay in same file system<br/>
-  &#8211;numeric-owner       only store numeric user and group identifiers<br/>
-  &#8211;noatime             do not store atime into archive<br/>
-  &#8211;noctime             do not store ctime into archive<br/>
-  &#8211;timestamp yyyy-mm-ddThh:mm:ss<br/>
+  --numeric-owner       only store numeric user and group identifiers<br/>
+  --noatime             do not store atime into archive<br/>
+  --noctime             do not store ctime into archive<br/>
+  --timestamp yyyy-mm-ddThh:mm:ss<br/>
                         manually specify the archive creation date/time (UTC).<br/>
                         alternatively, give a reference file/directory.<br/>
-  &#8211;chunker-params CHUNK_MIN_EXP,CHUNK_MAX_EXP,HASH_MASK_BITS,HASH_WINDOW_SIZE<br/>
+  --chunker-params CHUNK_MIN_EXP,CHUNK_MAX_EXP,HASH_MASK_BITS,HASH_WINDOW_SIZE<br/>
                         specify the chunker parameters. default: 19,23,21,4095<br/>
-  &#8211;ignore-inode        ignore inode data in the file metadata cache used to<br/>
+  --ignore-inode        ignore inode data in the file metadata cache used to<br/>
                         detect unchanged files.<br/>
-  -C COMPRESSION, &#8211;compression COMPRESSION<br/>
+  -C COMPRESSION, --compression COMPRESSION<br/>
                         select compression algorithm (and level): none == no<br/>
                         compression (default), lz4 == lz4, zlib == zlib<br/>
                         (default level 6), zlib,0 .. zlib,9 == zlib (with<br/>
                         level 0..9), lzma == lzma (default level 6), lzma,0 ..<br/>
                         lzma,9 == lzma (with level 0..9).<br/>
-  &#8211;read-special        open and read block and char device files as well as<br/>
+  --read-special        open and read block and char device files as well as<br/>
                         FIFOs as if they were regular files. Also follows<br/>
                         symlinks pointing to these kinds of files.<br/>
-  -n, &#8211;dry-run         do not create a backup archive</p>
+  -n, --dry-run         do not create a backup archive</p>
 <h3>Description</h3>
 <p> This command creates a backup archive containing all files found while recursively traversing all paths specified. When giving &#8216;-&#8216; as path, borg will read data from standard input and create a file &#8216;stdin&#8217; in the created archive from that data. </p>
 <p> The archive will consume almost no disk space for files or parts of files that have already been stored in other archives. </p>
 <p> The archive name needs to be unique. It must not end in &#8216;.checkpoint&#8217; or &#8216;.checkpoint.N&#8217; (with N being a number), because these names are used for checkpoints and treated in special ways. </p>
 <p> In the archive name, you may use the following placeholders: {now}, {utcnow}, {fqdn}, {hostname}, {user} and some others. </p>
-<p> To speed up pulling backups over sshfs and similar network file systems which do not provide correct inode information the &#8211;ignore-inode flag can be used. This potentially decreases reliability of change detection, while avoiding always reading all files on these file systems. </p>
+<p> To speed up pulling backups over sshfs and similar network file systems which do not provide correct inode information the --ignore-inode flag can be used. This potentially decreases reliability of change detection, while avoiding always reading all files on these file systems. </p>
 <p> See the output of the &quot;borg help patterns&quot; command for more help on exclude patterns. See the output of the &quot;borg help placeholders&quot; command for more help on placeholders.</p>
 <h3>Examples</h3>
 <p>#Backup ~ / Documents into an archive named &#8220;my-documents&#8221;<br/>
@@ -299,7 +299,7 @@ $ borg create / path / to / repo::my &#8211; documents ~ / Documents<br/>
 #use zlib compression(good, but slow) &#8211; default is no compression<br/>
         $ borg create &#8211;<br/>
     C zlib,<br/>
-    6 / path / to / repo::root &#8211; {now : % Y &#8211; % m &#8211; % d} / &#8211;one &#8211; file &#8211; system<br/>
+    6 / path / to / repo::root &#8211; {now : % Y &#8211; % m &#8211; % d} / --one &#8211; file &#8211; system<br/>
 #Make a big effort in fine granular deduplication(big chunk management<br/>
 #overhead, needs a lot of RAM and disk space, see formula in internals<br/>
 #docs &#8211; same parameters as borg &lt; 1.0 or attic):<br/>
@@ -348,42 +348,42 @@ now:<br/>
 <h3>Notes</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> the &#8211;exclude patterns are not like tar. In tar &#8211;exclude .bundler/gems will exclude foo/.bundler/gems. In borg it will not, you need to use &#8211;exclude &#8216;*/.bundler/gems&#8217; to get the same effect. See <code>borg help patterns</code> for more information.</dd></dl>
+<dd> the --exclude patterns are not like tar. In tar --exclude .bundler/gems will exclude foo/.bundler/gems. In borg it will not, you need to use --exclude &#8216;*/.bundler/gems&#8217; to get the same effect. See <code>borg help patterns</code> for more information.</dd></dl>
 <h2>BORG EXTRACT</h2>
-<p>usage : borg extract[-h][&#8211;critical][&#8211;error][&#8211;warning][&#8211;info][&#8211;debug]<br/>
-                    [&#8211;lock &#8211; wait N][&#8211;show &#8211; rc][&#8211;no &#8211; files &#8211; cache][&#8211;umask M]<br/>
-                    [&#8211;remote &#8211; path PATH][&#8211;list][-n][-e PATTERN]<br/>
-                    [&#8211;exclude &#8211; from EXCLUDEFILE][&#8211;numeric &#8211; owner]<br/>
-                    [&#8211;strip &#8211; components NUMBER][&#8211;stdout][&#8211;sparse] ARCHIVE[PATH[PATH&#8230;]] Extract archive contents<br/>
+<p>usage : borg extract[-h][--critical][--error][--warning][--info][--debug]<br/>
+                    [--lock &#8211; wait N][--show &#8211; rc][--no &#8211; files &#8211; cache][--umask M]<br/>
+                    [--remote &#8211; path PATH][--list][-n][-e PATTERN]<br/>
+                    [--exclude &#8211; from EXCLUDEFILE][--numeric &#8211; owner]<br/>
+                    [--strip &#8211; components NUMBER][--stdout][--sparse] ARCHIVE[PATH[PATH&#8230;]] Extract archive contents<br/>
                         positional arguments : ARCHIVE archive to extract<br/>
                                                    PATH paths to extract; patterns are supported<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
-  &#8211;list                output verbose list of items (files, dirs, &#8230;)<br/>
-  -n, &#8211;dry-run         do not actually change any files<br/>
-  -e PATTERN, &#8211;exclude PATTERN<br/>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
+  --list                output verbose list of items (files, dirs, &#8230;)<br/>
+  -n, --dry-run         do not actually change any files<br/>
+  -e PATTERN, --exclude PATTERN<br/>
                         exclude paths matching PATTERN<br/>
-  &#8211;exclude-from EXCLUDEFILE<br/>
+  --exclude-from EXCLUDEFILE<br/>
                         read exclude patterns from EXCLUDEFILE, one per line<br/>
-  &#8211;numeric-owner       only obey numeric user and group identifiers<br/>
-  &#8211;strip-components NUMBER<br/>
+  --numeric-owner       only obey numeric user and group identifiers<br/>
+  --strip-components NUMBER<br/>
                         Remove the specified number of leading path elements.<br/>
                         Pathnames with fewer elements will be silently<br/>
                         skipped.<br/>
-  &#8211;stdout              write all extracted data to stdout<br/>
-  &#8211;sparse              create holes in output sparse file from all-zero<br/>
+  --stdout              write all extracted data to stdout<br/>
+  --sparse              create holes in output sparse file from all-zero<br/>
                         chunks</p>
 <h3>Description</h3>
 <p> This command extracts the contents of an archive. By default the entire archive is extracted but a subset of files and directories can be selected by passing a list of <code>PATHs</code> as arguments. The file selection can further be restricted by using the <code>--exclude</code> option. </p>
@@ -411,35 +411,35 @@ $ borg extract / path / to / repo::my &#8211; files<br/>
 <dt><code>Note: currently, extract always writes into the current working directory (.),</code></dt>
 <dd> so make sure you <code>cd</code> to the right place before calling <code>borg extract</code>.</dd></dl>
 <h2>BORG CHECK</h2>
-<p>usage: borg check [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info] [&#8211;debug]<br/>
-                  [&#8211;lock-wait N] [&#8211;show-rc] [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                  [&#8211;remote-path PATH] [&#8211;repository-only] [&#8211;archives-only]<br/>
-                  [&#8211;repair] [&#8211;save-space] [&#8211;last N] [-P PREFIX]<br/>
+<p>usage: borg check [-h] [--critical] [--error] [--warning] [--info] [--debug]<br/>
+                  [--lock-wait N] [--show-rc] [--no-files-cache] [--umask M]<br/>
+                  [--remote-path PATH] [--repository-only] [--archives-only]<br/>
+                  [--repair] [--save-space] [--last N] [-P PREFIX]<br/>
                   [REPOSITORY_OR_ARCHIVE]<br/>
 Check repository consistency<br/>
 positional arguments:<br/>
   REPOSITORY_OR_ARCHIVE<br/>
                         repository or archive to check consistency of<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
-  &#8211;repository-only     only perform repository checks<br/>
-  &#8211;archives-only       only perform archives checks<br/>
-  &#8211;repair              attempt to repair any inconsistencies found<br/>
-  &#8211;save-space          work slower, but using less space<br/>
-  &#8211;last N              only check last N archives (Default: all)<br/>
-  -P PREFIX, &#8211;prefix PREFIX<br/>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
+  --repository-only     only perform repository checks<br/>
+  --archives-only       only perform archives checks<br/>
+  --repair              attempt to repair any inconsistencies found<br/>
+  --save-space          work slower, but using less space<br/>
+  --last N              only check last N archives (Default: all)<br/>
+  -P PREFIX, --prefix PREFIX<br/>
                         only consider archive names starting with this prefix</p>
 <h3>Description</h3>
 <p> The check command verifies the consistency of a repository and the corresponding archives. </p>
@@ -456,7 +456,7 @@ optional arguments:<br/>
 <dt>&bull;</dt>
 <dd> If you use a remote repo server via ssh:, the repo check is executed on the repo server without causing significant network traffic.</dd>
 <dt>&bull;</dt>
-<dd> The repository check can be skipped using the &#8211;archives-only option. </dd>
+<dd> The repository check can be skipped using the --archives-only option. </dd>
 <p> Second, the consistency and correctness of the archive metadata is verified:</p>
 <dt>&bull;</dt>
 <dd> Is the repo manifest present? If not, it is rebuilt from archive metadata chunks (this requires reading and decrypting of all metadata and data).</dd>
@@ -469,30 +469,30 @@ optional arguments:<br/>
 <dt>&bull;</dt>
 <dd> if you use a remote repo server via ssh:, the archive check is executed on the client machine (because if encryption is enabled, the checks will require decryption and this is always done client-side, because key access will be required).</dd>
 <dt>&bull;</dt>
-<dd> The archive checks can be time consuming, they can be skipped using the &#8211;repository-only option.</dd></dl>
+<dd> The archive checks can be time consuming, they can be skipped using the --repository-only option.</dd></dl>
 <h2>BORG RENAME</h2>
-<p>usage: borg rename [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info] [&#8211;debug]<br/>
-                   [&#8211;lock-wait N] [&#8211;show-rc] [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                   [&#8211;remote-path PATH]<br/>
+<p>usage: borg rename [-h] [--critical] [--error] [--warning] [--info] [--debug]<br/>
+                   [--lock-wait N] [--show-rc] [--no-files-cache] [--umask M]<br/>
+                   [--remote-path PATH]<br/>
                    ARCHIVE NEWNAME<br/>
 Rename an existing archive<br/>
 positional arguments:<br/>
   ARCHIVE               archive to rename<br/>
   NEWNAME               the new archive name to use<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)</p>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)</p>
 <h3>Description</h3>
 <p> This command renames an archive in the repository.</p>
 <h3>Examples</h3>
@@ -505,9 +505,9 @@ $ borg list /path/to/repo
 newname                              Mon, 2016-02-15 19:50:19
 </pre>
 <h2>BORG LIST</h2>
-<p>usage: borg list [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info] [&#8211;debug]<br/>
-                 [&#8211;lock-wait N] [&#8211;show-rc] [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                 [&#8211;remote-path PATH] [&#8211;short] [&#8211;list-format LISTFORMAT]<br/>
+<p>usage: borg list [-h] [--critical] [--error] [--warning] [--info] [--debug]<br/>
+                 [--lock-wait N] [--show-rc] [--no-files-cache] [--umask M]<br/>
+                 [--remote-path PATH] [--short] [--list-format LISTFORMAT]<br/>
                  [-P PREFIX]<br/>
                  [REPOSITORY_OR_ARCHIVE]<br/>
 List archive or repository contents<br/>
@@ -515,28 +515,28 @@ positional arguments:<br/>
   REPOSITORY_OR_ARCHIVE<br/>
                         repository/archive to list contents of<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
-  &#8211;short               only print file/directory names, nothing else<br/>
-  &#8211;list-format LISTFORMAT<br/>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
+  --short               only print file/directory names, nothing else<br/>
+  --list-format LISTFORMAT<br/>
                         specify format for archive file listing (default:<br/>
                         &#8220;{mode} {user:6} {group:6} {size:8d} {isomtime}<br/>
                         {path}{extra}{<br/>
     NEWLINE}&#8221;) Special &#8220;{<br/>
     formatkeys}&#8221; exists<br/>
                         to list available keys<br/>
-  -P PREFIX, &#8211;prefix PREFIX<br/>
+  -P PREFIX, --prefix PREFIX<br/>
                         only consider archive names starting with this prefix</p>
 <h3>Description</h3>
 <p> This command lists the contents of a repository or an archive.</p>
@@ -547,33 +547,33 @@ optional arguments:<br/>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          path / to / repo::archiveA&#8211; list &#8211;<br/>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              format = &#8220;{mtime:%s}{TAB}{size}{TAB}{path}{LF}&#8221; | sort &#8211; n &gt; / tmp / list.archiveA $ borg list / path / to / repo::archiveB&#8211; list &#8211; format = &#8220;{mtime:%s}{TAB}{size}{TAB}{path}{LF}&#8221; | sort &#8211; n &gt; / tmp / list.archiveB $ diff &#8211; y / tmp / list.archiveA / tmp / list.archiveB 1422781200 0.1422781200 0.1422781200 0 code 1422781200 0 code 1422781200 0 code / myproject 1422781200 0 code / myproject 1422781200 1416192 code / myproject / file.ext | 1454664653 1416192 code / myproject / file.ext&#8230;</p>
 <h2>BORG DELETE</h2>
-<p>usage: borg delete [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info] [&#8211;debug]<br/>
-                   [&#8211;lock-wait N] [&#8211;show-rc] [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                   [&#8211;remote-path PATH] [-p] [-s] [-c] [&#8211;force]<br/>
-                   [&#8211;save-space]<br/>
+<p>usage: borg delete [-h] [--critical] [--error] [--warning] [--info] [--debug]<br/>
+                   [--lock-wait N] [--show-rc] [--no-files-cache] [--umask M]<br/>
+                   [--remote-path PATH] [-p] [-s] [-c] [--force]<br/>
+                   [--save-space]<br/>
                    [TARGET]<br/>
 Delete an existing repository or archive<br/>
 positional arguments:<br/>
   TARGET                archive or repository to delete<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
-  -p, &#8211;progress        show progress display while deleting a single archive<br/>
-  -s, &#8211;stats           print statistics for the deleted archive<br/>
-  -c, &#8211;cache-only      delete only the local cache for the given repository<br/>
-  &#8211;force               force deletion of corrupted archives<br/>
-  &#8211;save-space          work slower, but using less space</p>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
+  -p, --progress        show progress display while deleting a single archive<br/>
+  -s, --stats           print statistics for the deleted archive<br/>
+  -c, --cache-only      delete only the local cache for the given repository<br/>
+  --force               force deletion of corrupted archives<br/>
+  --save-space          work slower, but using less space</p>
 <h3>Description</h3>
 <p> This command deletes an archive from the repository or the complete repository. Disk space is reclaimed accordingly. If you delete the complete repository, the local cache for it (if any) is also deleted.</p>
 <h3>Examples</h3>
@@ -589,47 +589,47 @@ newname                              Mon, 2016-02-15 19:50:19
 Type 'YES' if you understand this and want to continue: YES
 </pre>
 <h2>BORG PRUNE</h2>
-<p>usage: borg prune [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info] [&#8211;debug]<br/>
-                  [&#8211;lock-wait N] [&#8211;show-rc] [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                  [&#8211;remote-path PATH] [-n] [&#8211;force] [-s] [&#8211;list]<br/>
-                  [&#8211;keep-within WITHIN] [-H HOURLY] [-d DAILY] [-w WEEKLY]<br/>
-                  [-m MONTHLY] [-y YEARLY] [-P PREFIX] [&#8211;save-space]<br/>
+<p>usage: borg prune [-h] [--critical] [--error] [--warning] [--info] [--debug]<br/>
+                  [--lock-wait N] [--show-rc] [--no-files-cache] [--umask M]<br/>
+                  [--remote-path PATH] [-n] [--force] [-s] [--list]<br/>
+                  [--keep-within WITHIN] [-H HOURLY] [-d DAILY] [-w WEEKLY]<br/>
+                  [-m MONTHLY] [-y YEARLY] [-P PREFIX] [--save-space]<br/>
                   [REPOSITORY]<br/>
 Prune repository archives according to specified rules<br/>
 positional arguments:<br/>
   REPOSITORY            repository to prune<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
-  -n, &#8211;dry-run         do not change repository<br/>
-  &#8211;force               force pruning of corrupted archives<br/>
-  -s, &#8211;stats           print statistics for the deleted archive<br/>
-  &#8211;list                output verbose list of archives it keeps/prunes<br/>
-  &#8211;keep-within WITHIN  keep all archives within this time interval<br/>
-  -H HOURLY, &#8211;keep-hourly HOURLY<br/>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
+  -n, --dry-run         do not change repository<br/>
+  --force               force pruning of corrupted archives<br/>
+  -s, --stats           print statistics for the deleted archive<br/>
+  --list                output verbose list of archives it keeps/prunes<br/>
+  --keep-within WITHIN  keep all archives within this time interval<br/>
+  -H HOURLY, --keep-hourly HOURLY<br/>
                         number of hourly archives to keep<br/>
-  -d DAILY, &#8211;keep-daily DAILY<br/>
+  -d DAILY, --keep-daily DAILY<br/>
                         number of daily archives to keep<br/>
-  -w WEEKLY, &#8211;keep-weekly WEEKLY<br/>
+  -w WEEKLY, --keep-weekly WEEKLY<br/>
                         number of weekly archives to keep<br/>
-  -m MONTHLY, &#8211;keep-monthly MONTHLY<br/>
+  -m MONTHLY, --keep-monthly MONTHLY<br/>
                         number of monthly archives to keep<br/>
-  -y YEARLY, &#8211;keep-yearly YEARLY<br/>
+  -y YEARLY, --keep-yearly YEARLY<br/>
                         number of yearly archives to keep<br/>
-  -P PREFIX, &#8211;prefix PREFIX<br/>
+  -P PREFIX, --prefix PREFIX<br/>
                         only consider archive names starting with this prefix<br/>
-  &#8211;save-space          work slower, but using less space</p>
+  --save-space          work slower, but using less space</p>
 <h3>Description</h3>
 <p> The prune command prunes a repository by deleting all archives not matching any of the specified retention options. This command is normally used by automated backup scripts wanting to keep a certain number of historic backups. </p>
 <p> As an example, &quot;-d 7&quot; means to keep the latest backup on each day, up to 7 most recent days with backups (days without backups do not count). The rules are applied from hourly to yearly, and backups selected by previous rules do not count towards those of later rules. The time that each backup starts is used for pruning purposes. Dates and times are interpreted in the local timezone, and weeks go from Monday to Sunday. Specifying a negative number of archives to keep means that there is no limit. </p>
@@ -642,41 +642,41 @@ optional arguments:<br/>
 <p> There is also a visualized prune example in <code>docs/misc/prune-example.txt</code>. </p>
 <p>#Keep 7 end of day and 4 additional end of week archives.<br/>
 #Do a dry &#8211; run without actually deleting anything.<br/>
-$ borg prune &#8211; v&#8211; list&#8211; dry &#8211; run&#8211; keep &#8211; daily = 7 &#8211;keep &#8211; weekly = 4 / path / to / repo<br/>
+$ borg prune &#8211; v&#8211; list&#8211; dry &#8211; run&#8211; keep &#8211; daily = 7 --keep &#8211; weekly = 4 / path / to / repo<br/>
 #Same as above but only apply to archive names starting with the hostname<br/>
 #of the machine followed by a &#8220;-&#8221; character:<br/>
                                                                                              $ borg prune &#8211;<br/>
-                                                                         v&#8211; list&#8211; keep &#8211; daily = 7 &#8211;keep &#8211; weekly = 4 &#8211;prefix = &#8216;{hostname}-&#8216; / path / to / repo<br/>
+                                                                         v&#8211; list&#8211; keep &#8211; daily = 7 --keep &#8211; weekly = 4 --prefix = &#8216;{hostname}-&#8216; / path / to / repo<br/>
 #Keep 7 end of day, 4 additional end of week archives,<br/>
 #and an end of month archive for every month:<br/>
                                                                                                                                                                     $ borg prune &#8211;<br/>
-                                                                                                                                    v&#8211; list&#8211; keep &#8211; daily = 7 &#8211;keep &#8211; weekly = 4 &#8211;keep &#8211; monthly = -1 / path / to / repo<br/>
+                                                                                                                                    v&#8211; list&#8211; keep &#8211; daily = 7 --keep &#8211; weekly = 4 --keep &#8211; monthly = -1 / path / to / repo<br/>
 #Keep all backups in the last 10 days, 4 additional end of week archives,<br/>
 #and an end of month archive for every month:<br/>
                                                                                                                                                                                                                             $ borg prune &#8211;<br/>
-                                                                                                                                                                                                       v&#8211; list&#8211; keep &#8211; within = 10d &#8211;keep &#8211; weekly = 4 &#8211;keep &#8211; monthly = -1 / path / to / repo</p>
+                                                                                                                                                                                                       v&#8211; list&#8211; keep &#8211; within = 10d --keep &#8211; weekly = 4 --keep &#8211; monthly = -1 / path / to / repo</p>
 <h2>BORG INFO</h2>
-<p>usage: borg info [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info] [&#8211;debug]<br/>
-                 [&#8211;lock-wait N] [&#8211;show-rc] [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                 [&#8211;remote-path PATH]<br/>
+<p>usage: borg info [-h] [--critical] [--error] [--warning] [--info] [--debug]<br/>
+                 [--lock-wait N] [--show-rc] [--no-files-cache] [--umask M]<br/>
+                 [--remote-path PATH]<br/>
                  ARCHIVE<br/>
 Show archive details such as disk space used<br/>
 positional arguments:<br/>
   ARCHIVE               archive to display information about<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)</p>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)</p>
 <h3>Description</h3>
 <p> This command displays some detailed information about the specified archive. </p>
 <p> Please note that the deduplicated sizes of the individual archives do not add up to the deduplicated size of the repository (&quot;all archives&quot;), because the two are meaning different things:</p>
@@ -703,9 +703,9 @@ All archives:                1.63 GB            853.66 MB            584.12 MB
 Chunk index:                   36858                48844
 </pre>
 <h2>BORG MOUNT</h2>
-<p>usage: borg mount [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info] [&#8211;debug]<br/>
-                  [&#8211;lock-wait N] [&#8211;show-rc] [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                  [&#8211;remote-path PATH] [-f] [-o OPTIONS]<br/>
+<p>usage: borg mount [-h] [--critical] [--error] [--warning] [--info] [--debug]<br/>
+                  [--lock-wait N] [--show-rc] [--no-files-cache] [--umask M]<br/>
+                  [--remote-path PATH] [-f] [-o OPTIONS]<br/>
                   REPOSITORY_OR_ARCHIVE MOUNTPOINT<br/>
 Mount archive or an entire repository as a FUSE filesystem<br/>
 positional arguments:<br/>
@@ -713,20 +713,20 @@ positional arguments:<br/>
                         repository/archive to mount<br/>
   MOUNTPOINT            where to mount filesystem<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
-  -f, &#8211;foreground      stay in foreground, do not daemonize<br/>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
+  -f, --foreground      stay in foreground, do not daemonize<br/>
   -o OPTIONS            Extra mount options</p>
 <h3>Description</h3>
 <p> This command mounts an archive as a FUSE filesystem. This can be useful for browsing an archive or restoring individual files. Unless the <code>--foreground</code> option is given the command will run in the background until the filesystem is <code>umounted</code>. </p>
@@ -734,31 +734,31 @@ optional arguments:<br/>
 <p> For mount options, see the fuse(8) manual page. Additional mount options supported by borg:</p>
 <dl>
 <dt>&bull;</dt>
-<dd> allow_damaged_files: by default damaged files (where missing chunks were replaced with runs of zeros by borg check &#8211;repair) are not readable and return EIO (I/O error). Set this option to read such files. </dd>
+<dd> allow_damaged_files: by default damaged files (where missing chunks were replaced with runs of zeros by borg check --repair) are not readable and return EIO (I/O error). Set this option to read such files. </dd>
 <p> When the daemonized process receives a signal or crashes, it does not unmount. Unmounting in these cases could cause an active rsync or similar process to unintentionally delete data. </p>
 <p> When running in the foreground ^C/SIGINT unmounts cleanly, but other signals or crashes do not.</dl>
 <h2>BORG UMOUNT</h2>
-<p>usage: borg umount [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info] [&#8211;debug]<br/>
-                   [&#8211;lock-wait N] [&#8211;show-rc] [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                   [&#8211;remote-path PATH]<br/>
+<p>usage: borg umount [-h] [--critical] [--error] [--warning] [--info] [--debug]<br/>
+                   [--lock-wait N] [--show-rc] [--no-files-cache] [--umask M]<br/>
+                   [--remote-path PATH]<br/>
                    MOUNTPOINT<br/>
 un-mount the FUSE filesystem<br/>
 positional arguments:<br/>
   MOUNTPOINT            mountpoint of the filesystem to umount<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)</p>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)</p>
 <h3>Description</h3>
 <p> This command un-mounts a FUSE filesystem that was mounted with <code>borg mount</code>. </p>
 <p> This is a convenience wrapper that just calls the platform-specific shell command &#8211; usually this is either umount or fusermount -u.</p>
@@ -770,32 +770,32 @@ bin  boot  etc      home  lib  lib64  lost+found  media  mnt  opt  root  sbin  s
 $ borg umount /tmp/mymountpoint
 </pre>
 <h2>BORG KEY EXPORT</h2>
-<p>usage: borg key export [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info]<br/>
-                       [&#8211;debug] [&#8211;lock-wait N] [&#8211;show-rc]<br/>
-                       [&#8211;no-files-cache] [&#8211;umask M] [&#8211;remote-path PATH]<br/>
-                       [&#8211;paper] [&#8211;qr-html]<br/>
+<p>usage: borg key export [-h] [--critical] [--error] [--warning] [--info]<br/>
+                       [--debug] [--lock-wait N] [--show-rc]<br/>
+                       [--no-files-cache] [--umask M] [--remote-path PATH]<br/>
+                       [--paper] [--qr-html]<br/>
                        [REPOSITORY] [PATH]<br/>
 Export the repository key for backup<br/>
 positional arguments:<br/>
   REPOSITORY<br/>
   PATH                  where to store the backup<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
-  &#8211;paper               Create an export suitable for printing and later type-<br/>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
+  --paper               Create an export suitable for printing and later type-<br/>
                         in<br/>
-  &#8211;qr-html             Create an html file suitable for printing and later<br/>
+  --qr-html             Create an html file suitable for printing and later<br/>
                         type-in or qr scan</p>
 <h3>Description</h3>
 <p> If repository encryption is used, the repository is inaccessible without the key. This command allows to backup this essential key. </p>
@@ -803,56 +803,56 @@ optional arguments:<br/>
 <p> For repositories using keyfile encryption the key is saved locally on the system that is capable of doing backups. To guard against loss of this key, the key needs to be backed up independently of the main data backup. </p>
 <p> For repositories using the repokey encryption the key is saved in the repository in the config file. A backup is thus not strictly needed, but guards against the repository becoming inaccessible if the file is damaged for some reason.</p>
 <h2>BORG KEY IMPORT</h2>
-<p>usage: borg key import [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info]<br/>
-                       [&#8211;debug] [&#8211;lock-wait N] [&#8211;show-rc]<br/>
-                       [&#8211;no-files-cache] [&#8211;umask M] [&#8211;remote-path PATH]<br/>
-                       [&#8211;paper]<br/>
+<p>usage: borg key import [-h] [--critical] [--error] [--warning] [--info]<br/>
+                       [--debug] [--lock-wait N] [--show-rc]<br/>
+                       [--no-files-cache] [--umask M] [--remote-path PATH]<br/>
+                       [--paper]<br/>
                        [REPOSITORY] [PATH]<br/>
 Import the repository key from backup<br/>
 positional arguments:<br/>
   REPOSITORY<br/>
   PATH                  path to the backup<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
-  &#8211;paper               interactively import from a backup done with &#8211;paper</p>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
+  --paper               interactively import from a backup done with --paper</p>
 <h3>Description</h3>
 <p> This command allows to restore a key previously backed up with the export command. </p>
 <p> If the <code>--paper</code> option is given, the import will be an interactive process in which each line is checked for plausibility before proceeding to the next line. For this format PATH must not be given.</p>
 <h2>BORG CHANGE-PASSPHRASE</h2>
-<p>usage: borg change-passphrase [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info]<br/>
-                              [&#8211;debug] [&#8211;lock-wait N] [&#8211;show-rc]<br/>
-                              [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                              [&#8211;remote-path PATH]<br/>
+<p>usage: borg change-passphrase [-h] [--critical] [--error] [--warning] [--info]<br/>
+                              [--debug] [--lock-wait N] [--show-rc]<br/>
+                              [--no-files-cache] [--umask M]<br/>
+                              [--remote-path PATH]<br/>
                               [REPOSITORY]<br/>
 Change repository key file passphrase<br/>
 positional arguments:<br/>
   REPOSITORY<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)</p>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)</p>
 <h3>Description</h3>
 <p> The key files used for repository encryption are optionally passphrase protected. This command can be used to change this passphrase.</p>
 <h3>Examples</h3>
@@ -877,26 +877,26 @@ Remember your passphrase. Your data will be inaccessible without it.
 Key updated
 </pre>
 <h2>BORG SERVE</h2>
-<p>usage: borg serve [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info] [&#8211;debug]<br/>
-                  [&#8211;lock-wait N] [&#8211;show-rc] [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                  [&#8211;remote-path PATH] [&#8211;restrict-to-path PATH]<br/>
-                  [&#8211;append-only]<br/>
+<p>usage: borg serve [-h] [--critical] [--error] [--warning] [--info] [--debug]<br/>
+                  [--lock-wait N] [--show-rc] [--no-files-cache] [--umask M]<br/>
+                  [--remote-path PATH] [--restrict-to-path PATH]<br/>
+                  [--append-only]<br/>
 Start in server mode. This command is usually not used manually.<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
-  &#8211;restrict-to-path PATH<br/>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
+  --restrict-to-path PATH<br/>
                         restrict repository access to PATH. Can be specified<br/>
                         multiple times to allow the client access to several<br/>
                         directories. Access to all sub-directories is granted<br/>
@@ -914,36 +914,36 @@ $ cat ~/.ssh/authorized_keys
 command=&quot;borg serve --restrict-to-path /path/to/repo&quot;,no-pty,no-agent-forwarding,no-port-forwarding,no-X11-forwarding,no-user-rc ssh-rsa AAAAB3[...]
 </pre>
 <h2>BORG UPGRADE</h2>
-<p>usage: borg upgrade [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info] [&#8211;debug]<br/>
-                    [&#8211;lock-wait N] [&#8211;show-rc] [&#8211;no-files-cache] [&#8211;umask M]<br/>
-                    [&#8211;remote-path PATH] [-p] [-n] [-i] [&#8211;force] [&#8211;tam]<br/>
-                    [&#8211;disable-tam]<br/>
+<p>usage: borg upgrade [-h] [--critical] [--error] [--warning] [--info] [--debug]<br/>
+                    [--lock-wait N] [--show-rc] [--no-files-cache] [--umask M]<br/>
+                    [--remote-path PATH] [-p] [-n] [-i] [--force] [--tam]<br/>
+                    [--disable-tam]<br/>
                     [REPOSITORY]<br/>
 upgrade a repository from a previous version<br/>
 positional arguments:<br/>
   REPOSITORY            path to the repository to be upgraded<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
-  -p, &#8211;progress        show progress display while upgrading the repository<br/>
-  -n, &#8211;dry-run         do not change repository<br/>
-  -i, &#8211;inplace         rewrite repository in place, with no chance of going<br/>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)<br/>
+  -p, --progress        show progress display while upgrading the repository<br/>
+  -n, --dry-run         do not change repository<br/>
+  -i, --inplace         rewrite repository in place, with no chance of going<br/>
                         back to older versions of the repository.<br/>
-  &#8211;force               Force upgrade<br/>
-  &#8211;tam                 Enable manifest authentication (in key and cache)<br/>
+  --force               Force upgrade<br/>
+  --tam                 Enable manifest authentication (in key and cache)<br/>
                         (Borg 1.0.9 and later)<br/>
-  &#8211;disable-tam         Disable manifest authentication (in key and cache)</p>
+  --disable-tam         Disable manifest authentication (in key and cache)</p>
 <h3>Description</h3>
 <p> Upgrade an existing Borg repository.</p>
 <h3>Borg 1.x.y upgrades</h3>
@@ -981,27 +981,27 @@ no key file found for repository
 <dt>&bull;</dt>
 <dd> borg migrate-to-repokey repo</dd></dl>
 <h2>BORG BREAK-LOCK</h2>
-<p>usage: borg break-lock [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info]<br/>
-                       [&#8211;debug] [&#8211;lock-wait N] [&#8211;show-rc]<br/>
-                       [&#8211;no-files-cache] [&#8211;umask M] [&#8211;remote-path PATH]<br/>
+<p>usage: borg break-lock [-h] [--critical] [--error] [--warning] [--info]<br/>
+                       [--debug] [--lock-wait N] [--show-rc]<br/>
+                       [--no-files-cache] [--umask M] [--remote-path PATH]<br/>
                        [REPOSITORY]<br/>
 Break the repository lock (e.g. in case it was left by a dead borg.<br/>
 positional arguments:<br/>
   REPOSITORY            repository for which to break the locks<br/>
 optional arguments:<br/>
-  -h, &#8211;help            show this help message and exit<br/>
-  &#8211;critical            work on log level CRITICAL<br/>
-  &#8211;error               work on log level ERROR<br/>
-  &#8211;warning             work on log level WARNING (default)<br/>
-  &#8211;info, -v, &#8211;verbose<br/>
+  -h, --help            show this help message and exit<br/>
+  --critical            work on log level CRITICAL<br/>
+  --error               work on log level ERROR<br/>
+  --warning             work on log level WARNING (default)<br/>
+  --info, -v, --verbose<br/>
                         work on log level INFO<br/>
-  &#8211;debug               work on log level DEBUG<br/>
-  &#8211;lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
-  &#8211;show-rc             show/log the return code (rc)<br/>
-  &#8211;no-files-cache      do not load/update the file metadata cache used to<br/>
+  --debug               work on log level DEBUG<br/>
+  --lock-wait N         wait for the lock, but max. N seconds (default: 1).<br/>
+  --show-rc             show/log the return code (rc)<br/>
+  --no-files-cache      do not load/update the file metadata cache used to<br/>
                         detect unchanged files<br/>
-  &#8211;umask M             set umask to M (local and remote, default: 0077)<br/>
-  &#8211;remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)</p>
+  --umask M             set umask to M (local and remote, default: 0077)<br/>
+  --remote-path PATH    set remote path to executable (default: &#8220;borg&#8221;)</p>
 <h3>Description</h3>
 <p> This command breaks the repository and cache locks. Please use carefully and only while no borg process (on any machine) is trying to access the Cache or the Repository.</p>
 <h2>MISCELLANEOUS HELP</h2>
@@ -1011,8 +1011,8 @@ optional arguments:<br/>
 <p> Shell-style patterns, selector <i>sh:</i> Like fnmatch patterns these are similar to shell patterns. The difference is that the pattern may include <i>**/</i> for matching zero or more directory levels, <i>*</i> for matching zero or more arbitrary characters with the exception of any path separator. </p>
 <p> Regular expressions, selector <i>re:</i> Regular expressions similar to those found in Perl are supported. Unlike shell patterns regular expressions are not required to match the complete path and any substring match is sufficient. It is strongly recommended to anchor patterns to the start (&#8216;^&#8217;), to the end (&#8216;$&#8217;) or both. Path separators (&#8221; for Windows and &#8216;/&#8217; on other systems) in paths are always normalized to a forward slash (&#8216;/&#8217;) before applying a pattern. The regular expression syntax is described in the <i>Python documentation for the re module</i>. </p>
 <p> Prefix path, selector <i>pp:</i> This pattern style is useful to match whole sub-directories. The pattern <i>pp:/data/bar</i> matches <i>/data/bar</i> and everything therein. </p>
-<p> Exclusions can be passed via the command line option <i>&#8211;exclude</i>. When used from within a shell the patterns should be quoted to protect them from expansion. </p>
-<p> The <i>&#8211;exclude-from</i> option permits loading exclusion patterns from a text file with one pattern per line. Lines empty or starting with the number sign (&#8216;#&#8217;) after removing whitespace on both ends are ignored. The optional style selector prefix is also supported for patterns loaded from a file. Due to whitespace removal paths with whitespace at the beginning or end can only be excluded using regular expressions. </p>
+<p> Exclusions can be passed via the command line option <i>--exclude</i>. When used from within a shell the patterns should be quoted to protect them from expansion. </p>
+<p> The <i>--exclude-from</i> option permits loading exclusion patterns from a text file with one pattern per line. Lines empty or starting with the number sign (&#8216;#&#8217;) after removing whitespace on both ends are ignored. The optional style selector prefix is also supported for patterns loaded from a file. Due to whitespace removal paths with whitespace at the beginning or end can only be excluded using regular expressions. </p>
 <p> Examples: </p>
 <p>#Exclude &#8216;/home/user/file.o&#8217; but not &#8216;/home/user/file.odt&#8217;:<br/>
 $ borg create &#8211; e &#8216;*.o&#8217; backup /<br/>
@@ -1043,7 +1043,7 @@ $ borg create &#8211; e &#8216;*.o&#8217; backup /<br/>
                                          $ borg create&#8211; exclude &#8211;<br/>
                        from exclude.txt backup /</p>
 <h3>borg help placeholders</h3>
-<p> Repository (or Archive) URLs, &#8211;prefix and &#8211;remote-path values support these placeholders: </p>
+<p> Repository (or Archive) URLs, --prefix and --remote-path values support these placeholders: </p>
 <p> {hostname} The (short) hostname of the machine. </p>
 <p> {fqdn} The full name of the machine. </p>
 <p> {now} The current local date and time. </p>
@@ -1107,7 +1107,7 @@ borg create / path / to / repo::{hostname} - {user} - {utcnow}... borg create / 
 <dd> &#8216;-&#8216; = dry run, item was <i>not</i> backed up</dd>
 <dt>&bull;</dt>
 <dd> &#8216;?&#8217; = missing status code (if you see this, please file a bug report!)</dd></dl>
-<h3>&#8211;chunker-params</h3>
+<h3>--chunker-params</h3>
 <p> The chunker params influence how input files are cut into pieces (chunks) which are then considered for deduplication. They also have a big impact on resource usage (RAM and disk space) as the amount of resources needed is (also) determined by the total amount of chunks in the repository (see <i>Indexes / Caches memory usage</i> for details). </p>
 <p> <code>--chunker-params=10,23,16,4095</code> results in a fine-grained deduplication and creates a big amount of chunks and thus uses a lot of resources to manage them. This is good for relatively small data volumes and if the machine has a good amount of free RAM and disk space. </p>
 <p> <code>--chunker-params=19,23,21,4095</code> (default) results in a coarse-grained deduplication and creates a much smaller amount of chunks and thus uses less resources. This is good for relatively big data volumes and if the machine has a relatively low amount of free RAM and disk space. </p>
@@ -1122,11 +1122,11 @@ borg create / path / to / repo::{hostname} - {user} - {utcnow}... borg create / 
 <p> If you switch chunker params to save resources for an existing repo that already has some backup archives, you will see an increasing effect over time, when more and more files have been touched and stored again using the bigger chunksize <code>and</code> all references to the smaller older chunks have been removed (by deleting / pruning archives). </p>
 <p> If you want to see an immediate big effect on resource usage, you better start a new repository when changing chunker params. </p>
 <p> For more details, see <i>chunker_details</i>.</dl>
-<h3>&#8211;umask</h3>
+<h3>--umask</h3>
 <p> If you use <code>--umask</code>, make sure that all repository-modifying borg commands (create, delete, prune) that access the repository in question use the same <code>--umask</code> value. </p>
 <p> If multiple machines access the same repository, this should hold true for all of them.</p>
-<h3>&#8211;read-special</h3>
-<p> The &#8211;read-special option is special &#8211; you do not want to use it for normal full-filesystem backups, but rather after carefully picking some targets for it. </p>
+<h3>--read-special</h3>
+<p> The --read-special option is special &#8211; you do not want to use it for normal full-filesystem backups, but rather after carefully picking some targets for it. </p>
 <p> The option <code>--read-special</code> triggers special treatment for block and char device files as well as FIFOs. Instead of storing them as such a device (or FIFO), they will get opened, their content will be read and in the backup archive they will show up like a regular file. </p>
 <p> Symlinks will also get special treatment if (and only if) they point to such a special file: instead of storing them as a symlink, the target special file will get processed as described above. </p>
 <p> One intended use case of this is backing up the contents of one or multiple block devices, like e.g. LVM snapshots or inactive LVs or disk partitions. </p>

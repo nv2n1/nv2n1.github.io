@@ -23,11 +23,11 @@ git[--version][--help][-C&lt;path&gt;][-c &lt; name &gt;= &lt;value&gt;]
 <p> After you mastered the basic concepts, you can come back to this page to learn what commands Git offers. You can learn more about individual Git commands with &quot;git help command&quot;. <code><a href="/docs/linux/man/7-gitcli/">gitcli</a></code>(7) manual page gives you an overview of the command-line command syntax. </p>
 <p> A formatted and hyperlinked copy of the latest Git documentation can be viewed at m[blue]<code><a rel="nofollow" href="https://git.github.io/htmldocs/git.html">https://git.github.io/htmldocs/git.html</a></code>m[] or m[blue]<code><a rel="nofollow" href="https://git-scm.com/docs">https://git-scm.com/docs</a></code>m[].</p>
 <h2>OPTIONS</h2>
-<p> &#8211;version</p>
+<p> --version</p>
 <dl>
 <dd> Prints the Git suite version that the <i>git</i> program came from. </dd>
 <p> This option is internally converted to <code>git version &#8230;</code> and accepts the same options as the <code><a href="/docs/linux/man/1-git-version/">git-version</a></code>(1) command. If <code>--help</code> is also given, it takes precedence over <code>--version</code>.</dl>
-<p> &#8211;help</p>
+<p> --help</p>
 <dl>
 <dd> Prints the synopsis and a list of the most commonly used commands. If the option <code>--all</code> or <code>-a</code> is given then all available commands are printed. If a Git command is named this option will bring up the manual page for that command. </dd>
 <p> Other options are available to control how the manual page is displayed. See <code><a href="/docs/linux/man/1-git-help/">git-help</a></code>(1) for more information, because <code>git --help &#8230;</code> is converted internally into <code>git help &#8230;</code>.</dl>
@@ -44,65 +44,65 @@ git&#8211; git &#8211; dir = a.git&#8211; work &#8211; tree = b &#8211; C c stat
 <dl>
 <dd> Pass a configuration parameter to the command. The value given will override values from configuration files. The &lt;name&gt; is expected in the same format as listed by <i>git config</i> (subkeys separated by dots). </dd>
 <p> Note that omitting the <code>=</code> in <code>git -c foo.bar &#8230;</code> is allowed and sets <code>foo.bar</code> to the boolean true value (just like <code>[foo]bar</code> would in a config file). Including the equals but with an empty value (like <code>git -c foo.bar= &#8230;</code>) sets <code>foo.bar</code> to the empty string which <code>git config --type=bool</code> will convert to <code>false</code>.</dl>
-<p> &#8211;config-env=&lt;name&gt;=&lt;envvar&gt;</p>
+<p> --config-env=&lt;name&gt;=&lt;envvar&gt;</p>
 <dl>
 <dd> Like <code>-c &lt;name&gt;=&lt;value&gt;</code>, give configuration variable <i>&lt;name&gt;</i> a value, where &lt;envvar&gt; is the name of an environment variable from which to retrieve the value. Unlike <code>-c</code> there is no shortcut for directly setting the value to an empty string, instead the environment variable itself must be set to the empty string. It is an error if the <code>&lt;envvar&gt;</code> does not exist in the environment. <code>&lt;envvar&gt;</code> may not contain an equals sign to avoid ambiguity with <code>&lt;name&gt;</code> containing one. </dd>
 <p> This is useful for cases where you want to pass transitory configuration options to git, but are doing so on OS&#8217;s where other processes might be able to read your cmdline (e.g. <code>/proc/self/cmdline</code>), but not your environ (e.g. <code>/proc/self/environ</code>). That behavior is the default on Linux, but may not be on your system. </p>
 <p> Note that this might add security for variables such as <code>http.extraHeader</code> where the sensitive information is part of the value, but not e.g. <code>url.&lt;base&gt;.insteadOf</code> where the sensitive information can be part of the key.</dl>
-<p> &#8211;exec-path[=&lt;path&gt;]</p>
+<p> --exec-path[=&lt;path&gt;]</p>
 <dl>
 <dd> Path to wherever your core Git programs are installed. This can also be controlled by setting the GIT_EXEC_PATH environment variable. If no path is given, <i>git</i> will print the current setting and then exit.</dd></dl>
-<p> &#8211;html-path</p>
+<p> --html-path</p>
 <dl>
 <dd> Print the path, without trailing slash, where Git&#8217;s HTML documentation is installed and exit.</dd></dl>
-<p> &#8211;man-path</p>
+<p> --man-path</p>
 <dl>
 <dd> Print the manpath (see <code><a href="/docs/linux/man/1-man/">man</a>(1)</code>) for the man pages for this version of Git and exit.</dd></dl>
-<p> &#8211;info-path</p>
+<p> --info-path</p>
 <dl>
 <dd> Print the path where the Info files documenting this version of Git are installed and exit.</dd></dl>
-<p> -p, &#8211;paginate</p>
+<p> -p, --paginate</p>
 <dl>
 <dd> Pipe all output into <i>less</i> (or if set, $PAGER) if standard output is a terminal. This overrides the <code>pager.&lt;cmd&gt;</code> configuration options (see the &quot;Configuration Mechanism&quot; section below).</dd></dl>
-<p> -P, &#8211;no-pager</p>
+<p> -P, --no-pager</p>
 <dl>
 <dd> Do not pipe Git output into a pager.</dd></dl>
-<p> &#8211;git-dir=&lt;path&gt;</p>
+<p> --git-dir=&lt;path&gt;</p>
 <dl>
 <dd> Set the path to the repository (&quot;.git&quot; directory). This can also be controlled by setting the <code>GIT_DIR</code> environment variable. It can be an absolute path or relative path to current working directory. </dd>
 <p> Specifying the location of the &quot;.git&quot; directory using this option (or <code>GIT_DIR</code> environment variable) turns off the repository discovery that tries to find a directory with &quot;.git&quot; subdirectory (which is how the repository and the top-level of the working tree are discovered), and tells Git that you are at the top level of the working tree. If you are not at the top-level directory of the working tree, you should tell Git where the top-level of the working tree is, with the <code>--work-tree=&lt;path&gt;</code> option (or <code>GIT_WORK_TREE</code> environment variable) </p>
 <p> If you just want to run git as if it was started in <code>&lt;path&gt;</code> then use <code>git -C &lt;path&gt;</code>.</dl>
-<p> &#8211;work-tree=&lt;path&gt;</p>
+<p> --work-tree=&lt;path&gt;</p>
 <dl>
 <dd> Set the path to the working tree. It can be an absolute path or a path relative to the current working directory. This can also be controlled by setting the GIT_WORK_TREE environment variable and the core.worktree configuration variable (see core.worktree in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1) for a more detailed discussion).</dd></dl>
-<p> &#8211;namespace=&lt;path&gt;</p>
+<p> --namespace=&lt;path&gt;</p>
 <dl>
 <dd> Set the Git namespace. See <code><a href="/docs/linux/man/7-gitnamespaces/">gitnamespaces</a></code>(7) for more details. Equivalent to setting the <code>GIT_NAMESPACE</code> environment variable.</dd></dl>
-<p> &#8211;super-prefix=&lt;path&gt;</p>
+<p> --super-prefix=&lt;path&gt;</p>
 <dl>
 <dd> Currently for internal use only. Set a prefix which gives a path from above a repository down to its root. One use is to give submodules context about the superproject that invoked it.</dd></dl>
-<p> &#8211;bare</p>
+<p> --bare</p>
 <dl>
 <dd> Treat the repository as a bare repository. If GIT_DIR environment is not set, it is set to the current working directory.</dd></dl>
-<p> &#8211;no-replace-objects</p>
+<p> --no-replace-objects</p>
 <dl>
 <dd> Do not use replacement refs to replace Git objects. See <code><a href="/docs/linux/man/1-git-replace/">git-replace</a></code>(1) for more information.</dd></dl>
-<p> &#8211;literal-pathspecs</p>
+<p> --literal-pathspecs</p>
 <dl>
 <dd> Treat pathspecs literally (i.e. no globbing, no pathspec magic). This is equivalent to setting the <code>GIT_LITERAL_PATHSPECS</code> environment variable to <code>1</code>.</dd></dl>
-<p> &#8211;glob-pathspecs</p>
+<p> --glob-pathspecs</p>
 <dl>
 <dd> Add &quot;glob&quot; magic to all pathspec. This is equivalent to setting the <code>GIT_GLOB_PATHSPECS</code> environment variable to <code>1</code>. Disabling globbing on individual pathspecs can be done using pathspec magic &quot;:(literal)&quot;</dd></dl>
-<p> &#8211;noglob-pathspecs</p>
+<p> --noglob-pathspecs</p>
 <dl>
 <dd> Add &quot;literal&quot; magic to all pathspec. This is equivalent to setting the <code>GIT_NOGLOB_PATHSPECS</code> environment variable to <code>1</code>. Enabling globbing on individual pathspecs can be done using pathspec magic &quot;:(glob)&quot;</dd></dl>
-<p> &#8211;icase-pathspecs</p>
+<p> --icase-pathspecs</p>
 <dl>
 <dd> Add &quot;icase&quot; magic to all pathspec. This is equivalent to setting the <code>GIT_ICASE_PATHSPECS</code> environment variable to <code>1</code>.</dd></dl>
-<p> &#8211;no-optional-locks</p>
+<p> --no-optional-locks</p>
 <dl>
 <dd> Do not perform optional operations that require locks. This is equivalent to setting the <code>GIT_OPTIONAL_LOCKS</code> to <code>0</code>.</dd></dl>
-<p> &#8211;list-cmds=group[,group&#8230;]</p>
+<p> --list-cmds=group[,group&#8230;]</p>
 <dl>
 <dd> List commands by group. This is an internal/experimental option and may change or be removed in the future. Supported groups are: builtins, parseopt (builtin commands that use parse-options), main (all commands in libexec directory), others (all other commands in <code>$PATH</code> that have git- prefix), list-&lt;category&gt; (see categories in command-list.txt), nohelpers (exclude helper commands), alias and config (retrieve command list from config variable completion.commands)</dd></dl>
 <h2>GIT COMMANDS</h2>

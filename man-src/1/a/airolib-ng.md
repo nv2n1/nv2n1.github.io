@@ -19,21 +19,21 @@ description: "airolib-ng – manage and create a WPA/WPA2 pre-computed hashes ta
 <dd> It is name of the database file. Optionally specify the full path.</dd></dl>
 <h2>OPERATION</h2>
 <dl>
-<dt><i>&#8211;stats</i></dt>
+<dt><i>--stats</i></dt>
 <dd> Output information about the database.</dd>
-<dt><i>&#8211;sql &lt;sql&gt;</i></dt>
+<dt><i>--sql &lt;sql&gt;</i></dt>
 <dd> Execute specified SQL statement.</dd>
-<dt><i>&#8211;clean [all]</i></dt>
+<dt><i>--clean [all]</i></dt>
 <dd> Clean the database from old junk. When specifying &#8216;all&#8217;, it will also reduce filesize if possible and run an integrity check.</dd>
-<dt><i>&#8211;batch</i></dt>
+<dt><i>--batch</i></dt>
 <dd> Start batch-processing all combinations of ESSIDs and passwords.</dd>
-<dt><i>&#8211;verify [all]</i></dt>
+<dt><i>--verify [all]</i></dt>
 <dd> Verify a set of randomly chosen PMKs. If &#8216;all&#8217; is given, all invalid PMK in the database will be deleted.</dd>
-<dt><i>&#8211;import [essid|passwd] &lt;file&gt;</i></dt>
+<dt><i>--import [essid|passwd] &lt;file&gt;</i></dt>
 <dd> Import a flat file as a list of ESSIDs or passwords.</dd>
 <dt><i>import cowpatty &lt;file&gt;</i></dt>
 <dd> Import a coWPAtty file.</dd>
-<dt><i>&#8211;export cowpatty &lt;essid&gt; &lt;file&gt;</i></dt>
+<dt><i>--export cowpatty &lt;essid&gt; &lt;file&gt;</i></dt>
 <dd> Export to a cowpatty file.</dd></dl>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Thomas d&#8217;Otreppe. Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 or any later version published by the Free Software Foundation On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.</p>

@@ -51,45 +51,45 @@ description: "mysqlserverinfo – Display Common Diagnostic Information from a S
 OPTIONS </p>
 <p> <code>mysqlserverinfo</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;basedir=&lt;basedir&gt; </dd>
+<dd> &bull; --basedir=&lt;basedir&gt; </dd>
 <p> The base directory for the server. This option is required for starting an offline server. </p>
 <p> Is also used to access server tools, such as my_print_defaults that is required to read the login-path values from the login configuration file (.mylogin.cnf).</dl>
 <dl>
-<dd> &bull; &#8211;datadir=&lt;datadir&gt; </dd>
+<dd> &bull; --datadir=&lt;datadir&gt; </dd>
 <p> The data directory for the server. This option is required for starting an offline server.</dl>
 <dl>
-<dd> &bull; &#8211;format=&lt;format&gt;, -f&lt;format&gt; </dd>
+<dd> &bull; --format=&lt;format&gt;, -f&lt;format&gt; </dd>
 <p> Specify the output display format. Permitted format values are <code>grid</code>, <code>csv</code>, <code>tab</code>, and <code>vertical</code>. The default is <code>grid</code>.</dl>
 <dl>
-<dd> &bull; &#8211;no-headers, -h </dd>
+<dd> &bull; --no-headers, -h </dd>
 <p> Do not display column headers. This option applies only for <code>csv</code> and <code>tab</code> output.</dl>
 <dl>
-<dd> &bull; &#8211;port-range=&lt;start:end&gt; </dd>
+<dd> &bull; --port-range=&lt;start:end&gt; </dd>
 <p> The port range to check for finding running servers. This option applies only to Windows and is ignored unless <code>--show-servers</code> is given. The default range is 3306:3333.</dl>
 <dl>
-<dd> &bull; &#8211;server=&lt;server&gt; </dd>
+<dd> &bull; --server=&lt;server&gt; </dd>
 <p> Connection information for a server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;]. Use this option multiple times to see information for multiple servers.</dl>
 <dl>
-<dd> &bull; &#8211;show-defaults, -d </dd>
+<dd> &bull; --show-defaults, -d </dd>
 <p> Display default settings for <code>mysqld</code> from the local configuration file. It uses <code>my_print_defaults</code> to obtain the options.</dl>
 <dl>
-<dd> &bull; &#8211;show-servers </dd>
+<dd> &bull; --show-servers </dd>
 <p> Display information about servers running on the local host. The utility examines the host process list to determine which servers are running.</dl>
 <dl>
-<dd> &bull; &#8211;start, -s </dd>
+<dd> &bull; --start, -s </dd>
 <p> Start the server in read-only mode if it is offline. With this option, you must also give the <code>--basedir</code> and <code>--datadir</code> options.</dl>
 <dl>
-<dd> &bull; &#8211;start-timeout </dd>
+<dd> &bull; --start-timeout </dd>
 <p> Number of seconds to wait for the server to be online when started in read-only mode using the <code>--start</code> option. The default value is 10 seconds. </p>
-<p> The &#8211;start-timeout option is available as of MySQL Utilities 1.2.4 / 1.3.3.</dl>
+<p> The --start-timeout option is available as of MySQL Utilities 1.2.4 / 1.3.3.</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p> For the <code>--format</code> option, the permitted values are not case sensitive. In addition, values may be specified as any unambiguous prefix of a valid value. For example, <code>--format=g</code> specifies the grid format. An error occurs if a prefix matches more than one valid value. </p>
 <p> The path to the MySQL client tools should be included in the PATH environment variable in order to use the authentication mechanism with login-paths. This will allow the utility to use the my_print_defaults tools which is required to read the login-path values from the login configuration file (.mylogin.cnf).<br/>

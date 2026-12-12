@@ -35,5 +35,5 @@ description: "cyberjack — configuration and testing utility"
 <dd>Beeps using a running X11 server </dd>
 </dl>
 <h2>Examples</h2>
-<p>cyberjack check cyberjack addflags 0xffff cyberjack delflags 0xff00 cyberjack &#8211;help </p>
+<p>cyberjack check cyberjack addflags 0xffff cyberjack delflags 0xff00 cyberjack --help </p>
 </dl>

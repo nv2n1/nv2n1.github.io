@@ -179,7 +179,7 @@ description: "gpsdrive – displays GPS position on a map"
 <p> For German output you can use espeak or the German festival from<br/>
  <i><a rel="nofollow" href="http://www.ims.uni-stuttgart.de/phonetik/synthesis/index.html">http://www.ims.uni-stuttgart.de/phonetik/synthesis/index.html</a></i> </p>
 <p> If you have a functional festival software call it as server with: </p>
-<p> festival &#8211;server </p>
+<p> festival --server </p>
 <p> When you start GpsDrive it will detect a running speechd and speak some status information. When speech output is enabled an additional <i>Mute</i> button is available to switch off sound output. </p>
 <p> GpsDrive tries to use the correct language for your locale. If the voice used is not correct, you can choose another one in the <code>Preferences</code>, if installed. </p>
 <h2>FRIENDSD server</h2>

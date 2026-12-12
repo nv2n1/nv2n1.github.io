@@ -16,15 +16,15 @@ git pack - redundant[--verbose][--alt - odb]&lt;--all |.pack filename...&gt;
 <h2>DESCRIPTION</h2>
 <p> This program computes which packs in your repository are redundant. The output is suitable for piping to <code>xargs rm</code> if you are in the root of the repository. </p>
 <p> <i>git pack-redundant</i> accepts a list of objects on standard input. Any objects given will be ignored when checking which packs are required. This makes the following command useful when wanting to remove packs which contain unreachable objects. </p>
-<p> git fsck &#8211;full &#8211;unreachable | cut -d &#8216; &#8216; -f3 | \ git pack-redundant &#8211;all | xargs rm</p>
+<p> git fsck --full --unreachable | cut -d &#8216; &#8216; -f3 | \ git pack-redundant --all | xargs rm</p>
 <h2>OPTIONS</h2>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd> Processes all packs. Any filenames on the command line are ignored.</dd></dl>
-<p> &#8211;alt-odb</p>
+<p> --alt-odb</p>
 <dl>
 <dd> Don&#8217;t require objects present in packs from alternate object directories to be present in local packs.</dd></dl>
-<p> &#8211;verbose</p>
+<p> --verbose</p>
 <dl>
 <dd> Outputs some statistics to stderr. Has a small performance penalty.</dd></dl>
 <h2>SEE ALSO</h2>

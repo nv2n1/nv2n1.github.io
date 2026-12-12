@@ -100,7 +100,7 @@ description: "abiword — flexible cross-platform word processor"
 <dt><code>--version</code></dt>
 <dd> Report the version of AbiWord.</dd></dl>
 <h2>EXAMPLES</h2>
-<p> To convert the document <i>example.abw</i> to RTF: abiword &#8211;to=rtf example.abw The resulting file will be named <i>example.rtf</i>. To print a document: abiword &#8211;to=ps &#8211;to-name=fd://1 <i>FILENAME</i> | lp</p>
+<p> To convert the document <i>example.abw</i> to RTF: abiword --to=rtf example.abw The resulting file will be named <i>example.rtf</i>. To print a document: abiword --to=ps --to-name=fd://1 <i>FILENAME</i> | lp</p>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs to the Bugzilla bug tracking system at &lt;<i><a rel="nofollow" href="http://bugzilla.abisource.com">http://bugzilla.abisource.com</a></i>&gt;.</p>
 <h2>SEE ALSO</h2>

@@ -34,7 +34,7 @@ description: "autotrash — program to automatically purge old files from the Fr
 <dt><code>--min-free </code><i>M</i> <code>--keep-free </code><i>M</i></dt>
 <dd> Make sure there is a minimum of <i>M</i> megabytes of free space. If there is less free space, set <code>--delete</code> to the difference between <i>M</i> and the amount of free space. If unsure, try running autotrash with <code>--dry-run</code> and <code>--verbose</code> to see the effect.</dd>
 <dt><code>-D </code><i>REGEX</i> <code>--delete-first </code><i>REGEX</i></dt>
-<dd> Purge any file which matches REGEX first, regardless of it&#8217;s time-stamp. REGEX must be a valid regular expression. If this option is used multiple times, the files matching the first regular expression are deleted first, then the second etc. Example, delete any *.avi files first, then by age: &#8211;delete-first &#8216;.*\.avi&#8217;</dd>
+<dd> Purge any file which matches REGEX first, regardless of it&#8217;s time-stamp. REGEX must be a valid regular expression. If this option is used multiple times, the files matching the first regular expression are deleted first, then the second etc. Example, delete any *.avi files first, then by age: --delete-first &#8216;.*\.avi&#8217;</dd>
 <dt><code>-v</code> <code>--verbose</code></dt>
 <dd> Output information on what is happening and why.</dd>
 <dt><code>-q</code> <code>--quiet</code></dt>
@@ -52,15 +52,15 @@ description: "autotrash — program to automatically purge old files from the Fr
 <dl>
 <dt>autotrash -d 30</dt>
 <dd> Purge any file that has been in the trash for more then 30 days.</dd>
-<dt>autotrash &#8211;max-free 1024 -d 30</dt>
+<dt>autotrash --max-free 1024 -d 30</dt>
 <dd> Only purge files from the trash if there is less than 1GB of space left on the trash filesystem. If so, only trash files that are older than 30 days.</dd>
-<dt>autotrash &#8211;min-free 2048</dt>
+<dt>autotrash --min-free 2048</dt>
 <dd> Purge files from trash, oldest first, till there is at least 2GB of space on the trash filesystem. There is no restriction on how old trashed files are.</dd>
-<dt>autotrash &#8211;min-free 2048 -D &#8216;.*\.bak&#8217; -D &#8216;.*\.avi&#8217;</dt>
+<dt>autotrash --min-free 2048 -D &#8216;.*\.bak&#8217; -D &#8216;.*\.avi&#8217;</dt>
 <dd> Purge files from trash till there is at least 2GB of space on the trash filesystem. If we need to remove files, make sure we remove *.bak files first, then all *.avi files and after that the oldest to the newest. There is no restriction on how old trashed files can get. Please note that &#8216;.*\.bak&#8217; and &#8216;.*\.avi&#8217; are regular expressions and not glob patterns. Given that they are regular expressions, using -D &#8216;.*\.(png|gif|jpg|jpeg)&#8217; will match images with any of the given extensions.</dd>
-<dt>autotrash &#8211;max-free 4000 &#8211;min-free 2048 -d 30</dt>
+<dt>autotrash --max-free 4000 --min-free 2048 -d 30</dt>
 <dd> Start reading the trash if there is less than 4000MB of free space, then start keeping an eye on. At that point, remove files older than 30 days and if there is less than 2GB of free space after that remove even newer files.</dd>
-<dt>@hourly /usr/bin/autotrash &#8211;max-free 4000 &#8211;min-free 2048 -d 30</dt>
+<dt>@hourly /usr/bin/autotrash --max-free 4000 --min-free 2048 -d 30</dt>
 <dd> Experienced users should consider adding autotrash as a crontab entry, using <code>crontab -e</code> and adding the line above.</dd></dl>
 <h2>AUTHOR</h2>
 <p> This manual page was written by A. Bram Neijt bram [at] neijt.nl for the <code>Debian</code> system (and may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 3 or any later version published by the Free Software Foundation.<br/>

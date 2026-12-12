@@ -22,7 +22,7 @@ description: "YADIFA is an utility for controlling YADIFAD"
 <dt>[<code>--config|-c </code><i>configfile</i>]</dt>
 <dd>&nbsp;Another config file will be used.&nbsp;</dd>
 <dt>[<code>--server|-s </code><i>host</i>] | [<code> @host </code>]</dt>
-<dd>&nbsp;Host is the remote server to operate.&nbsp; If used with a different port: e.g.: ./yadifa &#8211;server &quot;192.0.2.1 port 5353&quot;</dd>
+<dd>&nbsp;Host is the remote server to operate.&nbsp; If used with a different port: e.g.: ./yadifa --server &quot;192.0.2.1 port 5353&quot;</dd>
 <dt>[<code>-k </code><i>key-name</i>]</dt>
 <dd>&nbsp;Name of the key to be used for the controller.&nbsp;</dd>
 <dt>[<code>--verbose|-v</code>]</dt>
@@ -48,8 +48,8 @@ description: "YADIFA is an utility for controlling YADIFAD"
 <dd>[<code>-q </code><i>zone</i>]<br/>
 &nbsp;reload the zone information in the configuration file and reload the zone file(s)&nbsp;with increased serial number.&nbsp; If a zone is specified only that zone section is reloaded.</dd>
 <dt>[<code>-t</code>] sync [<code>-q</code>] zone [<code>--clean</code>]</dt>
-<dd>&nbsp;write the zone to disk and optionally removes the journal.&nbsp; The extra [&#8211;clean] option will remove the journal.</dd>
-<dt>[<code>-t</code>] querylog &#8211;enable|&#8211;disable</dt>
+<dd>&nbsp;write the zone to disk and optionally removes the journal.&nbsp; The extra [--clean] option will remove the journal.</dd>
+<dt>[<code>-t</code>] querylog --enable|&#8211;disable</dt>
 <dd>&nbsp;sets the log for queries on or off.&nbsp;</dd>
 <dt>[<code>-t</code>] loglevel {&#8211;level|-l} level</dt>
 <dd>&nbsp;sets the log level to the given value&nbsp;(0-15).&nbsp;</dd>

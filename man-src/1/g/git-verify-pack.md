@@ -19,10 +19,10 @@ git verify - pack[-v | --verbose][-s | --stat - only][--]&lt;pack&gt;.idx...
 <p> &lt;pack&gt;.idx &#8230;</p>
 <dl>
 <dd> The idx files to verify.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> After verifying the pack, show list of objects contained in the pack and a histogram of delta chain length.</dd></dl>
-<p> -s, &#8211;stat-only</p>
+<p> -s, --stat-only</p>
 <dl>
 <dd> Do not verify the pack contents; only show the histogram of delta chain length. With <code>--verbose</code>, list of objects is also shown.</dd></dl>
 <p> &#8212;</p>

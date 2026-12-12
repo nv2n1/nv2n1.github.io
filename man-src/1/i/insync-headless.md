@@ -15,9 +15,9 @@ description: "insync-headless – command line interface for the Insync process"
 <p> Command line interface for the Insync process. Insync is an application that syncs your Drive files to your computer. It has more advanced features than Google&#8217;s official client such as multiple account support, Google Doc conversion, symlink support, and built in sharing.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-h, &#8211;help </i><code>[COMMAND]</dt>
+<dt><i>-h, --help </i><code>[COMMAND]</dt>
 <dd> If COMMAND is given, shows the help message for it; if not, show the basic help message.</dd>
-<dt></code><i>-v, &#8211;version</i></dt>
+<dt></code><i>-v, --version</i></dt>
 <dd> Show program&#8217;s version number and exit. </dd>
 </dl>
 <h2>COMMANDS</h2>

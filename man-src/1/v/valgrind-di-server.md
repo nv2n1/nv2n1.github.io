@@ -21,7 +21,7 @@ description: "valgrind-di-server – Experimental debuginfo server for valgrind"
 <dd> When the number of connected processes falls back to zero, exit. Without this, it will run forever, that is, until you send it Control-C.</dd></dl>
 <p> <code>--max-connect=INTEGER</code></p>
 <dl>
-<dd> By default, the server can connect to up to 50 processes. Occasionally, that number is too small. Use this option to provide a different limit. E.g. &#8211;max-connect=100.</dd></dl>
+<dd> By default, the server can connect to up to 50 processes. Occasionally, that number is too small. Use this option to provide a different limit. E.g. --max-connect=100.</dd></dl>
 <p> <code>portnumber</code></p>
 <dl>
 <dd> Changes the port it listens on from the default (1500). The specified port must be in the range 1024 to 65535. The same restriction applies to port numbers specified by the <code>--debuginfo-server</code> option to Valgrind itself.</dd></dl>

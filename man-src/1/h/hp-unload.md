@@ -16,25 +16,25 @@ description: "hp-unload – Photo Card Access Utility"
 <h2>PRINTER|DEVICE-URI</h2>
 <dl>
 <dt>To specify a device-URI:</dt>
-<dd> -d&lt;device-uri&gt; or &#8211;device=&lt;device-uri&gt;</dd>
+<dd> -d&lt;device-uri&gt; or --device=&lt;device-uri&gt;</dd>
 <dt>To specify a CUPS printer:</dt>
-<dd> -p&lt;printer&gt; or &#8211;printer=&lt;printer&gt;</dd></dl>
+<dd> -p&lt;printer&gt; or --printer=&lt;printer&gt;</dd></dl>
 <h2>MODE</h2>
 <dl>
 <dt>Run in interactive mode:</dt>
-<dd> -i or &#8211;interactive</dd>
+<dd> -i or --interactive</dd>
 <dt>Run in non-interactive mode:</dt>
-<dd> -n or &#8211;non-interactive</dd></dl>
+<dd> -n or --non-interactive</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd>
+<dd> -h or --help</dd>
 <dt>Output directory:</dt>
-<dd> -o&lt;dir&gt; or &#8211;output=&lt;dir&gt; (Defaults to current directory)(Only used for non-GUI modes)</dd></dl>
+<dd> -o&lt;dir&gt; or --output=&lt;dir&gt; (Defaults to current directory)(Only used for non-GUI modes)</dd></dl>
 <h2>SEE ALSO</h2>
 <p> hp-toolbox</p>
 <h2>AUTHOR</h2>

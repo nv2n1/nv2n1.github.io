@@ -16,7 +16,7 @@ iconv_t iconv_open(const char *tocode, const char *fromcode);
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> The <code>iconv_open</code>() function allocates a conversion descriptor suitable for converting byte sequences from character encoding <i>fromcode</i> to character encoding <i>tocode</i>. </p>
-<p> The values permitted for <i>fromcode</i> and <i>tocode</i> and the supported combinations are system-dependent. For the GNU C library, the permitted values are listed by the <i>iconv &#8211;list</i> command, and all combinations of the listed values are supported. Furthermore the GNU C library and the GNU libiconv library support the following two suffixes:</p>
+<p> The values permitted for <i>fromcode</i> and <i>tocode</i> and the supported combinations are system-dependent. For the GNU C library, the permitted values are listed by the <i>iconv --list</i> command, and all combinations of the listed values are supported. Furthermore the GNU C library and the GNU libiconv library support the following two suffixes:</p>
 <dl>
 <dt>//TRANSLIT</dt>
 <dd> When the string &quot;//TRANSLIT&quot; is appended to <i>tocode</i>, transliteration is activated. This means that when a character cannot be represented in the target character set, it can be approximated through one or several similarly looking characters.</dd>

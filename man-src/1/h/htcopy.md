@@ -27,18 +27,18 @@ description: "htcopy – HTTP client with LCGDM extensions"
 <dd> Specified into which file the extended output (as HTTP headers) must be printed. </dd>
 <dt>-n/&#8211;stream-number &lt;number of streams&gt;</dt>
 <dd> Number of streams to use. </dd>
-<dt>-b, &#8211;buffer-size &lt;buffer size&gt;</dt>
+<dt>-b, --buffer-size &lt;buffer size&gt;</dt>
 <dd> Internal buffer size. </dd>
 <dt>-E/&#8211;user-cert &lt;user certificate&gt;</dt>
 <dd> The path to the user certificate in PEM format. </dd>
-<dt>&#8211;user-key &lt;user private key&gt;</dt>
+<dt>--user-key &lt;user private key&gt;</dt>
 <dd> The user private key in PEM format, if the user certificate doesn&#8217;t include it. </dd>
-<dt>&#8211;key-pass &lt;private key password&gt;</dt>
+<dt>--key-pass &lt;private key password&gt;</dt>
 <dd> Allows to pass the private key password as an argument. </dd>
-<dt>&#8211;ca-path &lt;CA path&gt;</dt>
+<dt>--ca-path &lt;CA path&gt;</dt>
 <dd> Use the certificate directory to verify the remote certificate. </dd>
-<dt>&#8211;ca-bundle &lt;CA file&gt;</dt>
+<dt>--ca-bundle &lt;CA file&gt;</dt>
 <dd> Use the certificate file to verify the remote certificate. </dd>
-<dt>&#8211;insecure</dt>
+<dt>--insecure</dt>
 <dd> Do no check the peer certificate. </dd>
 </dl>

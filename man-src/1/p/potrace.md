@@ -31,14 +31,14 @@ potrace[options][filename...]
 <dl>
 <dt><i>filename</i></dt>
 <dd> Each file can hold an input image, or multiple concatenated input images. If filename arguments are given, then <code>potrace</code> will by default create one output file for each input filename given. The name of the output file is obtained from the input filename by changing its suffix according to the chosen backend. If changing the suffix is impossible because the names of the input and output files would be identical, then the output filename is created by adding the &quot;-out&quot; suffix to the name of the input file. If no filename arguments are given, then <code>potrace</code> acts as a filter, reading from standard input and writing to standard output. A filename of &quot;-&quot; may be given to specify reading from standard input.</dd>
-<dt><code>-o </code><i>filename</i>, &#8211;output <i>filename</i></dt>
+<dt><code>-o </code><i>filename</i>, --output <i>filename</i></dt>
 <dd> write output to this file. All output is directed to the specified file. If this option is used, then multiple input filenames are only allowed for multi-page backends (see BACKEND TYPES below). In this case, each input file may contain one or more bitmaps, and all the bitmaps from all the input files are processed and the output concatenated into a single file. A filename of &quot;-&quot; may be given to specify writing to standard output.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> End of options. Any remaining arguments are interpreted as filenames. This also disables filter mode, even if no filenames are given. This is useful for shell scripts, because <code>potrace &#8212; $FILENAMES</code> will behave correctly even for an empty list of filenames. However, <code>&#8212;</code> with an empty list of filenames is not permitted in conjunction with the <code>-o</code> option, because this would generate a document of zero pages, which none of the backends permit.</dd></dl>
 <h3>Backend selection:</h3>
 <p> For general information, see also BACKEND TYPES below.</p>
 <dl>
-<dt><code>-b </code><i>name</i>, &#8211;backend <i>name</i></dt>
+<dt><code>-b </code><i>name</i>, --backend <i>name</i></dt>
 <dd> Select backend by name, where <i>name</i> is one of eps, postscript, ps, pdf, pdfpage, svg, dxf, geojson, pgm, gimppath, xfig. Backend names can be abbreviated by a prefix as long as it is unambiguous. Backend names are case insensitive.</dd>
 <dt><code>-e, --eps, -b eps, --backend eps</code></dt>
 <dd> EPS backend (default). The output is an encapsulated PostScript file. This is a single-page, variable-sized, dimension-based backend.</dd>
@@ -63,52 +63,52 @@ potrace[options][filename...]
 <h3>Algorithm options:</h3>
 <p> For more detailed information on these options, see TECHNICAL DOCUMENTATION below.</p>
 <dl>
-<dt><code>-z </code><i>policy</i>, &#8211;turnpolicy <i>policy</i></dt>
+<dt><code>-z </code><i>policy</i>, --turnpolicy <i>policy</i></dt>
 <dd> specify how to resolve ambiguities in path decomposition. Must be one of black, white, right, left, minority, majority, or random. Default is minority. Turn policies can be abbreviated by an unambiguous prefix, e.g., one can specify min instead of minority.</dd>
-<dt><code>-t </code><i>n</i>, &#8211;turdsize <i>n</i></dt>
+<dt><code>-t </code><i>n</i>, --turdsize <i>n</i></dt>
 <dd> suppress speckles of up to this many pixels.</dd>
-<dt><code>-a </code><i>n</i>, &#8211;alphamax <i>n</i></dt>
+<dt><code>-a </code><i>n</i>, --alphamax <i>n</i></dt>
 <dd> set the corner threshold parameter. The default value is 1. The smaller this value, the more sharp corners will be produced. If this parameter is 0, then no smoothing will be performed and the output is a polygon. If this parameter is greater than 4/3, then all corners are suppressed and the output is completely smooth.</dd>
 <dt><code>-n, --longcurve</code></dt>
 <dd> turn off curve optimization. Normally <code>potrace</code> tries to join adjacent Bezier curve segments when this is possible. This option disables this behavior, resulting in a larger file size.</dd>
-<dt><code>-O </code><i>n</i>, &#8211;opttolerance <i>n</i></dt>
+<dt><code>-O </code><i>n</i>, --opttolerance <i>n</i></dt>
 <dd> set the curve optimization tolerance. The default value is 0.2. Larger values allow more consecutive Bezier curve segments to be joined together in a single segment, at the expense of accuracy.</dd>
-<dt><code>-u </code><i>n</i>, &#8211;unit <i>n</i></dt>
+<dt><code>-u </code><i>n</i>, --unit <i>n</i></dt>
 <dd> set output quantization. Coordinates in the output are rounded to 1/unit pixels. The default of 10 usually gives good results. For some of the debug modes, a value of 100 gives more accurate output. This option has no effect for the XFig backend, which always rasterizes to 1/1200 inch, or for the DXF backend. For the GeoJSON backend, this option is only a hint; the actual rounding may be more, but not less, accurate than specified.</dd>
-<dt><code>-d </code><i>n</i>, &#8211;debug <i>n</i></dt>
+<dt><code>-d </code><i>n</i>, --debug <i>n</i></dt>
 <dd> produce debugging output of type n. This has different effects for different backends. For the PostScript/EPS backends, the values n=1,2,3 illustrate the intermediate stages of the <code>potrace</code> algorithm.</dd></dl>
 <h3>Scaling and placement options:</h3>
 <dl>
-<dt><code>-P </code><i>format</i>, &#8211;pagesize <i>format</i></dt>
+<dt><code>-P </code><i>format</i>, --pagesize <i>format</i></dt>
 <dd> for fixed-size backends, set page size. The following formats can be specified: A4, A3, A5, B5, Letter, Legal, Tabloid, Statement, Executive, Folio, Quarto, 10&#215;14. Format names are case insensitive. Also, an argument of the form <i>dim</i>x<i>dim</i> is accepted to specify arbitrary dimensions. The default page size is Letter (or A4, if this was configured at compile time, see COMPILE TIME CONFIGURATION below). Page format names can be abbreviated by a prefix as long as it is unambiguous. This option has no effect for variable-sized backends.</dd>
-<dt><code>-W </code><i>dim</i>, &#8211;width <i>dim</i></dt>
+<dt><code>-W </code><i>dim</i>, --width <i>dim</i></dt>
 <dd> set the width of output image (before any rotation and margins). If only one of width and height is specified, the other is adjusted accordingly so that the aspect ratio is preserved.</dd>
-<dt><code>-H </code><i>dim</i>, &#8211;height <i>dim</i></dt>
+<dt><code>-H </code><i>dim</i>, --height <i>dim</i></dt>
 <dd> set the height of output image. See <code>-W</code> for details.</dd>
-<dt><code>-r </code><i>n</i>[x<i>n</i>], &#8211;resolution <i>n</i>[x<i>n</i>]</dt>
+<dt><code>-r </code><i>n</i>[x<i>n</i>], --resolution <i>n</i>[x<i>n</i>]</dt>
 <dd> for dimension-based backends, set the resolution (in dpi). One inch in the output image corresponds to this many pixels in the input. Note that a larger value results in a smaller output image. It is possible to specify separate resolutions in the x and y directions by giving an argument of the form <i>n</i>x<i>n</i>. For variable-sized backends, the default resolution is 72dpi. For fixed-size backends, there is no default resolution; the image is by default scaled to fit on the page. This option has no effect for pixel-based backends. If <code>-W</code> or <code>-H</code> are specified, they take precedence.</dd>
-<dt><code>-x </code><i>n</i>[x<i>n</i>], &#8211;scale <i>n</i>[x<i>n</i>]</dt>
+<dt><code>-x </code><i>n</i>[x<i>n</i>], --scale <i>n</i>[x<i>n</i>]</dt>
 <dd> for pixel-based backends, set the scaling factor. A value greater than 1 enlarges the output, a value between 0 and 1 makes the output smaller. The default is 1. It is possible to specify separate scaling factors for the x and y directions by giving an argument of the form <i>n</i>x<i>n</i>. This option has no effect for dimension-based backends. If <code>-W</code> or <code>-H</code> are specified, they take precedence.</dd>
-<dt><code>-S </code><i>n</i>, &#8211;stretch <i>n</i></dt>
+<dt><code>-S </code><i>n</i>, --stretch <i>n</i></dt>
 <dd> set the aspect ratio. A value greater than 1 means the image will be stretched in the y direction. A value between 0 and 1 means the image will be compressed in the y direction.</dd>
-<dt><code>-A </code><i>angle</i>, &#8211;rotate <i>angle</i></dt>
+<dt><code>-A </code><i>angle</i>, --rotate <i>angle</i></dt>
 <dd> set the rotation angle (in degrees). The output will be rotated counterclockwise by this angle. This is useful for compensating for images that were scanned not quite upright.</dd>
-<dt><code>-M </code><i>dim</i>, &#8211;margin <i>dim</i></dt>
+<dt><code>-M </code><i>dim</i>, --margin <i>dim</i></dt>
 <dd> set all four margins. The effect and default value of this option depend on the backend. For variable-sized backends, the margins will simply be added around the output image (or subtracted, in case of negative margins). The default margin for these backends is 0. For fixed-size backends, the margin settings can be used to control the placement of the image on the page. If only one of the left and right margin is given, the image will be placed this distance from the respective edge of the page, and similarly for top and bottom. If margins are given on opposite sides, the image is scaled to fit between these margins, unless the scaling is already determined explicitly by one or more of the <code>-W</code>, <code>-H</code>, <code>-r</code>, or <code>-x</code> options. By default, fixed-size backends use a non-zero margin whose width depends on the page size.</dd>
-<dt><code>-L </code><i>dim</i>, &#8211;leftmargin <i>dim</i></dt>
+<dt><code>-L </code><i>dim</i>, --leftmargin <i>dim</i></dt>
 <dd> set the left margin. See <code>-M</code> for details.</dd>
-<dt><code>-R </code><i>dim</i>, &#8211;rightmargin <i>dim</i></dt>
+<dt><code>-R </code><i>dim</i>, --rightmargin <i>dim</i></dt>
 <dd> set the right margin. See <code>-M</code> for details.</dd>
-<dt><code>-T </code><i>dim</i>, &#8211;topmargin <i>dim</i></dt>
+<dt><code>-T </code><i>dim</i>, --topmargin <i>dim</i></dt>
 <dd> set the top margin. See <code>-M</code> for details.</dd>
-<dt><code>-B </code><i>dim</i>, &#8211;bottommargin <i>dim</i></dt>
+<dt><code>-B </code><i>dim</i>, --bottommargin <i>dim</i></dt>
 <dd> set the bottom margin. See <code>-M</code> for details.</dd>
 <dt><code>--tight</code></dt>
 <dd> remove whitespace around the image before scaling and margins are applied. If this option is given, calculations of the width, height, and margins are based on the actual vector outline, rather than on the outer dimensions of the input pixmap, which is the default. In particular, the <code>--tight</code> option can be used to remove any existing margins from the input image. See the file placement.pdf for a more detailed illustration.</dd></dl>
 <h3>Color options:</h3>
 <p> These options are only supported by certain backends. The DXF and GeoJSON backends do not support color.</p>
 <dl>
-<dt><code>-C </code><i>#rrggbb</i>, &#8211;color <i>#rrggbb</i></dt>
+<dt><code>-C </code><i>#rrggbb</i>, --color <i>#rrggbb</i></dt>
 <dd> set the foreground color of the output image. The default is black.</dd>
 <dt><code>--fillcolor </code><i>#rrggbb</i></dt>
 <dd> set the fill color of the output image, i.e., the color of the &quot;white&quot; parts that are enclosed by &quot;black&quot; parts. The default is to leave these parts transparent. Implies <code>--opaque</code>. Please note that this option sets the background color; to set the foreground color, use <code>--color</code> instead.</dd>
@@ -132,11 +132,11 @@ potrace[options][filename...]
 <dd> turn off optimized numerical coding in PostScript output. Normally, <code>potrace</code> uses a very compact numerical format to represent Bezier curves in PostScript, taking advantage of existing redundancy in the curve parameters. This option disables this behavior, resulting in longer, but more readable output (particularly if the <code>-c</code> option is also used).</dd></dl>
 <h3>PGM options:</h3>
 <dl>
-<dt><code>-G </code><i>n</i>, &#8211;gamma <i>n</i></dt>
+<dt><code>-G </code><i>n</i>, --gamma <i>n</i></dt>
 <dd> set the gamma value for anti-aliasing (default is 2.2). Most computer displays do not render shades of grey linearly, i.e., a grey value of 0.5 is not displayed as being exactly half-way between black and white. The gamma parameter corrects for this, and therefore leads to nicer looking output. The default value of 2.2 is appropriate for most normal CRT displays.</dd></dl>
 <h3>Frontend options:</h3>
 <dl>
-<dt><code>-k </code><i>n</i>, &#8211;blacklevel <i>n</i></dt>
+<dt><code>-k </code><i>n</i>, --blacklevel <i>n</i></dt>
 <dd> set the threshold level for converting input images to bitmaps. The <code>potrace</code> algorithm expects a bitmap, thus all pixels of the input images are converted to black or white before processing begins. Pixels whose brightness is less than <i>n</i> are converted to black, all other pixels to white. Here <i>n</i> is a number between 0 and 1. One case is treated specially: if the input is in an indexed color format with exactly 2 colors, then the blacklevel is ignored and the darker of the two colors is mapped to black. </dd>
 <p> Note: the method used by <code>potrace</code> for converting greymaps to bitmaps is very crude; much better results can be obtained if a separate program, such as <code><a href="/docs/linux/man/1-mkbitmap/">mkbitmap</a></code>(1), is used for this purpose. In particular, <code><a href="/docs/linux/man/1-mkbitmap/">mkbitmap</a></code>(1), which is distributed with <code>potrace</code>, has the ability to scale and interpolate the image before thresholding, which results in much better preservation of detail.</p>
 <dt><code>-i, --invert</code></dt>

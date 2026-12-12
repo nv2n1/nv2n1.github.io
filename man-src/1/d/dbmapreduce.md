@@ -58,7 +58,7 @@ dbmapreduce[-dMS][-k KeyField][-f CodeFile][-C Filtercode][--][ReduceCommand[Red
 <dd> Allow up to N reducers to run in parallel. Default is the number of CPUs in the machine.</dd>
 <dt><code>-C FILTER-CODE</code> or <code>--filter-code=FILTER-CODE</code></dt>
 <dd> Provide FILTER-CODE, Perl code that generates and returns a Fsdb::Filter object that implements the reduce function. The provided code should be an anonymous sub that creates a Fsdb Filter that implements the reduce object. </dd>
-<p> The reduce object will then be called with &#8211;input and &#8211;output parameters that hook it into a the reduce with queues. </p>
+<p> The reduce object will then be called with --input and --output parameters that hook it into a the reduce with queues. </p>
 <p> One sample fragment that works is just: </p>
 <pre>
     dbcolstats(qw(--nolog duration))
@@ -75,7 +75,7 @@ dbmapreduce[-dMS][-k KeyField][-f CodeFile][-C Filtercode][--][ReduceCommand[Red
 </pre>
 <p> except that with <tt>&quot;-C&quot;</tt> there is no forking and so things run faster. </p>
 <p> If <tt>&quot;dbmapreduce&quot;</tt> is invoked from within Perl, then one can use a code SUB as well:<br/>
-&nbsp;dbmapreduce(-k&nbsp;=&gt;&nbsp;&#8216;experiment&#8217;,&nbsp; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-C =&gt; sub { dbcolstats(qw(&#8211;nolong duration)) });</p>
+&nbsp;dbmapreduce(-k&nbsp;=&gt;&nbsp;&#8216;experiment&#8217;,&nbsp; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-C =&gt; sub { dbcolstats(qw(--nolong duration)) });</p>
 <p> The reduce object must consume <i>all</i> input as a Fsdb stream, and close the output Fsdb stream. (If this assumption is not met the map/reduce will be aborted.) </p>
 <p> For non-map-reduce-aware filters, when the filter-generator code runs, <tt>$_[0]</tt> will be the current key.</p>
 <dt><code>-f CODE-FILE</code> or <code>--code-file=CODE-FILE</code></dt>

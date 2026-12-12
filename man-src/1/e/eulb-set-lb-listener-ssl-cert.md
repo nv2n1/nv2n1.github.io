@@ -12,8 +12,8 @@ description: "eulb-set-lb-listener-ssl-cert – Change the certificate that term
 <h2>SYNOPSIS</h2>
 <p> eulb-set-lb-listener-ssl-cert <code>-l</code> PORT <code>-c</code> ARN [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID]</dt>
-<dd> [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ELB</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID]</dt>
+<dd> [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ELB</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Change the certificate that terminates a load balancer&#8217;slistener&#8217;s SSL connections</p>
 <h3>positional arguments:</h3>

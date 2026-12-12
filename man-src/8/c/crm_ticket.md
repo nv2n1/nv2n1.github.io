@@ -71,42 +71,42 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <h2>Examples</h2>
 <p>Display the info of tickets:</p>
 <dl>
-<dd># crm_ticket &#8211;info</dd></dl>
+<dd># crm_ticket --info</dd></dl>
 <p> Display the detailed info of tickets:</p>
 <dl>
-<dd># crm_ticket &#8211;details</dd></dl>
+<dd># crm_ticket --details</dd></dl>
 <p> Display the XML of &#8216;ticketA&#8217;:</p>
 <dl>
-<dd># crm_ticket &#8211;ticket ticketA &#8211;query-xml</dd></dl>
+<dd># crm_ticket --ticket ticketA --query-xml</dd></dl>
 <p> Display the rsc_ticket constraints that apply to &#8216;ticketA&#8217;:</p>
 <dl>
-<dd># crm_ticket &#8211;ticket ticketA &#8211;constraints</dd></dl>
+<dd># crm_ticket --ticket ticketA --constraints</dd></dl>
 <p> Grant &#8216;ticketA&#8217; to this cluster site:</p>
 <dl>
-<dd># crm_ticket &#8211;ticket ticketA &#8211;grant</dd></dl>
+<dd># crm_ticket --ticket ticketA --grant</dd></dl>
 <p> Revoke &#8216;ticketA&#8217; from this cluster site:</p>
 <dl>
-<dd># crm_ticket &#8211;ticket ticketA &#8211;revoke</dd></dl>
+<dd># crm_ticket --ticket ticketA --revoke</dd></dl>
 <p> Make &#8216;ticketA&#8217; standby: </p>
 <p> The cluster site will treat a granted &#8216;ticketA&#8217; as &#8216;standby&#8217;. The dependent resources will be stopped or demoted gracefully without triggering loss-policies</p>
 <dl>
-<dd># crm_ticket &#8211;ticket ticketA &#8211;standby</dd></dl>
+<dd># crm_ticket --ticket ticketA --standby</dd></dl>
 <p> Activate &#8216;ticketA&#8217; from being standby:</p>
 <dl>
-<dd># crm_ticket &#8211;ticket ticketA &#8211;activate</dd></dl>
+<dd># crm_ticket --ticket ticketA --activate</dd></dl>
 <p> Get the value of the &#8216;granted&#8217; attribute for &#8216;ticketA&#8217;:</p>
 <dl>
-<dd># crm_ticket &#8211;ticket ticketA &#8211;get-attr granted</dd></dl>
+<dd># crm_ticket --ticket ticketA --get-attr granted</dd></dl>
 <p> Set the value of the &#8216;standby&#8217; attribute for &#8216;ticketA&#8217;:</p>
 <dl>
-<dd># crm_ticket &#8211;ticket ticketA &#8211;set-attr standby &#8211;attr-value true</dd></dl>
+<dd># crm_ticket --ticket ticketA --set-attr standby --attr-value true</dd></dl>
 <p> Delete the &#8216;granted&#8217; attribute for &#8216;ticketA&#8217;:</p>
 <dl>
-<dd># crm_ticket &#8211;ticket ticketA &#8211;delete-attr granted</dd></dl>
+<dd># crm_ticket --ticket ticketA --delete-attr granted</dd></dl>
 <p> Erase the operation history of &#8216;ticketA&#8217; at this cluster site: </p>
 <p> The cluster site will &#8216;forget&#8217; the existing ticket state.</p>
 <dl>
-<dd># crm_ticket &#8211;ticket ticketA &#8211;cleanup</dd></dl>
+<dd># crm_ticket --ticket ticketA --cleanup</dd></dl>
 <h2>Author</h2>
 <p>Written by Andrew Beekhof</p>
 <h2>Reporting Bugs</h2>

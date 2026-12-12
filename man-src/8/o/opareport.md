@@ -17,7 +17,7 @@ description: "opareport"
  [-F <i>point</i>] [-S <i>point</i>] [-D <i>point</i>] [-Q]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-v/&#8211;verbose</dt>
 <dd>Returns verbose output. </dd>

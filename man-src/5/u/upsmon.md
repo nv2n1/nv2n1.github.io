@@ -58,7 +58,7 @@ description: "upsmon.conf – Configuration for Network UPS Tools upsmon"
 <p> Note that this is only called for NOTIFY events that have EXEC set with NOTIFYFLAG. See NOTIFYFLAG below for more details. </p>
 <p> Making this some sort of shell script might not be a bad idea. For more information and ideas, see pager.txt in the docs directory. </p>
 <p> Remember, this also needs to be one element in the configuration file, so if your command has spaces, then wrap it in quotes. </p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NOTIFYCMD &quot;/path/to/script &#8211;foo &#8211;bar&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NOTIFYCMD &quot;/path/to/script --foo --bar&quot;</p>
 <p> This script is run in the background &#8211; that is, upsmon forks before it calls out to start it. This means that your NOTIFYCMD may have multiple instances running simultaneously if a lot of stuff happens all at once. Keep this in mind when designing complicated notifiers. </p>
 <dt>NOTIFYMSG <i>type</i> <i>message</i></dt>
 <dd>upsmon comes with a set of stock messages for various events. You can change them if you like. </dd>

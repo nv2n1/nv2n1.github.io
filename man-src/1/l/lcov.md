@@ -87,7 +87,7 @@ description: "lcov – a graphical GCOV front-end"
 <dd> Add contents of <i>tracefile</i>. </dd>
 <p> Specify several tracefiles using the -a switch to combine the coverage data contained in these files by adding up execution counts for matching test and filename combinations. </p>
 <p> The result of the add operation will be written to stdout or the tracefile specified with -o. </p>
-<p> Only one of -z, -c, -a, -e, -r, -l, &#8211;diff or &#8211;summary may be specified at a time. </p>
+<p> Only one of -z, -c, -a, -e, -r, -l, --diff or --summary may be specified at a time. </p>
 </dl>
 <p> <code>-b</code> <i>directory</i><br/>
  <code>--base-directory</code> <i>directory</i> </p>
@@ -103,20 +103,20 @@ description: "lcov – a graphical GCOV front-end"
  <code>--capture</code> </p>
 <dl>
 <dd> Capture coverage data. </dd>
-<p> By default captures the current kernel execution counts and writes the resulting coverage data to the standard output. Use the &#8211;directory option to capture counts for a user space program. </p>
+<p> By default captures the current kernel execution counts and writes the resulting coverage data to the standard output. Use the --directory option to capture counts for a user space program. </p>
 <p> The result of the capture operation will be written to stdout or the tracefile specified with -o. </p>
-<p> Only one of -z, -c, -a, -e, -r, -l, &#8211;diff or &#8211;summary may be specified at a time.</dl>
+<p> Only one of -z, -c, -a, -e, -r, -l, --diff or --summary may be specified at a time.</dl>
 <p> <code>--checksum</code><br/>
  <code>--no-checksum</code> </p>
 <dl>
 <dd> Specify whether to generate checksum data when writing tracefiles. </dd>
-<p> Use &#8211;checksum to enable checksum generation or &#8211;no-checksum to disable it. Checksum generation is <code>disabled</code> by default. </p>
+<p> Use --checksum to enable checksum generation or --no-checksum to disable it. Checksum generation is <code>disabled</code> by default. </p>
 <p> When checksum generation is enabled, a checksum will be generated for each source code line and stored along with the coverage data. This checksum will be used to prevent attempts to combine coverage data from different source code versions. </p>
 <p> If you don&#8217;t work with different source code versions, disable this option to speed up coverage data processing and to reduce the size of tracefiles.</dl>
 <p> <code>--compat</code> <i>mode</i>=<i>value</i>[,<i>mode</i>=<i>value</i>,&#8230;] </p>
 <dl>
 <dd> Set compatibility mode. </dd>
-<p> Use &#8211;compat to specify that lcov should enable one or more compatibility modes when capturing coverage data. You can provide a comma-separated list of mode=value pairs to specify the values for multiple modes. </p>
+<p> Use --compat to specify that lcov should enable one or more compatibility modes when capturing coverage data. You can provide a comma-separated list of mode=value pairs to specify the values for multiple modes. </p>
 <p> Valid <i>values</i> are: </p>
 <p> <code>on</code></p>
 <dl>
@@ -131,7 +131,7 @@ description: "lcov – a graphical GCOV front-end"
 <p> Valid <i>modes</i> are: </p>
 <p> <code>libtool</code></p>
 <dl>
-<dd> Enable this mode if you are capturing coverage data for a project that was built using the libtool mechanism. See also &#8211;compat-libtool. </dd>
+<dd> Enable this mode if you are capturing coverage data for a project that was built using the libtool mechanism. See also --compat-libtool. </dd>
 <p> The default value for this setting is &#8216;on&#8217;. </p>
 </dl>
 <p> <code>hammer</code></p>
@@ -148,7 +148,7 @@ description: "lcov – a graphical GCOV front-end"
  <code>--no-compat-libtool</code> </p>
 <dl>
 <dd> Specify whether to enable libtool compatibility mode. </dd>
-<p> Use &#8211;compat-libtool to enable libtool compatibility mode or &#8211;no-compat-libtool to disable it. The libtool compatibility mode is <code>enabled</code> by default. </p>
+<p> Use --compat-libtool to enable libtool compatibility mode or --no-compat-libtool to disable it. The libtool compatibility mode is <code>enabled</code> by default. </p>
 <p> When libtool compatibility mode is enabled, lcov will assume that the source code relating to a .da file located in a directory named &quot;.libs&quot; can be found in its parent directory. </p>
 <p> If you have directories named &quot;.libs&quot; in your build environment but don&#8217;t use libtool, disable this option to prevent problems when capturing coverage data.</dl>
 <p> <code>--config-file</code> <i>config-file</i> </p>
@@ -159,14 +159,14 @@ description: "lcov – a graphical GCOV front-end"
 <p> <code>--convert-filenames</code> </p>
 <dl>
 <dd> Convert filenames when applying diff. </dd>
-<p> Use this option together with &#8211;diff to rename the file names of processed data sets according to the data provided by the diff.</dl>
+<p> Use this option together with --diff to rename the file names of processed data sets according to the data provided by the diff.</dl>
 <p> <code>--diff</code> <i>tracefile</i> <i>difffile</i> </p>
 <dl>
 <dd> Convert coverage data in <i>tracefile</i> using source code diff file <i>difffile</i>. </dd>
 <p> Use this option if you want to merge coverage data from different source code levels of a program, e.g. when you have data taken from an older version and want to combine it with data from a more current version. <code>lcov</code> will try to map source code lines between those versions and adjust the coverage data respectively. <i>difffile</i> needs to be in unified format, i.e. it has to be created using the &quot;-u&quot; option of the <code>diff</code> tool. </p>
 <p> Note that lines which are not present in the old version will not be counted as instrumented, therefore tracefiles resulting from this operation should not be interpreted individually but together with other tracefiles taken from the newer version. Also keep in mind that converted coverage data should only be used for overview purposes as the process itself introduces a loss of accuracy. </p>
 <p> The result of the diff operation will be written to stdout or the tracefile specified with -o. </p>
-<p> Only one of -z, -c, -a, -e, -r, -l, &#8211;diff or &#8211;summary may be specified at a time.</dl>
+<p> Only one of -z, -c, -a, -e, -r, -l, --diff or --summary may be specified at a time.</dl>
 <p> <code>-d</code> <i>directory</i><br/>
  <code>--directory</code> <i>directory</i> </p>
 <dl>
@@ -177,7 +177,7 @@ description: "lcov – a graphical GCOV front-end"
  <code>--no-external</code> </p>
 <dl>
 <dd> Specify whether to capture coverage data for external source files. </dd>
-<p> External source files are files which are not located in one of the directories specified by &#8211;directory or &#8211;base-directory. Use &#8211;external to include external source files while capturing coverage data or &#8211;no-external to ignore this data. </p>
+<p> External source files are files which are not located in one of the directories specified by --directory or --base-directory. Use --external to include external source files while capturing coverage data or --no-external to ignore this data. </p>
 <p> Data for external source files is <code>included</code> by default.</dl>
 <p> <code>-e</code> <i>tracefile</i> <i>pattern</i><br/>
  <code>--extract</code> <i>tracefile</i> <i>pattern</i> </p>
@@ -185,7 +185,7 @@ description: "lcov – a graphical GCOV front-end"
 <dd> Extract data from <i>tracefile</i>. </dd>
 <p> Use this switch if you want to extract coverage data for only a particular set of files from a tracefile. Additional command line parameters will be interpreted as shell wildcard patterns (note that they may need to be escaped accordingly to prevent the shell from expanding them first). Every file entry in <i>tracefile</i> which matches at least one of those patterns will be extracted. </p>
 <p> The result of the extract operation will be written to stdout or the tracefile specified with -o. </p>
-<p> Only one of -z, -c, -a, -e, -r, -l, &#8211;diff or &#8211;summary may be specified at a time.</dl>
+<p> Only one of -z, -c, -a, -e, -r, -l, --diff or --summary may be specified at a time.</dl>
 <p> <code>-f</code><br/>
  <code>--follow</code> </p>
 <dl>
@@ -193,7 +193,7 @@ description: "lcov – a graphical GCOV front-end"
 <p> <code>--from-package</code> <i>package</i> </p>
 <dl>
 <dd> Use .da files in <i>package</i> instead of kernel or directory. </dd>
-<p> Use this option if you have separate machines for build and test and want to perform the .info file creation on the build machine. See &#8211;to-package for more information.</dl>
+<p> Use this option if you have separate machines for build and test and want to perform the .info file creation on the build machine. See --to-package for more information.</dl>
 <p> <code>--gcov-tool</code> <i>tool</i> </p>
 <dl>
 <dd> Specify the location of the gcov tool.</dd></dl>
@@ -241,12 +241,12 @@ description: "lcov – a graphical GCOV front-end"
  <code>--list</code> <i>tracefile</i> </p>
 <dl>
 <dd> List the contents of the <i>tracefile</i>. </dd>
-<p> Only one of -z, -c, -a, -e, -r, -l, &#8211;diff or &#8211;summary may be specified at a time.</dl>
+<p> Only one of -z, -c, -a, -e, -r, -l, --diff or --summary may be specified at a time.</dl>
 <p> <code>--list-full-path</code><br/>
  <code>--no-list-full-path</code> </p>
 <dl>
 <dd> Specify whether to show full paths during list operation. </dd>
-<p> Use &#8211;list-full-path to show full paths during list operation or &#8211;no-list-full-path to show shortened paths. Paths are <code>shortened</code> by default.</dl>
+<p> Use --list-full-path to show full paths during list operation or --no-list-full-path to show shortened paths. Paths are <code>shortened</code> by default.</dl>
 <p> <code>--no-markers</code> </p>
 <dl>
 <dd> Use this option if you want to get coverage data without regard to exclusion markers in the source code file. See <code>geninfo </code>(1) for details on exclusion markers.</dd></dl>
@@ -262,7 +262,7 @@ description: "lcov – a graphical GCOV front-end"
 <p> <code>--path</code> <i>path</i> </p>
 <dl>
 <dd> Strip path from filenames when applying diff. </dd>
-<p> Use this option together with &#8211;diff to tell lcov to disregard the specified initial path component when matching between tracefile and diff filenames.</dl>
+<p> Use this option together with --diff to tell lcov to disregard the specified initial path component when matching between tracefile and diff filenames.</dl>
 <p> <code>-q</code><br/>
  <code>--quiet</code> </p>
 <dl>
@@ -278,16 +278,16 @@ description: "lcov – a graphical GCOV front-end"
 <dd> Remove data from <i>tracefile</i>. </dd>
 <p> Use this switch if you want to remove coverage data for a particular set of files from a tracefile. Additional command line parameters will be interpreted as shell wildcard patterns (note that they may need to be escaped accordingly to prevent the shell from expanding them first). Every file entry in <i>tracefile</i> which matches at least one of those patterns will be removed. </p>
 <p> The result of the remove operation will be written to stdout or the tracefile specified with -o. </p>
-<p> Only one of -z, -c, -a, -e, -r, -l, &#8211;diff or &#8211;summary may be specified at a time.</dl>
+<p> Only one of -z, -c, -a, -e, -r, -l, --diff or --summary may be specified at a time.</dl>
 <p> <code>--strip</code> <i>depth</i> </p>
 <dl>
 <dd> Strip path components when applying diff. </dd>
-<p> Use this option together with &#8211;diff to tell lcov to disregard the specified number of initial directories when matching tracefile and diff filenames.</dl>
+<p> Use this option together with --diff to tell lcov to disregard the specified number of initial directories when matching tracefile and diff filenames.</dl>
 <p> <code>--summary</code> <i>tracefile</i> </p>
 <dl>
 <dd> Show summary coverage information for the specified tracefile. </dd>
 <p> Note that you may specify this option more than once. </p>
-<p> Only one of -z, -c, -a, -e, -r, -l, &#8211;diff or &#8211;summary may be specified at a time.</dl>
+<p> Only one of -z, -c, -a, -e, -r, -l, --diff or --summary may be specified at a time.</dl>
 <p> <code>-t</code> <i>testname</i><br/>
  <code>--test-name</code> <i>testname</i> </p>
 <dl>
@@ -302,13 +302,13 @@ description: "lcov – a graphical GCOV front-end"
 <dl>
 <dd>
  &#8211; run the test<br/>
- &#8211; run lcov -c [-d directory] &#8211;to-package <i>file</i><br/>
+ &#8211; run lcov -c [-d directory] --to-package <i>file</i><br/>
  &#8211; copy <i>file</i> to the build machine</dd></dl>
 <p> On the build machine:</p>
 <dl>
 <dd>
- &#8211; run lcov -c &#8211;from-package <i>file</i> [-o and other options]</dd></dl>
-<p> This works for both kernel and user space coverage data. Note that you might have to specify the path to the build directory using -b with either &#8211;to-package or &#8211;from-package. Note also that the package data must be converted to a .info file before recompiling the program or it will become invalid.</dl>
+ &#8211; run lcov -c --from-package <i>file</i> [-o and other options]</dd></dl>
+<p> This works for both kernel and user space coverage data. Note that you might have to specify the path to the build directory using -b with either --to-package or --from-package. Note also that the package data must be converted to a .info file before recompiling the program or it will become invalid.</dl>
 <p> <code>-v</code><br/>
  <code>--version</code> </p>
 <dl>
@@ -317,8 +317,8 @@ description: "lcov – a graphical GCOV front-end"
  <code>--zerocounters</code> </p>
 <dl>
 <dd> Reset all execution counts to zero. </dd>
-<p> By default tries to reset kernel execution counts. Use the &#8211;directory option to reset all counters of a user space program. </p>
-<p> Only one of -z, -c, -a, -e, -r, -l, &#8211;diff or &#8211;summary may be specified at a time.</dl>
+<p> By default tries to reset kernel execution counts. Use the --directory option to reset all counters of a user space program. </p>
+<p> Only one of -z, -c, -a, -e, -r, -l, --diff or --summary may be specified at a time.</dl>
 <h2>FILES</h2>
 <p> <i>/etc/lcovrc</i></p>
 <dl>

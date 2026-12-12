@@ -25,7 +25,7 @@ description: "links – lynx-like alternative character mode WWW browser"
 <dt><code>-lookup </code><i>&lt;hostname&gt;</i></dt>
 <dd> Does name lookup, like command &quot;host&quot;. </dd>
 <dt><code>-g</code></dt>
-<dd> Run Links in graphics mode. If not given, Links will run in text mode. Running in graphics mode means that Links will probe all compiled-in graphics devices and run on the first found. If none found, links will not run in graphics mode. This option works only if &#8211;enable-graphics was given to ./configure. </dd>
+<dd> Run Links in graphics mode. If not given, Links will run in text mode. Running in graphics mode means that Links will probe all compiled-in graphics devices and run on the first found. If none found, links will not run in graphics mode. This option works only if --enable-graphics was given to ./configure. </dd>
 <dt><code>-no-g</code></dt>
 <dd> Run in text mode (overrides previous -g). </dd>
 <dt><code>-driver </code><i>&lt;driver name&gt;</i></dt>

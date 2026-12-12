@@ -48,7 +48,7 @@ virt - cat[--options] - d domname file[file...] virt - cat[--options] - a disk.i
 <dt><code>-a</code> file</dt>
 <dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
+<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option.</p>
 <dt><code>-a </code><code>URI</code></dt>
 <dt><code>--add </code><code>URI</code></dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
@@ -63,7 +63,7 @@ virt - cat[--options] - d domname file[file...] virt - cat[--options] - a disk.i
 <dd> When prompting for keys and passphrases, virt-cat normally turns echoing off so you cannot see what you are typing. If you are not worried about Tempest attacks and there is no one else in the room you can specify this flag to see what you are typing.</dd>
 <dt><code>--format=raw|qcow2|..</code></dt>
 <dt><code>--format</code></dt>
-<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
+<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
  virt-cat --format=raw -a disk.img file
@@ -82,7 +82,7 @@ virt - cat[--options] - d domname file[file...] virt - cat[--options] - a disk.i
 <p> If the mountpoint is omitted, it defaults to <i>/</i>. </p>
 <p> Specifying any mountpoint disables the inspection of the guest and the mount of its root and all of its mountpoints, so make sure to mount all the mountpoints needed to work with the filenames given as arguments. </p>
 <p> If you don&#8217;t know what filesystems a disk image contains, you can either run guestfish without this option, then list the partitions, filesystems and LVs available (see &#8220;list-partitions&#8221;, &#8220;list-filesystems&#8221; and &#8220;lvs&#8221; commands), or you can use the <i><a href="/docs/linux/man/1-virt-filesystems/">virt-filesystems</a></i>(1) program. </p>
-<p> The third (and rarely used) part of the mount parameter is the list of mount options used to mount the underlying filesystem. If this is not given, then the mount options are either the empty string or <tt>&quot;ro&quot;</tt> (the latter if the <i>&#8211;ro</i> flag is used). By specifying the mount options, you override this default choice. Probably the only time you would use this is to enable ACLs and/or extended attributes if the filesystem can support them: </p>
+<p> The third (and rarely used) part of the mount parameter is the list of mount options used to mount the underlying filesystem. If this is not given, then the mount options are either the empty string or <tt>&quot;ro&quot;</tt> (the latter if the <i>--ro</i> flag is used). By specifying the mount options, you override this default choice. Probably the only time you would use this is to enable ACLs and/or extended attributes if the filesystem can support them: </p>
 <pre>
  -m /dev/sda1:/:acl,user_xattr
 </pre>

@@ -99,7 +99,7 @@ description: "ufw-framework – using the ufw framework"
 <dt>Add to the end of /etc/ufw/before.rules, after the *filter section:</dt>
 <dd>&nbsp;*nat<br/>
 &nbsp;:PREROUTING ACCEPT&nbsp;[0:0]<br/>
-&nbsp;-A PREROUTING -p tcp -i eth0 &#8211;dport 80 -j DNAT&nbsp;\<br/>
+&nbsp;-A PREROUTING -p tcp -i eth0 --dport 80 -j DNAT&nbsp;\<br/>
 &nbsp;&nbsp;&nbsp;&#8211;to-destination 10.0.0.2:80<br/>
 &nbsp;COMMIT</dd>
 <dt>Add the <code>ufw route</code> rule to allow the traffic:</dt>
@@ -120,7 +120,7 @@ description: "ufw-framework – using the ufw framework"
 <dd>&nbsp;*nat<br/>
 &nbsp;:PREROUTING ACCEPT&nbsp;[0:0]<br/>
 &nbsp;:POSTROUTING ACCEPT&nbsp;[0:0]<br/>
-&nbsp;-A PREROUTING -p tcp -i eth0 &#8211;dport 80 -j DNAT&nbsp;\<br/>
+&nbsp;-A PREROUTING -p tcp -i eth0 --dport 80 -j DNAT&nbsp;\<br/>
 &nbsp;&nbsp;&nbsp;&#8211;to-destination 10.0.0.2:80<br/>
 &nbsp;-A POSTROUTING -s 10.0.0.0/8 -o eth0 -j MASQUERADE<br/>
 &nbsp;COMMIT</dd>
@@ -156,7 +156,7 @@ description: "ufw-framework – using the ufw framework"
 net.bridge.bridge-nf-call-iptables = 0
 net.bridge.bridge-nf-call-arptables = 0</code></pre>
 <p> Note that the bridge module must be loaded in to the kernel before these values are set. One way to ensure this works properly with ufw is to add &#8216;bridge&#8217; to IPT_MODULES in /etc/default/ufw, and then add the above rules to /etc/ufw/sysctl.conf. Alternatively to disabling netfilter on the bridge, you can configure iptables to allow all traffic to be forwarded across the bridge. Eg, add to /etc/ufw/before.rules within the *filter section:<br/>
-&nbsp;&nbsp;-I FORWARD -m physdev &#8211;physdev-is-bridged -j ACCEPT </p>
+&nbsp;&nbsp;-I FORWARD -m physdev --physdev-is-bridged -j ACCEPT </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-ufw/">ufw</a></code>(8), <code><a href="/docs/linux/man/8-iptables/">iptables</a></code>(8), <code><a href="/docs/linux/man/8-ip6tables/">ip6tables</a></code>(8), <code><a href="/docs/linux/man/8-iptables-restore/">iptables-restore</a></code>(8), <code><a href="/docs/linux/man/8-ip6tables-restore/">ip6tables-restore</a></code>(8), <code><a href="/docs/linux/man/8-sysctl/">sysctl</a></code>(8), <code><a href="/docs/linux/man/5-sysctl-conf/">sysctl.conf</a></code>(5) </p>
 <h2>Author</h2>

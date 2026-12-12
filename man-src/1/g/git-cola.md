@@ -15,17 +15,17 @@ description: "git-cola – A highly caffeinated Git GUI"
 <p> <i>git-cola</i> is a powerful Git GUI written in Python. It has many unique features that make Gitcqs advanced features simple and accessible. </p>
 <p> See below for a full list of options and usage information.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;repo=&lt;path&gt;</p>
+<p> --repo=&lt;path&gt;</p>
 <dl>
 <dd> Run <i>git-cola</i> on the git repository in &lt;path&gt;.</dd></dl>
-<p> &#8211;style=&lt;style&gt;</p>
+<p> --style=&lt;style&gt;</p>
 <dl>
 <dd> Launch <i>git-cola</i> with a different stylesheet.</dd></dl>
-<p> &#8211;classic</p>
+<p> --classic</p>
 <dl>
 <dd> Launch the standalone <i>cola classic</i> tool.</dd></dl>
 <h2>GUI STYLES</h2>
-<p> <i>git-cola</i> ships with an alternate &quot;dark&quot; stylesheet. Specify &#8211;style=dark or provide an external stylesheet with &#8211;style=PATH.</p>
+<p> <i>git-cola</i> ships with an alternate &quot;dark&quot; stylesheet. Specify --style=dark or provide an external stylesheet with --style=PATH.</p>
 <h2>CONFIG VARIABLES</h2>
 <p> cola.savewindowsettings</p>
 <dl>
@@ -74,8 +74,8 @@ git clone <a href="git://github.com/davvid/git-cola.git">git://github.com/davvid
 </pre>
 </dd></dl>
 <h2>STYLESHEETS</h2>
-<p> git-cola ships with an alternative stylesheet called <i>dark</i>. You can use this stylesheet by running git cola &#8211;style=dark. </p>
-<p> You can also skin git-cola by providing your own Qt stylesheet. E.g. git cola &#8211;style=/path/to/style.qss. </p>
+<p> git-cola ships with an alternative stylesheet called <i>dark</i>. You can use this stylesheet by running git cola --style=dark. </p>
+<p> You can also skin git-cola by providing your own Qt stylesheet. E.g. git cola --style=/path/to/style.qss. </p>
 <p> Built-in styles can be found in /usr/share/git-cola/styles.</p>
 <h2>LINKS</h2>
 <p> <i>git-cola</i> homepage</p>

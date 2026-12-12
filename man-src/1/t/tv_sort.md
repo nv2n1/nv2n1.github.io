@@ -10,7 +10,7 @@ description: "tv_sort – Sort XMLTV listings files by date, and add stop times.
 
 <p> tv_sort &#8211; Sort XMLTV listings files by date, and add stop times. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_sort [&#8211;help] [&#8211;by-channel] [&#8211;output FILE] [FILE&#8230;]</p>
+<p> tv_sort [--help] [--by-channel] [--output FILE] [FILE&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Read XMLTV data and write out the same data sorted in date order. Where stop times of programmes are missing, guess them from the start time of the next programme on the same channel. For the last programme of a channel, no stop time can be added. </p>
 <p> Tv_sort also performs some sanity checks such as making sure no two programmes on the same channel overlap. </p>
@@ -26,7 +26,7 @@ description: "tv_sort – Sort XMLTV listings files by date, and add stop times.
 <p> At a typical Unix shell or Windows command prompt:</p>
 <dl>
 <dt>tv_sort &lt;in.xml &gt;out.xml</dt>
-<dt>tv_sort in.xml &#8211;output out.xml</dt>
+<dt>tv_sort in.xml --output out.xml</dt>
 </dl>
 <p> These are different ways of saying the same thing.</p>
 <h2>AUTHOR</h2>

@@ -58,13 +58,13 @@ a dot signals an idle CPU.
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> -i, &#8211;input=&lt;file&gt;</p>
+<p> -i, --input=&lt;file&gt;</p>
 <dl>
 <dd> Input file name. (default: perf.data unless stdin is a fifo)</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be more verbose. (show symbol address, etc)</dd></dl>
-<p> -D, &#8211;dump-raw-trace=</p>
+<p> -D, --dump-raw-trace=</p>
 <dl>
 <dd> Display verbose dump of the sched data.</dd></dl>
 <h2>SEE ALSO</h2>

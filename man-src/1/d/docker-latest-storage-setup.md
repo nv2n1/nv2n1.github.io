@@ -12,11 +12,11 @@ description: "docker-latest-storage-setup – Grows the root filesystem and sets
 <h2>SYNOPSIS</h2>
 <p> docker-latest-storage-setup [OPTIONS]</p>
 <h2>OPTIONS</h2>
-<p> &#8211;help<br/>
+<p> --help<br/>
 &nbsp;&nbsp;Print usage statement </p>
-<p> &#8211;reset<br/>
+<p> --reset<br/>
 &nbsp;&nbsp;Reset your docker-latest storage to init state. Reset does not try to remove volume groups or try to remove any of the disks added previously.<br/>
-&nbsp;&nbsp; Note: The &#8211;reset command is not sufficient to cleanup your docker-latest environment. This option is used by other tools. (atomic storage reset) </p>
+&nbsp;&nbsp; Note: The --reset command is not sufficient to cleanup your docker-latest environment. This option is used by other tools. (atomic storage reset) </p>
 <h2>EXAMPLES</h2>
 <p> Run docker-latest-storage-setup after setting up your configuration in /etc/sysconfig/docker-latest-storage-setup. One can look at /usr/lib/docker-latest-storage-setup/docker-latest-storage-setup for various options and their default settings. Anything user wants to change, should be changed in /etc/sysconfig/docker-latest-storage-setup. This is the file which will override any settings specified in /usr/lib/docker-latest-storage-setup/docker-latest-storage-setup. </p>
 <p> lvm2 version should be same or higher than lvm2-2.02.112 for lvm thin pool functionality to work properly. </p>
@@ -62,7 +62,7 @@ that when threshold is hit, pool will be grown by 20%&nbsp;of existing<br/>
 pool size. </p>
 <p> CHUNK_SIZE:<br/>
 Controls the chunk size/block size of thin pool. Value of CHUNK_SIZE<br/>
-be suitable to be passed to &#8211;chunk-size option of lvconvert. </p>
+be suitable to be passed to --chunk-size option of lvconvert. </p>
 <p> DEVICE_WAIT_TIMEOUT:<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Specifies a device wait timeout value in seconds. In<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;certain cases required devices might not be immediately<br/>

@@ -223,7 +223,7 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;colo&quot;</dt>
 <dd>guest is paused to save/restore VM state under colo checkpoint, VM can not get into this state unless colo capability is enabled for migration. (since 2.8)</dd>
 <dt>&quot;preconfig&quot;</dt>
-<dd>QEMU is paused before board specific init callback is executed. The state is reachable only if the &#8211;preconfig CLI option is used. (Since 3.0)</dd></dl>
+<dd>QEMU is paused before board specific init callback is executed. The state is reachable only if the --preconfig CLI option is used. (Since 3.0)</dd></dl>
 <p> <code>ShutdownCause</code> (Enum) An enumeration of reasons for a Shutdown. <code>Values:</code></p>
 <dl>
 <dt>&quot;none&quot;</dt>
@@ -245,7 +245,7 @@ description: "qemu-qmp-ref – QEMU QMP Reference Manual"
 <dt>&quot;guest-panic&quot;</dt>
 <dd>Guest panicked, and command line turns that into a shutdown</dd>
 <dt>&quot;subsystem-reset&quot;</dt>
-<dd>Partial guest reset that does not trigger QMP events and ignores &#8211;no-reboot. This is useful for sanitizing hypercalls on s390 that are used during kexec/kdump/boot</dd></dl>
+<dd>Partial guest reset that does not trigger QMP events and ignores --no-reboot. This is useful for sanitizing hypercalls on s390 that are used during kexec/kdump/boot</dd></dl>
 <p> <code>StatusInfo</code> (Object) Information about VCPU run state <code>Members:</code></p>
 <dl>
 <dt>&quot;running: boolean&quot;</dt>
@@ -6723,7 +6723,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
  &quot;path&quot;: &quot;/machine/peripheral/virtio-net-pci-0&quot; },
  &quot;timestamp&quot;: { &quot;seconds&quot;: 1265044230, &quot;microseconds&quot;: 450486 } }</pre>
 <h3>Machines</h3>
-<p><code>SysEmuTarget</code> (Enum) The comprehensive enumeration of QEMU system emulation (&#8220;softmmu&#8221;) targets. Run &#8220;./configure &#8211;help&#8221; in the project root directory, and look for the *-softmmu targets near the &#8220;&#8211;target-list&#8221; option. The individual target constants are not documented here, for the time being. <code>Values:</code></p>
+<p><code>SysEmuTarget</code> (Enum) The comprehensive enumeration of QEMU system emulation (&#8220;softmmu&#8221;) targets. Run &#8220;./configure --help&#8221; in the project root directory, and look for the *-softmmu targets near the &#8220;--target-list&#8221; option. The individual target constants are not documented here, for the time being. <code>Values:</code></p>
 <dl>
 <dt>&quot;aarch64&quot;</dt>
 <dd>Not documented</dd>
@@ -7679,7 +7679,7 @@ The members of &quot;ChardevCommon&quot; <code>Since:</code> 1.4 <code>ChardevUd
     &quot;return&quot;:<br/>
     {<br/>
     }<br/>
-} <code>x-exit-preconfig</code> (Command) Exit from &#8220;preconfig&#8221; state This command makes QEMU exit the preconfig state and proceed with VM initialization using configuration data provided on the command line and via the QMP monitor during the preconfig state. The command is only available during the preconfig state (i.e. when the &#8211;preconfig command line option was in use). Since 3.0 <code>Returns:</code> nothing <code>Example:</code> -&gt;{&quot;execute&quot; : &quot;x-exit-preconfig&quot;} &lt; &#8211;<br/>
+} <code>x-exit-preconfig</code> (Command) Exit from &#8220;preconfig&#8221; state This command makes QEMU exit the preconfig state and proceed with VM initialization using configuration data provided on the command line and via the QMP monitor during the preconfig state. The command is only available during the preconfig state (i.e. when the --preconfig command line option was in use). Since 3.0 <code>Returns:</code> nothing <code>Example:</code> -&gt;{&quot;execute&quot; : &quot;x-exit-preconfig&quot;} &lt; &#8211;<br/>
 {<br/>
     &quot;return&quot;:<br/>
     {<br/>

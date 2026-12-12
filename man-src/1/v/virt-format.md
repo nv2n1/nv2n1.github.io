@@ -29,12 +29,12 @@ virt - format[--options] - a disk.img[-a disk.img...]
 <p> <i>disk.qcow</i> or <i>/dev/VG/LV</i> must exist already. <code>Any data on these disks will be erased by these commands</code>. These commands will create a single empty partition covering the whole disk, with no filesystem inside it. </p>
 <p> Additional parameters can be used to control the creation of partitions, filesystems, etc. The most commonly used options are:</p>
 <dl>
-<dt><i>&#8211;filesystem=[ext3|ntfs|vfat|&#8230;]</i></dt>
+<dt><i>--filesystem=[ext3|ntfs|vfat|&#8230;]</i></dt>
 <dd> Create an empty filesystem (<tt>&quot;ext3&quot;</tt>, <tt>&quot;ntfs&quot;</tt> etc) inside the partition.</dd>
-<dt><i>&#8211;lvm[=/dev/VG/LV]</i></dt>
-<dd> Create a Linux LVM2 logical volume on the disk. When used with <i>&#8211;filesystem</i>, the filesystem is created inside the LV.</dd></dl>
+<dt><i>--lvm[=/dev/VG/LV]</i></dt>
+<dd> Create a Linux LVM2 logical volume on the disk. When used with <i>--filesystem</i>, the filesystem is created inside the LV.</dd></dl>
 <p> For more information about these and other options, see &#8220;OPTIONS&#8221; below. </p>
-<p> The format of the disk is normally auto-detected, but you can also force it by using the <i>&#8211;format</i> option (q.v.). In situations where you do not trust the existing content of the disk, then it is advisable to use this option to avoid possible exploits.</p>
+<p> The format of the disk is normally auto-detected, but you can also force it by using the <i>--format</i> option (q.v.). In situations where you do not trust the existing content of the disk, then it is advisable to use this option to avoid possible exploits.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--help</code></dt>
@@ -42,7 +42,7 @@ virt - format[--options] - a disk.img[-a disk.img...]
 <dt><code>-a</code> file</dt>
 <dt><code>--add</code> file</dt>
 <dd> Add <i>file</i>, a disk image, host partition, LV, external USB disk, etc. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option. </p>
+<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option. </p>
 <p> <code>Any existing data on the disk is erased.</code></p>
 <dt><code>-a </code><code>URI</code></dt>
 <dt><code>--add </code><code>URI</code></dt>
@@ -53,7 +53,7 @@ virt - format[--options] - a disk.img[-a disk.img...]
 <dd> Create no filesystem. This is the default.</dd>
 <dt><code>--format=raw|qcow2|..</code></dt>
 <dt><code>--format</code></dt>
-<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
+<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
  virt-format --format=raw -a disk.img

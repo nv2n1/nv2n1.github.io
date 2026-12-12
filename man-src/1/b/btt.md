@@ -11,35 +11,35 @@ description: "btt – analyse block i/o traces produces by blktrace"
 <p> btt &#8211; analyse block i/o traces produces by blktrace </p>
 <h2>SYNOPSIS</h2>
 <p> <code>btt </code><br/>
- [ -a | &#8211;seek-absolute ]<br/>
- [ -A | &#8211;all-data ]<br/>
- [ -B &lt;<i>output name</i>&gt; | &#8211;dump-blocknos=&lt;<i>output name</i>&gt; ]<br/>
- [ -d &lt;<i>seconds</i>&gt; | &#8211;range-delta=&lt;<i>seconds</i>&gt; ]<br/>
- [ -D &lt;<i>dev;&#8230;</i>&gt; | &#8211;devices=&lt;<i>dev;&#8230;</i>&gt; ]<br/>
- [ -e &lt;<i>exe,&#8230;</i>&gt; | &#8211;exes=&lt;<i>exe,&#8230;</i>&gt; ]<br/>
- [ -h | &#8211;help ]<br/>
- [ -i &lt;<i>input name</i>&gt; | &#8211;input-file=&lt;<i>input name</i>&gt; ]<br/>
- [ -I &lt;<i>output name</i>&gt; | &#8211;iostat=&lt;<i>output name</i>&gt; ]<br/>
- [ -l &lt;<i>output name</i>&gt; | &#8211;d2c-latencies=&lt;<i>output name</i>&gt; ]<br/>
- [ -L &lt;<i>freq</i>&gt; | &#8211;periodic-latencies=&lt;<i>freq</i>&gt; ]<br/>
- [ -m &lt;<i>output name</i>&gt; | &#8211;seeks-per-second=&lt;<i>output name</i>&gt; ]<br/>
- [ -M &lt;<i>dev map</i>&gt; | &#8211;dev-maps=&lt;<i>dev map</i>&gt;<br/>
- [ -o &lt;<i>output name</i>&gt; | &#8211;output-file=&lt;<i>output name</i>&gt; ]<br/>
- [ -p &lt;<i>output name</i>&gt; | &#8211;per-io-dump=&lt;<i>output name</i>&gt; ]<br/>
- [ -P &lt;<i>output name</i>&gt; | &#8211;per-io-trees=&lt;<i>output name</i>&gt; ]<br/>
- [ -q &lt;<i>output name</i>&gt; | &#8211;q2c-latencies=&lt;<i>output name</i>&gt; ]<br/>
- [ -Q &lt;<i>output name</i>&gt; | &#8211;active-queue-depth=&lt;<i>output name</i>&gt; ]<br/>
- [ -r | &#8211;no-remaps ]<br/>
- [ -s &lt;<i>output name</i>&gt; | &#8211;seeks=&lt;<i>output name</i>&gt; ]<br/>
- [ -S &lt;<i>interval</i>&gt; | &#8211;iostat-interval=&lt;<i>interval</i>&gt; ]<br/>
- [ -t &lt;<i>sec</i>&gt; | &#8211;time-start=&lt;<i>sec</i>&gt; ]<br/>
- [ -T &lt;<i>sec</i>&gt; | &#8211;time-end=&lt;<i>sec</i>&gt; ]<br/>
- [ -u &lt;<i>output name</i>&gt; | &#8211;unplug-hist=&lt;<i>output name</i>&gt; ]<br/>
- [ -v | &#8211;verbose ]<br/>
- [ -V | &#8211;version ]<br/>
- [ -X | &#8211;easy-parse-avgs ]<br/>
- [ -z &lt;<i>output name</i>&gt; | &#8211;q2d-latencies=&lt;<i>output name</i>&gt; ]<br/>
- [ -Z | &#8211;do-active ] </p>
+ [ -a | --seek-absolute ]<br/>
+ [ -A | --all-data ]<br/>
+ [ -B &lt;<i>output name</i>&gt; | --dump-blocknos=&lt;<i>output name</i>&gt; ]<br/>
+ [ -d &lt;<i>seconds</i>&gt; | --range-delta=&lt;<i>seconds</i>&gt; ]<br/>
+ [ -D &lt;<i>dev;&#8230;</i>&gt; | --devices=&lt;<i>dev;&#8230;</i>&gt; ]<br/>
+ [ -e &lt;<i>exe,&#8230;</i>&gt; | --exes=&lt;<i>exe,&#8230;</i>&gt; ]<br/>
+ [ -h | --help ]<br/>
+ [ -i &lt;<i>input name</i>&gt; | --input-file=&lt;<i>input name</i>&gt; ]<br/>
+ [ -I &lt;<i>output name</i>&gt; | --iostat=&lt;<i>output name</i>&gt; ]<br/>
+ [ -l &lt;<i>output name</i>&gt; | --d2c-latencies=&lt;<i>output name</i>&gt; ]<br/>
+ [ -L &lt;<i>freq</i>&gt; | --periodic-latencies=&lt;<i>freq</i>&gt; ]<br/>
+ [ -m &lt;<i>output name</i>&gt; | --seeks-per-second=&lt;<i>output name</i>&gt; ]<br/>
+ [ -M &lt;<i>dev map</i>&gt; | --dev-maps=&lt;<i>dev map</i>&gt;<br/>
+ [ -o &lt;<i>output name</i>&gt; | --output-file=&lt;<i>output name</i>&gt; ]<br/>
+ [ -p &lt;<i>output name</i>&gt; | --per-io-dump=&lt;<i>output name</i>&gt; ]<br/>
+ [ -P &lt;<i>output name</i>&gt; | --per-io-trees=&lt;<i>output name</i>&gt; ]<br/>
+ [ -q &lt;<i>output name</i>&gt; | --q2c-latencies=&lt;<i>output name</i>&gt; ]<br/>
+ [ -Q &lt;<i>output name</i>&gt; | --active-queue-depth=&lt;<i>output name</i>&gt; ]<br/>
+ [ -r | --no-remaps ]<br/>
+ [ -s &lt;<i>output name</i>&gt; | --seeks=&lt;<i>output name</i>&gt; ]<br/>
+ [ -S &lt;<i>interval</i>&gt; | --iostat-interval=&lt;<i>interval</i>&gt; ]<br/>
+ [ -t &lt;<i>sec</i>&gt; | --time-start=&lt;<i>sec</i>&gt; ]<br/>
+ [ -T &lt;<i>sec</i>&gt; | --time-end=&lt;<i>sec</i>&gt; ]<br/>
+ [ -u &lt;<i>output name</i>&gt; | --unplug-hist=&lt;<i>output name</i>&gt; ]<br/>
+ [ -v | --verbose ]<br/>
+ [ -V | --version ]<br/>
+ [ -X | --easy-parse-avgs ]<br/>
+ [ -z &lt;<i>output name</i>&gt; | --q2d-latencies=&lt;<i>output name</i>&gt; ]<br/>
+ [ -Z | --do-active ] </p>
 <h2>DESCRIPTION</h2>
 <p> btt is a post-processing tool for the block layer IO tracing tool called <a href="/docs/linux/man/8-blktrace/">blktrace</a>(8). As noted in its documentation, blktrace is a block layer IO tracing mechanism which provides detailed information about request queue operations up to user space. </p>
 <p> btt will take in binary dump data from blkparse, and analyse the events, producing a series of output from the analysis. It will also build .dat files containing &quot;range data&quot; &#8212; showing things like Q activity (periods of time while Q events are being produced), C activity (likewise for command completions), and etc. </p>

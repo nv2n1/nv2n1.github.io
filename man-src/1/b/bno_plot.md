@@ -10,9 +10,9 @@ description: "bno_plot – generate interactive 3D plot of IO blocks and sizes"
 
 <p> bno_plot &#8211; generate interactive 3D plot of IO blocks and sizes </p>
 <h2>SYNOPSIS</h2>
-<p> <code>bno_plot</code> [ -h | &#8211;help ] </p>
-<p>&nbsp;&nbsp;&nbsp;[&nbsp;-v | &#8211;verbose&nbsp;] </p>
-<p>&nbsp;&nbsp;&nbsp;[&nbsp;-K | &#8211;keys-below&nbsp;] </p>
+<p> <code>bno_plot</code> [ -h | --help ] </p>
+<p>&nbsp;&nbsp;&nbsp;[&nbsp;-v | --verbose&nbsp;] </p>
+<p>&nbsp;&nbsp;&nbsp;[&nbsp;-K | --keys-below&nbsp;] </p>
 <p>&nbsp;&nbsp;&nbsp;[&nbsp;&lt;file&#8230;&gt;&nbsp;] </p>
 <h2>DESCRIPTION</h2>
 <p> bno_plot is a visualization tool for the block layer IO tracing tool called <a href="/docs/linux/man/8-blktrace/">blktrace</a>(8). As noted in its documentation, blktrace is a block layer IO tracing mechanism which provides detailed information about request queue operations up to user space. </p>

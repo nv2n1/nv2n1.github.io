@@ -13,7 +13,7 @@ description: "opadisablehosts"
 <p>opadisablehosts [-h <i>hfi</i>] [-p <i>port</i>] <i>reason</i> host &#8230;</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-h/&#8211;hfi <i>hfi</i></dt>
 <dd>HFI to send through. The default is the first HFI. </dd>

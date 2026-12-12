@@ -67,7 +67,7 @@ description: "flatpak-build-finish – Finalize a build directory"
 <dd> Remove access to the specified subset of the filesystem from the application. This overrides to the Context section from the application metadata. FILESYSTEM can be one of: home, host, xdg-desktop, xdg-documents, xdg-download, xdg-music, xdg-pictures, xdg-public-share, xdg-templates, xdg-videos, an absolute path, or a homedir-relative path like ~/dir. This option can be used multiple times.</dd></dl>
 <p> <code>--add-policy=SUBSYSTEM.KEY=VALUE</code></p>
 <dl>
-<dd> Add generic policy option. For example, &quot;&#8211;add-policy=subsystem.key=v1 &#8211;add-policy=subsystem.key=v2&quot; would map to this metadata: </dd>
+<dd> Add generic policy option. For example, &quot;&#8211;add-policy=subsystem.key=v1 --add-policy=subsystem.key=v2&quot; would map to this metadata: </dd>
 <dl>
 <dd>
 <pre><code>

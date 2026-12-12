@@ -13,7 +13,7 @@ description: "trademgen_with_db –"
   Database-enabled C++ Simulated Travel Demand Generation Library
 </pre>
 <h2>SYNOPSIS</h2>
-<p> <code>trademgen_with_db</code> [&#8211;prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
+<p> <code>trademgen_with_db</code> [--prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>trademgen_with_db</i> is the database-enabled version of the <i>trademgen</i> executable, i.e., a small program showing how to use the TraDemGen library. </p>
 <p> <i>trademgen_with_db</i> accepts the following options: </p>
@@ -43,7 +43,7 @@ description: "trademgen_with_db –"
 <p>&nbsp;SQL database port&nbsp;(e.g., 3306). </p>
 <p> <code>-m</code>, <code>--dbname</code> &lt;database-name&gt; </p>
 <p>&nbsp;SQL database name&nbsp;(e.g., sim_dsim). </p>
-<p> See the output of the `trademgen_with_db &#8211;help&#8217; command for default options.</p>
+<p> See the output of the `trademgen_with_db --help&#8217; command for default options.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-trademgen/">trademgen</a>(1)</code>, <code><a href="/docs/linux/man/1-pytrademgen/">pytrademgen</a>(1)</code>, <code><a href="/docs/linux/man/1-trademgen-config/">trademgen-config</a></code>(1), <code><a href="/docs/linux/man/3-trademgen-library/">trademgen-library</a></code>(3)</p>
 <h2>SUPPORT</h2>

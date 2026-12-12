@@ -11,23 +11,23 @@ description: "regtree – Text-mode registry viewer"
 <p> regtree &#8211; Text-mode registry viewer </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>regtree</code> [&#8211;help] [&#8211;backend=BACKEND] [&#8211;fullpath] [&#8211;no-values] [&#8211;credentials=CREDENTIALS] [location]</dt></dl>
+<dt> <code>regtree</code> [--help] [--backend=BACKEND] [--fullpath] [--no-values] [--credentials=CREDENTIALS] [location]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>The regtree utility prints out all the contents of a Windows registry file. Subkeys are printed with one level more indentation than their parents.</dd>
 <h2>OPTIONS</h2>
-<p> &#8211;help</p>
+<p> --help</p>
 <dl>
 <dd> Show list of available options.</dd></dl>
-<p> &#8211;backend BACKEND</p>
+<p> --backend BACKEND</p>
 <dl>
 <dd> Name of backend to load. Possible values are: creg, regf, dir and rpc. The default is <i>dir</i>.</dd></dl>
-<p> &#8211;credentials=CREDENTIALS</p>
+<p> --credentials=CREDENTIALS</p>
 <dl>
 <dd> Credentials to use, if any. Password should be separated from user name by a percent sign.</dd></dl>
-<p> &#8211;fullpath</p>
+<p> --fullpath</p>
 <dl>
 <dd> Print the full path to each key instead of only its name.</dd></dl>
-<p> &#8211;no-values</p>
+<p> --no-values</p>
 <dl>
 <dd> Don&#8217;t print values, just keys.</dd></dl>
 <h2>VERSION</h2>

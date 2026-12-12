@@ -12,11 +12,11 @@ description: "fwsnort – Firewall Snort"
 <p><code>fwsnort [options]</code></p>
 <h2>Description</h2>
 <p><code>fwsnort</code> translates Snort rules into iptables rules and generates a shell script that implements the resulting iptables commands. This ruleset allows network traffic that matches Snort signatures (i.e. attacks and other suspicious network behavior) to be logged and/or dropped by iptables directly without putting an interface into promiscuous mode or queuing packets from kernel to user space. Note that fwsnort can also build an iptables policy that combines the string match extension with the NFQUEUE or QUEUE targets to allow the kernel to perform preliminary string matches that are defined within Snort rules before queuing matching packets to userspace. Because the bulk of network communications are not malicious, this should provide a speedup for snort_inline since the majority of packets do not then have to be copied from kernel memory into user memory and subsequently inspected by snort_inline. There is a tradeoff here in terms of signature detection however because snort_inline when deployed in this way does not have the opportunity to see all packets associated with a session, so stream reassembly and signature comparisons against a reassembled buffer do not take place (the stream preprocessor &#8211; stream4, stream5, etc. &#8211; should be disabled). </p>
-<p> <code>fwsnort</code> (optionally) uses the IPTables::Parse module to parse the iptables ruleset on the machine to determine which Snort rules are applicable to the specific iptables policy. After all, if iptables is blocking all inbound http traffic from external addresses, it is probably not of much use to try detecting inbound attacks against against tcp/80. By default fwsnort generates iptables rules that log Snort sid&#8217;s within a &#8211;log-prefix to syslog where the messages can be analyzed with a log analyzer such as <code>psad</code> (see <a rel="nofollow" href="http://www.cipherdyne.org/psad/">http://www.cipherdyne.org/psad/</a>). <code>fwsnort</code> relies on the iptables string match module to match Snort content fields in the application portion of ip traffic. Since Snort rules can contain hex data in content fields (specified between pipe &quot;|&quot; characters), fwsnort implements a patch against iptables (which has been accepted by the Netfilter project as of iptables-1.2.7a) which adds a &quot;&#8211;hex-string&quot; option. This allow iptables to accept content fields from Snort rules such as &quot;|0d0a5b52504c5d3030320d0a|&quot; without any modification. <code>fwsnort</code> is able to translate approximately 60% of all rules from the Snort-2.3.3 IDS into equivalent iptables rules. For more information about the translation strategy as well as advantages/disadvantages of the method used by fwsnort to obtain intrusion detection data, see the README included with the fwsnort sources or browse to: <a rel="nofollow" href="http://www.cipherdyne.org/fwsnort/">http://www.cipherdyne.org/fwsnort/</a></p>
+<p> <code>fwsnort</code> (optionally) uses the IPTables::Parse module to parse the iptables ruleset on the machine to determine which Snort rules are applicable to the specific iptables policy. After all, if iptables is blocking all inbound http traffic from external addresses, it is probably not of much use to try detecting inbound attacks against against tcp/80. By default fwsnort generates iptables rules that log Snort sid&#8217;s within a --log-prefix to syslog where the messages can be analyzed with a log analyzer such as <code>psad</code> (see <a rel="nofollow" href="http://www.cipherdyne.org/psad/">http://www.cipherdyne.org/psad/</a>). <code>fwsnort</code> relies on the iptables string match module to match Snort content fields in the application portion of ip traffic. Since Snort rules can contain hex data in content fields (specified between pipe &quot;|&quot; characters), fwsnort implements a patch against iptables (which has been accepted by the Netfilter project as of iptables-1.2.7a) which adds a &quot;&#8211;hex-string&quot; option. This allow iptables to accept content fields from Snort rules such as &quot;|0d0a5b52504c5d3030320d0a|&quot; without any modification. <code>fwsnort</code> is able to translate approximately 60% of all rules from the Snort-2.3.3 IDS into equivalent iptables rules. For more information about the translation strategy as well as advantages/disadvantages of the method used by fwsnort to obtain intrusion detection data, see the README included with the fwsnort sources or browse to: <a rel="nofollow" href="http://www.cipherdyne.org/fwsnort/">http://www.cipherdyne.org/fwsnort/</a></p>
 <h2>Options</h2>
 <dl>
 <dt><code>-c</code>, <code>--config&nbsp;&lt;configuration file&gt;</code></dt>
-<dd>By default fwsnort makes use of the configuration file <code>/etc/fwsnort/fwsnort.conf</code> for almost all configuration parameters. fwsnort can be made to override this path by specifying a different file on the command line with the &#8211;config option.</dd>
+<dd>By default fwsnort makes use of the configuration file <code>/etc/fwsnort/fwsnort.conf</code> for almost all configuration parameters. fwsnort can be made to override this path by specifying a different file on the command line with the --config option.</dd>
 <dt><code>--update-rules</code></dt>
 <dd>Download the latest Emerging Threats rules from <a rel="nofollow" href="http://www.emergingthreats.net">http://www.emergingthreats.net</a> This will overwrite the emerging-all.rules file in the /etc/fwsnort/snort_rules/ directory. Note that the automatic downloading of Snort rules from <a rel="nofollow" href="http://www.snort.org/">http://www.snort.org/</a> as of March, 2005 is only offered as a pay service.</dd>
 <dt><code>--include-type&nbsp;&nbsp;&lt;rules type&gt;</code></dt>
@@ -28,9 +28,9 @@ description: "fwsnort – Firewall Snort"
 <dt><code>--exclude-regex&nbsp;&nbsp;&lt;regex&gt;</code></dt>
 <dd>Translate all Snort rules except those that match the specified regular expression. This is useful to omit Snort rules from <code>fwsnort</code> policies that have a common characteristic (such as a string match on &quot;HTTP_PORTS&quot; for example).</dd>
 <dt><code>--include-re-caseless</code></dt>
-<dd>Make the rule matchine regular expression specified with <i>&#8211;include-regex</i> match case insensitively.</dd>
+<dd>Make the rule matchine regular expression specified with <i>--include-regex</i> match case insensitively.</dd>
 <dt><code>--exclude-re-caseless</code></dt>
-<dd>Make the rule matchine regular expression specified with <i>&#8211;exclude-regex</i> match case insensitively.</dd>
+<dd>Make the rule matchine regular expression specified with <i>--exclude-regex</i> match case insensitively.</dd>
 <dt><code>--snort-rdir&nbsp;&lt;snort-rules-directory&gt;</code></dt>
 <dd>Manually specify the directory where the snort rules files are located. The default is <code>/etc/fwsnort/snort_rules.</code> Multiple directories are supported as a comma-separated list.</dd>
 <dt><code>--snort-rfile&nbsp;&lt;snort-rules-file&gt;</code></dt>
@@ -46,7 +46,7 @@ description: "fwsnort – Firewall Snort"
 <dt><code>--QUEUE</code></dt>
 <dd>Same as the <code>--NFQUEUE</code> command line argument except that the older QUEUE target is used instead of the NFQUEUE target. This requires CONFIG_IP_NF_QUEUE support in the Linux kernel.</dd>
 <dt><code>--queue-num&nbsp;&lt;num&gt;</code></dt>
-<dd>Specify a queue number in &#8211;NFQUEUE mode.</dd>
+<dd>Specify a queue number in --NFQUEUE mode.</dd>
 <dt><code>--ipt-apply</code></dt>
 <dd>Execute the iptables script generated by fwsnort.</dd>
 <dt><code>--ipt-flush</code></dt>
@@ -54,13 +54,13 @@ description: "fwsnort – Firewall Snort"
 <dt><code>--ipt-list</code></dt>
 <dd>List all <code>fwsnort</code> currently active iptables rules (lists the fwsnort chains).</dd>
 <dt><code>--ipt-drop</code></dt>
-<dd>For each logging rule generated by <code>fwsnort</code> add a corresponding DROP rule. Note that for TCP sessions using this option will cause retransmissions as packets that are part of established sessions selectively dropped. Remember that false positives are common occurrences for intrusion detection systems, and so using this or the &#8211;ipt-reject option may break things on your network! You have been warned.</dd>
+<dd>For each logging rule generated by <code>fwsnort</code> add a corresponding DROP rule. Note that for TCP sessions using this option will cause retransmissions as packets that are part of established sessions selectively dropped. Remember that false positives are common occurrences for intrusion detection systems, and so using this or the --ipt-reject option may break things on your network! You have been warned.</dd>
 <dt><code>--ipt-reject</code></dt>
 <dd>For each logging rule generated by <code>fwsnort</code> add a corresponding REJECT rule. Reset packets will be generated for TCP sessions through the use of the &quot;&#8211;reject-with tcp-reset&quot; option, and ICMP port unreachable messages will be generated for UDP packets through the use of the &quot;&#8211;reject-with icmp-port-unreachable&quot; option.</dd>
 <dt><code>--no-ipt-log</code></dt>
-<dd>By default fwsnort generates an iptables script that implements a logging rule for each successfully translated snort rule. This can be disabled with the &#8211;no-ipt-log option, but &#8211;ipt-drop must also be specified.</dd>
+<dd>By default fwsnort generates an iptables script that implements a logging rule for each successfully translated snort rule. This can be disabled with the --no-ipt-log option, but --ipt-drop must also be specified.</dd>
 <dt><code>--no-ipt-sync</code></dt>
-<dd>Do not consult the iptables policy currently running on the machine for applicable snort rules. Unless limited with the &#8211;include-type or &#8211;snort-sid options this can result in a fwsnort.sh script that contains several thousand iptables rules.</dd>
+<dd>Do not consult the iptables policy currently running on the machine for applicable snort rules. Unless limited with the --include-type or --snort-sid options this can result in a fwsnort.sh script that contains several thousand iptables rules.</dd>
 <dt><code>--no-ipt-test</code></dt>
 <dd>Do not test the iptables build for existence of support for the LOG and REJECT targets, and ascii and hex string matching.</dd>
 <dt><code>--no-ipt-jumps</code></dt>
@@ -92,7 +92,7 @@ description: "fwsnort – Firewall Snort"
 <dt><code>--ulog-nlgroup</code></dt>
 <dd>Specify the netlink group for ULOG rules. Such rules are only added for Snort rules that have an action of &quot;log&quot;, or when <code>fwsnort</code> is run in <code>--Ulog</code> mode.</dd>
 <dt><code>-l</code>, <code>--logfile&nbsp;&lt;logfile&gt;</code></dt>
-<dd>By default fwsnort logs all parse errors to the logfile <code>/var/log/fwsnort.log.</code> This path can be manually changed with the &#8211;logfile option.</dd>
+<dd>By default fwsnort logs all parse errors to the logfile <code>/var/log/fwsnort.log.</code> This path can be manually changed with the --logfile option.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Run fwsnort in verbose mode. This will cause fwsnort to add the original snort rule as a comment to the fwsnort.sh script for each successfully translated rule.</dd>
 <dt><code>-V</code>, <code>--Version</code></dt>
@@ -102,10 +102,10 @@ description: "fwsnort – Firewall Snort"
 <h2>Files</h2>
 <p><code>/etc/fwnort/fwsnort.conf</code></p>
 <dl>
-<dd>The fwsnort configuration file. The path to this file can be changed on the command line with &#8211;config.</dd></dl>
+<dd>The fwsnort configuration file. The path to this file can be changed on the command line with --config.</dd></dl>
 <p> <code>/etc/fwnort/fwsnort.sh</code></p>
 <dl>
-<dd>The iptables script generated by fwsnort. The path can be manually specified on the command line with the &#8211;ipt-script option.</dd></dl>
+<dd>The iptables script generated by fwsnort. The path can be manually specified on the command line with the --ipt-script option.</dd></dl>
 <h2>Fwsnort Configuration Variables</h2>
 <p>This section describes what each of the more important fwsnort configuration variables do and how they can be tuned to meet your needs. These variables are located in the fwsnort configuration file <code>/etc/fwsnort/fwsnort.conf</code></p>
 <dl>
@@ -128,10 +128,10 @@ description: "fwsnort – Firewall Snort"
 <p> Generate iptables rules for all Snort rules, and write original snort rule to the iptables script as a comment: </p>
 <p> <code># fwsnort --no-ipt-sync --verbose</code></p>
 <h2>Dependencies</h2>
-<p><code>fwsnort</code> requires that the iptables string match module be compiled into the kernel (or as a loadable kernel module) in order to be able to match snort signatures that make use of the &quot;content&quot; keyword. Note that the &#8211;no-opt-test option can be specified to have fwsnort generate an iptables script even if the string match module is not compiled in. </p>
+<p><code>fwsnort</code> requires that the iptables string match module be compiled into the kernel (or as a loadable kernel module) in order to be able to match snort signatures that make use of the &quot;content&quot; keyword. Note that the --no-opt-test option can be specified to have fwsnort generate an iptables script even if the string match module is not compiled in. </p>
 <p> <code>fwsnort</code> also requires the IPTables::Parse module in order to parse iptables policies.</p>
 <h2>Diagnostics</h2>
-<p>The &#8211;debug option can be used to display on STDOUT any errors that are generated as fwsnort parses each snort rule. Normally these errors are written to the fwsnort logfile /var/log/fwsnort.log</p>
+<p>The --debug option can be used to display on STDOUT any errors that are generated as fwsnort parses each snort rule. Normally these errors are written to the fwsnort logfile /var/log/fwsnort.log</p>
 <h2>See Also</h2>
 <p><code>psad</code>(8), <code><a href="/docs/linux/man/8-iptables/">iptables</a></code>(8), <code>snort</code>(8), <code><a href="/docs/linux/man/1-nmap/">nmap</a></code>(1)</p>
 <h2>Author</h2>

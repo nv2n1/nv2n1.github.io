@@ -17,20 +17,20 @@ description: "offlineimap – Synchronize mailboxes and Maildirs both ways or on
 <p> Synchronize the accounts configured in the configuration file via IMAP. Each account has two sides. One of the side must be an IMAP server. The other side can either be a Maildir or another IMAP server. </p>
 <p> Works with Python 2.</p>
 <h2>OPTIONS</h2>
-<p> -h, &#8211;help</p>
+<p> -h, --help</p>
 <dl>
 <dd> Display summary of options.</dd></dl>
-<p> &#8211;version</p>
+<p> --version</p>
 <dl>
 <dd> Output version.</dd></dl>
 <p> -V</p>
 <dl>
 <dd> Output offlineimap version and additional imaplib2 information.</dd></dl>
-<p> &#8211;dry-run</p>
+<p> --dry-run</p>
 <dl>
 <dd> Run in dry run mode. </dd>
 <p> Do not actually modify any store but check and print what synchronization actions would be taken if a sync would be performed. It will not precisely give the exact information what will happen. If e.g. we need to create a folder, it merely outputs <i>Would create folder X</i>, but not how many and which mails it would transfer.</dl>
-<p> &#8211;info</p>
+<p> --info</p>
 <dl>
 <dd> Output information on the configured email repositories. </dd>
 <p> Useful for debugging and bug reporting. Use in conjunction with the &#8216;-a&#8217; option to limit the output to a single account. This mode will prevent any actual sync to occur and exits after it output the debug information.</dl>
@@ -79,25 +79,25 @@ description: "offlineimap – Synchronize mailboxes and Maildirs both ways or on
 <dl>
 <dd> Specifies an alternative user interface to use. </dd>
 <p> This overrides the default specified in the configuration file. The UI specified with &#8216;-u&#8217; will be forced to be used, even if checks determine that it is not usable. Possible interface choices are: quiet, basic, syslog, ttyui, blinkenlights, machineui.</dl>
-<p> &#8211;delete-folder</p>
+<p> --delete-folder</p>
 <dl>
 <dd> Delete a folder on the remote repository. </dd>
 <p> Only one account must be specified/configured for this feature to work or you must provide one account with -a. The folder name must be provided with the remote separators (likely <i>/</i>) in UTF-8 if utf8foldernames is enabled or in IMAP otherwise. E.g.: &quot;Remote/folder/name&quot;.</dl>
-<p> &#8211;migrate-fmd5-using-nametrans</p>
+<p> --migrate-fmd5-using-nametrans</p>
 <dl>
 <dd> Migrate FMD5 hashes from versions prior to 6.3.5. </dd>
 <p> The way that FMD5 hashes are calculated was changed in version 6.3.5 (now using the nametrans folder name) introducing a regression which may lead to re-uploading all messages. Try and fix the above regression by calculating the correct FMD5 values and renaming the corresponding messages.</dl>
 <dl>
 <dd>
   <code>Caution</code>  </dd>
-<p> Since the FMD5 part of the filename changes, this may lead to UID conflicts. Ensure to dispose a proper backup of both the cache and the Maildir before running this fix as well as verify the results using the &#8216;&#8211;dry-run&#8217; flag first. </p>
+<p> Since the FMD5 part of the filename changes, this may lead to UID conflicts. Ensure to dispose a proper backup of both the cache and the Maildir before running this fix as well as verify the results using the &#8216;--dry-run&#8217; flag first. </p>
 </dl>
-<p> &#8211;mbnames-prune</p>
+<p> --mbnames-prune</p>
 <dl>
 <dd> Remove dangling entries for removed accounts or if mbnames is not enabled/used anymore. </dd>
 <p> Internally, offlineimap build intermediate mbnames files. They are added automatically when mbnames is enabled. However, disabling accounts so they are not synced anymore does not necessarily means they should be removed from the file built by mbnames. It is required to start offlineimap with this CLI option each time accounts are removed. When run, any account not in the <i>accounts</i> configuration option are removed in the mbnames file. </p>
 <p> It is possible to manually remove intermediate files in <i>&lt;metadata&gt;/mbnames/</i>. </p>
-<p> Notice this option honors &#8211;dry-run.</dl>
+<p> Notice this option honors --dry-run.</dl>
 <h2>CONFIGURATION</h2>
 <p> For full details of the available configuration options, please refer to /usr/share/doc/offlineimap/examples/offlineimap.conf.gz.</p>
 <h2>SYNCHRONIZATION PERFORMANCE</h2>

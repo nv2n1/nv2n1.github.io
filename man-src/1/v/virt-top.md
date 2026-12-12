@@ -86,7 +86,7 @@ description: "virt-top – 'top'-like utility for virtualization stats"
 <dt><code>--no-init-file</code></dt>
 <dd> Do not read any init file.</dd>
 <dt><code>--script</code></dt>
-<dd> Script mode. There will be no user interface. This is most useful when used together with the <i>&#8211;csv</i> and <i>-n</i> options.</dd>
+<dd> Script mode. There will be no user interface. This is most useful when used together with the <i>--csv</i> and <i>-n</i> options.</dd>
 <dt><code>--stream</code></dt>
 <dd> Stream mode. All output is sent to stdout. This can be used from shell scripts etc. There is no user interface.</dd>
 <dt><code>--block-in-bytes</code></dt>
@@ -153,10 +153,10 @@ description: "virt-top – 'top'-like utility for virtualization stats"
 <dd> Select the sort field interactively (there are other sort fields you can choose using this key).</dd>
 <dt><i>W</i></dt>
 <dd> This creates or overwrites the init file with the current settings. </dd>
-<p> This key is disabled if <i>&#8211;no-init-file</i> was specified on the command line or if <i>overwrite-init-file false</i> is given in the init file.</dl>
+<p> This key is disabled if <i>--no-init-file</i> was specified on the command line or if <i>overwrite-init-file false</i> is given in the init file.</dl>
 <h2>INIT FILE</h2>
 <p> When virt-top starts up, it reads initial settings from the file <i>.virt-toprc</i> in the user&#8217;s home directory. </p>
-<p> The name of this file may be overridden using the <i>&#8211;init-file filename</i> command line option or may be disabled entirely using <i>&#8211;no-init-file</i>. </p>
+<p> The name of this file may be overridden using the <i>--init-file filename</i> command line option or may be disabled entirely using <i>--no-init-file</i>. </p>
 <p> The init file has a simple format. Blank lines and comments beginning with <i>#</i> are ignored. Everything else is a set of <i>key value</i> pairs, described below.</p>
 <dl>
 <dt><code>display</code> <i>task|pcpu|block|net</i></dt>

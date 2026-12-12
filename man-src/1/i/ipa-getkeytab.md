@@ -46,7 +46,7 @@ description: "ipa-getkeytab – Get a keytab for a Kerberos principal"
 <dt><code>-Y, --mech</code></dt>
 <dd> SASL mechanism to use if <code>-D</code> and <code>-w</code> are not specified. Use either GSSAPI or EXTERNAL.</dd>
 <dt><code>-r</code></dt>
-<dd> Retrieve mode. Retrieve an existing key from the server instead of generating a new one. This is incompatibile with the &#8211;password option, and will work only against a IPA server more recent than version 3.3. The user requesting the keytab must have access to the keys for this operation to succeed.</dd></dl>
+<dd> Retrieve mode. Retrieve an existing key from the server instead of generating a new one. This is incompatibile with the --password option, and will work only against a IPA server more recent than version 3.3. The user requesting the keytab must have access to the keys for this operation to succeed.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Add and retrieve a keytab for the NFS service principal on the host foo.example.com and save it in the file /tmp/nfs.keytab and retrieve just the des-cbc-crc key. </p>
 <p>#&nbsp;ipa-getkeytab -p nfs/foo.example.com -k&nbsp;/tmp/nfs.keytab -e des-cbc-crc </p>

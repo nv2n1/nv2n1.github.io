@@ -14,7 +14,7 @@ template&lt; class InputIt, class Size, class ForwardIt &gt;                    
 ForwardIt uninitialized_copy_n( InputIt first, Size count, ForwardIt d_first);
 template&lt; class ExecutionPolicy, class InputIt, class Size, class ForwardIt &gt;                            (2) (since C++17)
 ForwardIt uninitialized_copy_n( ExecutionPolicy&amp;&amp; policy, InputIt first, Size count, ForwardIt d_first);</code></pre>
-<p>1) Copies count elements from a range beginning at first to an uninitialized memory area beginning at d_first as if by for (; n &gt; 0; ++d_first, (void)++first, &#8211;n)<br/>
+<p>1) Copies count elements from a range beginning at first to an uninitialized memory area beginning at d_first as if by for (; n &gt; 0; ++d_first, (void)++first, --n)<br/>
     ::new (static_cast&lt;void *&gt;(std::addressof(*d_first)))<br/>
         typename std::iterator_traits&lt;ForwardIt&gt;::value_type(*first);<br/>
 If an exception is thrown during the initialization, the objects already constructed are destroyed in an unspecified order.<br/>
@@ -45,7 +45,7 @@ No increment, assignment, comparison, or indirection through valid instances of 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef typename std::iterator_traits&lt;ForwardIt&gt;::value_type Value;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ForwardIt current = d_first;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (; count &gt; 0; ++first, (void) ++current, &#8211;count) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (; count &gt; 0; ++first, (void) ++current, --count) {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::new (static_cast&lt;void*&gt;(std::addressof(*current))) Value(*first);<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} catch (&#8230;) {<br/>

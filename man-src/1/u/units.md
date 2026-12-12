@@ -38,7 +38,7 @@ You want: pounds
         * 0.00014285714
         / 7000
 </pre>
-<p>From the second line of the output you can immediately see that a grain is equal to a seven thousandth of a pound. This is not so obvious from the first line of the output. If you find the output format confusing, try using the &#8216;&#8211;verbose&#8217; option: </p>
+<p>From the second line of the output you can immediately see that a grain is equal to a seven thousandth of a pound. This is not so obvious from the first line of the output. If you find the output format confusing, try using the &#8216;--verbose&#8217; option: </p>
 <pre>
 You have: grain
 You want: aeginamina
@@ -53,7 +53,7 @@ You want: siemens
         * 0.16666667
         / 6
 </pre>
-<p> Reciprocal conversion can be suppressed by using the &#8216;&#8211;strict&#8217; option. As usual, use the &#8216;&#8211;verbose&#8217; option to get more comprehensible output: </p>
+<p> Reciprocal conversion can be suppressed by using the &#8216;--strict&#8217; option. As usual, use the &#8216;--verbose&#8217; option to get more comprehensible output: </p>
 <pre>
 You have: tex
 You want: typp
@@ -282,8 +282,8 @@ You want: psi
 </pre>
 <h3>Backwards Compatibility:</h3>
 <p> &#8216;*&#8217; and &#8216;-&#8216; The original &#8216;units&#8217; assigned multiplication a higher precedence than division using the slash. This differs from the usual precedence rules, which give multiplication and division equal precedence, and can be confusing for people who think of units as a calculator. </p>
-<p> The star operator &#8216;(&#8216;* included in this &#8216;units&#8217; program has, by default, the same precedence as division, and hence follows the usual precedence rules. For backwards compatibility you can invoke &#8216;units&#8217; with the &#8216;&#8211;oldstar&#8217; option. Then &#8216;*&#8217; has a higher precedence than division, and the same precedence as multiplication using the space. </p>
-<p> Historically, the hyphen &#8216;(&#8216;- has been used in technical publications to indicate products of units, and the original &#8216;units&#8217; program treated it as a multiplication operator. Because &#8216;units&#8217; provides several other ways to obtain unit products, and because &#8216;-&#8216; is a subtraction operator in general algebraic expressions, &#8216;units&#8217; treats the binary &#8216;-&#8216; as a subtraction operator by default. For backwards compatibility use the &#8216;&#8211;product&#8217; option, which causes &#8216;units&#8217; to treat the binary &#8216;-&#8216; operator as a product operator. When &#8216;-&#8216; is a multiplication operator it has the same precedence as multiplication with a space, giving it a higher precedence than division. </p>
+<p> The star operator &#8216;(&#8216;* included in this &#8216;units&#8217; program has, by default, the same precedence as division, and hence follows the usual precedence rules. For backwards compatibility you can invoke &#8216;units&#8217; with the &#8216;--oldstar&#8217; option. Then &#8216;*&#8217; has a higher precedence than division, and the same precedence as multiplication using the space. </p>
+<p> Historically, the hyphen &#8216;(&#8216;- has been used in technical publications to indicate products of units, and the original &#8216;units&#8217; program treated it as a multiplication operator. Because &#8216;units&#8217; provides several other ways to obtain unit products, and because &#8216;-&#8216; is a subtraction operator in general algebraic expressions, &#8216;units&#8217; treats the binary &#8216;-&#8216; as a subtraction operator by default. For backwards compatibility use the &#8216;--product&#8217; option, which causes &#8216;units&#8217; to treat the binary &#8216;-&#8216; operator as a product operator. When &#8216;-&#8216; is a multiplication operator it has the same precedence as multiplication with a space, giving it a higher precedence than division. </p>
 <p> When &#8216;-&#8216; is used as a unary operator it negates its operand. Regardless of the &#8216;units&#8217; options, if &#8216;-&#8216; appears after &#8216;(&#8216; or after &#8216;+&#8217; then it will act as a negation operator. So you can always compute 20 degrees minus 12 minutes by entering &#8217;20 degrees + -12 arcmin&#8217;. You must use this construction when you define new units because you cannot know what options will be in force when your definition is processed. </p>
 <h2>NONLINEAR UNIT CONVERSIONS</h2>
 <p> Nonlinear units are represented using functional notation. They make possible nonlinear unit conversions such as temperature. </p>
@@ -404,7 +404,7 @@ You have: 12.28126 ft
 You want: ft;in;1|8 in;
         12 ft + 3 in + 3|8 in + 0.00096 * 1|8 in
 </pre>
-<p> in effect separating the integer and fractional parts of the coefficient for the last unit. If you instead prefer to round the last coefficient to an integer you can do this with the &#8216;&#8211;round&#8217; &#8216;(&#8216;-r option. With the previous example, the result is </p>
+<p> in effect separating the integer and fractional parts of the coefficient for the last unit. If you instead prefer to round the last coefficient to an integer you can do this with the &#8216;--round&#8217; &#8216;(&#8216;-r option. With the previous example, the result is </p>
 <pre>
 You have: 12.28126 ft
 You want: ft;in;1|8 in
@@ -466,13 +466,13 @@ You have: (5+1|4) cup / 3
 You want: 1|2 cup;1|3 cup;1|4 cup
         3|2 cup + 1|4 cup
 </pre>
-<p> This result might be fine for a baker who has a 1 1/2-cup measure (and recognizes the equivalence), but it may not be as useful to someone with more limited set of measures, who does want to do additional calculations, and only wants to know &#8220;How many 1/2-cup measures to I need to add?&#8221; After all, that&#8217;s what was actually asked. With the &#8216;&#8211;show-factor&#8217; option, the factor will not be combined with a unity numerator, so that you get </p>
+<p> This result might be fine for a baker who has a 1 1/2-cup measure (and recognizes the equivalence), but it may not be as useful to someone with more limited set of measures, who does want to do additional calculations, and only wants to know &#8220;How many 1/2-cup measures to I need to add?&#8221; After all, that&#8217;s what was actually asked. With the &#8216;--show-factor&#8217; option, the factor will not be combined with a unity numerator, so that you get </p>
 <pre>
 You have: (5+1|4) cup / 3
 You want: 1|2 cup;1|3 cup;1|4 cup
         3 * 1|2 cup + 1|4 cup
 </pre>
-<p> A user-specified fractional unit with a numerator other than 1 is never overridden, however&#8212;if a unit list specifies &#8216;3|4 cup;1|2 cup&#8217;, a result equivalent to 1 1/2 cups will always be shown as &#8216;2 * 3|4 cup&#8217; whether or not the &#8216;&#8211;show-factor&#8217; option is given. </p>
+<p> A user-specified fractional unit with a numerator other than 1 is never overridden, however&#8212;if a unit list specifies &#8216;3|4 cup;1|2 cup&#8217;, a result equivalent to 1 1/2 cups will always be shown as &#8216;2 * 3|4 cup&#8217; whether or not the &#8216;--show-factor&#8217; option is given. </p>
 <p> Some applications for unit lists may be less obvious. Suppose that you have a postal scale and wish to ensure that it&#8217;s accurate at 1 oz, but have only metric calibration weights. You might try </p>
 <p>You have : 1 oz<br/>
     You want : 100 g;<br/>
@@ -521,7 +521,7 @@ You want: usvol
 You have: dms
         Definition: unit list, deg;arcmin;arcsec
 </pre>
-<p> When you specify compact output with &#8216;&#8211;compact&#8217;, &#8216;&#8211;terse&#8217; or &#8216;-t&#8217; and perform conversion to a unit list, &#8216;units&#8217; lists the conversion factors for each unit in the list, separated by semicolons. </p>
+<p> When you specify compact output with &#8216;--compact&#8217;, &#8216;--terse&#8217; or &#8216;-t&#8217; and perform conversion to a unit list, &#8216;units&#8217; lists the conversion factors for each unit in the list, separated by semicolons. </p>
 <pre>
 You have: year
 You want: day;min;sec
@@ -546,7 +546,7 @@ tbsp 4;<br/>
 <dd> Check that all units and prefixes defined in the units data file reduce to primitive units. Print a list of all units that cannot be reduced. Also display some other diagnostics about suspicious definitions in the units data file. Only definitions active in the current locale are checked. You should always run &#8216;units&#8217; with this option after modifying a units data file.</dd></dl>
 <dl>
 <dt><code>--check-verbose</code>, <code>--verbose-check</code></dt>
-<dd> Like the &#8216;&#8211;check&#8217; option, this option prints a list of units that cannot be reduced. But to help find unit definitions that cause endless loops, it lists the units as they are checked. If &#8216;units&#8217; hangs, then the last unit to be printed has a bad definition. Only definitions active in the current locale are checked.</dd></dl>
+<dd> Like the &#8216;--check&#8217; option, this option prints a list of units that cannot be reduced. But to help find unit definitions that cause endless loops, it lists the units as they are checked. If &#8216;units&#8217; hangs, then the last unit to be printed has a bad definition. Only definitions active in the current locale are checked.</dd></dl>
 <dl>
 <dt><code>-o </code><i>format</i>, <code>--output-format </code><i>format</i></dt>
 <dd> Use the specified <i>format</i> for numeric output; the format is a subset of that for the printf function in the ANSI C standard. Only a numeric format &#8216;(&#8216;E or &#8216;e&#8217; for scientific notation, &#8216;f&#8217; for fixed-point decimal, or &#8216;G&#8217; or &#8216;g&#8217; to specify the number of significant figures) is allowed. The default format is &#8216;%.8g&#8217;; for greater precision, you could specify &#8216;-o %.15g&#8217;. See <i>Numeric Output Format</i> and the documentation for printf() for more detailed descriptions of the format specification.</dd></dl>
@@ -573,7 +573,7 @@ tbsp 4;<br/>
 <dd> Forces &#8216;*&#8217; to have the new (default) precedence that follows the usual rules of algebra: the precedence of &#8216;*&#8217; is the same as the precedence of &#8216;/&#8217;, so that &#8216;1/2*3&#8217; will equal &#8216;3/2&#8217;.</dd></dl>
 <dl>
 <dt><code>--compact</code></dt>
-<dd> Give compact output featuring only the conversion factor. This turns off the &#8216;&#8211;verbose&#8217; option.</dd></dl>
+<dd> Give compact output featuring only the conversion factor. This turns off the &#8216;--verbose&#8217; option.</dd></dl>
 <dl>
 <dt><code>-q</code>, <code>--quiet</code>, <code>--silent</code></dt>
 <dd> Suppress prompting of the user for units and the display of statistics about the number of units loaded.</dd></dl>
@@ -585,7 +585,7 @@ tbsp 4;<br/>
 <dd> When converting to a combination of units given by a unit list, round the value of the last unit in the list to the nearest integer.</dd></dl>
 <dl>
 <dt><code>-S</code>, <code>--show-factor</code></dt>
-<dd> When converting to a combination of units specified in a list, always show a non-unity factor before a unit that begins with a fraction with a unity denominator. By default, if the unit in a list begins with fraction of the form 1|<i>x</i> and its multiplier is an integer other than 1, the fraction is given as the product of the multiplier and the numerator (e.g., &#8216;3|8 in&#8217; rather than &#8216;3 * 1|8 in&#8217;). In some cases, this is not what is wanted; for example, the results for a cooking recipe might show &#8216;3 * 1|2 cup&#8217; as &#8216;3|2 cup&#8217;. With the &#8216;&#8211;show-factor&#8217; option, a result equivalent to 1.5 cups will display as &#8216;3 * 1|2 cup&#8217; rather than &#8216;3|2 cup&#8217;. A user-specified fractional unit with a numerator other than 1 is never overridden, however&#8212;if a unit list specifies &#8216;3|4 cup;1|2 cup&#8217;, a result equivalent to 1 1/2 cups will always be shown as &#8216;2 * 3|4 cup&#8217; whether or not the &#8216;&#8211;show-factor&#8217; option is given.</dd></dl>
+<dd> When converting to a combination of units specified in a list, always show a non-unity factor before a unit that begins with a fraction with a unity denominator. By default, if the unit in a list begins with fraction of the form 1|<i>x</i> and its multiplier is an integer other than 1, the fraction is given as the product of the multiplier and the numerator (e.g., &#8216;3|8 in&#8217; rather than &#8216;3 * 1|8 in&#8217;). In some cases, this is not what is wanted; for example, the results for a cooking recipe might show &#8216;3 * 1|2 cup&#8217; as &#8216;3|2 cup&#8217;. With the &#8216;--show-factor&#8217; option, a result equivalent to 1.5 cups will display as &#8216;3 * 1|2 cup&#8217; rather than &#8216;3|2 cup&#8217;. A user-specified fractional unit with a numerator other than 1 is never overridden, however&#8212;if a unit list specifies &#8216;3|4 cup;1|2 cup&#8217;, a result equivalent to 1 1/2 cups will always be shown as &#8216;2 * 3|4 cup&#8217; whether or not the &#8216;--show-factor&#8217; option is given.</dd></dl>
 <dl>
 <dt><code>-s</code>, <code>--strict</code></dt>
 <dd> Suppress conversion of units to their reciprocal units. For example, &#8216;units&#8217; will normally convert hertz to seconds because these units are reciprocals of each other. The strict option requires that units be strictly conformable to perform a conversion, and will give an error if you attempt to convert hertz to seconds.</dd></dl>
@@ -594,10 +594,10 @@ tbsp 4;<br/>
 <dd> Give only one line of output (the forward conversion). Do not print the reverse conversion. If a reciprocal conversion is performed then &#8216;units&#8217; will still print the &#8220;reciprocal conversion&#8221; line.</dd></dl>
 <dl>
 <dt><code>-t</code>, <code>--terse</code></dt>
-<dd> Give terse output when converting units. This option can be used when calling &#8216;units&#8217; from another program so that the output is easy to parse. This option has the combined effect of these options: &#8216;&#8211;strict&#8217; &#8216;&#8211;quiet&#8217; &#8216;&#8211;one-line&#8217; &#8216;&#8211;compact&#8217;.</dd></dl>
+<dd> Give terse output when converting units. This option can be used when calling &#8216;units&#8217; from another program so that the output is easy to parse. This option has the combined effect of these options: &#8216;--strict&#8217; &#8216;--quiet&#8217; &#8216;--one-line&#8217; &#8216;--compact&#8217;.</dd></dl>
 <dl>
 <dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Give slightly more verbose output when converting units. When combined with the &#8216;-c&#8217; option this gives the same effect as &#8216;&#8211;check-verbose&#8217;.</dd></dl>
+<dd> Give slightly more verbose output when converting units. When combined with the &#8216;-c&#8217; option this gives the same effect as &#8216;--check-verbose&#8217;.</dd></dl>
 <dl>
 <dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print program version number, tell whether the &#8216;readline&#8217; library has been included, and give the location of the default units data file.</dd></dl>
@@ -626,7 +626,7 @@ N2O     nitrogen 2  + oxygen
 NO_2    nitrogen + oxygen 2
 </pre>
 <p> Be careful to define new units in terms of old ones so that a reduction leads to the primitive units, which are marked with &#8216;!&#8217; characters. Dimensionless units are indicated by using the string &#8216;!dimensionless&#8217; for the unit definition. </p>
-<p> When adding new units, be sure to use the &#8216;-c&#8217; option to check that the new units reduce properly. If you create a loop in the units definitions, then &#8216;units&#8217; will hang when invoked with the &#8216;-c&#8217; option. You will need to use the &#8216;&#8211;check-verbose&#8217; option, which prints out each unit as it is checked. The program will still hang, but the last unit printed will be the unit that caused the infinite loop. </p>
+<p> When adding new units, be sure to use the &#8216;-c&#8217; option to check that the new units reduce properly. If you create a loop in the units definitions, then &#8216;units&#8217; will hang when invoked with the &#8216;-c&#8217; option. You will need to use the &#8216;--check-verbose&#8217; option, which prints out each unit as it is checked. The program will still hang, but the last unit printed will be the unit that caused the infinite loop. </p>
 <p> If you define any units that contain &#8216;+&#8217; characters, carefully check them because the &#8216;-c&#8217; option will not catch non-conformable sums. Be careful with the &#8216;-&#8216; operator as well. When used as a binary operator, the &#8216;-&#8216; character can perform addition or multiplication depending on the options used to invoke &#8216;units&#8217;. To ensure consistent behavior use &#8216;-&#8216; only as a unary negation operator when writing units definitions. To multiply two units leave a space or use the &#8216;*&#8217; operator with care, recalling that it has two possible precedence values and may require parentheses to ensure consistent behavior. To compute the difference of &#8216;foo&#8217; and &#8216;bar&#8217; write &#8216;foo+(-bar)&#8217; or even &#8216;foo+-bar&#8217;. </p>
 <p> Here is an example of a short data file that defines some basic units: </p>
 <pre>
@@ -661,7 +661,7 @@ tempF(x) = (x+(-32)) degF + stdtemp
 <pre>
 x(tempF) = (tempF+(-stdtemp))/degF + 32
 </pre>
-<p> This inverse definition takes an absolute temperature as its argument and converts it to the Fahrenheit temperature. The inverse can be omitted by leaving out the &#8216;;&#8217; character, but then conversions to the unit will be impossible. If the inverse is omitted then the &#8216;&#8211;check&#8217; option will display a warning. It is up to you to calculate and enter the correct inverse function to obtain proper conversions. The &#8216;&#8211;check&#8217; option tests the inverse at one point and prints an error if it is not valid there, but this is not a guarantee that your inverse is correct. </p>
+<p> This inverse definition takes an absolute temperature as its argument and converts it to the Fahrenheit temperature. The inverse can be omitted by leaving out the &#8216;;&#8217; character, but then conversions to the unit will be impossible. If the inverse is omitted then the &#8216;--check&#8217; option will display a warning. It is up to you to calculate and enter the correct inverse function to obtain proper conversions. The &#8216;--check&#8217; option tests the inverse at one point and prints an error if it is not valid there, but this is not a guarantee that your inverse is correct. </p>
 <p> If you wish to make synonyms for nonlinear units, you still need to define both the forward and inverse functions. Inverse functions can be obtained using the &#8216;~&#8217; operator. So to create a synonym for &#8216;tempF&#8217; you could write </p>
 <p>fahrenheit(x) units = [1; K] tempF(x);<br/>
 ~tempF(fahrenheit)</p>
@@ -697,7 +697,7 @@ You have: .01 inch
 You want: zincgauge
     5
 </pre>
-<p> If you define a piecewise linear unit that is not strictly monotonic, then the inverse will not be well defined. If the inverse is requested for such a unit, &#8216;units&#8217; will return the smallest inverse. The &#8216;&#8211;check&#8217; option will print a warning if a non-monotonic piecewise linear unit is encountered. </p>
+<p> If you define a piecewise linear unit that is not strictly monotonic, then the inverse will not be well defined. If the inverse is requested for such a unit, &#8216;units&#8217; will return the smallest inverse. The &#8216;--check&#8217; option will print a warning if a non-monotonic piecewise linear unit is encountered. </p>
 <h3>Defining Unit List Aliases</h3>
 <p> Unit list aliases are treated differently from unit definitions, because they are a data entry shorthand rather than a true definition for a new unit. A unit list alias definition begins with &#8216;!unitlist&#8217; and includes the alias and the definition; for example, the aliases included in the standard units data file are </p>
 <pre><code>
@@ -723,10 +723,10 @@ tsp;
 1 | 4 tsp;
 1 | 8 tsp
 </code></pre>
-<p> Unit list aliases are only for unit lists, so the definition must include a &#8216;;&#8217;. Unit list aliases can never be combined with units or other unit list aliases, so the definition of &#8216;time&#8217; shown above could <i>not</i> have been shortened to &#8216;year;day;hms&#8217;. As usual, be sure to run &#8216;units &#8211;check&#8217; to ensure that the units listed in unit list aliases are conformable. </p>
+<p> Unit list aliases are only for unit lists, so the definition must include a &#8216;;&#8217;. Unit list aliases can never be combined with units or other unit list aliases, so the definition of &#8216;time&#8217; shown above could <i>not</i> have been shortened to &#8216;year;day;hms&#8217;. As usual, be sure to run &#8216;units --check&#8217; to ensure that the units listed in unit list aliases are conformable. </p>
 <h2>NUMERIC OUTPUT FORMAT</h2>
-<p> By default, results of conversions are shown to eight significant figures; this can be changed with the &#8216;&#8211;exponential&#8217; and &#8216;&#8211;output-format&#8217; options. The former sets an exponential format (i.e., scientific notation) like that used in the original Unix &#8216;units&#8217; program; the latter allows the format to be given as that of the printf function in the ANSI C standard. </p>
-<p> The format recognized with the &#8216;&#8211;output-format&#8217; option is a subset of that for printf(). Only a floating-point format of the form &#8216;%'[<i>flag</i>][<i>width</i>][ &#8216;.&#8217;<i>precision</i>]<i>type</i> is allowed: it must begin with &#8216;%&#8217;, and must end with a floating-point type specifier &#8216;(&#8216;E or &#8216;e&#8217; for scientific notation, &#8216;f&#8217; for fixed-point decimal, or &#8216;G&#8217; or &#8216;g&#8217; to specify the number of significant figures). The format specification may include one optional flag &#8216;(&#8216;+ &#8216;-&#8216;, &#8216;#&#8217;, or a space), followed by an optional value for the minimum field width, and an optional precision specification that begins with a period (e.g., &#8216;.6&#8217;). In addition to the digits, the field width includes the decimal point, the exponent, and the sign if any of these are shown. A width specification is typically used with fixed-point decimal to have columns of numbers align at the decimal point; it normally is not useful with &#8216;units&#8217;. Non-floating-point type specifiers make no sense for &#8216;units&#8217;, and are forbidden. </p>
+<p> By default, results of conversions are shown to eight significant figures; this can be changed with the &#8216;--exponential&#8217; and &#8216;--output-format&#8217; options. The former sets an exponential format (i.e., scientific notation) like that used in the original Unix &#8216;units&#8217; program; the latter allows the format to be given as that of the printf function in the ANSI C standard. </p>
+<p> The format recognized with the &#8216;--output-format&#8217; option is a subset of that for printf(). Only a floating-point format of the form &#8216;%'[<i>flag</i>][<i>width</i>][ &#8216;.&#8217;<i>precision</i>]<i>type</i> is allowed: it must begin with &#8216;%&#8217;, and must end with a floating-point type specifier &#8216;(&#8216;E or &#8216;e&#8217; for scientific notation, &#8216;f&#8217; for fixed-point decimal, or &#8216;G&#8217; or &#8216;g&#8217; to specify the number of significant figures). The format specification may include one optional flag &#8216;(&#8216;+ &#8216;-&#8216;, &#8216;#&#8217;, or a space), followed by an optional value for the minimum field width, and an optional precision specification that begins with a period (e.g., &#8216;.6&#8217;). In addition to the digits, the field width includes the decimal point, the exponent, and the sign if any of these are shown. A width specification is typically used with fixed-point decimal to have columns of numbers align at the decimal point; it normally is not useful with &#8216;units&#8217;. Non-floating-point type specifiers make no sense for &#8216;units&#8217;, and are forbidden. </p>
 <p> The default format is &#8216;%.8g&#8217;; for greater precision, you could specify &#8216;-o %.15g&#8217;. The &#8216;G&#8217; and &#8216;g&#8217; formats use exponential format whenever the exponent would be less than -5, so the value 0.000013 displays as &#8216;1.3e-005&#8217;. If you prefer fixed-point display, you might specify &#8216;-o %.8f&#8217;; however, very small numbers may display very few significant figures, and for very small numbers, may show nothing but zeros. </p>
 <p> See the documentation for printf() for more detailed descriptions of the format specification. </p>
 <h2>LOCALIZATION</h2>
@@ -819,7 +819,7 @@ line          1|12 inch
 <p> The standard units data file is written in Unicode using the UTF-8 encoding. Portions of the file that are not plain ASCII begin with &#8216;!utf8&#8217; and end with &#8216;!endutf8&#8217;. As usual, the &#8216;!&#8217; must appear as the first character on the line. If a line of a data file contains byte sequences that are invalid UTF-8 or non-printing UTF-8 then &#8216;units&#8217; ignores the entire line. </p>
 <p> When &#8216;units&#8217; runs it checks the locale to determine the character set. If UTF-8 is listed, then &#8216;units&#8217; reads the utf8 definitions. If any other character set is in use, then &#8216;units&#8217; works in plain ASCII without support for extended characters. </p>
 <h2>READLINE SUPPORT</h2>
-<p> If the &#8216;readline&#8217; package has been compiled in, then when &#8216;units&#8217; is used interactively, numerous command line editing features are available. To check if your version of &#8216;units&#8217; includes &#8216;readline&#8217;, invoke the program with the &#8216;&#8211;version&#8217; option. </p>
+<p> If the &#8216;readline&#8217; package has been compiled in, then when &#8216;units&#8217; is used interactively, numerous command line editing features are available. To check if your version of &#8216;units&#8217; includes &#8216;readline&#8217;, invoke the program with the &#8216;--version&#8217; option. </p>
 <p> For complete information about &#8216;readline&#8217;, consult the documentation for the &#8216;readline&#8217; package. Without any configuration, &#8216;units&#8217; will allow editing in the style of emacs. Of particular use with &#8216;units&#8217; are the completion commands. </p>
 <p> If you type a few characters and then hit <i>ESC</i> followed by &#8216;<i>?</i>&#8216; then &#8216;units&#8217; will display a list of all the units that start with the characters typed. For example, if you type &#8216;<i>metr</i>&#8216; and then request completion, you will see something like this: </p>
 <pre>

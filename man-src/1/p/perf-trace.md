@@ -19,56 +19,56 @@ description: "perf-trace – strace inspired tool"
 <p> This is a live mode tool in addition to working with perf.data files like the other perf tools. Files can be generated using the <i>perf record</i> command but the session needs to include the raw_syscalls events (-e <i>raw_syscalls:*</i>). Alternatively, <i>perf trace record</i> can be used as a shortcut to automatically include the raw_syscalls events when writing events to a file. </p>
 <p> The following options apply to perf trace; options to perf trace record are found in the perf record man page.</p>
 <h2>OPTIONS</h2>
-<p> -a, &#8211;all-cpus</p>
+<p> -a, --all-cpus</p>
 <dl>
 <dd> System-wide collection from all CPUs.</dd></dl>
-<p> -e, &#8211;expr</p>
+<p> -e, --expr</p>
 <dl>
 <dd> List of events to show, currently only syscall names. Prefixing with ! shows all syscalls but the ones specified. You may need to escape it.</dd></dl>
-<p> -o, &#8211;output=</p>
+<p> -o, --output=</p>
 <dl>
 <dd> Output file name.</dd></dl>
-<p> -p, &#8211;pid=</p>
+<p> -p, --pid=</p>
 <dl>
 <dd> Record events on existing process ID (comma separated list).</dd></dl>
-<p> -t, &#8211;tid=</p>
+<p> -t, --tid=</p>
 <dl>
 <dd> Record events on existing thread ID (comma separated list).</dd></dl>
-<p> -u, &#8211;uid=</p>
+<p> -u, --uid=</p>
 <dl>
 <dd> Record events in threads owned by uid. Name or number.</dd></dl>
-<p> -v, &#8211;verbose=</p>
+<p> -v, --verbose=</p>
 <dl>
 <dd> Verbosity level.</dd></dl>
-<p> -i, &#8211;no-inherit</p>
+<p> -i, --no-inherit</p>
 <dl>
 <dd> Child tasks do not inherit counters.</dd></dl>
-<p> -m, &#8211;mmap-pages=</p>
+<p> -m, --mmap-pages=</p>
 <dl>
 <dd> Number of mmap data pages (must be a power of two) or size specification with appended unit character &#8211; B/K/M/G. The size is rounded up to have nearest pages power of two value.</dd></dl>
-<p> -C, &#8211;cpu</p>
+<p> -C, --cpu</p>
 <dl>
 <dd> Collect samples only on the list of CPUs provided. Multiple CPUs can be provided as a comma-separated list with no space: 0,1. Ranges of CPUs are specified with -: 0-2. In per-thread mode with inheritance mode on (default), Events are captured only when the thread executes on the designated CPUs. Default is to monitor all CPUs.</dd></dl>
-<p> &#8211;duration: Show only events that had a duration greater than N.M ms. </p>
-<p> &#8211;sched: Accrue thread runtime and provide a summary at the end of the session. </p>
-<p> -i &#8211;input Process events from a given perf data file. </p>
-<p> -T &#8211;time Print full timestamp rather time relative to first sample. </p>
-<p> &#8211;comm</p>
+<p> --duration: Show only events that had a duration greater than N.M ms. </p>
+<p> --sched: Accrue thread runtime and provide a summary at the end of the session. </p>
+<p> -i --input Process events from a given perf data file. </p>
+<p> -T --time Print full timestamp rather time relative to first sample. </p>
+<p> --comm</p>
 <dl>
-<dd> Show process COMM right beside its ID, on by default, disable with &#8211;no-comm.</dd></dl>
-<p> -s, &#8211;summary</p>
+<dd> Show process COMM right beside its ID, on by default, disable with --no-comm.</dd></dl>
+<p> -s, --summary</p>
 <dl>
 <dd> Show only a summary of syscalls by thread with min, max, and average times (in msec) and relative stddev.</dd></dl>
-<p> -S, &#8211;with-summary</p>
+<p> -S, --with-summary</p>
 <dl>
 <dd> Show all syscalls followed by a summary by thread with min, max, and average times (in msec) and relative stddev.</dd></dl>
-<p> &#8211;tool_stats</p>
+<p> --tool_stats</p>
 <dl>
 <dd> Show tool stats such as number of times fd&rarr;pathname was discovered thru hooking the open syscall return + vfs_getname or via reading /proc/pid/fd, etc.</dd></dl>
-<p> -F=[all|min|maj], &#8211;pf=[all|min|maj]</p>
+<p> -F=[all|min|maj], --pf=[all|min|maj]</p>
 <dl>
 <dd> Trace pagefaults. Optionally, you can specify whether you want minor, major or all pagefaults. Default value is maj.</dd></dl>
-<p> &#8211;syscalls</p>
+<p> --syscalls</p>
 <dl>
 <dd> Trace system calls. This options is enabled by default.</dd></dl>
 <h2>PAGEFAULTS</h2>
@@ -86,7 +86,7 @@ description: "perf-trace – strace inspired tool"
 <dd> &bull; addr level is either <i>k</i> for kernel dso or <i>.</i> for user dso.</dd></dl>
 <p> For symbols resolution you may need to install debugging symbols. </p>
 <p> Please be aware that duration is currently always 0 and doesn&#8217;t reflect actual time it took for fault to be handled! </p>
-<p> When &#8211;verbose specified, perf trace tries to print all available information for both IP and fault address in the form of m[blue]<code>dso [at] symbol</code>m[][2]+offset.</p>
+<p> When --verbose specified, perf trace tries to print all available information for both IP and fault address in the form of m[blue]<code>dso [at] symbol</code>m[][2]+offset.</p>
 <h2>EXAMPLES</h2>
 <p> Trace only major pagefaults: </p>
 <dl>

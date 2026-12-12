@@ -49,7 +49,7 @@ No increment, assignment, comparison, or indirection through valid instances of 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef typename std::iterator_traits&lt;ForwardIt&gt;::value_type Value;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ForwardIt current = d_first;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (; count &gt; 0; ++first, (void) ++current, &#8211;count) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (; count &gt; 0; ++first, (void) ++current, --count) {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::new (static_cast&lt;void*&gt;(std::addressof(*current))) Value(std::move(*first));<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} catch (&#8230;) {<br/>

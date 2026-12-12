@@ -10,7 +10,7 @@ description: "go – tool for managing Go source code"
 <p>go &#8211; tool for managing Go source code</p>
 <h2>Description</h2>
 <p>The &#8216;go test&#8217; command takes both flags that apply to &#8216;go test&#8217; itself and flags that apply to the resulting test binary. </p>
-<p> Several of the flags control profiling and write an execution profile suitable for &quot;go tool pprof&quot;; run &quot;go tool pprof -h&quot; for more information. The &#8211;alloc_space, &#8211;alloc_objects, and &#8211;show_bytes options of pprof control how the information is presented. </p>
+<p> Several of the flags control profiling and write an execution profile suitable for &quot;go tool pprof&quot;; run &quot;go tool pprof -h&quot; for more information. The --alloc_space, --alloc_objects, and --show_bytes options of pprof control how the information is presented. </p>
 <p> The following flags are recognized by the &#8216;go test&#8217; command and control the execution of any test:</p>
 <dl>
 <dt><code>-bench</code><i> regexp</i></dt>

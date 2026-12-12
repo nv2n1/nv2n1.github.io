@@ -208,9 +208,9 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <dt><code>-target &lt;architecture&gt;</code></dt>
 <dd> Specify the architecture to build for.</dd>
 <dt><code>--print-supported-cpus</code></dt>
-<dd> Print out a list of supported processors for the given target (specified through –target=&lt;architecture&gt; or -arch &lt;architecture&gt;). If no target is specified, the system default target will be used.</dd>
+<dd> Print out a list of supported processors for the given target (specified through --target=&lt;architecture&gt; or -arch &lt;architecture&gt;). If no target is specified, the system default target will be used.</dd>
 <dt><code>-mcpu=?, -mtune=?</code></dt>
-<dd> Aliases of –print-supported-cpus</dd>
+<dd> Aliases of --print-supported-cpus</dd>
 <dt><code>-march=&lt;cpu&gt;</code></dt>
 <dd> Specify that Clang should generate code for a specific processor family member and later. For example, if you specify -march=i486, the compiler is allowed to generate instructions that are valid on i486 and later processors, but which may not exist on earlier ones.</dd></dl>
 <h3>Code Generation Options</h3>

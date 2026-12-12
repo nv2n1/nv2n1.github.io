@@ -27,7 +27,7 @@ description: "wflinfo – a utility for printing OpenGL or OpenGL ES driver info
 <p> <code>-V</code> <i>MAJOR.MINOR</i><br/>
  <code>--version=</code><i>MAJOR.MINOR</i></p>
 <dl>
-<dd> For example &#8211;api=gl &#8211;version=3.2 would request OpenGL 3.2</dd></dl>
+<dd> For example --api=gl --version=3.2 would request OpenGL 3.2</dd></dl>
 <p> <code>--profile=</code><i>profile</i></p>
 <dl>
 <dd> Where <i>profile</i> is core, compat or none</dd></dl>
@@ -47,13 +47,13 @@ description: "wflinfo – a utility for printing OpenGL or OpenGL ES driver info
 <dd> Print wflinfo usage information</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dd> wflinfo &#8211;platform=glx &#8211;api=gl</dd></dl>
+<dd> wflinfo --platform=glx --api=gl</dd></dl>
 <dl>
-<dd> wflinfo &#8211;platform=x11_egl &#8211;api=gl &#8211;version=3.2 &#8211;profile=core</dd></dl>
+<dd> wflinfo --platform=x11_egl --api=gl --version=3.2 --profile=core</dd></dl>
 <dl>
-<dd> wflinfo &#8211;platform=wayland &#8211;api=gles3</dd></dl>
+<dd> wflinfo --platform=wayland --api=gles3</dd></dl>
 <dl>
-<dd> wflinfo &#8211;platform=gbm &#8211;api=gl &#8211;version=3.2 &#8211;verbose</dd></dl>
+<dd> wflinfo --platform=gbm --api=gl --version=3.2 --verbose</dd></dl>
 <dl>
 <dd> wflinfo -p gbm -a gl -V 3.2 -v</dd></dl>
 <h2>ISSUES</h2>

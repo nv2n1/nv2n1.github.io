@@ -9,7 +9,7 @@ description: "sg_read_long – send a SCSI READ LONG command"
 
 <p>sg_read_long &#8211; send a SCSI READ LONG command</p>
 <h2>Synopsis</h2>
-<p><code>sg_read_long</code> [<i>&#8211;16</i>] [<i>&#8211;correct</i>] [<i>&#8211;help</i>] [<i>&#8211;lba=LBA</i>] [<i>&#8211;out=OF</i>] [<i>&#8211;pblock</i>] [<i>&#8211;readonly</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] [<i>&#8211;xfer_len=BTL</i>] <i>DEVICE</i></p>
+<p><code>sg_read_long</code> [<i>&#8211;16</i>] [<i>--correct</i>] [<i>--help</i>] [<i>--lba=LBA</i>] [<i>--out=OF</i>] [<i>--pblock</i>] [<i>--readonly</i>] [<i>--verbose</i>] [<i>--version</i>] [<i>--xfer_len=BTL</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>Send SCSI READ LONG command to <i>DEVICE</i>. The read buffer is output in hex and ASCII to stdout or placed in a file. Note that the data returned includes the logical block data (typically 512 bytes for a disk) plus ECC information (whose format is proprietary) plus optionally other proprietary data.</p>
 <h2>Options</h2>
@@ -36,7 +36,7 @@ description: "sg_read_long – send a SCSI READ LONG command"
 <dt><code>-x</code>, <code>--xfer_len</code>=<i>BTL</i></dt>
 <dd>where <i>BTL</i> is the byte transfer length (default to 520). If the given value (or the default) does not match the &quot;long&quot; block size of the device, the appropriate <i>BTL</i> is deduced from the error response and printed (to stderr). The idea is that the user will retry this utility with the correct transfer length.</dd></dl>
 <h2>Notes</h2>
-<p>If a defective block is found and its contents, if any, has been retrieved then &quot;sg_reassign&quot; could be used to map out the defective block. Associated with such an action the number of elements in the &quot;grown&quot; defect list could be monitored (with &quot;sg_reassign &#8211;grown&quot;) as the disk could be nearing the end of its useful lifetime. </p>
+<p>If a defective block is found and its contents, if any, has been retrieved then &quot;sg_reassign&quot; could be used to map out the defective block. Associated with such an action the number of elements in the &quot;grown&quot; defect list could be monitored (with &quot;sg_reassign --grown&quot;) as the disk could be nearing the end of its useful lifetime. </p>
 <p> Various numeric arguments (e.g. <i>LBA</i>) may include multiplicative suffixes or be given in hexadecimal. See the &quot;NUMERIC ARGUMENTS&quot; section in the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page. </p>
 <p> As a data point, Fujitsu uses a 54 byte ECC (per block) which is capable of correcting up to a single burst error or 216 bits &quot;on the fly&quot;. [Information obtained from MAV20xxrc product manual.]</p>
 <h2>Exit Status</h2>

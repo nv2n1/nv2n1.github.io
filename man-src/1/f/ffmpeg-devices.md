@@ -17,8 +17,8 @@ description: "ffmpeg-devices – FFmpeg devices"
 <p> Options may be set by specifying &#8211;<i>option</i> <i>value</i> in the FFmpeg tools, or by setting the value explicitly in the device <tt>&quot;AVFormatContext&quot;</tt> options or using the <i>libavutil/opt.h</i> API for programmatic use.</p>
 <h2>INPUT DEVICES</h2>
 <p> Input devices are configured elements in FFmpeg which enable accessing the data coming from a multimedia device attached to your system. </p>
-<p> When you configure your FFmpeg build, all the supported input devices are enabled by default. You can list all available ones using the configure option &#8220;&#8211;list-indevs&#8221;. </p>
-<p> You can disable all the input devices using the configure option &#8220;&#8211;disable-indevs&#8221;, and selectively enable an input device using the option &quot;&#8211;enable-indev=<i></i><i>INDEV</i><i></i>&#8220;, or you can disable a particular input device using the option &#8221;&#8211;disable-indev=<i></i><i>INDEV</i><i></i>&quot;. </p>
+<p> When you configure your FFmpeg build, all the supported input devices are enabled by default. You can list all available ones using the configure option &#8220;--list-indevs&#8221;. </p>
+<p> You can disable all the input devices using the configure option &#8220;--disable-indevs&#8221;, and selectively enable an input device using the option &quot;&#8211;enable-indev=<i></i><i>INDEV</i><i></i>&#8220;, or you can disable a particular input device using the option &#8221;&#8211;disable-indev=<i></i><i>INDEV</i><i></i>&quot;. </p>
 <p> The option &#8220;-devices&#8221; of the ff* tools will display the list of supported input devices. </p>
 <p> A description of the currently available input devices follows.</p>
 <h3>alsa</h3>
@@ -834,8 +834,8 @@ hw : &lt;CARD&gt;[, &lt;DEV&gt;[, &lt;SUBDEV&gt;]]
 <dd> Set the grabbing region coordinates. They are expressed as offset from the top left corner of the X11 window and correspond to the <i>x_offset</i> and <i>y_offset</i> parameters in the device name. The default value for both options is 0.</dd></dl>
 <h2>OUTPUT DEVICES</h2>
 <p> Output devices are configured elements in FFmpeg that can write multimedia data to an output device attached to your system. </p>
-<p> When you configure your FFmpeg build, all the supported output devices are enabled by default. You can list all available ones using the configure option &#8220;&#8211;list-outdevs&#8221;. </p>
-<p> You can disable all the output devices using the configure option &#8220;&#8211;disable-outdevs&#8221;, and selectively enable an output device using the option &quot;&#8211;enable-outdev=<i></i><i>OUTDEV</i><i></i>&#8220;, or you can disable a particular input device using the option &#8221;&#8211;disable-outdev=<i></i><i>OUTDEV</i><i></i>&quot;. </p>
+<p> When you configure your FFmpeg build, all the supported output devices are enabled by default. You can list all available ones using the configure option &#8220;--list-outdevs&#8221;. </p>
+<p> You can disable all the output devices using the configure option &#8220;--disable-outdevs&#8221;, and selectively enable an output device using the option &quot;&#8211;enable-outdev=<i></i><i>OUTDEV</i><i></i>&#8220;, or you can disable a particular input device using the option &#8221;&#8211;disable-outdev=<i></i><i>OUTDEV</i><i></i>&quot;. </p>
 <p> The option &#8220;-devices&#8221; of the ff* tools will display the list of enabled output devices. </p>
 <p> A description of the currently available output devices follows.</p>
 <h3>alsa</h3>

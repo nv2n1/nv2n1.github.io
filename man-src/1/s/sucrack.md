@@ -20,9 +20,9 @@ description: "sucrack is a multithreaded Linux/UNIX tool for brute-force crackin
 <dt><i>-h</i></dt>
 <dd> print help message</dd>
 <dt><i>-a</i></dt>
-<dd> use ansi escape codes for nice looking statistics (requires &#8211;enable-statistics configuration flag)</dd>
+<dd> use ansi escape codes for nice looking statistics (requires --enable-statistics configuration flag)</dd>
 <dt><i>-s &lt;seconds&gt;</i></dt>
-<dd> statistics display intervall (requires &#8211;enable-statistics configuration flag)</dd>
+<dd> statistics display intervall (requires --enable-statistics configuration flag)</dd>
 <dt><i>-c</i></dt>
 <dd> only print statistics if a key other than `q&#8217; is pressed</dd>
 <dt><i>-r</i></dt>

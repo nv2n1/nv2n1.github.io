@@ -59,10 +59,10 @@ rabbitmq-plugins list -e rabbit
 <dl>
 <dl>
 <dd>
-<p> &#8211;offline</p>
+<p> --offline</p>
 </dd><dl>
 <dd>Just modify the enabled plugins file.</dd></dl>
-<p> &#8211;online</p>
+<p> --online</p>
 <dl>
 <dd> Treat failure to connect to the running broker as fatal.</dd></dl>
 <p> plugin</p>
@@ -78,10 +78,10 @@ rabbitmq-plugins enable rabbitmq_shovel rabbitmq_management
 <dl>
 <dl>
 <dd>
-<p> &#8211;offline</p>
+<p> --offline</p>
 </dd><dl>
 <dd>Just modify the enabled plugins file.</dd></dl>
-<p> &#8211;online</p>
+<p> --online</p>
 <dl>
 <dd> Treat failure to connect to the running broker as fatal.</dd></dl>
 <p> plugin</p>
@@ -97,10 +97,10 @@ rabbitmq-plugins disable amqp_client
 <dl>
 <dl>
 <dd>
-<p> &#8211;offline</p>
+<p> --offline</p>
 </dd><dl>
 <dd>Just modify the enabled plugins file.</dd></dl>
-<p> &#8211;online</p>
+<p> --online</p>
 <dl>
 <dd> Treat failure to connect to the running broker as fatal.</dd></dl>
 <p> plugin</p>

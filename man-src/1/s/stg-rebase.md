@@ -33,10 +33,10 @@ $ stg push next-patch..top-patch
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> -n, &#8211;nopush</p>
+<p> -n, --nopush</p>
 <dl>
 <dd> Do not push the patches back after rebasing.</dd></dl>
-<p> -m, &#8211;merged</p>
+<p> -m, --merged</p>
 <dl>
 <dd> Check for patches merged upstream.</dd></dl>
 <h2>STGIT</h2>

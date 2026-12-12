@@ -10,13 +10,13 @@ description: "tv_grab_pt_meo – Grab TV listings for MEO from SAPO in Portugal.
 
 <p> tv_grab_pt_meo &#8211; Grab TV listings for MEO from SAPO in Portugal. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_pt_meo &#8211;help </p>
-<p> tv_grab_pt_meo &#8211;configure [&#8211;config-file FILE] [&#8211;root-url URL] </p>
-<p> tv_grab_pt_meo [&#8211;config-file FILE] [&#8211;root-url URL]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]&nbsp;[&#8211;channel xmltvid,xmltvid,&#8230;]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
-<p> tv_grab_pt_meo &#8211;list-channels [&#8211;config-file FILE] [&#8211;root-url URL]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug]</p>
+<p> tv_grab_pt_meo --help </p>
+<p> tv_grab_pt_meo --configure [--config-file FILE] [--root-url URL] </p>
+<p> tv_grab_pt_meo [--config-file FILE] [--root-url URL]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days N]&nbsp;[--offset N]&nbsp;[--channel xmltvid,xmltvid,&#8230;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug] </p>
+<p> tv_grab_pt_meo --list-channels [--config-file FILE] [--root-url URL]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV and listings in XMLTV format for many stations available in Portugal. This program consumes the EPG service offering from SAPO at &lt;<a rel="nofollow" href="http://services.sapo.pt/Metadata/Service/EPG?culture=EN">http://services.sapo.pt/Metadata/Service/EPG?culture=EN</a>&gt;. See &lt;<a rel="nofollow" href="http://seguranca.sapo.pt/termosdeutilizacao/apis_rss_webservices.html">http://seguranca.sapo.pt/termosdeutilizacao/apis_rss_webservices.html</a>&gt; for their terms of service. (automatic translation suggests it&#8217;s free for personal use, verfication appreciated) </p>
 <p> First you must run <code>tv_grab_pt_meo --configure</code> to choose which stations you want to receive. </p>

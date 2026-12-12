@@ -15,7 +15,7 @@ description: "nicotine is a graphical client for the SoulSeek peer-to-peer netwo
 <p> <code>nicotine</code> is a GTK-based client for the SoulSeek peer-to-peer network written in Python.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code><i> &lt;file&gt;</i>, &#8211;config=<i>&lt;file&gt;</i></dt>
+<dt><code>-c</code><i> &lt;file&gt;</i>, --config=<i>&lt;file&gt;</i></dt>
 <dd> Use &lt;file&gt; as configuration file. If &lt;file&gt; does not exists a new empty configuration file will be created.</dd>
 <dt><code>-d, --disable-trayicon</code></dt>
 <dt><code>-t, --enable-trayicon</code></dt>

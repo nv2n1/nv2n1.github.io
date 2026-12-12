@@ -12,14 +12,14 @@ description: "nitrogen – X11 background previewer and setter"
 <h2>SYNOPSIS</h2>
 <p> <code>nitrogen [</code> <i>OPTIONS</i> <code>]</code> <i>DIRECTORY?</i></p>
 <h2>DESCRIPTION</h2>
-<p> In normal working mode, provides an interface which displays all pictures in the given DIRECTORY. From this interface, it is possible to set the X11 root pixmap either temporarily or set and store the picture, drawing mode, and X display for restoration later. If no directory is specified, it uses the stored directories in your &quot;library&quot; (as of 1.5). See the Preferences dialog. When the &#8211;restore option is passed, nitrogen sets all backgrounds that it has a configuration for and exits immediatly, for use in an .xinitrc or .xsession file.</p>
+<p> In normal working mode, provides an interface which displays all pictures in the given DIRECTORY. From this interface, it is possible to set the X11 root pixmap either temporarily or set and store the picture, drawing mode, and X display for restoration later. If no directory is specified, it uses the stored directories in your &quot;library&quot; (as of 1.5). See the Preferences dialog. When the --restore option is passed, nitrogen sets all backgrounds that it has a configuration for and exits immediatly, for use in an .xinitrc or .xsession file.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;no-recurse</dt>
+<dt>--no-recurse</dt>
 <dd> Do not recurse into subdirectories of DIRECTORY.</dd>
-<dt>&#8211;restore</dt>
+<dt>--restore</dt>
 <dd> Restores previously saved pictures to the root displays.</dd>
-<dt>&#8211;sort=[option]</dt>
+<dt>--sort=[option]</dt>
 <dd> Sorts the background list by the given option. By default, items are sorted as they are found on the filesystem, giving a quasi-newest first sorting order. Valid options are:</dd>
 <dl>
 <dl>
@@ -32,7 +32,7 @@ description: "nitrogen – X11 background previewer and setter"
 <dt>rtime</dt>
 <dd> Modified time, descending.</dd></dl>
 </dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> A mystery option which saves the iguanas of Sweden.</dd></dl>
 <h2>FILES</h2>
 <p> <i>~/.config/nitrogen/</i></p>

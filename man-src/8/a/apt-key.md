@@ -10,7 +10,7 @@ description: "apt-key – Deprecated APT key management utility"
 <p>apt-key &#8211; Deprecated APT key management utility</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>apt-key</code> [<code>--keyring&nbsp;</code><i>filename</i>] {add&nbsp;<i>filename</i> | del&nbsp;<i>keyid</i> | export&nbsp;<i>keyid</i> | exportall | list | finger | adv | update | net-update | {-v | &#8211;version} | {-h | &#8211;help}}</dt></dl>
+<dt> <code>apt-key</code> [<code>--keyring&nbsp;</code><i>filename</i>] {add&nbsp;<i>filename</i> | del&nbsp;<i>keyid</i> | export&nbsp;<i>keyid</i> | exportall | list | finger | adv | update | net-update | {-v | --version} | {-h | --help}}</dt></dl>
 <h2>Description</h2>
 <p><code>apt-key</code></p>
 <dd>is used to manage the list of keys used by apt to authenticate packages. Packages which have been authenticated using these keys will be considered trusted. </dd>

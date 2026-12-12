@@ -50,4 +50,4 @@ description: "iptraf – Interactive Colorful IP LAN Monitor"
 <h2>Author</h2>
 <p>Gerard Paul Java (riker [at] mozcom.com)</p>
 <h2>Manual Author</h2>
-<p>Frederic Peters (fpeters [at] debian.org), using iptraf &#8211;help General manual page modifications by Gerard Paul Java (riker [at] mozcom.com)</p>
+<p>Frederic Peters (fpeters [at] debian.org), using iptraf --help General manual page modifications by Gerard Paul Java (riker [at] mozcom.com)</p>

@@ -50,7 +50,7 @@ systemd-tmpfiles-clean.timer</pre>
 <dd>Ignore rules with paths that start with the specified prefix. This option can be specified multiple times.</dd></dl>
 <p> <code>-E</code></p>
 <dl>
-<dd>A shortcut for &quot;&#8211;exclude-prefix=/dev &#8211;exclude-prefix=/proc &#8211;exclude-prefix=/run &#8211;exclude-prefix=/sys&quot;, i.e. exclude the hierarchies typically backed by virtual or memory file systems. This is useful in combination with <code>--root=</code>, if the specified directory tree contains an OS tree without these virtual/memory file systems mounted in, as it is typically not desirable to create any files and directories below these subdirectories if they are supposed to be overmounted during runtime.</dd></dl>
+<dd>A shortcut for &quot;&#8211;exclude-prefix=/dev --exclude-prefix=/proc --exclude-prefix=/run --exclude-prefix=/sys&quot;, i.e. exclude the hierarchies typically backed by virtual or memory file systems. This is useful in combination with <code>--root=</code>, if the specified directory tree contains an OS tree without these virtual/memory file systems mounted in, as it is typically not desirable to create any files and directories below these subdirectories if they are supposed to be overmounted during runtime.</dd></dl>
 <p> <code>--root=</code><i>root</i></p>
 <dl>
 <dd>Takes a directory path as an argument. All paths will be prefixed with the given alternate <i>root</i> path, including config search paths. </dd>
@@ -128,7 +128,7 @@ systemd-tmpfiles-clean.timer</pre>
 <p> <i>$SYSTEMD_URLIFY</i></p>
 <dl>
 <dd>The value must be a boolean. Controls whether clickable links should be generated in the output for terminal emulators supporting this. This can be specified to override the decision that <code>systemd</code> makes based on <i>$TERM</i> and other conditions.</dd></dl>
-<h2>Unprivileged &#8211;Cleanup Operation</h2>
+<h2>Unprivileged --Cleanup Operation</h2>
 <p><code>systemd-tmpfiles</code> tries to avoid changing the access and modification times on the directories it accesses, which requires <code>CAP_FOWNER</code> privileges. When running as non-root, directories which are checked for files to clean up will have their access time bumped, which might prevent their cleanup.</p>
 <h2>Exit Status</h2>
 <p>On success, 0 is returned. If the configuration was syntactically invalid (syntax errors, missing arguments, &#8230;), so some lines had to be ignored, but no other errors occurred, <code>65</code> is returned (<code>EX_DATAERR</code> from /usr/include/sysexits.h). If the configuration was syntactically valid, but could not be executed (lack of permissions, creation of files in missing directories, invalid contents when writing to /sys/ values, &#8230;), <code>73</code> is returned (<code>EX_CANTCREAT</code> from /usr/include/sysexits.h). Otherwise, <code>1</code> is returned (<code>EXIT_FAILURE</code> from /usr/include/stdlib.h). </p>

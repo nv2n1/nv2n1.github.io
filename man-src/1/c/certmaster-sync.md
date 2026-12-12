@@ -17,7 +17,7 @@ description: "certmaster-sync — synchronize client certificates with Func."
 <p> The synchronization occurs by querying remote Func methods in <code>certmastermod</code> on the minion hosts. This will gather information, copy any new certificates, and remove any certificates that have been cleaned.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-f, &#8211;force</dt>
+<dt>-f, --force</dt>
 <dd> Override the configuration value for <code>sync_certs</code> in <i>/etc/certmaster/certmaster.conf</i></dd></dl>
 <h2>CONFIGURATION VALUES</h2>
 <dl>

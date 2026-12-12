@@ -24,26 +24,26 @@ git help[-a | --all[--[no - ] verbose]]
 <p> To display the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) man page, use <code>git help git</code>. </p>
 <p> This page can be displayed with <i>git help help</i> or <code>git help --help</code></p>
 <h2>OPTIONS</h2>
-<p> -a, &#8211;all</p>
+<p> -a, --all</p>
 <dl>
 <dd> Prints all the available commands on the standard output. This option overrides any given command or guide name.</dd></dl>
-<p> &#8211;verbose</p>
+<p> --verbose</p>
 <dl>
 <dd> When used with <code>--all</code> print description for all recognized commands. This is the default.</dd></dl>
-<p> -c, &#8211;config</p>
+<p> -c, --config</p>
 <dl>
 <dd> List all available configuration variables. This is a short summary of the list in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> -g, &#8211;guides</p>
+<p> -g, --guides</p>
 <dl>
 <dd> Prints a list of the Git concept guides on the standard output.</dd></dl>
-<p> -i, &#8211;info</p>
+<p> -i, --info</p>
 <dl>
 <dd> Display manual page for the command in the <i>info</i> format. The <i>info</i> program will be used for that purpose.</dd></dl>
-<p> -m, &#8211;man</p>
+<p> -m, --man</p>
 <dl>
 <dd> Display manual page for the command in the <i>man</i> format. This option may be used to override a value set in the <code>help.format</code> configuration variable. </dd>
 <p> By default the <i>man</i> program will be used to display the manual page, but the <code>man.viewer</code> configuration variable may be used to choose other display programs (see below).</dl>
-<p> -w, &#8211;web</p>
+<p> -w, --web</p>
 <dl>
 <dd> Display manual page for the command in the <i>web</i> (HTML) format. A web browser will be used for that purpose. </dd>
 <p> The web browser can be specified using the configuration variable <code>help.browser</code>, or <code>web.browser</code> if the former is not set. If none of these config variables is set, the <i>git web&#8211;browse</i> helper script (called by <i>git help</i>) will pick a suitable default. See <code>git-web--browse</code>(1) for more information about this.</dl>
@@ -94,7 +94,7 @@ git help[-a | --all[--[no - ] verbose]]
     [man "konq"] cmd = A_PATH_TO / konqueror
 </code></pre>
 </dd></dl>
-<h3>Note about git config &#8211;global</h3>
+<h3>Note about git config --global</h3>
 <p> Note that all these configuration variables should probably be set using the <code>--global</code> flag, for example like this: </p>
 <dl>
 <dd>

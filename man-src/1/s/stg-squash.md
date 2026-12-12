@@ -27,18 +27,18 @@ stg squash[options][--]&lt;patches&gt;
 <dd> 5. Push the other patches that were popped in step (1).</dd></dl>
 <p> Conflicts can occur whenever we push a patch; that is, in step (2) and (5). If there are conflicts, the command will stop so that you can resolve them.</p>
 <h2>OPTIONS</h2>
-<p> -n NAME, &#8211;name NAME</p>
+<p> -n NAME, --name NAME</p>
 <dl>
 <dd> Name of squashed patch.</dd></dl>
-<p> -m MESSAGE, &#8211;message MESSAGE</p>
+<p> -m MESSAGE, --message MESSAGE</p>
 <dl>
 <dd> Use MESSAGE instead of invoking the editor.</dd></dl>
-<p> -f FILE, &#8211;file FILE</p>
+<p> -f FILE, --file FILE</p>
 <dl>
 <dd> Use the contents of FILE instead of invoking the editor. (If FILE is &quot;-&quot;, write to stdout.)</dd></dl>
-<p> &#8211;save-template FILE</p>
+<p> --save-template FILE</p>
 <dl>
 <dd> Instead of running the command, just write the message template to FILE, and exit. (If FILE is &quot;-&quot;, write to stdout.) </dd>
-<p> When driving StGit from another program, it is often useful to first call a command with <i>&#8211;save-template</i>, then let the user edit the message, and then call the same command with <i>&#8211;file</i>.</dl>
+<p> When driving StGit from another program, it is often useful to first call a command with <i>--save-template</i>, then let the user edit the message, and then call the same command with <i>--file</i>.</dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

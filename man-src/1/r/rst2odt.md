@@ -31,7 +31,7 @@ description: "rst2odt – convert reST documents to OpenDocument text (ODT)"
 <dt><code>--source-link</code>,<code> -s</code></dt>
 <dd> Include a &quot;View document source&quot; link.</dd>
 <dt><code>--source-url=</code><i>&lt;URL&gt;</i></dt>
-<dd> Use &lt;URL&gt; for a source link; implies &#8211;source-link.</dd>
+<dd> Use &lt;URL&gt; for a source link; implies --source-link.</dd>
 <dt><code>--no-source-link</code></dt>
 <dd> Do not include a &quot;View document source&quot; link.</dd>
 <dt><code>--toc-entry-backlinks</code></dt>
@@ -63,7 +63,7 @@ description: "rst2odt – convert reST documents to OpenDocument text (ODT)"
 <dt><code>--quiet</code>,<code> -q</code></dt>
 <dd> Report no system messages. (Same as &quot;&#8211;report=5&quot;.)</dd>
 <dt><code>--halt=</code><i>&lt;level&gt;</i></dt>
-<dd> Halt execution at system messages at or above &lt;level&gt;. Levels as in &#8211;report. Default: 4 (severe).</dd>
+<dd> Halt execution at system messages at or above &lt;level&gt;. Levels as in --report. Default: 4 (severe).</dd>
 <dt><code>--strict</code></dt>
 <dd> Halt at the slightest problem. Same as &quot;&#8211;halt=info&quot;.</dd>
 <dt><code>--exit-status=</code><i>&lt;level&gt;</i></dt>

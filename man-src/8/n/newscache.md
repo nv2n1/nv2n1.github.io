@@ -9,7 +9,7 @@ description: "newscache – Cache for Network News Transport Protocol (NNTP)"
 
 <p>newscache &#8211; Cache for Network News Transport Protocol (NNTP)</p>
 <h2>Synopsis</h2>
-<p><code>newscache</code> [&#8211;version] [-h] [-v] [-f] [-c config-file] [-i] [-d] [-p] [-o]</p>
+<p><code>newscache</code> [--version] [-h] [-v] [-f] [-c config-file] [-i] [-d] [-p] [-o]</p>
 <h2>Description</h2>
 <p>NewsCache is a free cache server for USENET News. NewsCache acts to news reading clients like a news server, except that it stores only those articles that have been requested by at least one client. NewsCache targets problems of the current News System like network bandwidth consumption or the IO load caused by news clients. NewsCache acts to the upstream news server like a news reader programm.</p>
 <dl>

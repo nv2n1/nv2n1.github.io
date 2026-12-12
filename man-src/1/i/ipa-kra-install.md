@@ -16,7 +16,7 @@ description: "ipa-kra-install – Install a KRA on a server"
 <p> The KRA (Key Recovery Authority) is a component used to securely store secrets such as passwords, symmetric keys and private asymmetric keys. It is used as the back-end repository for the IPA Password Vault. </p>
 <p> ipa-kra-install can be run without replica_file to add KRA to the existing CA. ipa-kra-install will contact the CA to determine if a KRA has already been installed on another replica, and if so, will exit indicating that a replica_file is required. </p>
 <p> The replica_file is created using the ipa-replica-prepare utility. A new replica_file should be generated on the master IPA server after the KRA has been installed and configured, so that the replica_file will contain the master KRA configuration and system certificates. </p>
-<p> The uninstall option can be used to remove the KRA from the local IPA server. KRA instances on other replicas are not affected. The KRA will also be removed if the entire server is removed using ipa-server-install &#8211;uninstall.</p>
+<p> The uninstall option can be used to remove the KRA from the local IPA server. KRA instances on other replicas are not affected. The KRA will also be removed if the entire server is removed using ipa-server-install --uninstall.</p>
 <h2>OPTIONS</h2>
 <p> <code>-p</code> <i>DM_PASSWORD</i>, <code>--password</code>=<i>DM_PASSWORD</i> Directory Manager (existing master) password</p>
 <dl>

@@ -39,7 +39,7 @@ description: "scanadf – acquire multiple images from a scanner equipped with a
 <p> The <code>-r</code> or <code>--raw</code> option specifies that the raw image data be written to the output file as-is without interpretation. This disables the writing of the PNM header for basic frame types. This feature is usually used in conjunction with the <code>--scan-script</code> option where the scan script uses the environment variables to understand the format and parameters of the image and converts the file to a more useful format. NOTE: With support for the optional frame types and the default handling of unrecognized frametypes, this option becomes less and less useful. </p>
 <p> As you might imagine, much of the power of <code>scanadf</code> comes from the fact that it can control any SANE backend. Thus, the exact set of command-line options depends on the capabilities of the selected device. To see the options for a device named <i>dev</i>, invoke <code>scanadf</code> via a command-line of the form: </p>
 <dl>
-<dd> scanadf &#8211;help &#8211;device <i>dev</i></dd></dl>
+<dd> scanadf --help --device <i>dev</i></dd></dl>
 <p> The documentation for the device-specific options printed by <code>--help</code> is explained in the manual page for <code>scanimage.</code> </p>
 <h2>FILES</h2>
 <dl>
@@ -56,6 +56,6 @@ description: "scanadf – acquire multiple images from a scanner equipped with a
 <dl>
 <dd>
  <code>sane-bh</code> &#8211; Bell+Howell Copiscan II series scanners.<br/>
- <code>sane-hp</code> &#8211; Hewlett Packard scanners. A patch to the sane-hp backend is necessary. The &#8211;scantype=ADF option must be specified (earlier versions of the backend used the &#8211;scan-from-adf option, instead).<br/>
- <code>sane-umax</code> &#8211; UMAX scanners. Support exists in build 12 and later. The &#8211;source=&quot;Automatic Document Feeder&quot; option must be specified.
+ <code>sane-hp</code> &#8211; Hewlett Packard scanners. A patch to the sane-hp backend is necessary. The --scantype=ADF option must be specified (earlier versions of the backend used the --scan-from-adf option, instead).<br/>
+ <code>sane-umax</code> &#8211; UMAX scanners. Support exists in build 12 and later. The --source=&quot;Automatic Document Feeder&quot; option must be specified.
 </dd></dl>

@@ -44,7 +44,7 @@ description: "suricata – Suricata"
 <dt><code>-D</code></dt>
 <dd> Normally if you run Suricata on your console, it keeps your console occupied. You can not use it for other purposes, and when you close the window, Suricata stops running. If you run Suricata as deamon (using the -D option), it runs at the background and you will be able to use the console for other tasks without disturbing the engine running.</dd>
 <dt><code>--runmode &lt;runmode&gt;</code></dt>
-<dd> With the <i>&#8211;runmode</i> option you can set the runmode that you would like to use. This command line option can override the yaml runmode option. </dd>
+<dd> With the <i>--runmode</i> option you can set the runmode that you would like to use. This command line option can override the yaml runmode option. </dd>
 <p> Runmodes are: <i>workers</i>, <i>autofp</i> and <i>single</i>. </p>
 <p> For more information about runmodes see <code>Runmodes</code> in the user guide.</p>
 <dt><code>-F &lt;bpf filter file&gt;</code></dt>
@@ -105,7 +105,7 @@ description: "suricata – Suricata"
 <h2>OPTIONS FOR DEVELOPERS</h2>
 <dl>
 <dt><code>-u</code></dt>
-<dd> Run the unit tests and exit. Requires that Suricata be compiled with <i>&#8211;enable-unittests</i>.</dd>
+<dd> Run the unit tests and exit. Requires that Suricata be compiled with <i>--enable-unittests</i>.</dd>
 <dt><code>-U, --unittest-filter=REGEX</code></dt>
 <dd> With the -U option you can select which of the unit tests you want to run. This option uses REGEX. Example of use: suricata -u -U http</dd>
 <dt><code>--list-unittests</code></dt>

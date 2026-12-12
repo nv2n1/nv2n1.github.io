@@ -10,14 +10,14 @@ description: "guilt-refresh – Refresh topmost applied patch"
 
 <p> guilt-refresh &#8211; Refresh topmost applied patch </p>
 <h2>SYNOPSIS</h2>
-<p> <i>guilt-refresh</i> [&#8211;git] [&#8211;diffstat]</p>
+<p> <i>guilt-refresh</i> [--git] [--diffstat]</p>
 <h2>DESCRIPTION</h2>
 <p> Refresh topmost applied patch with changes in the working copy.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;git</p>
+<p> --git</p>
 <dl>
 <dd> Generate a patch which uses all the features offered by the git diff format (e.g., rename and copy detection).</dd></dl>
-<p> &#8211;diffstat</p>
+<p> --diffstat</p>
 <dl>
 <dd> Include a diffstat output in the patch file. Useful for cases where patches will be submitted with other tools. </dd>
 <p> If the command line option is omitted, the corresponding git-config option &quot;guilt.diffstat&quot; will be queried. So this would enable diffstat output by default: </p>

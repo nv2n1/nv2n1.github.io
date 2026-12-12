@@ -118,7 +118,7 @@ description: "libmemcached_configuration – libmemcached Documentation"
 <dl>
 <dt><code>INCLUDE</code></dt>
 <dd>
-<p> Include a file in configuration. Unlike &#8211;CONFIGURE-FILE= this will not reset memcached_st</p>
+<p> Include a file in configuration. Unlike --CONFIGURE-FILE= this will not reset memcached_st</p>
 </dd><dt><code>RESET</code></dt>
 <dd>
 <p> Reset memcached_st and continue to process.</p>

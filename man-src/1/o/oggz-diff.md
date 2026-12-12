@@ -12,9 +12,9 @@ description: "oggz-diff — Hexdump the packets of two Ogg files and output diff
 &nbsp;</p>
 <h2>SYNOPSIS</h2>
 <p> <code>oggz-diff</code> [options] [OGGZDUMP_OPTIONS] [DIFF_OPTIONS] file1.ogg file2.ogg </p>
-<p> <code>options:</code> [&#8211;verbose ] [-v | &#8211;version ] [-h | &#8211;help ] </p>
-<p> <code>OGGZDUMP_OPTIONS:</code> [-b | &#8211;binary ] [-x | &#8211;hexadecimal ] [-c content-type | &#8211;content-type content-type ] [-s serialno | &#8211;serialno serialno ] [-O | &#8211;hide-offset ] [-S | &#8211;hide-serialno ] [-G | &#8211;hide-granulepos ] [-P | &#8211;hide-packetno ] </p>
-<p> <code>DIFF_OPTIONS:</code> [-q | &#8211;brief ] [-C NUM | &#8211;context[=NUM] ] [-u | -U NUM | &#8211;unified[=NUM] ] [-e | &#8211;ed ] [&#8211;normal ] [&#8211;rcs ] [-y | &#8211;side-by-side ] [-l | &#8211;paginate ]</p>
+<p> <code>options:</code> [--verbose ] [-v | --version ] [-h | --help ] </p>
+<p> <code>OGGZDUMP_OPTIONS:</code> [-b | --binary ] [-x | --hexadecimal ] [-c content-type | --content-type content-type ] [-s serialno | --serialno serialno ] [-O | --hide-offset ] [-S | --hide-serialno ] [-G | --hide-granulepos ] [-P | --hide-packetno ] </p>
+<p> <code>DIFF_OPTIONS:</code> [-q | --brief ] [-C NUM | --context[=NUM] ] [-u | -U NUM | --unified[=NUM] ] [-e | --ed ] [--normal ] [--rcs ] [-y | --side-by-side ] [-l | --paginate ]</p>
 <h2>Description</h2>
 <p> <code>oggz-diff</code> is a <code>sh</code> script which uses <code>oggz-dump</code> to generate hexadecimal packet dumps of each input file, then outputs the difference between these dumps using <code>diff</code>.<br/>
 &nbsp;</p>
@@ -23,67 +23,67 @@ description: "oggz-diff — Hexdump the packets of two Ogg files and output diff
 &nbsp;</p>
 <h3>oggz-dump format options</h3>
 <dl>
-<dt>-b, &#8211;binary</dt>
+<dt>-b, --binary</dt>
 <dd> Generate a binary dump of each packet<br/>
 &nbsp;</dd>
-<dt>-x, &#8211;hexadeciaml</dt>
+<dt>-x, --hexadeciaml</dt>
 <dd> Generate a hexadecimal dump of each packet<br/>
 &nbsp;</dd></dl>
 <h3>oggz-dump filtering options</h3>
 <dl>
-<dt>-c <code>content-type</code>, &#8211;content-type <code>content-type</code></dt>
+<dt>-c <code>content-type</code>, --content-type <code>content-type</code></dt>
 <dd> Dump only the logical bitstreams for a specific <code>content-type</code>. Run <code><a href="/docs/linux/man/1-oggz-known-codecs/">oggz-known-codecs</a></code><code>(1)</code> for a full list of codecs known by the installed version of oggz.<br/>
 &nbsp;</dd>
-<dt>-s <code>serialno</code>, &#8211;serialno <code>serialno</code></dt>
+<dt>-s <code>serialno</code>, --serialno <code>serialno</code></dt>
 <dd> Dump only the logical bitstream with specified <code>serialno</code>.<br/>
 &nbsp;</dd>
-<dt>-O, &#8211;hide-offset</dt>
+<dt>-O, --hide-offset</dt>
 <dd> Hide the byte offset field of the preamble for each packet dumped. This is particularly useful when comparing Ogg bitstreams that differ only in page structure.<br/>
 &nbsp;</dd>
-<dt>-S, &#8211;hide-serialno</dt>
+<dt>-S, --hide-serialno</dt>
 <dd> Hide the serialno field of the preamble for each packet dumped. This is particularly useful when comparing Ogg bitstreams that differ only in serialno assignment.<br/>
 &nbsp;</dd>
-<dt>-G, &#8211;hide-granulepos</dt>
+<dt>-G, --hide-granulepos</dt>
 <dd> Hide the granulepos field of the preamble for each packet dumped.<br/>
 &nbsp;</dd>
-<dt>-P, &#8211;hide-packetno</dt>
+<dt>-P, --hide-packetno</dt>
 <dd> Hide the packetno field of the preamble for each packet dumped.<br/>
 &nbsp;</dd></dl>
 <h3>diff options</h3>
-<p> The -w (&#8211;ignore-all-space) option to <code>diff</code> <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>is always implied. </p>
+<p> The -w (--ignore-all-space) option to <code>diff</code> <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>is always implied. </p>
 <p>&nbsp;</p>
 <dl>
-<dt>-q, &#8211;brief</dt>
+<dt>-q, --brief</dt>
 <dd> Output only whether files differ.<br/>
 &nbsp;</dd>
-<dt>-C <code>NUM</code>, &#8211;context[=<code>NUM</code>]</dt>
+<dt>-C <code>NUM</code>, --context[=<code>NUM</code>]</dt>
 <dd> Output NUM lines of copied context.<br/>
 &nbsp;</dd>
-<dt>-u, -U <code>NUM</code>, &#8211;unified[=<code>NUM</code>]</dt>
+<dt>-u, -U <code>NUM</code>, --unified[=<code>NUM</code>]</dt>
 <dd> Output NUM (default 3) lines of unified context.<br/>
 &nbsp;</dd>
-<dt>-e, &#8211;ed</dt>
+<dt>-e, --ed</dt>
 <dd> Output an ed script.<br/>
 &nbsp;</dd>
-<dt>&#8211;normal</dt>
+<dt>--normal</dt>
 <dd> Output a normal diff.<br/>
 &nbsp;</dd>
-<dt>&#8211;rcs</dt>
+<dt>--rcs</dt>
 <dd> Output an RCS format diff.<br/>
 &nbsp;</dd>
-<dt>-y, &#8211;side-by-side</dt>
+<dt>-y, --side-by-side</dt>
 <dd> Output in two columns.<br/>
 &nbsp;</dd>
-<dt>-l, &#8211;paginate</dt>
+<dt>-l, --paginate</dt>
 <dd> Pass the output through <code>pr</code> to paginate it.<br/>
 &nbsp;</dd></dl>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt>&#8211;verbose</dt>
+<dt>--verbose</dt>
 <dd> Display verbose messages.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Display version information and exit.</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display usage information and exit.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Conrad Parker</p>

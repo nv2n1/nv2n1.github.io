@@ -42,7 +42,7 @@ description: "docker-image-push – Push an image or a repository to a registry"
 </dd></dl>
 <p> You should see both rhel-httpd and registry-host:5000/myadmin/rhel-httpd listed. </p>
 <h3>Push all tags of an image</h3>
-<p> Use the -a (or &#8211;all-tags) option to push To push all tags of a local image. </p>
+<p> Use the -a (or --all-tags) option to push To push all tags of a local image. </p>
 <p> The following example creates multiple tags for an image, and pushes all those tags to Docker Hub. </p>
 <dl>
 <dd>
@@ -66,7 +66,7 @@ registry-host:5000/myname/myimage   v1.0       6d5fcfe5ff17   2 hours ago  1.22M
 registry-host:5000/myname/myimage   v1.0.1     6d5fcfe5ff17   2 hours ago  1.22MB
 </pre>
 </dd></dl>
-<p> When pushing with the &#8211;all-tags option, all tags of the registry-host:5000/myname/myimage image are pushed: </p>
+<p> When pushing with the --all-tags option, all tags of the registry-host:5000/myname/myimage image are pushed: </p>
 <dl>
 <dd>
 <pre>

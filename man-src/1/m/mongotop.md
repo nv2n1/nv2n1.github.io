@@ -65,12 +65,12 @@ description: "mongotop – MongoDB Activity Monitor"
 <dt><code>--sslPEMKeyFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the <code>.pem</code> file that contains both the SSL certificate and key. Specify the file name of the <code>.pem</code> file using relative or absolute paths. </p>
-<p> This option is required when using the <i>&#8211;ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
+<p> This option is required when using the <i>--ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslPEMKeyPassword &lt;value&gt;</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>&#8211;sslPEMKeyFile</i>). Use <i>&#8211;sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongotop</code> will redact the password from all logging and reporting output. </p>
-<p> If the private key in the PEM file is encrypted and you do not specify <i>&#8211;sslPEMKeyPassword</i>, <code>mongotop</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
+<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>--sslPEMKeyFile</i>). Use <i>--sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongotop</code> will redact the password from all logging and reporting output. </p>
+<p> If the private key in the PEM file is encrypted and you do not specify <i>--sslPEMKeyPassword</i>, <code>mongotop</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslCRLFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
@@ -82,7 +82,7 @@ description: "mongotop – MongoDB Activity Monitor"
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslFIPSMode</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Directs <code>mongotop</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>&#8211;sslFIPSMode</i>. </p>
+<p> Directs <code>mongotop</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>--sslFIPSMode</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--username &lt;username&gt;, -u</code></dt>
 <dd> Specifies a username with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--password</code> and <code>--authenticationDatabase</code> options.</dd>
@@ -90,7 +90,7 @@ description: "mongotop – MongoDB Activity Monitor"
 <dd> Specifies a password with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--username</code> and <code>--authenticationDatabase</code> options.</dd>
 <dt><code>--authenticationDatabase &lt;dbname&gt;</code></dt>
 <dd> New in version 2.4. </dd>
-<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongotop</code> assumes that the database specified as the argument to the <i>&#8211;db</i> option holds the user&#8217;s credentials.</p>
+<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongotop</code> assumes that the database specified as the argument to the <i>--db</i> option holds the user&#8217;s credentials.</p>
 <dt><code>--authenticationMechanism &lt;name&gt;</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Specifies the authentication mechanism. By default, the authentication mechanism is <code>MONGODB-CR</code>, which is the MongoDB challenge/response authentication mechanism. In MongoDB Enterprise, <code>mongotop</code> also includes support for <code>GSSAPI</code> to handle Kerberos authentication. See <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication">http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication</a> for more information about Kerberos authentication.</p>
@@ -100,15 +100,15 @@ description: "mongotop – MongoDB Activity Monitor"
 <dd> The final argument is the length of time, in seconds, that <code>mongotop</code> waits in between calls. By default <code>mongotop</code> returns data every second.</dd></dl>
 <h2>FIELDS</h2>
 <p> <code>mongotop</code> returns time values specified in milliseconds (ms.) </p>
-<p> <code>mongotop</code> only reports active namespaces or databases, depending on the <i>&#8211;locks</i> option. If you don&#8217;t see a database or collection, it has received no recent activity. You can issue a simple operation in the <code>mongo</code> shell to generate activity to affect the output of <code>mongotop</code>.</p>
+<p> <code>mongotop</code> only reports active namespaces or databases, depending on the <i>--locks</i> option. If you don&#8217;t see a database or collection, it has received no recent activity. You can issue a simple operation in the <code>mongo</code> shell to generate activity to affect the output of <code>mongotop</code>.</p>
 <dl>
 <dt><code>mongotop.ns</code></dt>
 <dd> Contains the database namespace, which combines the database name and collection. </dd>
-<p> Changed in version 2.2: If you use the <i>&#8211;locks</i>, the <code>ns</code> field does not appear in the <code>mongotop</code> output. </p>
+<p> Changed in version 2.2: If you use the <i>--locks</i>, the <code>ns</code> field does not appear in the <code>mongotop</code> output. </p>
 <dt><code>mongotop.db</code></dt>
 <dd> New in version 2.2. </dd>
 <p> Contains the name of the database. The database named <code>.</code> refers to the global lock, rather than a specific database. </p>
-<p> This field does not appear unless you have invoked <code>mongotop</code> with the <i>&#8211;locks</i> option.</p>
+<p> This field does not appear unless you have invoked <code>mongotop</code> with the <i>--locks</i> option.</p>
 <dt><code>mongotop.total</code></dt>
 <dd> Provides the total amount of time that this <code>mongod</code> spent operating on this namespace.</dd>
 <dt><code>mongotop.read</code></dt>
@@ -143,7 +143,7 @@ test.system.namespaces         0ms         0ms         0ms
 <pre>
 mongotop 300
 </pre>
-<p> To report the use of per-database locks, use <i>mongotop &#8211;locks</i>, which produces the following output: </p>
+<p> To report the use of per-database locks, use <i>mongotop --locks</i>, which produces the following output: </p>
 <pre>
 $ mongotop --locks
 connected to: 127.0.0.1

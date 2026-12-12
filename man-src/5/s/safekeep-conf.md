@@ -67,7 +67,7 @@ description: "safekeep.conf – Configuration file for '"
 <dd>This is the default size to be used for any snapshots without a size value specified. It is passed to <i><a href="/docs/linux/man/8-lvcreate/">lvcreate</a>(8)</i> (LVM2), including the specification of a percentage (%). If not otherwise specified, the percentage is based on unallocated space (i.e. LVM2 <i>%FREE</i>), which is different to the interpretation within the &lt;snapshot&gt; option. This value is optional, it defaults to <i>20%FREE</i>.</dd></dl>
 <p> ssh.keygen.type</p>
 <dl>
-<dd>The SSH private key type to generate when <i>safekeep &#8211;keys</i> is used. This is passed to <i><a href="/docs/linux/man/1-ssh-keygen/">ssh-keygen</a>(1)</i> and not all valid types may be accepted on all systems. Only SSH protocol version 2 keys are accepted. This value is optional, it defaults to <i>rsa</i>.</dd></dl>
+<dd>The SSH private key type to generate when <i>safekeep --keys</i> is used. This is passed to <i><a href="/docs/linux/man/1-ssh-keygen/">ssh-keygen</a>(1)</i> and not all valid types may be accepted on all systems. Only SSH protocol version 2 keys are accepted. This value is optional, it defaults to <i>rsa</i>.</dd></dl>
 <p> ssh.keygen.bits</p>
 <dl>
 <dd>Specifies the number of bits in the SSH private key to create. This is passed to <i><a href="/docs/linux/man/1-ssh-keygen/">ssh-keygen</a>(1)</i> and only certain sizes are accepted, depending of the key type. If no value is required, e.g. for <i>ecdsa</i> key type, give this option with no corresponding bit size. This value is optional, it defaults to <i>4096</i>.</dd></dl>

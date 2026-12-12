@@ -17,9 +17,9 @@ description: "ark – KDE archiving tool"
 <p> Ark is a program for managing various compressed file formats within KDE. Archives can be viewed, extracted, created and modified with Ark. The program can handle various formats such as tar, gzip, bzip2, zip, rar (when the appropriate libraries or command-line programs are installed).</p>
 <h2>OPERATION MODES</h2>
 <p> Ark can be used either as a stand-alone GUI program as well as a command-line program in order to perform some specific tasks. </p>
-<p> If invoked without the -b (&#8211;batch) or -c (&#8211;add) options, Ark is started as a normal GUI program. </p>
-<p> When the -b (&#8211;batch) option is used, Ark can be used to extract the contents of one or more files directly from the command-line, without launching its GUI. </p>
-<p> When the -c (&#8211;add) option is used, Ark prompts for files that should be added to a new archive or to an existing archive. </p>
+<p> If invoked without the -b (--batch) or -c (--add) options, Ark is started as a normal GUI program. </p>
+<p> When the -b (--batch) option is used, Ark can be used to extract the contents of one or more files directly from the command-line, without launching its GUI. </p>
+<p> When the -c (--add) option is used, Ark prompts for files that should be added to a new archive or to an existing archive. </p>
 <h2>OPTIONS</h2>
 <p> <code>-d, --dialog</code></p>
 <dl>

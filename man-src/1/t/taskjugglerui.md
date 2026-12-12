@@ -45,7 +45,7 @@ description: "_______TaskjugglerUI ____ – a KDE graphical front-end for taskju
 <h2>See Also</h2>
 <p>/usr/share/doc/taskjuggler/index.html , <a href="/docs/linux/man/1-taskjuggler/">taskjuggler</a>(1)</p>
 <h2>Author</h2>
-<p>This manual page was written by Fathi Boudra &lt; &lt;fboudra [at] free.fr&gt; &gt; based on the output of TaskjugglerUI &#8211;help for the Debian(TM) system (but may be used by others). </p>
+<p>This manual page was written by Fathi Boudra &lt; &lt;fboudra [at] free.fr&gt; &gt; based on the output of TaskjugglerUI --help for the Debian(TM) system (but may be used by others). </p>
 <p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 any later version published by the Free Software Foundation. </p>
 <p> On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL .</p>
 <h2>Author</h2>

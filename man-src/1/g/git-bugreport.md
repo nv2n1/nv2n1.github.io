@@ -24,7 +24,7 @@ git bugreport[(-o | --output - directory) &lt; path &gt; ][(-s | --suffix) &lt; 
 <dd> &bull; Actual behavior</dd></dl>
 <p> The following information is captured automatically: </p>
 <dl>
-<dd> &bull; <i>git version &#8211;build-options</i></dd></dl>
+<dd> &bull; <i>git version --build-options</i></dd></dl>
 <dl>
 <dd> &bull; uname sysname, release, version, and machine strings</dd></dl>
 <dl>
@@ -35,10 +35,10 @@ git bugreport[(-o | --output - directory) &lt; path &gt; ][(-s | --suffix) &lt; 
 <dd> &bull; $SHELL</dd></dl>
 <p> This tool is invoked via the typical Git setup process, which means that in some cases, it might not be able to launch &#8211; for example, if a relevant config file is unreadable. In this kind of scenario, it may be helpful to manually gather the kind of information listed above when manually asking for help.</p>
 <h2>OPTIONS</h2>
-<p> -o &lt;path&gt;, &#8211;output-directory &lt;path&gt;</p>
+<p> -o &lt;path&gt;, --output-directory &lt;path&gt;</p>
 <dl>
 <dd> Place the resulting bug report file in <code>&lt;path&gt;</code> instead of the current directory.</dd></dl>
-<p> -s &lt;format&gt;, &#8211;suffix &lt;format&gt;</p>
+<p> -s &lt;format&gt;, --suffix &lt;format&gt;</p>
 <dl>
 <dd> Specify an alternate suffix for the bugreport name, to create a file named <i>git-bugreport-&lt;formatted suffix&gt;</i>. This should take the form of a <a href="/docs/linux/man/3-strftime/">strftime</a>(3) format string; the current local time will be used.</dd></dl>
 <h2>GIT</h2>

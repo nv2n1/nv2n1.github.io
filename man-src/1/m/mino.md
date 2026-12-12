@@ -19,19 +19,19 @@ description: "Mino – a user friendly text editor for GNU/Linux console/xterm"
 &nbsp;&nbsp;4-&nbsp;ِAdvanced: &#8230; And more GNU keys in<br/>
 &nbsp;&nbsp;5-&nbsp;ِExpert: Very few DOS keys, most are GNU keys<br/>
 &nbsp;&nbsp;6-&nbsp;ِVeteran: Only GNU keys, no DOS-like keys<br/>
-&nbsp;&nbsp; You start with level 1 by default. To set your level, call the mino with &#8216;&#8211;levelX&#8217; or &#8216;-lX&#8217; options, </p>
+&nbsp;&nbsp; You start with level 1 by default. To set your level, call the mino with &#8216;--levelX&#8217; or &#8216;-lX&#8217; options, </p>
 <p> Which keys are defined for which level?<br/>
  =======================================<br/>
  There is a table showing the DOS-like key combinations along with their respective GNU key bindings in the README file installed with this package. To read more about the levels of experience and the keybindings, please refer to the README file, accessible from the Help menu in mino. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;reset-config</dt>
+<dt>--reset-config</dt>
 <dd> To reset the configuration file</dd>
-<dt>&#8211;help, -h</dt>
+<dt>--help, -h</dt>
 <dd> Print command line help, including short instructions on the command line options, without starting the program</dd>
-<dt>&#8211;version, -v</dt>
+<dt>--version, -v</dt>
 <dd> Show program version</dd>
-<dt>&#8211;levelX, -lX</dt>
+<dt>--levelX, -lX</dt>
 <dd> Set the level of experience, where X is a number in the range 1 to 6</dd>
 <dt>file-name</dt>
 <dd> If you want to load a file into mino on program startup</dd></dl>

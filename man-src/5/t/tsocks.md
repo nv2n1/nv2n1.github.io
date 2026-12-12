@@ -30,7 +30,7 @@ description: "tsocks.conf – configuration file for"
 <p>The following directives are used in the tsocks configuration file: </p>
 <dl>
 <dt><i>server</i></dt>
-<dd>The IP address of the SOCKS server (e.g &quot;server = 10.1.4.253&quot;). Only one server may be specified per path block, or one outside a path block (to define the default server). Unless &#8211;disable-hostnames was specified to configure at compile time the server can be specified as a hostname (e.g &quot;server = socks.nec.com&quot;) </dd>
+<dd>The IP address of the SOCKS server (e.g &quot;server = 10.1.4.253&quot;). Only one server may be specified per path block, or one outside a path block (to define the default server). Unless --disable-hostnames was specified to configure at compile time the server can be specified as a hostname (e.g &quot;server = socks.nec.com&quot;) </dd>
 <dt><i>server_port</i></dt>
 <dd>The port on which the SOCKS server receives requests. Only one server_port may be specified per path block, or one outside a path (for the default server). This directive is not required if the server is on the standard port (1080). </dd>
 <dt><i>server_type</i></dt>

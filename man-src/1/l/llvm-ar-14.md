@@ -13,10 +13,10 @@ description: "llvm-ar – LLVM archiver"
 <p> <code>llvm-ar</code> [-]{dmpqrstx}[abcDilLNoOPsSTuUvV] [relpos] [count] archive [files...]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>llvm-ar</code> command is similar to the common Unix utility, <code>ar</code>. It archives several files, such as objects and LLVM bitcode files into a single archive library that can be linked into a program. However, the archive can contain any kind of file. By default, <code>llvm-ar</code> generates a symbol table that makes linking faster because only the symbol table needs to be consulted, not each individual file member of the archive. </p>
-<p> The <code>llvm-ar</code> command can be used to <i>read</i> archive files in SVR4, GNU, BSD and Darwin format, and <i>write</i> in the GNU, BSD, and Darwin style archive files. If an SVR4 format archive is used with the <i>r</i> (replace), <i>d</i> (delete), <i>m</i> (move) or <i>q</i> (quick update) operations, the archive will be reconstructed in the format defined by <i>&#8211;format</i>. </p>
+<p> The <code>llvm-ar</code> command can be used to <i>read</i> archive files in SVR4, GNU, BSD and Darwin format, and <i>write</i> in the GNU, BSD, and Darwin style archive files. If an SVR4 format archive is used with the <i>r</i> (replace), <i>d</i> (delete), <i>m</i> (move) or <i>q</i> (quick update) operations, the archive will be reconstructed in the format defined by <i>--format</i>. </p>
 <p> Here's where <code>llvm-ar</code> departs from previous <code>ar</code> implementations: </p>
 <p> <i>The following option is not supported</i> [f] &#8211; truncate inserted filenames </p>
-<p> <i>The following options are ignored for compatibility</i> –plugin=&lt;string&gt; &#8211; load a plugin which adds support for other file formats </p>
+<p> <i>The following options are ignored for compatibility</i> --plugin=&lt;string&gt; &#8211; load a plugin which adds support for other file formats </p>
 <p> [l] &#8211; ignored in <code>ar</code> </p>
 <p> <i>Symbol Table</i> Since <code>llvm-ar</code> supports bitcode files, the symbol table it creates includes both native and bitcode symbols. </p>
 <p> <i>Deterministic Archives</i> By default, <code>llvm-ar</code> always uses zero for timestamps and UIDs/GIDs to write archives in a deterministic mode. This is equivalent to the <i>D</i> modifier being enabled by default. If you wish to maintain compatibility with other <code>ar</code> implementations, you can pass the <i>U</i> modifier to write actual timestamps and UIDs/GIDs. </p>
@@ -46,7 +46,7 @@ description: "llvm-ar – LLVM archiver"
 <dd> Replace existing <i>files</i> or insert them at the end of the <code>archive</code> if they do not exist. The <i>a</i>, <i>b</i>, <i>T</i> and <i>u</i> modifiers apply to this operation. If no <i>files</i> are specified, the archive is not modified. </dd>
 <p> t[v] .. option:: t [vO] Print the table of contents. Without any modifiers, this operation just prints the names of the members to the standard output stream. With the <i>v</i> modifier, <code>llvm-ar</code> also prints out the file type (B=bitcode, S=symbol table, blank=regular file), the permission mode, the owner and group, are ignored when extracting <i>files</i> and set to placeholder values when adding size, and the date. With the <i>O</i> modifier, display member offsets. If any <i>files</i> are specified, the listing is only for those files. If no <i>files</i> are specified, the table of contents for the whole archive is printed.</p>
 <dt><code>V</code></dt>
-<dd> A synonym for the <i>&#8211;version</i> option.</dd>
+<dd> A synonym for the <i>--version</i> option.</dd>
 <dt><code>x [oP]</code></dt>
 <dd> Extract <code>archive</code> members back to files. The <i>o</i> modifier applies to this operation. This operation retrieves the indicated <i>files</i> from the archive and writes them back to the operating system's file system. If no <i>files</i> are specified, the entire archive is extracted.</dd></dl>
 <h3>Modifiers (operation specific)</h3>

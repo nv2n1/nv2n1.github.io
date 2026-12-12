@@ -19,35 +19,35 @@ description: "twolame – an optimised MPEG Audio Layer 2 (MP2) encoder"
 <h3>Output File</h3>
 <p> If no output filename is specified, then suffix of the input filename is automatically changed to .mp2. To write the encoded audio to STDOUT then use &#8211; as the output filename.</p>
 <h3>Input Options</h3>
-<p> -r, &#8211;raw-input</p>
+<p> -r, --raw-input</p>
 <dl>
 <dd> Specifies that input is raw signed PCM audio. If audio is stereo, than audio samples are interleaved between the two channels.</dd></dl>
-<p> -x, &#8211;byte-swap</p>
+<p> -x, --byte-swap</p>
 <dl>
 <dd> Force byte-swapping of the input. Endian detection is performed automatically by libsndfile, so this option shouldn&#8217;t normally be needed.</dd></dl>
-<p> -s, &#8211;samplerate &lt;int&gt;</p>
+<p> -s, --samplerate &lt;int&gt;</p>
 <dl>
 <dd> If inputting raw PCM sound, you must specify the sample rate of the audio in Hz. Valid sample rates: 16000, 22050, 24000, 32000, 44100, 48000Hz. Default sample rate is 44100Hz.</dd></dl>
-<p> &#8211;samplesize &lt;int&gt;</p>
+<p> --samplesize &lt;int&gt;</p>
 <dl>
 <dd> Specifies the sample size (in bits) of the raw PCM audio. Valid sample sizes: 8, 16, 24, 32. Default sample size is 16-bit.</dd></dl>
-<p> -N, &#8211;channels &lt;int&gt;</p>
+<p> -N, --channels &lt;int&gt;</p>
 <dl>
 <dd> If inputting raw PCM sound, you must specify the number of channels in the input audio. Default number of channels is 2.</dd></dl>
-<p> -g, &#8211;swap-channels</p>
+<p> -g, --swap-channels</p>
 <dl>
 <dd> Swap the Left and Right channels of a stereo input file.</dd></dl>
-<p> &#8211;scale &lt;float&gt;</p>
+<p> --scale &lt;float&gt;</p>
 <dl>
 <dd> Scale the input audio prior to encoding. All of the input audio is multiplied by specified value. Value between 0 and 1 will reduce the audio gain, and a value above 1 will increase the gain of the audio.</dd></dl>
-<p> &#8211;scale-l &lt;float&gt;</p>
+<p> --scale-l &lt;float&gt;</p>
 <dl>
-<dd> Same as &#8211;scale, but only affects the left channel.</dd></dl>
-<p> &#8211;scale-r &lt;float&gt;</p>
+<dd> Same as --scale, but only affects the left channel.</dd></dl>
+<p> --scale-r &lt;float&gt;</p>
 <dl>
-<dd> Same as &#8211;scale, but only affects the right channel.</dd></dl>
+<dd> Same as --scale, but only affects the right channel.</dd></dl>
 <h3>Output Options</h3>
-<p> -m, &#8211;mode &lt;char&gt;</p>
+<p> -m, --mode &lt;char&gt;</p>
 <dl>
 <dd> Choose the mode of the resulting audio. Default is auto. </dd>
 <dl>
@@ -61,10 +61,10 @@ description: "twolame – an optimised MPEG Audio Layer 2 (MP2) encoder"
 <dl>
 <dd> &bull; &quot;m&quot; mono</dd></dl>
 </dl>
-<p> -a, &#8211;downmix</p>
+<p> -a, --downmix</p>
 <dl>
 <dd> If the input file is stereo then, downmix the left and right input channels into a single mono channel.</dd></dl>
-<p> -b, &#8211;bitrate &lt;int&gt;</p>
+<p> -b, --bitrate &lt;int&gt;</p>
 <dl>
 <dd> Sets the total bitrate (in kbps) for the output file. The default bitrate depends on the number of input channels and samplerate. </dd>
 <dl>
@@ -74,62 +74,62 @@ description: "twolame – an optimised MPEG Audio Layer 2 (MP2) encoder"
 </code></pre>
 </dd></dl>
 </dl>
-<p> -P, &#8211;psyc-mode &lt;int&gt;</p>
+<p> -P, --psyc-mode &lt;int&gt;</p>
 <dl>
 <dd> Choose the psycho-acoustic model to use (-1 to 4). Model number -1 is turns off psycho-acoustic modelling and uses fixed default values instead. Please see the file <i>psycho</i> for a full description of each of the models available. Default model is 3.</dd></dl>
-<p> -v, &#8211;vbr</p>
+<p> -v, --vbr</p>
 <dl>
 <dd> Enable VBR mode. See <i>vbr</i> documentation file for details. Default VBR level is 5.0.</dd></dl>
-<p> -V, &#8211;vbr-level &lt;float&gt;</p>
+<p> -V, --vbr-level &lt;float&gt;</p>
 <dl>
 <dd> Enable VBR mode and set quality level. The higher the number the better the quality. Maximum range is -50 to 50 but useful range is -10 to 10. See <i>vbr</i> documentation file for details.</dd></dl>
-<p> -l, &#8211;ath &lt;float&gt;</p>
+<p> -l, --ath &lt;float&gt;</p>
 <dl>
 <dd> Set the ATH level. Default level is 0.0.</dd></dl>
-<p> -q, &#8211;quick &lt;int&gt;</p>
+<p> -q, --quick &lt;int&gt;</p>
 <dl>
 <dd> Enable quick mode. Only re-calculate psycho-acoustic model every specified number of frames.</dd></dl>
-<p> -S, &#8211;single-frame</p>
+<p> -S, --single-frame</p>
 <dl>
 <dd> Enables single frame mode: only a single frame of MPEG audio is output and then the program terminates.</dd></dl>
 <h3>Miscellaneous Options</h3>
-<p> -c, &#8211;copyright</p>
+<p> -c, --copyright</p>
 <dl>
 <dd> Turn on Copyright flag in output bitstream.</dd></dl>
-<p> -o, &#8211;non-original</p>
+<p> -o, --non-original</p>
 <dl>
 <dd> Turn off Original flag in output bitstream.</dd></dl>
-<p> &#8211;original</p>
+<p> --original</p>
 <dl>
 <dd> Turn on Original flag in output bitstream.</dd></dl>
-<p> -p, &#8211;protect</p>
+<p> -p, --protect</p>
 <dl>
 <dd> Enable CRC error protection in output bitstream. An extra 16-bit checksum is added to frames.</dd></dl>
-<p> -d, &#8211;padding</p>
+<p> -d, --padding</p>
 <dl>
 <dd> Turn on padding in output bitstream.</dd></dl>
-<p> -R, &#8211;reserve &lt;int&gt;</p>
+<p> -R, --reserve &lt;int&gt;</p>
 <dl>
 <dd> Reserve specified number of bits in the each from of the output bitstream.</dd></dl>
-<p> -e, &#8211;deemphasis &lt;char&gt;</p>
+<p> -e, --deemphasis &lt;char&gt;</p>
 <dl>
 <dd> Set the de-emphasis type (n/c/5). Default is none.</dd></dl>
-<p> -E, &#8211;energy</p>
+<p> -E, --energy</p>
 <dl>
 <dd> Turn on energy level extensions.</dd></dl>
 <h3>Verbosity Options</h3>
-<p> -t, &#8211;talkativity &lt;int&gt;</p>
+<p> -t, --talkativity &lt;int&gt;</p>
 <dl>
 <dd> Set the amount of information to be displayed on stderr (0 to 10). Default is 2.</dd></dl>
-<p> &#8211;quiet</p>
+<p> --quiet</p>
 <dl>
-<dd> Don&#8217;t send any messages to stderr, unless there is an error. (Same as &#8211;talkativity=0)</dd></dl>
-<p> &#8211;brief</p>
+<dd> Don&#8217;t send any messages to stderr, unless there is an error. (Same as --talkativity=0)</dd></dl>
+<p> --brief</p>
 <dl>
-<dd> Only display a minimal number of messages while encoding. This setting is quieter than the default talkativity setting. (Same as &#8211;talkativity=1)</dd></dl>
-<p> &#8211;verbose</p>
+<dd> Only display a minimal number of messages while encoding. This setting is quieter than the default talkativity setting. (Same as --talkativity=1)</dd></dl>
+<p> --verbose</p>
 <dl>
-<dd> Display an increased number of messages on stderr. This setting is useful to diagnose problems. (Same as &#8211;talkativity=4)</dd></dl>
+<dd> Display an increased number of messages on stderr. This setting is useful to diagnose problems. (Same as --talkativity=4)</dd></dl>
 <h2>RETURN CODES</h2>
 <p> If encoding completes successfully, then twolame will return 0. However if encoding is not successful, then it will return one of the following codes. </p>
 <dl>

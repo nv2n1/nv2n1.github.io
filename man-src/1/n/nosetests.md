@@ -15,7 +15,7 @@ description: "nosetests – Nicer testing for Python"
 <h3>DESCRIPTION</h3>
 <p> nose collects tests automatically from python source files, directories and packages found in its working directory (which defaults to the current working directory). Any python source file, directory or package that matches the testMatch regular expression (by default: <i>(?:^|[b_.-])[Tt]est)</i> will be collected as a test (or source for collection of tests). In addition, all other packages found in the working directory will be examined for python source files or directories that match testMatch. Package discovery descends all the way down the tree, so package.tests and package.sub.tests and package.sub.sub2.tests will all be collected. </p>
 <p> Within a test directory or package, any python source file matching testMatch will be examined for test cases. Within a test module, functions and classes whose names match testMatch and TestCase subclasses with any name will be loaded and executed as tests. Tests may use the assert keyword or raise AssertionErrors to indicate test failure. TestCase subclasses may do the same or use the various TestCase methods available. </p>
-<p> <code>It is important to note that the default behavior of nose is to not include tests from files which are executable.</code> To include tests from such files, remove their executable bit or use the &#8211;exe flag (see &#8216;Options&#8217; section below).</p>
+<p> <code>It is important to note that the default behavior of nose is to not include tests from files which are executable.</code> To include tests from such files, remove their executable bit or use the --exe flag (see &#8216;Options&#8217; section below).</p>
 <h3>Selecting Tests</h3>
 <p> To specify which tests to run, pass test names on the command line: </p>
 <pre>
@@ -66,7 +66,7 @@ nosetests --plugins
 <dt><code>-v=DEFAULT, --verbose=DEFAULT</code></dt>
 <dd> Be more verbose. [NOSE_VERBOSE]</dd>
 <dt><code>--verbosity=VERBOSITY</code></dt>
-<dd> Set verbosity; &#8211;verbosity=2 is the same as -v</dd>
+<dd> Set verbosity; --verbosity=2 is the same as -v</dd>
 <dt><code>-q=DEFAULT, --quiet=DEFAULT</code></dt>
 <dd> Be less verbose</dd>
 <dt><code>-c=FILES, --config=FILES</code></dt>
@@ -185,7 +185,7 @@ nosetests --plugins
 <dt><code>--no-skip</code></dt>
 <dd> Disable special handling of SkipTest exceptions.</dd>
 <dt><code>--with-id</code></dt>
-<dd> Enable plugin TestId: Activate to add a test id (like #1) to each test name output. Activate with &#8211;failed to rerun failing tests only.<br/>
+<dd> Enable plugin TestId: Activate to add a test id (like #1) to each test name output. Activate with --failed to rerun failing tests only.<br/>
 &nbsp;[NOSE_WITH_ID]</dd>
 <dt><code>--id-file=FILE</code></dt>
 <dd> Store test ids found in test runs in this file. Default is the file .noseids in the working directory.</dd>

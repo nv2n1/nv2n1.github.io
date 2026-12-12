@@ -66,7 +66,7 @@ description: "pdfgrep – search pdf files for a regular expression"
 <dd> Use PASSWORD to decrypt the PDF-files. <code>Note</code> that this password will show up in your command history and the output of <i><a href="/docs/linux/man/1-ps/">ps</a></i>(1). So please do not use this if the security of <i>PASSWORD</i> is important. It is also currently not possible to use individual passwords for different files.</dd></dl>
 <p> <code>-m</code>, <code>--max-count</code> <i>NUM</i></p>
 <dl>
-<dd> Stop reading a file after <i>NUM</i> matching lines. When the -c or &#8211;count option is also used, pdfgrep does not output a count greater than <i>NUM</i>.</dd></dl>
+<dd> Stop reading a file after <i>NUM</i> matching lines. When the -c or --count option is also used, pdfgrep does not output a count greater than <i>NUM</i>.</dd></dl>
 <p> <code>--unac</code></p>
 <dl>
 <dd> Remove accents and ligatures from both the search pattern and the PDF documents. This is useful if you want to search for a word containing &quot;ae&quot;, but the PDF uses the single character &quot;æ&quot; instead. See <code>unac(3)</code> and <code>unaccent(1)</code> for details. </dd>

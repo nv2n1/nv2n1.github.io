@@ -10,7 +10,7 @@ description: "kcookiejar4 – KDE HTTP cookie daemon"
 <p>kcookiejar4 &#8211; KDE HTTP cookie daemon</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>kcookiejar4</code> [&#8211;help] [Generic-options] [Qt-options] [KDE-options] [&#8211;shutdown] [&#8211;remove<i>&nbsp;domain</i>] [&#8211;remove-all] [&#8211;reload-config]</dt></dl>
+<dt> <code>kcookiejar4</code> [--help] [Generic-options] [Qt-options] [KDE-options] [--shutdown] [--remove<i>&nbsp;domain</i>] [--remove-all] [--reload-config]</dt></dl>
 <h2>Description</h2>
 <p><code>kcookiejar4</code></p>
 <dd>handles the HTTP cookies providing a D-BUS service to store/retrieve/clean cookies.</dd>

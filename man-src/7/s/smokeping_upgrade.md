@@ -72,7 +72,7 @@ description: "smokeping_upgrade – Notes on upgrading Smokeping"
 <dd>The <tt>&quot;probe&quot;</tt> variable must now be set before any variables that depend on the selected probe. This is because setting <tt>&quot;probe&quot;</tt> modifies the grammar of the rest of the section dynamically at parse time. </dd>
 <p> Additionally, <tt>&quot;probe&quot;</tt> must now precede <tt>&quot;host&quot;</tt>, for reasons that have to do with the current implementation of mandatory variable checking. </p>
 <p> Both of these errors are recognized at parse time and produce error messages accordingly. </p>
-<p> Note for distributors: the <tt>&quot;smokeping&quot;</tt> command now has a new &#8216;&#8211;check&#8217; option that can be used to verify the syntax of the configuration file. It might be a good idea to do this on upgrade and give the user an explanatory note if the verification fails.</p>
+<p> Note for distributors: the <tt>&quot;smokeping&quot;</tt> command now has a new &#8216;--check&#8217; option that can be used to verify the syntax of the configuration file. It might be a good idea to do this on upgrade and give the user an explanatory note if the verification fails.</p>
 <dt>Target-specific variables in the Probes section</dt>
 <dd>This is not an incompatible change, but it is mentioned here nevertheless. Target-specific variables can now be specified in the Probes section as well, and the values given become defaults for all the targets.</dd>
 <dt>Timeouts</dt>

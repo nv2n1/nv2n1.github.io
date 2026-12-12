@@ -11,7 +11,7 @@ description: "hhvm – Execute PHP and Hack files"
 <p> hhvm &#8211; Execute PHP and Hack files</p>
 <h2>SYNOPSIS</h2>
 <p> <code>hhvm</code> [<i>OPTIONS</i>] [<i>-f</i>] file [<i>[</i>&#8212;<i>]</i>args<i>&#8230;</i>]<br/>
- <code>hhvm</code> &#8211;php [<i>PHP-OPTIONS</i>] [<i>-f</i>] file [<i>[</i>&#8212;<i>]</i>args<i>&#8230;</i>] </p>
+ <code>hhvm</code> --php [<i>PHP-OPTIONS</i>] [<i>-f</i>] file [<i>[</i>&#8212;<i>]</i>args<i>&#8230;</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> <code><a href="/docs/linux/man/1-hhvm/">hhvm</a></code>(1) (aka the HipHop Virtual Machine) is an open-source virtual machine designed for executing programs written in Hack and PHP. HHVM uses a just-in-time compilation approach to run programs. HHVM should be used standalone for command line (CLI) scripts or together with a FastCGI-based web server like nginx or apache to serve websites. </p>
 <p> This is the command line interface to HHVM. </p>
@@ -115,10 +115,10 @@ description: "hhvm – Execute PHP and Hack files"
 <dd> Set the XHProf run flags. </dd>
 </dl>
 <h2>PHP-OPTIONS</h2>
-<p> These are the options you can specify to the <code><a href="/docs/linux/man/1-hhvm/">hhvm</a></code>(1) executable when explicitly specifying the <i>&#8211;php</i> flag, or when the binary is named <code>php .</code> All PHP 5.x options are not supported at this point in time; we are planning to continue to add more option support. </p>
+<p> These are the options you can specify to the <code><a href="/docs/linux/man/1-hhvm/">hhvm</a></code>(1) executable when explicitly specifying the <i>--php</i> flag, or when the binary is named <code>php .</code> All PHP 5.x options are not supported at this point in time; we are planning to continue to add more option support. </p>
 <dl>
 <dt><code>-a, --interactive</code></dt>
-<dd> Similar to the same option when not specifying <i>&#8211;php .</i> Run HHVM interactively. This lets you enter snippets of PHP code that directly get executed. </dd>
+<dd> Similar to the same option when not specifying <i>--php .</i> Run HHVM interactively. This lets you enter snippets of PHP code that directly get executed. </dd>
 <dt><code>-c</code><i> FILE</i></dt>
 <dd> Use the specified <i>FILE</i> for configuration options. The file should be .ini format. </dd>
 <dt><code>-d</code><i> SETTING</i></dt>
@@ -140,9 +140,9 @@ description: "hhvm – Execute PHP and Hack files"
 <dd> Execute a PHP file. </dd>
 <dt><i>hhvm -c custom.ini foo.php</i></dt>
 <dd> Execute a PHP file given a certain configuration. </dd>
-<dt><i>hhvm &#8211;php -r &#8216;echo &quot;Hello Everyone!&quot;;&#8217;</i></dt>
-<dd> Execute code from the command line using the &#8211;php option and -r. </dd>
-<dt><i>hhvm -m server &#8211;port 9090</i></dt>
+<dt><i>hhvm --php -r &#8216;echo &quot;Hello Everyone!&quot;;&#8217;</i></dt>
+<dd> Execute code from the command line using the --php option and -r. </dd>
+<dt><i>hhvm -m server --port 9090</i></dt>
 <dd> Execute HHVM in server mode using a specified port. </dd>
 </dl>
 <h2>BUGS</h2>

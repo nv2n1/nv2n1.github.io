@@ -10,7 +10,7 @@ description: "sc – Splunk Client"
 
 <p> sc &#8211; Splunk Client </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sc</code> [&#8211;host &lt;host&gt;] [&#8211;port &lt;port&gt;] [&#8211;login &lt;login&gt;] [&#8211;password &lt;password&gt;] [&#8211;insecure] &lt;subcommand&gt; [&lt;arguments&gt;,&#8230;]</p>
+<p> <code>sc</code> [--host &lt;host&gt;] [--port &lt;port&gt;] [--login &lt;login&gt;] [--password &lt;password&gt;] [--insecure] &lt;subcommand&gt; [&lt;arguments&gt;,&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> This is remote client for Splunk log search engine based upon WWW::Splunk. It is currently quite limited in capabilities, but intended and designed to be extended in future.</p>
 <h2>OPTIONS</h2>
@@ -37,7 +37,7 @@ description: "sc – Splunk Client"
 <p> Defaults to unlimited.</p>
 <dt><code>-T</code>, <code>--until</code> <code>&lt;time&gt;</code></dt>
 <dd> Do not look for entries newer than given time. The format of the time specification is the same as for <code>--since</code> option. </dd>
-<p> If this or <i>&#8211;since</i> is <tt>&quot;rt&quot;</tt> a real-time search is conducted.</p>
+<p> If this or <i>--since</i> is <tt>&quot;rt&quot;</tt> a real-time search is conducted.</p>
 <dt><code>-f</code>, <code>--format</code> <i>compact</i>|<i>long</i>|<i>raw</i></dt>
 <dd> Switch output format style.</dd></dl>
 <h2>EXAMPLES</h2>

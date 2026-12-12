@@ -12,8 +12,8 @@ description: "euca-enable-vgw-route-propagation – Allow a VPC route table to o
 <h2>SYNOPSIS</h2>
 <p> euca-enable-vgw-route-propagation <code>--route-table</code> RTABLE <code>--vgw</code> VGATEWAY</p>
 <dl>
-<dt>[&#8211;show-empty-fields] [-U URL]</dt>
-<dd> [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dt>[--show-empty-fields] [-U URL]</dt>
+<dd> [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Allow a VPC route table to obtain routes from a virtual private gateway</p>
 <h3>optional arguments:</h3>

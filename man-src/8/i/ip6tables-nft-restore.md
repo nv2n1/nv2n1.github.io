@@ -40,9 +40,9 @@ description: "xtables-nft — iptables using nftables kernel api"
 <pre> iptables -V
  iptables v1.7 (nf_tables)</pre>
 <h2>Differences To Legacy Iptables</h2>
-<p>Because the xtables-nft tools use the nf_tables kernel API, rule additions and deletions are always atomic. Unlike iptables-legacy, iptables-nft -A .. will NOT need to retrieve the current ruleset from the kernel, change it, and re-load the altered ruleset. Instead, iptables-nft will tell the kernel to add one rule. For this reason, the iptables-legacy &#8211;wait option is a no-op in iptables-nft. </p>
+<p>Because the xtables-nft tools use the nf_tables kernel API, rule additions and deletions are always atomic. Unlike iptables-legacy, iptables-nft -A .. will NOT need to retrieve the current ruleset from the kernel, change it, and re-load the altered ruleset. Instead, iptables-nft will tell the kernel to add one rule. For this reason, the iptables-legacy --wait option is a no-op in iptables-nft. </p>
 <p> Use of the xtables-nft tools allow monitoring ruleset changes using the <code><a href="/docs/linux/man/8-xtables-monitor/">xtables-monitor</a>(8)</code> command. </p>
-<p> When using -j TRACE to debug packet traversal to the ruleset, note that you will need to use <code><a href="/docs/linux/man/8-xtables-monitor/">xtables-monitor</a>(8)</code> in &#8211;trace mode to obtain monitoring trace events.</p>
+<p> When using -j TRACE to debug packet traversal to the ruleset, note that you will need to use <code><a href="/docs/linux/man/8-xtables-monitor/">xtables-monitor</a>(8)</code> in --trace mode to obtain monitoring trace events.</p>
 <h2>Examples</h2>
 <p>One basic example is creating the skeleton ruleset in nf_tables from the xtables-nft tools, in a fresh machine: </p>
 <pre> root [at] machine:~# iptables-nft -L

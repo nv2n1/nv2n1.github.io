@@ -35,9 +35,9 @@ description: "zonec – NSD zone compiler version 3.2.4."
 <dt><code>-v</code></dt>
 <dd>Increase the verbosity of zonec. This flag can be specified multiple times to increase the level of verbosity. The first level of verbosity will print per zone summary information. The second level of will print progress information for each 10,000 RRs processed.</dd>
 <dt><code>-F</code></dt>
-<dd>Set debug facilities. (If compiled with &#8211;enable-checking.)</dd>
+<dd>Set debug facilities. (If compiled with --enable-checking.)</dd>
 <dt><code>-L</code></dt>
-<dd>Set debug level. (If compiled with &#8211;enable-checking.)</dd></dl>
+<dd>Set debug level. (If compiled with --enable-checking.)</dd></dl>
 <h2>Files</h2>
 <dl>
 <dt>/var/db/nsd/nsd.db</dt>

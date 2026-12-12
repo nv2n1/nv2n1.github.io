@@ -27,68 +27,68 @@ description: "blktrace – generate traces of the i/o traffic on block devices"
 <dd>The default behaviour for blktrace is to run forever until explicitly killed by the user (via a control-C, or sending SIGINT signal to the process via invocation the kill (1) utility). Also you can specify a run-time duration for blktrace via the <code>-w</code> option &#8212; then blktrace will run for the specified number of seconds, and then halt. </dd>
 <h2>Options</h2>
 <p>-A <i>hex-mask</i><br/>
- &#8211;set-mask=<i>hex-mask</i></p>
+ --set-mask=<i>hex-mask</i></p>
 <dl>
 <dd>Set filter mask to <i>hex-mask</i> (see below for masks)</dd></dl>
 <p> -a <i>mask</i><br/>
- &#8211;act-mask=<i>mask</i></p>
+ --act-mask=<i>mask</i></p>
 <dl>
 <dd>Add <i>mask</i> to current filter (see below for masks)</dd></dl>
 <p> -b <i>size</i><br/>
- &#8211;buffer-size=<i>size</i></p>
+ --buffer-size=<i>size</i></p>
 <dl>
 <dd>Specifies buffer size for event extraction (scaled by 1024). The default buffer size is 512KiB.</dd></dl>
 <p> -d <i>dev</i><br/>
- &#8211;dev=<i>dev</i></p>
+ --dev=<i>dev</i></p>
 <dl>
 <dd>Adds <i>dev</i> as a device to trace</dd></dl>
 <p> -I <i>file</i><br/>
- &#8211;input-devs=<i>file</i></p>
+ --input-devs=<i>file</i></p>
 <dl>
 <dd>Adds the devices found in <i>file</i> as devices to trace</dd></dl>
 <p> -n <i>num-sub</i><br/>
- &#8211;num-sub-buffers=<i>num-sub</i></p>
+ --num-sub-buffers=<i>num-sub</i></p>
 <dl>
 <dd>Specifies number of buffers to use. blktrace defaults to 4 sub buffers.</dd></dl>
 <p> -l<br/>
- &#8211;listen</p>
+ --listen</p>
 <dl>
 <dd>Run in network listen mode (blktrace server)</dd></dl>
 <p> -h <i>hostname</i><br/>
- &#8211;host=<i>hostname</i></p>
+ --host=<i>hostname</i></p>
 <dl>
 <dd>Run in network client mode, connecting to the given host</dd></dl>
 <p> -p <i>number</i><br/>
- &#8211;port=<i>number</i></p>
+ --port=<i>number</i></p>
 <dl>
 <dd>Network port to use (default 8462)</dd></dl>
 <p> -s<br/>
- &#8211;no-sendfile</p>
+ --no-sendfile</p>
 <dl>
 <dd>Make the network client NOT use sendfile() to transfer data</dd></dl>
 <p> -o <i>basename</i><br/>
- &#8211;output=<i>basename</i></p>
+ --output=<i>basename</i></p>
 <dl>
 <dd>Specifies base name for input files. Default is device.blktrace.cpu. Specifying -o &#8211; runs in live mode with blkparse (writing data to standard out).</dd></dl>
 <p> -D <i>dir</i><br/>
- &#8211;output-dir=<i>dir</i></p>
+ --output-dir=<i>dir</i></p>
 <dl>
 <dd>Prepend <i>file</i> to output file name(s) </dd>
 <p> This only works when supplying a single device, or when piping the output via &quot;-o -&quot; with multiple devices.</dl>
 <p> -r <i>rel-path</i><br/>
- &#8211;relay=<i>rel-path</i></p>
+ --relay=<i>rel-path</i></p>
 <dl>
 <dd>Specifies debugfs mount point</dd></dl>
 <p> -v<br/>
- &#8211;version</p>
+ --version</p>
 <dl>
 <dd>Outputs version</dd></dl>
 <p> -V<br/>
- &#8211;version</p>
+ --version</p>
 <dl>
 <dd>Outputs version</dd></dl>
 <p> -w <i>seconds</i><br/>
- &#8211;stopwatch=<i>seconds</i></p>
+ --stopwatch=<i>seconds</i></p>
 <dl>
 <dd>Sets run time to the number of seconds specified</dd></dl>
 <h2>Filter Masks</h2>

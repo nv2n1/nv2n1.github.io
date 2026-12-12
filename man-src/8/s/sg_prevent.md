@@ -9,14 +9,14 @@ description: "sg_prevent – send SCSI PREVENT ALLOW MEDIUM REMOVAL command"
 
 <p>sg_prevent &#8211; send SCSI PREVENT ALLOW MEDIUM REMOVAL command</p>
 <h2>Synopsis</h2>
-<p><code>sg_prevent</code> [<i>&#8211;allow</i>] [<i>&#8211;help</i>] [<i>&#8211;prevent=PC</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i></p>
+<p><code>sg_prevent</code> [<i>--allow</i>] [<i>--help</i>] [<i>--prevent=PC</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>Sends a SCSI PREVENT ALLOW MEDIUM REMOVAL command to <i>DEVICE</i>. The default action of this utility is to prevent the removing or ejecting of the medium from a drive. This is done by ignoring the SCSI START STOP UNIT command (see sg_start) and ignoring the eject button on the drive when the user presses it. Drives that hold removable disks, tape cartridges or cd/dvd media typically implement this command. The definition of the &quot;prevent&quot; codes for this command differ between disks and tapes (covered by SBC-3 and SSC-3) and cd/dvd drives (covered by MMC-5). The &quot;prevent codes&quot; described here are from MMC-5.</p>
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
 <dt><code>-a</code>, <code>--allow</code></dt>
-<dd>allow medium removal. This is equivalent to setting to &#8216;&#8211;prevent=2&#8217;. Cannot be used with <i>&#8211;prevent=PC</i> option (i.e. either use no options (hence prevent removal), this option or <i>&#8211;prevent=PC</i>).</dd>
+<dd>allow medium removal. This is equivalent to setting to &#8216;--prevent=2&#8217;. Cannot be used with <i>--prevent=PC</i> option (i.e. either use no options (hence prevent removal), this option or <i>--prevent=PC</i>).</dd>
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
 <dt><code>-p</code>, <code>--prevent</code>=<i>PC</i></dt>

@@ -16,37 +16,37 @@ description: "perf-report – Read perf.data (created by perf record) and displa
 <h2>DESCRIPTION</h2>
 <p> This command displays the performance counter profile information recorded via perf record.</p>
 <h2>OPTIONS</h2>
-<p> -i, &#8211;input=</p>
+<p> -i, --input=</p>
 <dl>
 <dd> Input file name. (default: perf.data unless stdin is a fifo)</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be more verbose. (show symbol address, etc)</dd></dl>
-<p> -n, &#8211;show-nr-samples</p>
+<p> -n, --show-nr-samples</p>
 <dl>
 <dd> Show the number of samples for each symbol</dd></dl>
-<p> &#8211;showcpuutilization</p>
+<p> --showcpuutilization</p>
 <dl>
 <dd> Show sample percentage for different cpu modes.</dd></dl>
-<p> -T, &#8211;threads</p>
+<p> -T, --threads</p>
 <dl>
 <dd> Show per-thread event counters</dd></dl>
-<p> -c, &#8211;comms=</p>
+<p> -c, --comms=</p>
 <dl>
-<dd> Only consider symbols in these comms. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the overhead column. See &#8211;percentage for more info.</dd></dl>
-<p> -d, &#8211;dsos=</p>
+<dd> Only consider symbols in these comms. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the overhead column. See --percentage for more info.</dd></dl>
+<p> -d, --dsos=</p>
 <dl>
-<dd> Only consider symbols in these dsos. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the overhead column. See &#8211;percentage for more info.</dd></dl>
-<p> -S, &#8211;symbols=</p>
+<dd> Only consider symbols in these dsos. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the overhead column. See --percentage for more info.</dd></dl>
+<p> -S, --symbols=</p>
 <dl>
-<dd> Only consider these symbols. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the overhead column. See &#8211;percentage for more info.</dd></dl>
-<p> &#8211;symbol-filter=</p>
+<dd> Only consider these symbols. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the overhead column. See --percentage for more info.</dd></dl>
+<p> --symbol-filter=</p>
 <dl>
 <dd> Only show symbols that match (partially) with this filter.</dd></dl>
-<p> -U, &#8211;hide-unresolved</p>
+<p> -U, --hide-unresolved</p>
 <dl>
 <dd> Only display entries resolved to a symbol.</dd></dl>
-<p> -s, &#8211;sort=</p>
+<p> -s, --sort=</p>
 <dl>
 <dd> Sort histogram entries by given key(s) &#8211; multiple keys can be specified in CSV format. Following sort keys are available: pid, comm, dso, symbol, parent, cpu, srcline, weight, local_weight. </dd>
 <dl>
@@ -128,7 +128,7 @@ and symbol_to, see '--branch-stack'.
 </dd></dl>
 </dl>
 </dl>
-<p> -F, &#8211;fields=</p>
+<p> -F, --fields=</p>
 <dl>
 <dd> Specify output field &#8211; multiple keys can be specified in CSV format. Following fields are available: overhead, overhead_sys, overhead_us, overhead_children, sample and period. Also it can contain any sort key(s). </dd>
 <dl>
@@ -169,22 +169,22 @@ symbol_daddr, dso_daddr, snoop, tlb, locked, see '--mem-mode'.
 </dd></dl>
 </dl>
 </dl>
-<p> -p, &#8211;parent=&lt;regex&gt;</p>
+<p> -p, --parent=&lt;regex&gt;</p>
 <dl>
-<dd> A regex filter to identify parent. The parent is a caller of this function and searched through the callchain, thus it requires callchain information recorded. The pattern is in the exteneded regex format and defaults to &quot;^sys_|^do_page_fault&quot;, see <i>&#8211;sort parent</i>.</dd></dl>
-<p> -x, &#8211;exclude-other</p>
+<dd> A regex filter to identify parent. The parent is a caller of this function and searched through the callchain, thus it requires callchain information recorded. The pattern is in the exteneded regex format and defaults to &quot;^sys_|^do_page_fault&quot;, see <i>--sort parent</i>.</dd></dl>
+<p> -x, --exclude-other</p>
 <dl>
 <dd> Only display entries with parent-match.</dd></dl>
-<p> -w, &#8211;column-widths=&lt;width[,width&#8230;]&gt;</p>
+<p> -w, --column-widths=&lt;width[,width&#8230;]&gt;</p>
 <dl>
 <dd> Force each column width to the provided list, for large terminal readability. 0 means no limit (default behavior).</dd></dl>
-<p> -t, &#8211;field-separator=</p>
+<p> -t, --field-separator=</p>
 <dl>
 <dd> Use a special separator character and don&#8217;t pad with spaces, replacing all occurrences of this separator in symbol names (and other output) with a <i>.</i> character, that thus it&#8217;s the only non valid separator.</dd></dl>
-<p> -D, &#8211;dump-raw-trace</p>
+<p> -D, --dump-raw-trace</p>
 <dl>
 <dd> Dump raw trace in ASCII.</dd></dl>
-<p> -g [type,min[,limit],order[,key]], &#8211;call-graph</p>
+<p> -g [type,min[,limit],order[,key]], --call-graph</p>
 <dl>
 <dd> Display call chains using type, min percent threshold, optional print limit and order. type can be either: </dd>
 <dl>
@@ -217,10 +217,10 @@ Default: fractal,0.5,callee,function.
 </dd></dl>
 </dl>
 </dl>
-<p> &#8211;children</p>
+<p> --children</p>
 <dl>
 <dd> Accumulate callchain of children to parent entry so that then can show up in the output. The output will have a new &quot;Children&quot; column and will be sorted on the data. It requires callchains are recorded.</dd></dl>
-<p> &#8211;max-stack</p>
+<p> --max-stack</p>
 <dl>
 <dd> Set the stack depth limit when parsing the callchain, anything beyond the specified depth will be ignored. This is a trade-off between information loss and faster processing especially for workloads that can have a very long callchain stack. </dd>
 <dl>
@@ -230,81 +230,81 @@ Default: 127
 </pre>
 </dd></dl>
 </dl>
-<p> -G, &#8211;inverted</p>
+<p> -G, --inverted</p>
 <dl>
 <dd> alias for inverted caller based call graph.</dd></dl>
-<p> &#8211;ignore-callees=&lt;regex&gt;</p>
+<p> --ignore-callees=&lt;regex&gt;</p>
 <dl>
 <dd> Ignore callees of the function(s) matching the given regex. This has the effect of collecting the callers of each such function into one place in the call-graph tree.</dd></dl>
-<p> &#8211;pretty=&lt;key&gt;</p>
+<p> --pretty=&lt;key&gt;</p>
 <dl>
 <dd> Pretty printing style. key: normal, raw</dd></dl>
-<p> &#8211;stdio</p>
+<p> --stdio</p>
 <dl>
 <dd> Use the stdio interface.</dd></dl>
-<p> &#8211;tui</p>
+<p> --tui</p>
 <dl>
-<dd> Use the TUI interface, that is integrated with annotate and allows zooming into DSOs or threads, among other features. Use of &#8211;tui requires a tty, if one is not present, as when piping to other commands, the stdio interface is used.</dd></dl>
-<p> &#8211;gtk</p>
+<dd> Use the TUI interface, that is integrated with annotate and allows zooming into DSOs or threads, among other features. Use of --tui requires a tty, if one is not present, as when piping to other commands, the stdio interface is used.</dd></dl>
+<p> --gtk</p>
 <dl>
 <dd> Use the GTK2 interface.</dd></dl>
-<p> -k, &#8211;vmlinux=&lt;file&gt;</p>
+<p> -k, --vmlinux=&lt;file&gt;</p>
 <dl>
 <dd> vmlinux pathname</dd></dl>
-<p> &#8211;kallsyms=&lt;file&gt;</p>
+<p> --kallsyms=&lt;file&gt;</p>
 <dl>
 <dd> kallsyms pathname</dd></dl>
-<p> -m, &#8211;modules</p>
+<p> -m, --modules</p>
 <dl>
 <dd> Load module symbols. WARNING: This should only be used with -k and a LIVE kernel.</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> Don&#8217;t complain, do it.</dd></dl>
-<p> &#8211;symfs=&lt;directory&gt;</p>
+<p> --symfs=&lt;directory&gt;</p>
 <dl>
 <dd> Look for files with symbols relative to this directory.</dd></dl>
-<p> -C, &#8211;cpu</p>
+<p> -C, --cpu</p>
 <dl>
 <dd> Only report samples for the list of CPUs provided. Multiple CPUs can be provided as a comma-separated list with no space: 0,1. Ranges of CPUs are specified with -: 0-2. Default is to report samples on all CPUs.</dd></dl>
-<p> -M, &#8211;disassembler-style=</p>
+<p> -M, --disassembler-style=</p>
 <dl>
 <dd> Set disassembler style for objdump.</dd></dl>
-<p> &#8211;source</p>
+<p> --source</p>
 <dl>
-<dd> Interleave source code with assembly code. Enabled by default, disable with &#8211;no-source.</dd></dl>
-<p> &#8211;asm-raw</p>
+<dd> Interleave source code with assembly code. Enabled by default, disable with --no-source.</dd></dl>
+<p> --asm-raw</p>
 <dl>
 <dd> Show raw instruction encoding of assembly instructions.</dd></dl>
-<p> &#8211;show-total-period</p>
+<p> --show-total-period</p>
 <dl>
 <dd> Show a column with the sum of periods.</dd></dl>
-<p> -I, &#8211;show-info</p>
+<p> -I, --show-info</p>
 <dl>
 <dd> Display extended information about the perf.data file. This adds information which may be very large and thus may clutter the display. It currently includes: cpu and numa topology of the host system.</dd></dl>
-<p> -b, &#8211;branch-stack</p>
+<p> -b, --branch-stack</p>
 <dl>
-<dd> Use the addresses of sampled taken branches instead of the instruction address to build the histograms. To generate meaningful output, the perf.data file must have been obtained using perf record -b or perf record &#8211;branch-filter xxx where xxx is a branch filter option. perf report is able to auto-detect whether a perf.data file contains branch stacks and it will automatically switch to the branch view mode, unless &#8211;no-branch-stack is used.</dd></dl>
-<p> &#8211;objdump=&lt;path&gt;</p>
+<dd> Use the addresses of sampled taken branches instead of the instruction address to build the histograms. To generate meaningful output, the perf.data file must have been obtained using perf record -b or perf record --branch-filter xxx where xxx is a branch filter option. perf report is able to auto-detect whether a perf.data file contains branch stacks and it will automatically switch to the branch view mode, unless --no-branch-stack is used.</dd></dl>
+<p> --objdump=&lt;path&gt;</p>
 <dl>
 <dd> Path to objdump binary.</dd></dl>
-<p> &#8211;group</p>
+<p> --group</p>
 <dl>
 <dd> Show event group information together.</dd></dl>
-<p> &#8211;demangle</p>
+<p> --demangle</p>
 <dl>
-<dd> Demangle symbol names to human readable form. It&#8217;s enabled by default, disable with &#8211;no-demangle.</dd></dl>
-<p> &#8211;demangle-kernel</p>
+<dd> Demangle symbol names to human readable form. It&#8217;s enabled by default, disable with --no-demangle.</dd></dl>
+<p> --demangle-kernel</p>
 <dl>
 <dd> Demangle kernel symbol names to human readable form (for C++ kernels).</dd></dl>
-<p> &#8211;mem-mode</p>
+<p> --mem-mode</p>
 <dl>
 <dd> Use the data addresses of samples in addition to instruction addresses to build the histograms. To generate meaningful output, the perf.data file must have been obtained using perf record -d -W and using a special event -e cpu/mem-loads/ or -e cpu/mem-stores/. See <i>perf mem</i> for simpler access.</dd></dl>
-<p> &#8211;percent-limit</p>
+<p> --percent-limit</p>
 <dl>
 <dd> Do not show entries which have an overhead under that percent. (Default: 0).</dd></dl>
-<p> &#8211;percentage</p>
+<p> --percentage</p>
 <dl>
-<dd> Determine how to display the overhead percentage of filtered entries. Filters can be applied by &#8211;comms, &#8211;dsos and/or &#8211;symbols options and Zoom operations on the TUI (thread, dso, etc). </dd>
+<dd> Determine how to display the overhead percentage of filtered entries. Filters can be applied by --comms, --dsos and/or --symbols options and Zoom operations on the TUI (thread, dso, etc). </dd>
 <dl>
 <dd>
 <pre>
@@ -314,11 +314,11 @@ the original value before and after the filter is applied.
 </pre>
 </dd></dl>
 </dl>
-<p> &#8211;header</p>
+<p> --header</p>
 <dl>
-<dd> Show header information in the perf.data file. This includes various information like hostname, OS and perf version, cpu/mem info, perf command line, event list and so on. Currently only &#8211;stdio output supports this feature.</dd></dl>
-<p> &#8211;header-only</p>
+<dd> Show header information in the perf.data file. This includes various information like hostname, OS and perf version, cpu/mem info, perf command line, event list and so on. Currently only --stdio output supports this feature.</dd></dl>
+<p> --header-only</p>
 <dl>
-<dd> Show only perf.data header (forces &#8211;stdio).</dd></dl>
+<dd> Show only perf.data header (forces --stdio).</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-perf-stat/">perf-stat</a></code>(1), <code><a href="/docs/linux/man/1-perf-annotate/">perf-annotate</a></code>(1) </p>

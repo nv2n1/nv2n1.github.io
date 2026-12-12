@@ -242,7 +242,7 @@ description: "geoqo – Geocaching DataBase"
 <dt>setname:</dt>
 <dd> default: created</dd></dl>
 <h2>SEARCHING THE DATABASE</h2>
-<p> The search system in geoqo is highly flexible and extensible. It supports multiple types of searching, which are documented below. The &#8220;-s&#8221; or &#8220;&#8211;search&#8221;. The format of the search field is as follows: </p>
+<p> The search system in geoqo is highly flexible and extensible. It supports multiple types of searching, which are documented below. The &#8220;-s&#8221; or &#8220;--search&#8221;. The format of the search field is as follows: </p>
 <pre>
   type:terms
 </pre>
@@ -676,7 +676,7 @@ description: "geoqo – Geocaching DataBase"
         [...]
 </pre>
 <h2>SETS: Searches, imports, and just about everything are saved in sets</h2>
-<p> Actually, just about everything is stored in a set. They&#8217;re a powerful way to &#8220;tag&#8221; a group of waypoints. The -N flag (or &#8211;set-name) flag specifies which name you want to store your current search results into (it&#8217;s currently required and will always store the results somewhere). </p>
+<p> Actually, just about everything is stored in a set. They&#8217;re a powerful way to &#8220;tag&#8221; a group of waypoints. The -N flag (or --set-name) flag specifies which name you want to store your current search results into (it&#8217;s currently required and will always store the results somewhere). </p>
 <p> Sets can be created from a search </p>
 <pre>
     &gt; geoqo -N search:47dad47 -s waypoint:owner_name=47dad47 -d list
@@ -1070,7 +1070,7 @@ switch):
 </pre>
 <p> That way the groundspeak_name which might have been &#8220;some cache&#8221; becomes &#8220;GCABCD/Trad: some cache&#8221; to give me more information about it. (actually, I use the gctodiff plugin too and use the newident field instead; see the gctodiff plugin for details).</p>
 <h2>Modify Setattr:</h2>
-<p> The &#8220;Setattr&#8221; plugin (short for &#8216;Set Attributes&#8217;) allows you to add your own &#8220;attributes&#8221; to waypoint(s). You must specify the command line option &#8220;&#8211;save&#8221; to get them to be saved permenently to the database though. You can pick any attribute name you want, although some other modify plugins (like the &#8220;solved&#8221; plugin) may expect particular attribute names. </p>
+<p> The &#8220;Setattr&#8221; plugin (short for &#8216;Set Attributes&#8217;) allows you to add your own &#8220;attributes&#8221; to waypoint(s). You must specify the command line option &#8220;--save&#8221; to get them to be saved permenently to the database though. You can pick any attribute name you want, although some other modify plugins (like the &#8220;solved&#8221; plugin) may expect particular attribute names. </p>
 <p> Atttributes can be used for just about anything. For example, you can use them to store notes, remember hints from other people, collect data for a complex puzzle cache, etc. </p>
 <p> Example of storing a note: </p>
 <pre>
@@ -1093,7 +1093,7 @@ switch):
   &gt; geoqo -s ident:GCABCD -e 'solved:+loc:out.loc'
 </pre>
 <p> The setattr plugin lets you store your own information about a cache into the database. Some of the other plugins use attributes to manipulate things (see the <i>solved</i> plugin for an example). Sometimes you may want your own &#8220;notes&#8221;. As an example, I modify Unknown puzzles that you solve in the field (instead of &#8220;in advance&#8221; puzzles like cross puzzles) with &#8220;setattr:infield=1&#8221;. (then I can use that attribute with the modifier: plugin to drop all unknowns that don&#8217;t have that attribute set or don&#8217;t have a &#8216;puzn&#8217; coordinate assigned showing I&#8217;ve solved it. </p>
-<p> <code>IMPORTANT</code><code>NOTE:</code> You must specify &#8211;save to the command line to have geoqo save your attribute changes back to the database. Otherwise you&#8217;re only setting attributes temporarily during the one-time call of geoqo.</p>
+<p> <code>IMPORTANT</code><code>NOTE:</code> You must specify --save to the command line to have geoqo save your attribute changes back to the database. Otherwise you&#8217;re only setting attributes temporarily during the one-time call of geoqo.</p>
 <h2>Math and Substitution</h2>
 <p> Math and Substition can be done by prefixing the values with &#8220;math:&#8221; and &#8220;substitute:&#8221; where the contents will be searched for names with other attribute names in ()s and replaced with the attribute values. And if the math: was used, it will then be evaluated. Multiple depth replacements/math will work. </p>
 <p> Here&#8217;s a more complex than needed example (the puzw attribute needs to be set as well for this to work): </p>
@@ -1912,90 +1912,90 @@ num GCID     Name
 <h2>COMMAND LINE OPTIONS</h2>
 <dl>
 <dt>-i STRING</dt>
-<dt>&#8211;import-file=STRING</dt>
+<dt>--import-file=STRING</dt>
 <dd> Import a file. File should be specified as type:file</dd>
 <dt>-n STRING</dt>
-<dt>&#8211;name=STRING</dt>
+<dt>--name=STRING</dt>
 <dd> Comma separated names to assign to the objects in the file</dd>
 <dt>-m STRING</dt>
-<dt>&#8211;modify=STRING</dt>
+<dt>--modify=STRING</dt>
 <dd> Modify the search set before displaying or exporting</dd>
 <dt>-e STRING</dt>
-<dt>&#8211;export-file=STRING</dt>
+<dt>--export-file=STRING</dt>
 <dd> Export a file. File should be specified as type:file</dd>
-<dt>&#8211;execute-script=FILENAME</dt>
+<dt>--execute-script=FILENAME</dt>
 <dt>-x FILENAME</dt>
 <dd> Run a script stored in FILENAME</dd></dl>
 <h2>Search Options:</h2>
 <dl>
 <dt>-s STRING</dt>
-<dt>&#8211;search=STRING</dt>
+<dt>--search=STRING</dt>
 <dd> Search terms for geocaches</dd>
-<dt>&#8211;limit=INTEGER</dt>
+<dt>--limit=INTEGER</dt>
 <dd> Maximum number of records to return for searches</dd>
 <dt>-N STRING</dt>
-<dt>&#8211;set-name=STRING</dt>
+<dt>--set-name=STRING</dt>
 <dd> Set/Search Storage Name (&#8216;search:geoqo&#8217;)</dd></dl>
 <h2>Display Options:</h2>
 <dl>
 <dt>-l</dt>
-<dt>&#8211;list-caches</dt>
+<dt>--list-caches</dt>
 <dd> List geocaches found in search</dd>
 <dt>-S</dt>
-<dt>&#8211;show-caches</dt>
+<dt>--show-caches</dt>
 <dd> Show details of geocaches found</dd>
 <dt>-L</dt>
-<dt>&#8211;show-logs</dt>
+<dt>--show-logs</dt>
 <dd> Show log messages in details output</dd>
 <dt>-d STRING</dt>
-<dt>&#8211;display=STRING</dt>
+<dt>--display=STRING</dt>
 <dd> Display output thingies</dd>
-<dt>&#8211;save</dt>
-<dt>&#8211;save-changes</dt>
+<dt>--save</dt>
+<dt>--save-changes</dt>
 <dd> Save changes to the set to the DB</dd></dl>
 <h2>Database Options:</h2>
 <dl>
 <dt>-t STRING</dt>
-<dt>&#8211;db-type=STRING</dt>
+<dt>--db-type=STRING</dt>
 <dd> Database Type (sqlite2, sqlite, mysql, postgres)</dd>
 <dt>-H STRING</dt>
-<dt>&#8211;db-host=STRING</dt>
+<dt>--db-host=STRING</dt>
 <dd> Database Host (localhost)</dd>
 <dt>-u STRING</dt>
-<dt>&#8211;db-user=STRING</dt>
+<dt>--db-user=STRING</dt>
 <dd> Database User (geoqo)</dd>
 <dt>-p STRING</dt>
-<dt>&#8211;db-password=STRING</dt>
+<dt>--db-password=STRING</dt>
 <dd> Database Password</dd>
-<dt>&#8211;db-name=STRING</dt>
+<dt>--db-name=STRING</dt>
 <dd> Database Name (geoqo)</dd>
-<dt>&#8211;db-flush</dt>
+<dt>--db-flush</dt>
 <dd> Delete the existing DB first</dd>
-<dt>&#8211;db-port=INTEGER</dt>
+<dt>--db-port=INTEGER</dt>
 <dd> Port number for the database</dd>
-<dt>&#8211;setup-database</dt>
+<dt>--setup-database</dt>
 <dd> Initialize the database table structure</dd></dl>
 <h2>Configuration Options:</h2>
 <dl>
 <dt>-c STRING</dt>
-<dt>&#8211;config-file=STRING</dt>
+<dt>--config-file=STRING</dt>
 <dd> Configuration File to read</dd>
 <dt>-C</dt>
-<dt>&#8211;no-config</dt>
+<dt>--no-config</dt>
 <dd> Do not read any configuration file</dd>
-<dt>&#8211;debug=INTEGER</dt>
+<dt>--debug=INTEGER</dt>
 <dd> Turn on debugging output</dd>
-<dt>&#8211;test</dt>
+<dt>--test</dt>
 <dd> Prints a bunch of test output that Yamar (or someone else) may ask you for if you have problems.</dd></dl>
 <h2>Help Options</h2>
 <dl>
 <dt>-h</dt>
 <dd> Display a help summary (short flags preferred)</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Display a help summary (long flags preferred)</dd>
-<dt>&#8211;help-full</dt>
+<dt>--help-full</dt>
 <dd> Display all help options (both short and long)</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Display the script version number.</dd></dl>
 <h2>CONFIGURING</h2>
 <p> GeoQO supports a configuration file where multiple types of things can be specified.</p>
@@ -2019,7 +2019,7 @@ num GCID     Name
   screen devices/cachemate searchby Power Search
 </pre>
 <h2>Debugging</h2>
-<p> If you really want to see what geodb is doing internally, run with the &#8211;debug switch. In particuluar, &#8220;&#8211;debug 5&#8221; will print lots of interesting information. Too much. The higher the number the more you get.</p>
+<p> If you really want to see what geodb is doing internally, run with the --debug switch. In particuluar, &#8220;--debug 5&#8221; will print lots of interesting information. Too much. The higher the number the more you get.</p>
 <h2>ACKNOWLEDGEMENTS</h2>
 <p> The following people (geocachers) helped in useful ways with this program:</p>
 <dl>

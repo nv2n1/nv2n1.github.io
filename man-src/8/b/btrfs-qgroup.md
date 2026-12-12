@@ -32,10 +32,10 @@ description: "btrfs-qgroup – control the quota group of a btrfs filesystem"
 <dl>
 <dd>Assign qgroup <i>&lt;src&gt;</i> as the child qgroup of <i>&lt;dst&gt;</i> in the btrfs filesystem identified by <i>&lt;path&gt;</i>. </dd>
 <p> <code>Options</code> </p>
-<p> &#8211;rescan</p>
+<p> --rescan</p>
 <dl>
 <dd>(default since: 4.19) Automatically schedule quota rescan if the new qgroup assignment would lead to quota inconsistency. See <i>QUOTA RESCAN</i> for more information.</dd></dl>
-<p> &#8211;no-rescan</p>
+<p> --no-rescan</p>
 <dl>
 <dd>Explicitly ask not to do a rescan, even if the assignment will make the quotas inconsistent. This may be useful for repeated calls where the rescan would add unnecessary overhead.</dd></dl>
 </dl>
@@ -86,37 +86,37 @@ description: "btrfs-qgroup – control the quota group of a btrfs filesystem"
 <p> -f</p>
 <dl>
 <dd>list all qgroups which impact the given path(exclude ancestral qgroups)</dd></dl>
-<p> &#8211;raw</p>
+<p> --raw</p>
 <dl>
 <dd>raw numbers in bytes, without the <i>B</i> suffix.</dd></dl>
-<p> &#8211;human-readable</p>
+<p> --human-readable</p>
 <dl>
 <dd>print human friendly numbers, base 1024, this is the default</dd></dl>
-<p> &#8211;iec</p>
+<p> --iec</p>
 <dl>
 <dd>select the 1024 base for the following options, according to the IEC standard.</dd></dl>
-<p> &#8211;si</p>
+<p> --si</p>
 <dl>
 <dd>select the 1000 base for the following options, according to the SI standard.</dd></dl>
-<p> &#8211;kbytes</p>
+<p> --kbytes</p>
 <dl>
-<dd>show sizes in KiB, or kB with &#8211;si.</dd></dl>
-<p> &#8211;mbytes</p>
+<dd>show sizes in KiB, or kB with --si.</dd></dl>
+<p> --mbytes</p>
 <dl>
-<dd>show sizes in MiB, or MB with &#8211;si.</dd></dl>
-<p> &#8211;gbytes</p>
+<dd>show sizes in MiB, or MB with --si.</dd></dl>
+<p> --gbytes</p>
 <dl>
-<dd>show sizes in GiB, or GB with &#8211;si.</dd></dl>
-<p> &#8211;tbytes</p>
+<dd>show sizes in GiB, or GB with --si.</dd></dl>
+<p> --tbytes</p>
 <dl>
-<dd>show sizes in TiB, or TB with &#8211;si.</dd></dl>
-<p> &#8211;sort=[+/-]<i>&lt;attr&gt;</i>[,[+/-]<i>&lt;attr&gt;</i>]&#8230;</p>
+<dd>show sizes in TiB, or TB with --si.</dd></dl>
+<p> --sort=[+/-]<i>&lt;attr&gt;</i>[,[+/-]<i>&lt;attr&gt;</i>]&#8230;</p>
 <dl>
 <dd>list qgroups in order of <i>&lt;attr&gt;</i>. </dd>
 <p> <i>&lt;attr&gt;</i> can be one or more of qgroupid,rfer,excl,max_rfer,max_excl. </p>
 <p> Prefix &#8216;+&#8217; means ascending order and &#8216;-&#8216; means descending order of <i>&lt;attr&gt;</i>. If no prefix is given, use ascending order by default. </p>
 <p> If multiple <i>&lt;attr&gt;</i>s is given, use comma to separate.</dl>
-<p> &#8211;sync</p>
+<p> --sync</p>
 <dl>
 <dd>To retrieve information after updating the state of qgroups, force sync of the filesystem identified by <i>&lt;path&gt;</i> before getting information.</dd></dl>
 </dl>

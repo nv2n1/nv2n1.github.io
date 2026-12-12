@@ -10,9 +10,9 @@ description: "spd-conf – configure Speech Dispatcher and diagnose problems"
 
 <p> spd-conf &#8211; configure Speech Dispatcher and diagnose problems </p>
 <h2>DESCRIPTION</h2>
-<p> usage: spd-conf [-h] [-u] [-c] [-C] [-d] [-s] [&#8211;test-festival]</p>
+<p> usage: spd-conf [-h] [-u] [-c] [-C] [-d] [-s] [--test-festival]</p>
 <dl>
-<dd> [&#8211;test-espeak] [&#8211;test-alsa] [&#8211;test-pulse] [-e] [-n] [-D] [&#8211;version]</dd></dl>
+<dd> [--test-espeak] [--test-alsa] [--test-pulse] [-e] [-n] [-D] [--version]</dd></dl>
 <p> A simple tool for basic configuration of Speech Dispatcher and problem diagnostics</p>
 <h3>options:</h3>
 <dl>

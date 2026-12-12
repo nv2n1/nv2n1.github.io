@@ -36,157 +36,157 @@ dcmfile-in  DICOM query file(s)
     print debug information &#8211; ll&#8211; log &#8211; level[l] evel:string<br/>
                                                        constant(fatal, error, warn, info, debug, trace)<br/>
           use level l for the logger<br/>
-  -lc   &#8211;log-config  [f]ilename: string<br/>
+  -lc   --log-config  [f]ilename: string<br/>
           use config file f for the logger</p>
 <h3>network options</h3>
 <p>override matching keys:<br/>
-  -k    &#8211;key  [k]ey: gggg,eeee=&#8221;str&#8221; or dictionary name=&#8221;str&#8221;<br/>
+  -k    --key  [k]ey: gggg,eeee=&#8221;str&#8221; or dictionary name=&#8221;str&#8221;<br/>
           override matching key<br/>
 query information model:<br/>
-  -P    &#8211;patient<br/>
+  -P    --patient<br/>
           use patient root information model (default)<br/>
-  -S    &#8211;study<br/>
+  -S    --study<br/>
           use study root information model<br/>
-  -O    &#8211;psonly<br/>
+  -O    --psonly<br/>
           use patient/study only information model<br/>
 application entity titles:<br/>
-  -aet  &#8211;aetitle  [a]etitle: string<br/>
+  -aet  --aetitle  [a]etitle: string<br/>
           set my calling AE title (default: MOVESCU)<br/>
-  -aec  &#8211;call  [a]etitle: string<br/>
+  -aec  --call  [a]etitle: string<br/>
           set called AE title of peer (default: ANY-SCP)<br/>
-  -aem  &#8211;move  [a]etitle: string<br/>
+  -aem  --move  [a]etitle: string<br/>
           set move destination AE title (default: MOVESCU)<br/>
 preferred network transfer syntaxes (incoming associations):<br/>
-  +x=   &#8211;prefer-uncompr<br/>
+  +x=   --prefer-uncompr<br/>
           prefer explicit VR local byte order (default)<br/>
-  +xe   &#8211;prefer-little<br/>
+  +xe   --prefer-little<br/>
           prefer explicit VR little endian TS<br/>
-  +xb   &#8211;prefer-big<br/>
+  +xb   --prefer-big<br/>
           prefer explicit VR big endian TS<br/>
-  +xs   &#8211;prefer-lossless<br/>
+  +xs   --prefer-lossless<br/>
           prefer default JPEG lossless TS<br/>
-  +xy   &#8211;prefer-jpeg8<br/>
+  +xy   --prefer-jpeg8<br/>
           prefer default JPEG lossy TS for 8 bit data<br/>
-  +xx   &#8211;prefer-jpeg12<br/>
+  +xx   --prefer-jpeg12<br/>
           prefer default JPEG lossy TS for 12 bit data<br/>
-  +xv   &#8211;prefer-j2k-lossless<br/>
+  +xv   --prefer-j2k-lossless<br/>
           prefer JPEG 2000 lossless TS<br/>
-  +xw   &#8211;prefer-j2k-lossy<br/>
+  +xw   --prefer-j2k-lossy<br/>
           prefer JPEG 2000 lossy TS<br/>
-  +xt   &#8211;prefer-jls-lossless<br/>
+  +xt   --prefer-jls-lossless<br/>
           prefer JPEG-LS lossless TS<br/>
-  +xu   &#8211;prefer-jls-lossy<br/>
+  +xu   --prefer-jls-lossy<br/>
           prefer JPEG-LS lossy TS<br/>
-  +xm   &#8211;prefer-mpeg2<br/>
+  +xm   --prefer-mpeg2<br/>
           prefer MPEG2 Main Profile @ Main Level TS<br/>
-  +xh   &#8211;prefer-mpeg2-high<br/>
+  +xh   --prefer-mpeg2-high<br/>
           prefer MPEG2 Main Profile @ High Level TS<br/>
-  +xr   &#8211;prefer-rle<br/>
+  +xr   --prefer-rle<br/>
           prefer RLE lossless TS<br/>
-  +xd   &#8211;prefer-deflated<br/>
+  +xd   --prefer-deflated<br/>
           prefer deflated explicit VR little endian TS<br/>
-  +xi   &#8211;implicit<br/>
+  +xi   --implicit<br/>
           accept implicit VR little endian TS only<br/>
-  +xa   &#8211;accept-all<br/>
+  +xa   --accept-all<br/>
           accept all supported transfer syntaxes<br/>
 proposed transmission transfer syntaxes (outgoing associations):<br/>
-  -x=   &#8211;propose-uncompr<br/>
+  -x=   --propose-uncompr<br/>
           propose all uncompressed TS, explicit VR<br/>
           with local byte ordering first (default)<br/>
-  -xe   &#8211;propose-little<br/>
+  -xe   --propose-little<br/>
           propose all uncompressed TS, explicit VR little endian first<br/>
-  -xb   &#8211;propose-big<br/>
+  -xb   --propose-big<br/>
           propose all uncompressed TS, explicit VR big endian first<br/>
-  -xi   &#8211;propose-implicit<br/>
+  -xi   --propose-implicit<br/>
           propose implicit VR little endian TS only<br/>
 network host access control (tcp wrapper):<br/>
-  -ac   &#8211;access-full<br/>
+  -ac   --access-full<br/>
           accept connections from any host (default)<br/>
-  +ac   &#8211;access-control<br/>
+  +ac   --access-control<br/>
           enforce host access control rules<br/>
 port for incoming network associations:<br/>
-        &#8211;no-port<br/>
+        --no-port<br/>
           no port for incoming associations (default)<br/>
-  +P    &#8211;port  [n]umber: integer<br/>
+  +P    --port  [n]umber: integer<br/>
           port number for incoming associations<br/>
 handling of illegal datasets following &#8216;pending&#8217; move responses:<br/>
-  -pi   &#8211;pending-ignore<br/>
+  -pi   --pending-ignore<br/>
           assume no dataset present (default)<br/>
-  -pr   &#8211;pending-read<br/>
+  -pr   --pending-read<br/>
           read and ignore dataset<br/>
 other network options:<br/>
-  -to   &#8211;timeout  [s]econds: integer (default: unlimited)<br/>
+  -to   --timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for connection requests<br/>
-  -ta   &#8211;acse-timeout  [s]econds: integer (default: 30)<br/>
+  -ta   --acse-timeout  [s]econds: integer (default: 30)<br/>
           timeout for ACSE messages<br/>
-  -td   &#8211;dimse-timeout  [s]econds: integer (default: unlimited)<br/>
+  -td   --dimse-timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for DIMSE messages<br/>
-  -pdu  &#8211;max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
+  -pdu  --max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
           set max receive pdu to n bytes (default: 16384)<br/>
-  -dhl  &#8211;disable-host-lookup<br/>
+  -dhl  --disable-host-lookup<br/>
           disable hostname lookup<br/>
-        &#8211;repeat  [n]umber: integer<br/>
+        --repeat  [n]umber: integer<br/>
           repeat n times<br/>
-        &#8211;abort<br/>
+        --abort<br/>
           abort association instead of releasing it<br/>
-        &#8211;ignore<br/>
+        --ignore<br/>
           ignore store data, receive but do not store<br/>
-        &#8211;cancel  [n]umber: integer<br/>
+        --cancel  [n]umber: integer<br/>
           cancel after n responses (default: never)<br/>
-  -up   &#8211;uid-padding<br/>
+  -up   --uid-padding<br/>
           silently correct space-padded UIDs</p>
 <h3>output options</h3>
 <p>general:<br/>
-  -od   &#8211;output-directory  [d]irectory: string (default: &#8220;.&#8221;)<br/>
+  -od   --output-directory  [d]irectory: string (default: &#8220;.&#8221;)<br/>
           write received objects to existing directory d<br/>
 bit preserving mode:<br/>
-  -B    &#8211;normal<br/>
+  -B    --normal<br/>
           allow implicit format conversions (default)<br/>
-  +B    &#8211;bit-preserving<br/>
+  +B    --bit-preserving<br/>
           write data exactly as read<br/>
 output file format:<br/>
-  +F    &#8211;write-file<br/>
+  +F    --write-file<br/>
           write file format (default)<br/>
-  -F    &#8211;write-dataset<br/>
+  -F    --write-dataset<br/>
           write data set without file meta information<br/>
 output transfer syntax<br/>
-(not with &#8211;bit-preserving or compressed transmission):<br/>
-  +t=   &#8211;write-xfer-same<br/>
+(not with --bit-preserving or compressed transmission):<br/>
+  +t=   --write-xfer-same<br/>
           write with same TS as input (default)<br/>
-  +te   &#8211;write-xfer-little<br/>
+  +te   --write-xfer-little<br/>
           write with explicit VR little endian TS<br/>
-  +tb   &#8211;write-xfer-big<br/>
+  +tb   --write-xfer-big<br/>
           write with explicit VR big endian TS<br/>
-  +ti   &#8211;write-xfer-implicit<br/>
+  +ti   --write-xfer-implicit<br/>
           write with implicit VR little endian TS<br/>
-  +td   &#8211;write-xfer-deflated<br/>
+  +td   --write-xfer-deflated<br/>
           write with deflated explicit VR little endian TS<br/>
-post-1993 value representations (not with &#8211;bit-preserving):<br/>
-  +u    &#8211;enable-new-vr<br/>
+post-1993 value representations (not with --bit-preserving):<br/>
+  +u    --enable-new-vr<br/>
           enable support for new VRs (UN/UT) (default)<br/>
-  -u    &#8211;disable-new-vr<br/>
+  -u    --disable-new-vr<br/>
           disable support for new VRs, convert to OB<br/>
-group length encoding (not with &#8211;bit-preserving):<br/>
-  +g=   &#8211;group-length-recalc<br/>
+group length encoding (not with --bit-preserving):<br/>
+  +g=   --group-length-recalc<br/>
           recalculate group lengths if present (default)<br/>
-  +g    &#8211;group-length-create<br/>
+  +g    --group-length-create<br/>
           always write with group length elements<br/>
-  -g    &#8211;group-length-remove<br/>
+  -g    --group-length-remove<br/>
           always write without group length elements<br/>
-length encoding in sequences and items (not with &#8211;bit-preserving):<br/>
-  +e    &#8211;length-explicit<br/>
+length encoding in sequences and items (not with --bit-preserving):<br/>
+  +e    --length-explicit<br/>
           write with explicit lengths (default)<br/>
-  -e    &#8211;length-undefined<br/>
+  -e    --length-undefined<br/>
           write with undefined lengths<br/>
 data set trailing padding<br/>
-(not with &#8211;write-dataset or &#8211;bit-preserving):<br/>
-  -p    &#8211;padding-off<br/>
+(not with --write-dataset or --bit-preserving):<br/>
+  -p    --padding-off<br/>
           no padding (default)<br/>
-  +p    &#8211;padding-create  [f]ile-pad [i]tem-pad: integer<br/>
+  +p    --padding-create  [f]ile-pad [i]tem-pad: integer<br/>
           align file on multiple of f bytes and items on<br/>
           multiple of i bytes<br/>
-deflate compression level (only with &#8211;write-xfer-deflated/same):<br/>
-  +cl   &#8211;compression-level  [l]evel: integer (default: 6)<br/>
+deflate compression level (only with --write-xfer-deflated/same):<br/>
+  +cl   --compression-level  [l]evel: integer (default: 6)<br/>
           0=uncompressed, 1=fastest, 9=best compression</p>
 <h2>NOTES</h2>
 <p> Each file supplied on the command line will be sent to the SCP as part of a C-MOVE request. The query file must be a valid DICOM data set containing the dataset part of a C-MOVE-RQ message. The query file could, for instance, be created with the <code>dump2dcm</code> utility from a script like the following example: </p>
@@ -202,7 +202,7 @@ movescu -k 0010,0020=PAT002 caesar 5678 patqry.dcm
 <p> The C-MOVE operation of the Query/Retrieve Service Class is able retrieve images or to initiate a copy of images to a third party.</p>
 <h3>Known Problems</h3>
 <p> <code>movescu</code> is intended to be used as a testing tool for DICOM software developers. The query keys file must be created by hand based upon the contents of the SCP. </p>
-<p> Even when using a third-party move it may be necessary to set the TCP/IP port number to a reasonable value (via the <i>&#8211;port</i> option). Per default, port number 104 is used which is a restricted port on many systems. <code>movescu</code> always tries to listen for incoming associations. </p>
+<p> Even when using a third-party move it may be necessary to set the TCP/IP port number to a reasonable value (via the <i>--port</i> option). Per default, port number 104 is used which is a restricted port on many systems. <code>movescu</code> always tries to listen for incoming associations. </p>
 <p> The <code>movescu</code> application makes no attempt to prevent incorrect queries. In particular, the query keys of a C-MOVE request should only contain the QueryRetrieveLevel attribute and one or more of the so-called &#8216;unique key attributes&#8217; (PatientID, StudyInstanceUID, SeriesInstanceUID and SOPInstanceUID).</p>
 <h3>DICOM Conformance</h3>
 <h3>SCU Conformance</h3>
@@ -218,7 +218,7 @@ LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
 BigEndianExplicitTransferSyntax                      1.2.840.10008.1.2.2
 </pre>
-<p> This behaviour can be changed with the <i>&#8211;propose</i> options.</p>
+<p> This behaviour can be changed with the <i>--propose</i> options.</p>
 <h3>SCP Conformance</h3>
 <p> The <code>movescu</code> application supports the following SOP Classes as an SCP: </p>
 <pre>
@@ -349,7 +349,7 @@ LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
 BigEndianExplicitTransferSyntax                      1.2.840.10008.1.2.2
 </pre>
-<p> When acting as an SCP, the <code>movescu</code> application will prefer transfer syntaxes having an explicit encoding over the default implicit transfer syntax. If <code>movescu</code> is running on big-endian hardware it will prefer BigEndianExplicit to LittleEndianExplicit transfer syntax (and vice versa). This behaviour can be changed with the <i>&#8211;prefer</i> options (see above). Using option <i>&#8211;accept-all</i> any of the following transfer syntaxes is supported: </p>
+<p> When acting as an SCP, the <code>movescu</code> application will prefer transfer syntaxes having an explicit encoding over the default implicit transfer syntax. If <code>movescu</code> is running on big-endian hardware it will prefer BigEndianExplicit to LittleEndianExplicit transfer syntax (and vice versa). This behaviour can be changed with the <i>--prefer</i> options (see above). Using option <i>--accept-all</i> any of the following transfer syntaxes is supported: </p>
 <pre>
 LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
@@ -368,16 +368,16 @@ RLELosslessTransferSyntax                            1.2.840.10008.1.2.5
 </pre>
 <p> The <code>movescu</code> application does not support extended negotiation.</p>
 <h3>Access Control</h3>
-<p> When compiled on Unix platforms with TCP wrapper support, host-based access control can be enabled with the <i>&#8211;access-control</i> command line option. In this case the access control rules defined in the system&#8217;s host access control tables for <code>movescu</code> are enforced. The default locations of the host access control tables are <i>/etc/hosts.allow</i> and <i>/etc/hosts.deny</i>. Further details are described in <code><a href="/docs/linux/man/5-hosts_access/">hosts_access</a></code>(5).</p>
+<p> When compiled on Unix platforms with TCP wrapper support, host-based access control can be enabled with the <i>--access-control</i> command line option. In this case the access control rules defined in the system&#8217;s host access control tables for <code>movescu</code> are enforced. The default locations of the host access control tables are <i>/etc/hosts.allow</i> and <i>/etc/hosts.deny</i>. Further details are described in <code><a href="/docs/linux/man/5-hosts_access/">hosts_access</a></code>(5).</p>
 <h2>EXAMPLES</h2>
 <pre><code>
 movescu-- patient-- port 9876 --move TEST_AE-- call ARCHIVE caesar 104 q.dcm
 </code></pre>
-<p> sends the attributes contained in the DICOM file &#8216;q.dcm&#8217; as part of a C-MOVE request to application entity ARCHIVE on the host caesar at port 104 using the Patient Root query model. <code>movescu</code> itself uses the default AE title MOVESCU. The C-MOVE request will specifiy that images should be transferred to the destination AE title TEST_AE (via the <i>&#8211;move</i> option). How the SCP interprets this request depends on its configuration. <code>movescu</code> will listen on part 9876 for incoming associations in order to receive the requested images from the SCP. </p>
+<p> sends the attributes contained in the DICOM file &#8216;q.dcm&#8217; as part of a C-MOVE request to application entity ARCHIVE on the host caesar at port 104 using the Patient Root query model. <code>movescu</code> itself uses the default AE title MOVESCU. The C-MOVE request will specifiy that images should be transferred to the destination AE title TEST_AE (via the <i>--move</i> option). How the SCP interprets this request depends on its configuration. <code>movescu</code> will listen on part 9876 for incoming associations in order to receive the requested images from the SCP. </p>
 <p> Images can be copied to a third party by using a different destination AE title (e.g. <code>--move</code> ANOTHER_AE). Of course, the SCP must &#8216;know&#8217; this AE title and the destination must be acting as an SCP of the Storage Service Class (the <code>storescp</code> application can be used for this purpose).</p>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

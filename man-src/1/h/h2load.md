@@ -19,7 +19,7 @@ description: "h2load – HTTP/2 benchmarking tool"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-n, --requests=&lt;N&gt;</code></dt>
-<dd> Number of requests across all clients. If it is used with <i>&#8211;timing-script-file</i> option, this option specifies the number of requests each client performs rather than the number of requests across all clients. </dd>
+<dd> Number of requests across all clients. If it is used with <i>--timing-script-file</i> option, this option specifies the number of requests each client performs rather than the number of requests across all clients. </dd>
 <p> Default: <code>1</code></p>
 <dt><code>-c, --clients=&lt;N&gt;</code></dt>
 <dd> Number of concurrent clients. With <i>-r</i> option, this specifies the maximum number of connections to be made. </dd>
@@ -63,7 +63,7 @@ description: "h2load – HTTP/2 benchmarking tool"
 <dd> Comma delimited list of ALPN protocol identifier sorted in the order of preference. That means most desirable protocol comes first. This is used in both ALPN and NPN. The parameter must be delimited by a single comma only and any white spaces are treated as a part of protocol string. </dd>
 <p> Default: <code>h2,h2-16,h2-14,spdy/3.1,spdy/3,spdy/2,http/1.1</code></p>
 <dt><code>--h1</code></dt>
-<dd> Short hand for <i>&#8211;npn-list</i>=http/1.1 <i>&#8211;no-tls-proto</i>=http/1.1, which effectively force http/1.1 for both http and https URI.</dd>
+<dd> Short hand for <i>--npn-list</i>=http/1.1 <i>--no-tls-proto</i>=http/1.1, which effectively force http/1.1 for both http and https URI.</dd>
 <dt><code>-v, --verbose</code></dt>
 <dd> Output debug information.</dd>
 <dt><code>--version</code></dt>

@@ -14,7 +14,7 @@ description: "opatmmtool"
 <p> opatmmtool [-v] [-h <i>hfi</i>] [-f <i>file</i>] <i>operation</i></p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;h</dt>
+<dt>--h</dt>
 <dd> Produces full help text. </dd>
 <dt>-v</dt>
 <dd> Produces verbose output. </dd>

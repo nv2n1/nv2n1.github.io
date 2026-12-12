@@ -10,10 +10,10 @@ description: "ipsec_showhostkey – show host's authentication key"
 <p>ipsec_showhostkey &#8211; show host&#8217;s authentication key</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec</code> <i>showhostkey</i> [&#8211;verbose] {&#8211;version | &#8211;list | &#8211;dump | &#8211;left | &#8211;right | &#8211;ipseckey}</dt>
-<dd>[&#8211;ckaid&nbsp;<i>ckaid</i>&nbsp;| &#8211;rsaid&nbsp;<i>rsaid</i>]</dd>
-<dd>[&#8211;gateway&nbsp;<i>gateway</i>] [&#8211;precedence&nbsp;<i>precedence</i>]</dd>
-<dd>[&#8211;nssdir&nbsp;<i>nssdir</i>] [&#8211;password&nbsp;<i>password</i>]</dd></dl>
+<dt> <code>ipsec</code> <i>showhostkey</i> [--verbose] {&#8211;version | --list | --dump | --left | --right | --ipseckey}</dt>
+<dd>[--ckaid&nbsp;<i>ckaid</i>&nbsp;| --rsaid&nbsp;<i>rsaid</i>]</dd>
+<dd>[--gateway&nbsp;<i>gateway</i>] [--precedence&nbsp;<i>precedence</i>]</dd>
+<dd>[--nssdir&nbsp;<i>nssdir</i>] [--password&nbsp;<i>password</i>]</dd></dl>
 <h2>Description</h2>
 <p><i>Showhostkey</i></p>
 <dd>outputs (on standard output) a public key suitable for this host, in the format specified, using the host key information stored in the NSS database. </dd>

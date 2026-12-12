@@ -35,10 +35,10 @@ ea4c7f9bf69e781dd0cd88d2bccb2bf5cc15c9a7 git-blame: Make the output
 <p> -b</p>
 <dl>
 <dd> Show blank SHA-1 for boundary commits. This can also be controlled via the <code>blame.blankBoundary</code> config option.</dd></dl>
-<p> &#8211;root</p>
+<p> --root</p>
 <dl>
 <dd> Do not treat root commits as boundaries. This can also be controlled via the <code>blame.showRoot</code> config option.</dd></dl>
-<p> &#8211;show-stats</p>
+<p> --show-stats</p>
 <dl>
 <dd> Include additional statistics at the end of blame output.</dd></dl>
 <p> -L &lt;start&gt;,&lt;end&gt;, -L :&lt;funcname&gt;</p>
@@ -65,30 +65,30 @@ ea4c7f9bf69e781dd0cd88d2bccb2bf5cc15c9a7 git-blame: Make the output
 <p> -S &lt;revs-file&gt;</p>
 <dl>
 <dd> Use revisions from revs-file instead of calling <code><a href="/docs/linux/man/1-git-rev-list/">git-rev-list</a></code>(1).</dd></dl>
-<p> &#8211;reverse &lt;rev&gt;..&lt;rev&gt;</p>
+<p> --reverse &lt;rev&gt;..&lt;rev&gt;</p>
 <dl>
 <dd> Walk history forward instead of backward. Instead of showing the revision in which a line appeared, this shows the last revision in which a line has existed. This requires a range of revision like START..END where the path to blame exists in START. <code>git blame --reverse START</code> is taken as <code>git blame --reverse START..HEAD</code> for convenience.</dd></dl>
-<p> &#8211;first-parent</p>
+<p> --first-parent</p>
 <dl>
 <dd> Follow only the first parent commit upon seeing a merge commit. This option can be used to determine when a line was introduced to a particular integration branch, rather than when it was introduced to the history overall.</dd></dl>
-<p> -p, &#8211;porcelain</p>
+<p> -p, --porcelain</p>
 <dl>
 <dd> Show in a format designed for machine consumption.</dd></dl>
-<p> &#8211;line-porcelain</p>
+<p> --line-porcelain</p>
 <dl>
-<dd> Show the porcelain format, but output commit information for each line, not just the first time a commit is referenced. Implies &#8211;porcelain.</dd></dl>
-<p> &#8211;incremental</p>
+<dd> Show the porcelain format, but output commit information for each line, not just the first time a commit is referenced. Implies --porcelain.</dd></dl>
+<p> --incremental</p>
 <dl>
 <dd> Show the result incrementally in a format designed for machine consumption.</dd></dl>
-<p> &#8211;encoding=&lt;encoding&gt;</p>
+<p> --encoding=&lt;encoding&gt;</p>
 <dl>
 <dd> Specifies the encoding used to output author names and commit summaries. Setting it to <code>none</code> makes blame output unconverted data. For more information see the discussion about encoding in the <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1) manual page.</dd></dl>
-<p> &#8211;contents &lt;file&gt;</p>
+<p> --contents &lt;file&gt;</p>
 <dl>
 <dd> When &lt;rev&gt; is not specified, the command annotates the changes starting backwards from the working tree copy. This flag makes the command pretend as if the working tree copy has the contents of the named file (specify <code>--</code> to make the command read from the standard input).</dd></dl>
-<p> &#8211;date &lt;format&gt;</p>
+<p> --date &lt;format&gt;</p>
 <dl>
-<dd> Specifies the format used to output dates. If &#8211;date is not provided, the value of the blame.date config variable is used. If the blame.date config variable is also not set, the iso format is used. For supported values, see the discussion of the &#8211;date option at <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1).</dd></dl>
+<dd> Specifies the format used to output dates. If --date is not provided, the value of the blame.date config variable is used. If the blame.date config variable is also not set, the iso format is used. For supported values, see the discussion of the --date option at <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1).</dd></dl>
 <p> &#8211;[no-]progress</p>
 <dl>
 <dd> Progress status is reported on the standard error stream by default when it is attached to a terminal. This flag enables progress reporting even if not attached to a terminal. Can&#8217;t use <code>--progress</code> together with <code>--porcelain</code> or <code>--incremental</code>.</dd></dl>
@@ -100,16 +100,16 @@ ea4c7f9bf69e781dd0cd88d2bccb2bf5cc15c9a7 git-blame: Make the output
 <dl>
 <dd> In addition to <code>-M</code>, detect lines moved or copied from other files that were modified in the same commit. This is useful when you reorganize your program and move code around across files. When this option is given twice, the command additionally looks for copies from other files in the commit that creates the file. When this option is given three times, the command additionally looks for copies from other files in any commit. </dd>
 <p> &lt;num&gt; is optional but it is the lower bound on the number of alphanumeric characters that Git must detect as moving/copying between files for it to associate those lines with the parent commit. And the default value is 40. If there are more than one <code>-C</code> options given, the &lt;num&gt; argument of the last <code>-C</code> will take effect.</dl>
-<p> &#8211;ignore-rev &lt;rev&gt;</p>
+<p> --ignore-rev &lt;rev&gt;</p>
 <dl>
 <dd> Ignore changes made by the revision when assigning blame, as if the change never happened. Lines that were changed or added by an ignored commit will be blamed on the previous commit that changed that line or nearby lines. This option may be specified multiple times to ignore more than one revision. If the <code>blame.markIgnoredLines</code> config option is set, then lines that were changed by an ignored commit and attributed to another commit will be marked with a <code>?</code> in the blame output. If the <code>blame.markUnblamableLines</code> config option is set, then those lines touched by an ignored commit that we could not attribute to another revision are marked with a <i>*</i>.</dd></dl>
-<p> &#8211;ignore-revs-file &lt;file&gt;</p>
+<p> --ignore-revs-file &lt;file&gt;</p>
 <dl>
 <dd> Ignore revisions listed in <code>file</code>, which must be in the same format as an <code>fsck.skipList</code>. This option may be repeated, and these files will be processed after any files specified with the <code>blame.ignoreRevsFile</code> config option. An empty file name, <code>&quot;&quot;</code>, will clear the list of revs from previously processed files.</dd></dl>
-<p> &#8211;color-lines</p>
+<p> --color-lines</p>
 <dl>
 <dd> Color line annotations in the default format differently if they come from the same commit as the preceding line. This makes it easier to distinguish code blocks introduced by different commits. The color defaults to cyan and can be adjusted using the <code>color.blame.repeatedLines</code> config option.</dd></dl>
-<p> &#8211;color-by-age</p>
+<p> --color-by-age</p>
 <dl>
 <dd> Color line annotations depending on the age of the line in the default format. The <code>color.blame.highlightRecent</code> config option controls what color is used for each range of age.</dd></dl>
 <p> -h</p>
@@ -118,25 +118,25 @@ ea4c7f9bf69e781dd0cd88d2bccb2bf5cc15c9a7 git-blame: Make the output
 <p> -c</p>
 <dl>
 <dd> Use the same output mode as <code><a href="/docs/linux/man/1-git-annotate/">git-annotate</a></code>(1) (Default: off).</dd></dl>
-<p> &#8211;score-debug</p>
+<p> --score-debug</p>
 <dl>
 <dd> Include debugging information related to the movement of lines between files (see <code>-C</code>) and lines moved within a file (see <code>-M</code>). The first number listed is the score. This is the number of alphanumeric characters detected as having been moved between or within files. This must be above a certain threshold for <i>git blame</i> to consider those lines of code to have been moved.</dd></dl>
-<p> -f, &#8211;show-name</p>
+<p> -f, --show-name</p>
 <dl>
 <dd> Show the filename in the original commit. By default the filename is shown if there is any line that came from a file with a different name, due to rename detection.</dd></dl>
-<p> -n, &#8211;show-number</p>
+<p> -n, --show-number</p>
 <dl>
 <dd> Show the line number in the original commit (Default: off).</dd></dl>
 <p> -s</p>
 <dl>
 <dd> Suppress the author name and timestamp from the output.</dd></dl>
-<p> -e, &#8211;show-email</p>
+<p> -e, --show-email</p>
 <dl>
 <dd> Show the author email instead of author name (Default: off). This can also be controlled via the <code>blame.showEmail</code> config option.</dd></dl>
 <p> -w</p>
 <dl>
 <dd> Ignore whitespace when comparing the parent&#8217;s version and the child&#8217;s to find where the lines came from.</dd></dl>
-<p> &#8211;abbrev=&lt;n&gt;</p>
+<p> --abbrev=&lt;n&gt;</p>
 <dl>
 <dd> Instead of using the default 7+1 hexadecimal digits as the abbreviated object name, use &lt;m&gt;+1 digits, where &lt;m&gt; is at least &lt;n&gt; but ensures the commit object names are unique. Note that 1 column is used for a caret to mark the boundary commit.</dd></dl>
 <h2>THE DEFAULT FORMAT</h2>

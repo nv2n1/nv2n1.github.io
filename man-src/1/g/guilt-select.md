@@ -10,7 +10,7 @@ description: "guilt-select – Select guards to apply when pushing patches"
 
 <p> guilt-select &#8211; Select guards to apply when pushing patches </p>
 <h2>SYNOPSIS</h2>
-<p> <i>guilt-select</i> [ -n | &#8211;none | -s | &#8211;series | [&#8211;pop|&#8211;reapply] &lt;guards&#8230;&gt; ]</p>
+<p> <i>guilt-select</i> [ -n | --none | -s | --series | [--pop|&#8211;reapply] &lt;guards&#8230;&gt; ]</p>
 <h2>DESCRIPTION</h2>
 <p> Select guards to apply when pushing patches. </p>
 <p> Guards are selected without the + or &#8211; prefix. Patches are applied in the following way: </p>
@@ -24,10 +24,10 @@ description: "guilt-select – Select guards to apply when pushing patches"
 <p> -n|&#8211;none</p>
 <dl>
 <dd> Remove all selected guards</dd></dl>
-<p> &#8211;pop</p>
+<p> --pop</p>
 <dl>
 <dd> Pop back to the first guarded patch</dd></dl>
-<p> &#8211;reapply</p>
+<p> --reapply</p>
 <dl>
 <dd> Pop back to first guarded patch, select a new guard, and push</dd></dl>
 <p> -s|&#8211;series</p>

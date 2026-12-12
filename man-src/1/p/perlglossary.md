@@ -75,7 +75,7 @@ description: "perlglossary – Perl Glossary"
 <dt>autoload</dt>
 <dd> To load on demand. (Also called "lazy" loading.) Specifically, to call an <tt>&quot;AUTOLOAD&quot;</tt> subroutine on behalf of an undefined subroutine.</dd>
 <dt>autosplit</dt>
-<dd> To split a string automatically, as the <i>–a</i> <code>switch</code> does when running under <i>–p</i> or <i>–n</i> in order to emulate <code>awk</code>. (See also the <tt>&quot;AutoSplit&quot;</tt> module, which has nothing to do with the <tt>&quot;–a&quot;</tt> switch but a lot to do with autoloading.)</dd>
+<dd> To split a string automatically, as the <i>--a</i> <code>switch</code> does when running under <i>--p</i> or <i>--n</i> in order to emulate <code>awk</code>. (See also the <tt>&quot;AutoSplit&quot;</tt> module, which has nothing to do with the <tt>&quot;–a&quot;</tt> switch but a lot to do with autoloading.)</dd>
 <dt>autovivification</dt>
 <dd> A Graeco-Roman word meaning "to bring oneself to life". In Perl, storage locations (<code>lvalues</code>) spontaneously generate themselves as needed, including the creation of any <code>hard reference</code> values to point to the next level of storage. The assignment <tt>&quot;$a[5][5][5][5][5] = &quot;quintet&quot;&quot;</tt> potentially creates five scalar storage locations, plus four references (in the first four scalar locations) pointing to four new anonymous arrays (to hold the last four scalar locations). But the point of autovivification is that you don't have to worry about it.</dd>
 <dt>AV</dt>
@@ -1027,7 +1027,7 @@ description: "perlglossary – Perl Glossary"
 <dt>switch</dt>
 <dd> An option you give on a command line to influence the way your program works, usually introduced with a minus sign. The word is also used as a nickname for a <code>switch statement</code>.</dd>
 <dt>switch cluster</dt>
-<dd> The combination of multiple command- line switches (<i>e.g.</i>, <tt>&quot;–a –b –c&quot;</tt>) into one switch (<i>e.g.</i>, <tt>&quot;–abc&quot;</tt>). Any switch with an additional <code>argument</code> must be the last switch in a cluster.</dd>
+<dd> The combination of multiple command- line switches (<i>e.g.</i>, <tt>&quot;–a --b --c&quot;</tt>) into one switch (<i>e.g.</i>, <tt>&quot;–abc&quot;</tt>). Any switch with an additional <code>argument</code> must be the last switch in a cluster.</dd>
 <dt>switch statement</dt>
 <dd> A program technique that lets you evaluate an <code>expression</code> and then, based on the value of the expression, do a multiway branch to the appropriate piece of code for that value. Also called a "case structure", named after the similar Pascal construct. Most switch statements in Perl are spelled <tt>&quot;given&quot;</tt>. See "The <tt>&quot;given&quot;</tt> statement" in Camel chapter 4, "Statements and Declarations".</dd>
 <dt>symbol</dt>

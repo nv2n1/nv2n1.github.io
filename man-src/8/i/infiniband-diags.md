@@ -170,7 +170,7 @@ Ca 2 &quot;H-0008f10403960558&quot; # &quot;MT23108 InfiniHost Mellanox Technolo
 <h3>Fabric verification tools</h3>
 <p>See: ibidsverify</p>
 <h3>Backwards compatibility scripts</h3>
-<p>The following scripts have been identified as redundant and/or lower performing as compared to the above scripts. They are provided as legacy scripts when &#8211;enable-compat-utils is specified at build time. </p>
+<p>The following scripts have been identified as redundant and/or lower performing as compared to the above scripts. They are provided as legacy scripts when --enable-compat-utils is specified at build time. </p>
 <p> ibcheckerrors, ibclearcounters, ibclearerrors, ibdatacounters ibchecknet, ibchecknode, ibcheckport, ibcheckportstate, ibcheckportwidth, ibcheckstate, ibcheckwidth, ibswportwatch, ibprintca, ibprintrt, ibprintswitch, set_nodedesc.sh</p>
 <h3>Authors</h3>
 <dl>

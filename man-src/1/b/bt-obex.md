@@ -12,12 +12,12 @@ description: "bt-obex – a bluetooth OBEX client/server"
 <h2>SYNOPSIS</h2>
 <p> bt-obex [OPTION&#8230;] </p>
 <p> Help Options:<br/>
-&nbsp;&nbsp;-h, &#8211;help </p>
+&nbsp;&nbsp;-h, --help </p>
 <p> Application Options:<br/>
-&nbsp;&nbsp;-a, &#8211;adapter=&lt;name|mac&gt;<br/>
-&nbsp;&nbsp;-s, &#8211;server&nbsp;[&lt;path&gt;]<br/>
-&nbsp;&nbsp;-p, &#8211;opp&nbsp;&lt;name|mac&gt;&nbsp;&lt;file&gt;<br/>
-&nbsp;&nbsp;-f, &#8211;ftp=&lt;name|mac&gt;</p>
+&nbsp;&nbsp;-a, --adapter=&lt;name|mac&gt;<br/>
+&nbsp;&nbsp;-s, --server&nbsp;[&lt;path&gt;]<br/>
+&nbsp;&nbsp;-p, --opp&nbsp;&lt;name|mac&gt;&nbsp;&lt;file&gt;<br/>
+&nbsp;&nbsp;-f, --ftp=&lt;name|mac&gt;</p>
 <h2>DESCRIPTION</h2>
 <p> This utility implemented support of Object Push Profile (OPP) and File Transfer Profile (FTP). You can send and receive files to/from remote device using this tool.</p>
 <h2>OPTIONS</h2>

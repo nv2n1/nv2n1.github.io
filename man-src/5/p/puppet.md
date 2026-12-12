@@ -39,12 +39,12 @@ $ puppetd --no-storeconfigs</pre>
 <p> If you need to change file parameters (e.g., reset the mode or owner), do so within curly braces on the same line: </p>
 <pre>[main]
  myfile = /tmp/whatever {owner = root, mode = 644}</pre>
-<p>If youaqre starting out with a fresh configuration, you may wish to let the executable generate a template configuration file for you by invoking the executable in question with the <i>&#8211;genconfig</i> command. The executable will print a template configuration to standard output, which can be redirected to a file like so: </p>
+<p>If youaqre starting out with a fresh configuration, you may wish to let the executable generate a template configuration file for you by invoking the executable in question with the <i>--genconfig</i> command. The executable will print a template configuration to standard output, which can be redirected to a file like so: </p>
 <pre>$ puppetd --genconfig &gt; /etc/puppet/puppet.conf</pre>
 <p>Note that this invocation will replace the contents of any pre-existing <i>puppet.conf</i> file, so make a backup of your present config if it contains valuable information. </p>
-<p> Like the <i>&#8211;genconfig</i> argument, the executables also accept a <i>&#8211;genmanifest</i> argument, which will generate a manifest that can be used to manage all of Puppetaqs directories and files and prints it to standard output. This can likewise be redirected to a file: </p>
+<p> Like the <i>--genconfig</i> argument, the executables also accept a <i>--genmanifest</i> argument, which will generate a manifest that can be used to manage all of Puppetaqs directories and files and prints it to standard output. This can likewise be redirected to a file: </p>
 <pre>$ puppetd --genmanifest &gt; /etc/puppet/manifests/site.pp</pre>
-<p>Puppet can also create user and group accounts for itself (one <i>puppet</i> group and one <i>puppet</i> user) if it is invoked as <i>root</i> with the <i>&#8211;mkusers</i> argument: </p>
+<p>Puppet can also create user and group accounts for itself (one <i>puppet</i> group and one <i>puppet</i> user) if it is invoked as <i>root</i> with the <i>--mkusers</i> argument: </p>
 <pre>$ puppetd --mkusers</pre>
 <h2>Signals</h2>
 <p>The <code>puppetd</code> and <code>puppetmasterd</code> executables catch some signals for special handling. Both daemons catch (<code>SIGHUP</code>), which forces the server to restart tself. Predictably, interrupt and terminate (<code>SIGINT</code> and <code>SIGTERM</code>) will shut down the server, whether it be an instance of <code>puppetd</code> or <code>puppetmasterd</code>. </p>

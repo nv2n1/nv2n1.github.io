@@ -31,7 +31,7 @@ pki[CLI options]&lt;subsystem&gt; - key pki[CLI options]&lt;subsystem&gt; - key 
 <p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-key-request-show</code> &lt;Request ID&gt; [command options]</p>
 <dl>
 <dd> This command is to view the details of a key request submitted to the KRA.</dd></dl>
-<p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-key-mod</code> &lt;Key ID&gt; &#8211;status &lt;status&gt;[command options]</p>
+<p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-key-mod</code> &lt;Key ID&gt; --status &lt;status&gt;[command options]</p>
 <dl>
 <dd> This command is to modify the status of a particular key in the KRA.</dd></dl>
 <p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-key-template-find</code> [command options]</p>
@@ -46,7 +46,7 @@ pki[CLI options]&lt;subsystem&gt; - key pki[CLI options]&lt;subsystem&gt; - key 
 <p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-key-retrieve</code> [command options]</p>
 <dl>
 <dd> This command is to retrieve a secret stored in the DRM.</dd></dl>
-<p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-key-generate</code> &lt;Client Key ID&gt; &#8211;key-algorithm &lt;algorithm&gt; [command options]</p>
+<p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-key-generate</code> &lt;Client Key ID&gt; --key-algorithm &lt;algorithm&gt; [command options]</p>
 <dl>
 <dd> This command is to generate a key in the DRM.</dd></dl>
 <p> <code>pki</code> [CLI options] <code>&lt;subsystem&gt;-key-recover</code> [command options]</p>
@@ -81,7 +81,7 @@ pki[CLI options]&lt;subsystem&gt; - key pki[CLI options]&lt;subsystem&gt; - key 
 <p> To retrieve a key encrypted in a custom password: </p>
 <p> <code>pki &lt;agent authentication&gt; key-retrieve --keyID &lt;Key Identifier&gt; --passphrase &lt;passphrase&gt;</code> </p>
 <p> The returned output contains the secret wrapped in the provided passphrase, using DES3 algorithm, and the nonce used for encryption. </p>
-<p> To store the key information to an output file, use the &#8211;output option for the command. </p>
+<p> To store the key information to an output file, use the --output option for the command. </p>
 <h3>Recovering a key</h3>
 <p> To initiate a key recovery: </p>
 <p> <code>pki &lt;agent authentication&gt; key-recover --keyID &lt;Key Identifier&gt;</code> </p>

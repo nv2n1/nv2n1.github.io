@@ -18,7 +18,7 @@ description: "mtx-watch – ConTeXt Request Watchdog"
 <dt><code>--logpath</code></dt>
 <dd> optional path for log files</dd>
 <dt><code>--watch</code></dt>
-<dd> watch given path [&#8211;delay]</dd>
+<dd> watch given path [--delay]</dd>
 <dt><code>--pipe</code></dt>
 <dd> use pipe instead of execute</dd>
 <dt><code>--delay</code></dt>
@@ -28,7 +28,7 @@ description: "mtx-watch – ConTeXt Request Watchdog"
 <dt><code>--collect</code></dt>
 <dd> condense log files</dd>
 <dt><code>--cleanup=delay</code></dt>
-<dd> remove files in given path [&#8211;force]</dd>
+<dd> remove files in given path [--force]</dd>
 <dt><code>--showlog</code></dt>
 <dd> show log data</dd></dl>
 <h2>AUTHOR</h2>

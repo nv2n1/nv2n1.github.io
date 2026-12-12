@@ -21,19 +21,19 @@ description: "netdump-server – handle crash dumps over the network"
 <p>Listens to the network for clients that crash and uses the netdump protocol to recieve a memory dump and a stack trace. The memory dump and oops message are stored in a timestamped directory in /var/crash. The server can also run scripts when some events happen.</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;port <i>portnumber</i></dt>
+<dt>--port <i>portnumber</i></dt>
 <dd>Specifies the IP port number for the netdump server to listen to. The default is 6666.</dd>
-<dt>&#8211;addr <i>address</i></dt>
+<dt>--addr <i>address</i></dt>
 <dd>Specifies the IP address for the netdump server to listen to. The default is any.</dd>
-<dt>&#8211;concurrent <i>number</i></dt>
+<dt>--concurrent <i>number</i></dt>
 <dd>You can limit the amount of concurrent dumps being done at any one time. If more clients than the specified maximum connects at one time the last ones will just be logged and then rebooted.</dd>
-<dt>&#8211;dumpdir <i>path</i></dt>
+<dt>--dumpdir <i>path</i></dt>
 <dd>Specify the location where received vmcore files are saved. Defaults to /var/crash</dd>
-<dt>&#8211;pidfile <i>path</i></dt>
+<dt>--pidfile <i>path</i></dt>
 <dd>Store a pidfile. The default service uses /var/run/netdump-server.pid. The default is not to write a pidfile.</dd>
-<dt>&#8211;daemon</dt>
+<dt>--daemon</dt>
 <dd>netdump-server should background itself and run as a daemon.</dd>
-<dt>&#8211;secure</dt>
+<dt>--secure</dt>
 <dd>Specify a 0 here to disable the client authentication bits. This will enable any client to dump core to this server without any credentials. If using this option, you may specify the <code>NETDUMPKEYEXCHANGE=none</code> option in <i>/etc/sysconfig/netdump </i> on the client systems.</dd></dl>
 <h2>Examples</h2>
 <pre><code>netdump-server --daemon</code></pre>

@@ -47,7 +47,7 @@ description: "rigswr – measure VSWR vs frequency using Hamlib."
 <dd> Show summary of these options and exit.</dd>
 <dt><code>-V, --version</code></dt>
 <dd> Show version of <code>rigswr</code> and exit.</dd></dl>
-<p> <code>NOTE!</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>&#8211;set-conf</i> option.</p>
+<p> <code>NOTE!</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>--set-conf</i> option.</p>
 <h2>EXAMPLE</h2>
 <p> rigswr -m 209 -r /dev/ttyS1 14000000 14290000 50000 &gt; cswr </p>
 <p> Scans frequencies between 14.000 MHz and 14.200 MHz with 50 kHz step on a TS-850 and records VSWR measurements in file cswr. </p>

@@ -17,9 +17,9 @@ description: "gpstrip – discard symbols from object file"
 <p> <code>gpstrip</code> discards symbols from GNU PIC object files. <code>gpstrip</code> is part of gputils. Check the <code><a href="/docs/linux/man/1-gputils/">gputils</a></code>(1) manpage for details on other GNU PIC utilities.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-g</code>, &#8211;strip-debug</dt>
+<dt><code>-g</code>, --strip-debug</dt>
 <dd> Strip debug symbols.</dd>
-<dt><code>-h</code>, &#8211;help</dt>
+<dt><code>-h</code>, --help</dt>
 <dd> Show the usage message and exit.</dd>
 <dt><code>-k SYMBOL</code>,<code> --keep-symbol SYMBOL</code></dt>
 <dd> Keep symbol.</dd>
@@ -27,19 +27,19 @@ description: "gpstrip – discard symbols from object file"
 <dd> Remove symbol.</dd>
 <dt><code>-o FILE</code>,<code> --output FILE</code></dt>
 <dd> Alternate name of output file.</dd>
-<dt><code>-p</code>, &#8211;preserve-dates</dt>
+<dt><code>-p</code>, --preserve-dates</dt>
 <dd> Preserve dates.</dd>
 <dt><code>-r SECTION</code>,<code> --remove-section SECTION</code></dt>
 <dd> Remove section.</dd>
-<dt><code>-s</code>, &#8211;strip-all</dt>
+<dt><code>-s</code>, --strip-all</dt>
 <dd> Remove all symbols.</dd>
-<dt><code>-u</code>, &#8211;strip-unneeded</dt>
+<dt><code>-u</code>, --strip-unneeded</dt>
 <dd> Strip symbols not need for relocations.</dd>
-<dt><code>-v</code>, &#8211;version</dt>
+<dt><code>-v</code>, --version</dt>
 <dd> Show the version information and exit.</dd>
-<dt><code>-V</code>, &#8211;verbose</dt>
+<dt><code>-V</code>, --verbose</dt>
 <dd> Verbose mode.</dd>
-<dt><code>-x</code>, &#8211;discard-all</dt>
+<dt><code>-x</code>, --discard-all</dt>
 <dd> Remove non-global symbols.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gputils/">gputils</a></code>(1)</p>

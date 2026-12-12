@@ -64,7 +64,7 @@ description: "sntp – standard Simple Network Time Protocol program"
 <dt><code>-&gt;</code> [<i>rcfile</i>],<code> --save-opts</code>[=<i>rcfile</i>]</dt>
 <dd>Save the option state to <i>rcfile</i>. The default is the <i>last</i> configuration file listed in the <code>OPTION PRESETS</code> section, below.</dd>
 <dt><code>-&lt;</code> <i>rcfile</i>,<code> --load-opts</code>=<i>rcfile</i>,<code> --no-load-opts</code></dt>
-<dd>Load options from <i>rcfile</i>. The <i>no-load-opts</i> form will disable the loading of earlier RC/INI files. <i>&#8211;no-load-opts</i> is handled early, out of order.</dd>
+<dd>Load options from <i>rcfile</i>. The <i>no-load-opts</i> form will disable the loading of earlier RC/INI files. <i>--no-load-opts</i> is handled early, out of order.</dd>
 <dt><code>--</code> [{<i>v|c|n</i>}],<code> --version</code>[=<i>{v|c|n}</i>]</dt>
 <dd>Output version of program and exit. The default mode is `v&#8217;, a simple version. The `c&#8217; mode will print copyright information and `n&#8217; will print the full copyright notice.</dd></dl>
 <h2>Option Presets</h2>

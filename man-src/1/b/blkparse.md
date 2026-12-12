@@ -29,79 +29,79 @@ description: "blkparse – produce formatted output of event streams of block de
 <p> By default, blkparse sends formatted data to standard output. This may be changed via the <code>-o</code> option, or text output can be disabled via the <code>-O</code> option. A merged binary stream can be produced using the <code>-d</code> option. </p>
 <h2>OPTIONS</h2>
 <p> -A <i>hex-mask</i><br/>
- &#8211;set-mask=<i>hex-mask</i></p>
+ --set-mask=<i>hex-mask</i></p>
 <dl>
 <dd> Set filter mask to <i>hex-mask</i>, see blktrace (8) for masks</dd></dl>
 <p> -a <i>mask</i><br/>
- &#8211;act-mask=<i>mask</i></p>
+ --act-mask=<i>mask</i></p>
 <dl>
 <dd> Add <i>mask</i> to current filter, see blktrace (8) for masks</dd></dl>
 <p> -D <i>dir</i><br/>
- &#8211;input-directory=<i>dir</i></p>
+ --input-directory=<i>dir</i></p>
 <dl>
 <dd> Prepend <i>dir</i> to input file names</dd></dl>
 <p> -b <i>batch</i><br/>
- &#8211;batch={batch}</p>
+ --batch={batch}</p>
 <dl>
 <dd> Standard input read batching</dd></dl>
 <p> -i <i>file</i><br/>
- &#8211;input=<i>file</i></p>
+ --input=<i>file</i></p>
 <dl>
 <dd> Specifies base name for input files &#8212; default is <i>device</i>.blktrace.<i>cpu</i>. </dd>
 <p> As noted above, specifying <code>-i --</code> runs in live mode with blktrace (reading data from standard in).</dl>
 <p> -F <i>typ,fmt</i><br/>
- &#8211;format=<i>typ,fmt</i><br/>
+ --format=<i>typ,fmt</i><br/>
  -f <i>fmt</i><br/>
- &#8211;format-spec=<i>fmt</i></p>
+ --format-spec=<i>fmt</i></p>
 <dl>
 <dd> Sets output format (See OUTPUT DESCRIPTION AND FORMATTING for details.) </dd>
 <p> The -f form specifies a format for all events </p>
 <p> The -F form allows one to specify a format for a specific event type. The single-character <i>typ</i> field is one of the action specifiers described in ACTION IDENTIFIERS.</dl>
 <p> -M<br/>
- &#8211;no-msgs</p>
+ --no-msgs</p>
 <dl>
 <dd> When -d is specified, this will stop messages from being output to the file. (Can seriously reduce the size of the resultant file when using the CFQ I/O scheduler.)</dd></dl>
 <p> -h<br/>
- &#8211;hash-by-name</p>
+ --hash-by-name</p>
 <dl>
 <dd> Hash processes by name, not by PID</dd></dl>
 <p> -o <i>file</i><br/>
- &#8211;output=<i>file</i></p>
+ --output=<i>file</i></p>
 <dl>
 <dd> Output file</dd></dl>
 <p> -O<br/>
- &#8211;no-text-output</p>
+ --no-text-output</p>
 <dl>
 <dd> Do <i>not</i> produce text output, used for binary (<code>-d</code>) only</dd></dl>
 <p> -d <i>file</i><br/>
- &#8211;dump-binary=<i>file</i></p>
+ --dump-binary=<i>file</i></p>
 <dl>
 <dd> Binary output file</dd></dl>
 <p> -q<br/>
- &#8211;quiet</p>
+ --quiet</p>
 <dl>
 <dd> Quiet mode</dd></dl>
 <p> -s<br/>
- &#8211;per-program-stats</p>
+ --per-program-stats</p>
 <dl>
 <dd> Displays data sorted by program</dd></dl>
 <p> -t<br/>
- &#8211;track-ios</p>
+ --track-ios</p>
 <dl>
 <dd> Display time deltas per IO</dd></dl>
 <p> -w <i>span</i><br/>
- &#8211;stopwatch=<i>span</i></p>
+ --stopwatch=<i>span</i></p>
 <dl>
 <dd> Display traces for the <i>span</i> specified &#8212; where span can be:<br/>
  <i>end-time</i> &#8212; Display traces from time 0 through <i>end-time</i> (in ns)<br/>
  or<br/>
  <i>start:end-time</i> &#8212; Display traces from time <i>start</i> through end-time (in ns).</dd></dl>
 <p> -v<br/>
- &#8211;verbose</p>
+ --verbose</p>
 <dl>
 <dd> More verbose marginal on marginal errors</dd></dl>
 <p> -V<br/>
- &#8211;version</p>
+ --version</p>
 <dl>
 <dd> Display version</dd></dl>
 <h2>TRACE ACTIONS</h2>

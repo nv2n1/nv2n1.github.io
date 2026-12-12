@@ -98,11 +98,11 @@ description: "vgreduce – Remove physical volume(s) from a volume group"
 <dt> <code>--nolocking</code></dt>
 <dd>Disable locking.</dd>
 <dt> <code>--profile</code> <i>String</i></dt>
-<dd>An alias for &#8211;commandprofile or &#8211;metadataprofile, depending on the command.</dd>
+<dd>An alias for --commandprofile or --metadataprofile, depending on the command.</dd>
 <dt> <code>-q</code>|<code>--quiet</code> &#8230;</dt>
-<dd>Suppress output and log messages. Overrides &#8211;debug and &#8211;verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
+<dd>Suppress output and log messages. Overrides --debug and --verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
 <dt> <code>--removemissing</code></dt>
-<dd>Removes all missing PVs from the VG, if there are no LVs allocated on them. This resumes normal operation of the VG (new LVs may again be created, changed and so on). If this is not possible because LVs are referencing the missing PVs, this option can be combined with &#8211;force to have the command remove any partial LVs. In this case, any LVs and dependent snapshots that were partly on the missing disks are removed completely, including those parts on disks that are still present. If LVs spanned several disks, including ones that are lost, salvaging some data first may be possible by activating LVs in partial mode.</dd>
+<dd>Removes all missing PVs from the VG, if there are no LVs allocated on them. This resumes normal operation of the VG (new LVs may again be created, changed and so on). If this is not possible because LVs are referencing the missing PVs, this option can be combined with --force to have the command remove any partial LVs. In this case, any LVs and dependent snapshots that were partly on the missing disks are removed completely, including those parts on disks that are still present. If LVs spanned several disks, including ones that are lost, salvaging some data first may be possible by activating LVs in partial mode.</dd>
 <dt> <code>--reportformat</code> <code>basic</code>|<code>json</code></dt>
 <dd>Overrides current output format for reports which is defined globally by the report/output_format setting in lvm.conf. <code>basic</code> is the original format with columns and rows. If there is more than one report per command, each report is prefixed with the report name for identification. <code>json</code> produces report output in JSON format. See <code><a href="/docs/linux/man/7-lvmreport/">lvmreport</a></code>(7) for more information.</dd>
 <dt> <code>-t</code>|<code>--test</code></dt>
@@ -122,7 +122,7 @@ description: "vgreduce – Remove physical volume(s) from a volume group"
 <dt> <i>String</i></dt>
 <dd>See the option description for information about the string content.</dd>
 <dt> <i>Size</i>[UNIT]</dt>
-<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control &#8211;units, where capital letters mean multiple of 1000.)</dd></dl>
+<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control --units, where capital letters mean multiple of 1000.)</dd></dl>
 <h2>Environment Variables</h2>
 <p>See <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) for information about environment variables used by lvm. For example, LVM_VG_NAME can generally be substituted for a required VG parameter.</p>
 <h2>See Also</h2>

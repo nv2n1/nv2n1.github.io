@@ -24,7 +24,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;bind-address
+<td COLSPAN=2> --bind-address
 </td>
 </tr>
 <tr VALIGN=top>
@@ -54,7 +54,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;configdir=directory
+<td COLSPAN=2> --configdir=directory
 </td>
 </tr>
 <tr VALIGN=top>
@@ -104,7 +104,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;daemon
+<td COLSPAN=2> --daemon
 </td>
 </tr>
 <tr VALIGN=top>
@@ -133,7 +133,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;initial
+<td COLSPAN=2> --initial
 </td>
 </tr>
 <tr VALIGN=top>
@@ -164,7 +164,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;log-name=
+<td COLSPAN=2> --log-name=
 </td>
 </tr>
 <tr VALIGN=top>
@@ -188,7 +188,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;nodaemon
+<td COLSPAN=2> --nodaemon
 </td>
 </tr>
 <tr VALIGN=top>
@@ -225,7 +225,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;print-full-config
+<td COLSPAN=2> --print-full-config
 </td>
 </tr>
 <tr VALIGN=top>
@@ -253,7 +253,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;reload
+<td COLSPAN=2> --reload
 </td>
 </tr>
 <tr VALIGN=top>
@@ -284,7 +284,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;nowait-nodes=list
+<td COLSPAN=2> --nowait-nodes=list
 </td>
 </tr>
 <tr VALIGN=top>

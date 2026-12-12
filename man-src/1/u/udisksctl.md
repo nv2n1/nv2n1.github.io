@@ -12,15 +12,15 @@ description: "udisksctl – The udisks command line tool"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>udisksctl</code> status</dt>
-<dt> <code>udisksctl</code> info {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i> | &#8211;drive&nbsp;<i>DRIVE</i>}</dt>
-<dt> <code>udisksctl</code> mount {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;filesystem-type&nbsp;<i>TYPE</i>] [&#8211;options&nbsp;<i>OPTIONS</i>&#8230;] [&#8211;no-user-interaction]</dt>
-<dt> <code>udisksctl</code> unmount {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;force] [&#8211;no-user-interaction]</dt>
-<dt> <code>udisksctl</code> unlock {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;no-user-interaction] [&#8211;key-file&nbsp;<i>PATH</i>] [&#8211;read-only]</dt>
-<dt> <code>udisksctl</code> lock {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;no-user-interaction]</dt>
-<dt> <code>udisksctl</code> loop-setup &#8211;file&nbsp;<i>PATH</i> [&#8211;read-only] [&#8211;offset&nbsp;<i>OFFSET</i>] [&#8211;size&nbsp;<i>SIZE</i>] [&#8211;no-user-interaction]</dt>
-<dt> <code>udisksctl</code> loop-delete {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;no-user-interaction]</dt>
-<dt> <code>udisksctl</code> power-off {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;no-user-interaction]</dt>
-<dt> <code>udisksctl</code> smart-simulate &#8211;file&nbsp;<i>PATH</i> {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;no-user-interaction]</dt>
+<dt> <code>udisksctl</code> info {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i> | --drive&nbsp;<i>DRIVE</i>}</dt>
+<dt> <code>udisksctl</code> mount {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--filesystem-type&nbsp;<i>TYPE</i>] [--options&nbsp;<i>OPTIONS</i>&#8230;] [--no-user-interaction]</dt>
+<dt> <code>udisksctl</code> unmount {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--force] [--no-user-interaction]</dt>
+<dt> <code>udisksctl</code> unlock {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--no-user-interaction] [--key-file&nbsp;<i>PATH</i>] [--read-only]</dt>
+<dt> <code>udisksctl</code> lock {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--no-user-interaction]</dt>
+<dt> <code>udisksctl</code> loop-setup --file&nbsp;<i>PATH</i> [--read-only] [--offset&nbsp;<i>OFFSET</i>] [--size&nbsp;<i>SIZE</i>] [--no-user-interaction]</dt>
+<dt> <code>udisksctl</code> loop-delete {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--no-user-interaction]</dt>
+<dt> <code>udisksctl</code> power-off {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--no-user-interaction]</dt>
+<dt> <code>udisksctl</code> smart-simulate --file&nbsp;<i>PATH</i> {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--no-user-interaction]</dt>
 <dt> <code>udisksctl</code> monitor</dt>
 <dt> <code>udisksctl</code> dump</dt>
 <dt> <code>udisksctl</code> help</dt></dl>

@@ -9,7 +9,7 @@ description: "synergys – manual page for synergys 1.5.0, protocol version 1.3"
 
 <p>synergys &#8211; manual page for synergys 1.5.0, protocol version 1.3</p>
 <h2>Synopsis</h2>
-<p><code>synergys</code> [<i>&#8211;address &lt;address&gt;</i>] [<i>&#8211;config &lt;pathname&gt;</i>] [<i>&#8211;daemon|&#8211;no-daemon</i>] [<i>&#8211;name &lt;screen-name&gt;</i>] [<i>&#8211;restart|&#8211;no-restart</i>] [<i>&#8211;debug &lt;level&gt;</i>]</p>
+<p><code>synergys</code> [<i>--address &lt;address&gt;</i>] [<i>--config &lt;pathname&gt;</i>] [<i>--daemon|&#8211;no-daemon</i>] [<i>--name &lt;screen-name&gt;</i>] [<i>--restart|&#8211;no-restart</i>] [<i>--debug &lt;level&gt;</i>]</p>
 <h2>Description</h2>
 <p>Start the synergy mouse/keyboard sharing server.</p>
 <dl>

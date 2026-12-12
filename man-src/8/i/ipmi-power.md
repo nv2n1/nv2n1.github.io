@@ -23,7 +23,7 @@ description: "ipmipower – IPMI power control utility"
 <dt><code>-h</code> <i>IPMIHOST1,IPMIHOST2,&#8230;</i>, <code>--hostname</code>=<i>IPMIHOST1[:PORT],IPMIHOST2[:PORT],&#8230;</i></dt>
 <dd>Specify the remote host(s) to communicate with. Multiple hostnames may be separated by comma or may be specified in a range format; see HOSTRANGED SUPPORT below. An optional port can be specified with each host, which may be useful in port forwarding or similar situations.</dd>
 <dt><code>-u</code> <i>USERNAME</i>, <code>--username</code>=<i>USERNAME</i></dt>
-<dd>Specify the username to use when authenticating with the remote host. If not specified, a null (i.e. anonymous) username is assumed. The user must have atleast OPERATOR privileges to run the &#8211;on, &#8211;off, &#8211;reset, &#8211;cycle, &#8211;pulse, or &#8211;soft power control commands. The user must have atleast USER privileges to determine the power status of the machine through &#8211;stat.</dd>
+<dd>Specify the username to use when authenticating with the remote host. If not specified, a null (i.e. anonymous) username is assumed. The user must have atleast OPERATOR privileges to run the --on, --off, --reset, --cycle, --pulse, or --soft power control commands. The user must have atleast USER privileges to determine the power status of the machine through --stat.</dd>
 <dt><code>-p</code> <i>PASSWORD</i>, <code>--password</code>=<i>PASSWORD</i></dt>
 <dd>Specify the password to use when authenticationg with the remote host. If not specified, a null password is assumed. Maximum password length is 16 for IPMI 1.5 and 20 for IPMI 2.0.</dd>
 <dt><code>-P</code>, <code>--password-prompt</code></dt>
@@ -207,7 +207,7 @@ description: "ipmipower – IPMI power control utility"
 <h2>Oem Power Extensions</h2>
 <p>Some motherboards include IPMI OEM extensions for alternate power control mechanisms. For example, these power control mechanisms may allow you to power control a sub-device within the system rather than the entire system itself. </p>
 <p> By specifying an OEM power type via <code>--oem-power-type</code> on the command line or <code><a href="/docs/linux/man/5-freeipmi-conf/">freeipmi.conf</a>(5),</code> you can instruct <code>ipmipower</code> to execute alternate power control implementations over the standard ones. Depending on the OEM extension, some power control commands may no longer be available. For example, an OEM extension may allow <code>on</code> but not <code>cycle</code>. Specific <code>ipmipower</code> options may not longer function either. </p>
-<p> Some OEM extensions may require additional arguments for their power control action, such as a sub-device identifier. Additional arguments can be provided by appending a plus sign (&#8216;+&#8217;) and the extra information to the end of the hostname. This can be done on the command line or in interactive mode. For example, the hostname <i>mynode+18</i> would indicate the power control operation should be sent to the host <i>mynode</i>, and <i>18</i> is the identifier of a possible sub-device to be power controlled. The <i>&#8211;consolidate-output</i> option is commonly disabled when using an OEM power control that requires extra arguments. </p>
+<p> Some OEM extensions may require additional arguments for their power control action, such as a sub-device identifier. Additional arguments can be provided by appending a plus sign (&#8216;+&#8217;) and the extra information to the end of the hostname. This can be done on the command line or in interactive mode. For example, the hostname <i>mynode+18</i> would indicate the power control operation should be sent to the host <i>mynode</i>, and <i>18</i> is the identifier of a possible sub-device to be power controlled. The <i>--consolidate-output</i> option is commonly disabled when using an OEM power control that requires extra arguments. </p>
 <p> Because OEM power control may involve subtypes, it is possible a user may wish to power control multiple sub-devices on the same host. For example, you might specify the hosts <i>mynode+1,mynode+2</i>, indicating to power control subdevice 1 and 2 on <i>mynode</i>. Because many BMCs cannot handle multiple IPMI sessions, power control operations to the same host will be serialized internally by <code>ipmipower.</code> </p>
 <p> The following are the current OEM power types available, along with information on the systems they work with and the power control operations available.</p>
 <dl>
@@ -229,9 +229,9 @@ description: "ipmipower – IPMI power control utility"
 <p>Determine the power status of foo[0-2] with null username and password<br/>
 &nbsp;&nbsp;ipmipower -h foo[0-2]&nbsp;&#8211;stat </p>
 <p> Determine the power status of foo[0-2] with non-null username and password<br/>
-&nbsp;&nbsp;ipmipower -h foo[0-2]&nbsp;-u foo -p bar &#8211;stat </p>
+&nbsp;&nbsp;ipmipower -h foo[0-2]&nbsp;-u foo -p bar --stat </p>
 <p> Hard reset nodes foo[0-2] with non-null username and password<br/>
-&nbsp;&nbsp;ipmipower -h foo[0-2]&nbsp;-u foo -p bar &#8211;reset</p>
+&nbsp;&nbsp;ipmipower -h foo[0-2]&nbsp;-u foo -p bar --reset</p>
 <h2>General Troubleshooting</h2>
 <p>Most often, IPMI problems are due to configuration problems. </p>
 <p> IPMI over LAN problems involve a misconfiguration of the remote machine&#8217;s BMC. Double check to make sure the following are configured properly in the remote machine&#8217;s BMC: IP address, MAC address, subnet mask, username, user enablement, user privilege, password, LAN privilege, LAN enablement, and allowed authentication type(s). For IPMI 2.0 connections, double check to make sure the cipher suite privilege(s) and K_g key are configured properly. The <code><a href="/docs/linux/man/8-bmc-config/">bmc-config</a>(8)</code> tool can be used to check and/or change these configuration settings. </p>

@@ -10,10 +10,10 @@ description: "euscale-delete-auto-scaling-group – Delete an auto-scaling group
 
 <p> euscale-delete-auto-scaling-group &#8211; Delete an auto-scaling group</p>
 <h2>SYNOPSIS</h2>
-<p> euscale-delete-auto-scaling-group [-d] [-U URL] [&#8211;region USER [at] REGION]</p>
+<p> euscale-delete-auto-scaling-group [-d] [-U URL] [--region USER [at] REGION]</p>
 <dl>
 <dt>[-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ASGROUP</dd></dl>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ASGROUP</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Delete an auto-scaling group</p>
 <h3>positional arguments:</h3>

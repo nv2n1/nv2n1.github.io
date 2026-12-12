@@ -34,7 +34,7 @@ description: "devlink – Devlink tool"
 <dd>Output statistics. </dd>
 <dt><code>-N,</code> -Netns <code>&lt;NETNSNAME&gt;</code></dt>
 <dd>Switches to the specified network namespace. </dd>
-<dt><code>-i,</code> &#8211;iec</dt>
+<dt><code>-i,</code> --iec</dt>
 <dd>Print human readable rates in IEC units (e.g. 1Ki = 1024). </dd>
 </dl>
 <h3><i>OBJECT</i></h3>

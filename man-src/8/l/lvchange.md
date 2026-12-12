@@ -239,7 +239,7 @@ description: "lvchange – Change the attributes of logical volume(s)"
 <dt> <code>--ignorelockingfailure</code></dt>
 <dd>Allows a command to continue with read-only metadata operations after locking failures.</dd>
 <dt> <code>--ignoremonitoring</code></dt>
-<dd>Do not interact with dmeventd unless &#8211;monitor is specified. Do not use this if dmeventd is already monitoring a device.</dd>
+<dd>Do not interact with dmeventd unless --monitor is specified. Do not use this if dmeventd is already monitoring a device.</dd>
 <dt> <code>--lockopt</code> <i>String</i></dt>
 <dd>Used to pass options for special cases to lvmlockd. See <code><a href="/docs/linux/man/8-lvmlockd/">lvmlockd</a></code>(8) for more information.</dd>
 <dt> <code>--longhelp</code></dt>
@@ -267,31 +267,31 @@ description: "lvchange – Change the attributes of logical volume(s)"
 <dt> <code>-M</code>|<code>--persistent</code> <code>y</code>|<code>n</code></dt>
 <dd>When yes, makes the specified minor number persistent.</dd>
 <dt> <code>--poll</code> <code>y</code>|<code>n</code></dt>
-<dd>When yes, start the background transformation of an LV. An incomplete transformation, e.g. pvmove or lvconvert interrupted by reboot or crash, can be restarted from the last checkpoint with &#8211;poll y. When no, background transformation of an LV will not occur, and the transformation will not complete. It may not be appropriate to immediately poll an LV after activation, in which case &#8211;poll n can be used to defer polling until a later &#8211;poll y command.</dd>
+<dd>When yes, start the background transformation of an LV. An incomplete transformation, e.g. pvmove or lvconvert interrupted by reboot or crash, can be restarted from the last checkpoint with --poll y. When no, background transformation of an LV will not occur, and the transformation will not complete. It may not be appropriate to immediately poll an LV after activation, in which case --poll n can be used to defer polling until a later --poll y command.</dd>
 <dt> <code>--profile</code> <i>String</i></dt>
-<dd>An alias for &#8211;commandprofile or &#8211;metadataprofile, depending on the command.</dd>
+<dd>An alias for --commandprofile or --metadataprofile, depending on the command.</dd>
 <dt> <code>-q</code>|<code>--quiet</code> &#8230;</dt>
-<dd>Suppress output and log messages. Overrides &#8211;debug and &#8211;verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
+<dd>Suppress output and log messages. Overrides --debug and --verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
 <dt> <code>-r</code>|<code>--readahead</code> <code>auto</code>|<code>none</code>|<i>Number</i></dt>
 <dd>Sets read ahead sector count of an LV. <code>auto</code> is the default which allows the kernel to choose a suitable value automatically. <code>none</code> is equivalent to zero.</dd>
 <dt> <code>--readonly</code></dt>
 <dd>Run the command in a special read-only mode which will read on-disk metadata without needing to take any locks. This can be used to peek inside metadata used by a virtual machine image while the virtual machine is running. No attempt will be made to communicate with the device-mapper kernel driver, so this option is unable to report whether or not LVs are actually in use.</dd>
 <dt> <code>--rebuild</code> <i>PV</i></dt>
-<dd>Selects a PV to rebuild in a raid LV. Multiple PVs can be rebuilt by repeating this option. Use this option in place of &#8211;resync or &#8211;syncaction repair when the PVs with corrupted data are known, and their data should be reconstructed rather than reconstructing default (rotating) data. See <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7) for more information.</dd>
+<dd>Selects a PV to rebuild in a raid LV. Multiple PVs can be rebuilt by repeating this option. Use this option in place of --resync or --syncaction repair when the PVs with corrupted data are known, and their data should be reconstructed rather than reconstructing default (rotating) data. See <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7) for more information.</dd>
 <dt> <code>--refresh</code></dt>
 <dd>If the LV is active, reload its metadata. This is not necessary in normal operation, but may be useful if something has gone wrong, or if some form of manual LV sharing is being used.</dd>
 <dt> <code>--reportformat</code> <code>basic</code>|<code>json</code></dt>
 <dd>Overrides current output format for reports which is defined globally by the report/output_format setting in lvm.conf. <code>basic</code> is the original format with columns and rows. If there is more than one report per command, each report is prefixed with the report name for identification. <code>json</code> produces report output in JSON format. See <code><a href="/docs/linux/man/7-lvmreport/">lvmreport</a></code>(7) for more information.</dd>
 <dt> <code>--resync</code></dt>
-<dd>Initiates mirror synchronization. Synchronization generally happens automatically, but this option forces it to run. Also see &#8211;rebuild to synchronize a specific PV. During synchronization, data is read from the primary mirror device and copied to the others. This can take considerable time, during which the LV is without a complete redundant copy of the data. See <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7) for more information.</dd>
+<dd>Initiates mirror synchronization. Synchronization generally happens automatically, but this option forces it to run. Also see --rebuild to synchronize a specific PV. During synchronization, data is read from the primary mirror device and copied to the others. This can take considerable time, during which the LV is without a complete redundant copy of the data. See <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7) for more information.</dd>
 <dt> <code>-S</code>|<code>--select</code> <i>String</i></dt>
 <dd>Select objects for processing and reporting based on specified criteria. The criteria syntax is described by <code>--select help</code> and <code><a href="/docs/linux/man/7-lvmreport/">lvmreport</a></code>(7). For reporting commands, one row is displayed for each object matching the criteria. See <code>--options help</code> for selectable object fields. Rows can be displayed with an additional &quot;selected&quot; field (-o selected) showing 1 if the row matches the selection and 0 otherwise. For non-reporting commands which process LVM entities, the selection is used to choose items to process.</dd>
 <dt> <code>-k</code>|<code>--setactivationskip</code> <code>y</code>|<code>n</code></dt>
-<dd>Persistently sets (yes) or clears (no) the &quot;activation skip&quot; flag on an LV. An LV with this flag set is not activated unless the &#8211;ignoreactivationskip option is used by the activation command. This flag is set by default on new thin snapshot LVs. The flag is not applied to deactivation. The current value of the flag is indicated in the lvs lv_attr bits.</dd>
+<dd>Persistently sets (yes) or clears (no) the &quot;activation skip&quot; flag on an LV. An LV with this flag set is not activated unless the --ignoreactivationskip option is used by the activation command. This flag is set by default on new thin snapshot LVs. The flag is not applied to deactivation. The current value of the flag is indicated in the lvs lv_attr bits.</dd>
 <dt> <code>--[raid]syncaction</code> <code>check</code>|<code>repair</code></dt>
 <dd>Initiate different types of RAID synchronization. This causes the RAID LV to read all data and parity blocks in the array and check for discrepancies (mismatches between mirrors or incorrect parity values). <code>check</code> will count but not correct discrepancies. <code>repair</code> will correct discrepancies. See lvs for reporting discrepancies found or repaired.</dd>
 <dt> <code>--sysinit</code></dt>
-<dd>Indicates that vgchange/lvchange is being invoked from early system initialisation scripts (e.g. rc.sysinit or an initrd), before writable filesystems are available. As such, some functionality needs to be disabled and this option acts as a shortcut which selects an appropriate set of options. Currently, this is equivalent to using &#8211;ignorelockingfailure, &#8211;ignoremonitoring, &#8211;poll n, and setting env var LVM_SUPPRESS_LOCKING_FAILURE_MESSAGES. vgchange/lvchange skip autoactivation, and defer to pvscan autoactivation.</dd>
+<dd>Indicates that vgchange/lvchange is being invoked from early system initialisation scripts (e.g. rc.sysinit or an initrd), before writable filesystems are available. As such, some functionality needs to be disabled and this option acts as a shortcut which selects an appropriate set of options. Currently, this is equivalent to using --ignorelockingfailure, --ignoremonitoring, --poll n, and setting env var LVM_SUPPRESS_LOCKING_FAILURE_MESSAGES. vgchange/lvchange skip autoactivation, and defer to pvscan autoactivation.</dd>
 <dt> <code>-t</code>|<code>--test</code></dt>
 <dd>Run in test mode. Commands will not update metadata. This is implemented by disabling all metadata writing but nevertheless returning success to the calling function. This may lead to unusual error messages in multi-stage operations if a tool relies on reading back metadata it believes has changed but hasn&#8217;t.</dd>
 <dt> <code>-v</code>|<code>--verbose</code> &#8230;</dt>
@@ -305,7 +305,7 @@ description: "lvchange – Change the attributes of logical volume(s)"
 <dt> <code>-y</code>|<code>--yes</code></dt>
 <dd>Do not prompt for confirmation interactively but always assume the answer yes. Use with extreme caution. (For automatic no, see -qq.)</dd>
 <dt> <code>-Z</code>|<code>--zero</code> <code>y</code>|<code>n</code></dt>
-<dd>Set zeroing mode for thin pool. Note: already provisioned blocks from pool in non-zero mode are not cleared in unwritten parts when setting &#8211;zero y.</dd></dl>
+<dd>Set zeroing mode for thin pool. Note: already provisioned blocks from pool in non-zero mode are not cleared in unwritten parts when setting --zero y.</dd></dl>
 <h2>Variables</h2>
 <dl>
 <dt> <i>VG</i></dt>
@@ -319,7 +319,7 @@ description: "lvchange – Change the attributes of logical volume(s)"
 <dt> <i>String</i></dt>
 <dd>See the option description for information about the string content.</dd>
 <dt> <i>Size</i>[UNIT]</dt>
-<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control &#8211;units, where capital letters mean multiple of 1000.)</dd></dl>
+<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control --units, where capital letters mean multiple of 1000.)</dd></dl>
 <h2>Environment Variables</h2>
 <p>See <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) for information about environment variables used by lvm. For example, LVM_VG_NAME can generally be substituted for a required VG parameter.</p>
 <h2>Examples</h2>

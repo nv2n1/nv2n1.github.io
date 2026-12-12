@@ -69,7 +69,7 @@ description: "ocf_heartbeat_mysql – Manages a MySQL database instance"
 <p> (optional, boolean, default 0)</dl>
 <p> <code>additional_parameters</code></p>
 <dl>
-<dd>Additional parameters which are passed to the mysqld on startup. (e.g. &#8211;skip-external-locking or &#8211;skip-grant-tables) </dd>
+<dd>Additional parameters which are passed to the mysqld on startup. (e.g. --skip-external-locking or --skip-grant-tables) </dd>
 <p> (optional, string, no default)</dl>
 <p> <code>replication_user</code></p>
 <dl>

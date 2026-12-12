@@ -24,31 +24,31 @@ mkjobtexmf[options]--&lt;cmd&gt;[args]
 </code></pre>
 <p> The latter form runs program <i>cmd</i> with arguments <i>args</i> instead of TeX. As method only program <code>strace</code> is available. </p>
 <p> Options: </p>
-<p>    &#8211;jobname &lt;name&gt;       Name of the job (mandatory).<br/>
+<p>    --jobname &lt;name&gt;       Name of the job (mandatory).<br/>
                               Usually this is the TeX file<br/>
                               without extension<br/>
-    &#8211;texname &lt;file&gt;       Input file for TeX. Default is the<br/>
+    --texname &lt;file&gt;       Input file for TeX. Default is the<br/>
                               job name with extension &#8216;.tex&#8217;<br/>
-    &#8211;texopt &lt;option&gt;      Option for TeX run<br/>
-    &#8211;destdir &lt;directory&gt;  Destination directory,<br/>
+    --texopt &lt;option&gt;      Option for TeX run<br/>
+    --destdir &lt;directory&gt;  Destination directory,<br/>
                               default is `&lt;jobname&gt;.mjt&#8217;<br/>
-    &#8211;output               Add also output files<br/>
-    &#8211;strace               Use strace instead of TeX&#8217;s<br/>
+    --output               Add also output files<br/>
+    --strace               Use strace instead of TeX&#8217;s<br/>
                               option -recorder<br/>
-    &#8211;copy                 Copy files instead of creating<br/>
+    --copy                 Copy files instead of creating<br/>
                               symbol links<br/>
-    &#8211;flat                 Junk paths, do not make directories<br/>
+    --flat                 Junk paths, do not make directories<br/>
                               inside the destination directory<br/>
-    &#8211;(no)texhash          Run texhash, use &#8211;notexhash for MiKTeX<br/>
-    &#8211;exclude-ext &lt;ext&gt;    Exclude files with extension &lt;ext&gt;.<br/>
-    &#8211;cmd-tex &lt;cmd&gt;        Command for the TeX compiler<br/>
-    &#8211;cmd-kpsewhich &lt;cmd&gt;  Command for kpsewhich<br/>
-    &#8211;cmd-texhash &lt;cmd&gt;    Command for texhash<br/>
-    &#8211;cmd-strace &lt;cmd&gt;     Command for strace<br/>
-    &#8211;verbose              Verbose output<br/>
-    &#8211;help                 Brief help message<br/>
-    &#8211;man                  Full documentation<br/>
-    &#8211;version              Print version identification</p>
+    &#8211;(no)texhash          Run texhash, use --notexhash for MiKTeX<br/>
+    --exclude-ext &lt;ext&gt;    Exclude files with extension &lt;ext&gt;.<br/>
+    --cmd-tex &lt;cmd&gt;        Command for the TeX compiler<br/>
+    --cmd-kpsewhich &lt;cmd&gt;  Command for kpsewhich<br/>
+    --cmd-texhash &lt;cmd&gt;    Command for texhash<br/>
+    --cmd-strace &lt;cmd&gt;     Command for strace<br/>
+    --verbose              Verbose output<br/>
+    --help                 Brief help message<br/>
+    --man                  Full documentation<br/>
+    --version              Print version identification</p>
 <h2>DESCRIPTION</h2>
 <p> <code>Running the program</code> </p>
 <p> First <code>mkjobtexmf</code> runs a program, usually TeX. The TeX compiler is configured by option <tt>&quot;--cmd-tex&quot;</tt>. Option <tt>&quot;--texname&quot;</tt> can be used, if the file name extension differs from <i>.tex</i>: </p>

@@ -43,7 +43,7 @@ description: "winedbg – Wine debugger"
 <p> When in <code>default</code> mode, the following options are available: </p>
 <dl>
 <dt><code>--command&nbsp;</code><i>string</i></dt>
-<dd> <code>winedbg</code> will execute the command <i>string</i> as if it was keyed on winedbg command line, and then will exit. This can be handy for getting the pid of running processes (winedbg &#8211;command &quot;info proc&quot;).</dd>
+<dd> <code>winedbg</code> will execute the command <i>string</i> as if it was keyed on winedbg command line, and then will exit. This can be handy for getting the pid of running processes (winedbg --command &quot;info proc&quot;).</dd>
 <dt><code>--file&nbsp;</code><i>filename</i></dt>
 <dd> <code>winedbg</code> will execute the list of commands contained in file filename as if they were keyed on winedbg command line, and then will exit.</dd></dl>
 <p> When in <code>gdb</code> proxy mode, the following options are available: </p>

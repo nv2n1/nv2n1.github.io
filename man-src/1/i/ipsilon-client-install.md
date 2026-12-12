@@ -22,7 +22,7 @@ description: "ipsilon-client-install – Configure an Ipsilon client"
 <dt><code>--hostname</code> <i>HOSTNAME</i></dt>
 <dd> Machine&#8217;s fully qualified host name</dd>
 <dt><code>--port</code> PORT</dt>
-<dd> Port number that SP listens on. The default is to not set a specific listen port. The &#8211;saml-secure-setup option can affect this.</dd>
+<dd> Port number that SP listens on. The default is to not set a specific listen port. The --saml-secure-setup option can affect this.</dd>
 <dt><code>--admin-user</code> <i>ADMIN_USER</i></dt>
 <dd> Account allowed to create a Service Provider (SP). The default is admin.</dd>
 <dt><code>--admin-password</code> <i>ADMIN_PASSWORD</i></dt>
@@ -63,7 +63,7 @@ description: "ipsilon-client-install – Configure an Ipsilon client"
 <p> Any page on the SP that will use the authentication provided by the IdP will need to be protected by SSL in order to access the secure cookie that the IdP provides. Ipsilon does not provide this certificate.</p>
 <h2>EXAMPLES</h2>
 <p> Install a SAML 2 SP using the IdP instance idp on idp.example.com. </p>
-<p>#&nbsp;ipsilon-client-install &#8211;saml-idp-metadata&nbsp;<a rel="nofollow" href="https://idp.example.com/idp/saml2/metadata">https://idp.example.com/idp/saml2/metadata</a>&nbsp;&#8211;saml-auth&nbsp;/protected </p>
+<p>#&nbsp;ipsilon-client-install --saml-idp-metadata&nbsp;<a rel="nofollow" href="https://idp.example.com/idp/saml2/metadata">https://idp.example.com/idp/saml2/metadata</a>&nbsp;&#8211;saml-auth&nbsp;/protected </p>
 <p> Any unauthenticated request to /protected will trigger a redirect to the IdP for authentication. </p>
 <p> Once the SP has been generated it needs to be registered with the IdP.</p>
 <h2>EXIT STATUS</h2>

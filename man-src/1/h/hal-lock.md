@@ -16,28 +16,28 @@ description: "hal-lock – lock an interface"
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><i>&#8211;interface</i></dt>
+<dt><i>--interface</i></dt>
 <dd> The name of the interface to lock.</dd>
-<dt><i>&#8211;run</i></dt>
+<dt><i>--run</i></dt>
 <dd> Program to run if the lock was acquired.</dd>
-<dt><i>&#8211;udi</i></dt>
+<dt><i>--udi</i></dt>
 <dd> The UDI (<i>Unique Device Identifier</i>) of the device object. If this is ommitted, the global lock will be tried.</dd>
-<dt><i>&#8211;exclusive</i></dt>
+<dt><i>--exclusive</i></dt>
 <dd> Whether the lock can be held by others.</dd>
-<dt><i>&#8211;exit-with-lock</i></dt>
+<dt><i>--exit-with-lock</i></dt>
 <dd> Kill the program if the acquired lock is lost. This only makes sense if you pass a specific <i>UDI</i> due to the semantics of HAL locks.</dd>
-<dt><i>&#8211;exit-with-dev</i></dt>
+<dt><i>--exit-with-dev</i></dt>
 <dd> Kill the program if the device is removed. This only makes sense if you pass a specific <i>UDI</i> due to the semantics of HAL locks.</dd>
-<dt><i>&#8211;help</i></dt>
+<dt><i>--help</i></dt>
 <dd> Print out usage.</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd> Print the version. </dd>
 </dl>
 <h2>RETURN VALUE</h2>
-<p> This program will attempt to grab a lock on a given interface. Unless, a specific <i>UDI </i> is given, the global lock will be tried. If the lock was succesfully acquired the program specified by the option &#8211;run will be run and upon termination this program will exit with exit code 0. If the lock wasn&#8217;t acquired or an error occured while taking the lock, this program will exit with a non-zero exit code and the given program will not be run. </p>
+<p> This program will attempt to grab a lock on a given interface. Unless, a specific <i>UDI </i> is given, the global lock will be tried. If the lock was succesfully acquired the program specified by the option --run will be run and upon termination this program will exit with exit code 0. If the lock wasn&#8217;t acquired or an error occured while taking the lock, this program will exit with a non-zero exit code and the given program will not be run. </p>
 <h2>NOTES</h2>
 <p> This program is only useful for launching software that doesn&#8217;t use HAL at all (since such software launched using <i>hal-lock </i> would be locked out itself); for example a partition table editor <i>part-foo</i> may use wrapper script like this </p>
-<p> <i>hal-lock &#8211;interface org.freedesktop.Hal.Device.Storage &#8211;exclusive &#8211;run /path/to/part-foo-program</i> </p>
+<p> <i>hal-lock --interface org.freedesktop.Hal.Device.Storage --exclusive --run /path/to/part-foo-program</i> </p>
 <h2>BUGS</h2>
 <p> Please send bug reports to either the distribution or the HAL mailing list, see <i><a rel="nofollow" href="http://lists.freedesktop.org/mailman/listinfo/hal">http://lists.freedesktop.org/mailman/listinfo/hal</a></i> on how to subscribe. </p>
 <h2>SEE ALSO</h2>

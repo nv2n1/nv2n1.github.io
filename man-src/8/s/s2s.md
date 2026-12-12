@@ -19,7 +19,7 @@ description: "s2s – server-to-server connector"
 <dt><code>-c</code></dt>
 <dd>Alternate configuration file to use. The compiled-in default is /etc/jabberd/s2s.xml.</dd>
 <dt><code>-D</code></dt>
-<dd>Print debugging output. You should configure jabberd with the &#8211;enable-debug switch to enable this.</dd></dl>
+<dd>Print debugging output. You should configure jabberd with the --enable-debug switch to enable this.</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-jabberd/">jabberd</a></code>(8) <code><a href="/docs/linux/man/8-c2s/">c2s</a></code>(8) <code><a href="/docs/linux/man/8-router/">router</a></code>(8) <code><a href="/docs/linux/man/8-sm/">sm</a></code>(8)</p>
 <h2>Author</h2>

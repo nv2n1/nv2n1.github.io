@@ -10,19 +10,19 @@ description: "grub-mkpasswd-pbkdf2 — Generate a PBKDF2 password hash."
 
 <p> <code>grub-mkpasswd-pbkdf2</code> &#8212; Generate a PBKDF2 password hash. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>grub-mkpasswd-pbkdf2</code> [-c | &#8211;iteration-count=<i>NUM</i>] [-l | &#8211;buflen=<i>NUM</i>]</p>
+<p> <code>grub-mkpasswd-pbkdf2</code> [-c | --iteration-count=<i>NUM</i>] [-l | --buflen=<i>NUM</i>]</p>
 <dl>
-<dd> [-s | &#8211;salt=<i>NUM</i>] </dd>
+<dd> [-s | --salt=<i>NUM</i>] </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-mkpasswd-pbkdf2</code> generates a PBKDF2 password string suitable for use in a GRUB configuration file. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;iteration-count=<i>NUM</i></dt>
+<dt>--iteration-count=<i>NUM</i></dt>
 <dd> Number of PBKDF2 iterations. </dd>
-<dt>&#8211;buflen=<i>NUM</i></dt>
+<dt>--buflen=<i>NUM</i></dt>
 <dd> Length of generated hash. </dd>
-<dt>&#8211;salt=<i>NUM</i></dt>
+<dt>--salt=<i>NUM</i></dt>
 <dd> Length of salt to use. </dd>
 </dl>
 <h2>SEE ALSO</h2>

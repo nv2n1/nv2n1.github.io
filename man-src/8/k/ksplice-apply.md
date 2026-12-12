@@ -18,7 +18,7 @@ description: "ksplice-apply – Apply an on-disk Ksplice update to the running k
 <dt><code>--debug</code></dt>
 <dd>Applies the update with debugging output enabled. Recommended only for debugging.</dd>
 <dt><code>--debugfile=</code><i>filename</i></dt>
-<dd>Sets the location where debugging output should be saved. Implies &#8211;debug.</dd>
+<dd>Sets the location where debugging output should be saved. Implies --debug.</dd>
 <dt><code>--partial</code></dt>
 <dd>Applies the update only to those modules which are loaded. Any modules patched by the update that are not loaded are ignored (without this option, Ksplice aborts if any modules patched by the update are not loaded).</dd>
 <dt><code>--raw-errors</code></dt>

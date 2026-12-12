@@ -9,10 +9,10 @@ description: "sg_requests – send one or more SCSI REQUEST SENSE commands"
 
 <p>sg_requests &#8211; send one or more SCSI REQUEST SENSE commands</p>
 <h2>Synopsis</h2>
-<p><code>sg_requests</code> [<i>&#8211;desc</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;maxlen=LEN</i>] [<i>&#8211;num=NUM</i>] [<i>&#8211;progress</i>] [<i>&#8211;raw</i>] [<i>&#8211;status</i>] [<i>&#8211;time</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i></p>
+<p><code>sg_requests</code> [<i>--desc</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--maxlen=LEN</i>] [<i>--num=NUM</i>] [<i>--progress</i>] [<i>--raw</i>] [<i>--status</i>] [<i>--time</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>Send SCSI REQUEST SENSE command to <i>DEVICE</i> and output the parameter data response which is expected to be in sense data format. Both fixed and descriptor sense data formats are supported. </p>
-<p> Multiple REQUEST SENSE commands can be sent with the <i>&#8211;num=NUM</i> option. This can be used for timing purposes or monitoring the progress indication.</p>
+<p> Multiple REQUEST SENSE commands can be sent with the <i>--num=NUM</i> option. This can be used for timing purposes or monitoring the progress indication.</p>
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
@@ -27,7 +27,7 @@ description: "sg_requests – send one or more SCSI REQUEST SENSE commands"
 <dt><code>-n</code>, <code>--num</code>=<i>NUM</i></dt>
 <dd>perform <i>NUM</i> SCSI REQUEST SENSE commands, stopping when either <i>NUM</i> is reached or an error occurs. The default value for <i>NUM</i> is 1 .</dd>
 <dt><code>-p</code>, <code>--progress</code></dt>
-<dd>show progress indication (a percentage) if available. If <i>&#8211;number=NUM</i> is given, <i>NUM</i> is greater than 1 and an initial progress indication was detected then this utility waits 30 seconds before subsequent checks. Exits when <i>NUM</i> is reached or there are no more progress indications. Ignores <i>&#8211;hex</i>, <i>&#8211;raw</i> and <i>&#8211;time</i> options. See NOTES section below.</dd>
+<dd>show progress indication (a percentage) if available. If <i>--number=NUM</i> is given, <i>NUM</i> is greater than 1 and an initial progress indication was detected then this utility waits 30 seconds before subsequent checks. Exits when <i>NUM</i> is reached or there are no more progress indications. Ignores <i>--hex</i>, <i>--raw</i> and <i>--time</i> options. See NOTES section below.</dd>
 <dt><code>-r</code>, <code>--raw</code></dt>
 <dd>output response in binary (to stdout).</dd>
 <dt><code>-s</code>, <code>--status</code></dt>

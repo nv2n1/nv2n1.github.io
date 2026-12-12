@@ -15,8 +15,8 @@ description: "Phatch – Photo Batch Processor"
 <dl>
 <dt>Phatch [actionlist]</dt>
 <dt>Phatch [options] [actionlist] [image folders/files/urls]</dt>
-<dt>Phatch &#8211;inspect [image files/urls]</dt>
-<dt>Phatch &#8211;droplet [actionlist/recent] [image files/urls]</dt>
+<dt>Phatch --inspect [image files/urls]</dt>
+<dt>Phatch --droplet [actionlist/recent] [image files/urls]</dt>
 </dl>
 <h2>OPTIONS</h2>
 <dl>
@@ -56,9 +56,9 @@ description: "Phatch – Photo Batch Processor"
 <h2>EXAMPLES</h2>
 <dl>
 <dt>phatch action_list.phatch</dt>
-<dt>phatch &#8211;verbose &#8211;recursive action_list.py image_file.png image_folder</dt>
-<dt>phatch &#8211;inspect image_file.jpg</dt>
-<dt>phatch &#8211;droplet recent</dt>
+<dt>phatch --verbose --recursive action_list.py image_file.png image_folder</dt>
+<dt>phatch --inspect image_file.jpg</dt>
+<dt>phatch --droplet recent</dt>
 <dt>phatch -l el</dt>
 </dl>
 <h2>AUTHOR</h2>

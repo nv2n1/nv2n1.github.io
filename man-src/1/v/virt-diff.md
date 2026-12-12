@@ -31,12 +31,12 @@ virt - diff[--options] - d domain1 - D domain2 virt - diff[--options] - a disk1.
 <dt><code>-a</code> file</dt>
 <dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from the first virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
+<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option.</p>
 <dt><code>-a</code> URI</dt>
 <dt><code>--add</code> URI</dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
 <dt><code>--all</code></dt>
-<dd> Same as <i>&#8211;extra-stats</i> <i>&#8211;times</i> <i>&#8211;uids</i> <i>&#8211;xattrs</i>.</dd>
+<dd> Same as <i>--extra-stats</i> <i>--times</i> <i>--uids</i> <i>--xattrs</i>.</dd>
 <dt><code>--atime</code></dt>
 <dd> The default is to ignore changes in file access times, since those are unlikely to be interesting. Using this flag shows atime differences as well.</dd>
 <dt><code>-A</code> file</dt>
@@ -67,7 +67,7 @@ virt - diff[--options] - d domain1 - D domain2 virt - diff[--options] - a disk1.
 <dd> Display extra stats.</dd>
 <dt><code>--format=raw|qcow2|..</code></dt>
 <dt><code>--format</code></dt>
-<dd> The default for the <i>-a</i>/<i>-A</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i>/<i>-A</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i>/<i>-A</i> options. </dd>
+<dd> The default for the <i>-a</i>/<i>-A</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i>/<i>-A</i> options which follow on the command line. Using <i>--format</i> with no argument switches back to auto-detection for subsequent <i>-a</i>/<i>-A</i> options. </dd>
 <p> For example: </p>
 <pre>
  virt-diff --format=raw -a disk.img [...]

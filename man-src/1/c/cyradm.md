@@ -107,9 +107,9 @@ run('myscriptname');
 <dt>&quot;rename&quot; <i>oldname</i> <i>newname</i> [<i>partition</i>]</dt>
 <dt>&quot;renm&quot; <i>oldname</i> <i>newname</i> [<i>partition</i>]</dt>
 <dd> Rename the specified mailbox, optionally moving it to a different partition. Both old-style and getopt-style usages are accepted; combining them will produce an error.</dd>
-<dt>server [&#8211;noauthenticate] [server]</dt>
-<dt>connect [&#8211;noauthenticate] [server]</dt>
-<dt>servername [&#8211;noauthenticate] [server]</dt>
+<dt>server [--noauthenticate] [server]</dt>
+<dt>connect [--noauthenticate] [server]</dt>
+<dt>servername [--noauthenticate] [server]</dt>
 <dd> With no arguments, show the current server. With an argument, connect to that server. It will prompt for automatic login unless the <tt>&quot;--noauthenticate&quot;</tt> option is specified. (This may change; in particular, either automatic authentication will be removed or all <tt>&quot;authenticate&quot;</tt> options will be added.) </dd>
 <p> When connected to a server, <code>cyradm</code>&#8216;s prompt changes from <tt>&quot;cyradm&gt;&quot;</tt> to <tt>&quot;servername&gt;&quot;</tt>, where <i>servername</i> is the fully qualified domain name of the connected server.</p>
 <dt>&quot;setaclmailbox&quot; <i>mailbox</i> <i>id</i> <i>rights</i> [<i>id</i> <i>rights</i> &#8230;]</dt>

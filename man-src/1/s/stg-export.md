@@ -30,28 +30,28 @@ stg export[options][--][&lt;patch1&gt;][&lt;patch2&gt;][&lt;patch3&gt;..&lt;patc
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> -d DIR, &#8211;dir DIR</p>
+<p> -d DIR, --dir DIR</p>
 <dl>
 <dd> Export patches to DIR instead of the default.</dd></dl>
-<p> -p, &#8211;patch</p>
+<p> -p, --patch</p>
 <dl>
 <dd> Append .patch to the patch names.</dd></dl>
-<p> -e EXTENSION, &#8211;extension EXTENSION</p>
+<p> -e EXTENSION, --extension EXTENSION</p>
 <dl>
 <dd> Append .EXTENSION to the patch names.</dd></dl>
-<p> -n, &#8211;numbered</p>
+<p> -n, --numbered</p>
 <dl>
 <dd> Prefix the patch names with order numbers.</dd></dl>
-<p> -t FILE, &#8211;template FILE</p>
+<p> -t FILE, --template FILE</p>
 <dl>
 <dd> Use FILE as a template.</dd></dl>
-<p> -b BRANCH, &#8211;branch BRANCH</p>
+<p> -b BRANCH, --branch BRANCH</p>
 <dl>
 <dd> Use BRANCH instead of the default branch.</dd></dl>
-<p> -s, &#8211;stdout</p>
+<p> -s, --stdout</p>
 <dl>
 <dd> Dump the patches to the standard output.</dd></dl>
-<p> -O OPTIONS, &#8211;diff-opts OPTIONS</p>
+<p> -O OPTIONS, --diff-opts OPTIONS</p>
 <dl>
 <dd> Extra options to pass to &quot;git diff&quot;.</dd></dl>
 <h2>STGIT</h2>

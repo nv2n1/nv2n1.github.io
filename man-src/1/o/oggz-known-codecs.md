@@ -11,7 +11,7 @@ description: "oggz-known-codecs — List codecs known by this version of Oggz"
 <p> oggz-known-codecs &#8212; List codecs known by this version of Oggz<br/>
 &nbsp;</p>
 <h2>SYNOPSIS</h2>
-<p> <code>oggz-known-codecs</code> [-h | &#8211;help ] [-v | &#8211;version ]</p>
+<p> <code>oggz-known-codecs</code> [-h | --help ] [-v | --version ]</p>
 <h2>Description</h2>
 <p> <code>oggz-known-codecs</code> lists the names of codecs for which oggz can interpret timestamps and report general information. These codec names are valid arguments to the <code>-c</code>, <code>--content-type</code> arguments to other <code>oggz</code> commands.<br/>
 &nbsp;</p>
@@ -20,9 +20,9 @@ description: "oggz-known-codecs — List codecs known by this version of Oggz"
 &nbsp;</p>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display usage information and exit.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Output version information and exit.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Conrad Parker July 9, 2008;</p>

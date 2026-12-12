@@ -67,7 +67,7 @@ can be any directory name found in /dev/disk. E.g. &quot;by-uuid&quot;, &quot;by
 <dd>Specify temporary directory to use.</dd></dl>
 <dl>
 <dd> <code>Warning</code> <br/>
- If chrooted to another root other than the real root device, use &#8211;fstab and provide a valid <i>/etc/fstab</i>.  <code>use_fstab=</code>&quot;<i>{yes|no}</i>&quot;</dd>
+ If chrooted to another root other than the real root device, use --fstab and provide a valid <i>/etc/fstab</i>.  <code>use_fstab=</code>&quot;<i>{yes|no}</i>&quot;</dd>
 <dl>
 <dd>Use <i>/etc/fstab</i> instead of <i>/proc/self/mountinfo</i>.</dd></dl>
 <p> <code>add_fstab+=</code>&quot;&nbsp;<i>&lt;filename&gt;</i>&nbsp;&quot;</p>

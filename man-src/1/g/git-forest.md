@@ -37,7 +37,7 @@ description: "git-forest — display the commit history forest"
 <dd> Display (abbreviated) SHAs for each commit.</dd>
 <dt><code>--svdepth=</code><i>depth</i></dt>
 <dd> This option controls the maximum length of merge subvines. It defaults to 2.</dd></dl>
-<p> All other options and arguments are passed down to git-log. Commonly useful options are &#8211;all and &#8211;topo-order.</p>
+<p> All other options and arguments are passed down to git-log. Commonly useful options are --all and --topo-order.</p>
 <h2>Examples</h2>
 <pre>
 git-forest --all | less -RS

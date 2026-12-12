@@ -17,94 +17,94 @@ description: "latrace – LD_AUDIT 2.4+ libc frontend"
 <p> The latrace by default fully operates inside of the traced program. However another &quot;pipe mode&quot; is available to move the main work to the tracer &#8211; the latrace binary. See the section called &#8220;PIPE mode&#8221; for more details. </p>
 <p> The latrace use is similar to <a href="/docs/linux/man/1-strace/">strace</a>(1) and <a href="/docs/linux/man/1-ltrace/">ltrace</a>(1).</p>
 <h2>OPTIONS</h2>
-<p> -l, &#8211;libs lib1[,lib2,&#8230;]</p>
+<p> -l, --libs lib1[,lib2,&#8230;]</p>
 <dl>
 <dd> audit from and to lib1, lib2 &#8230;</dd></dl>
-<p> -t, &#8211;libs-to lib1[,lib2,&#8230;]</p>
+<p> -t, --libs-to lib1[,lib2,&#8230;]</p>
 <dl>
 <dd> audit to lib1, lib2 &#8230;</dd></dl>
-<p> -f, &#8211;libs-from lib1[,lib2,&#8230;]</p>
+<p> -f, --libs-from lib1[,lib2,&#8230;]</p>
 <dl>
 <dd> audit from lib1, lib2 &#8230;</dd></dl>
-<p> -s, &#8211;sym sym1[,sym2,&#8230;]</p>
+<p> -s, --sym sym1[,sym2,&#8230;]</p>
 <dl>
 <dd> audit symbols sym1, sym2 &#8230;</dd></dl>
-<p> -n, &#8211;sym-omit sym1[,sym2,&#8230;]</p>
+<p> -n, --sym-omit sym1[,sym2,&#8230;]</p>
 <dl>
 <dd> omit symbols sym1, sym2 &#8230;</dd></dl>
-<p> -L, &#8211;lib-subst s1[,s2,&#8230;]</p>
+<p> -L, --lib-subst s1[,s2,&#8230;]</p>
 <dl>
 <dd> objsearch LD_AUDIT interface (See the section called &#8220;OBJSEARCH&#8221;)</dd></dl>
-<p> -c, &#8211;counts</p>
+<p> -c, --counts</p>
 <dl>
 <dd> display statistics counts of symbols &#8211; implies pipe mode (see the section called &#8220;PIPE mode&#8221;) an no symbol output is displayed</dd></dl>
-<p> -C, &#8211;sort-counts stat</p>
+<p> -C, --sort-counts stat</p>
 <dl>
 <dd> implies -c, plus sort the statistics by stat with following values: time,per,call,ucall,lib,sym (default is call)</dd></dl>
-<p> -p, &#8211;pipe</p>
+<p> -p, --pipe</p>
 <dl>
 <dd> use pipe to latrace process to send audit data (see the section called &#8220;PIPE mode&#8221;)</dd></dl>
-<p> -N, &#8211;conf</p>
+<p> -N, --conf</p>
 <dl>
 <dd> config file (see the section called &#8220;CONFIG&#8221;)</dd></dl>
-<p> -A, &#8211;enable-args</p>
+<p> -A, --enable-args</p>
 <dl>
 <dd> enable arguments output (definitions from /etc/latrace.conf)</dd></dl>
-<p> -D, &#8211;detail-args</p>
+<p> -D, --detail-args</p>
 <dl>
 <dd> display struct arguments in more detail</dd></dl>
-<p> -a, &#8211;args file</p>
+<p> -a, --args file</p>
 <dl>
 <dd> specify arguments definition file, implies -A (without the default definition file of course)</dd></dl>
-<p> -y, &#8211;framesize number</p>
+<p> -y, --framesize number</p>
 <dl>
 <dd> framesize for storing the stack before pltexit (default 100)</dd></dl>
-<p> -Y, &#8211;no-framesize-check</p>
+<p> -Y, --no-framesize-check</p>
 <dl>
 <dd> disable framesize check</dd></dl>
-<p> -F, &#8211;no-follow-fork</p>
+<p> -F, --no-follow-fork</p>
 <dl>
 <dd> dont follow fork calls (childs). This is just supressing the latrace output from new childs. The nature of the <code>LD_AUDIT</code> feature prevents to disable it completely.</dd></dl>
-<p> -E, &#8211;no-follow-exec</p>
+<p> -E, --no-follow-exec</p>
 <dl>
 <dd> dont follow exec calls</dd></dl>
-<p> -S, &#8211;timestamp</p>
+<p> -S, --timestamp</p>
 <dl>
 <dd> display timestamp for each symbol</dd></dl>
-<p> -b, &#8211;flow-below sym1[,sym2,&#8230;]</p>
+<p> -b, --flow-below sym1[,sym2,&#8230;]</p>
 <dl>
 <dd> display flow for sym1, sym2 &#8230;</dd></dl>
-<p> -I, &#8211;no-indent-sym</p>
+<p> -I, --no-indent-sym</p>
 <dl>
 <dd> do no indent symbols based on the their stack depth</dd></dl>
-<p> -i, &#8211;indent-sym indent_size</p>
+<p> -i, --indent-sym indent_size</p>
 <dl>
 <dd> indent size specification in indent_size</dd></dl>
-<p> -B, &#8211;braces</p>
+<p> -B, --braces</p>
 <dl>
 <dd> allways display <i>{</i><i>}</i> for the around the symbol body</dd></dl>
-<p> -d, &#8211;demangle</p>
+<p> -d, --demangle</p>
 <dl>
 <dd> C++ demangle symbols on the output</dd></dl>
-<p> -T, &#8211;hide-tid</p>
+<p> -T, --hide-tid</p>
 <dl>
 <dd> dont display thread id</dd></dl>
-<p> -o, &#8211;output file</p>
+<p> -o, --output file</p>
 <dl>
 <dd> store output to file</dd></dl>
-<p> -R, &#8211;ctl-config</p>
+<p> -R, --ctl-config</p>
 <dl>
 <dd> controled config feature</dd></dl>
-<p> -q, &#8211;disable</p>
+<p> -q, --disable</p>
 <dl>
 <dd> run with disabled auditing</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> verbose output</dd></dl>
-<p> -V, &#8211;version</p>
+<p> -V, --version</p>
 <dl>
 <dd> display version</dd></dl>
-<p> -h, &#8211;help</p>
+<p> -h, --help</p>
 <dl>
 <dd> display help</dd></dl>
 <h2>EXAMPLES</h2>
@@ -352,43 +352,43 @@ OPTIONS {
 <p> <code>Configuration file options</code> </p>
 <p> HEADERS = FILE</p>
 <dl>
-<dd> -a, &#8211;args</dd></dl>
+<dd> -a, --args</dd></dl>
 <p> INDENT_SYM = VALUE</p>
 <dl>
-<dd> -i, &#8211;indent-sym</dd></dl>
+<dd> -i, --indent-sym</dd></dl>
 <p> PIPE = BOOL</p>
 <dl>
-<dd> -p, &#8211;pipe</dd></dl>
+<dd> -p, --pipe</dd></dl>
 <p> TIMESTAMP = BOOL</p>
 <dl>
-<dd> -S, &#8211;timestamp</dd></dl>
+<dd> -S, --timestamp</dd></dl>
 <p> FRAMESIZE = VALUE</p>
 <dl>
-<dd> -y, &#8211;framesize</dd></dl>
+<dd> -y, --framesize</dd></dl>
 <p> FRAMESIZE_CHECK = BOOL</p>
 <dl>
-<dd> -Y, &#8211;no-framesize-check</dd></dl>
+<dd> -Y, --no-framesize-check</dd></dl>
 <p> HIDE_TID = BOOL</p>
 <dl>
-<dd> -T, &#8211;hide-tid</dd></dl>
+<dd> -T, --hide-tid</dd></dl>
 <p> FOLLOW_FORK = BOOL</p>
 <dl>
-<dd> -F, &#8211;no-follow-fork</dd></dl>
+<dd> -F, --no-follow-fork</dd></dl>
 <p> FOLLOW_EXEC = BOOL</p>
 <dl>
-<dd> -E, &#8211;no-follow-exec</dd></dl>
+<dd> -E, --no-follow-exec</dd></dl>
 <p> DEMANGLE = BOOL</p>
 <dl>
-<dd> -d, &#8211;demangle</dd></dl>
+<dd> -d, --demangle</dd></dl>
 <p> BRACES = BOOL</p>
 <dl>
-<dd> -B, &#8211;braces</dd></dl>
+<dd> -B, --braces</dd></dl>
 <p> ENABLE_ARGS = BOOL</p>
 <dl>
-<dd> -A, &#8211;enable-args</dd></dl>
+<dd> -A, --enable-args</dd></dl>
 <p> DETAIL_ARGS = BOOL</p>
 <dl>
-<dd> -D, &#8211;detail-args</dd></dl>
+<dd> -D, --detail-args</dd></dl>
 <p> OUTPUT_TTY = FILE</p>
 <dl>
 <dl>
@@ -396,22 +396,22 @@ OPTIONS {
 </dl>
 <p> LIBS = LIB1[,LIB2,&#8230;]</p>
 <dl>
-<dd> -l, &#8211;libs</dd></dl>
+<dd> -l, --libs</dd></dl>
 <p> LIBS_TO = LIB1[,LIB2,&#8230;]</p>
 <dl>
-<dd> -t, &#8211;libs-to</dd></dl>
+<dd> -t, --libs-to</dd></dl>
 <p> LIBS_FROM = LIB1[,LIB2,&#8230;]</p>
 <dl>
-<dd> -f, &#8211;libs-from</dd></dl>
+<dd> -f, --libs-from</dd></dl>
 <p> SYM = SYM1[,SYM2,&#8230;]</p>
 <dl>
-<dd> -s, &#8211;sym</dd></dl>
+<dd> -s, --sym</dd></dl>
 <p> SYM_OMIT = SYM1[,SYM2,&#8230;]</p>
 <dl>
-<dd> -n, &#8211;sym-omit</dd></dl>
+<dd> -n, --sym-omit</dd></dl>
 <p> SYM_BELOW = SYM1[,SYM2,&#8230;]</p>
 <dl>
-<dd> -b, &#8211;flow-below</dd></dl>
+<dd> -b, --flow-below</dd></dl>
 <p> SYM_NOEXIT = SYM1[,SYM2,&#8230;]</p>
 <dl>
 <dl>

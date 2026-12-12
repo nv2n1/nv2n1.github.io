@@ -31,7 +31,7 @@ description: "rst2xetex – convert reST documents to XeLaTeX"
 <dt><code>--source-link</code>,<code> -s</code></dt>
 <dd> Include a &quot;View document source&quot; link.</dd>
 <dt><code>--source-url=</code><i>&lt;URL&gt;</i></dt>
-<dd> Use &lt;URL&gt; for a source link; implies &#8211;source-link.</dd>
+<dd> Use &lt;URL&gt; for a source link; implies --source-link.</dd>
 <dt><code>--no-source-link</code></dt>
 <dd> Do not include a &quot;View document source&quot; link.</dd>
 <dt><code>--toc-entry-backlinks</code></dt>
@@ -63,7 +63,7 @@ description: "rst2xetex – convert reST documents to XeLaTeX"
 <dt><code>--quiet</code>,<code> -q</code></dt>
 <dd> Report no system messages. (Same as &quot;&#8211;report=5&quot;.)</dd>
 <dt><code>--halt=</code><i>&lt;level&gt;</i></dt>
-<dd> Halt execution at system messages at or above &lt;level&gt;. Levels as in &#8211;report. Default: 4 (severe).</dd>
+<dd> Halt execution at system messages at or above &lt;level&gt;. Levels as in --report. Default: 4 (severe).</dd>
 <dt><code>--strict</code></dt>
 <dd> Halt at the slightest problem. Same as &quot;&#8211;halt=info&quot;.</dd>
 <dt><code>--exit-status=</code><i>&lt;level&gt;</i></dt>
@@ -161,9 +161,9 @@ description: "rst2xetex – convert reST documents to XeLaTeX"
 <dt><code>--attribution=</code><i>&lt;format&gt;</i></dt>
 <dd> Format for block quote attributions: one of &quot;dash&quot; (em-dash prefix), &quot;parentheses&quot;/&quot;parens&quot;, or &quot;none&quot;. Default: &quot;dash&quot;.</dd>
 <dt><code>--stylesheet=</code><i>&lt;file[,file,&#8230;]&gt;</i></dt>
-<dd> Specify LaTeX packages/stylesheets. A style is referenced with &quot;usepackage&quot; if extension is &quot;.sty&quot; or omitted and with &quot;input&quot; else. Overrides previous &#8211;stylesheet and &#8211;stylesheet-path settings.</dd>
+<dd> Specify LaTeX packages/stylesheets. A style is referenced with &quot;usepackage&quot; if extension is &quot;.sty&quot; or omitted and with &quot;input&quot; else. Overrides previous --stylesheet and --stylesheet-path settings.</dd>
 <dt><code>--stylesheet-path=</code><i>&lt;file[,file,&#8230;]&gt;</i></dt>
-<dd> Comma separated list of LaTeX packages/stylesheets. Relative paths are expanded if a matching file is found in the &#8211;stylesheet-dirs. With &#8211;link- stylesheet, the path is rewritten relative to the output </dd>
+<dd> Comma separated list of LaTeX packages/stylesheets. Relative paths are expanded if a matching file is found in the --stylesheet-dirs. With --link- stylesheet, the path is rewritten relative to the output </dd>
 <pre>
 *
 </pre>
@@ -175,7 +175,7 @@ description: "rst2xetex – convert reST documents to XeLaTeX"
 <dt><code>--embed-stylesheet</code></dt>
 <dd> Embed the stylesheet(s) in the output file. Stylesheets must be accessible during processing.</dd>
 <dt><code>--stylesheet-dirs=</code><i>&lt;dir[,dir,&#8230;]&gt;</i></dt>
-<dd> Comma-separated list of directories where stylesheets are found. Used by &#8211;stylesheet-path when expanding relative path arguments. Default: &quot;.&quot;.</dd>
+<dd> Comma-separated list of directories where stylesheets are found. Used by --stylesheet-path when expanding relative path arguments. Default: &quot;.&quot;.</dd>
 <dt><code>--latex-preamble=</code><i>LATEX_PREAMBLE</i></dt>
 <dd> Customization by LaTeX code in the preamble. Default: select &quot;Linux Libertine&quot; fonts.</dd>
 <dt><code>--template=</code><i>&lt;file&gt;</i></dt>
@@ -203,7 +203,7 @@ description: "rst2xetex – convert reST documents to XeLaTeX"
 <dt><code>--no-compound-enumerators</code></dt>
 <dd> Disable compound enumerators for nested enumerated lists. (default)</dd>
 <dt><code>--section-prefix-for-enumerators</code></dt>
-<dd> Enable section (&quot;.&quot; subsection &#8230;) prefixes for compound enumerators. This has no effect without &#8211;compound-enumerators.</dd>
+<dd> Enable section (&quot;.&quot; subsection &#8230;) prefixes for compound enumerators. This has no effect without --compound-enumerators.</dd>
 <dt><code>--no-section-prefix-for-enumerators</code></dt>
 <dd> Disable section prefixes for compound enumerators. (default)</dd>
 <dt><code>--section-enumerator-separator=</code><i>&lt;char&gt;</i></dt>
@@ -221,5 +221,5 @@ description: "rst2xetex – convert reST documents to XeLaTeX"
 <dt><code>--use-bibtex=</code><i>USE_BIBTEX</i></dt>
 <dd> Specify style and database for bibtex, for example &quot;&#8211; use-bibtex=mystyle,mydb1,mydb2&quot;.</dd>
 <dt><code>--docutils-footnotes</code></dt>
-<dd> Footnotes with numbers/symbols by Docutils. (default) (The alternative, &#8211;latex-footnotes, is not implemented yet.) </dd>
+<dd> Footnotes with numbers/symbols by Docutils. (default) (The alternative, --latex-footnotes, is not implemented yet.) </dd>
 </dl>

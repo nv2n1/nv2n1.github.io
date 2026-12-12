@@ -19,14 +19,14 @@ description: "smem – Report memory usage with shared memory divided proportion
 <dd>Show help. </dd>
 </dl>
 <h3>Source Data</h3>
-<p>By default, smem will pull most of the data it needs from the /proc filesystem of the system it is running on. The &#8211;source option lets you used a tarred set of /proc data saved earlier, possibly on a different machine. The &#8211;kernel and &#8211;realmem options let you specify a couple things that smem cannot discover on its own. </p>
+<p>By default, smem will pull most of the data it needs from the /proc filesystem of the system it is running on. The --source option lets you used a tarred set of /proc data saved earlier, possibly on a different machine. The --kernel and --realmem options let you specify a couple things that smem cannot discover on its own. </p>
 <dl>
 <dt><code>-K </code><i>KERNEL</i><code>, --kernel=</code><i>KERNEL</i></dt>
 <dd>Path to an uncompressed kernel image. This lets smem include the size of the kernel&#8217;s code and statically allocated data in the systemwide (-w) output. (To obtain an uncompressed image of a kernel on disk, you may need to build the kernel yourself, then locate file vmlinux in the source tree.) </dd>
 <dt><code>-R </code><i>REALMEM</i><code>, --realmem=</code><i>REALMEM</i></dt>
-<dd>Amount of physical RAM. This lets smem detect the amount of memory used by firmware/hardware in the systemwide (-w) output. If provided, it will also be used as the total memory size to base percentages on. Example: &#8211;realmem=1024M </dd>
+<dd>Amount of physical RAM. This lets smem detect the amount of memory used by firmware/hardware in the systemwide (-w) output. If provided, it will also be used as the total memory size to base percentages on. Example: --realmem=1024M </dd>
 <dt><code>-S </code><i>SOURCE</i><code>, --source=</code><i>SOURCE</i></dt>
-<dd>/proc data source. This lets you specify an alternate source of the /proc data. For example, you can capture data from an embedded system using smemcap, and parse the data later on a different machine. If the &#8211;source option is not included, smem reports memory usage on the running system. </dd>
+<dd>/proc data source. This lets you specify an alternate source of the /proc data. For example, you can capture data from an embedded system using smemcap, and parse the data later on a different machine. If the --source option is not included, smem reports memory usage on the running system. </dd>
 </dl>
 <h3>Report By</h3>
 <p>If none of the following options are included, smem reports memory usage by process. </p>
@@ -39,7 +39,7 @@ description: "smem – Report memory usage with shared memory divided proportion
 <dd>Report systemwide memory usage summary. </dd>
 </dl>
 <h3>Filter By</h3>
-<p>If none of these options are included, memory usage is reported for all processes, users, or mappings. (Note: If you are running as a non-root user, and if you are not using the &#8211;source options, then you will only see data from processes whose /proc/ information you have access to.) </p>
+<p>If none of these options are included, memory usage is reported for all processes, users, or mappings. (Note: If you are running as a non-root user, and if you are not using the --source options, then you will only see data from processes whose /proc/ information you have access to.) </p>
 <dl>
 <dt><code>-M </code><i>MAPFILTER</i><code>, --mapfilter=</code><i>MAPFILTER</i></dt>
 <dd>Mapping filter regular expression. </dd>

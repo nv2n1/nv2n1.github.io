@@ -28,7 +28,7 @@ description: "SBCL — Steel Bank Common Lisp"
 <p> The overall command line syntax is:</p>
 <dl>
 <dd> <code>sbcl [runtime options] --end-runtime-options [toplevel options] --end-toplevel-options [user options]</code></dd></dl>
-<p> Both &#8211;end-runtime-options and &#8211;end-toplevel-options are optional, and may be omitted. They are intended for use in situations where any command line options are under user control (<i>e.g.</i> in batch files): by using them you can prevent options intended for your program being accidentally processed by SBCL. </p>
+<p> Both --end-runtime-options and --end-toplevel-options are optional, and may be omitted. They are intended for use in situations where any command line options are under user control (<i>e.g.</i> in batch files): by using them you can prevent options intended for your program being accidentally processed by SBCL. </p>
 <p> Supported runtime options are</p>
 <dl>
 <dt><code>--core &lt;corefilename&gt;</code></dt>
@@ -44,7 +44,7 @@ description: "SBCL — Steel Bank Common Lisp"
 <dt><code>--lose-on-corruption</code></dt>
 <dd> There are some dangerous low level errors (for instance, control stack exhausted, memory fault) that (or whose handlers) can corrupt the image. By default SBCL prints a warning, then tries to continue and handle the error in Lisp, but this will not always work and SBCL may malfunction or even hang. With this option, upon encountering such an error SBCL will invoke ldb (if present and enabled) or else exit.</dd>
 <dt><code>--script &lt;filename&gt;</code></dt>
-<dd> As a runtime option equivalent to &#8211;noinform &#8211;disable-ldb &#8211;lose-on-corruption &#8211;end-runtime-options &#8211;script &lt;filename&gt;. See the description of &#8211;script as a toplevel option below.</dd>
+<dd> As a runtime option equivalent to --noinform --disable-ldb --lose-on-corruption --end-runtime-options --script &lt;filename&gt;. See the description of --script as a toplevel option below.</dd>
 <dt><code>--merge-core-pages</code></dt>
 <dd> When platform support is present, provide hints to the operating system that identical pages may be shared between processes until they are written to. This can be useful to reduce the memory usage on systems with multiple SBCL processes started from similar but differently-named core files, or from compressed cores. Without platform support, do nothing.</dd>
 <dt><code>--no-merge-core-pages</code></dt>
@@ -56,31 +56,31 @@ description: "SBCL — Steel Bank Common Lisp"
 <dt><code>--version</code></dt>
 <dd> Print SBCL&#8217;s version information, then exit.</dd></dl>
 <p> In the future, runtime options may be added to control behavior such as lazy allocation of memory. </p>
-<p> Runtime options, including any &#8211;end-runtime-options option, are stripped out of the command line before the Lisp toplevel logic gets a chance to see it. </p>
+<p> Runtime options, including any --end-runtime-options option, are stripped out of the command line before the Lisp toplevel logic gets a chance to see it. </p>
 <p> The toplevel options supported by the standard SBCL core are</p>
 <dl>
 <dt><code>--sysinit &lt;filename&gt;</code></dt>
 <dd> Load filename instead of the default system-wide initialization file. (See the FILES section.)</dd>
 <dt><code>--no-sysinit</code></dt>
-<dd> Do not load a system-wide initialization file. If this option is given, the &#8211;sysinit option is ignored.</dd>
+<dd> Do not load a system-wide initialization file. If this option is given, the --sysinit option is ignored.</dd>
 <dt><code>--userinit &lt;filename&gt;</code></dt>
 <dd> Load filename instead of the default user initialization file. (See the FILES section.)</dd>
 <dt><code>--no-userinit</code></dt>
-<dd> Do not load a user initialization file. If this option is given, the &#8211;userinit option is ignored.</dd>
+<dd> Do not load a user initialization file. If this option is given, the --userinit option is ignored.</dd>
 <dt><code>--eval &lt;command&gt;</code></dt>
-<dd> After executing any initialization file, but before starting the read-eval-print loop on standard input, read and evaluate the command given. More than one &#8211;eval option can be used, and all will be read and executed, in the order they appear on the command line.</dd>
+<dd> After executing any initialization file, but before starting the read-eval-print loop on standard input, read and evaluate the command given. More than one --eval option can be used, and all will be read and executed, in the order they appear on the command line.</dd>
 <dt><code>--load &lt;filename&gt;</code></dt>
-<dd> This is equivalent to &#8211;eval &#8216;(load &quot;&lt;filename&gt;&quot;)&#8217;. The special syntax is intended to reduce quoting headaches when invoking SBCL from shell scripts.</dd>
+<dd> This is equivalent to --eval &#8216;(load &quot;&lt;filename&gt;&quot;)&#8217;. The special syntax is intended to reduce quoting headaches when invoking SBCL from shell scripts.</dd>
 <dt><code>--noprint</code></dt>
-<dd> When ordinarily the toplevel &quot;read-eval-print loop&quot; would be executed, execute a &quot;read-eval loop&quot; instead, <i>i.e.</i> don&#8217;t print a prompt and don&#8217;t echo results. Combined with the &#8211;noinform runtime option, this makes it easier to write Lisp &quot;scripts&quot; which work cleanly in Unix pipelines.</dd>
+<dd> When ordinarily the toplevel &quot;read-eval-print loop&quot; would be executed, execute a &quot;read-eval loop&quot; instead, <i>i.e.</i> don&#8217;t print a prompt and don&#8217;t echo results. Combined with the --noinform runtime option, this makes it easier to write Lisp &quot;scripts&quot; which work cleanly in Unix pipelines.</dd>
 <dt><code>--disable-debugger</code></dt>
 <dd> By default when SBCL encounters an error, it enters the builtin debugger, allowing interactive diagnosis and possible intercession. This option disables the debugger, causing errors to print a backtrace and exit with status 1 instead &#8212; which is a mode of operation better suited for batch processing. See the User Manual on SB-EXT:DISABLE-DEBUGGER for details.</dd>
 <dt><code>--quit</code></dt>
 <dd> At the end of toplevel option processing, exit SBCL with a successful code of zero. Note that the effect of this option is delayed until after toplevel options following this one.</dd>
 <dt><code>--non-interactive</code></dt>
-<dd> This option disables the read-eval-print loop for both exceptional and non-exceptional reasons. It is short for &#8211;disable-debugger and &#8211;quit in combination and is useful for batch uses where the special option processing implied by &#8211;script is not desired.</dd>
+<dd> This option disables the read-eval-print loop for both exceptional and non-exceptional reasons. It is short for --disable-debugger and --quit in combination and is useful for batch uses where the special option processing implied by --script is not desired.</dd>
 <dt><code>--script &lt;filename&gt;</code></dt>
-<dd> Implies &#8211;no-sysinit &#8211;no-userinit &#8211;disable-debugger &#8211;end-toplevel-options. </dd>
+<dd> Implies --no-sysinit --no-userinit --disable-debugger --end-toplevel-options. </dd>
 <p> Causes the system to load the specified file and exit immediately afterwards, instead of entering the read-eval-print loop. If the file begins with a shebang line, it is ignored.</dl>
 <p> Regardless of the order in which toplevel options appear on the command line, the order of actions is: </p>
 <dl>
@@ -91,11 +91,11 @@ description: "SBCL — Steel Bank Common Lisp"
 <dt>step].</dt>
 <dd> Any user initialization file is loaded, unless prohibited.</dd>
 <dt>step].</dt>
-<dd> &#8211;eval and &#8211;load options are processed in the order given.</dd></dl>
-<p> Finally, either the read-eval-print loop is entered or the file specified with &#8211;script option is loaded. </p>
-<p> When running in the read-eval-print loop the system exits on end of file. Similarly, the system exits immediately after processing the file specified with &#8211;script. </p>
-<p> Note that when running SBCL with the &#8211;core option, using a core file created by a user call to the SB-EXT:SAVE-LISP-AND-DIE, the toplevel options may be under the control of user code passed as arguments to SB-EXT:SAVE-LISP-AND-DIE. For this purpose, the &#8211;end-toplevel-options option itself can be considered a toplevel option, <i>i.e.</i> the user core, at its option, may not support it. </p>
-<p> In the standard SBCL startup sequence (<i>i.e.</i> with no user core involved) toplevel options and any &#8211;end-toplevel-options option are stripped out of the command line argument list before user code gets a chance to see it. </p>
+<dd> --eval and --load options are processed in the order given.</dd></dl>
+<p> Finally, either the read-eval-print loop is entered or the file specified with --script option is loaded. </p>
+<p> When running in the read-eval-print loop the system exits on end of file. Similarly, the system exits immediately after processing the file specified with --script. </p>
+<p> Note that when running SBCL with the --core option, using a core file created by a user call to the SB-EXT:SAVE-LISP-AND-DIE, the toplevel options may be under the control of user code passed as arguments to SB-EXT:SAVE-LISP-AND-DIE. For this purpose, the --end-toplevel-options option itself can be considered a toplevel option, <i>i.e.</i> the user core, at its option, may not support it. </p>
+<p> In the standard SBCL startup sequence (<i>i.e.</i> with no user core involved) toplevel options and any --end-toplevel-options option are stripped out of the command line argument list before user code gets a chance to see it. </p>
 <h2>OVERVIEW</h2>
 <p> SBCL is derived from the CMU CL. (The name is intended to acknowledge the connection: steel and banking are the industries where Carnegie and Mellon made the big bucks.) </p>
 <p> SBCL compiles by default: even functions entered in the read-eval-print loop are compiled to native code, unless the evaluator has been explicitly turned on. (Even today, some 40 years after the MacLisp compiler, people will tell you that Lisp is an interpreted language. Ignore them.) </p>
@@ -147,11 +147,11 @@ description: "SBCL — Steel Bank Common Lisp"
 <dt><i>sbcl</i></dt>
 <dd> executable program containing some low-level runtime support and a loader, used to read sbcl.core</dd>
 <dt><i>sbcl.core</i></dt>
-<dd> dumped memory image containing most of SBCL, to be loaded by the `sbcl&#8217; executable. Looked for in <code>$SBCL_HOME</code>, unless overridden by the &#8211;core option.</dd>
+<dd> dumped memory image containing most of SBCL, to be loaded by the `sbcl&#8217; executable. Looked for in <code>$SBCL_HOME</code>, unless overridden by the --core option.</dd>
 <dt><i>sbclrc</i></dt>
-<dd> optional system-wide startup script, looked for in <code>$SBCL_HOME</code> then <code>/etc</code>, unless overridden by the &#8211;sysinit command line option.</dd>
+<dd> optional system-wide startup script, looked for in <code>$SBCL_HOME</code> then <code>/etc</code>, unless overridden by the --sysinit command line option.</dd>
 <dt><i>.sbclrc</i></dt>
-<dd> optional per-user customizable startup script (in user&#8217;s home directory, or as specified by &#8211;userinit) </dd>
+<dd> optional per-user customizable startup script (in user&#8217;s home directory, or as specified by --userinit) </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> Full SBCL documentation is maintained as a Texinfo manual. If is has been installed, the command</p>

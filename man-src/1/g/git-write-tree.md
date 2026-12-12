@@ -18,10 +18,10 @@ git write - tree[--missing - ok][--prefix = &lt;prefix&gt; / ]
 <p> The index must be in a fully merged state. </p>
 <p> Conceptually, <i>git write-tree</i> sync()s the current index contents into a set of tree files. In order to have that match what is actually in your directory right now, you need to have done a <i>git update-index</i> phase before you did the <i>git write-tree</i>.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;missing-ok</p>
+<p> --missing-ok</p>
 <dl>
 <dd> Normally <i>git write-tree</i> ensures that the objects referenced by the directory exist in the object database. This option disables this check.</dd></dl>
-<p> &#8211;prefix=&lt;prefix&gt;/</p>
+<p> --prefix=&lt;prefix&gt;/</p>
 <dl>
 <dd> Writes a tree object that represents a subdirectory <code>&lt;prefix&gt;</code>. This can be used to write the tree object for a subproject that is in the named subdirectory.</dd></dl>
 <h2>GIT</h2>

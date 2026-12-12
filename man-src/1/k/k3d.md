@@ -94,19 +94,19 @@ description: "k3d – 3D modeling and animation system"
 <dd> Provides additional options that are appended to the command-line at startup. Note that unlike other K-3D environment variables, options specified via K3D_EXTRA_OPTIONS will override options specified on the command line.</dd></dl>
 <p> <code>K3D_OPTIONS_PATH</code></p>
 <dl>
-<dd> Overrides the path for storing user options (this overrides the default, but can be overridden by the &#8211;options option, above).</dd></dl>
+<dd> Overrides the path for storing user options (this overrides the default, but can be overridden by the --options option, above).</dd></dl>
 <p> <code>K3D_PLUGIN_PATHS</code></p>
 <dl>
-<dd> Overrides the path(s) for loading plugin libraries (this overrides the default, but can be overridden by the &#8211;plugins option, above). Multiple colon-delimited paths are allowed. Use &quot;&amp;&quot; as a synonym for the default paths.</dd></dl>
+<dd> Overrides the path(s) for loading plugin libraries (this overrides the default, but can be overridden by the --plugins option, above). Multiple colon-delimited paths are allowed. Use &quot;&amp;&quot; as a synonym for the default paths.</dd></dl>
 <p> <code>K3D_SHADER_CACHE_PATH</code></p>
 <dl>
-<dd> Overrides the path where compiled shaders are cached (this overrides the default, but can be overridden by the &#8211;shadercache option, above).</dd></dl>
+<dd> Overrides the path where compiled shaders are cached (this overrides the default, but can be overridden by the --shadercache option, above).</dd></dl>
 <p> <code>K3D_SHARE_PATH</code></p>
 <dl>
-<dd> Overrides the path for loading shared data files (this overrides the default, but can be overridden by the &#8211;share option, above).</dd></dl>
+<dd> Overrides the path for loading shared data files (this overrides the default, but can be overridden by the --share option, above).</dd></dl>
 <p> <code>K3D_USER_INTERFACE_PATH</code></p>
 <dl>
-<dd> Overrides the path to the user interface plugin (this overrides the default, but can be overridden by the &#8211;ui option, above).</dd></dl>
+<dd> Overrides the path to the user interface plugin (this overrides the default, but can be overridden by the --ui option, above).</dd></dl>
 <h2>AUTHORS</h2>
 <p> Written by Timothy M. Shead &lt;tshead [at] k-3d.com&gt;, and many others. </p>
 <h2>REPORTING BUGS</h2>

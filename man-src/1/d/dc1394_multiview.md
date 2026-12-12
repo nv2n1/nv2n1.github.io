@@ -10,7 +10,7 @@ description: "dc1394_multiview – display format0 camera video"
 
 <p> dc1394_multiview &#8211; display format0 camera video</p>
 <h2>SYNOPSIS</h2>
-<p> <code>dc1394_multiview [</code><i>&#8211;fps=[1,3,15,30]</i>] [<i>&#8211;res=[0,1,2]</i>] [<i>&#8211;device=/dev/video1394/x</i>]</p>
+<p> <code>dc1394_multiview [</code><i>--fps=[1,3,15,30]</i>] [<i>--res=[0,1,2]</i>] [<i>--device=/dev/video1394/x</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> View format0-only camera video from one or more cameras.</p>
 <h2>OPTIONS</h2>

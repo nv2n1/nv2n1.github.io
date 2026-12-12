@@ -30,7 +30,7 @@ description: "btrfs-send – generate a stream of changes between two subvolume 
 <p> -f <i>&lt;outfile&gt;</i></p>
 <dl>
 <dd>output is normally written to standard output so it can be, for example, piped to btrfs receive. Use this option to write it to a file instead.</dd></dl>
-<p> &#8211;no-data</p>
+<p> --no-data</p>
 <dl>
 <dd>send in <i>NO_FILE_DATA</i> mode </dd>
 <p> The output stream does not contain any file data and thus cannot be used to transfer changes. This mode is faster and is useful to show the differences in metadata.</dl>

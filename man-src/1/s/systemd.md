@@ -154,7 +154,7 @@ description: "systemd, init – systemd system and service manager"
 <dd> Restores the log level to its configured value. The configured value is derived from &#8211; in order of priority &#8211; the value specified with <i>systemd.log-level=</i> on the kernel command line, or the value specified with <code>LogLevel=</code> in the configuration file, or the built-in default of &quot;info&quot;.</dd></dl>
 <p> <code>SIGRTMIN+24</code></p>
 <dl>
-<dd> Immediately exits the manager (only available for &#8211;user instances).</dd></dl>
+<dd> Immediately exits the manager (only available for --user instances).</dd></dl>
 <p> <code>SIGRTMIN+26</code></p>
 <dl>
 <dd> Restores the log target to its configured value. The configured value is derived from &#8211; in order of priority &#8211; the value specified with <i>systemd.log-target=</i> on the kernel command line, or the value specified with <code>LogTarget=</code> in the configuration file, or the built-in default.</dd></dl>

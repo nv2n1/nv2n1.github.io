@@ -13,7 +13,7 @@ description: "opasetupssh"
 <p>opasetupssh [-C|p|U] [-f <i>hostfile</i>] [-F <i>chassisfile</i>] [-h &#8216;<i>hosts</i>&#8216;] [-H &#8216;<i>chassis</i>&#8216;] [-i <i>ipoib_suffix</i>] [-u <i>user</i>] [-S] [-R|P]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-C</dt>
 <dd>Performs operation against chassis. Default is hosts. </dd>

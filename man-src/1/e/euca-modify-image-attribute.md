@@ -13,7 +13,7 @@ description: "euca-modify-image-attribute – Modify an attribute of an image"
 <p> euca-modify-image-attribute (<code>--description</code> DESC | <code>-p</code> CODE | <code>-l</code>)</p>
 <dl>
 <dt>[-a ENTITY] [-r ENTITY]</dt>
-<dd> [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] IMAGE</dd></dl>
+<dd> [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] IMAGE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Modify an attribute of an image</p>
 <h3>positional arguments:</h3>

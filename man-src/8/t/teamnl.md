@@ -17,9 +17,9 @@ description: "teamnl — team network device Netlink interface tool"
 <dl>
 <dt><code>-h, --help</code></dt>
 <dd>Print help text to console and exit.</dd>
-<dt><code>-p ifname</code><i>, &#8211;port_name ifname</i></dt>
+<dt><code>-p ifname</code><i>, --port_name ifname</i></dt>
 <dd>Select per-port option of provided interface name.</dd>
-<dt><code>-a index</code><i>, &#8211;array_index index</i></dt>
+<dt><code>-a index</code><i>, --array_index index</i></dt>
 <dd>Select array option of provided array index.</dd></dl>
 <h2>Command</h2>
 <dl>

@@ -49,7 +49,7 @@ Iterator to the element past the last element copied. <i>(since C++11)</i> </p>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef typename std::iterator_traits&lt;ForwardIt&gt;::value_type Value;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ForwardIt current = first;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (; count &gt; 0; ++current, (void) &#8211;count) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (; count &gt; 0; ++current, (void) --count) {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::new (static_cast&lt;void*&gt;(std::addressof(*current))) Value(value);<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return current;<br/>

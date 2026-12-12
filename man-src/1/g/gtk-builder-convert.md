@@ -11,19 +11,19 @@ description: "gtk-builder-convert – Glade file conversion utility"
 <p> gtk-builder-convert &#8211; Glade file conversion utility </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>gtk-builder-convert</code> [&#8211;skip-windows] [&#8211;target-version&nbsp;<i>version</i>] [&#8211;root&nbsp;<i>name</i>] {input} {output}</dt></dl>
+<dt> <code>gtk-builder-convert</code> [--skip-windows] [--target-version&nbsp;<i>version</i>] [--root&nbsp;<i>name</i>] {input} {output}</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>gtk-builder-convert</code></p>
 <dd>converts glade files into XML files which can be loaded with GtkBuilder. </dd>
 <p> It expects the name of a glade file as the first argument, and writes its output the file specified as the second argument.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;skip-windows, -w</p>
+<p> --skip-windows, -w</p>
 <dl>
 <dd> Convert everything but GtkWindow subclasses.</dd></dl>
-<p> &#8211;target-version, -t</p>
+<p> --target-version, -t</p>
 <dl>
 <dd> Some widgets and properties are different between GTK+ versions 2.0 and 3.0, so this option allows to set the desired GTK+ target version.</dd></dl>
-<p> &#8211;root, -r</p>
+<p> --root, -r</p>
 <dl>
 <dd> Convert only the widget named <i>name</i> and its children.</dd></dl>
 <h2>BUGS</h2>

@@ -86,7 +86,7 @@ description: "IPMI – IPMI Platform Event Trap Interpreter"
 <dt><code>-vvv</code></dt>
 <dd>Output very very verbose output. This option will output additional information than verbose output. Most notably it will output additional hex codes to given information on ambiguous events. For example, it will output Generator ID hex codes for sensors without names.</dd>
 <dt><code>--pet-acknowledge</code></dt>
-<dd>Send PET acknowledge using inputted trap data instead of outputting data. In some circumstances, this may be useful to inform a remote system that a trap was received and parsed. If specified, a hostname must be specified via <i>-h</i> or <i>&#8211;hostname</i> to inform <code>ipmi-pet</code> where to send the acknowledge to. When this option is specified, the SDR cache is not loaded and is not required.</dd>
+<dd>Send PET acknowledge using inputted trap data instead of outputting data. In some circumstances, this may be useful to inform a remote system that a trap was received and parsed. If specified, a hostname must be specified via <i>-h</i> or <i>--hostname</i> to inform <code>ipmi-pet</code> where to send the acknowledge to. When this option is specified, the SDR cache is not loaded and is not required.</dd>
 <dt><code>--file</code>=<i>CMD-FILE</i></dt>
 <dd>Specify a file to read PET specific trap and variable bindings hex from instead of command line.</dd>
 <dt><code>--output-event-severity</code></dt>

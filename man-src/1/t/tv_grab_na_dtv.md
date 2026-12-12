@@ -10,13 +10,13 @@ description: "tv_grab_na_dtv – Grab TV listings from DirecTV."
 
 <p> tv_grab_na_dtv &#8211; Grab TV listings from DirecTV. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_na_dtv &#8211;help </p>
-<p> tv_grab_na_dtv &#8211;configure [&#8211;config-file FILE] [&#8211;root-url URL] </p>
-<p> tv_grab_na_dtv [&#8211;config-file FILE] [&#8211;root-url URL]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]&nbsp;[&#8211;channel xmltvid,xmltvid,&#8230;]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
-<p> tv_grab_na_dtv &#8211;list-channels [&#8211;config-file FILE] [&#8211;root-url URL]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug]</p>
+<p> tv_grab_na_dtv --help </p>
+<p> tv_grab_na_dtv --configure [--config-file FILE] [--root-url URL] </p>
+<p> tv_grab_na_dtv [--config-file FILE] [--root-url URL]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days N]&nbsp;[--offset N]&nbsp;[--channel xmltvid,xmltvid,&#8230;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug] </p>
+<p> tv_grab_na_dtv --list-channels [--config-file FILE] [--root-url URL]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV and listings in XMLTV format from directv.com. </p>
 <p> First you must run <code>tv_grab_na_dtv --configure</code> to choose which stations you want to receive. </p>

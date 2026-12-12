@@ -94,7 +94,7 @@ description: "plowprobe – Gather information from file sharing download links"
 <h3>1) Filter alive links in a text file</h3>
 <p> $ plowprobe file_with_links.txt &gt; file_with_active_links.txt # Or $ cat file_with_links.txt | plowprobe &#8211; &gt; file_with_active_links.txt</p>
 <h3>2) Custom results format</h3>
-<p> # Print links information: filename and size $ plowprobe &#8211;printf &#8216;# %f (%s)%n%u%n&#8217; <a rel="nofollow" href="http://www.sendspace.com/file/5njdw7">http://www.sendspace.com/file/5njdw7</a> </p>
+<p> # Print links information: filename and size $ plowprobe --printf &#8216;# %f (%s)%n%u%n&#8217; <a rel="nofollow" href="http://www.sendspace.com/file/5njdw7">http://www.sendspace.com/file/5njdw7</a> </p>
 <h2>FILES</h2>
 <dl>
 <dt><i>~/.config/plowshare/plowshare.conf</i></dt>

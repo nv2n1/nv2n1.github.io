@@ -436,7 +436,7 @@ description: "inxi – Command line system information script for console and IR
 <dt><code>--no-sudo</code></dt>
 <dd> Skips the use of sudo to run certain internal features (like <code>hddtemp</code>, <code>file</code>) with sudo. Not related to running inxi itself with sudo or super user. Some systems will register errors which will then trigger admin emails in such cases, so if you want to disable regular user use of sudo (which requires configuration to setup anyway for these options) just use this option, or <code>NO_SUDO</code> configuration item. </dd>
 <dt><code>--output [json|screen|xml]</code></dt>
-<dd> Change data output type. Requires &#8211;output-file if not <code>screen</code>. </dd>
+<dd> Change data output type. Requires --output-file if not <code>screen</code>. </dd>
 <dt><code>--output-file [full path to output file|print]</code></dt>
 <dd> The given directory path must exist. The directory path given must exist, The <code>print</code> options prints to stdout. Required for non-screen <code>--output</code> formats (json|xml). </dd>
 <dt><code>--partition-sort [dev-base|fs|id|label|percent-used|size|uuid|used]</code></dt>

@@ -29,7 +29,7 @@ description: "ovirt-hosted-engine-setup – Tool for deploying hosted engine VM"
 <h2>Files</h2>
 <dl>
 <dt><i>/etc/ovirt-hosted-engine/answers.conf</i></dt>
-<dd>Default location for generated answer file. The file must be used on additional hosts using the option &#8211;config-append </dd>
+<dd>Default location for generated answer file. The file must be used on additional hosts using the option --config-append </dd>
 </dl>
 <h2>Example</h2>
 <p>This is an answers.conf example file: </p>

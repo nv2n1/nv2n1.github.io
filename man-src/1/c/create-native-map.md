@@ -13,57 +13,57 @@ description: "create-native-map – C/C# Mapping Creator"
 <p> <code>create-native-map</code> [OPTIONS]* ASSEMBLY-FILE-NAME OUPUT-PREFIX</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>&#8211;autoconf-header=HEADER</i></dt>
+<dt><i>--autoconf-header=HEADER</i></dt>
 <dd> <i>HEADER</i> is a header file name in the syntax typically used with the C <i>#include</i> statement, e.g. <i>#include &lt;<a href="file:/usr/include/stdio.h">stdio.h</a>&gt;</i> or <i>#include local.h</i> . </dd>
 <p> An Autoconf-formatted macro is generated from the include name, and a <i>#include</i> directive is wrapped within a <i>#ifdef</i> block for the Autoconf macro within the generated <i>.c</i> file. </p>
-<p> For example, <i>&#8211;autoconf-header=&lt;<a href="file:/usr/include/stdio.h">stdio.h</a>&gt;</i> would generate the code: </p>
+<p> For example, <i>--autoconf-header=&lt;<a href="file:/usr/include/stdio.h">stdio.h</a>&gt;</i> would generate the code: </p>
 <pre><code>
 #ifndef HAVE_STDIO_H
 #include &lt;stdio.h&gt;
 #endif /* ndef HAVE_STDIO_H */
 </code></pre>
-<dt><i>&#8211;autoconf-member=MEMBER</i></dt>
+<dt><i>--autoconf-member=MEMBER</i></dt>
 <dd> Specify that any access to <i>MEMBER</i> should be wrapped within a <i>#ifdef HAVE_MEMBER</i> block. <i>MEMBER</i> can be either a <i>field-name</i> or a <i>class-name</i> . <i>field-name</i> combination. </dd>
 <p> For example, given the C# declaration:<br/>
 [Mono.Unix.Native.Map(&#8220;struct dirent&#8221;)] struct Dirent {<br/>
   public<br/>
     long d_off;<br/>
 }<br/>
- then <i>&#8211;autoconf-member=d_off</i> would generate the code similar to:<br/>
+ then <i>--autoconf-member=d_off</i> would generate the code similar to:<br/>
 int ToDirent(struct dirent *from, struct Dirent *to)<br/>
 {<br/>
 #ifdef HAVE_STRUCT_DIRENT_D_OFF<br/>
     to-&gt;d_off = from-&gt;d_off;<br/>
 #endif /* ndef HAVE_STRUCT_DIRENT_D_OFF */<br/>
 }</p>
-<dt><i>&#8211;exclude-native-symbol=SYMBOL</i></dt>
+<dt><i>--exclude-native-symbol=SYMBOL</i></dt>
 <dd> <i>SYMBOL</i> is a <i>[DllImport]</i> -marked method that should <i>not</i> have a prototype generated for it.</dd>
-<dt><i>&#8211;impl-header=HEADER</i></dt>
+<dt><i>--impl-header=HEADER</i></dt>
 <dd> Insert a <i>#include</i> statement within the generated <i>.c</i> file for <i>HEADER</i> . </dd>
-<p> For example, <i>&#8211;impl-header=&lt;<a href="file:/usr/include/stdlib.h">stdlib.h</a>&gt;</i> generates<br/>
+<p> For example, <i>--impl-header=&lt;<a href="file:/usr/include/stdlib.h">stdlib.h</a>&gt;</i> generates<br/>
 #include &lt;stdlib.h&gt;</p>
-<dt><i>&#8211;impl-macro=MACRO</i></dt>
+<dt><i>--impl-macro=MACRO</i></dt>
 <dd> Insert a <i>#define</i> statement within the generated <i>.c</i> file. <i>MACRO</i> can contain a <i>=</i> to separate the macro name from the macro value. </dd>
-<p> For example, <i>&#8211;impl-macro=FOO=42</i> generates<br/>
+<p> For example, <i>--impl-macro=FOO=42</i> generates<br/>
 #define FOO 42</p>
-<dt><i>&#8211;library=LIBRARY</i></dt>
+<dt><i>--library=LIBRARY</i></dt>
 <dd> Create prototypes for <i>[DllImport]</i> -marked methods which reference the native library <i>LIBRARY</i> into the generated <i>.h</i> file.</dd>
-<dt><i>&#8211;public-header=HEADER</i></dt>
+<dt><i>--public-header=HEADER</i></dt>
 <dd> Insert a <i>#include</i> statement within the generated <i>.h</i> file for <i>HEADER</i> . </dd>
-<p> For example, <i>&#8211;public-header=&lt;<a href="file:/usr/include/stdlib.h">stdlib.h</a>&gt;</i> generates<br/>
+<p> For example, <i>--public-header=&lt;<a href="file:/usr/include/stdlib.h">stdlib.h</a>&gt;</i> generates<br/>
 #include &lt;stdlib.h&gt;</p>
-<dt><i>&#8211;public-macro=MACRO</i></dt>
+<dt><i>--public-macro=MACRO</i></dt>
 <dd> Insert a <i>#define</i> statement within the generated <i>.h</i> file. <i>MACRO</i> can contain a <i>=</i> to separate the macro name from the macro value. </dd>
-<p> For example, <i>&#8211;public-macro=FOO=42</i> generates<br/>
+<p> For example, <i>--public-macro=FOO=42</i> generates<br/>
 #define FOO 42</p>
-<dt><i>&#8211;rename-member=FROM=TO</i></dt>
+<dt><i>--rename-member=FROM=TO</i></dt>
 <dd> This is used when <i>FROM</i> is a C macro, and thus must be altered in order to be used sanely. All generated references to the managed representation will use <i>TO </i> instead of <i>FROM</i> . </dd>
 <p> For example, given the C# declaration:<br/>
 [Mono.Unix.Native.Map(&#8220;struct stat&#8221;)] struct Stat {<br/>
   public<br/>
     long st_atime;<br/>
 }<br/>
- and the argument <i>&#8211;rename-member=st_atime=st_atime_</i> , the generated <i>.h</i> file would contain:<br/>
+ and the argument <i>--rename-member=st_atime=st_atime_</i> , the generated <i>.h</i> file would contain:<br/>
 struct Stat {<br/>
     gint64 st_atime_;<br/>
 };<br/>
@@ -72,8 +72,8 @@ ToStat(struct stat *from, struct Stat *to)<br/>
 {<br/>
     to-&gt;st_atime_ = from-&gt;st_atime;<br/>
 }</p>
-<dt><i>&#8211;rename-namespace=FROM=TO</i></dt>
-<dd> By default, the C &quot;namespace&quot; (symbol prefix) is the C# namespace; types within the C# namespace <i>Mono.Unix.Native</i> would be in the C &quot;namespace&quot; <i>Mono_Unix_Native</i> . Use <i>&#8211;rename-namespace</i> to modify the default, e.g. <i>&#8211;rename-namespace=Mono.Unix.Native=Mono_Posix</i> .</dd></dl>
+<dt><i>--rename-namespace=FROM=TO</i></dt>
+<dd> By default, the C &quot;namespace&quot; (symbol prefix) is the C# namespace; types within the C# namespace <i>Mono.Unix.Native</i> would be in the C &quot;namespace&quot; <i>Mono_Unix_Native</i> . Use <i>--rename-namespace</i> to modify the default, e.g. <i>--rename-namespace=Mono.Unix.Native=Mono_Posix</i> .</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <i>create-native-map</i> is a program for a specific scenario: keeping code which is tightly coupled between C and C# in sync with each other, based upon the C# types. </p>
 <p> Platform Invoke is only useful if the managed code knows the exact types and layout of all unmanaged structures it uses. This is usually the case on Windows, but it is <i>not</i> the case on Unix. For example, <i>struct stat</i> makes use of types with sizes that will vary from platform to platform (or even based on the compiler macros defined!). For example, <i>off_t</i> is usually a signed 32-bit integer on ILP32 platforms, but may be a signed 64-bit integer on LP64 platforms, but may also be a 64-bit signed integer on ILP32 platforms if the <i>_FILE_OFFSET_BITS</i> macro has the value 64. In short, everything is flexible within Unix, and managed code can&#8217;t deal with such flexibility. </p>
@@ -82,7 +82,7 @@ ToStat(struct stat *from, struct Stat *to)<br/>
 <dl>
 <dl>
 <dt><i>OUTPUT-PREFIX.h</i></dt>
-<dd> Contains enumeration values, class and structure declarations, delegate declarations, and <i>[DllImport]</i> -marked methods (from the library specified by <i>&#8211;library</i> ) within the assembly <i>ASSEMBLY-FILE-NAME</i> .</dd>
+<dd> Contains enumeration values, class and structure declarations, delegate declarations, and <i>[DllImport]</i> -marked methods (from the library specified by <i>--library</i> ) within the assembly <i>ASSEMBLY-FILE-NAME</i> .</dd>
 <dt><i>OUTPUT-PREFIX.c</i></dt>
 <dd> Contains the implementation of enumeration and structure conversion functions.</dd>
 <dt><i>OUTPUT-PREFIX.cs</i></dt>

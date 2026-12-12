@@ -16,7 +16,7 @@ description: "opahfirev"
 <dl>
 <dt>no option</dt>
 <dd> Returns information about all of the HFIs in the system. </dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Produces full help text. </dd>
 </dl>
 <h2>Example</h2>

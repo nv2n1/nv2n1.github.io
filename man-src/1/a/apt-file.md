@@ -37,31 +37,31 @@ description: "apt-file — APT package searching utility — command-line interf
 <h2>OPTIONS</h2>
 <p> The following options are available:</p>
 <dl>
-<dt>-a, &#8211;architecture <i>architecture[,&#8230;]</i></dt>
+<dt>-a, --architecture <i>architecture[,&#8230;]</i></dt>
 <dd> This option is useful if you search a package for a different architecture from the one installed on your system. </dd>
 <p> It can be a comma-separated list for searching on multiple architectures.</p>
-<dt>-c, &#8211;config-file <i></i><i>APT</i><i> config-file</i></dt>
+<dt>-c, --config-file <i></i><i>APT</i><i> config-file</i></dt>
 <dd> Configuration File; Specify a configuration file to use. The program will read the default configuration file and then this configuration file. If configuration settings need to be set before the default configuration files are parsed specify a file with the <code>APT_CONFIG</code> environment variable. See <code><a href="/docs/linux/man/5-apt-conf/">apt.conf</a></code>(5) for syntax information. </dd>
 <p> The configuration file will be read relative to when it appears on the command line and can overwrite options that appear before it. </p>
 <p> Note that the config file will also be passed to all APT tools called by <code>apt-file</code>.</p>
-<dt>-D, &#8211;from-deb</dt>
+<dt>-D, --from-deb</dt>
 <dd> Use contents of the given .deb archives(s) as patterns. Useful for searching for file conflicts with other packages. Implies -F.</dd>
-<dt>-f, &#8211;from-file</dt>
+<dt>-f, --from-file</dt>
 <dd> Read patterns from the given file(s), one per line. Use &#8211; as filename for stdin. If no files are given, then the list will be read from stdin. This is much faster than invoking apt-file many times.</dd>
-<dt>&#8211;filter-origins <i>origin[,&#8230;]</i></dt>
+<dt>--filter-origins <i>origin[,&#8230;]</i></dt>
 <dd> Only search indices from the listed origins (e.g. &#8220;Debian&#8221;). </dd>
 <p> This filter matches against the name listed in the <i>Origin</i> field from the Release file. </p>
 <p> If set to &#8216;*&#8217;, this filter will be disabled (mostly useful for overriding the setting in a configuration file) </p>
 <p> Alias of the APT config option: <code>apt-file::Search-Filter::Origin</code></p>
-<dt>&#8211;filter-suites <i>suite[,&#8230;]</i></dt>
+<dt>--filter-suites <i>suite[,&#8230;]</i></dt>
 <dd> Only search indices from the listed suites or codenames (e.g. &#8220;unstable&#8221;). </dd>
 <p> This filter matches against the name listed in the <i>Codename</i> and <i>Suite</i> fields from the Release file. This means that either &#8220;unstable&#8221; or &#8220;sid&#8221; will match Debian&#8217;s unstable suite. </p>
 <p> If set to &#8216;*&#8217;, this filter will be disabled (mostly useful for overriding the setting in a configuration file) </p>
 <p> Alias of the APT config option: <code>apt-file::Search-Filter::Suite</code></p>
-<dt>-F, &#8211;fixed-string</dt>
+<dt>-F, --fixed-string</dt>
 <dd> Do not expand search pattern with generic characters at pattern&#8217;s start and end. </dd>
 <p> This is default for <code>show</code> and <code>list</code> actions.</p>
-<dt>&#8211;index-names <i>type[,&#8230;]</i>, -I <i>type[,&#8230;]</i></dt>
+<dt>--index-names <i>type[,&#8230;]</i>, -I <i>type[,&#8230;]</i></dt>
 <dd> Only search indexes of the given name(s). If set to the special value <i></i><i>ALL</i><i></i> (case-sensitive), then all <code>apt-file</code> indices are searched. </dd>
 <p> The name(s) must match one or more of the identifiers used in the APT configuration (minus leading &#8220;Contents-&#8221;). Example if the configuration has the following snippets: </p>
 <pre><code>
@@ -77,23 +77,23 @@ Acquire::IndexTargets::deb::Contents - deb - legacy
 </code></pre>
 <p> Then, apt-file will recognise &#8220;deb&#8221;, &#8220;dsc&#8221; and &#8220;udeb&#8221; as index names. </p>
 <p> This option defaults to the value of the &#8220;apt-file::Index-Names&#8221; apt config option (or &#8220;deb&#8221; if omitted).</p>
-<dt>-i, &#8211;ignore-case</dt>
+<dt>-i, --ignore-case</dt>
 <dd> Ignore case when searching for pattern.</dd>
-<dt>-l, &#8211;package-only</dt>
+<dt>-l, --package-only</dt>
 <dd> Only display package name; do not display file names.</dd>
-<dt>-o, &#8211;option APT::Option=Value</dt>
+<dt>-o, --option APT::Option=Value</dt>
 <dd> Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o APT::Option=Value</code>. <code>-o</code> and <code>--option</code> can be used multiple times to set different options. </dd>
-<p> This option <i>can</i> be used to overwrite other command line options (e.g. &#8220;-o apt-file::Search-Filter::Origin=Debian&#8221; is effectively the same as &#8220;&#8211;filter-origins Debian&#8221;). </p>
+<p> This option <i>can</i> be used to overwrite other command line options (e.g. &#8220;-o apt-file::Search-Filter::Origin=Debian&#8221; is effectively the same as &#8220;--filter-origins Debian&#8221;). </p>
 <p> Note that the config options passed via this option will also be passed to all APT tools called by <code>apt-file</code>.</p>
-<dt>&#8211;substring-match</dt>
+<dt>--substring-match</dt>
 <dd> Match if the given search <i>pattern</i> is a substring of a path or package. </dd>
 <p> This is default for <code>search</code> and <code>find</code> actions.</p>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd> Run apt-file in verbose/debug mode.</dd>
-<dt>-x, &#8211;regexp</dt>
+<dt>-x, --regexp</dt>
 <dd> Treat pattern as a (perl) regular expression. See <code><a href="/docs/linux/man/1-perlreref/">perlreref</a></code>(1) for details. Without this option, pattern is treated as a literal string to search for. </dd>
 <p> Be advised that this option can be rather slow. If performance is an issue, consider giving apt-file non-regex pattern matching too much and pipe the output to <code>perl -ne &#8216;/&lt;pattern-here&gt;/&#8217;</code>. This enables apt-file to use more optimizations and leaves less work to the &#8220;slower&#8221; regex.</p>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display a short help screen.</dd></dl>
 <h2>CONFIGURATION FILES</h2>
 <p> The apt-file command relies on the APT configuration. Notably, the default configuration makes <code>apt</code> fetch Contents files by default during a call to <code>apt update</code>. </p>
@@ -116,7 +116,7 @@ Acquire::IndexTargets::deb::Contents - deb - legacy
 <p> Please read the resulting <i>/etc/apt/apt-file.conf</i>.</p>
 <dt>&bull;</dt>
 <dd> Creating/using &#8220;user&#8221; caches </dd>
-<p> Previous versions of <code>apt-file</code> had a &#8220;&#8211;cache&#8221; option, which could be used to denote a directory to store the Contents files. This can be emulated by doing: </p>
+<p> Previous versions of <code>apt-file</code> had a &#8220;--cache&#8221; option, which could be used to denote a directory to store the Contents files. This can be emulated by doing: </p>
 <pre><code>
 #Setup
 $ mkdir - p ~ /.cache / apt - file ~ /.config $ touch ~ /.cache / apt - file / dpkg - status $ sed '/^Dir::State/ d; /^Dir::Cache/ d;' / usr / share / doc / apt - file / examples / apt - file.conf &gt; ~ /.config / apt - file.conf

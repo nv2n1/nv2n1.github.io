@@ -10,7 +10,7 @@ description: "git-merge-repo – Merge two repo histories"
 
 <p> <code>git-merge-repo</code> &#8211; Merge two repo histories</p>
 <h2>SYNOPSIS</h2>
-<p> <code>git-merge-repo</code> &lt;repo&gt; &lt;branch&gt; &lt;directory&gt; [&#8211;squash]</p>
+<p> <code>git-merge-repo</code> &lt;repo&gt; &lt;branch&gt; &lt;directory&gt; [--squash]</p>
 <h2>DESCRIPTION</h2>
 <p> Merges a repository&#8217;s history with the current repository, inside a specified directory. </p>
 <p> Optional <code>--squash</code> flag skips the full history and generates only one commit for the merge.</p>

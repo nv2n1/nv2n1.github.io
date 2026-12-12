@@ -26,7 +26,7 @@ description: "find-repos-of-install – report which Yum repository a package wa
 <dt><code>--disablerepo=DISABLEREPOS</code></dt>
 <dd> Do not query the given repository, even if it is enabled in YUM configuration. Can be used multiple times.</dd>
 <dt><code>--repofrompath=REPOID,PATH/URL</code></dt>
-<dd> Specify a path or url to a repository (same path as in a baseurl) to add to the repositories for this query. This option can be used multiple times. If you want to view only the pkgs from this repository combine this with &#8211;repoid. The repoid for the repository is specified by REPOID.</dd>
+<dd> Specify a path or url to a repository (same path as in a baseurl) to add to the repositories for this query. This option can be used multiple times. If you want to view only the pkgs from this repository combine this with --repoid. The repoid for the repository is specified by REPOID.</dd>
 <dt><code>-C, --cache</code></dt>
 <dd> Tells repoquery to run entirely from YUM cache &#8211; does not download any metadata or update the cache. Queries in this mode can fail or give partial/incorrect results if the cache isn&#8217;t fully populated beforehand with eg &quot;yum makecache&quot;.</dd>
 <dt><code>--tempcache</code></dt>

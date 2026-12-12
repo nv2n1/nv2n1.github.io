@@ -29,11 +29,11 @@ description: "sechecker – SELinux policy checking tool"
 <p> If no policy file is provided, <code>sechecker</code> will search for the system default policy: checking first for a source policy, next for a binary policy matching the running kernel&#8217;s preferred version, and finally for the highest version that can be found. In the latter case, the policy will be downgraded to match the running system. If no policy can be found, <code>sechecker</code> will print an error message and exit.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-p PROFILE, &#8211;profile=PROFILE</dt>
-<dd> Load module settings from a module profile. The settings in the profile will override the default settings for all specified modules. If specified without -m, run all modules in the profile. PROFILE may either be the name of a known profile (see &#8211;list) or the path to a user created profile. see PROFILE OPTIONS below for more information about creating profiles.</dd>
-<dt>-m MODULE, &#8211;module=MODULE</dt>
-<dd> Run only the module named MODULE (see &#8211;list).</dd>
-<dt>&#8211;min-sev=SEVERITY</dt>
+<dt>-p PROFILE, --profile=PROFILE</dt>
+<dd> Load module settings from a module profile. The settings in the profile will override the default settings for all specified modules. If specified without -m, run all modules in the profile. PROFILE may either be the name of a known profile (see --list) or the path to a user created profile. see PROFILE OPTIONS below for more information about creating profiles.</dd>
+<dt>-m MODULE, --module=MODULE</dt>
+<dd> Run only the module named MODULE (see --list).</dd>
+<dt>--min-sev=SEVERITY</dt>
 <dd> Report only results with the minimum severity of SEVERITY. SEVERITY must have one of the following values:</dd>
 <dl>
 <dl>
@@ -44,22 +44,22 @@ description: "sechecker – SELinux policy checking tool"
 <dt>high</dt>
 <dd> The module&#8217;s results indicate a flaw in the policy that presents an identifiable security risk.</dd></dl>
 </dl>
-<dt>&#8211;fcfile=FILE</dt>
+<dt>--fcfile=FILE</dt>
 <dd> Use FILE for the file_contexts file instead of the system default. This flag is only applicable if sechecker was configured with the <code>--enable-sefs</code> flag.</dd>
-<dt>-l, &#8211;list</dt>
+<dt>-l, --list</dt>
 <dd> Print a list of the name and a brief description of all known profiles and modules and exit.</dd>
-<dt>-h[MODULE], &#8211;help[=MODULE]</dt>
+<dt>-h[MODULE], --help[=MODULE]</dt>
 <dd> Print general help information and exit. If MODULE is provided, print help information for the module named MODULE and exit.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Print version information and exit.</dd></dl>
 <h3>REPORT GENERATION OPTIONS</h3>
 <p> Only one of the following may be provided to specify the length of the report for all modules. If provided, this option overrides both profile and module default output settings.</p>
 <dl>
-<dt>-q, &#8211;quiet</dt>
+<dt>-q, --quiet</dt>
 <dd> suppress output</dd>
-<dt>-s, &#8211;short</dt>
+<dt>-s, --short</dt>
 <dd> print short output</dd>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd> print verbose output</dd></dl>
 <h2>PROFILE OPTIONS</h2>
 <p> Profiles are used to group modules together, to specify the output format for each module in the report, and to provide the ability to override the modules&#8217; default options. Each profile is a well-formed XML document, as specified by the DTD installed with sechecker. An example profile follows: </p>
@@ -89,7 +89,7 @@ description: "sechecker – SELinux policy checking tool"
 <dt>quiet</dt>
 <dd> Do not print output from this module in the report and do not print errors. This is useful for utility modules for which the calling module handles any errors.</dd></dl>
 <h3>PROFILE MODULE OPTIONS</h3>
-<p> Several modules provide one or more options that can be set from a profile. Each option has one or more items. To check what options are available for a module use &#8211;help=MODULE, where MODULE is the name of the module as printed by &#8211;list.</p>
+<p> Several modules provide one or more options that can be set from a profile. Each option has one or more items. To check what options are available for a module use --help=MODULE, where MODULE is the name of the module as printed by --list.</p>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Jeremy A. Mowery &lt;jmowery [at] tresys.com&gt;.</p>
 <h2>COPYRIGHT</h2>

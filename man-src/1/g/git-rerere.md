@@ -25,7 +25,7 @@ description: "git-rerere – Reuse recorded resolution of conflicted merges"
 <p> Normally, <i>git rerere</i> is run without arguments or user-intervention. However, it has several commands that allow it to interact with its working state. </p>
 <p> <i>clear</i></p>
 <dl>
-<dd> Reset the metadata used by rerere if a merge resolution is to be aborted. Calling <i>git am [&#8211;skip|&#8211;abort]</i> or <i>git rebase [&#8211;skip|&#8211;abort]</i> will automatically invoke this command.</dd></dl>
+<dd> Reset the metadata used by rerere if a merge resolution is to be aborted. Calling <i>git am [--skip|&#8211;abort]</i> or <i>git rebase [--skip|&#8211;abort]</i> will automatically invoke this command.</dd></dl>
 <p> <i>forget</i> &lt;pathspec&gt;</p>
 <dl>
 <dd> Reset the conflict resolutions which rerere has recorded for the current conflict in &lt;pathspec&gt;.</dd></dl>

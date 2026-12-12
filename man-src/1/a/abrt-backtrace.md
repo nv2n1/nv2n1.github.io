@@ -17,33 +17,33 @@ description: "abrt-backtrace – a backtrace analyzer for abrt"
 <h2>OPTIONS</h2>
 <p> <code>Basic startup options</code></p>
 <dl>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Displays version of abrt-backtrace.</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd> Print a help message describing all of abrt-backtrace's command-line options. </dd>
 </dl>
 <p> <code>Actions</code></p>
 <dl>
-<dt>-i, &#8211;independent</dt>
+<dt>-i, --independent</dt>
 <dd> Prints independent backtrace fallback. The &quot;independent backtrace&quot; is used as a fallback internal representation of backtrace when the internal parser fails to process the input due to unsupported format. </dd>
 </dl>
 <p> <code>Various options</code></p>
 <dl>
-<dt>-n, &#8211;single-thread</dt>
+<dt>-n, --single-thread</dt>
 <dd> Removes all threads except the one that caused the crash from the internal representation of the backtrace.</dd>
-<dt>-d=N, &#8211;frame-depth=N</dt>
+<dt>-d=N, --frame-depth=N</dt>
 <dd> Display only the top N frames in every thread. Frames that are a part of system error handling do not count to the N. So more than N frames can be displayed, but N of them are useful for examination. N must be larger than 1.</dd>
-<dt>-r, &#8211;remove-exit-handlers</dt>
+<dt>-r, --remove-exit-handlers</dt>
 <dd> Do not display exit handlers and frames that comes after them in the backtrace.</dd>
-<dt>-m, &#8211;remove-noncrash-frames</dt>
+<dt>-m, --remove-noncrash-frames</dt>
 <dd> Do not display frames known as not causing the crash, but which are a common part of backtraces.</dd>
-<dt>-a, &#8211;rate</dt>
+<dt>-a, --rate</dt>
 <dd> Print backtrace rating from 0 to 4.</dd>
-<dt>-c, &#8211;crash-function</dt>
+<dt>-c, --crash-function</dt>
 <dd> Print crash function if it&#8217;s successfully detected.</dd>
-<dt>-p, &#8211;debug-parser</dt>
+<dt>-p, --debug-parser</dt>
 <dd> Prints debug information when parsing the backtrace.</dd>
-<dt>-s, &#8211;debug-scanner</dt>
+<dt>-s, --debug-scanner</dt>
 <dd> Prints debug information when scanning the input file for the parser. </dd>
 </dl>
 <h2>SEE ALSO</h2>

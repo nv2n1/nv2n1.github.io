@@ -124,7 +124,7 @@ description: "avarice – Provides an interface from avr-gdb to Atmel's JTAGICE 
 <dt><code>-E</code>,&nbsp;<code>--event&nbsp;&lt;eventlist&gt;</code></dt>
 <dd> List of events that do not interrupt. JTAG ICE mkII and AVR Dragon only. Default is &quot;none,run,target_power_on,target_sleep,target_wakeup&quot;</dd>
 <dt><code>-f</code>,&nbsp;<code>--file</code>&nbsp;&lt;filename&gt;</dt>
-<dd> Specify a file for use with the &#8211;program and &#8211;verify options. If &#8211;file is passed and neither &#8211;program or &#8211;verify are given then &#8211;program is implied.</dd>
+<dd> Specify a file for use with the --program and --verify options. If --file is passed and neither --program or --verify are given then --program is implied.</dd>
 <dt><code>-g</code>,&nbsp;<code>--dragon</code></dt>
 <dd> Connect to an AVR Dragon. This option implies the <code>-2</code> option.</dd>
 <dt><code>-I</code>,&nbsp;<code>--ignore-intr</code></dt>
@@ -143,8 +143,8 @@ description: "avarice – Provides an interface from avr-gdb to Atmel's JTAGICE 
 <dt><code>-P</code>,&nbsp;<code>--part</code>&nbsp;&lt;name&gt;</dt>
 <dd> Target device name (e.g. atmega16)</dd>
 <dt><code>-p</code>,&nbsp;<code>--program</code></dt>
-<dd> Program the target. Binary filename must be specified with &#8211;file option.<br/>
- <code>NOTE:</code> The old behaviour of automatically erasing the target before programming is no longer done. You must explicitly give the &#8211;erase option for the target to be erased.</dd>
+<dd> Program the target. Binary filename must be specified with --file option.<br/>
+ <code>NOTE:</code> The old behaviour of automatically erasing the target before programming is no longer done. You must explicitly give the --erase option for the target to be erased.</dd>
 <dt><code>-R</code>,&nbsp;<code>--reset-srst</code></dt>
 <dd> Apply nSRST signal (external reset) when connecting. This can override applications that set the JTD bit.</dd>
 <dt><code>-r</code>,&nbsp;<code>--read-fuses</code></dt>
@@ -152,7 +152,7 @@ description: "avarice – Provides an interface from avr-gdb to Atmel's JTAGICE 
 <dt><code>-V</code>,&nbsp;<code>--version</code></dt>
 <dd> Print version information.</dd>
 <dt><code>-v</code>,&nbsp;<code>--verify</code></dt>
-<dd> Verify program in device against file specified with &#8211;file option.</dd>
+<dd> Verify program in device against file specified with --file option.</dd>
 <dt><code>-w</code>,&nbsp;<code>--debugwire</code></dt>
 <dd> Connect to JTAG ICE mkII (or AVR Dragon), talking debugWire protocol to the target. This option implies the <code>-2</code> option. See the DEBUGWIRE section below.</dd>
 <dt><code>-W</code>,&nbsp;<code>--write-fuses</code>&nbsp;&lt;eehhll&gt;</dt>
@@ -163,9 +163,9 @@ description: "avarice – Provides an interface from avr-gdb to Atmel's JTAGICE 
 <p> <i>HOST_NAME</i> defaults to 0.0.0.0 (listen on any interface) if not given. </p>
 <p> :<i>PORT</i> is required to put avarice into gdb server mode.</p>
 <h2>EXAMPLE USAGE</h2>
-<p> avarice &#8211;erase &#8211;program &#8211;file test.bin &#8211;jtag /dev/ttyS0 :4242 </p>
+<p> avarice --erase --program --file test.bin --jtag /dev/ttyS0 :4242 </p>
 <p> Program the file <i>test.bin</i> into the JTAG ICE (mkI) connected to /dev/ttyS0 after erasing the device, then listen in GDB mode on the local port 4242. </p>
-<p> avarice &#8211;jtag usb:1234 &#8211;mkII :4242 </p>
+<p> avarice --jtag usb:1234 --mkII :4242 </p>
 <p> Connect to the JTAG ICE mkII attached to USB which serial number ends in <i>1234</i>, and listen in GDB mode on local port 4242.</p>
 <h2>DEBUGGING WITH AVARICE</h2>
 <p> The JTAG ICE debugging environment has a few restrictions and changes:</p>

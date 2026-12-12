@@ -18,7 +18,7 @@ description: "knock – port-knock client"
 <dt><code>-u, --udp</code></dt>
 <dd> Make all port hits use UDP (default is TCP). If you want each port to use a different protocol (TCP or UDP), then you can specify the protocol on a per-port basis. See the example below.</dd>
 <dt><code>-d &lt;t&gt;, --delay &lt;t&gt;</code></dt>
-<dd> Wait &lt;t&gt; milliseconds between each port hit. This can be used in situations where a router mistakes your stream of SYN packets as a port scan and blocks them. If the packet rate is slowed with &#8211;delay, then the router should let the packets through.</dd>
+<dd> Wait &lt;t&gt; milliseconds between each port hit. This can be used in situations where a router mistakes your stream of SYN packets as a port scan and blocks them. If the packet rate is slowed with --delay, then the router should let the packets through.</dd>
 <dt><code>-v, --verbose</code></dt>
 <dd> Output verbose status messages.</dd>
 <dt><code>-V, --version</code></dt>

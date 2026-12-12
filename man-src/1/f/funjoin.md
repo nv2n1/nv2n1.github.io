@@ -54,7 +54,7 @@ description: "funjoin – join two or more FITS binary tables on specified colum
 <p> The <code>-t tol</code> switch specifies a tolerance value for numeric columns. At present, a tolerance value can join only two files at a time. (A completely different algorithm is required to join more than two files using a tolerance, somethng we might consider implementing in the future.) </p>
 <p> The following example shows many of the features of funjoin. The input files t1.fits, t2.fits, and t3.fits contain the following columns: </p>
 <p>[sh] fundisp t1.fits<br/>
-    AKEY KEY A B&#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;aaa 0 0 1 bbb 1 3 4 ccc 2 6 7 ddd 3 9 10 eee 4 12 13 fff 5 15 16 ggg 6 18 19 hhh 7 21 22</p>
+    AKEY KEY A B&#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --aaa 0 0 1 bbb 1 3 4 ccc 2 6 7 ddd 3 9 10 eee 4 12 13 fff 5 15 16 ggg 6 18 19 hhh 7 21 22</p>
 <p> fundisp t2.fits<br/>
 &nbsp;&nbsp;AKEY&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;D&nbsp;<br/>
 &nbsp;&#8212;&#8212;&#8212;&#8211; &#8212;&#8212; &#8212;&#8212; &#8212;&#8212;<br/>

@@ -58,15 +58,15 @@ description: "mono – Mono's ECMA-CLI native code generator (Just-in-Time and A
 <dt><i>dwarfdebug</i></dt>
 <dd> Instructs the AOT compiler to emit DWARF debugging information. When used together with the nodebug option, only DWARF debugging information is emitted, but not the information that can be used at runtime.</dd>
 <dt><i>full</i></dt>
-<dd> This creates binaries which can be used with the &#8211;full-aot option.</dd>
+<dd> This creates binaries which can be used with the --full-aot option.</dd>
 <dt><i>hybrid</i></dt>
-<dd> This creates binaries which can be used with the &#8211;hybrid-aot option.</dd>
+<dd> This creates binaries which can be used with the --hybrid-aot option.</dd>
 <dt><i>llvm</i></dt>
 <dd> AOT will be performed with the LLVM backend instead of the Mono backend where possible. This will be slower to compile but most likely result in a performance improvement.</dd>
 <dt><i>llvmonly</i></dt>
 <dd> AOT will be performed with the LLVM backend exclusively and the Mono backend will not be used. The only output in this mode will be the bitcode file normally specified with the <i>llvm-outfile</i> option. Use of <i>llvmonly</i> automatically enables the <i>full</i> and <i>llvm</i> options. This feature is experimental.</dd>
 <dt><i>llvmopts=[options]</i></dt>
-<dd> Use this option to add more flags to the built-in set of flags passed to the LLVM optimizer. When you invoke the <i>mono</i> command with the <i>&#8211;aot=llvm </i> it displays the current list of flags that are being passed to the <i>opt</i> command. <i>The list of possible flags that can be passed can be</i> obtained by calling the bundled <i>opt </i> program that comes with Mono, and calling it like this: </dd>
+<dd> Use this option to add more flags to the built-in set of flags passed to the LLVM optimizer. When you invoke the <i>mono</i> command with the <i>--aot=llvm </i> it displays the current list of flags that are being passed to the <i>opt</i> command. <i>The list of possible flags that can be passed can be</i> obtained by calling the bundled <i>opt </i> program that comes with Mono, and calling it like this: </dd>
 <pre>
         opt --help
 </pre>
@@ -82,7 +82,7 @@ description: "mono – Mono's ECMA-CLI native code generator (Just-in-Time and A
 <dt><i>info</i></dt>
 <dd> Print the architecture the AOT in this copy of Mono targets and quit.</dd>
 <dt><i>interp</i></dt>
-<dd> Generates all required wrappers, so that it is possible to run &#8211;interpreter without any code generation at runtime. This option only makes sense with <code>mscorlib.dll</code>. Embedders can set</dd>
+<dd> Generates all required wrappers, so that it is possible to run --interpreter without any code generation at runtime. This option only makes sense with <code>mscorlib.dll</code>. Embedders can set</dd>
 <dt><i>depfile=[filename]</i></dt>
 <dd> Outputs a gcc -M style dependency file. </dd>
 <pre>
@@ -95,7 +95,7 @@ mono_jit_set_aot_mode (MONO_AOT_MODE_INTERP);
 <dt><i>msym-dir=&lt;PATH&gt;</i></dt>
 <dd> Instructs the AOT compiler to generate offline sequence points .msym files. The generated .msym files will be stored into a subfolder of &lt;PATH&gt; named as the compilation AOTID.</dd>
 <dt><i>mtriple=&lt;TRIPLE&gt;</i></dt>
-<dd> Use the GNU style target triple &lt;TRIPLE&gt; to determine some code generation options, i.e. &#8211;mtriple=armv7-linux-gnueabi will generate code that targets ARMv7. This is currently only supported by the ARM backend. In LLVM mode, this triple is passed on to the LLVM llc compiler.</dd>
+<dd> Use the GNU style target triple &lt;TRIPLE&gt; to determine some code generation options, i.e. --mtriple=armv7-linux-gnueabi will generate code that targets ARMv7. This is currently only supported by the ARM backend. In LLVM mode, this triple is passed on to the LLVM llc compiler.</dd>
 <dt><i>nimt-trampolines=[number]</i></dt>
 <dd> When compiling in full aot mode, the IMT trampolines must be precreated in the AOT image. You can add additional method trampolines with this argument. Defaults to 512.</dd>
 <dt><i>ngsharedvt-trampolines=[number]</i></dt>
@@ -135,7 +135,7 @@ mono_aot_register_module(mono_aot_module_hello_info);</p>
 <dt><i>threads=[number]</i></dt>
 <dd> This is an experimental option for the AOT compiler to use multiple threads when compiling the methods.</dd>
 <dt><i>tool-prefix=&lt;PREFIX&gt;</i></dt>
-<dd> Prepends &lt;PREFIX&gt; to the name of tools ran by the AOT compiler, i.e. &#8216;as&#8217;/&#8217;ld&#8217;. For example, &#8211;tool=prefix=arm-linux-gnueabi- will make the AOT compiler run</dd>
+<dd> Prepends &lt;PREFIX&gt; to the name of tools ran by the AOT compiler, i.e. &#8216;as&#8217;/&#8217;ld&#8217;. For example, --tool=prefix=arm-linux-gnueabi- will make the AOT compiler run</dd>
 <dt><i>verbose</i></dt>
 <dd> Prints additional information about type loading failures.</dd>
 <dt><i>write-symbols,no-write-symbols</i></dt>
@@ -181,9 +181,9 @@ mono_aot_register_module(mono_aot_module_hello_info);</p>
 <dt><code>--desktop</code></dt>
 <dd> Configures the virtual machine to be better suited for desktop applications. Currently this sets the GC system to avoid expanding the heap as much as possible at the expense of slowing down garbage collection a bit.</dd>
 <dt><code>--full-aot</code></dt>
-<dd> This flag instructs the Mono runtime to not generate any code at runtime and depend exclusively on the code generated from using mono &#8211;aot=full previously. This is useful for platforms that do not permit dynamic code generation, or if you need to run assemblies that have been stripped of IL (for example using mono-cil-strip). Notice that this feature will abort execution at runtime if a codepath in your program, or Mono&#8217;s class libraries attempts to generate code dynamically. You should test your software upfront and make sure that you do not use any dynamic features.</dd>
+<dd> This flag instructs the Mono runtime to not generate any code at runtime and depend exclusively on the code generated from using mono --aot=full previously. This is useful for platforms that do not permit dynamic code generation, or if you need to run assemblies that have been stripped of IL (for example using mono-cil-strip). Notice that this feature will abort execution at runtime if a codepath in your program, or Mono&#8217;s class libraries attempts to generate code dynamically. You should test your software upfront and make sure that you do not use any dynamic features.</dd>
 <dt><code>--full-aot-interp</code></dt>
-<dd> Same as &#8211;full-aot with fallback to the interpreter.</dd>
+<dd> Same as --full-aot with fallback to the interpreter.</dd>
 <dt><code>--gc=boehm</code>, <code>--gc=sgen</code></dt>
 <dd> Selects the Garbage Collector engine for Mono to use, Boehm or SGen. Currently this merely ensures that you are running either the <i>mono</i> or <i>mono-sgen</i> commands. This flag can be set in the <code>MONO_ENV_OPTIONS</code> environment variable to force all of your child processes to use one particular kind of GC with the Mono runtime.</dd>
 <dt><code>--gc-debug=[options]</code></dt>
@@ -191,14 +191,14 @@ mono_aot_register_module(mono_aot_module_hello_info);</p>
 <dt><code>--gc-params=[options]</code></dt>
 <dd> Command line equivalent of the <code>MONO_GC_PARAMS</code> environment variable.</dd>
 <dt><code>--arch=32</code>, <code>--arch=64</code></dt>
-<dd> (Mac OS X only): Selects the bitness of the Mono binary used, if available. If the binary used is already for the selected bitness, nothing changes. If not, the execution switches to a binary with the selected bitness suffix installed side by side (for example, &#8216;/bin/mono &#8211;arch=64&#8217; will switch to &#8216;/bin/mono64&#8217; iff &#8216;/bin/mono&#8217; is a 32-bit build).</dd>
+<dd> (Mac OS X only): Selects the bitness of the Mono binary used, if available. If the binary used is already for the selected bitness, nothing changes. If not, the execution switches to a binary with the selected bitness suffix installed side by side (for example, &#8216;/bin/mono --arch=64&#8217; will switch to &#8216;/bin/mono64&#8217; iff &#8216;/bin/mono&#8217; is a 32-bit build).</dd>
 <dt><code>--help</code>, <code>-h</code></dt>
 <dd> Displays usage instructions.</dd>
 <dt><code>--interpreter</code></dt>
 <dd> The Mono runtime will use its interpreter to execute a given assembly. The interpreter is usually slower than the JIT, but it can be useful on platforms where code generation at runtime is not allowed.</dd>
 <dt><code>--hybrid-aot</code></dt>
-<dd> This flag allows the Mono runtime to run assemblies that have been stripped of IL, for example using mono-cil-strip. For this to work, the assembly must have been AOT compiled with &#8211;aot=hybrid. </dd>
-<p> This flag is similar to &#8211;full-aot, but it does not disable the JIT. This means you can use dynamic features such as System.Reflection.Emit.</p>
+<dd> This flag allows the Mono runtime to run assemblies that have been stripped of IL, for example using mono-cil-strip. For this to work, the assembly must have been AOT compiled with --aot=hybrid. </dd>
+<p> This flag is similar to --full-aot, but it does not disable the JIT. This means you can use dynamic features such as System.Reflection.Emit.</p>
 <dt><code>--llvm</code></dt>
 <dd> If the Mono runtime has been compiled with LLVM support (not available in all configurations), Mono will use the LLVM optimization and code generation engine to JIT or AOT compile. For more information, consult: <a rel="nofollow" href="http://www.mono-project.com/docs/advanced/mono-llvm/">http://www.mono-project.com/docs/advanced/mono-llvm/</a></dd>
 <dt><code>--ffast-math</code></dt>
@@ -221,7 +221,7 @@ abcrem Array bound checks removal<br/>
 <pre>
         -O=all,-deadce,-inline
 </pre>
-<p> The flags that are flagged with [arch-dependency] indicate that the given option if used in combination with Ahead of Time compilation (&#8211;aot flag) would produce pre-compiled code that will depend on the current CPU and might not be safely moved to another computer.</p>
+<p> The flags that are flagged with [arch-dependency] indicate that the given option if used in combination with Ahead of Time compilation (--aot flag) would produce pre-compiled code that will depend on the current CPU and might not be safely moved to another computer.</p>
 <dl>
 <dd>
 <p> The following optimizations are supported</p>
@@ -335,7 +335,7 @@ abcrem Array bound checks removal<br/>
 </pre>
 <p> Some graphs will only be available if certain optimizations are turned on.</p>
 <dt><code>--ncompile</code></dt>
-<dd> Instruct the runtime on the number of times that the method specified by &#8211;compile (or all the methods if &#8211;compile-all is used) to be compiled. This is used for testing the code generator performance.</dd>
+<dd> Instruct the runtime on the number of times that the method specified by --compile (or all the methods if --compile-all is used) to be compiled. This is used for testing the code generator performance.</dd>
 <dt><code>--stats</code></dt>
 <dd> Displays information about the work done by the runtime during the execution of an application.</dd>
 <dt><code>--wapi=hps|semdel</code></dt>
@@ -425,7 +425,7 @@ command script import $PREFIX/lib/mono/lldb/mono.py
 <dt><code>MONO_COM</code></dt>
 <dd> Sets the style of COM interop. If the value of this variable is &quot;MS&quot; Mono will use string marhsalling routines from the liboleaut32 for the BSTR type library, any other values will use the mono-builtin BSTR string marshalling.</dd>
 <dt><code>MONO_CONFIG</code></dt>
-<dd> If set, this variable overrides the default runtime configuration file ($PREFIX/etc/mono/config). The &#8211;config command line options overrides the environment variable.</dd>
+<dd> If set, this variable overrides the default runtime configuration file ($PREFIX/etc/mono/config). The --config command line options overrides the environment variable.</dd>
 <dt><code>MONO_CPU_ARCH</code></dt>
 <dd> Override the automatic cpu detection mechanism. Currently used only on arm. The format of the value is as follows:<br/>
 &#8220;armvV [thumb[2]]&#8221;<br/>
@@ -452,13 +452,13 @@ command script import $PREFIX/lib/mono/lldb/mono.py
 <dd> If set, tells mono to attempt using native asynchronous I/O services. If not set, a default select/poll implementation is used. Currently epoll and kqueue are supported.</dd>
 <dt><code>MONO_THREADS_SUSPEND</code> Selects a mechanism that Mono will use to suspend</dt>
 <dd> threads. May be set to &quot;preemptive&quot;, &quot;coop&quot;, or &quot;hybrid&quot;. Threads may need to be suspended by the debugger, or using some .NET threading APIs, and most commonly when the SGen garbage collector needs to stop all threads during a critical phase of garbage collection. Preemptive mode is the mode that Mono has used historically, going back to the Boehm days, where the garbage collector would run at any point and suspend execution of all threads as required to perform a garbage collection. The cooperative mode on the other hand requires the cooperation of all threads to stop at a safe point. This makes for an easier to debug garbage collector and it improves the stability of the runtime because threads are not suspended when accessing critical resources. In scenarios where Mono is embedded in another application, cooperative suspend requires the embedder code to follow coding guidelines in order to cooperate with the garbage collector. Cooperative suspend in embedded Mono is currently experimental. Hybrid mode is a combination of the two that retains better compatability with scenarios where Mono is embedded in another application: threads that are running managed code or code that comprises the Mono runtime will be cooperatively suspended, while threads running embedder code will be preemptively suspended. Hybrid suspend is the default on some desktop platforms. </dd>
-<p> Alternatively, coop and hybrid mode can be enabled at compile time by using the &#8211;enable-cooperative-suspend or &#8211;enable-hybrid-suspend flags, respectively, when calling configure. The <code>MONO_THREADS_SUSPEND</code> environment variable takes priority over the compiled default.</p>
+<p> Alternatively, coop and hybrid mode can be enabled at compile time by using the --enable-cooperative-suspend or --enable-hybrid-suspend flags, respectively, when calling configure. The <code>MONO_THREADS_SUSPEND</code> environment variable takes priority over the compiled default.</p>
 <dt><code>MONO_ENABLE_COOP_SUSPEND</code></dt>
 <dd> This environment variable is obsolete, but retained for backward compatibility. Use <code>MONO_THREADS_SUSPEND</code> set to &quot;coop&quot; instead. Note that if configure flags were provided to enable cooperative or hybrid suspend, this variable is ignored.</dd>
 <dt><code>MONO_ENV_OPTIONS</code></dt>
 <dd> This environment variable allows you to pass command line arguments to a Mono process through the environment. This is useful for example to force all of your Mono processes to use LLVM or SGEN without having to modify any launch scripts.</dd>
 <dt><code>MONO_SDB_ENV_OPTIONS</code></dt>
-<dd> Used to pass extra options to the debugger agent in the runtime, as they were passed using &#8211;debugger-agent=.</dd>
+<dd> Used to pass extra options to the debugger agent in the runtime, as they were passed using --debugger-agent=.</dd>
 <dt><code>MONO_EVENTLOG_TYPE</code></dt>
 <dd> Sets the type of event log provider to use (for System.Diagnostics.EventLog). Possible values are:</dd>
 <dl>

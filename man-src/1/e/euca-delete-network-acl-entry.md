@@ -10,10 +10,10 @@ description: "euca-delete-network-acl-entry – Delete a network acl rule"
 
 <p> euca-delete-network-acl-entry &#8211; Delete a network acl rule</p>
 <h2>SYNOPSIS</h2>
-<p> euca-delete-network-acl-entry <code>-n</code> RULENUMBER [&#8211;egress]</p>
+<p> euca-delete-network-acl-entry <code>-n</code> RULENUMBER [--egress]</p>
 <dl>
-<dt>[&#8211;show-empty-fields] [-U URL]</dt>
-<dd> [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] NACL</dd></dl>
+<dt>[--show-empty-fields] [-U URL]</dt>
+<dd> [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] NACL</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Delete a network acl rule</p>
 <h3>positional arguments:</h3>

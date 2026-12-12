@@ -82,7 +82,7 @@ reverse: sinfo -h -N -o &quot;%P&quot; -n $NODE</pre>
 <dt><i>$XDG_CONFIG_HOME/clustershell/groups.conf</i></dt>
 <dd>Main user groups.conf configuration file. If $XDG_CONFIG_HOME is not defined, <i>$HOME/.config/clustershell/groups.conf</i> is used instead.</dd>
 <dt><i>$HOME/.local/etc/clustershell/groups.conf</i></dt>
-<dd>Local groups.conf user configuration file (default installation for pip &#8211;user)</dd></dl>
+<dd>Local groups.conf user configuration file (default installation for pip --user)</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-clush/">clush</a></code>(1), <code><a href="/docs/linux/man/1-clubak/">clubak</a></code>(1), <code><a href="/docs/linux/man/1-nodeset/">nodeset</a></code>(1) </p>
 <p> <i><a rel="nofollow" href="http://clustershell.sourceforge.net/">http://clustershell.sourceforge.net/</a></i></p>

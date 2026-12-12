@@ -10,7 +10,7 @@ description: "jack_lsp – JACK toolkit client to list informtion on ports"
 
 <p> jack_lsp &#8211; JACK toolkit client to list informtion on ports</p>
 <h2>SYNOPSIS</h2>
-<p> <code>jack_lsp</code> [ <i>-s</i> | <i>&#8211;server</i> servername ] [ <i>-AclLptvh</i> ]</p>
+<p> <code>jack_lsp</code> [ <i>-s</i> | <i>--server</i> servername ] [ <i>-AclLptvh</i> ]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>jack_lsp</code> lists all known ports associated with a JACK server. It can also optionally list various kinds of information about each port.</p>
 <h2>OPTIONS</h2>
@@ -27,7 +27,7 @@ description: "jack_lsp – JACK toolkit client to list informtion on ports"
 <dt><code>-l</code>, <code>--latency</code></dt>
 <dd>
  Display per-port latency in frames at each port</dd>
-<dt><code>-L</code>, <i>&#8211;latency</i></dt>
+<dt><code>-L</code>, <i>--latency</i></dt>
 <dd>
  Display total latency in frames at each port</dd>
 <dt><code>-p</code>, <code>--properties</code></dt>

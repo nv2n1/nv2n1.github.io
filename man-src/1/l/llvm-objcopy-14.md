@@ -111,7 +111,7 @@ description: "llvm-objcopy – object copying and editing tool"
 <dt><code>--version, -V</code></dt>
 <dd> Display the version of the <code>llvm-objcopy</code> executable.</dd>
 <dt><code>--wildcard, -w</code></dt>
-<dd> Allow wildcard syntax for symbol-related flags. On by default for section-related flags. Incompatible with –regex. </dd>
+<dd> Allow wildcard syntax for symbol-related flags. On by default for section-related flags. Incompatible with --regex. </dd>
 <p> Wildcard syntax allows the following special symbols: <center></p>
 <table>
 <tr VALIGN=top>
@@ -261,7 +261,7 @@ description: "llvm-objcopy – object copying and editing tool"
 <dt><code>--localize-symbols &lt;filename&gt;</code></dt>
 <dd> Read a list of names from the file <code>&lt;filename&gt;</code> and mark defined non-common symbols with those names as local in the output. In the file, each line represents a single symbol, with leading and trailing whitespace ignored, as is anything following a '#'. Can be specified multiple times to read names from multiple files.</dd>
 <dt><code>--new-symbol-visibility &lt;visibility&gt;</code></dt>
-<dd> Specify the visibility of the symbols automatically created when using binary input or <i>&#8211;add-symbol</i>. Valid options are:</dd>
+<dd> Specify the visibility of the symbols automatically created when using binary input or <i>--add-symbol</i>. Valid options are:</dd>
 <dt>&bull;</dt>
 <dd> <i>default</i></dd>
 <dt>&bull;</dt>
@@ -272,7 +272,7 @@ description: "llvm-objcopy – object copying and editing tool"
 <dd> <i>protected</i> </dd>
 <p> The default is <i>default</i>.</p>
 <dt><code>--output-target &lt;format&gt;, -O</code></dt>
-<dd> Write the output as the specified format. See <i>SUPPORTED FORMATS</i> for a list of valid <code>&lt;format&gt;</code> values. If unspecified, the output format is assumed to be the same as the value specified for <i>&#8211;input-target</i> or the input file's format if that option is also unspecified.</dd>
+<dd> Write the output as the specified format. See <i>SUPPORTED FORMATS</i> for a list of valid <code>&lt;format&gt;</code> values. If unspecified, the output format is assumed to be the same as the value specified for <i>--input-target</i> or the input file's format if that option is also unspecified.</dd>
 <dt><code>--prefix-alloc-sections &lt;prefix&gt;</code></dt>
 <dd> Add <code>&lt;prefix&gt;</code> to the front of the names of all allocatable sections in the output.</dd>
 <dt><code>--prefix-symbols &lt;prefix&gt;</code></dt>
@@ -280,11 +280,11 @@ description: "llvm-objcopy – object copying and editing tool"
 <dt><code>--preserve-dates, -p</code></dt>
 <dd> Preserve access and modification timestamps in the output.</dd>
 <dt><code>--rename-section &lt;old&gt;=&lt;new&gt;[,&lt;flag&gt;,&#8230;]</code></dt>
-<dd> Rename sections called <code>&lt;old&gt;</code> to <code>&lt;new&gt;</code> in the output, and apply any specified <code>&lt;flag&gt;</code> values. See <i>&#8211;set-section-flags</i> for a list of supported flags. Can be specified multiple times to rename multiple sections.</dd>
+<dd> Rename sections called <code>&lt;old&gt;</code> to <code>&lt;new&gt;</code> in the output, and apply any specified <code>&lt;flag&gt;</code> values. See <i>--set-section-flags</i> for a list of supported flags. Can be specified multiple times to rename multiple sections.</dd>
 <dt><code>--set-start-addr &lt;addr&gt;</code></dt>
-<dd> Set the start address of the output to <code>&lt;addr&gt;</code>. Overrides any previously specified <i>&#8211;change-start</i> or <i>&#8211;adjust-start</i> options.</dd>
+<dd> Set the start address of the output to <code>&lt;addr&gt;</code>. Overrides any previously specified <i>--change-start</i> or <i>--adjust-start</i> options.</dd>
 <dt><code>--split-dwo &lt;dwo-file&gt;</code></dt>
-<dd> Equivalent to running <code>llvm-objcopy</code> with <i>&#8211;extract-dwo</i> and <code>&lt;dwo-file&gt;</code> as the output file and no other options, and then with <i>&#8211;strip-dwo</i> on the input file.</dd>
+<dd> Equivalent to running <code>llvm-objcopy</code> with <i>--extract-dwo</i> and <code>&lt;dwo-file&gt;</code> as the output file and no other options, and then with <i>--strip-dwo</i> on the input file.</dd>
 <dt><code>--strip-dwo</code></dt>
 <dd> Remove all DWARF .dwo sections from the output.</dd>
 <dt><code>--strip-non-alloc</code></dt>
@@ -292,7 +292,7 @@ description: "llvm-objcopy – object copying and editing tool"
 <dt><code>--strip-sections</code></dt>
 <dd> Remove from the output all section headers and all section data not within segments. Note that many tools will not be able to use an object without section headers.</dd>
 <dt><code>--target &lt;format&gt;, -F</code></dt>
-<dd> Equivalent to <i>&#8211;input-target</i> and <i>&#8211;output-target</i> for the specified format. See <i>SUPPORTED FORMATS</i> for a list of valid <code>&lt;format&gt;</code> values.</dd>
+<dd> Equivalent to <i>--input-target</i> and <i>--output-target</i> for the specified format. See <i>SUPPORTED FORMATS</i> for a list of valid <code>&lt;format&gt;</code> values.</dd>
 <dt><code>--weaken-symbol &lt;symbol&gt;, -W</code></dt>
 <dd> Mark any global symbol named <code>&lt;symbol&gt;</code> as a weak symbol in the output. Can be specified multiple times to mark multiple symbols as weak.</dd>
 <dt><code>--weaken-symbols &lt;filename&gt;</code></dt>
@@ -308,7 +308,7 @@ description: "llvm-objcopy – object copying and editing tool"
 <dt><code>--subsystem &lt;name&gt;[:&lt;version&gt;]</code></dt>
 <dd> Set the PE subsystem, and optionally subsystem version.</dd></dl>
 <h2>SUPPORTED FORMATS</h2>
-<p> The following values are currently supported by <code>llvm-objcopy</code> for the <i>&#8211;input-target</i>, <i>&#8211;output-target</i>, and <i>&#8211;target</i> options. For GNU <code>objcopy</code> compatibility, the values are all bfdnames.</p>
+<p> The following values are currently supported by <code>llvm-objcopy</code> for the <i>--input-target</i>, <i>--output-target</i>, and <i>--target</i> options. For GNU <code>objcopy</code> compatibility, the values are all bfdnames.</p>
 <dl>
 <dt>&bull;</dt>
 <dd> <i>binary</i></dd>
@@ -360,13 +360,13 @@ description: "llvm-objcopy – object copying and editing tool"
 <dd> <i>elf32-sparcel</i> </dd>
 <p> Additionally, all targets except <i>binary</i> and <i>ihex</i> can have <i>-freebsd</i> as a suffix.</dl>
 <h2>BINARY INPUT AND OUTPUT</h2>
-<p> If <i>binary</i> is used as the value for <i>&#8211;input-target</i>, the input file will be embedded as a data section in an ELF relocatable object, with symbols <code>_binary_&lt;file_name&gt;_start</code>, <code>_binary_&lt;file_name&gt;_end</code>, and <code>_binary_&lt;file_name&gt;_size</code> representing the start, end and size of the data, where <code>&lt;file_name&gt;</code> is the path of the input file as specified on the command line with non-alphanumeric characters converted to <code>_</code>. </p>
-<p> If <i>binary</i> is used as the value for <i>&#8211;output-target</i>, the output file will be a raw binary file, containing the memory image of the input file. Symbols and relocation information will be discarded. The image will start at the address of the first loadable section in the output.</p>
+<p> If <i>binary</i> is used as the value for <i>--input-target</i>, the input file will be embedded as a data section in an ELF relocatable object, with symbols <code>_binary_&lt;file_name&gt;_start</code>, <code>_binary_&lt;file_name&gt;_end</code>, and <code>_binary_&lt;file_name&gt;_size</code> representing the start, end and size of the data, where <code>&lt;file_name&gt;</code> is the path of the input file as specified on the command line with non-alphanumeric characters converted to <code>_</code>. </p>
+<p> If <i>binary</i> is used as the value for <i>--output-target</i>, the output file will be a raw binary file, containing the memory image of the input file. Symbols and relocation information will be discarded. The image will start at the address of the first loadable section in the output.</p>
 <h2>EXIT STATUS</h2>
 <p> <code>llvm-objcopy</code> exits with a non-zero exit code if there is an error. Otherwise, it exits with code 0.</p>
 <h2>BUGS</h2>
 <p> To report bugs, please visit &lt;<i><a rel="nofollow" href="https://github.com/llvm/llvm-project/labels/tools:llvm-objcopy/strip/">https://github.com/llvm/llvm-project/labels/tools:llvm-objcopy/strip/</a></i>&gt;. </p>
-<p> There is a known issue with <i>&#8211;input-target</i> and <i>&#8211;target</i> causing only <code>binary</code> and <code>ihex</code> formats to have any effect. Other values will be ignored and <code>llvm-objcopy</code> will attempt to guess the input format.</p>
+<p> There is a known issue with <i>--input-target</i> and <i>--target</i> causing only <code>binary</code> and <code>ihex</code> formats to have any effect. Other values will be ignored and <code>llvm-objcopy</code> will attempt to guess the input format.</p>
 <h2>SEE ALSO</h2>
 <p> <code>llvm-strip(1)</code></p>
 <h2>AUTHOR</h2>

@@ -19,7 +19,7 @@ description: "pto_mask – Apply a mask"
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-o</code> | &#8211;output=file.pto</dt>
+<dt><code>-o</code> | --output=file.pto</dt>
 <dd> Output Hugin PTO file. Default: &lt;filename&gt;_mask.pto</dd>
 <dt><code>--mask=filename [at] imgNr</code></dt>
 <dd> Read the mask from the file and assign to given image</dd>
@@ -32,7 +32,7 @@ description: "pto_mask – Apply a mask"
    * SCALE: Scaling width and height individually
    * PROP_SCALE: Proportional scale
 </pre>
-<dt><code>-h</code> | &#8211;help</dt>
+<dt><code>-h</code> | --help</dt>
 <dd> Shows this help</dd></dl>
 <h2>AUTHORS</h2>
 <p> Thomas Modes </p>

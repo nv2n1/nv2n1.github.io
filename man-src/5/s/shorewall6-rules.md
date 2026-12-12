@@ -109,7 +109,7 @@ description: "rules – Shorewall6 rules file"
 </dl>
 <p> <code>IP6TABLES</code>({<i>ip6tables-target</i> [<i>option</i> &#8230;])</p>
 <dl>
-<dd>This action allows you to specify an ip6tables target with options (e.g., &#8216;IPTABLES(MARK &#8211;set-xmark 0x01/0xff)&#8217;. If the <i>ip6tables-target</i> is not one recognized by Shorewall, the following error message will be issued:</dd>
+<dd>This action allows you to specify an ip6tables target with options (e.g., &#8216;IPTABLES(MARK --set-xmark 0x01/0xff)&#8217;. If the <i>ip6tables-target</i> is not one recognized by Shorewall, the following error message will be issued:</dd>
 <dl>
 <dd>
 <pre> ERROR: Unknown target (<i>ip6tables-target</i>)</pre>

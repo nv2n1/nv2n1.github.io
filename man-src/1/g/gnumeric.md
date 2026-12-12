@@ -70,9 +70,9 @@ description: "gnumeric – a GNOME spreadsheet application."
 <dt><code>--class=</code><i>CLASS</i></dt>
 <dd> Program class as used by the window manager.</dd>
 <dt><code>--gxid_host=</code><i>HOST</i></dt>
-<dd> The host on which to contact the gxid daemon. This overrides the GXID_HOST environment variable. This option is only available if GTK+ has been configured with &#8211;gdk-target=x11.</dd>
+<dd> The host on which to contact the gxid daemon. This overrides the GXID_HOST environment variable. This option is only available if GTK+ has been configured with --gdk-target=x11.</dd>
 <dt><code>--gxid_port=</code><i>PORT</i></dt>
-<dd> The port for the connection to gxid. This overrides the GXID_PORT environment variable. This option is only available if GTK+ has been configured with &#8211;gdk-target=x11.</dd>
+<dd> The port for the connection to gxid. This overrides the GXID_PORT environment variable. This option is only available if GTK+ has been configured with --gdk-target=x11.</dd>
 <dt><code>--gtk-debug=</code><i>FLAGS</i></dt>
 <dd> Gtk+ debugging flags to set.</dd>
 <dt><code>--gtk-no-debug=</code><i>FLAGS</i></dt>

@@ -1734,13 +1734,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> Set constant quality setting for VBR. This option is valid only using the <code>ffmpeg</code> command-line tool. For library interface users, use <code>global_quality</code>.</dd>
 <dt><code>compression_level (</code><i>-q</i><code>)</code></dt>
 <dd> Set algorithm quality. Valid arguments are integers in the 0-9 range, with 0 meaning highest quality but slowest, and 9 meaning fastest while producing the worst quality.</dd>
-<dt><code>cutoff (</code><i>&#8211;lowpass</i><code>)</code></dt>
+<dt><code>cutoff (</code><i>--lowpass</i><code>)</code></dt>
 <dd> Set lowpass cutoff frequency. If unspecified, the encoder dynamically adjusts the cutoff.</dd>
 <dt><code>reservoir</code></dt>
 <dd> Enable use of bit reservoir when set to 1. Default value is 1. LAME has this enabled by default, but can be overridden by use <code>--nores</code> option.</dd>
 <dt><code>joint_stereo (</code><i>-m j</i><code>)</code></dt>
 <dd> Enable the encoder to use (on a frame by frame basis) either L/R stereo or mid/side stereo. Default value is 1.</dd>
-<dt><code>abr (</code><i>&#8211;abr</i><code>)</code></dt>
+<dt><code>abr (</code><i>--abr</i><code>)</code></dt>
 <dd> Enable the encoder to use ABR when set to 1. The <code>lame</code> <code>--abr</code> sets the target bitrate, while this options only tells FFmpeg to use ABR still relies on <code>b</code> to set bitrate.</dd></dl>
 <h3>libopencore-amrnb</h3>
 <p> OpenCORE Adaptive Multi-Rate Narrowband encoder. </p>
@@ -1837,7 +1837,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dd> Set bitrate expressed in bits/s for CBR. <code>twolame</code> <code>b</code> option is expressed in kilobits/s. Default value is 128k.</dd>
 <dt><code>q (</code><i>-V</i><code>)</code></dt>
 <dd> Set quality for experimental VBR support. Maximum value range is from -50 to 50, useful range is from -10 to 10. The higher the value, the better the quality. This option is valid only using the <code>ffmpeg</code> command-line tool. For library interface users, use <code>global_quality</code>.</dd>
-<dt><code>mode (</code><i>&#8211;mode</i><code>)</code></dt>
+<dt><code>mode (</code><i>--mode</i><code>)</code></dt>
 <dd> Set the mode of the resulting audio. Possible values:</dd>
 <dl>
 <dl>
@@ -1854,15 +1854,15 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 </dl>
 <dl>
 </dl>
-<dt><code>psymodel (</code><i>&#8211;psyc-mode</i><code>)</code></dt>
+<dt><code>psymodel (</code><i>--psyc-mode</i><code>)</code></dt>
 <dd> Set psychoacoustic model to use in encoding. The argument must be an integer between -1 and 4, inclusive. The higher the value, the better the quality. The default value is 3.</dd>
-<dt><code>energy_levels (</code><i>&#8211;energy</i><code>)</code></dt>
+<dt><code>energy_levels (</code><i>--energy</i><code>)</code></dt>
 <dd> Enable energy levels extensions when set to 1. The default value is 0 (disabled).</dd>
-<dt><code>error_protection (</code><i>&#8211;protect</i><code>)</code></dt>
+<dt><code>error_protection (</code><i>--protect</i><code>)</code></dt>
 <dd> Enable CRC error protection when set to 1. The default value is 0 (disabled).</dd>
-<dt><code>copyright (</code><i>&#8211;copyright</i><code>)</code></dt>
+<dt><code>copyright (</code><i>--copyright</i><code>)</code></dt>
 <dd> Set MPEG audio copyright flag when set to 1. The default value is 0 (disabled).</dd>
-<dt><code>original (</code><i>&#8211;original</i><code>)</code></dt>
+<dt><code>original (</code><i>--original</i><code>)</code></dt>
 <dd> Set MPEG audio original flag when set to 1. The default value is 0 (disabled).</dd></dl>
 <h3>libvo-amrwbenc</h3>
 <p> VisualOn Adaptive Multi-Rate Wideband encoder. </p>
@@ -1901,13 +1901,13 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <dt><code>q (</code><i>-q</i><code>)</code></dt>
 <dd> Set constant quality setting for VBR. The value should be a float number in the range of -1.0 to 10.0. The higher the value, the better the quality. The default value is <code>3.0</code>. </dd>
 <p> This option is valid only using the <code>ffmpeg</code> command-line tool. For library interface users, use <code>global_quality</code>.</p>
-<dt><code>cutoff (</code><i>&#8211;advanced-encode-option lowpass_frequency=N</i><code>)</code></dt>
+<dt><code>cutoff (</code><i>--advanced-encode-option lowpass_frequency=N</i><code>)</code></dt>
 <dd> Set cutoff bandwidth in Hz, a value of 0 disables cutoff. <code>oggenc</code>&#8216;s related option is expressed in kHz. The default value is <code>0</code> (cutoff disabled).</dd>
 <dt><code>minrate (</code><i>-m</i><code>)</code></dt>
 <dd> Set minimum bitrate expressed in bits/s. <code>oggenc</code> <code>-m</code> is expressed in kilobits/s.</dd>
 <dt><code>maxrate (</code><i>-M</i><code>)</code></dt>
 <dd> Set maximum bitrate expressed in bits/s. <code>oggenc</code> <code>-M</code> is expressed in kilobits/s. This only has effect on ABR mode.</dd>
-<dt><code>iblock (</code><i>&#8211;advanced-encode-option impulse_noisetune=N</i><code>)</code></dt>
+<dt><code>iblock (</code><i>--advanced-encode-option impulse_noisetune=N</i><code>)</code></dt>
 <dd> Set noise floor bias for impulse blocks. The value is a float number from -15.0 to 0.0. A negative bias instructs the encoder to pay special attention to the crispness of transients in the encoded audio. The tradeoff for better transient response is a higher bitrate.</dd></dl>
 <h3>mjpeg</h3>
 <p> Motion JPEG encoder. </p>
@@ -1932,7 +1932,7 @@ description: "ffmpeg-codecs – FFmpeg codecs"
 <p> Shared options </p>
 <p> The following shared options are effective for this encoder. Only special notes about this particular encoder will be documented here. For the general meaning of the options, see <code>the Codec Options chapter</code>.</p>
 <dl>
-<dt><code>frame_size (</code><i>&#8211;blocksize</i><code>)</code></dt>
+<dt><code>frame_size (</code><i>--blocksize</i><code>)</code></dt>
 <dd> For this encoder, the range for this option is between 128 and 131072. Default is automatically decided based on sample rate and number of channel. </dd>
 <p> For the complete formula of calculating default, see <i>libavcodec/wavpackenc.c</i>.</p>
 <dt><code>compression_level (</code><i>-f</i><code>,</code> <i>-h</i><code>,</code> <i>-hh</i><code>, and</code> <i>-x</i><code>)</code></dt>

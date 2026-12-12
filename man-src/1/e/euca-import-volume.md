@@ -10,10 +10,10 @@ description: "euca-import-volume – Import a file to a volume in the cloud"
 
 <p> euca-import-volume &#8211; Import a file to a volume in the cloud</p>
 <h2>SYNOPSIS</h2>
-<p> euca-import-volume <code>-f</code> FORMAT <code>-z</code> ZONE [-s GiB] [&#8211;image-size BYTES]</p>
+<p> euca-import-volume <code>-f</code> FORMAT <code>-z</code> ZONE [-s GiB] [--image-size BYTES]</p>
 <dl>
-<dt>(<code>-b</code> BUCKET | <code>--manifest-url</code> URL) [&#8211;prefix PREFIX]</dt>
-<dd> [-x DAYS] [&#8211;no-upload] [-d DESCRIPTION] [&#8211;show-empty-fields] [&#8211;s3-url URL] [-o KEY_ID] [-w KEY] [&#8211;progress | <code>--no-progress]</code> [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] FILE</dd></dl>
+<dt>(<code>-b</code> BUCKET | <code>--manifest-url</code> URL) [--prefix PREFIX]</dt>
+<dd> [-x DAYS] [--no-upload] [-d DESCRIPTION] [--show-empty-fields] [--s3-url URL] [-o KEY_ID] [-w KEY] [--progress | <code>--no-progress]</code> [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] FILE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Import a file to a volume in the cloud</p>
 <h3>positional arguments:</h3>

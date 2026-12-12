@@ -29,66 +29,66 @@ git add[--verbose | -v][--dry - run | -n][--force | -f][--interactive | -i][--pa
 <dl>
 <dd> Files to add content from. Fileglobs (e.g. <code>*.c</code>) can be given to add all matching files. Also a leading directory name (e.g. <code>dir</code> to add <code>dir/file1</code> and <code>dir/file2</code>) can be given to update the index to match the current state of the directory as a whole (e.g. specifying <code>dir</code> will record not just a file <code>dir/file1</code> modified in the working tree, a file <code>dir/file2</code> added to the working tree, but also a file <code>dir/file3</code> removed from the working tree). Note that older versions of Git used to ignore removed files; use <code>--no-all</code> option if you want to add modified or new files but ignore removed ones. </dd>
 <p> For more details about the &lt;pathspec&gt; syntax, see the <i>pathspec</i> entry in <code><a href="/docs/linux/man/7-gitglossary/">gitglossary</a></code>(7).</dl>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
 <dd> Don&#8217;t actually add the file(s), just show if they exist and/or will be ignored.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be verbose.</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> Allow adding otherwise ignored files.</dd></dl>
-<p> &#8211;sparse</p>
+<p> --sparse</p>
 <dl>
 <dd> Allow updating index entries outside of the sparse-checkout cone. Normally, <code>git add</code> refuses to update index entries whose paths do not fit within the sparse-checkout cone, since those files might be removed from the working tree without warning. See <code><a href="/docs/linux/man/1-git-sparse-checkout/">git-sparse-checkout</a></code>(1) for more details.</dd></dl>
-<p> -i, &#8211;interactive</p>
+<p> -i, --interactive</p>
 <dl>
 <dd> Add modified contents in the working tree interactively to the index. Optional path arguments may be supplied to limit operation to a subset of the working tree. See &#8220;Interactive mode&#8221; for details.</dd></dl>
-<p> -p, &#8211;patch</p>
+<p> -p, --patch</p>
 <dl>
 <dd> Interactively choose hunks of patch between the index and the work tree and add them to the index. This gives the user a chance to review the difference before adding modified contents to the index. </dd>
 <p> This effectively runs <code>add --interactive</code>, but bypasses the initial command menu and directly jumps to the <code>patch</code> subcommand. See &#8220;Interactive mode&#8221; for details.</dl>
-<p> -e, &#8211;edit</p>
+<p> -e, --edit</p>
 <dl>
 <dd> Open the diff vs. the index in an editor and let the user edit it. After the editor was closed, adjust the hunk headers and apply the patch to the index. </dd>
 <p> The intent of this option is to pick and choose lines of the patch to apply, or even to modify the contents of lines to be staged. This can be quicker and more flexible than using the interactive hunk selector. However, it is easy to confuse oneself and create a patch that does not apply to the index. See EDITING PATCHES below.</dl>
-<p> -u, &#8211;update</p>
+<p> -u, --update</p>
 <dl>
 <dd> Update the index just where it already has an entry matching &lt;pathspec&gt;. This removes as well as modifies index entries to match the working tree, but adds no new files. </dd>
 <p> If no &lt;pathspec&gt; is given when <code>-u</code> option is used, all tracked files in the entire working tree are updated (old versions of Git used to limit the update to the current directory and its subdirectories).</dl>
-<p> -A, &#8211;all, &#8211;no-ignore-removal</p>
+<p> -A, --all, --no-ignore-removal</p>
 <dl>
 <dd> Update the index not only where the working tree has a file matching &lt;pathspec&gt; but also where the index already has an entry. This adds, modifies, and removes index entries to match the working tree. </dd>
 <p> If no &lt;pathspec&gt; is given when <code>-A</code> option is used, all files in the entire working tree are updated (old versions of Git used to limit the update to the current directory and its subdirectories).</dl>
-<p> &#8211;no-all, &#8211;ignore-removal</p>
+<p> --no-all, --ignore-removal</p>
 <dl>
 <dd> Update the index by adding new files that are unknown to the index and files modified in the working tree, but ignore files that have been removed from the working tree. This option is a no-op when no &lt;pathspec&gt; is used. </dd>
-<p> This option is primarily to help users who are used to older versions of Git, whose &quot;git add &lt;pathspec&gt;&#8230;&quot; was a synonym for &quot;git add &#8211;no-all &lt;pathspec&gt;&#8230;&quot;, i.e. ignored removed files.</dl>
-<p> -N, &#8211;intent-to-add</p>
+<p> This option is primarily to help users who are used to older versions of Git, whose &quot;git add &lt;pathspec&gt;&#8230;&quot; was a synonym for &quot;git add --no-all &lt;pathspec&gt;&#8230;&quot;, i.e. ignored removed files.</dl>
+<p> -N, --intent-to-add</p>
 <dl>
 <dd> Record only the fact that the path will be added later. An entry for the path is placed in the index with no content. This is useful for, among other things, showing the unstaged content of such files with <code>git diff</code> and committing them with <code>git commit -a</code>.</dd></dl>
-<p> &#8211;refresh</p>
+<p> --refresh</p>
 <dl>
 <dd> Don&#8217;t add the file(s), but only refresh their stat() information in the index.</dd></dl>
-<p> &#8211;ignore-errors</p>
+<p> --ignore-errors</p>
 <dl>
 <dd> If some files could not be added because of errors indexing them, do not abort the operation, but continue adding the others. The command shall still exit with non-zero status. The configuration variable <code>add.ignoreErrors</code> can be set to true to make this the default behaviour.</dd></dl>
-<p> &#8211;ignore-missing</p>
+<p> --ignore-missing</p>
 <dl>
-<dd> This option can only be used together with &#8211;dry-run. By using this option the user can check if any of the given files would be ignored, no matter if they are already present in the work tree or not.</dd></dl>
-<p> &#8211;no-warn-embedded-repo</p>
+<dd> This option can only be used together with --dry-run. By using this option the user can check if any of the given files would be ignored, no matter if they are already present in the work tree or not.</dd></dl>
+<p> --no-warn-embedded-repo</p>
 <dl>
 <dd> By default, <code>git add</code> will warn when adding an embedded repository to the index without using <code>git submodule add</code> to create an entry in <code>.gitmodules</code>. This option will suppress the warning (e.g., if you are manually performing operations on submodules).</dd></dl>
-<p> &#8211;renormalize</p>
+<p> --renormalize</p>
 <dl>
 <dd> Apply the &quot;clean&quot; process freshly to all tracked files to forcibly add them again to the index. This is useful after changing <code>core.autocrlf</code> configuration or the <code>text</code> attribute in order to correct files added with wrong CRLF/LF line endings. This option implies <code>-u</code>.</dd></dl>
-<p> &#8211;chmod=(+|-)x</p>
+<p> --chmod=(+|-)x</p>
 <dl>
 <dd> Override the executable bit of the added files. The executable bit is only changed in the index, the files on disk are left unchanged.</dd></dl>
-<p> &#8211;pathspec-from-file=&lt;file&gt;</p>
+<p> --pathspec-from-file=&lt;file&gt;</p>
 <dl>
 <dd> Pathspec is passed in <code>&lt;file&gt;</code> instead of commandline args. If <code>&lt;file&gt;</code> is exactly <code>--</code> then standard input is used. Pathspec elements are separated by LF or CR/LF. Pathspec elements can be quoted as explained for the configuration variable <code>core.quotePath</code> (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). See also <code>--pathspec-file-nul</code> and global <code>--literal-pathspecs</code>.</dd></dl>
-<p> &#8211;pathspec-file-nul</p>
+<p> --pathspec-file-nul</p>
 <dl>
 <dd> Only meaningful with <code>--pathspec-from-file</code>. Pathspec elements are separated with NUL character and all other characters are taken literally (including newlines and quotes).</dd></dl>
 <p> &#8212;</p>

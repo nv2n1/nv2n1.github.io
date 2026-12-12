@@ -11,37 +11,37 @@ description: "gphoto2 – command-line gphoto2 client"
 <p> gphoto2 &#8211; command-line gphoto2 client </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>gphoto2</code> [&#8211;debug] [&#8211;debug-logfile&nbsp;<i>FILENAME</i>] [[-q] | [&#8211;quiet]] [[-v] | [&#8211;verbose]] [[-h] | [&#8211;help]]</dt>
-<dd> [&#8211;hook-script&nbsp;<i>FILENAME</i>]</dd>
-<dd> [&#8211;list-cameras] [&#8211;list-ports] [&#8211;stdout] [&#8211;stdout-size]</dd>
-<dd> [&#8211;auto-detect] [&#8211;port&nbsp;<i>PATH</i>] [&#8211;speed&nbsp;<i>SPEED</i>] [&#8211;camera&nbsp;<i>MODEL</i>]</dd>
-<dd> [&#8211;filename&nbsp;<i>FILENAME</i>]</dd>
-<dd> [&#8211;usbid&nbsp;<i>USBIDS</i>]</dd>
-<dd> [[-a] | [&#8211;abilities]]</dd>
-<dd> [[&#8211;folder&nbsp;<i>FOLDER</i>] | [-f&nbsp;<i>FOLDER</i>]] [[[-R] | [&#8211;recurse]] | [&#8211;no-recurse]]</dd>
-<dd> [[-l] | [&#8211;list-folders]]</dd>
-<dd> [[-L] | [&#8211;list-files]] [[-m&nbsp;<i>NAME</i>] | [&#8211;mkdir&nbsp;<i>NAME</i>]]</dd>
-<dd> [[-r&nbsp;<i>NAME</i>] | [&#8211;rmdir&nbsp;<i>NAME</i>]] [[-n] | [&#8211;num-files]]</dd>
-<dd> [[-p&nbsp;<i>RANGE</i>] | [&#8211;get-file&nbsp;<i>RANGE</i>]] [[-P] | [&#8211;get-all-files]]</dd>
-<dd> [[-t&nbsp;<i>RANGE</i>] | [&#8211;get-thumbnail&nbsp;<i>RANGE</i>]]</dd>
-<dd> [[-T] | [&#8211;get-all-thumbnails]]</dd>
-<dd> [&#8211;get-raw-data&nbsp;<i>RANGE</i>] [&#8211;get-all-raw-data]</dd>
-<dd> [&#8211;get-audio-data&nbsp;<i>RANGE</i>] [&#8211;get-all-audio-data]</dd>
-<dd> [&#8211;force-overwrite]</dd>
-<dd> [&#8211;new]</dd>
-<dd> [[-d&nbsp;<i>RANGE</i>] | [&#8211;delete-file&nbsp;<i>RANGE</i>]] [[-D] | [&#8211;delete-all-files]]</dd>
-<dd> [[-u&nbsp;<i>FILENAME</i>] | [&#8211;upload-file&nbsp;<i>FILENAME</i>]] [&#8211;config]</dd>
-<dd> [&#8211;list-config]</dd>
-<dd> [&#8211;get-config&nbsp;<i>CONFIGENTRY</i>] [&#8211;set-config&nbsp;<i>CONFIGENTRY=CONFIGVALUE</i>] [&#8211;set-config-index&nbsp;<i>CONFIGENTRY=CONFIGINDEX</i>] [&#8211;set-config-value&nbsp;<i>CONFIGENTRY=CONFIGVALUE</i>]</dd>
-<dd> [&#8211;capture-preview]</dd>
-<dd> [[-F&nbsp;<i>COUNT</i>] | [&#8211;frames&nbsp;<i>COUNT</i>]] [[-I&nbsp;<i>SECONDS</i>] | [&#8211;interval&nbsp;<i>SECONDS</i>]]</dd>
-<dd> [&#8211;reset-interval]</dd>
-<dd> [&#8211;capture-image] [&#8211;capture-movie] [&#8211;capture-sound]</dd>
-<dd> [&#8211;capture-tethered&nbsp;<i>SECONDS or COUNT</i>]</dd>
-<dd> [&#8211;wait-event&nbsp;<i>SECONDS or COUNT</i>] [&#8211;wait-event-and-download&nbsp;<i>SECONDS or COUNT</i>]</dd>
-<dd> [&#8211;show-info&nbsp;<i>RANGE</i>]</dd>
-<dd> [&#8211;show-exif&nbsp;<i>RANGE</i>]</dd>
-<dd> [&#8211;storage-info] [&#8211;summary] [&#8211;manual] [&#8211;about] [&#8211;shell]</dd></dl>
+<dt> <code>gphoto2</code> [--debug] [--debug-logfile&nbsp;<i>FILENAME</i>] [[-q] | [--quiet]] [[-v] | [--verbose]] [[-h] | [--help]]</dt>
+<dd> [--hook-script&nbsp;<i>FILENAME</i>]</dd>
+<dd> [--list-cameras] [--list-ports] [--stdout] [--stdout-size]</dd>
+<dd> [--auto-detect] [--port&nbsp;<i>PATH</i>] [--speed&nbsp;<i>SPEED</i>] [--camera&nbsp;<i>MODEL</i>]</dd>
+<dd> [--filename&nbsp;<i>FILENAME</i>]</dd>
+<dd> [--usbid&nbsp;<i>USBIDS</i>]</dd>
+<dd> [[-a] | [--abilities]]</dd>
+<dd> [[--folder&nbsp;<i>FOLDER</i>] | [-f&nbsp;<i>FOLDER</i>]] [[[-R] | [--recurse]] | [--no-recurse]]</dd>
+<dd> [[-l] | [--list-folders]]</dd>
+<dd> [[-L] | [--list-files]] [[-m&nbsp;<i>NAME</i>] | [--mkdir&nbsp;<i>NAME</i>]]</dd>
+<dd> [[-r&nbsp;<i>NAME</i>] | [--rmdir&nbsp;<i>NAME</i>]] [[-n] | [--num-files]]</dd>
+<dd> [[-p&nbsp;<i>RANGE</i>] | [--get-file&nbsp;<i>RANGE</i>]] [[-P] | [--get-all-files]]</dd>
+<dd> [[-t&nbsp;<i>RANGE</i>] | [--get-thumbnail&nbsp;<i>RANGE</i>]]</dd>
+<dd> [[-T] | [--get-all-thumbnails]]</dd>
+<dd> [--get-raw-data&nbsp;<i>RANGE</i>] [--get-all-raw-data]</dd>
+<dd> [--get-audio-data&nbsp;<i>RANGE</i>] [--get-all-audio-data]</dd>
+<dd> [--force-overwrite]</dd>
+<dd> [--new]</dd>
+<dd> [[-d&nbsp;<i>RANGE</i>] | [--delete-file&nbsp;<i>RANGE</i>]] [[-D] | [--delete-all-files]]</dd>
+<dd> [[-u&nbsp;<i>FILENAME</i>] | [--upload-file&nbsp;<i>FILENAME</i>]] [--config]</dd>
+<dd> [--list-config]</dd>
+<dd> [--get-config&nbsp;<i>CONFIGENTRY</i>] [--set-config&nbsp;<i>CONFIGENTRY=CONFIGVALUE</i>] [--set-config-index&nbsp;<i>CONFIGENTRY=CONFIGINDEX</i>] [--set-config-value&nbsp;<i>CONFIGENTRY=CONFIGVALUE</i>]</dd>
+<dd> [--capture-preview]</dd>
+<dd> [[-F&nbsp;<i>COUNT</i>] | [--frames&nbsp;<i>COUNT</i>]] [[-I&nbsp;<i>SECONDS</i>] | [--interval&nbsp;<i>SECONDS</i>]]</dd>
+<dd> [--reset-interval]</dd>
+<dd> [--capture-image] [--capture-movie] [--capture-sound]</dd>
+<dd> [--capture-tethered&nbsp;<i>SECONDS or COUNT</i>]</dd>
+<dd> [--wait-event&nbsp;<i>SECONDS or COUNT</i>] [--wait-event-and-download&nbsp;<i>SECONDS or COUNT</i>]</dd>
+<dd> [--show-info&nbsp;<i>RANGE</i>]</dd>
+<dd> [--show-exif&nbsp;<i>RANGE</i>]</dd>
+<dd> [--storage-info] [--summary] [--manual] [--about] [--shell]</dd></dl>
 <h2>DESCRIPTION</h2>
 <dd><a href="/docs/linux/man/3-libgphoto2/">libgphoto2</a>(3) is a cross-platform digital camera library, and <a href="/docs/linux/man/1-gphoto2/">gphoto2</a>(1) is a command-line client for it. </dd>
 <p> Where an option takes a <i>RANGE</i> of files, thumbnails, or other data, they are numbered beginning at 1. A range is a comma-separated list of numbers or spans (lq<i>first</i>&#8211;<i>last</i>rq). Ranges are XOR (exclusive or), so that lq1-5,3,7rq is equivalent to lq1,2,4,5,7rq. </p>
@@ -217,7 +217,7 @@ description: "gphoto2 – command-line gphoto2 client"
 <p> <code>--wait-event </code><i>SECONDS or COUNT</i>, <code>--wait-event-and-download </code><i>SECONDS or COUNT</i></p>
 <dl>
 <dd> Lets gphoto2 wait for notifications from the camera for various things. This is useful for seeing what the camera does and waiting for objects to be added. The objects are kept on camera in the lq&#8211;wait-eventrq version, with lq&#8211;wait-event-and-downloadrq they are downloaded. </dd>
-<p> &#8211;wait-event-and-download is equivalent to &#8211;capture-tethered. </p>
+<p> --wait-event-and-download is equivalent to --capture-tethered. </p>
 <p> The time to wait can be either specified as full seconds with a &quot;s&quot; suffix, or as a number of events (just a number). If nothing happens, a timeout is generated after 1 second, so a lqwait-event=5rq will take at most 5 seconds. A lq&#8211;wait-event=5srq will take exactly 5 second. </p>
 <p> If no argument is given, the wait time is 1 million events (basically forever). </p>
 <p> In the download variant this can be used together with the <code>--hook-script</code> to immediately postprocess or display the images this can help a studio workflow. </p>

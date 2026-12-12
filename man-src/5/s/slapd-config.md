@@ -179,7 +179,7 @@ description: "slapd-config – configuration backend to slapd"
 <dt><code>olcReferral: &lt;url&gt;</code></dt>
 <dd>Specify the referral to pass back when <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8) cannot find a local database to handle a request. If multiple values are specified, each url is provided.</dd>
 <dt><code>olcReverseLookup: TRUE | FALSE</code></dt>
-<dd>Enable/disable client name unverified reverse lookup (default is <code>FALSE</code> if compiled with &#8211;enable-rlookups).</dd>
+<dd>Enable/disable client name unverified reverse lookup (default is <code>FALSE</code> if compiled with --enable-rlookups).</dd>
 <dt><code>olcRootDSE: &lt;file&gt;</code></dt>
 <dd>Specify the name of an <a href="/docs/linux/man/5-ldif/">LDIF</a>(5) file containing user defined attributes for the root DSE. These attributes are returned in addition to the attributes normally produced by slapd. </dd>
 <p> The root DSE is an entry with information about the server and its capabilities, in operational attributes. It has the empty DN, and can be read with e.g.:<br/>
@@ -226,7 +226,7 @@ description: "slapd-config – configuration backend to slapd"
 <p> To check what ciphers a given spec selects in OpenSSL, use: </p>
 <pre> openssl ciphers -v &lt;cipher-suite-spec&gt;</pre>
 <p>With GnuTLS the available specs can be found in the manual page of <code>gnutls-cli</code>(1) (see the description of the option <code>--priority</code>). </p>
-<p> In older versions of GnuTLS, where gnutls-cli does not support the option &#8211;priority, you can obtain the &#8212; more limited &#8212; list of ciphers by calling: </p>
+<p> In older versions of GnuTLS, where gnutls-cli does not support the option --priority, you can obtain the &#8212; more limited &#8212; list of ciphers by calling: </p>
 <pre> gnutls-cli -l</pre>
 <p>When using Mozilla NSS, the OpenSSL cipher suite specifications are used and translated into the format used internally by Mozilla NSS. There isn&#8217;t an easy way to list the cipher suites from the command line. The authoritative list is in the source code for Mozilla NSS in the file sslinfo.c in the structure </p>
 <pre> static const SSLCipherSuiteInfo suiteInfo[]</pre>
@@ -285,7 +285,7 @@ description: "slapd-config – configuration backend to slapd"
 <dt><code>olcTLSCRLFile: &lt;filename&gt;</code></dt>
 <dd>Specifies a file containing a Certificate Revocation List to be used for verifying that certificates have not been revoked. This parameter is only valid when using GnuTLS or Mozilla NSS.</dd></dl>
 <h2>Dynamic Module Options</h2>
-<p>If <code>slapd</code> is compiled with &#8211;enable-modules then the module-related entries will be available. These entries are named <code>cn=module{x},cn=config</code> and must have the olcModuleList objectClass. One entry should be created per <code>olcModulePath.</code> Normally the config engine generates the &quot;{x}&quot; index in the RDN automatically, so it can be omitted when initially loading these entries.</p>
+<p>If <code>slapd</code> is compiled with --enable-modules then the module-related entries will be available. These entries are named <code>cn=module{x},cn=config</code> and must have the olcModuleList objectClass. One entry should be created per <code>olcModulePath.</code> Normally the config engine generates the &quot;{x}&quot; index in the RDN automatically, so it can be omitted when initially loading these entries.</p>
 <dl>
 <dt><code>olcModuleLoad: &lt;filename&gt;</code></dt>
 <dd>Specify the name of a dynamically loadable module to load. The filename may be an absolute path name or a simple filename. Non-absolute names are searched for in the directories specified by the <code>olcModulePath</code> option.</dd>

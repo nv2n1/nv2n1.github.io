@@ -27,25 +27,25 @@ description: "unpack200 – Transforms a packed file produced by pack200(1) into
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-Hvalue &#8211;deflate-hint=<i>value</i></dt>
+<dt>-Hvalue --deflate-hint=<i>value</i></dt>
 <dd>
  Sets the deflation to be <code>true</code>, <code>false</code>, or <code>keep</code> on all entries within a JAR file. The default mode is <code>keep</code>. If the value is <code>true</code> or <code>false</code>, then the <code>--deflate=hint</code> option overrides the default behavior and sets the deflation mode on all entries within the output JAR file.</dd>
-<dt>-r &#8211;remove-pack-file</dt>
+<dt>-r --remove-pack-file</dt>
 <dd>
  Removes the input pack file.</dd>
-<dt>-v &#8211;verbose</dt>
+<dt>-v --verbose</dt>
 <dd>
  Displays minimal messages. Multiple specifications of this option displays more verbose messages.</dd>
-<dt>-q &#8211;quiet</dt>
+<dt>-q --quiet</dt>
 <dd>
  Specifies quiet operation with no messages.</dd>
-<dt>-lfilename &#8211;log-file=<i>filename</i></dt>
+<dt>-lfilename --log-file=<i>filename</i></dt>
 <dd>
  Specifies a log file where output messages are logged.</dd>
-<dt>-? -h &#8211;help</dt>
+<dt>-? -h --help</dt>
 <dd>
  Prints help information about the <code>unpack200</code> command.</dd>
-<dt>-V &#8211;version</dt>
+<dt>-V --version</dt>
 <dd>
  Prints version information about the <code>unpack200</code> command.</dd>
 <dt>-J<i>option</i></dt>

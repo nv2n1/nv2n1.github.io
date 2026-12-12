@@ -80,7 +80,7 @@ description: "hddtemp – Utility to monitor hard drive temperature"
 &nbsp;&#8211; whatever you can think of&#8230;</dt>
 </dl>
 <p> and looking for a field&#8217;s value that would increase or decrease depending on what effect you want to induce. Be careful, fields 4, 9, and 12 are often reported to match a temperature field but after some investigation they do not. But fields 194 (which is the standard field for temperature) and 231 are good candidates. </p>
-<p> Then, you can send me a report with outputs from `hddtemp &#8211;debug &#8230;&#8217;, `smartctl&#8217; or `hdparm -i &#8230;&#8217;, and/or add an entry in hddtemp.db yourself.</p>
+<p> Then, you can send me a report with outputs from `hddtemp --debug &#8230;&#8217;, `smartctl&#8217; or `hdparm -i &#8230;&#8217;, and/or add an entry in hddtemp.db yourself.</p>
 <h2>Bugs</h2>
 <p>If hddtemp crashes (yes, it might) for some unknown reasons, look for a file named hddtemp.backtrace.&lt;PID&gt;.XXXXXX (where XXXXXX is a random number generated at runtime) in /tmp. Then, you can then send me this file and the hddtemp binary. The backtrace functionality is currently supported on i386 architectures only. </p>
 <h2>See Also</h2>

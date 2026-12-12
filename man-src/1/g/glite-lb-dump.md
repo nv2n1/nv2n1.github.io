@@ -26,7 +26,7 @@ description: "glite-lb-dump – utility for dumping job events from L&B database
 <dd> Display help. </dd>
 <dt><code>-v</code><i></i>,<code>--version</code></dt>
 <dd> Display version. </dd>
-<dt><code>-d</code>, &#8211;debug</dt>
+<dt><code>-d</code>, --debug</dt>
 <dd> Print diagnostics on the <i>stderr</i>. </dd>
 </dl>
 <h2>FILES</h2>

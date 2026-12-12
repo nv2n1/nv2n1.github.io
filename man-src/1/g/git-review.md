@@ -41,7 +41,7 @@ description: "git-review – Submit changes to Gerrit for review"
 <p> <i>change-ps-range</i> can be specified as <i>changeNumber, </i><i>oldPatchSetNumber </i>[<i>-newPatchSetNumber</i> ] </p>
 <p> <i>oldPatchSetNumber</i> is mandatory, and if <i>newPatchSetNumber</i> is not specified, the latest patchset will be used. </p>
 <p> This makes it possible to easily compare what has changed from last time you reviewed the proposed change. </p>
-<p> If the master branch is different enough, the rebase can produce merge conflicts. If that happens rebasing will be aborted and diff displayed for not-rebased branches. You can also use <i>&#8211;no-rebase ( -R</i> to always skip rebasing.</p>
+<p> If the master branch is different enough, the rebase can produce merge conflicts. If that happens rebasing will be aborted and diff displayed for not-rebased branches. You can also use <i>--no-rebase ( -R</i> to always skip rebasing.</p>
 <dt><code>-f , --finish</code></dt>
 <dd> Close down the local branch and switch back to the target branch on successful submission.</dd>
 <dt><code>-n , --dry-run</code></dt>

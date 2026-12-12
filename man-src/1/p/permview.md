@@ -17,9 +17,9 @@ description: "permview – Viewer for declarative security permission sets insid
 <dl>
 <dt><i>-output filename</i></dt>
 <dd> Output all declarative security attributes related informations into the specified file.</dd>
-<dt><i>-xml | &#8211;xml | /XML</i></dt>
+<dt><i>-xml | --xml | /XML</i></dt>
 <dd> Output all declarative security attributes in an XML format.</dd>
-<dt><i>-decl | &#8211;decl | /DECL</i></dt>
+<dt><i>-decl | --decl | /DECL</i></dt>
 <dd> Show declarative security attributes on classes and methods. The default, without the <code>-decl</code> option, is to show only the assembly level permission sets.</dd>
 <dt><i>-? | /? | -h[elp] | /h[elp]</i></dt>
 <dd> Display help informations about the permview tool. </dd>

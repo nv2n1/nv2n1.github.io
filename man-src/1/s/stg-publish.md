@@ -19,40 +19,40 @@ stg publish[options][--][branch]
 <p> If no rebasing was detected, StGit checks for new patches that may have been created on top of the stack since the last publishing. If new patches are found and are not empty, they are checked into the public branch keeping the same commit information (e.g. log message, author, committer, date). </p>
 <p> If the above tests fail (e.g. patches modified or removed), StGit creates a new commit on the public branch having the same tree as the stack but the public head as its parent. The editor will be invoked if no &quot;&#8211;message&quot; option is given. </p>
 <p> It is recommended that stack modifications falling in different categories as described above are separated by a publish command in order to keep the public branch history cleaner (otherwise StGit would generate a big commit including several stack modifications). </p>
-<p> The <i>&#8211;unpublished</i> option can be used to check if there are applied patches that have not been published to the public branch. This is done by trying to revert the patches in the public tree (similar to the <i>push &#8211;merged</i> detection). The <i>&#8211;last</i> option tries to find the last published patch by checking the SHA1 of the patch tree agains the public tree. This may fail if the stack was rebased since the last publish command. </p>
+<p> The <i>--unpublished</i> option can be used to check if there are applied patches that have not been published to the public branch. This is done by trying to revert the patches in the public tree (similar to the <i>push --merged</i> detection). The <i>--last</i> option tries to find the last published patch by checking the SHA1 of the patch tree agains the public tree. This may fail if the stack was rebased since the last publish command. </p>
 <p> The public branch name can be set via the branch.&lt;branch&gt;.public configuration variable (defaulting to &quot;&lt;branch&gt;.public&quot;).</p>
 <h2>OPTIONS</h2>
-<p> -b BRANCH, &#8211;branch BRANCH</p>
+<p> -b BRANCH, --branch BRANCH</p>
 <dl>
 <dd> Use BRANCH instead of the default branch.</dd></dl>
-<p> -l, &#8211;last</p>
+<p> -l, --last</p>
 <dl>
 <dd> Show the last published patch.</dd></dl>
-<p> -u, &#8211;unpublished</p>
+<p> -u, --unpublished</p>
 <dl>
 <dd> Show applied patches that have not been published.</dd></dl>
-<p> &#8211;author &quot;NAME &lt;EMAIL&gt;&quot;</p>
+<p> --author &quot;NAME &lt;EMAIL&gt;&quot;</p>
 <dl>
 <dd> Set the author details.</dd></dl>
-<p> &#8211;authname NAME</p>
+<p> --authname NAME</p>
 <dl>
 <dd> Set the author name.</dd></dl>
-<p> &#8211;authemail EMAIL</p>
+<p> --authemail EMAIL</p>
 <dl>
 <dd> Set the author email.</dd></dl>
-<p> &#8211;authdate DATE</p>
+<p> --authdate DATE</p>
 <dl>
 <dd> Set the author date.</dd></dl>
-<p> -m MESSAGE, &#8211;message MESSAGE</p>
+<p> -m MESSAGE, --message MESSAGE</p>
 <dl>
 <dd> Use MESSAGE instead of invoking the editor.</dd></dl>
-<p> -f FILE, &#8211;file FILE</p>
+<p> -f FILE, --file FILE</p>
 <dl>
 <dd> Use the contents of FILE instead of invoking the editor. (If FILE is &quot;-&quot;, write to stdout.)</dd></dl>
-<p> &#8211;sign</p>
+<p> --sign</p>
 <dl>
 <dd> Add a &quot;Signed-off-by:&quot; to the end of the patch.</dd></dl>
-<p> &#8211;ack</p>
+<p> --ack</p>
 <dl>
 <dd> Add an &quot;Acked-by:&quot; line to the end of the patch.</dd></dl>
 <h2>STGIT</h2>

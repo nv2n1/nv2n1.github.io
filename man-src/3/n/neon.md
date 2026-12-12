@@ -14,7 +14,7 @@ description: "neon – HTTP and WebDAV client library"
 <p>Some conventions are used throughout the neon API, to provide a consistent and simple interface; these are documented below.</p>
 <h3>Thread-safeness and global initialization</h3>
 <p>neon itself is implemented to be thread-safe (avoiding any use of global state), but relies on the operating system providing a thread-safe resolver interface. Modern operating systems offer the thread-safe <code>getaddrinfo</code> interface, which neon supports; some others implement <code>gethostbyname</code> using thread-local storage. </p>
-<p> To allow thread-safe use of SSL in the OpenSSL and GnuTLS libraries neon must be configured using the &#8211;enable-threadsafe-ssl; if this is done, locking callbacks will be registered by ne_sock_init; note that care must be exercised if neon is used in conjunction with another library which uses OpenSSL or GnuTLS. </p>
+<p> To allow thread-safe use of SSL in the OpenSSL and GnuTLS libraries neon must be configured using the --enable-threadsafe-ssl; if this is done, locking callbacks will be registered by ne_sock_init; note that care must be exercised if neon is used in conjunction with another library which uses OpenSSL or GnuTLS. </p>
 <p> Some platforms and libraries used by neon require global initialization before use; notably: </p>
 <dl>
 <dd>&bull; The SIGPIPE signal disposition must be set to <i>ignored</i> or otherwise handled to avoid process termination when writing to a socket which has been shutdown by the peer.</dd></dl>

@@ -11,10 +11,10 @@ description: "gpscorrelate – correlates digital images with GPS data filling E
 <p> gpscorrelate &#8211; correlates digital images with GPS data filling EXIF fields </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>gpscorrelate</code> [-z | &#8211;timeadd&nbsp;+/-<i>HH</i>[:<i>MM</i>]] [-O | &#8211;photooffset&nbsp;<i>seconds</i>] [-i | &#8211;no-interpolation] [-v | &#8211;verbose] [-d | &#8211;datum&nbsp;<i>datum</i>] [-n | &#8211;no-write] [-m | &#8211;max-dist&nbsp;<i>time</i>] [-t | &#8211;ignore-tracksegs] [-M | &#8211;no-mtime] [-f | &#8211;fix-timestamps] [-p | &#8211;degmins] -g&nbsp;<i>file.gpx</i> <i>image.jpg</i>&#8230;</dt>
-<dt> <code>gpscorrelate</code> -s | &#8211;show | -o | &#8211;machine <i>image.jpg</i>&#8230;</dt>
-<dt> <code>gpscorrelate</code> [-M | &#8211;no-mtime] {-r | &#8211;remove} <i>image.jpg</i>&#8230;</dt>
-<dt> <code>gpscorrelate</code> -V | &#8211;version | -h | &#8211;help</dt>
+<dt> <code>gpscorrelate</code> [-z | --timeadd&nbsp;+/-<i>HH</i>[:<i>MM</i>]] [-O | --photooffset&nbsp;<i>seconds</i>] [-i | --no-interpolation] [-v | --verbose] [-d | --datum&nbsp;<i>datum</i>] [-n | --no-write] [-m | --max-dist&nbsp;<i>time</i>] [-t | --ignore-tracksegs] [-M | --no-mtime] [-f | --fix-timestamps] [-p | --degmins] -g&nbsp;<i>file.gpx</i> <i>image.jpg</i>&#8230;</dt>
+<dt> <code>gpscorrelate</code> -s | --show | -o | --machine <i>image.jpg</i>&#8230;</dt>
+<dt> <code>gpscorrelate</code> [-M | --no-mtime] {-r | --remove} <i>image.jpg</i>&#8230;</dt>
+<dt> <code>gpscorrelate</code> -V | --version | -h | --help</dt>
 <dt> <code>gpscorrelate-gui</code></dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>This manual page documents briefly the <code>gpscorrelate</code> and <code>gpscorrelate-gui</code> commands. </dd>

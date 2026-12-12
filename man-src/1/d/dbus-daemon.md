@@ -12,13 +12,13 @@ description: "dbus-daemon – Message bus daemon"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>dbus-daemon</code></dt>
-<dt> <code>dbus-daemon</code> [&#8211;version] [&#8211;session] [&#8211;system] [&#8211;config-file=<i>FILE</i>] [&#8211;print-address&nbsp;[<i>=DESCRIPTOR</i>]] [&#8211;print-pid&nbsp;[<i>=DESCRIPTOR</i>]] [&#8211;fork] [&#8211;nosyslog] [&#8211;syslog] [&#8211;syslog-only]</dt>
+<dt> <code>dbus-daemon</code> [--version] [--session] [--system] [--config-file=<i>FILE</i>] [--print-address&nbsp;[<i>=DESCRIPTOR</i>]] [--print-pid&nbsp;[<i>=DESCRIPTOR</i>]] [--fork] [--nosyslog] [--syslog] [--syslog-only]</dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>dbus-daemon</code></p>
 <dd>is the D-Bus message bus daemon. See m[blue]<code><a rel="nofollow" href="http://www.freedesktop.org/software/dbus/">http://www.freedesktop.org/software/dbus/</a></code>m[] for more information about the big picture. D-Bus is first a library that provides one-to-one communication between any two applications; <code>dbus-daemon</code> is an application that uses this library to implement a message bus daemon. Multiple programs connect to the message bus daemon and can exchange messages with one another. </dd>
 <p> There are two standard message bus instances: the systemwide message bus (installed on many systems as the &quot;messagebus&quot; init service) and the per-user-login-session message bus (started each time a user logs in). <code>dbus-daemon</code> is used for both of these instances, but with a different configuration file. </p>
-<p> The &#8211;session option is equivalent to &quot;&#8211;config-file=/usr/share/dbus-1/session.conf&quot; and the &#8211;system option is equivalent to &quot;&#8211;config-file=/usr/share/dbus-1/system.conf&quot;. By creating additional configuration files and using the &#8211;config-file option, additional special-purpose message bus daemons could be created. </p>
+<p> The --session option is equivalent to &quot;&#8211;config-file=/usr/share/dbus-1/session.conf&quot; and the --system option is equivalent to &quot;&#8211;config-file=/usr/share/dbus-1/system.conf&quot;. By creating additional configuration files and using the --config-file option, additional special-purpose message bus daemons could be created. </p>
 <p> The systemwide daemon is normally launched by an init script, standardly called simply &quot;messagebus&quot;. </p>
 <p> The systemwide daemon is largely used for broadcasting system events, such as changes to the printer queue, or adding/removing devices. </p>
 <p> The per-session daemon is used for various interprocess communication among desktop applications (however, it is not tied to X or the GUI in any way). </p>
@@ -107,16 +107,16 @@ description: "dbus-daemon – Message bus daemon"
 <p> The user is changed after the bus has completed initialization. So sockets etc. will be created before changing user, but no data will be read from clients before changing user. This means that sockets and PID files can be created in a location that requires root privileges for writing. </p>
 <dl>
 <dd> &bull; <i>&lt;fork&gt;</i></dd></dl>
-<p> If present, the bus daemon becomes a real daemon (forks into the background, etc.). This is generally used rather than the &#8211;fork command line option. </p>
+<p> If present, the bus daemon becomes a real daemon (forks into the background, etc.). This is generally used rather than the --fork command line option. </p>
 <dl>
 <dd> &bull; <i>&lt;keep_umask&gt;</i></dd></dl>
 <p> If present, the bus daemon keeps its original umask when forking. This may be useful to avoid affecting the behavior of child processes. </p>
 <dl>
 <dd> &bull; <i>&lt;syslog&gt;</i></dd></dl>
-<p> If present, the bus daemon will log to syslog. The &#8211;syslog, &#8211;syslog-only and &#8211;nosyslog command-line options take precedence over this setting. </p>
+<p> If present, the bus daemon will log to syslog. The --syslog, --syslog-only and --nosyslog command-line options take precedence over this setting. </p>
 <dl>
 <dd> &bull; <i>&lt;pidfile&gt;</i></dd></dl>
-<p> If present, the bus daemon will write its pid to the specified file. The &#8211;nopidfile command-line option takes precedence over this setting. </p>
+<p> If present, the bus daemon will write its pid to the specified file. The --nopidfile command-line option takes precedence over this setting. </p>
 <dl>
 <dd> &bull; <i>&lt;allow_anonymous&gt;</i></dd></dl>
 <p> If present, connections that authenticated using the ANONYMOUS mechanism will be authorized to connect. This option has no practical effect unless the ANONYMOUS mechanism has also been enabled using the <i>&lt;auth&gt;</i> element, described below. </p>
@@ -133,7 +133,7 @@ description: "dbus-daemon – Message bus daemon"
 <p> If there are multiple &lt;listen&gt; elements, then the bus listens on multiple addresses. The bus will pass its address to started services or other interested parties with the last address given in &lt;listen&gt; first. That is, apps will try to connect to the last &lt;listen&gt; address first. </p>
 <p> tcp sockets can accept IPv4 addresses, IPv6 addresses or hostnames. If a hostname resolves to multiple addresses, the server will bind to all of them. The family=ipv4 or family=ipv6 options can be used to force it to bind to a subset of addresses </p>
 <p> Example: &lt;listen&gt;tcp:host=localhost,port=0,family=ipv4&lt;/listen&gt; </p>
-<p> A special case is using a port number of zero (or omitting the port), which means to choose an available port selected by the operating system. The port number chosen can be obtained with the &#8211;print-address command line parameter and will be present in other cases where the server reports its own address, such as when DBUS_SESSION_BUS_ADDRESS is set. </p>
+<p> A special case is using a port number of zero (or omitting the port), which means to choose an available port selected by the operating system. The port number chosen can be obtained with the --print-address command line parameter and will be present in other cases where the server reports its own address, such as when DBUS_SESSION_BUS_ADDRESS is set. </p>
 <p> Example: &lt;listen&gt;tcp:host=localhost,port=0&lt;/listen&gt; </p>
 <p> tcp/nonce-tcp addresses also allow a bind=hostname option, used in a listenable address to configure the interface on which the server will listen: either the hostname is the IP address of one of the local machine&#8217;s interfaces (most commonly 127.0.0.1), a DNS name that resolves to one of those IP addresses, &#8216;0.0.0.0&#8217; to listen on all IPv4 interfaces simultaneously, or &#8216;::&#8217; to listen on all IPv4 and IPv6 interfaces simultaneously (if supported by the OS). If not specified, the default is the same value as &quot;host&quot;. </p>
 <p> Example: &lt;listen&gt;tcp:host=localhost,bind=0.0.0.0,port=0&lt;/listen&gt; </p>

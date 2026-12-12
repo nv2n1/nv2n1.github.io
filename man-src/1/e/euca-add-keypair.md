@@ -11,7 +11,7 @@ description: "euca-add-keypair – Eucalyptus tool: Creates a new key pair for u
 <p> euca-add-keypair &#8211; Eucalyptus tool: Creates a new key pair for use with instances.</p>
 <h2>DESCRIPTION</h2>
 <p> Creates a new key pair for use with instances. </p>
-<p> euca-add-keypair [-h, <code>--help]</code> [&#8211;version] [&#8211;debug] keypair_name </p>
+<p> euca-add-keypair [-h, <code>--help]</code> [--version] [--debug] keypair_name </p>
 <p> REQUIRED PARAMETERS </p>
 <p> keypair_name &#8211; unique name for a keypair to create. </p>
 <p> OPTIONAL PARAMETERS </p>

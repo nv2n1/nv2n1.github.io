@@ -23,7 +23,7 @@ description: "javap – Disassembles one or more class files."
 <p>The <code>javap</code> command disassembles one or more class files. The output depends on the options used. When no options are used, then the <code>javap</code> command prints the package, protected and public fields, and methods of the classes passed to it. The <code>javap</code> command prints its output to <code>stdout</code>.</p>
 <h2>Options</h2>
 <p>-help<br/>
- &#8211;help<br/>
+ --help<br/>
  -?</p>
 <dl>
 <dd>Prints a help message for the <code>javap</code> command.</dd></dl>

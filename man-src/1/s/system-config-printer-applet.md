@@ -11,7 +11,7 @@ description: "system-config-printer-applet – print job manager"
 <p> system-config-printer-applet &#8211; print job manager </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>system-config-printer-applet</code> [&#8211;help] [&#8211;version] [&#8211;debug]</dt></dl>
+<dt> <code>system-config-printer-applet</code> [--help] [--version] [--debug]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>system-config-printer-applet</code></p>
 <dd>is a print job manager for CUPS. Normally it will display a printer icon in the notification area, greyed out when there are no print jobs for the current user. Clicking on the icon displays a simple print job manager for cancelling or reprinting jobs. </dd>

@@ -10,9 +10,9 @@ description: "ipsec – invoke IPsec utilities"
 <p>ipsec &#8211; invoke IPsec utilities</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec</code> <i>command</i> [<i>argument</i>&#8230;] <i>ipsec</i> &#8211;help</dt>
-<dd><i>ipsec</i> &#8211;version</dd>
-<dd><i>ipsec</i> &#8211;directory</dd></dl>
+<dt> <code>ipsec</code> <i>command</i> [<i>argument</i>&#8230;] <i>ipsec</i> --help</dt>
+<dd><i>ipsec</i> --version</dd>
+<dd><i>ipsec</i> --directory</dd></dl>
 <h2>Description</h2>
 <p><i>ipsec</i></p>
 <dd>invokes any of several utilities involved in controlling the IPsec encryption/authentication system, running the specified <i>command</i> with the specified <i>argument</i>s as if it had been invoked directly. This largely eliminates possible name collisions with other software, and also permits some centralized services. </dd>
@@ -20,7 +20,7 @@ description: "ipsec – invoke IPsec utilities"
 <p> <code>ipsec --version</code> outputs the software version. A version code of the form &#8220;U<i>xxx</i>/K<i>yyy</i>&#8221; indicates that the user-level utilities are version <i>xxx</i> but the kernel portion appears to be version <i>yyy</i> (this form is used only if the two disagree). For the NETKEY/XFRM stack, the kernel version is used, always displaying the U/K split. </p>
 <p> <code>ipsec --directory</code> reports where <code>ipsec</code> thinks the IPsec commands are stored.</p>
 <h2>Commands</h2>
-<p>To get a list of supported commands, use ipsec &#8211;help. A few of the commonly used commands are described below </p>
+<p>To get a list of supported commands, use ipsec --help. A few of the commonly used commands are described below </p>
 <p> <code>ipsec setup start|stop|restart</code> maps to the host init system. Supported init systems are sysv, systemd, upstart and openrc. </p>
 <p> <code>ipsec barf</code> dumps the internal system status to stdout for debugging </p>
 <p> <code>ipsec auto</code> is used to manually add, remove, up or down connections. For more information see &#8216;man ipsec_auto </p>
@@ -31,7 +31,7 @@ description: "ipsec – invoke IPsec utilities"
 <p> <code>ipsec checknflog</code> is used to initialise iptables rules for the nflog devices when specified via the nflog= or nflog-all= configuration options. </p>
 <p> <code>ipsec stopnflog</code> is used to delete iptables rules for the nflog devices.</p>
 <h2>Return Code</h2>
-<p>The ipsec command passes the return code of the sub-command back to the caller. The only exception is when <code>ipsec pluto</code> is used without &#8211;nofork, as it will fork into the background and the ipsec command returns success while the pluto daemon may in fact exit with an error code after the fork.</p>
+<p>The ipsec command passes the return code of the sub-command back to the caller. The only exception is when <code>ipsec pluto</code> is used without --nofork, as it will fork into the background and the ipsec command returns success while the pluto daemon may in fact exit with an error code after the fork.</p>
 <h2>Files</h2>
 <p>/usr/libexec/ipsec usual utilities directory</p>
 <h2>See Also</h2>

@@ -89,7 +89,7 @@ description: "subscription-manager – Registers systems to a subscription manag
 <dt><code>--environment=ENV</code></dt>
 <dd>Registers the system to an environment within an organization. </dd>
 <dt><code>--release=VERSION</code></dt>
-<dd>Shortcut for &quot;release &#8211;set=VERSION&quot; </dd>
+<dd>Shortcut for &quot;release --set=VERSION&quot; </dd>
 <dt><code>--type=CONSUMERTYPE</code></dt>
 <dd>Sets the type of unit to register. Most units in the inventory will use the default value of <code>system.</code> For development or test units, this can be <code>person</code> , which indicates a personal (rather than organizational) unit. Another type of unit can be <code>candlepin</code> for a local content service or <code>domain</code> for an IP domain. </dd>
 </dl>
@@ -102,7 +102,7 @@ description: "subscription-manager – Registers systems to a subscription manag
 <dt><code>--auto</code></dt>
 <dd>Automatically attaches the best-matched compatible subscription or subscriptions to the system. This is the default unless <code>--pool</code> or <code>--file</code> are used. </dd>
 <dt><code>--pool=POOLID</code></dt>
-<dd>Gives the ID for the subscriptions pool (collection of products) to attach to the system. This overrides the default of &#8211;auto. </dd>
+<dd>Gives the ID for the subscriptions pool (collection of products) to attach to the system. This overrides the default of --auto. </dd>
 <dt><code>--file=FILE</code></dt>
 <dd>Specifies a file from which to read whitespace-delimited pool IDs. If FILE is &quot;-&quot;, the pool IDs will be read from stdin. This overrides the default of <code>--auto.</code> </dd>
 <dt><code>--quantity=NUMBER</code></dt>
@@ -190,10 +190,10 @@ description: "subscription-manager – Registers systems to a subscription manag
 <dt><code>--match-installed</code></dt>
 <dd>Shows only subscriptions matching products that are currently installed; only used with <code>--available</code> option. </dd>
 <dt><code>--matches=SEARCH</code></dt>
-<dd>Limits the output of &#8211;installed, &#8211;available and &#8211;consumed to only subscriptions or products which contain SEARCH in the subscription or product information, varying with the list requested and the server version.<br/>
+<dd>Limits the output of --installed, --available and --consumed to only subscriptions or products which contain SEARCH in the subscription or product information, varying with the list requested and the server version.<br/>
  SEARCH may contain the wildcards ? or * to match a single character or zero or more characters, respectively. The wildcard characters may be escaped with a backslash to represent a literal question mark or asterisk. Likewise, to represent a backslash, it must be escaped with another backslash. </dd>
 <dt><code>--pool-only</code></dt>
-<dd>Limits the output of &#8211;available and &#8211;consumed such that only the pool IDs are displayed. No labels or errors will be printed if this option is specified. </dd>
+<dd>Limits the output of --available and --consumed such that only the pool IDs are displayed. No labels or errors will be printed if this option is specified. </dd>
 </dl>
 <h3>Refresh Options</h3>
 <p>The <code>refresh</code> command pulls the latest subscription data from the server. Normally, the system polls the subscription management service at a set interval (4 hours by default) to check for any changes in the available subscriptions. The <code>refresh</code> command checks with the subscription management service right then, outside the normal interval. </p>
@@ -478,7 +478,7 @@ Status: Subscribed
 Started: 07/26/2012
 Ends: 08/31/2015</pre>
 </dd></dl>
-<p> Attaching a subscription requires the ID for the subscription pool (the <i>&#8211;pool</i> option). For example: </p>
+<p> Attaching a subscription requires the ID for the subscription pool (the <i>--pool</i> option). For example: </p>
 <dl>
 <dd>
 <pre>subscription-manager attach
@@ -525,7 +525,7 @@ subscription-manager orgs --username=jsmith
 --password=secret</pre>
 </dd></dl>
 <h3>Changing Subscription Manager Configuration</h3>
-<p>The Subscription Manager CLI and GUI both use the <code>/etc/rhsm/rhsm.conf</code> file for configuration, including what content and subscription management services to use and management settings like auto-attaching. This configuration file can be edited directly, or it can be edited using the <code>config</code> command. Parameters and values are passed as arguments with the <code>config</code> command in the format <i>&#8211;section.parameter=value</i> , where <i>section</i> is the configuration section in the file: server, rhsm, rhsmcertd or logging. </p>
+<p>The Subscription Manager CLI and GUI both use the <code>/etc/rhsm/rhsm.conf</code> file for configuration, including what content and subscription management services to use and management settings like auto-attaching. This configuration file can be edited directly, or it can be edited using the <code>config</code> command. Parameters and values are passed as arguments with the <code>config</code> command in the format <i>--section.parameter=value</i> , where <i>section</i> is the configuration section in the file: server, rhsm, rhsmcertd or logging. </p>
 <p> For example, to change the hostname of the subscription management service host: </p>
 <dl>
 <dd>

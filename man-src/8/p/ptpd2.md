@@ -13,7 +13,7 @@ description: "ptpd2 – Precision Time Protocol daemon (1588-2008)"
 <h2>Description</h2>
 <p>PTPd is a daemon that implements the Precision Time Protocol (PTP) Version 2 as defined by the IEEE 1588-2008 standard. PTP was developed to provide very precise time coordination of LAN connected computers. The daemon must run as <code>root</code> in order to be able to manipluate the system clock and use low port numbers. PTPd is feature rich, supports IPv4 multicast, unicast and hybrid mode (mixed) operation, as well as Ethernet mode. Even without hardware assistance, PTPd is able to achieve and maintain sub-microsecond level timing precision and is able to withstand PTP Grandmaster failovers, link failures and restarts with minimal impact to timing performance. PTPd is lightweight, portable and currently supports Linux, FreeBSD and Mac OS X and runs on multiple CPU architectures, 32-bit and 64-bit, including x86 and ARM.</p>
 <h2>Command-Line Configuration</h2>
-<p>As of version 2.3.0, configuration file is the preferred mechanism for configuring PTPd, therefore the options available as short (<i>-x</i>) and long options (<i>&#8211;xxxxx</i>) mostly provide basic control over the daemon operation, and only provide the very basic PTP protocol settings. The rest of the settings (see <code><a href="/docs/linux/man/5-ptpd2-conf/">ptpd2.conf</a>(5)</code>) can also be specified as command-line options, but they take the long <i>&#8211;key:section=&quot;value&quot;</i> form.</p>
+<p>As of version 2.3.0, configuration file is the preferred mechanism for configuring PTPd, therefore the options available as short (<i>-x</i>) and long options (<i>--xxxxx</i>) mostly provide basic control over the daemon operation, and only provide the very basic PTP protocol settings. The rest of the settings (see <code><a href="/docs/linux/man/5-ptpd2-conf/">ptpd2.conf</a>(5)</code>) can also be specified as command-line options, but they take the long <i>--key:section=&quot;value&quot;</i> form.</p>
 <h2>Basic Daemon Options</h2>
 <dl>
 <dt><code>-c --config-file </code><i>PATH</i></dt>
@@ -59,11 +59,11 @@ description: "ptpd2 – Precision Time Protocol daemon (1588-2008)"
 <dt><code>-y --hybrid</code></dt>
 <dd>Hybrid mode &#8211; mixed multicast and unicast operation (multicast for sync and announce, unicast for delay request and response (also <i>ptpengine:ip_mode=hybrid</i>)</dd>
 <dt><code>-U --unicast</code></dt>
-<dd>Unicast operation &#8211; (<i>also ptpengine:ip_mode=unicast</i>). For a GM, unicast destinations must be specified (<i>-u, &#8211;unicast-destinations, ptpengine:unicast_destinations</i>) unless using unicast negotiation (<i>-g, &#8211;unicast-negotiation, ptpengine:unicast_negotiation=y</i>) for delay request and response (also <i>ptpengine:ip_mode=hybrid</i>). For a slave, unicast destinations must be specified if not using unicast negotiation.</dd>
+<dd>Unicast operation &#8211; (<i>also ptpengine:ip_mode=unicast</i>). For a GM, unicast destinations must be specified (<i>-u, --unicast-destinations, ptpengine:unicast_destinations</i>) unless using unicast negotiation (<i>-g, --unicast-negotiation, ptpengine:unicast_negotiation=y</i>) for delay request and response (also <i>ptpengine:ip_mode=hybrid</i>). For a slave, unicast destinations must be specified if not using unicast negotiation.</dd>
 <dt><code>-g --unicast-negotiation</code></dt>
 <dd>Enable unicast message delivery and interval negotiation usin signaling messages, as used by the Telecom profile (also enables <i>ptpengine:ip_mode=unicast</i>)</dd>
 <dt><code>-u --unicast-destinations </code><i>ip/host, ip/host, &#8230;</i></dt>
-<dd>List of unicast destinations &#8211; see <i>&#8211;unicast</i> (also <i>ptpengine:ip_mode=unicast</i> + <i>ptpengine:unicast_destinations</i>) <code>-E --e2e</code> End to end delay mechanism (also <i>ptpengine:delay_mechanism=E2E</i>)</dd>
+<dd>List of unicast destinations &#8211; see <i>--unicast</i> (also <i>ptpengine:ip_mode=unicast</i> + <i>ptpengine:unicast_destinations</i>) <code>-E --e2e</code> End to end delay mechanism (also <i>ptpengine:delay_mechanism=E2E</i>)</dd>
 <dt><code>-E --p2p</code></dt>
 <dd>Peer to peer delay mechanism (also <i>ptpengine:delay_mechanism=P2P</i>)</dd>
 <dt><code>-a --delay-override</code></dt>
@@ -170,7 +170,7 @@ description: "ptpd2 – Precision Time Protocol daemon (1588-2008)"
 <dt><code>raw delaySM</code></dt>
 <dd>Raw (unfiltered) delaySM value &#8211; useful for evaluating outliers and filter performance.</dd></dl>
 </dl>
-<p> <code>NOTE:</code> All the statistical measures (mean and std dev) will only be computed and displayed if PTPd was built without &#8211;disable-statistics. The duration of the sampling period is controlled with the <i>global:statistics_update_interval</i> setting &#8211; (see <code><a href="/docs/linux/man/5-ptpd2-conf/">ptpd2.conf</a>(5)</code>). </p>
+<p> <code>NOTE:</code> All the statistical measures (mean and std dev) will only be computed and displayed if PTPd was built without --disable-statistics. The duration of the sampling period is controlled with the <i>global:statistics_update_interval</i> setting &#8211; (see <code><a href="/docs/linux/man/5-ptpd2-conf/">ptpd2.conf</a>(5)</code>). </p>
 </dl>
 <h2>Handled Signals</h2>
 <dl>
@@ -190,7 +190,7 @@ description: "ptpd2 – Precision Time Protocol daemon (1588-2008)"
 </dl>
 </dl>
 <h2>Exit Codes</h2>
-<p>Upon exit, ptpd2 returns <code>0</code> on success &#8211; either successfully started in daemon mode, or otherwise exited cleanly. <code>0</code> is also returned when the <i>-k</i> (<i>&#8211;check-config</i>) option is used and the configuration was correct. A non-zero exit code is returned on errors. <code>3</code> is returned on lock file errors and when ptpd2 could not be started as daemon. <code>2</code> is returned on memory allocation errors during startup. For all other error conditions such as configuration errors, running ptpd2 in help mode or with no parameters, on self shutdown, network startup errors and when attempting to run ptpd2 as non-root &#8211; <code>1</code> is returned.</p>
+<p>Upon exit, ptpd2 returns <code>0</code> on success &#8211; either successfully started in daemon mode, or otherwise exited cleanly. <code>0</code> is also returned when the <i>-k</i> (<i>--check-config</i>) option is used and the configuration was correct. A non-zero exit code is returned on errors. <code>3</code> is returned on lock file errors and when ptpd2 could not be started as daemon. <code>2</code> is returned on memory allocation errors during startup. For all other error conditions such as configuration errors, running ptpd2 in help mode or with no parameters, on self shutdown, network startup errors and when attempting to run ptpd2 as non-root &#8211; <code>1</code> is returned.</p>
 <h2>Supported Platforms And Architectures</h2>
 <p>PTPd is fully supported on Linux and FreeBSD as this is what the core developers focus on. OpenBSD and NetBSD are also supported, but get less developers&#8217; attention. So is Max OS X, and as of PTPd 2.3.1 also OpenSolaris (11) derivatives (tested on OmniOS). Sun&#8217;s / Oracle&#8217;s Solaris 11 has not been tested but in essence, it should work as intended. Solaris 10 is NOT supported because it does not provide the SO_TIMESTAMP socket option. It should theoretically be possible to use Solaris 10 using the <i>pf</i> facility as used by <i>snoop</i>, but there is currently no ongoing effort to acheive this. Patches for QNX/Neutrino have been provided, but cannot yet officially be merged because of no availability of QNX to the developers. Some users have ported PTPd to other RTOS, but this has not been merged either. </p>
 <p> As of 2.3.1, PTPd runs entirely in software and only relies on kernel and OS APIs, so there are no hardware dependencies. Any little-endian or big-endian port of modern versions of the supported OSes should work, but only x86 and ARM are actively tested. The only dependencies close to hardware can be NIC drivers and how and if they impact software timestamping.</p>

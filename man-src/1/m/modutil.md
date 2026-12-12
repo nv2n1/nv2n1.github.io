@@ -80,7 +80,7 @@ description: "modutil – Manage PKCS #11 module information within the security
 <dl>
 <dd> Specify the database directory in which to access or create security module database files. </dd>
 <p> <code>modutil</code> supports two types of databases: the legacy security databases (cert8.db, key3.db, and secmod.db) and new SQLite databases (cert9.db, key4.db, and pkcs11.txt). If the prefix <code>sql:</code> is not used, then the tool assumes that the given databases are in the old format.</dl>
-<p> &#8211;dbprefix prefix</p>
+<p> --dbprefix prefix</p>
 <dl>
 <dd> Specify the prefix used on the database files, such as my_ for my_cert8.db. This option is provided as a special case. Changing the names of the certificate and key databases is not recommended.</dd></dl>
 <p> -installdir root-installation-directory</p>

@@ -11,7 +11,7 @@ description: "apt-sortpkgs – Utility to sort package index files"
 <p> apt-sortpkgs &#8211; Utility to sort package index files </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>apt-sortpkgs</code> [<code>-s</code>] [<code>-o=</code><i>config_string</i>] [<code>-c=</code><i>config_file</i>] <i>filename</i>&#8230; {-v | &#8211;version} {-h | &#8211;help}</dt></dl>
+<dt> <code>apt-sortpkgs</code> [<code>-s</code>] [<code>-o=</code><i>config_string</i>] [<code>-c=</code><i>config_file</i>] <i>filename</i>&#8230; {-v | --version} {-h | --help}</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>apt-sortpkgs</code></p>
 <dd>will take an index file (source index or package index) and sort the records so that they are ordered by the package name. It will also sort the internal fields of each record according to the internal sorting rules. </dd>

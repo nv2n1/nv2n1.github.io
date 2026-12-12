@@ -12,8 +12,8 @@ description: "euca-unassign-private-ip-addresses – Remove one or more private 
 <h2>SYNOPSIS</h2>
 <p> euca-unassign-private-ip-addresses [-n INTERFACE] <code>--secondary-address</code></p>
 <dl>
-<dt>ADDRESS [&#8211;show-empty-fields]</dt>
-<dd> [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dt>ADDRESS [--show-empty-fields]</dt>
+<dd> [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Remove one or more private IP addresses from a network interface</p>
 <h3>optional arguments:</h3>

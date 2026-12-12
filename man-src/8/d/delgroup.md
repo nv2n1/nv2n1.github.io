@@ -9,12 +9,12 @@ description: "deluser, delgroup – remove a user or group from the system"
 
 <p>deluser, delgroup &#8211; remove a user or group from the system</p>
 <h2>Synopsis</h2>
-<p><code>deluser</code> [options] [&#8211;force] [&#8211;remove-home] [&#8211;remove-all-files] [&#8211;backup] [&#8211;backup-to DIR] user </p>
-<p> <code>deluser</code> &#8211;group [options] group<br/>
- <code>delgroup</code> [options] [&#8211;only-if-empty] group </p>
+<p><code>deluser</code> [options] [--force] [--remove-home] [--remove-all-files] [--backup] [--backup-to DIR] user </p>
+<p> <code>deluser</code> --group [options] group<br/>
+ <code>delgroup</code> [options] [--only-if-empty] group </p>
 <p> <code>deluser</code> [options] user group</p>
 <h3>Common Options</h3>
-<p>[&#8211;quiet] [&#8211;system] [&#8211;help] [&#8211;version] [&#8211;conf FILE]</p>
+<p>[--quiet] [--system] [--help] [--version] [--conf FILE]</p>
 <h2>Description</h2>
 <p><code>deluser</code> and <code>delgroup</code> remove users and groups from the system according to command line options and configuration information in <i>/etc/deluser.conf</i> and <i>/etc/adduser.conf</i>. They are friendlier front ends to the <code>userdel</code> and <code>groupdel</code> programs, removing the home directory as option or even all files on the system owned by the user to be removed, running a custom script, and other features. <code>deluser</code> and <code>delgroup</code> can be run in one of three modes:</p>
 <h3>Remove a normal user</h3>
@@ -48,11 +48,11 @@ description: "deluser, delgroup – remove a user or group from the system"
 <dt><code>--backup</code></dt>
 <dd>Backup all files contained in the userhome and the mailspool-file to a file named /$user.tar.bz2 or /$user.tar.gz.</dd>
 <dt><code>--backup-to</code></dt>
-<dd>Place the backup files not in / but in the directory specified by this parameter. This implicitly sets &#8211;backup also.</dd>
+<dd>Place the backup files not in / but in the directory specified by this parameter. This implicitly sets --backup also.</dd>
 <dt><code>--remove-home</code></dt>
-<dd>Remove the home directory of the user and its mailspool. If &#8211;backup is specified, the files are deleted after having performed the backup.</dd>
+<dd>Remove the home directory of the user and its mailspool. If --backup is specified, the files are deleted after having performed the backup.</dd>
 <dt><code>--remove-all-files</code></dt>
-<dd>Remove all files from the system owned by this user. Note: &#8211;remove-home does not have an effect any more. If &#8211;backup is specified, the files are deleted after having performed the backup.</dd>
+<dd>Remove all files from the system owned by this user. Note: --remove-home does not have an effect any more. If --backup is specified, the files are deleted after having performed the backup.</dd>
 <dt><code>--version</code></dt>
 <dd>Display version and copyright information.</dd></dl>
 <h2>Return Value</h2>

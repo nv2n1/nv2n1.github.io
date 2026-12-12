@@ -43,7 +43,7 @@ description: "seahorse-tool – PGP/GnuPG file encryption for the GNOME Desktop"
 <dd> Show help options. </dd>
 </dl>
 <h3>Additional options</h3>
-<p> In addition, the usual GTK+ and GNOME command line options apply. See the output of &#8211;help for details. </p>
+<p> In addition, the usual GTK+ and GNOME command line options apply. See the output of --help for details. </p>
 <h2>VERSION</h2>
 <p> This man page describes <code>seahorse</code> version 0.9. </p>
 <h2>BUGS</h2>

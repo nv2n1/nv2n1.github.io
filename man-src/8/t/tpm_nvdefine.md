@@ -29,13 +29,13 @@ description: "tpm_nvdefine"
 <dd>Use a secret of all zeros (20 bytes of zeros) as the NVRAM area&#8217;s secret.</dd>
 <dt><code>-o, --pwdo</code> (optional parameter)</dt>
 <dd>The owner password. </dd>
-<p> A password may be directly provided for example by using &#8216;&#8211;pwdo=password&#8217; or &#8216;-opassword&#8217;. If no password is provided with this option then the program will prompt the user for the password.</p>
+<p> A password may be directly provided for example by using &#8216;--pwdo=password&#8217; or &#8216;-opassword&#8217;. If no password is provided with this option then the program will prompt the user for the password.</p>
 <dt><code>-a, --pwda</code> (optional parameter)</dt>
 <dd>The NVRAM area password. </dd>
-<p> A password may be directly provided for example by using &#8216;&#8211;pwda=password&#8217; or &#8216;-apassword&#8217;. If no password is provided with this option then the program will prompt the user for the password.</p>
+<p> A password may be directly provided for example by using &#8216;--pwda=password&#8217; or &#8216;-apassword&#8217;. If no password is provided with this option then the program will prompt the user for the password.</p>
 <dt><code>-i, --index</code></dt>
 <dd>The index of the NVRAM area. The parameter must either be a decimal number or a hexadecimal number starting with &#8216;0x&#8217;. </dd>
-<p> To select the NVRAM area with index 0x100, the command line parameter should be &#8216;-i 0x100&#8217; or &#8216;&#8211;index 0x100&#8217;.</p>
+<p> To select the NVRAM area with index 0x100, the command line parameter should be &#8216;-i 0x100&#8217; or &#8216;--index 0x100&#8217;.</p>
 <dt><code>-s, --size</code></dt>
 <dd>The size of the NVRAM area. The parameter must either be a decimal number or a hexadecimal number starting with &#8216;0x&#8217;.</dd>
 <dt><code>-p, --permissions</code></dt>
@@ -67,7 +67,7 @@ description: "tpm_nvdefine"
 </dl>
 <dl>
 <dd>An example of a permission parameter is: </dd>
-<p> &#8211;permissions=&#8220;OWNERREAD|OWNERWRITE&#8221;</dl>
+<p> --permissions=&#8220;OWNERREAD|OWNERWRITE&#8221;</dl>
 </dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-tpm_nvread/">tpm_nvread</a></code>(8), <code><a href="/docs/linux/man/8-tpm_nvwrite/">tpm_nvwrite</a></code>(8), <code><a href="/docs/linux/man/8-tpm_nvrelease/">tpm_nvrelease</a></code>(8), <code><a href="/docs/linux/man/8-tpm_nvinfo/">tpm_nvinfo</a></code>(8)</p>

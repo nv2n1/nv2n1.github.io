@@ -53,7 +53,7 @@ description: "getent – get entries from Name Service Switch libraries"
 <dl>
 <dt><code>-s&nbsp;</code><i>service</i>, <code>--service&nbsp;</code><i>service</i></dt>
 <dd> Override all databases with the specified service. (Since glibc 2.2.5.)</dd>
-<dt><code>-s&nbsp;</code><i>database</i>:<i>service</i>, &#8211;service&nbsp;<i>database</i>:<i>service</i></dt>
+<dt><code>-s&nbsp;</code><i>database</i>:<i>service</i>, --service&nbsp;<i>database</i>:<i>service</i></dt>
 <dd> Override only specified databases with the specified service. The option may be used multiple times, but only the last service for each database will be used. (Since glibc 2.4.)</dd>
 <dt><code>-i</code>, <code>--no-idn</code></dt>
 <dd> Disables IDN encoding in lookups for <code>ahosts</code>/<code><a href="/docs/linux/man/3-getaddrinfo/">getaddrinfo</a></code>(3) (Since glibc-2.13.)</dd>

@@ -107,7 +107,7 @@ description: "virt-dib – Run diskimage-builder elements"
 <p> See also &#8220;guestfs_filesystem_available&#8221; in <i>guestfs</i>(3).</p>
 <dt><code>--image-cache</code> DIRECTORY</dt>
 <dd> Set the path in the host where cache the resources used by the elements of the <tt>&quot;extra-data.d&quot;</tt> phase. The default is <i>~/.cache/image-create</i>. </dd>
-<p> Please note that most of the resources fetched after <tt>&quot;extra-data&quot;</tt> will be cached in the helper drive specified with <i>&#8211;drive</i>; see also &#8220;HELPER DRIVE&#8221;.</p>
+<p> Please note that most of the resources fetched after <tt>&quot;extra-data&quot;</tt> will be cached in the helper drive specified with <i>--drive</i>; see also &#8220;HELPER DRIVE&#8221;.</p>
 <dt><code>--install-type</code> TYPE</dt>
 <dd> Specify the default installation type. Defaults to <tt>&quot;source&quot;</tt>. </dd>
 <p> Set to <tt>&quot;package&quot;</tt> to use package based installations by default.</p>
@@ -122,17 +122,17 @@ description: "virt-dib – Run diskimage-builder elements"
 </pre>
 <dt><code>--mkfs-options</code> &quot;OPTION STRING&quot;</dt>
 <dd> Add the specified options to <i><a href="/docs/linux/man/1-mkfs/">mkfs</a></i>(1), to be able to fine-tune the root filesystem creation. Note that this is not possible to override the filesystem type. </dd>
-<p> You should use <i>&#8211;mkfs-options</i> at most once. To pass multiple options, separate them with space, eg: </p>
+<p> You should use <i>--mkfs-options</i> at most once. To pass multiple options, separate them with space, eg: </p>
 <pre>
  virt-dib ... --mkfs-options '-O someopt -I foo'
 </pre>
 <dt><code>--network</code></dt>
 <dt><code>--no-network</code></dt>
 <dd> Enable or disable network access from the guest during the installation. </dd>
-<p> Enabled is the default. Use <i>&#8211;no-network</i> to disable access. </p>
+<p> Enabled is the default. Use <i>--no-network</i> to disable access. </p>
 <p> The network only allows outgoing connections and has other minor limitations. See &#8220;NETWORK&#8221; in <i><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></i>(1). </p>
 <p> This does not affect whether the guest can access the network once it has been booted, because that is controlled by your hypervisor or cloud environment and has nothing to do with virt-dib. </p>
-<p> If you use <i>&#8211;no-network</i>, then the environment variable <tt>&quot;DIB_OFFLINE&quot;</tt> is set to <tt>1</tt>, signaling the elements that they should use only cached resources when available. Note also that, unlike with <tt>&quot;diskimage-builder&quot;</tt> where elements may still be able to access to the network even with <tt>&quot;DIB_OFFLINE=&quot;</tt>, under virt-dib network will be fully unaccessible.</p>
+<p> If you use <i>--no-network</i>, then the environment variable <tt>&quot;DIB_OFFLINE&quot;</tt> is set to <tt>1</tt>, signaling the elements that they should use only cached resources when available. Note also that, unlike with <tt>&quot;diskimage-builder&quot;</tt> where elements may still be able to access to the network even with <tt>&quot;DIB_OFFLINE=&quot;</tt>, under virt-dib network will be fully unaccessible.</p>
 <dt><code>--name</code> NAME</dt>
 <dd> Set the name of the output image file. The default is <tt>&quot;image&quot;</tt>. </dd>
 <p> According to the chosen name, there will be the following in the current directory:</p>
@@ -153,8 +153,8 @@ description: "virt-dib – Run diskimage-builder elements"
 <dt><code>--quiet</code></dt>
 <dd> Don&#8217;t print ordinary progress messages.</dd>
 <dt><code>--qemu-img-options</code> option[,option,&#8230;]</dt>
-<dd> Pass <i>&#8211;qemu-img-options</i> option(s) to the <i><a href="/docs/linux/man/1-qemu-img/">qemu-img</a></i>(1) command to fine-tune the output format. Options available depend on the output format (see <i>&#8211;formats</i>) and the installed version of the qemu-img program. </dd>
-<p> You should use <i>&#8211;qemu-img-options</i> at most once. To pass multiple options, separate them with commas, eg: </p>
+<dd> Pass <i>--qemu-img-options</i> option(s) to the <i><a href="/docs/linux/man/1-qemu-img/">qemu-img</a></i>(1) command to fine-tune the output format. Options available depend on the output format (see <i>--formats</i>) and the installed version of the qemu-img program. </dd>
+<p> You should use <i>--qemu-img-options</i> at most once. To pass multiple options, separate them with commas, eg: </p>
 <pre>
  virt-dib ... --qemu-img-options cluster_size=512,preallocation=metadata ...
 </pre>
@@ -167,7 +167,7 @@ description: "virt-dib – Run diskimage-builder elements"
 <dt><code>--root-label</code> LABEL</dt>
 <dd> Set the label for the root filesystem in the created image. </dd>
 <p> Please note that some filesystems have different restrictions on the length of their labels; for example, on <tt>&quot;ext2/3/4&quot;</tt> filesystems labels cannot be longer than 16 characters, while on <tt>&quot;xfs&quot;</tt> they have at most 12 characters. </p>
-<p> The default depends on the actual filesystem for the root partition (see <i>&#8211;fs-type</i>): on <tt>&quot;xfs&quot;</tt> is <tt>&quot;img-rootfs&quot;</tt>, while <tt>&quot;cloudimg-rootfs&quot;</tt> on any other filesystem.</p>
+<p> The default depends on the actual filesystem for the root partition (see <i>--fs-type</i>): on <tt>&quot;xfs&quot;</tt> is <tt>&quot;img-rootfs&quot;</tt>, while <tt>&quot;cloudimg-rootfs&quot;</tt> on any other filesystem.</p>
 <dt><code>--size</code> SIZE</dt>
 <dd> Select the size of the output disk, where the size can be specified using common names such as <tt>&quot;32G&quot;</tt> (32 gigabytes) etc. The default size is <tt>&quot;5G&quot;</tt>. </dd>
 <p> To specify size in bytes, the number must be followed by the lowercase letter <i>b</i>, eg: <tt>&quot;--size 10737418240b&quot;</tt>. </p>
@@ -188,7 +188,7 @@ description: "virt-dib – Run diskimage-builder elements"
 <dd> Enable tracing of libguestfs API calls.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> Unlike with <tt>&quot;diskimage-builder&quot;</tt>, the environment of the host is <code>not</code> inherited in the appliance when running most of the elements (i.e. all the ones different than <tt>&quot;extra-data.d&quot;</tt>). </p>
-<p> To set environment for the elements being run, it is necessary to tell virt-dib to use them, with the option <i>&#8211;envvar</i>. Such option allows to selectively export environment variables when running the elements, and it is the preferred way to pass environment variables to the elements. </p>
+<p> To set environment for the elements being run, it is necessary to tell virt-dib to use them, with the option <i>--envvar</i>. Such option allows to selectively export environment variables when running the elements, and it is the preferred way to pass environment variables to the elements. </p>
 <p> To recap: if you want the environment variable <tt>&quot;MYVAR&quot;</tt> (and its content) to be available to the elements, you can do either </p>
 <pre>
  export MYVAR   # whichever is its value
@@ -211,7 +211,7 @@ description: "virt-dib – Run diskimage-builder elements"
 <pre>
  guestfish -a filename.img -m /dev/sda1
 </pre>
-<p> If no helper drive is specified with <i>&#8211;drive</i>, all the resources cached during a virt-dib run will be discarded.</p>
+<p> If no helper drive is specified with <i>--drive</i>, all the resources cached during a virt-dib run will be discarded.</p>
 <h3>RESOURCES INSIDE THE DRIVE</h3>
 <p> Inside the helper drive, it is possible to find the following resources:</p>
 <dl>
@@ -220,15 +220,15 @@ description: "virt-dib – Run diskimage-builder elements"
 <dt><i>/virt-dib-*.log</i></dt>
 <dd> These are the logs of the elements being run within the libguestfs appliance, which means all the hooks except <tt>&quot;extra-data.d&quot;</tt>.</dd></dl>
 <h2>RAMDISK BUILDING</h2>
-<p> Virt-dib can emulate also <tt>&quot;ramdisk-image-create&quot;</tt>, which is a secondary operation mode of <tt>&quot;diskimage-builder&quot;</tt>. Instead of being a different tool name, virt-dib provides easy access to this mode using the <i>&#8211;ramdisk</i> switch. </p>
+<p> Virt-dib can emulate also <tt>&quot;ramdisk-image-create&quot;</tt>, which is a secondary operation mode of <tt>&quot;diskimage-builder&quot;</tt>. Instead of being a different tool name, virt-dib provides easy access to this mode using the <i>--ramdisk</i> switch. </p>
 <p> In this mode:</p>
 <dl>
 <dt>&bull;</dt>
-<dd> there is an additional ramdisk element added (see <i>&#8211;ramdisk-element</i>)</dd>
+<dd> there is an additional ramdisk element added (see <i>--ramdisk-element</i>)</dd>
 <dt>&bull;</dt>
-<dd> no image is produced (so <i>&#8211;formats</i> is ignored)</dd>
+<dd> no image is produced (so <i>--formats</i> is ignored)</dd>
 <dt>&bull;</dt>
-<dd> <i></i>$NAME<i>.d</i> (see <i>&#8211;name</i>) will contain initrd, kernel, etc</dd></dl>
+<dd> <i></i>$NAME<i>.d</i> (see <i>--name</i>) will contain initrd, kernel, etc</dd></dl>
 <h2>TEMPORARY DIRECTORY</h2>
 <p> Virt-dib uses the standard temporary directory used by libguestfs, see &#8220;ENVIRONMENT VARIABLES&#8221; in <i>guestfs</i>(3). </p>
 <p> By default this location is <i>/tmp</i> (default value for <tt>&quot;TMPDIR&quot;</tt>), which on some systems may be on a tmpfs filesystem, and thus defaulting to a maximum size of <i>half</i> of physical RAM. If virt-dib exceeds this, it may hang or exit early with an error. The solution is to point <tt>&quot;TMPDIR&quot;</tt> to a permanent location used as temporary location, for example: </p>
@@ -269,7 +269,7 @@ disk - image - create virt - dib-- -- -- -- -- -- -- -- - -- -- -- -- -a ARCH-- 
 <dt>&bull;</dt>
 <dd> (none)</dd></dl>
 <h2>MACHINE READABLE OUTPUT</h2>
-<p> The <i>&#8211;machine-readable</i> option can be used to make the output more machine friendly, which is useful when calling virt-dib from other programs, GUIs etc. </p>
+<p> The <i>--machine-readable</i> option can be used to make the output more machine friendly, which is useful when calling virt-dib from other programs, GUIs etc. </p>
 <p> Use the option on its own to query the capabilities of the virt-dib binary. Typical output looks like this: </p>
 <pre>
  $ virt-dib --machine-readable

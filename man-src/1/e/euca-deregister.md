@@ -10,10 +10,10 @@ description: "euca-deregister – De-register an image. After you de-register an
 
 <p> euca-deregister &#8211; De-register an image. After you de-register an image it cannot be used to launch new instances.</p>
 <h2>SYNOPSIS</h2>
-<p> euca-deregister [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION]</p>
+<p> euca-deregister [--show-empty-fields] [-U URL] [--region USER [at] REGION]</p>
 <dl>
-<dt>[-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug]</dt>
-<dd> [&#8211;debugger] [&#8211;version] [-h] IMAGE</dd></dl>
+<dt>[-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug]</dt>
+<dd> [--debugger] [--version] [-h] IMAGE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> De-register an image. After you de-register an image it cannot be used to launch new instances.</p>
 <h2>DESCRIPTION</h2>

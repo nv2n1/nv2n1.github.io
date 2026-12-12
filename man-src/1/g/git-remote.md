@@ -19,7 +19,7 @@ git remote[-v | --verbose] git remote add[-t&lt;branch&gt;][-m&lt;master&gt;][-f
 <h2>DESCRIPTION</h2>
 <p> Manage the set of repositories (&quot;remotes&quot;) whose branches you track.</p>
 <h2>OPTIONS</h2>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be a little more verbose and show remote url after name. NOTE: This must be placed between <code>remote</code> and subcommand.</dd></dl>
 <h2>COMMANDS</h2>

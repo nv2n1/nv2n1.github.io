@@ -77,19 +77,19 @@ description: "ipv6calc – format and calculate IPv6/IPv4/MAC"
 <p> <code>-a|--addr2ip6_arpa</code> (-O revnibbles.arpa) </p>
 <p> <code>-a|--addr_to_ip6arpa</code> (-O revnibbles.arpa) </p>
 <p> <code>-b|--addr_to_bitstring</code> (-O bitstring) </p>
-<p> <code> --addr2compaddr</code> (&#8211;printcompressed) </p>
-<p> <code> --addr_to_compressed</code> (&#8211;printcompressed) </p>
-<p> <code> --addr2uncompaddr</code> (&#8211;printuncompressed) </p>
-<p> <code> --addr_to_uncompressed</code> (&#8211;printuncompressed) </p>
+<p> <code> --addr2compaddr</code> (--printcompressed) </p>
+<p> <code> --addr_to_compressed</code> (--printcompressed) </p>
+<p> <code> --addr2uncompaddr</code> (--printuncompressed) </p>
+<p> <code> --addr_to_uncompressed</code> (--printuncompressed) </p>
 <p> <code> --addr_to_base85</code> (-I ipv6addr -O base85) </p>
 <p> <code> --base85_to_addr</code> (-I base85 -O ipv6addr) </p>
 <p> <code> --mac_to_eui64</code> (-I mac -O eui64) </p>
-<p> <code> --addr2fulluncompaddr</code> (&#8211;printfulluncompressed) </p>
-<p> <code> --addr_to_fulluncompressed</code> (&#8211;printfulluncompressed) </p>
+<p> <code> --addr2fulluncompaddr</code> (--printfulluncompressed) </p>
+<p> <code> --addr_to_fulluncompressed</code> (--printfulluncompressed) </p>
 <p> <code> --addr2if_inet6</code> (-I ipv6addr -O ifinet6) </p>
 <p> <code> --addr_to_ifinet6</code> (-I ipv6addr -O ifinet6) </p>
-<p> <code> --if_inet62addr</code> (-I ifinet6 -O ipv6addr &#8211;printcompressed) </p>
-<p> <code> --ifinet6_to_compressed</code> (-I ifinet6 -O ipv6addr &#8211;printcompressed) </p>
+<p> <code> --if_inet62addr</code> (-I ifinet6 -O ipv6addr --printcompressed) </p>
+<p> <code> --ifinet6_to_compressed</code> (-I ifinet6 -O ipv6addr --printcompressed) </p>
 <p> <code> --eui64_to_privacy</code> (-I iid_token -O iid_token -A genprivacyiid) </p>
 <p> <code> --ipv4_to_6to4addr</code> (-I ipv4 -O ipv6addr -A conv6to4) </p>
 <p> See inline help or documentation for more.</p>
@@ -98,11 +98,11 @@ description: "ipv6calc – format and calculate IPv6/IPv4/MAC"
  Homepage: <a rel="nofollow" href="http://www.deepspace6.net/projects/ipv6calc.html">http://www.deepspace6.net/projects/ipv6calc.html</a></p>
 <h2>Examples</h2>
 <p>To run this program the standard way type: </p>
-<p> ipv6calc &#8211;showinfo -i -m ::1 </p>
-<p> ipv6calc &#8211;showinfo -m 127.0.0.1 </p>
-<p> ipv6calc &#8211;showinfo &#8211;show_types </p>
-<p> ipv6calc &#8211;ipv4_to_6to4addr 127.0.0.1 </p>
-<p> ipv6calc &#8211;addr_to_uncompressed ::1 </p>
+<p> ipv6calc --showinfo -i -m ::1 </p>
+<p> ipv6calc --showinfo -m 127.0.0.1 </p>
+<p> ipv6calc --showinfo --show_types </p>
+<p> ipv6calc --ipv4_to_6to4addr 127.0.0.1 </p>
+<p> ipv6calc --addr_to_uncompressed ::1 </p>
 <p> Usage of filters in pipe mode:</p>
 <dl>
 <dd>cat &lt;Apache-Logfile&gt; | ipv6calc -E ipv6.db.cc=US,iid-random</dd></dl>

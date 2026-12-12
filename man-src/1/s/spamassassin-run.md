@@ -54,7 +54,7 @@ description: "spamassassin – simple front-end filtering script for SpamAssassi
 <p> spamassassin is a simple front-end filter for SpamAssassin. </p>
 <p> Using the SpamAssassin rule base, it uses a wide range of heuristic tests on mail headers and body text to identify &#8220;spam&#8221;, also known as unsolicited bulk email. Once identified, the mail is then tagged as spam for later filtering using the user&#8217;s own mail user-agent application. </p>
 <p> The default tagging operations that take place are detailed in &#8220;TAGGING&#8221; in spamassassin. </p>
-<p> By default, message(s) are read in from STDIN (&lt; <i>mailmessage</i>), or from specified files and directories (<i>path</i> &#8230;) STDIN and files are assumed to be in <i>file</i> format, with a single message per file. Directories are assumed to be in a format where each file in the directory contains only one message (directories are not recursed and filenames containing whitespace or beginning with &#8220;.&#8221; or &#8220;,&#8221; are skipped). The options <i>&#8211;mbox</i> and <i>&#8211;mbx</i> can override the assumed format, see the appropriate OPTION information below. </p>
+<p> By default, message(s) are read in from STDIN (&lt; <i>mailmessage</i>), or from specified files and directories (<i>path</i> &#8230;) STDIN and files are assumed to be in <i>file</i> format, with a single message per file. Directories are assumed to be in a format where each file in the directory contains only one message (directories are not recursed and filenames containing whitespace or beginning with &#8220;.&#8221; or &#8220;,&#8221; are skipped). The options <i>--mbox</i> and <i>--mbx</i> can override the assumed format, see the appropriate OPTION information below. </p>
 <p> Please note that SpamAssassin is not designed to scan large messages. Don&#8217;t feed messages larger than about 500 KB to SpamAssassin, as this will consume a huge amount of memory.</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -111,7 +111,7 @@ description: "spamassassin – simple front-end filtering script for SpamAssassi
 <dt><code>-p</code> <i>prefs</i>, <code>--prefspath</code>=<i>prefs</i>, <code>--prefs-file</code>=<i>prefs</i></dt>
 <dd> Read user score preferences from <i>prefs</i> (usually <tt>&quot;$HOME/.spamassassin/user_prefs&quot;</tt>).</dd>
 <dt><code>--progress</code></dt>
-<dd> Prints a progress bar (to STDERR) showing the current progress. This option will only be useful if you are redirecting STDOUT (and not STDERR). In the case where no valid terminal is found this option will behave very much like the &#8211;showdots option in other SpamAssassin programs.</dd>
+<dd> Prints a progress bar (to STDERR) showing the current progress. This option will only be useful if you are redirecting STDOUT (and not STDERR). In the case where no valid terminal is found this option will behave very much like the --showdots option in other SpamAssassin programs.</dd>
 <dt><code>-D</code> [<i>area,&#8230;</i>], <code>--debug</code> [<i>area,&#8230;</i>]</dt>
 <dd> Produce debugging output. If no areas are listed, all debugging information is printed. Diagnostic output can also be enabled for each area individually; <i>area</i> is the area of the code to instrument. For example, to produce diagnostic output on bayes, learn, and dns, use: </dd>
 <pre>

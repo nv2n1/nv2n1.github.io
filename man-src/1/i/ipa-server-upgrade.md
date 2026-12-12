@@ -22,7 +22,7 @@ description: "ipa-server-upgrade – upgrade IPA server"
 <dt><code>--skip-version-check</code></dt>
 <dd> Skip version check. WARNING: this option may break your system</dd>
 <dt><code>--force</code></dt>
-<dd> Force upgrade (alias for &#8211;skip-version-check)</dd>
+<dd> Force upgrade (alias for --skip-version-check)</dd>
 <dt><code>--version</code></dt>
 <dd> Show IPA version</dd>
 <dt><code>-h</code>, <code>--help</code></dt>

@@ -22,13 +22,13 @@ description: "guile – a Scheme interpreter"
 <dd>After reading script, apply FUNCTION to command-line arguments</dd>
 <dt>-ds</dt>
 <dd>do -s SCRIPT at this point (note that this argument must be used in conjuction with -s)</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Describe command line options and exit</dd>
-<dt>&#8211;debug</dt>
+<dt>--debug</dt>
 <dd>Start guile with debugging evaluator and backtraces enabled (useful for debugging guile scripts)</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd>Display guile version and exit.</dd>
-<dt>&#8211;emacs</dt>
+<dt>--emacs</dt>
 <dd>Enable emacs protocol for use from within emacs (experimental)</dd>
 <dt>&#8212;</dt>
 <dd>Stop argument processing, start guile in interactive mode.</dd>

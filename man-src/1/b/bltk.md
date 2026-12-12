@@ -70,33 +70,33 @@ description: "bltk – tool kit is used to measure battery life and performance 
 <dl>
 <dt><code>-h</code>,<code> --help</code></dt>
 <dd> Help; display a help message and then exits.</dd>
-<dt><code>-V,</code> &#8211;version</dt>
+<dt><code>-V,</code> --version</dt>
 <dd> Version; display version number and then exits.</dd>
-<dt><code>-v,</code> &#8211;verbose</dt>
+<dt><code>-v,</code> --verbose</dt>
 <dd> Verbose</dd>
-<dt><code>-a,</code> &#8211;ac-ignore</dt>
+<dt><code>-a,</code> --ac-ignore</dt>
 <dd> ignore ac adapter state check (on/off)</dd>
-<dt><code>-N,</code> &#8211;time-stat-ignore</dt>
+<dt><code>-N,</code> --time-stat-ignore</dt>
 <dd> disable time statistics</dd>
-<dt><code>-A,</code> &#8211;ac-stat-ignore</dt>
+<dt><code>-A,</code> --ac-stat-ignore</dt>
 <dd> disable ac adapter statistics</dd>
-<dt><code>-c,</code> &#8211;cpu-stat-ignore</dt>
+<dt><code>-c,</code> --cpu-stat-ignore</dt>
 <dd> disable cpu load statistics</dd>
-<dt><code>-C,</code> &#8211;cpu-add-stat-ignore</dt>
+<dt><code>-C,</code> --cpu-add-stat-ignore</dt>
 <dd> disable cpu additional statistics</dd>
-<dt><code>-B,</code> &#8211;bat-stat-ignore</dt>
+<dt><code>-B,</code> --bat-stat-ignore</dt>
 <dd> disable battery statistics</dd>
-<dt><code>-X,</code> &#8211;disp-stat-ignore</dt>
+<dt><code>-X,</code> --disp-stat-ignore</dt>
 <dd> Disable display state statistics</dd>
-<dt><code>-H,</code> &#8211;hd-stat-ignore</dt>
+<dt><code>-H,</code> --hd-stat-ignore</dt>
 <dd> disable hard drive state statistics</dd>
 <dt><code>-t </code>seconds,<code> --report-time </code>seconds</dt>
 <dd> frequency of report line generation in seconds</dd>
 <dt><code>-r </code>results_dir,<code> --results </code>results_dir</dt>
 <dd> name of results directory</dd>
-<dt><code>-s,</code> &#8211;stat-ignore</dt>
+<dt><code>-s,</code> --stat-ignore</dt>
 <dd> disable all statistics</dd>
-<dt><code>-w,</code> &#8211;work-stat-ignore</dt>
+<dt><code>-w,</code> --work-stat-ignore</dt>
 <dd> disable workload statistics</dd>
 <dt><code>-m </code>{0,1},<code> --stat-memory </code>{0,1}</dt>
 <dd> dump statistics directly on disk or keep in memory, if statistics are kept in memory, it will be dumpedon disk at low battery capacity, or at the test end</dd>
@@ -107,46 +107,46 @@ description: "bltk – tool kit is used to measure battery life and performance 
 <dt><code>1</code></dt>
 <dd> memory (by default)</dd></dl>
 </dl>
-<dt><code>-i,</code> &#8211;idle-test</dt>
+<dt><code>-i,</code> --idle-test</dt>
 <dd> idle test</dd>
-<dt><code>-I,</code> &#8211;idle</dt>
+<dt><code>-I,</code> --idle</dt>
 <dd> idle workload</dd>
-<dt><code>-R,</code> &#8211;reader</dt>
+<dt><code>-R,</code> --reader</dt>
 <dd> reader workload</dd>
-<dt><code>-D,</code> &#8211;developer</dt>
+<dt><code>-D,</code> --developer</dt>
 <dd> developer workload</dd>
 <dt><code>-P,</code>&#8216;<code>--player</code></dt>
 <dd> playback workload</dd>
-<dt><code>-G,</code> &#8211;game</dt>
+<dt><code>-G,</code> --game</dt>
 <dd> 3D-gaming workload</dd>
-<dt><code>-O,</code> &#8211;office</dt>
+<dt><code>-O,</code> --office</dt>
 <dd> office productivity workload</dd>
 <dt><code>-U </code>path,<code> --user </code>path</dt>
 <dd> user-specified workload (path to executable)</dd>
 <dt><code>-g </code>routine,<code> --user-init </code>routine</dt>
 <dd> setup routines for user-specified workload</dd>
-<dt><code>-Y,</code> &#8211;discharging</dt>
+<dt><code>-Y,</code> --discharging</dt>
 <dd> battery discharge mode</dd>
-<dt><code>-Z,</code> &#8211;charging</dt>
+<dt><code>-Z,</code> --charging</dt>
 <dd> battery charge mode</dd>
 <dt><code>-J </code>pid,<code> --jobs </code>pid</dt>
 <dd> make jobs number</dd>
 <dt><code>-T </code>seconds,<code> --time </code>seconds</dt>
 <dd> workload time</dd>
-<dt><code>-F,</code> &#8211;file</dt>
+<dt><code>-F,</code> --file</dt>
 <dd> workload file</dd>
-<dt><code>-W,</code> &#8211;prog</dt>
+<dt><code>-W,</code> --prog</dt>
 <dd> workload program <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>name of player (player workload, default &#8216;mplayer&#8217;)<br/>
  <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>name of web-browser (reader workload, default &#8216;firefox&#8217;)</dd>
-<dt><code>-L,</code> &#8211;title</dt>
+<dt><code>-L,</code> --title</dt>
 <dd> title of web-browser document</dd>
-<dt><code>-M,</code> &#8211;manufacturer</dt>
+<dt><code>-M,</code> --manufacturer</dt>
 <dd> enable time and cpu load statistics only</dd>
-<dt><code>-S,</code> &#8211;show</dt>
+<dt><code>-S,</code> --show</dt>
 <dd> demo/debug mode, one iteration only</dd>
-<dt><code>-n,</code> &#8211;show-num</dt>
+<dt><code>-n,</code> --show-num</dt>
 <dd> demo/debug mode, &#8216;show-num&#8217; iteration</dd>
-<dt><code>-j,</code> &#8211;show-cnt</dt>
+<dt><code>-j,</code> --show-cnt</dt>
 <dd> demo/debug mode, &#8216;show-cnt&#8217; sub iteration</dd>
 <dt><code>-T </code>seconds,<code> --show-time </code>seconds</dt>
 <dd> demo/debug mode, debug time</dd>
@@ -156,9 +156,9 @@ description: "bltk – tool kit is used to measure battery life and performance 
 <dd> run program before test starting</dd>
 <dt><code>-E </code>application,<code> --init-prog-su </code>application</dt>
 <dd> run program as root before test starting</dd>
-<dt><code>-y,</code> &#8211;yes</dt>
+<dt><code>-y,</code> --yes</dt>
 <dd> auto &#8216;yes&#8217; answer to all questions</dd>
-<dt><code>-Q,</code> &#8211;debug</dt>
+<dt><code>-Q,</code> --debug</dt>
 <dd> debug workload (see cpu-load and disp-load below)</dd>
 <dt><code>-p </code>percent,<code> --cpu-load </code>percent</dt>
 <dd> debug workload, the time cpu loaded in percent</dd>
@@ -175,15 +175,15 @@ description: "bltk – tool kit is used to measure battery life and performance 
 <dt><code>2</code></dt>
 <dd> /dev/null, other &#8211; console</dd></dl>
 </dl>
-<dt><code>-z,</code> &#8211;debug-vars</dt>
+<dt><code>-z,</code> --debug-vars</dt>
 <dd> debug option</dd>
 <dt><code>-q </code>file,<code> --debug-vars-file </code>file</dt>
 <dd> debug option &#8211; debug variables file</dd>
-<dt><code>-x,</code> &#8211;dpms</dt>
+<dt><code>-x,</code> --dpms</dt>
 <dd> debug option &#8211; try to use display power management</dd>
-<dt><code>-u,</code> &#8211;spy</dt>
+<dt><code>-u,</code> --spy</dt>
 <dd> debug option &#8211; try to find out unexpected system activity</dd>
-<dt><code>-l,</code> &#8211;simul-laptop</dt>
+<dt><code>-l,</code> --simul-laptop</dt>
 <dd> debug option, laptop simulation</dd>
 <dt><code>-b </code>percent,<code> --bat-sync </code>percent</dt>
 <dd> debug option, battery critical capacity, default 5%</dd>
@@ -193,19 +193,19 @@ description: "bltk – tool kit is used to measure battery life and performance 
 <dd> debug option, save system files, default 0</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>bltk -I or &#8211;idle</dt>
+<dt>bltk -I or --idle</dt>
 <dd> idle workload running</dd>
-<dt>bltk -R or &#8211;reader</dt>
+<dt>bltk -R or --reader</dt>
 <dd> reader workload running</dd>
-<dt>bltk -D or &#8211;developer</dt>
+<dt>bltk -D or --developer</dt>
 <dd> developer workload running</dd>
-<dt>bltk -O or &#8211;office</dt>
+<dt>bltk -O or --office</dt>
 <dd> office workload running</dd>
-<dt>bltk -P or &#8211;player</dt>
+<dt>bltk -P or --player</dt>
 <dd> player workload running</dd>
-<dt>bltk -G or &#8211;game</dt>
+<dt>bltk -G or --game</dt>
 <dd> game workload running</dd>
-<dt>bltk -i or &#8211;idle-test -T 60 -t 1</dt>
+<dt>bltk -i or --idle-test -T 60 -t 1</dt>
 <dd> idle test running for 60 seconds, stats interval 1 second</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/5-bltk-conf/">bltk.conf</a></code>(5), <code><a href="/docs/linux/man/1-bltk_report/">bltk_report</a></code>(1)</p>

@@ -10,7 +10,7 @@ description: "amdump – back up all disks in an Amanda configuration"
 <p>amdump &#8211; back up all disks in an Amanda configuration</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amdump</code> [&#8211;no-taper] [&#8211;exact-match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> [<i>host</i>&nbsp;[<i>disk</i>&#8230;]&#8230;]</dt></dl>
+<dt> <code>amdump</code> [--no-taper] [--exact-match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> [<i>host</i>&nbsp;[<i>disk</i>&#8230;]&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>Amdump</code></p>
 <dd>is the main interface to the Amanda backup process. It loads the specified configuration and attempts to back up every disk specified by the <code><a href="/docs/linux/man/5-disklist/">disklist</a></code>(5). <code>Amdump</code> is normally run by <code>cron</code>. </dd>

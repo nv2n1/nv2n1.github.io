@@ -67,7 +67,7 @@ description: "condor_updates_stats Display output from condor_status"
 <p> <i>condor_updates_stats</i> will exit with a status value of 0 (zero) upon success, and it will exit with a nonzero value upon failure. </p>
 <h2>Examples</h2>
 <p> Assuming the default of 128 updates kept, and assuming that the update interval is 5 minutes, <i>condor_updates_stats</i> displays: </p>
-<p> $ condor_status -l host1 | condor_updates_stats &#8211;interval=300<br/>
+<p> $ condor_status -l host1 | condor_updates_stats --interval=300<br/>
  (Reading from stdin)<br/>
  *** Name/Machine = &#8216;HOST1.cs.wisc.edu&#8217; MyType = &#8216;Machine&#8217; *** </p>
 <p>&nbsp;Type: Main </p>

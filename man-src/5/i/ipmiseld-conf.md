@@ -52,9 +52,9 @@ description: "ipmiseld.conf – ipmiseld configuration file"
 <dt><code>verbose-count</code> <i>COUNT</i></dt>
 <dd>Specify default verbose count to use for <code><a href="/docs/linux/man/8-ipmi-sel/">ipmi-sel</a>(8).</code></dd>
 <dt><i>sensors-types</i> <i>TYPE-LIST</i></dt>
-<dd>Specify sensor types of SEL events to log. Multiple types can be specified separated by whitespace. Users may specify sensor types by string or by number (decimal or hex). Please see <code><a href="/docs/linux/man/8-ipmi-sel/">ipmi-sel</a>(8)</code> <i>&#8211;list-types</i> option to see possible string input types.</dd>
+<dd>Specify sensor types of SEL events to log. Multiple types can be specified separated by whitespace. Users may specify sensor types by string or by number (decimal or hex). Please see <code><a href="/docs/linux/man/8-ipmi-sel/">ipmi-sel</a>(8)</code> <i>--list-types</i> option to see possible string input types.</dd>
 <dt><i>exclude-sensor-types</i> ENSOR-TYPES-LIST</dt>
-<dd>Specify sensor types of SEL events to not log. default sensor types to not show sensor outputs for. Multiple sensor types can be specified separated by whitespace. Users may specify sensor types by string or by number. Please see <code><a href="/docs/linux/man/8-ipmi-sel/">ipmi-sel</a>(8)</code> <i>&#8211;list-types</i> option to see possible string input types.</dd>
+<dd>Specify sensor types of SEL events to not log. default sensor types to not show sensor outputs for. Multiple sensor types can be specified separated by whitespace. Users may specify sensor types by string or by number. Please see <code><a href="/docs/linux/man/8-ipmi-sel/">ipmi-sel</a>(8)</code> <i>--list-types</i> option to see possible string input types.</dd>
 <dt><code>system-event-only</code> <i>ENABLE|DISABLE</i></dt>
 <dd>Specify if output should only include system event records.</dd>
 <dt><code>oem-event-only</code> <i>ENABLE|DISABLE</i></dt>

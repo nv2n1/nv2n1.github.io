@@ -55,32 +55,32 @@ input file format:
 </pre>
 <h3>processing options</h3>
 <p>color space conversion:<br/>
-  +cp   &#8211;conv-photometric<br/>
+  +cp   --conv-photometric<br/>
           convert if YCbCr photometric interpretation (default)<br/>
 #If the compressed image uses YBR_FULL or YBR_FULL_422 photometric<br/>
 #interpretation, convert to RGB during decompression.<br/>
-  +cl   &#8211;conv-lossy<br/>
+  +cl   --conv-lossy<br/>
           convert YCbCr to RGB if lossy JPEG<br/>
 #If the compressed image is encoded in lossy JPEG, assume YCbCr<br/>
 #color model and convert to RGB.<br/>
-  +cg   &#8211;conv-guess<br/>
+  +cg   --conv-guess<br/>
           convert to RGB if YCbCr is guessed by library<br/>
 #If the underlying JPEG library &#8220;guesses&#8221; the color space of the<br/>
 #compressed image to be YCbCr, convert to RGB.<br/>
-  +cgl  &#8211;conv-guess-lossy<br/>
+  +cgl  --conv-guess-lossy<br/>
           convert to RGB if lossy JPEG and YCbCr is<br/>
           guessed by the underlying JPEG library<br/>
 #If the compressed image is encoded in lossy JPEG and the underlying<br/>
 #JPEG library &#8220;guesses&#8221; the color space to be YCbCr, convert to RGB.<br/>
-  +ca   &#8211;conv-always<br/>
+  +ca   --conv-always<br/>
           always convert YCbCr to RGB<br/>
 #If the compressed image is a color image, assume YCbCr color model<br/>
 #and convert to RGB.<br/>
-  +cn   &#8211;conv-never<br/>
+  +cn   --conv-never<br/>
           never convert color space<br/>
 #Never convert color space during decompression.<br/>
 planar configuration:<br/>
-  +pa   &#8211;planar-auto<br/>
+  +pa   --planar-auto<br/>
           automatically determine planar configuration<br/>
           from SOP class and color space (default)<br/>
 #If the compressed image is a color image, store in color &#8211; by &#8211; plane<br/>
@@ -89,23 +89,23 @@ planar configuration:<br/>
 #plane, and the revised Ultrasound image objects are stored color &#8211; by &#8211;<br/>
 #plane if the color model is YBR_FULL.Everything else is stored<br/>
 #color &#8211; by &#8211; pixel.<br/>
-  +px   &#8211;color-by-pixel<br/>
+  +px   --color-by-pixel<br/>
           always store color-by-pixel<br/>
 #If the compressed image is a color image, store in color &#8211; by &#8211; pixel<br/>
 #planar configuration.<br/>
-  +pl   &#8211;color-by-plane<br/>
+  +pl   --color-by-plane<br/>
           always store color-by-plane<br/>
 #If the compressed image is a color image, store in color &#8211; by &#8211; plane<br/>
 #planar configuration.<br/>
 SOP Instance UID:<br/>
-  +ud   &#8211;uid-default<br/>
+  +ud   --uid-default<br/>
           keep same SOP Instance UID (default)<br/>
 #Never assigns a new SOP instance UID.<br/>
-  +ua   &#8211;uid-always<br/>
+  +ua   --uid-always<br/>
           always assign new UID<br/>
 #Always assigns a new SOP instance UID.<br/>
 workaround options for incorrect JPEG encodings:<br/>
-  +w6   &#8211;workaround-pred6<br/>
+  +w6   --workaround-pred6<br/>
           enable workaround for JPEG lossless images<br/>
           with overflow in predictor 6<br/>
 #DICOM images with 16 bits / pixel have been observed &#8220;in the wild&#8221;<br/>
@@ -177,8 +177,8 @@ LittleEndianExplicitTransferSyntax             1.2.840.10008.1.2.1
 BigEndianExplicitTransferSyntax                1.2.840.10008.1.2.2
 </pre>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

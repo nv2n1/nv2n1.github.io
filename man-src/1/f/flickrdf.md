@@ -21,7 +21,7 @@ description: "flickrdf – call Flickr API"
 <dd> Show summary of options and exit.</dd>
 <dt><code>-v, --version</code></dt>
 <dd> Display the version of the program and exit.</dd>
-<dt><code>-d </code><i>DELAY</i>, &#8211;delay <i>DELAY</i></dt>
+<dt><code>-d </code><i>DELAY</i>, --delay <i>DELAY</i></dt>
 <dd> Set delay between requests to <i>DELAY</i> milliseconds.</dd>
 <dt><code>-D, --debug</code></dt>
 <dd> Print lots of debugging output.</dd>

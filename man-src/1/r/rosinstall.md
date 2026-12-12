@@ -20,7 +20,7 @@ description: "rosinstall – rosinstall command"
 <dt><code>-n, --nobuild</code></dt>
 <dd> Skip the build step for the ROS stack</dd>
 <dt><code>--rosdep-yes</code></dt>
-<dd> Pass through &#8211;rosdep-yes to rosmake</dd>
+<dd> Pass through --rosdep-yes to rosmake</dd>
 <dt><code>--continue-on-error</code></dt>
 <dd> Continue despite checkout errors </dd>
 <p> <code>--delete-changed-uris</code> Delete the local copy of a directory before changing URI. </p>

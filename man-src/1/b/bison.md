@@ -65,7 +65,7 @@ description: "bison – GNU Project parser generator (yacc replacement)"
 <dt><code>--report-file</code>=<i>FILE</i></dt>
 <dd> write report to FILE</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> same as &#8216;&#8211;report=state&#8217;</dd>
+<dd> same as &#8216;--report=state&#8217;</dd>
 <dt><code>-b</code>, <code>--file-prefix</code>=<i>PREFIX</i></dt>
 <dd> specify a PREFIX for output files</dd>
 <dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>

@@ -11,7 +11,7 @@ description: "chgrp – change group ownership"
 <p> chgrp &#8211; change group ownership </p>
 <h2>SYNOPSIS</h2>
 <p> <code>chgrp</code> [<i>OPTION</i>]&#8230; <i>GROUP FILE</i>&#8230;<br/>
- <code>chgrp</code> [<i>OPTION</i>]&#8230; <i>&#8211;reference=RFILE FILE</i>&#8230;</p>
+ <code>chgrp</code> [<i>OPTION</i>]&#8230; <i>--reference=RFILE FILE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Change the group of each FILE to GROUP. With <code>--reference</code>, change the group of each FILE to that of RFILE.</p>
 <dl>

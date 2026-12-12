@@ -261,9 +261,9 @@ $ wimapply bkup-2013-08-20.dwm --ref=bkup-base.wim 1 \
 <p> Easy enough, and the above examples of imaging directory trees work on both UNIX-like systems and Windows. Next, capture a WIM with several non-default options, including XPRESS (&quot;fast&quot;) compression, an integrity table, no messing with absolute symbolic links, and an image name and description:</p>
 <dl>
 <dd>
-<p> wimlib-imagex capture somedir mywim.wim &#8211;compress=fast \</p>
+<p> wimlib-imagex capture somedir mywim.wim --compress=fast \</p>
 </dd><dl>
-<dd> &#8211;check &#8211;norpfix &quot;Some Name&quot; &quot;Some Description&quot;</dd></dl>
+<dd> --check --norpfix &quot;Some Name&quot; &quot;Some Description&quot;</dd></dl>
 </dl>
 <p> Capture an entire NTFS volume into a new WIM file and name the image &quot;Windows 7&quot;. On UNIX-like systems, this requires using the special mode described in <code>NTFS VOLUME CAPTURE (UNIX)</code> where <i>SOURCE</i> is a file or block device containing an NTFS filesystem:</p>
 <dl>
@@ -278,7 +278,7 @@ $ wimapply bkup-2013-08-20.dwm --ref=bkup-base.wim 1 \
 <dd>
 <p> wimlib-imagex capture /dev/sda2 windows7.wim &quot;Windows 7&quot; \ </p>
 </dd><dl>
-<dd> &#8211;pipable</dd></dl>
+<dd> --pipable</dd></dl>
 </dl>
 <p> Same as above, but instead of writing the pipable WIM to the file &quot;windows7.wim&quot;, write it directly to standard output through a pipe into some other program &quot;someprog&quot;, which could, for example, be a program or script that streams the data to a server. Note that <code>--pipable</code> need not be explicitly specified when using standard output as the WIM &quot;file&quot;:</p>
 <dl>

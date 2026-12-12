@@ -205,7 +205,7 @@ description: "varnishd – HTTP accelerator daemon"
 <h3>cc_command</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> Default: &quot;exec gcc -std=gnu99 -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong &#8211;param=ssp-buffer-size=4 -grecord-gcc-switches -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -m64 -mtune=generic -Wall -Werror -Wno-error=unused-result -pthread -fpic -shared -Wl,-x -o %o %s&quot;</dd>
+<dd> Default: &quot;exec gcc -std=gnu99 -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong --param=ssp-buffer-size=4 -grecord-gcc-switches -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -m64 -mtune=generic -Wall -Werror -Wno-error=unused-result -pthread -fpic -shared -Wl,-x -o %o %s&quot;</dd>
 <dt>&bull;</dt>
 <dd> Flags: must_reload </dd>
 <p> Command used for compiling the C source code to a <a href="/docs/linux/man/3-dlopen/">dlopen</a>(3) loadable object. Any occurrence of %s in the string will be replaced with the source file name, and %o will be replaced with the output file name.</dl>

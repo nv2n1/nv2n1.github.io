@@ -9,7 +9,7 @@ description: "bundle-outdated – List installed gems with newer versions availa
 
 <p><code>bundle-outdated</code> &#8211; List installed gems with newer versions available </p>
 <h2>Synopsis</h2>
-<p><code>bundle outdated</code> [GEM] [&#8211;local] [&#8211;pre] [&#8211;source] [&#8211;strict] [&#8211;parseable | &#8211;porcelain] [&#8211;group=GROUP] [&#8211;groups] [&#8211;update-strict] [&#8211;patch|&#8211;minor|&#8211;major] [&#8211;filter-major] [&#8211;filter-minor] [&#8211;filter-patch] [&#8211;only-explicit]</p>
+<p><code>bundle outdated</code> [GEM] [--local] [--pre] [--source] [--strict] [--parseable | --porcelain] [--group=GROUP] [--groups] [--update-strict] [--patch|&#8211;minor|&#8211;major] [--filter-major] [--filter-minor] [--filter-patch] [--only-explicit]</p>
 <h2>Description</h2>
 <p>Outdated lists the names and versions of gems that have a newer version available in the given source. Calling outdated with [GEM [GEM]] will only check for newer versions of the given gems. Prerelease gems are ignored by default. If your gems are up to date, Bundler will exit with a status of 0. Otherwise, it will exit 1.</p>
 <h2>Options</h2>
@@ -29,7 +29,7 @@ description: "bundle-outdated – List installed gems with newer versions availa
 <dt><code>--groups</code></dt>
 <dd>List gems organized by groups.</dd>
 <dt><code>--update-strict</code></dt>
-<dd>Strict conservative resolution, do not allow any gem to be updated past latest &#8211;patch | &#8211;minor| &#8211;major.</dd>
+<dd>Strict conservative resolution, do not allow any gem to be updated past latest --patch | --minor| --major.</dd>
 <dt><code>--minor</code></dt>
 <dd>Prefer updating only to next minor version.</dd>
 <dt><code>--major</code></dt>

@@ -10,10 +10,10 @@ description: "euca-delete-vpc – Delete a VPC"
 
 <p> euca-delete-vpc &#8211; Delete a VPC</p>
 <h2>SYNOPSIS</h2>
-<p> euca-delete-vpc [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION]</p>
+<p> euca-delete-vpc [--show-empty-fields] [-U URL] [--region USER [at] REGION]</p>
 <dl>
-<dt>[-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug]</dt>
-<dd> [&#8211;debugger] [&#8211;version] [-h] VPC</dd></dl>
+<dt>[-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug]</dt>
+<dd> [--debugger] [--version] [-h] VPC</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Delete a VPC</p>
 <h3>positional arguments:</h3>

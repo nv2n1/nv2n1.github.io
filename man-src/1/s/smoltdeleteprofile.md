@@ -16,19 +16,19 @@ description: "smoltDeleteProfie – Delete Smolt hardware profile from server"
 </dl>
 <h2>Options</h2>
 <dl COMPACT>
-<dt>-s <i>SMOON_URL</i>, &#8211;server=<i>SMOON_URL</i></dt>
+<dt>-s <i>SMOON_URL</i>, --server=<i>SMOON_URL</i></dt>
 <dd>Specify the URL of the server</dd>
-<dt>-u <i>USERAGENT</i>, &#8211;useragent=<i>USERAGENT</i>, &#8211;user_agent=<i>USERAGENT</i></dt>
+<dt>-u <i>USERAGENT</i>, --useragent=<i>USERAGENT</i>, --user_agent=<i>USERAGENT</i></dt>
 <dd>Specify HTTP user agent (default &quot;smolt/0.97&quot;)</dd>
-<dt>-t <i>TIMEOUT</i>, &#8211;timeout=<i>TIMEOUT</i></dt>
+<dt>-t <i>TIMEOUT</i>, --timeout=<i>TIMEOUT</i></dt>
 <dd>Specify HTTP timeout in seconds (default 60.0 seconds)</dd>
-<dt>&#8211;uuidFile=<i>UUIDFILE</i></dt>
+<dt>--uuidFile=<i>UUIDFILE</i></dt>
 <dd>Specify which UUID to use; useful for debugging and testing</dd>
-<dt>-d, &#8211;debug</dt>
+<dt>-d, --debug</dt>
 <dd>Enable debug information</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd>Show program&#8217;s version number and exit</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd>Show this help message and exit</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-smoltsendprofile/">smoltSendProfile</a></code>(1), <code><a href="/docs/linux/man/1-smoltgui/">smoltGui</a></code>(1).</p>

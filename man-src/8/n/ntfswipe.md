@@ -16,7 +16,7 @@ description: "ntfswipe – overwrite unused space on an NTFS volume"
 <p>Below is a summary of all the options that <code>ntfswipe</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>--</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
 <dl>
 <dt><code>-a</code>, <code>--all</code></dt>
-<dd>Wipe all unused space. This may take significant time. If the option &#8211;unused-fast (or -U) is also present, the faster wiping method is used.</dd>
+<dd>Wipe all unused space. This may take significant time. If the option --unused-fast (or -U) is also present, the faster wiping method is used.</dd>
 <dt><code>-b</code>, <code>--bytes</code> BYTE-LIST</dt>
 <dd>Define the allowed replacement bytes which are drawn randomly to overwrite the unused space. BYTE-LIST is a comma-separated list of values in range 0-255 expressed in octal, decimal or hexadecimal base.</dd>
 <dt><code>-c</code>, <code>--count</code> NUM</dt>

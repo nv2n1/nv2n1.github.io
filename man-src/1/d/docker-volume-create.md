@@ -24,7 +24,7 @@ $ docker run -d -v hello:/world busybox ls /world
 <p> The mount is created inside the container&#8217;s /src directory. Docker does not support relative paths for mount points inside the container. </p>
 <p> Multiple containers can use the same volume in the same time period. This is useful if two containers need access to shared data. For example, if one container writes and the other reads the data. </p>
 <h2>Driver specific options</h2>
-<p> Some volume drivers may take options to customize the volume creation. Use the -o or &#8211;opt flags to pass driver options: </p>
+<p> Some volume drivers may take options to customize the volume creation. Use the -o or --opt flags to pass driver options: </p>
 <dl>
 <dd>
 <pre>

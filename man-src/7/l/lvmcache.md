@@ -77,7 +77,7 @@ using dm-cache (with cachepool):
 <p> If a main LV has logical block size 512 (with an existing xfs file system using that size), then it cannot use a cache pool with a 4096 logical block size. If the cache pool is attached, the main LV will likely fail to mount. </p>
 <p> To avoid this problem, use a mkfs option to specify a 4096 block size for the file system, or attach the cache pool before running mkfs.</p>
 <h3>dm-writecache block size</h3>
-<p>The dm-writecache block size can be 4096 bytes (the default), or 512 bytes. The default 4096 has better performance and should be used except when 512 is necessary for compatibility. The dm-writecache block size is specified with &#8211;cachesettings block_size=4096|512 when caching is started. </p>
+<p>The dm-writecache block size can be 4096 bytes (the default), or 512 bytes. The default 4096 has better performance and should be used except when 512 is necessary for compatibility. The dm-writecache block size is specified with --cachesettings block_size=4096|512 when caching is started. </p>
 <p> When a file system like xfs already exists on the main LV prior to caching, and the file system is using a block size of 512, then the writecache block size should be set to 512. (The file system will likely fail to mount if writecache block size of 4096 is used in this case.) </p>
 <p> Check the xfs sector size while the fs is mounted: </p>
 <pre>$ xfs_info /dev/vg/main
@@ -85,7 +85,7 @@ Look for sectsz=512 or sectsz=4096</pre>
 <p>The writecache block size should be chosen to match the xfs sectsz value. </p>
 <p> It is also possible to specify a sector size of 4096 to mkfs.xfs when creating the file system. In this case the writecache block size of 4096 can be used.</p>
 <h3>dm-writecache settings</h3>
-<p>Tunable parameters can be passed to the dm-writecache kernel module using the &#8211;cachesettings option when caching is started, e.g. </p>
+<p>Tunable parameters can be passed to the dm-writecache kernel module using the --cachesettings option when caching is started, e.g. </p>
 <pre>$ lvconvert --type writecache --cachevol fast \
  --cachesettings 'high_watermark=N writeback_jobs=N' vg/main</pre>
 <p>Tunable options are: </p>
@@ -120,21 +120,21 @@ $ lvcreate -n fastmeta -L MetadataSize vg /dev/fast2
 $ lvconvert --type cache-pool --poolmetadata fastmeta vg/fast</pre>
 <p>Then use the cache pool LV to start caching the main LV: </p>
 <pre>$ lvconvert --type cache --cachepool fast vg/main</pre>
-<p>A variation of the same procedure automatically creates a cache pool when caching is started. To do this, use a standard LV as the &#8211;cachepool (this will hold cache data), and use another standard LV as the &#8211;poolmetadata (this will hold cache metadata). LVM will create a cache pool LV from the two specified LVs, and use the cache pool to start caching the main LV. </p>
+<p>A variation of the same procedure automatically creates a cache pool when caching is started. To do this, use a standard LV as the --cachepool (this will hold cache data), and use another standard LV as the --poolmetadata (this will hold cache metadata). LVM will create a cache pool LV from the two specified LVs, and use the cache pool to start caching the main LV. </p>
 <pre>$ lvcreate -n fast -L DataSize vg /dev/fast1
 $ lvcreate -n fastmeta -L MetadataSize vg /dev/fast2
 $ lvconvert --type cache --cachepool fast --poolmetadata fastmeta vg/main</pre>
 <h3>dm-cache cache modes</h3>
 <p>The default dm-cache cache mode is &quot;writethrough&quot;. Writethrough ensures that any data written will be stored both in the cache and on the origin LV. The loss of a device associated with the cache in this case would not mean the loss of any data. </p>
 <p> A second cache mode is &quot;writeback&quot;. Writeback delays writing data blocks from the cache back to the origin LV. This mode will increase performance, but the loss of a cache device can result in lost data. </p>
-<p> With the &#8211;cachemode option, the cache mode can be set when caching is started, or changed on an LV that is already cached. The current cache mode can be displayed with the cache_mode reporting option: </p>
+<p> With the --cachemode option, the cache mode can be set when caching is started, or changed on an LV that is already cached. The current cache mode can be displayed with the cache_mode reporting option: </p>
 <p> <code>lvs -o+cache_mode VG/LV</code> </p>
 <p> <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>allocation/cache_mode</code><br/>
  defines the default cache mode. </p>
 <pre>$ lvconvert --type cache --cachevol fast \
  --cachemode writethrough vg/main</pre>
 <h3>dm-cache chunk size</h3>
-<p>The size of data blocks managed by dm-cache can be specified with the &#8211;chunksize option when caching is started. The default unit is KiB. The value must be a multiple of 32KiB between 32KiB and 1GiB. </p>
+<p>The size of data blocks managed by dm-cache can be specified with the --chunksize option when caching is started. The default unit is KiB. The value must be a multiple of 32KiB between 32KiB and 1GiB. </p>
 <p> Using a chunk size that is too large can result in wasteful use of the cache, in which small reads and writes cause large sections of an LV to be stored in the cache. However, choosing a chunk size that is too small can result in more overhead trying to manage the numerous chunks that become mapped into the cache. Overhead can include both excessive CPU time searching for chunks, and excessive memory tracking chunks. </p>
 <p> Command to display the chunk size:<br/>
  <code>lvs -o+chunksize VG/LV</code> </p>
@@ -145,7 +145,7 @@ $ lvconvert --type cache --cachepool fast --poolmetadata fastmeta vg/main</pre>
 <h3>dm-cache cache policy</h3>
 <p>The dm-cache subsystem has additional per-LV parameters: the cache policy to use, and possibly tunable parameters for the cache policy. Three policies are currently available: &quot;smq&quot; is the default policy, &quot;mq&quot; is an older implementation, and &quot;cleaner&quot; is used to force the cache to write back (flush) all cached writes to the origin LV. </p>
 <p> The older &quot;mq&quot; policy has a number of tunable parameters. The defaults are chosen to be suitable for the majority of systems, but in special circumstances, changing the settings can improve performance. </p>
-<p> With the &#8211;cachepolicy and &#8211;cachesettings options, the cache policy and settings can be set when caching is started, or changed on an existing cached LV (both options can be used together). The current cache policy and settings can be displayed with the cache_policy and cache_settings reporting options: </p>
+<p> With the --cachepolicy and --cachesettings options, the cache policy and settings can be set when caching is started, or changed on an existing cached LV (both options can be used together). The current cache policy and settings can be displayed with the cache_policy and cache_settings reporting options: </p>
 <p> <code>lvs -o+cache_policy,cache_settings VG/LV</code> </p>
 <pre>Change the cache policy and settings of an existing LV.
 $ lvchange --cachepolicy mq --cachesettings \
@@ -157,7 +157,7 @@ $ lvchange --cachepolicy mq --cachesettings \
 <h3>dm-cache spare metadata LV</h3>
 <p>See <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7) for a description of the &quot;pool metadata spare&quot; LV. The same concept is used for cache pools.</p>
 <h3>dm-cache metadata formats</h3>
-<p>There are two disk formats for dm-cache metadata. The metadata format can be specified with &#8211;cachemetadataformat when caching is started, and cannot be changed. Format <code>2</code> has better performance; it is more compact, and stores dirty bits in a separate btree, which improves the speed of shutting down the cache. With <code>auto</code>, lvm selects the best option provided by the current dm-cache kernel module.</p>
+<p>There are two disk formats for dm-cache metadata. The metadata format can be specified with --cachemetadataformat when caching is started, and cannot be changed. Format <code>2</code> has better performance; it is more compact, and stores dirty bits in a separate btree, which improves the speed of shutting down the cache. With <code>auto</code>, lvm selects the best option provided by the current dm-cache kernel module.</p>
 <h3>mirrored cache device</h3>
 <p>The fast LV holding the cache can be created as a raid1 mirror so that it can tolerate a device failure. (When using dm-cache with separate data and metadata LVs, each of the sub-LVs can use raid1.) </p>
 <pre>$ lvcreate -n main -L Size vg /dev/slow
@@ -168,7 +168,7 @@ $ lvconvert --type cache --cachevol fast vg/main</pre>
 <pre>$ lvcreate --type cache --name Name --size Size VG/LV [PV]</pre>
 <p>In this command, the specified LV already exists, and is the main LV to be cached. The command creates a new cache pool with the given name and size, using the optionally specified PV (typically an ssd). Then it attaches the new cache pool to the existing main LV to begin caching. </p>
 <p> (Note: ensure that the specified main LV is a standard LV. If a cache pool LV is mistakenly specified, then the command does something different.) </p>
-<p> (Note: the type option is interpreted differently by this command than by normal lvcreate commands in which &#8211;type specifies the type of the newly created LV. In this case, an LV with type cache-pool is being created, and the existing main LV is being converted to type cache.)</p>
+<p> (Note: the type option is interpreted differently by this command than by normal lvcreate commands in which --type specifies the type of the newly created LV. In this case, an LV with type cache-pool is being created, and the existing main LV is being converted to type cache.)</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5), <code><a href="/docs/linux/man/8-lvchange/">lvchange</a></code>(8), <code><a href="/docs/linux/man/8-lvcreate/">lvcreate</a></code>(8), <code><a href="/docs/linux/man/8-lvdisplay/">lvdisplay</a></code>(8), <code><a href="/docs/linux/man/8-lvextend/">lvextend</a></code>(8), <code><a href="/docs/linux/man/8-lvremove/">lvremove</a></code>(8), <code><a href="/docs/linux/man/8-lvrename/">lvrename</a></code>(8), <code><a href="/docs/linux/man/8-lvresize/">lvresize</a></code>(8), <code><a href="/docs/linux/man/8-lvs/">lvs</a></code>(8), <code><a href="/docs/linux/man/8-vgchange/">vgchange</a></code>(8), <code><a href="/docs/linux/man/8-vgmerge/">vgmerge</a></code>(8), <code><a href="/docs/linux/man/8-vgreduce/">vgreduce</a></code>(8), <code><a href="/docs/linux/man/8-vgsplit/">vgsplit</a></code>(8) </p>
 </dl>

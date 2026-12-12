@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongswan_pki-signcrl/"
 description: "pki –signcrl – Issue a Certificate Revocation List (CRL) using a CA certificate and key"
 ---
 
-<p>pki &#8211;signcrl &#8211; Issue a Certificate Revocation List (CRL) using a CA certificate and key</p>
+<p>pki --signcrl &#8211; Issue a Certificate Revocation List (CRL) using a CA certificate and key</p>
 <h2>Synopsis</h2>
 <p><code>--cakey~</code><i>file</i><code>|--cakeyid~</code><i>hex</i> <code>--cacert~</code><i>file</i> [ <code>--lifetime </code><i>days</i> ] [ <code>--this-update </code><i>datetime</i> ] [ <code>--next-update </code><i>datetime</i> ] [ <code>--lastcrl </code><i>crl</i> ] [ <code>--basecrl </code><i>crl</i> ] [ <code>--crluri </code><i>uri</i> ] [ <code>--digest </code><i>digest</i> ] [ [<code>--reason&nbsp;</code><i>reason</i>]&nbsp;[<code>--date&nbsp;</code><i>ts</i>]&nbsp;<code>--cert&nbsp;</code><i>file</i><code>|--serial&nbsp;</code><i>hex</i> ] [ <code>--outform </code><i>encoding</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>
@@ -57,10 +57,10 @@ description: "pki –signcrl – Issue a Certificate Revocation List (CRL) using
 <dd>Hexadecimal encoded serial number of the certificate to revoke.</dd></dl>
 <h2>Examples</h2>
 <p>Revoke a certificate: </p>
-<p>&nbsp;&nbsp;pki &#8211;signcrl &#8211;cacert ca_cert.der &#8211;cakey ca_key.der&nbsp;\<br/>
-&#8211;reason superseded &#8211;cert cert.der&nbsp;&gt;&nbsp;crl.der </p>
+<p>&nbsp;&nbsp;pki --signcrl --cacert ca_cert.der --cakey ca_key.der&nbsp;\<br/>
+--reason superseded --cert cert.der&nbsp;&gt;&nbsp;crl.der </p>
 <p> Update an existing CRL with two new revocations, using the certificate&#8217;s serial number, but no reason: </p>
-<p>&nbsp;&nbsp;pki &#8211;signcrl &#8211;cacert ca_cert.der &#8211;cakey ca_key.der&nbsp;\<br/>
-&#8211;lastcrl old_crl.der &#8211;serial 0123 &#8211;serial 0345&nbsp;&gt;&nbsp;crl.der </p>
+<p>&nbsp;&nbsp;pki --signcrl --cacert ca_cert.der --cakey ca_key.der&nbsp;\<br/>
+--lastcrl old_crl.der --serial 0123 --serial 0345&nbsp;&gt;&nbsp;crl.der </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-pki/">pki</a></code>(1)</p>

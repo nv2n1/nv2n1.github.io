@@ -9,7 +9,7 @@ description: "plmpower – control Insteon/X10 devices via SmartLabs PLM 2412S"
 
 <p>plmpower &#8211; control Insteon/X10 devices via SmartLabs PLM 2412S</p>
 <h2>Synopsis</h2>
-<p><code>plmpower</code> <i>&#8211;device serial-port</i> </p>
+<p><code>plmpower</code> <i>--device serial-port</i> </p>
 <h2>Description</h2>
 <p><code>plmpower</code> is a helper program for <code>powerman</code> which enables communication with Insteon/X10 devices via SmartLabs Power Line Modem, model 2412S. It is run interactively by the powerman daemon. It can also be useful as a standalone tool for debugging X10/Insteon networks based on the above device.</p>
 <h2>Network Setup</h2>
@@ -18,11 +18,11 @@ description: "plmpower – control Insteon/X10 devices via SmartLabs PLM 2412S"
 <p> Once everything is working, configure <code>powermand</code> to run <code>plmpower</code> as a coprocess as described in <a href="/docs/linux/man/5-powerman-conf/">powerman.conf</a>(5).</p>
 <h2>Options</h2>
 <dl>
-<dt><i>-d, &#8211;device serial-port</i></dt>
+<dt><i>-d, --device serial-port</i></dt>
 <dd>Specify the path to the special file connected to the PLM&#8217;s serial port.</dd>
-<dt><i>-t, &#8211;timeout msec</i></dt>
+<dt><i>-t, --timeout msec</i></dt>
 <dd>Set the Insteon timeout to the specified number of milliseconds (default 1000).</dd>
-<dt><i>-x, &#8211;x10-attempts number</i></dt>
+<dt><i>-x, --x10-attempts number</i></dt>
 <dd>Set the number of times to run every X10 command (default 3). X10 does not provide an ACK/NAK mechanism like Insteon so we cannot be certain that any particular X10 command completed, therefore X10 commands are issued multiple times to increase confidence.</dd></dl>
 <h2>Interactive Commands</h2>
 <p>The following commands are accepted at the plmpower&gt; prompt. Address arguments may be Insteon (e.g. 1A.2B.3C) or X10 (e.g. G12).</p>

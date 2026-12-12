@@ -29,11 +29,11 @@ description: "–"
 <dt><code>mode: Determine the output mode. Valid modes are aqtextaq, aqtracaq,</code></dt>
 <dd>aqpdfaq, aqmarkdownaq and aqrdocaq. The aqpdfaq and aqmarkdownaq modes create PDF or Markdown formatted files in the /tmp directory. Note that aqtracaq mode only works on Puppet Labs servers. The default mode is aqtextaq. In aqrdocaq mode you must provide aqmanifests-pathaq</dd>
 <dt><code>reference: Build a particular reference. Get a list of references by</code></dt>
-<dd>running +puppetdoc &#8211;list+.</dd></dl>
+<dd>running +puppetdoc --list+.</dd></dl>
 <h2>Example</h2>
 <p>$ puppetdoc -r type &gt; /tmp/type_reference.rst </p>
 <p> or </p>
-<p> $ puppetdoc &#8211;outputdir /tmp/rdoc &#8211;mode rdoc /path/to/manifests </p>
+<p> $ puppetdoc --outputdir /tmp/rdoc --mode rdoc /path/to/manifests </p>
 <p> or </p>
 <p> $ puppetdoc /etc/puppet/manifests/site.pp </p>
 <p> or </p>

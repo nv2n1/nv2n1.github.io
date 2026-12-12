@@ -9,7 +9,7 @@ description: "gpt_extract_data – Print out package metadata as shell variables
 
 <p><code>gpt_extract_data</code> &#8211; Print out package metadata as shell variables</p>
 <h2>Synopsis</h2>
-<p>gpt_extract_data [&#8211;name &#8211;version &#8211;build_env ] pkg_data_file</p>
+<p>gpt_extract_data [--name --version --build_env ] pkg_data_file</p>
 <h2>Description</h2>
 <p><code>gpt_extract_data</code> Print out package metadata as shell variables.</p>
 <h2>Options</h2>

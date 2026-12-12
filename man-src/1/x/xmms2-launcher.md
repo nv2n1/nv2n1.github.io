@@ -17,11 +17,11 @@ description: "xmms2-launcher – XMMS2 daemon launcher"
 <p> <i>xmms2-launcher</i> includes command line options to change the way in which the daemon is invoked.</p>
 <dl>
 <dt><code>These</code>options<code>are</code>currently<code>recognised:</code></dt>
-<dt><i>-l logfile / &#8211;logfile=logfile</i></dt>
+<dt><i>-l logfile / --logfile=logfile</i></dt>
 <dd> Write log file to <i>logfile</i> instead of the default log file location</dd>
-<dt><i>&#8211; P pidfile / &#8211;pidfile=pidfile</i></dt>
+<dt><i>&#8211; P pidfile / --pidfile=pidfile</i></dt>
 <dd> Write the pid of <i>xmms2d</i> to the file specified by <i>pidfile</i></dd>
-<dt><i>-? / &#8211;help </i></dt>
+<dt><i>-? / --help </i></dt>
 <dd> Show help options</dd></dl>
 <h2>FILES</h2>
 <dl>

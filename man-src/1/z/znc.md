@@ -30,7 +30,7 @@ description: "znc – An advanced IRC bouncer"
 <dd> Don&#8217;t fork the ZNC process into the background.</dd>
 <dt><code>-D</code>, <code>--debug</code></dt>
 <dd> Print debug output to the console. Implies <code>--foreground</code>.</dd>
-<dt><code>-d</code><i> DATADIR</i>, &#8211;datadir=<i>DATADIR</i></dt>
+<dt><code>-d</code><i> DATADIR</i>, --datadir=<i>DATADIR</i></dt>
 <dd> Specify another datadir. This is where <code>znc</code> saves everything.</dd>
 <dt><code>-c</code>, <code>--makeconf</code></dt>
 <dd> Interactively create a new configuration.</dd>
@@ -58,13 +58,13 @@ description: "znc – An advanced IRC bouncer"
 <dt><i>/usr/local/include/znc/</i></dt>
 <dd> These are the headers needed for compiling own modules.</dd>
 <dt><i>~/.znc</i></dt>
-<dd> This is the default datadir. The following paths assume that you use this. If you change this via <i>&#8211;datadir</i> then the following lines are relative to that dir.</dd>
+<dd> This is the default datadir. The following paths assume that you use this. If you change this via <i>--datadir</i> then the following lines are relative to that dir.</dd>
 <dt><i>~/.znc/znc.pem</i></dt>
-<dd> This is the server certificate <code>znc</code> uses for listening on SSL ports. You can generate this via <i>&#8211;makepem</i> and you may replace this with your own certificate, if you want to.</dd>
+<dd> This is the server certificate <code>znc</code> uses for listening on SSL ports. You can generate this via <i>--makepem</i> and you may replace this with your own certificate, if you want to.</dd>
 <dt><i>~/.znc/modules/</i></dt>
 <dd> If you compile your own modules, you can save them here.</dd>
 <dt><i>~/.znc/configs/znc.conf</i></dt>
-<dd> This is the path to <i>znc.conf</i>. Use <i>&#8211;makeconf</i> for an easy way to generate it.</dd>
+<dd> This is the path to <i>znc.conf</i>. Use <i>--makeconf</i> for an easy way to generate it.</dd>
 <dt><i>~/.znc/users/</i><code>USERNAME</code><i>/</i></dt>
 <dd> The data for every user is saved in this dir. <code>USERNAME</code> refers to the user name of that user.</dd>
 <dt><i>~/.znc/users/</i><code>USERNAME</code><i>/moddata/</i><code>MODULENAME</code><i>/</i></dt>

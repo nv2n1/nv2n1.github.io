@@ -15,25 +15,25 @@ git check - ignore[&lt;options&gt;]&lt;pathname&gt;... git check - ignore[&lt;op
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> For each pathname given via the command-line or from a file via <code>--stdin</code>, check whether the file is excluded by .gitignore (or other input files to the exclude mechanism) and output the path if it is excluded. </p>
-<p> By default, tracked files are not shown at all since they are not subject to exclude rules; but see &#8216;&#8211;no-index&#8217;.</p>
+<p> By default, tracked files are not shown at all since they are not subject to exclude rules; but see &#8216;--no-index&#8217;.</p>
 <h2>OPTIONS</h2>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Don&#8217;t output anything, just set exit status. This is only valid with a single pathname.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Instead of printing the paths that are excluded, for each path that matches an exclude pattern, print the exclude pattern together with the path. (Matching an exclude pattern usually means the path is excluded, but if the pattern begins with <i>!</i> then it is a negated pattern and matching it means the path is NOT excluded.) </dd>
 <p> For precedence rules within and between exclude sources, see <code><a href="/docs/linux/man/5-gitignore/">gitignore</a></code>(5).</dl>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl>
 <dd> Read pathnames from the standard input, one per line, instead of from the command-line.</dd></dl>
 <p> -z</p>
 <dl>
 <dd> The output format is modified to be machine-parsable (see below). If <code>--stdin</code> is also given, input paths are separated with a NUL character instead of a linefeed character.</dd></dl>
-<p> -n, &#8211;non-matching</p>
+<p> -n, --non-matching</p>
 <dl>
 <dd> Show given paths which don&#8217;t match any pattern. This only makes sense when <code>--verbose</code> is enabled, otherwise it would not be possible to distinguish between paths which match a pattern and those which don&#8217;t.</dd></dl>
-<p> &#8211;no-index</p>
+<p> --no-index</p>
 <dl>
 <dd> Don&#8217;t look in the index when undertaking the checks. This can be used to debug why a path became tracked by e.g. <code>git add .</code> and was not ignored by the rules as expected by the user or when developing patterns including negation to match a path previously added with <code>git add -f</code>.</dd></dl>
 <h2>OUTPUT</h2>

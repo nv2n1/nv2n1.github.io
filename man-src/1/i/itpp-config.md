@@ -10,8 +10,8 @@ description: "itpp-config – script to get information about intalled IT++ libr
 
 <p> itpp-config &#8211; script to get information about intalled IT++ library prefix, compiler flags and its version</p>
 <h2>SYNOPSIS</h2>
-<p> <code>itpp-config</code> [&#8211;prefix] [&#8211;exec-prefix] [&#8211;debug] [&#8211;static]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;cflags]&nbsp;[&#8211;libs]&nbsp;[&#8211;help]&nbsp;[&#8211;version] </p>
+<p> <code>itpp-config</code> [--prefix] [--exec-prefix] [--debug] [--static]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--cflags]&nbsp;[--libs]&nbsp;[--help]&nbsp;[--version] </p>
 <h2>DESCRIPTION</h2>
 <p> <i>itpp-config</i> is a tool that can be used to determine the compiler and linker flags required for compiling and linking programs that use IT++. It can be also used for checking the intalled libitpp library version. </p>
 <h2>OPTIONS</h2>

@@ -50,7 +50,7 @@ $ watchgnupg --force --time-only $(gpgconf --list-dirs socketdir)/S.log
 log-file socket://
 </pre>
 </dd></dl>
-<p> If the default socket as given above and returned by &quot;echo $(gpgconf &#8211;list-dirs socketdir)/S.log&quot; is not desired an arbitrary socket name can be specified, for example &#8216;<i><a href="socket:///home/foo/bar/mysocket">socket:///home/foo/bar/mysocket</a></i>&#8216;. For debugging purposes it is also possible to do remote logging. Take care if you use this feature because the information is send in the clear over the network. Use this syntax in the conf files: </p>
+<p> If the default socket as given above and returned by &quot;echo $(gpgconf --list-dirs socketdir)/S.log&quot; is not desired an arbitrary socket name can be specified, for example &#8216;<i><a href="socket:///home/foo/bar/mysocket">socket:///home/foo/bar/mysocket</a></i>&#8216;. For debugging purposes it is also possible to do remote logging. Take care if you use this feature because the information is send in the clear over the network. Use this syntax in the conf files: </p>
 <dl>
 <dd>
 <pre>

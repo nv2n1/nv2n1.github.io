@@ -51,11 +51,11 @@ description: "pulseaudio – The PulseAudio Sound System"
 <dt><code>--fail</code><i>[=BOOL]</i></dt>
 <dd> Fail startup when any of the commands specified in the startup script <i>default.pa</i> (see below) fails.</dd>
 <dt><code>--high-priority</code><i>[=BOOL]</i></dt>
-<dd> Try to acquire a high Unix nice level. This will only succeed if the calling user has a non-zero RLIMIT_NICE resource limit set (on systems that support this), or we&#8217;re configured to be run as system daemon (see <i>&#8211;system</i> above). It is recommended to enable this, since it is only a negligible security risk (see below).</dd>
+<dd> Try to acquire a high Unix nice level. This will only succeed if the calling user has a non-zero RLIMIT_NICE resource limit set (on systems that support this), or we&#8217;re configured to be run as system daemon (see <i>--system</i> above). It is recommended to enable this, since it is only a negligible security risk (see below).</dd>
 <dt><code>--realtime</code><i>[=BOOL]</i></dt>
-<dd> Try to acquire a real-time scheduling for PulseAudio&#8217;s I/O threads. This will only succeed if the calling user has a non-zero RLIMIT_RTPRIO resource limit set (on systems that support this), or rtkit is available and allows PulseAudio to enable real-time scheduling, or we are configured to be run as system daemon (see <i>&#8211;system</i> above).</dd>
+<dd> Try to acquire a real-time scheduling for PulseAudio&#8217;s I/O threads. This will only succeed if the calling user has a non-zero RLIMIT_RTPRIO resource limit set (on systems that support this), or rtkit is available and allows PulseAudio to enable real-time scheduling, or we are configured to be run as system daemon (see <i>--system</i> above).</dd>
 <dt><code>--disallow-module-loading</code><i>[=BOOL]</i></dt>
-<dd> Disallow module loading after startup. This is a security feature since it disallows additional module loading during runtime and on user request. It is highly recommended when <i>&#8211;system</i> is used (see above). Note however, that this breaks certain features like automatic module loading on hot plug.</dd>
+<dd> Disallow module loading after startup. This is a security feature since it disallows additional module loading during runtime and on user request. It is highly recommended when <i>--system</i> is used (see above). Note however, that this breaks certain features like automatic module loading on hot plug.</dd>
 <dt><code>--disallow-exit</code><i>[=BOOL]</i></dt>
 <dd> Disallow user requested exit</dd>
 <dt><code>--exit-idle-time</code><i>=SECS</i></dt>

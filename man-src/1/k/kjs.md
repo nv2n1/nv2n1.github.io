@@ -11,7 +11,7 @@ description: "kjs – KDE ECMAScript compatible interpreter"
 <p> kjs &#8211; KDE ECMAScript compatible interpreter </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>kjs</code> [[&#8211;help] | [-help] | [-h]] [[-e<i>&nbsp;statement</i>]] [<i>script</i>]</dt></dl>
+<dt> <code>kjs</code> [[--help] | [-help] | [-h]] [[-e<i>&nbsp;statement</i>]] [<i>script</i>]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>kjs</code></p>
 <dd>is KDE ECMAScript/JavaScript engine.</dd>

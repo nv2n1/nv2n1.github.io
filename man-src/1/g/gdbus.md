@@ -11,11 +11,11 @@ description: "gdbus – Tool for working with D-Bus objects"
 <p> gdbus &#8211; Tool for working with D-Bus objects </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>gdbus</code> introspect [&#8211;system | &#8211;session | &#8211;address&nbsp;<i>address</i>] &#8211;dest&nbsp;<i>bus_name</i> &#8211;object-path&nbsp;<i>/path/to/object</i> [&#8211;xml] [&#8211;recurse] [&#8211;only-properties]</dt>
-<dt> <code>gdbus</code> monitor [&#8211;system | &#8211;session | &#8211;address&nbsp;<i>address</i>] &#8211;dest&nbsp;<i>bus_name</i> [&#8211;object-path&nbsp;<i>/path/to/object</i>]</dt>
-<dt> <code>gdbus</code> call [&#8211;system | &#8211;session | &#8211;address&nbsp;<i>address</i>] &#8211;dest&nbsp;<i>bus_name</i> &#8211;object-path&nbsp;<i>/path/to/object</i> &#8211;method&nbsp;<i>org.project.InterfaceName.MethodName</i> [&#8211;timeout&nbsp;<i>seconds</i> | &#8211;interactive] ARG1 ARG2&#8230;</dt>
-<dt> <code>gdbus</code> emit [&#8211;system | &#8211;session | &#8211;address&nbsp;<i>address</i>] &#8211;object-path&nbsp;<i>/path/to/object</i> &#8211;signal&nbsp;<i>org.project.InterfaceName.SignalName</i> [&#8211;dest&nbsp;<i>unique_bus_name</i>] ARG1 ARG2&#8230;</dt>
-<dt> <code>gdbus</code> wait [&#8211;system | &#8211;session | &#8211;address&nbsp;<i>address</i>] &#8211;activate&nbsp;<i>bus_name</i> [&#8211;timeout&nbsp;<i>seconds</i>] <i>bus_name</i></dt>
+<dt> <code>gdbus</code> introspect [--system | --session | --address&nbsp;<i>address</i>] --dest&nbsp;<i>bus_name</i> --object-path&nbsp;<i>/path/to/object</i> [--xml] [--recurse] [--only-properties]</dt>
+<dt> <code>gdbus</code> monitor [--system | --session | --address&nbsp;<i>address</i>] --dest&nbsp;<i>bus_name</i> [--object-path&nbsp;<i>/path/to/object</i>]</dt>
+<dt> <code>gdbus</code> call [--system | --session | --address&nbsp;<i>address</i>] --dest&nbsp;<i>bus_name</i> --object-path&nbsp;<i>/path/to/object</i> --method&nbsp;<i>org.project.InterfaceName.MethodName</i> [--timeout&nbsp;<i>seconds</i> | --interactive] ARG1 ARG2&#8230;</dt>
+<dt> <code>gdbus</code> emit [--system | --session | --address&nbsp;<i>address</i>] --object-path&nbsp;<i>/path/to/object</i> --signal&nbsp;<i>org.project.InterfaceName.SignalName</i> [--dest&nbsp;<i>unique_bus_name</i>] ARG1 ARG2&#8230;</dt>
+<dt> <code>gdbus</code> wait [--system | --session | --address&nbsp;<i>address</i>] --activate&nbsp;<i>bus_name</i> [--timeout&nbsp;<i>seconds</i>] <i>bus_name</i></dt>
 <dt> <code>gdbus</code> help</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>gdbus</code></p>
@@ -102,7 +102,7 @@ $ gdbus introspect-- system-- dest org.freedesktop.NetworkManager-- object - pat
 <p> The <code>--recurse</code> and <code>--only-properties</code> options can be useful when wanting to inspect all objects owned by a particular process: </p>
 <dl>
 <dd>
-$ gdbus introspect&#8211; system&#8211; dest org.freedesktop.UPower&#8211; object &#8211; path / &#8211;recurse&#8211; only &#8211; properties node /<br/>
+$ gdbus introspect&#8211; system&#8211; dest org.freedesktop.UPower&#8211; object &#8211; path / --recurse&#8211; only &#8211; properties node /<br/>
 {<br/>
     node / org<br/>
     {<br/>

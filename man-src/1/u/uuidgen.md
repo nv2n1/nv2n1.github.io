@@ -46,7 +46,7 @@ description: "uuidgen – create a new UUID value"
 <h2>CONFORMING TO</h2>
 <p> OSF DCE 1.1</p>
 <h2>EXAMPLES</h2>
-<p> uuidgen &#8211;sha1 &#8211;namespace @dns &#8211;name &quot;<a rel="nofollow" href="http://www.example.com">www.example.com</a>&quot;</p>
+<p> uuidgen --sha1 --namespace @dns --name &quot;<a rel="nofollow" href="http://www.example.com">www.example.com</a>&quot;</p>
 <h2>AUTHORS</h2>
 <p> <code>uuidgen</code> was written by Andreas Dilger for <code>libuuid</code>(3).</p>
 <h2>SEE ALSO</h2>

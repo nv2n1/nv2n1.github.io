@@ -19,17 +19,17 @@ description: "ltrace – A library call tracer"
 <p> Its use is very similar to <code><a href="/docs/linux/man/1-strace/">strace</a>(1)</code>. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-a, &#8211;align <i>column</dt>
+<dt>-a, --align <i>column</dt>
 <dd> Align return values in a specific column</i> (default column is 5/8 of screen width).</dd>
 <dt>-A <i>maxelts</dt>
 <dd> Maximum number of array elements to print before suppressing the rest with an ellipsis (&quot;&#8230;&quot;). This also limits number of recursive structure expansions.</dd>
-<dt>-b, &#8211;no-signals</dt>
+<dt>-b, --no-signals</dt>
 <dd> Disable printing of signals recieved by the traced process.</dd>
 <dt>-c</dt>
 <dd> Count time and calls for each library call and report a summary on program exit.</dd>
-<dt>-C, &#8211;demangle</dt>
+<dt>-C, --demangle</dt>
 <dd> Decode (demangle) low-level symbol names into user-level names. Besides removing any initial underscore prefix used by the system, this makes C++ function names readable.</dd>
-<dt>-D, &#8211;debug </i>mask<i></dt>
+<dt>-D, --debug </i>mask<i></dt>
 <dd> Show debugging output of </i><code>ltrace</code> itself. <i>mask</i> is a number with internal meaning that&#8217;s not really well defined at all. <i>mask</i> of 77 shows all debug messages, which is what you usually need.</dd>
 <dt>-e <i>filter</dt>
 <dd> A qualifying expression which modifies which library calls to trace. The format of the filter expression is described in the section </i><code>FILTER EXPRESSIONS</code>. If more than one -e option appears on the command line, the library calls that match any of them are traced. If no -e is given, <code>@MAIN</code> is assumed as a default.</dd>
@@ -37,18 +37,18 @@ description: "ltrace – A library call tracer"
 <dd> Trace child processes as they are created by currently traced processes as a result of the <a href="/docs/linux/man/2-fork/">fork</a>(2) or <a href="/docs/linux/man/2-clone/">clone</a>(2) system calls. The new process is attached immediately.</dd>
 <dt>-F <i>filename</dt>
 <dd> Load an alternate config file. Normally, /etc/ltrace.conf and ~/.ltrace.conf will be read (the latter only if it exists). Use this option to load the given file or files instead of those two default files. See <a href="/docs/linux/man/5-ltrace-conf/">ltrace.conf</a>(5) for details on the syntax of ltrace configuration files.</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Show a summary of the options to ltrace and exit.</dd>
 <dt>-i</dt>
 <dd> Print the instruction pointer at the time of the library call.</dd>
-<dt>-l, &#8211;library library_pattern</dt>
+<dt>-l, --library library_pattern</dt>
 <dd> Display only calls to functions implemented by libraries that match library_pattern.</i> Multiple library patters can be specified with several instances of this option. Syntax of library_pattern is described in section <code>FILTER EXPRESSIONS</code>. </dd>
 <p> Note that while this option selects calls that might be directed to the selected libraries, there&#8217;s no actual guarantee that the call won&#8217;t be directed elsewhere due to e.g. LD_PRELOAD or simply dependency ordering. If you want to make sure that symbols in given library are actually called, use <code>-x @</code><i>library_pattern</i> instead.</p>
 <dt>-L</dt>
 <dd> When no -e option is given, don&#8217;t assume the default action of <code>@MAIN</code>.</dd>
-<dt>-n, &#8211;indent <i>nr</dt>
+<dt>-n, --indent <i>nr</dt>
 <dd> Indent trace output by nr</i> spaces for each level of call nesting. Using this option makes the program flow visualization easy to follow. This indents uselessly also functions that never return, such as service functions for throwing exceptions in the C++ runtime.</dd>
-<dt>-o, &#8211;output <i>filename</dt>
+<dt>-o, --output <i>filename</dt>
 <dd> Write the trace output to the file filename</i> rather than to stderr.</dd>
 <dt>-p <i>pid</dt>
 <dd> Attach to the process with the process ID pid</i> and begin tracing. This option can be used together with passing a command to execute. It is possible to attach to several processes by passing more than one option -p.</dd>
@@ -68,11 +68,11 @@ description: "ltrace – A library call tracer"
 <dd> Show the time spent inside each call. This records the time difference between the beginning and the end of each call.</dd>
 <dt>-u username</dt>
 <dd> Run command with the userid, groupid and supplementary groups of username</i>. This option is only useful when running as root and enables the correct execution of setuid and/or setgid binaries.</dd>
-<dt>-w, &#8211;where <i>nr</dt>
+<dt>-w, --where <i>nr</dt>
 <dd> Show backtrace of nr</i> stack frames for each traced function. This option enabled only if libunwind support was enabled at compile time.</dd>
 <dt>-x <i>filter</dt>
 <dd> A qualifying expression which modifies which symbol table entry points to trace. The format of the filter expression is described in the section </i><code>FILTER EXPRESSIONS</code>. If more than one -x option appears on the command line, the symbols that match any of them are traced. No entry points are traced if no -x is given.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Show the version number of ltrace and exit. </dd>
 </dl>
 <h2>FILTER EXPRESSIONS</h2>

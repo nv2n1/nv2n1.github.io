@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongswan_pki-issue/"
 description: "pki –issue – Issue a certificate using a CA certificate and key"
 ---
 
-<p>pki &#8211;issue &#8211; Issue a certificate using a CA certificate and key</p>
+<p>pki --issue &#8211; Issue a certificate using a CA certificate and key</p>
 <h2>Synopsis</h2>
 <p>[ <code>--in </code><i>file</i> ] [ <code>--type </code><i>type</i> ] <code>--cakey~</code><i>file</i><code>|--cakeyid~</code><i>hex</i> <code>--cacert~</code><i>file</i> [ <code>--dn </code><i>subject-dn</i> ] [ <code>--san </code><i>subjectAltName</i> ] [ <code>--lifetime </code><i>days</i> ] [ <code>--not-before </code><i>datetime</i> ] [ <code>--not-after </code><i>datetime</i> ] [ <code>--serial </code><i>hex</i> ] [ <code>--flag </code><i>flag</i> ] [ <code>--digest </code><i>digest</i> ] [ <code>--ca</code> ] [ <code>--crl </code><i>uri&nbsp;</i>[<code>--crlissuer&nbsp;</code><i>issuer</i>] ] [ <code>--ocsp </code><i>uri</i> ] [ <code>--pathlen </code><i>len</i> ] [ <code>--nc-permitted </code><i>name</i> ] [ <code>--addrblock </code><i>block</i> ] [ <code>--nc-excluded </code><i>name</i> ] [ <code>--policy-mapping </code><i>mapping</i> ] [ <code>--policy-explicit </code><i>len</i> ] [ <code>--policy-inhibit </code><i>len</i> ] [ <code>--policy-any </code><i>len</i> ] [ <code>--cert-policy </code><i>oid&nbsp;</i>[<code>--cps-uri&nbsp;</code><i>uri</i>]&nbsp;[<code>--user-notice&nbsp;</code><i>text</i>] ] [ <code>--outform </code><i>encoding</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>
@@ -85,9 +85,9 @@ description: "pki –issue – Issue a certificate using a CA certificate and ke
 <dd>User notice for certificatePolicy.</dd></dl>
 <h2>Examples</h2>
 <p>To save repetitive typing, command line options can be stored in files. Lets assume <i>pki.opt</i> contains the following contents: </p>
-<p>&nbsp;&nbsp;&#8211;cacert ca_cert.der &#8211;cakey ca_key.der &#8211;digest sha256<br/>
-&nbsp;&nbsp;&#8211;flag serverAuth &#8211;lifetime 1460 &#8211;type pkcs10 </p>
+<p>&nbsp;&nbsp;&#8211;cacert ca_cert.der --cakey ca_key.der --digest sha256<br/>
+&nbsp;&nbsp;&#8211;flag serverAuth --lifetime 1460 --type pkcs10 </p>
 <p> Then the following command can be used to issue a certificate based on a given PKCS#10 certificate request and the options above: </p>
-<p>&nbsp;&nbsp;pki &#8211;issue &#8211;options pki.opt &#8211;in req.der&nbsp;&gt;&nbsp;cert.der </p>
+<p>&nbsp;&nbsp;pki --issue --options pki.opt --in req.der&nbsp;&gt;&nbsp;cert.der </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-pki/">pki</a></code>(1)</p>

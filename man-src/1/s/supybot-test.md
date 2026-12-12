@@ -21,7 +21,7 @@ description: "supybot-test – Runs the test suite for a Supybot plugin"
 <dd> Show summary of options.</dd>
 <dt><code>-c</code>, <code>--clean</code></dt>
 <dd> Cleans the various data/conf/logs directories before running tests.</dd>
-<dt><code>-t</code> TIMEOUT, &#8211;timeout=TIMEOUT</dt>
+<dt><code>-t</code> TIMEOUT, --timeout=TIMEOUT</dt>
 <dd> Specifies the timeout for tests to return responses.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Sets the verbose flag, logging extra information about each test that runs.</dd>
@@ -29,7 +29,7 @@ description: "supybot-test – Runs the test suite for a Supybot plugin"
 <dd> Prevents the network-based tests from being run.</dd>
 <dt><code>--trace</code></dt>
 <dd> Traces all calls made. Unless you&#8217;re really in a pinch, you probably shouldn&#8217;t do this; it results in copious amounts of output.</dd>
-<dt>, &#8211;plugins-dir=PLUGINSDIR</dt>
+<dt>, --plugins-dir=PLUGINSDIR</dt>
 <dd> Looks in the given directory for plugins and loads the tests for all of them.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-python/">python</a></i>(1), <i><a href="/docs/linux/man/1-supybot/">supybot</a></i>(1), <i><a href="/docs/linux/man/1-supybot-botchk/">supybot-botchk</a></i>(1), <i><a href="/docs/linux/man/1-supybot-wizard/">supybot-wizard</a></i>(1), <i><a href="/docs/linux/man/1-supybot-adduser/">supybot-adduser</a></i>(1), <i><a href="/docs/linux/man/1-supybot-plugin-doc/">supybot-plugin-doc</a></i>(1), <i><a href="/docs/linux/man/1-supybot-plugin-create/">supybot-plugin-create</a></i>(1)</p>

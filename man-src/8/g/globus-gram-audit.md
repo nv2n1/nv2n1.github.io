@@ -9,7 +9,7 @@ description: "globus-gram-audit – Load GRAM5 audit records into a database"
 
 <p>globus-gram-audit &#8211; Load GRAM5 audit records into a database</p>
 <h2>Synopsis</h2>
-<p><code>globus-gram-audit</code> [ &#8211;conf <i>CONFIG-FILE</i> ] [ &#8211;create | &#8211;update=<i>OLD-VERSION</i> ] [ &#8211;check ] [ &#8211;delete ] [ &#8211;audit-directory=<i>AUDITDIR</i> ] [ &#8211;quiet ]</p>
+<p><code>globus-gram-audit</code> [ --conf <i>CONFIG-FILE</i> ] [ --create | --update=<i>OLD-VERSION</i> ] [ --check ] [ --delete ] [ --audit-directory=<i>AUDITDIR</i> ] [ --quiet ]</p>
 <h2>Description</h2>
 <p>The <code>globus-gram-audit</code> program loads audit records to an SQL-based database. It reads /etc/globus-job-manager.conf by default to determine the audit directory and then uploads all files in that directory that contain valid audit records to the database configured by the <code>globus_gram_job_manager_auditing_setup_scripts</code> package. If the upload completes successfully, the audit files will be removed. </p>
 <p> The full set of command-line options to <code>globus-gram-audit</code> consist of: </p>

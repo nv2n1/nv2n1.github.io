@@ -21,14 +21,14 @@ description: "bcp – extract subsets of Boost"
 <p> With <code>--help</code>, prints a quick usage reminder. </p>
 <p> It is useful for Boost authors who want to distribute their library separately from Boost and for Boost users who want to distribute a subset of Boost with their application.</p>
 <h3><i>module-list</i></h3>
-<p> When the &#8211;scan option is not used, a list of Boost files or library names to copy. It can be:</p>
+<p> When the --scan option is not used, a list of Boost files or library names to copy. It can be:</p>
 <dl>
 <dd> &#8211; The name of a tool: for example &quot;build&quot; will find &quot;tools/build&quot;.</dd>
 <dd> &#8211; The name of a library: for example &quot;regex&quot;.</dd>
 <dd> &#8211; The title of a header: for example &quot;scoped_ptr&quot; will find &quot;boost/scoped_ptr.hpp&quot;.</dd>
 <dd> &#8211; The name of a header: for example &quot;scoped_ptr.hpp&quot; will find &quot;boost/scoped_ptr.hpp&quot;.</dd>
 <dd> &#8211; The name of a file: for example &quot;boost/regex.hpp&quot;.</dd></dl>
-<p> When the &#8211;scan option is used, a list of (probably non-boost) files to scan for Boost dependencies, the files in the module list are not therefore copied/listed.</p>
+<p> When the --scan option is used, a list of (probably non-boost) files to scan for Boost dependencies, the files in the module list are not therefore copied/listed.</p>
 <h3>File dependencies</h3>
 <p> C++ source files are scanned for #includes, all #includes present in the Boost source tree will then be scanned for their dependencies and so on. </p>
 <p> C++ source files are associated with the name of a library, if that library has source code (and possibly build data), then include that source in the dependencies. </p>
@@ -66,4 +66,4 @@ description: "bcp – extract subsets of Boost"
 <dd> Creates a HTML report called boost-regex-report.html for the Boost module regex.hpp.</dd></dl>
 <h2>AUTHORS</h2>
 <p> Author of bcp is John Maddock. </p>
-<p> Author of this manpage is Domenico Andreoli, who copied stuff from bcp &#8211;help and the HTML documentation. </p>
+<p> Author of this manpage is Domenico Andreoli, who copied stuff from bcp --help and the HTML documentation. </p>

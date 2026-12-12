@@ -161,7 +161,7 @@ description: "Claws Mail – a GTK+ based fast email and news client"
 <dt><code>--attach file1 [file2]&#8230;</code></dt>
 <dd> open composition window with specified files attached</dd>
 <dt><code>--compose</code> &quot;mailto:<i>%t</i>?subject=<i>%s</i>&amp;cc=<i>%c</i>&amp;body=<i>%b</i>&quot;</dt>
-<dd> this syntax can be used in web-browsers and CLI to open a pre-populated Compose window. Possible fields after the destination recipient are: subject, from, cc, bcc, in-reply-to, body, insert (insert a file in body part, needs an absolute path), attach (attach a file, needs an absolute path, see also: &#8211;attach)</dd>
+<dd> this syntax can be used in web-browsers and CLI to open a pre-populated Compose window. Possible fields after the destination recipient are: subject, from, cc, bcc, in-reply-to, body, insert (insert a file in body part, needs an absolute path), attach (attach a file, needs an absolute path, see also: --attach)</dd>
 <dt><code>--receive</code></dt>
 <dd> receive new messages</dd>
 <dt><code>--receive-all</code></dt>

@@ -9,13 +9,13 @@ description: "new-kernel-pkg – tool to script kernel installation"
 
 <p>new-kernel-pkg &#8211; tool to script kernel installation </p>
 <h2>Synopsis</h2>
-<p><code>new-kernel-pkg</code> [-v] [&#8211;mkinitrd] [&#8211;rminitrd] [&#8211;dracut]<br/>
-&nbsp;[&#8211;initrdfile=<i>initrd-image</i>&nbsp;[&#8211;depmod]&nbsp;[&#8211;rmmoddep]<br/>
-&nbsp;[&#8211;kernel-args=<i>args</i>]&nbsp;[&#8211;remove-args=<i>args</i>]<br/>
-&nbsp;[&#8211;banner=<i>banner</i>]&nbsp;[&#8211;multiboot=<i>multiboot</i>]<br/>
-&nbsp;[&#8211;mbargs=<i>mbargs</i>]&nbsp;[&#8211;make-default]&nbsp;[&#8211;add-dracut-args]<br/>
-&nbsp;[&#8211;add-plymouth-initrd]&nbsp;[&#8211;host-only]<br/>
-&nbsp;&lt;&#8211;install | &#8211;remove | &#8211;update | &#8211;rpmposttrans&gt;&nbsp;&lt;kernel-version&gt; </p>
+<p><code>new-kernel-pkg</code> [-v] [--mkinitrd] [--rminitrd] [--dracut]<br/>
+&nbsp;[--initrdfile=<i>initrd-image</i>&nbsp;[--depmod]&nbsp;[--rmmoddep]<br/>
+&nbsp;[--kernel-args=<i>args</i>]&nbsp;[--remove-args=<i>args</i>]<br/>
+&nbsp;[--banner=<i>banner</i>]&nbsp;[--multiboot=<i>multiboot</i>]<br/>
+&nbsp;[--mbargs=<i>mbargs</i>]&nbsp;[--make-default]&nbsp;[--add-dracut-args]<br/>
+&nbsp;[--add-plymouth-initrd]&nbsp;[--host-only]<br/>
+&nbsp;&lt;&#8211;install | --remove | --update | --rpmposttrans&gt;&nbsp;&lt;kernel-version&gt; </p>
 <h2>Description</h2>
 <p><code>new-kernel-pkg</code> is a tool used in packaging to automate the installation of a new kernel, including the creation of an initial ram filesystem image, updating of bootloader configuration, and other associated tasks. </p>
 <h2>Options</h2>
@@ -27,7 +27,7 @@ description: "new-kernel-pkg – tool to script kernel installation"
 <dt><code>--rminitrd</code></dt>
 <dd>Remove an initial ram filesystem image. </dd>
 <dt><code>--dracut</code></dt>
-<dd>When creating a new initial ram filesystem image, use <a href="/docs/linux/man/8-dracut/">dracut</a>(8) rather than <a href="/docs/linux/man/8-mkinitrd/">mkinitrd</a>(8). Used in conjunction with &#8211;mkinitrd . </dd>
+<dd>When creating a new initial ram filesystem image, use <a href="/docs/linux/man/8-dracut/">dracut</a>(8) rather than <a href="/docs/linux/man/8-mkinitrd/">mkinitrd</a>(8). Used in conjunction with --mkinitrd . </dd>
 <dt><code>--initrdfile</code>=<i>initrd-image</i></dt>
 <dd>Use the specified file as the initial ram filesystem image. </dd>
 <dt><code>--depmod</code></dt>

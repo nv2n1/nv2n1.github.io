@@ -88,7 +88,7 @@ description: "mpd.conf – Music Player Daemon configuration file"
 <h2>Required Audio Output Parameters</h2>
 <dl>
 <dt><code>type &lt;type&gt;</code></dt>
-<dd>This specifies the audio output type. See the list of supported outputs in mpd &#8211;version for possible values.</dd>
+<dd>This specifies the audio output type. See the list of supported outputs in mpd --version for possible values.</dd>
 <dt><code>name &lt;name&gt;</code></dt>
 <dd>This specifies a unique name for the audio output.</dd></dl>
 <h2>Optional Audio Output Parameters</h2>

@@ -15,10 +15,10 @@ description: "amgtar – Amanda Application to interface with GNU Tar"
 <p>This section lists the properties that control amgtar&#8217;s functionality. See <code><a href="/docs/linux/man/7-amanda-applications/">amanda-applications</a></code>(7) for information on application properties and how they are configured. </p>
 <p> ATIME-PRESERVE</p>
 <dl>
-<dd>If &quot;YES&quot; (the default), amgtar use the <i>&#8211;atime-preserve=system</i> option of gnutar to not update the atime of all files accessed; if &quot;NO&quot;, gnutar will updates the atime for all files accessed. This property works only if you have gnutar 1.15.90 or newer, if not, you must set ATIME_PRESERVE to &quot;NO&quot;.</dd></dl>
+<dd>If &quot;YES&quot; (the default), amgtar use the <i>--atime-preserve=system</i> option of gnutar to not update the atime of all files accessed; if &quot;NO&quot;, gnutar will updates the atime for all files accessed. This property works only if you have gnutar 1.15.90 or newer, if not, you must set ATIME_PRESERVE to &quot;NO&quot;.</dd></dl>
 <p> CHECK-DEVICE</p>
 <dl>
-<dd>If &quot;YES&quot; (the default), amgtar checks that the device number doesn&#8217;t change for each file. If &quot;NO&quot;, changes in device number are ignored. To ignore device numbers, tar must support the <i>&#8211;no-check-device</i> option (gnutar 1.19.90 and newer). This option is needed for some filesystems and devices on which device numbers change frequently, such as LVM or FiberChannel.</dd></dl>
+<dd>If &quot;YES&quot; (the default), amgtar checks that the device number doesn&#8217;t change for each file. If &quot;NO&quot;, changes in device number are ignored. To ignore device numbers, tar must support the <i>--no-check-device</i> option (gnutar 1.19.90 and newer). This option is needed for some filesystems and devices on which device numbers change frequently, such as LVM or FiberChannel.</dd></dl>
 <p> COMMAND-OPTIONS</p>
 <dl>
 <dd>If set, theses options are passed asis to gtar. Each option must be a different value of the property. Some option can break how amanda do backup, use it with care. </dd>
@@ -38,7 +38,7 @@ description: "amgtar – Amanda Application to interface with GNU Tar"
 <dd>The path to the gnutar binary. The default is set when Amanda is built.</dd></dl>
 <p> IGNORE-ZEROS</p>
 <dl>
-<dd>If &quot;YES&quot; (the default), use the <i>&#8211;ignore-zeros</i> argument of gtar on recovery, set it to &quot;NO&quot; if you do not want that argument.</dd></dl>
+<dd>If &quot;YES&quot; (the default), use the <i>--ignore-zeros</i> argument of gtar on recovery, set it to &quot;NO&quot; if you do not want that argument.</dd></dl>
 <p> INCLUDE-LIST-GLOB</p>
 <dl>
 <dd>A filename containing include glob expression for the restore command.</dd></dl>
@@ -47,25 +47,25 @@ description: "amgtar – Amanda Application to interface with GNU Tar"
 <dd>A filename containing exclude glob expression for the restore command.</dd></dl>
 <p> ONE-FILE-SYSTEM</p>
 <dl>
-<dd>If &quot;YES&quot; (the default), do not allow gnutar to cross filesystem boundaries. If &quot;NO&quot;, gnutar will cross filesystem boundaries. This corresponds to the <i>&#8211;one-filesystem</i> option of gnutar.</dd></dl>
+<dd>If &quot;YES&quot; (the default), do not allow gnutar to cross filesystem boundaries. If &quot;NO&quot;, gnutar will cross filesystem boundaries. This corresponds to the <i>--one-filesystem</i> option of gnutar.</dd></dl>
 <p> TAR-BLOCKSIZE</p>
 <dl>
-<dd>Block size of Nx512 bytes (default N=20). This corresponds to the <i>&#8211;blocking-factor</i> option of gnutar.</dd></dl>
+<dd>Block size of Nx512 bytes (default N=20). This corresponds to the <i>--blocking-factor</i> option of gnutar.</dd></dl>
 <p> SPARSE</p>
 <dl>
-<dd>If &quot;YES&quot; (the default), gnutar will store sparse files efficiently. If &quot;NO&quot;, then the <i>&#8211;sparse</i> option is not given to gnutar, and it will not try to detect sparse files.</dd></dl>
+<dd>If &quot;YES&quot; (the default), gnutar will store sparse files efficiently. If &quot;NO&quot;, then the <i>--sparse</i> option is not given to gnutar, and it will not try to detect sparse files.</dd></dl>
 <p> NO-UNQUOTE</p>
 <dl>
-<dd>If &quot;NO&quot; (the default), gnutar doesn&#8217;t get the <i>&#8211;no-unquote</i> option and the diskname can&#8217;t have some characters, eg. &#8216;\&#8217;. If &quot;YES&quot;, then the <i>&#8211;no-unquote</i> option is given to gnutar and the diskname can have any characters. This option is available only if you are using tar-1.16 or newer.</dd></dl>
+<dd>If &quot;NO&quot; (the default), gnutar doesn&#8217;t get the <i>--no-unquote</i> option and the diskname can&#8217;t have some characters, eg. &#8216;\&#8217;. If &quot;YES&quot;, then the <i>--no-unquote</i> option is given to gnutar and the diskname can have any characters. This option is available only if you are using tar-1.16 or newer.</dd></dl>
 <p> ACLS</p>
 <dl>
-<dd>Default &quot;NO&quot;. If &quot;YES&quot;, gnutar will preserve ACL extended attributes. This corresponds to the <i>&#8211;acls</i> gnutar option. Requires a GNU Tar with nonstandard extended attribute patches from the Fedora Project.</dd></dl>
+<dd>Default &quot;NO&quot;. If &quot;YES&quot;, gnutar will preserve ACL extended attributes. This corresponds to the <i>--acls</i> gnutar option. Requires a GNU Tar with nonstandard extended attribute patches from the Fedora Project.</dd></dl>
 <p> SELINUX</p>
 <dl>
-<dd>Default &quot;NO&quot;. If &quot;YES&quot;, gnutar will preserve SELinux extended attributes on Linux. This corresponds to the <i>&#8211;selinux</i> gnutar option. Requires a GNU Tar with nonstandard extended attribute patches from the Fedora Project.</dd></dl>
+<dd>Default &quot;NO&quot;. If &quot;YES&quot;, gnutar will preserve SELinux extended attributes on Linux. This corresponds to the <i>--selinux</i> gnutar option. Requires a GNU Tar with nonstandard extended attribute patches from the Fedora Project.</dd></dl>
 <p> XATTRS</p>
 <dl>
-<dd>Default &quot;NO&quot;. If &quot;YES&quot;, gnutar will preserve all extended attributes. This corresponds to the <i>&#8211;xattrs</i> gnutar option. If enabled, this option also implies the ACLS and SELINUX properties, regardless of their settings, as they are implemented as extended attributes. Requires a GNU Tar with nonstandard extended attribute patches from the Fedora Project.</dd></dl>
+<dd>Default &quot;NO&quot;. If &quot;YES&quot;, gnutar will preserve all extended attributes. This corresponds to the <i>--xattrs</i> gnutar option. If enabled, this option also implies the ACLS and SELINUX properties, regardless of their settings, as they are implemented as extended attributes. Requires a GNU Tar with nonstandard extended attribute patches from the Fedora Project.</dd></dl>
 <p> EXIT-HANDLING</p>
 <dl>
 <dd>List which exit status of gtar are good or bad. eg. &quot;1=GOOD 2=BAD&quot;, exit status of 1 will produce a good backup, exit status of 2 will give an error.</dd></dl>

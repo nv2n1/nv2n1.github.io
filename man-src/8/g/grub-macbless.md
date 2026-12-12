@@ -9,7 +9,7 @@ description: "grub-macbless – bless a mac file/directory"
 
 <p>grub-macbless &#8211; bless a mac file/directory</p>
 <h2>Synopsis</h2>
-<p><code>grub-macbless</code> [<i>OPTION</i>&#8230;] <i>&#8211;ppc PATH|&#8211;x86 FILE</i></p>
+<p><code>grub-macbless</code> [<i>OPTION</i>&#8230;] <i>--ppc PATH|&#8211;x86 FILE</i></p>
 <h2>Description</h2>
 <p>Mac-style bless on HFS or HFS+</p>
 <dl>

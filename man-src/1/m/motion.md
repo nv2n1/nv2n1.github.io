@@ -435,7 +435,7 @@ description: "motion – Detect motion using a video4linux device"
  If you do not specify -c or the filename you give Motion does not exist, Motion will search for the configuration file called &#8216;motion.conf&#8217; in the following order:<br/>
  1. Current directory from where motion was invoked<br/>
  2. Then in a directory called &#8216;.motion&#8217; in the current users home directory (shell environment variable $HOME). E.g. /home/goofy/.motion/motion.conf<br/>
- 3. The directory defined by the &#8211;sysconfdir=DIR when running .configure during installation of Motion (If this option was not defined the default is /usr/local/etc/)<br/>
+ 3. The directory defined by the --sysconfdir=DIR when running .configure during installation of Motion (If this option was not defined the default is /usr/local/etc/)<br/>
  If you have write access to /usr/local/etc then the editor recommends having only one motion.conf file in the default /usr/local/etc/ directory.<br/>
  Motion has a configuration file in the distribution package called motion-dist.conf. When you run &#8216;make install&#8217; this files gets copied to the /usr/local/etc directory.<br/>
  The configuration file needs to be renamed from motion-dist.conf to motion.conf. The original file is called motion-dist.conf so that your perfectly working motion.conf file does not accidentally get overwritten when you re-install or upgrade to a newer version of Motion.<br/>

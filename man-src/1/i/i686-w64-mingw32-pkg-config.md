@@ -10,7 +10,7 @@ description: "pkg-config – Return metainformation about installed libraries"
 
 <p> pkg-config &#8211; Return metainformation about installed libraries</p>
 <h2>SYNOPSIS</h2>
-<p> <code>pkg-config</code> [&#8211;modversion] [&#8211;version] [&#8211;help] [&#8211;print-errors] [&#8211;silence-errors] [&#8211;errors-to-stdout] [&#8211;debug] [&#8211;cflags] [&#8211;libs] [&#8211;libs-only-L] [&#8211;libs-only-l] [&#8211;cflags-only-I] [&#8211;variable=VARIABLENAME] [&#8211;define-variable=VARIABLENAME=VARIABLEVALUE] [&#8211;print-variables] [&#8211;uninstalled] [&#8211;exists] [&#8211;atleast-version=VERSION] [&#8211;exact-version=VERSION] [&#8211;max-version=VERSION] [&#8211;list-all] [LIBRARIES&#8230;] [&#8211;print-provides] [&#8211;print-requires] [&#8211;print-requires-private] [LIBRARIES&#8230;]</p>
+<p> <code>pkg-config</code> [--modversion] [--version] [--help] [--print-errors] [--silence-errors] [--errors-to-stdout] [--debug] [--cflags] [--libs] [--libs-only-L] [--libs-only-l] [--cflags-only-I] [--variable=VARIABLENAME] [--define-variable=VARIABLENAME=VARIABLEVALUE] [--print-variables] [--uninstalled] [--exists] [--atleast-version=VERSION] [--exact-version=VERSION] [--max-version=VERSION] [--list-all] [LIBRARIES&#8230;] [--print-provides] [--print-requires] [--print-requires-private] [LIBRARIES&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> The <i>pkg-config</i> program is used to retrieve information about installed libraries in the system. It is typically used to compile and link against one or more libraries. Here is a typical usage scenario in a Makefile: </p>
 <pre>
@@ -23,74 +23,74 @@ program: program.c
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><i>&#8211;modversion</i></dt>
+<dt><i>--modversion</i></dt>
 <dd> Requests that the version information of the libraries specified on the command line be displayed. If <i>pkg-config</i> can find all the libraries on the command line, each library&#8217;s version string is printed to stdout, one version per line. In this case <i>pkg-config</i> exits successfully. If one or more libraries is unknown, <i>pkg-config</i> exits with a nonzero code, and the contents of stdout are undefined.</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd> Displays the version of <i>pkg-config</i> and terminates.</dd>
-<dt><i>&#8211;help</i></dt>
+<dt><i>--help</i></dt>
 <dd> Displays a help message and terminates.</dd>
-<dt><i>&#8211;print-errors</i></dt>
+<dt><i>--print-errors</i></dt>
 <dd> If one or more of the modules on the command line, or their dependencies, are not found, or if an error occurs in parsing a <i>.pc</i> file, then this option will cause errors explaining the problem to be printed. With &quot;predicate&quot; options such as &quot;&#8211;exists&quot; <i>pkg-config</i> runs silently by default, because it&#8217;s usually used in scripts that want to control what&#8217;s output. This option can be used alone (to just print errors encountered locating modules on the command line) or with other options. The PKG_CONFIG_DEBUG_SPEW environment variable overrides this option.</dd>
-<dt><i>&#8211;silence-errors</i></dt>
+<dt><i>--silence-errors</i></dt>
 <dd> If one or more of the modules on the command line, or their dependencies, are not found, or if an error occurs in parsing a a <i>.pc</i> file, then this option will keep errors explaining the problem from being printed. With &quot;predicate&quot; options such as &quot;&#8211;exists&quot; <i>pkg-config</i> runs silently by default, because it&#8217;s usually used in scripts that want to control what&#8217;s output. So this option is only useful with options such as &quot;&#8211;cflags&quot; or &quot;&#8211;modversion&quot; that print errors by default. The PKG_CONFIG_DEBUG_SPEW environment variable overrides this option.</dd>
-<dt><i>&#8211;errors-to-stdout</i></dt>
+<dt><i>--errors-to-stdout</i></dt>
 <dd> If printing errors, print them to stdout rather than the default stderr</dd>
-<dt><i>&#8211;debug</i></dt>
+<dt><i>--debug</i></dt>
 <dd> Print debugging information. This is slightly different than the PKG_CONFIG_DEBUG_SPEW environment variable, which also enable &quot;&#8211;print-errors&quot;. </dd>
 </dl>
 <p> The following options are used to compile and link programs:</p>
 <dl>
-<dt><i>&#8211;cflags</i></dt>
+<dt><i>--cflags</i></dt>
 <dd> This prints pre-processor and compile flags required to compile the packages on the command line, including flags for all their dependencies. Flags are &quot;compressed&quot; so that each identical flag appears only once. <i>pkg-config</i> exits with a nonzero code if it can&#8217;t find metadata for one or more of the packages on the command line.</dd>
-<dt><i>&#8211;cflags-only-I</i></dt>
+<dt><i>--cflags-only-I</i></dt>
 <dd> This prints the -I part of &quot;&#8211;cflags&quot;. That is, it defines the header search path but doesn&#8217;t specify anything else.</dd>
-<dt><i>&#8211;libs</i></dt>
+<dt><i>--libs</i></dt>
 <dd> This option is identical to &quot;&#8211;cflags&quot;, only it prints the link flags. As with &quot;&#8211;cflags&quot;, duplicate flags are merged (maintaining proper ordering), and flags for dependencies are included in the output.</dd>
-<dt><i>&#8211;libs-only-L</i></dt>
+<dt><i>--libs-only-L</i></dt>
 <dd> This prints the -L/-R part of &quot;&#8211;libs&quot;. That is, it defines the library search path but doesn&#8217;t specify which libraries to link with.</dd>
-<dt><i>&#8211;libs-only-l</i></dt>
+<dt><i>--libs-only-l</i></dt>
 <dd> This prints the -l part of &quot;&#8211;libs&quot; for the libraries specified on the command line. Note that the union of &quot;&#8211;libs-only-l&quot; and &quot;&#8211;libs-only-L&quot; may be smaller than &quot;&#8211;libs&quot;, due to flags such as -rdynamic.</dd>
-<dt><i>&#8211;variable=VARIABLENAME</i></dt>
+<dt><i>--variable=VARIABLENAME</i></dt>
 <dd> This returns the value of a variable defined in a package&#8217;s <i>.pc</i> file. Most packages define the variable &quot;prefix&quot;, for example, so you can say: </dd>
 <pre>
   $ pkg-config --variable=prefix glib-2.0
   /usr/
 </pre>
-<dt><i>&#8211;define-variable=VARIABLENAME=VARIABLEVALUE</i></dt>
+<dt><i>--define-variable=VARIABLENAME=VARIABLEVALUE</i></dt>
 <dd> This sets a global value for a variable, overriding the value in any <i>.pc</i> files. Most packages define the variable &quot;prefix&quot;, for example, so you can say: </dd>
 <pre><code>
 $ pkg - config-- print - errors-- define - variable = prefix = / foo-- variable = prefix glib - 2.0 / foo
 </code></pre>
-<dt><i>&#8211;print-variables</i></dt>
+<dt><i>--print-variables</i></dt>
 <dd> Returns a list of all variables defined in the package. </dd>
-<dt><i>&#8211;uninstalled</i></dt>
+<dt><i>--uninstalled</i></dt>
 <dd> Normally if you request the package &quot;foo&quot; and the package &quot;foo-uninstalled&quot; exists, <i>pkg-config</i> will prefer the &quot;-uninstalled&quot; variant. This allows compilation/linking against uninstalled packages. If you specify the &quot;&#8211;uninstalled&quot; option, <i>pkg-config</i> will return successfully if any &quot;-uninstalled&quot; packages are being used, and return failure (false) otherwise. (The PKG_CONFIG_DISABLE_UNINSTALLED environment variable keeps <i>pkg-config</i> from implicitly choosing &quot;-uninstalled&quot; packages, so if that variable is set, they will only have been used if you pass a name like &quot;foo-uninstalled&quot; on the command line explicitly.)</dd>
-<dt><i>&#8211;exists</i></dt>
-<dt><i>&#8211;atleast-version=VERSION</i></dt>
-<dt><i>&#8211;exact-version=VERSION</i></dt>
-<dt><i>&#8211;max-version=VERSION</i></dt>
+<dt><i>--exists</i></dt>
+<dt><i>--atleast-version=VERSION</i></dt>
+<dt><i>--exact-version=VERSION</i></dt>
+<dt><i>--max-version=VERSION</i></dt>
 <dd> These options test whether the package or list of packages on the command line are known to <i>pkg-config</i>, and optionally whether the version number of a package meets certain constraints. If all packages exist and meet the specified version constraints, <i>pkg-config</i> exits successfully. Otherwise it exits unsuccessfully. Only the first VERSION comparing option will be honored. Subsequent options of this type will be ignored. </dd>
 <p> Rather than using the version-test options, you can simply give a version constraint after each package name, for example: </p>
 <pre>
   $ pkg-config --exists 'glib-2.0 &gt;= 1.3.4 libxml = 1.8.3'
 </pre>
-<p> Remember to use &#8211;print-errors if you want error messages. When no output options are supplied to <i>pkg-config</i>, &#8211;exists is implied.</p>
-<dt><i>&#8211;msvc-syntax</i></dt>
-<dd> This option is available only on Windows. It causes <i>pkg-config</i> to output -l and -L flags in the form recognized by the Microsoft Visual C++ command-line compiler, <i>cl</i>. Specifically, instead of <i>-Lx:/some/path</i> it prints <i>/libpath:x/some/path</i>, and instead of <i>-lfoo</i> it prints <i>foo.lib</i>. Note that the &#8211;libs output consists of flags for the linker, and should be placed on the cl command line after a /link switch.</dd>
-<dt><i>&#8211;dont-define-prefix</i></dt>
+<p> Remember to use --print-errors if you want error messages. When no output options are supplied to <i>pkg-config</i>, --exists is implied.</p>
+<dt><i>--msvc-syntax</i></dt>
+<dd> This option is available only on Windows. It causes <i>pkg-config</i> to output -l and -L flags in the form recognized by the Microsoft Visual C++ command-line compiler, <i>cl</i>. Specifically, instead of <i>-Lx:/some/path</i> it prints <i>/libpath:x/some/path</i>, and instead of <i>-lfoo</i> it prints <i>foo.lib</i>. Note that the --libs output consists of flags for the linker, and should be placed on the cl command line after a /link switch.</dd>
+<dt><i>--dont-define-prefix</i></dt>
 <dd> This option is available only on Windows. It prevents <i>pkg-config</i> from automatically trying to override the value of the variable &quot;prefix&quot; in each .pc file.</dd>
-<dt><i>&#8211;prefix-variable=PREFIX</i></dt>
+<dt><i>--prefix-variable=PREFIX</i></dt>
 <dd> Also this option is available only on Windows. It sets the name of the variable that <i>pkg-config</i> automatically sets as described above.</dd>
-<dt><i>&#8211;static</i></dt>
+<dt><i>--static</i></dt>
 <dd> Output libraries suitable for static linking. That means including any private libraries in the output. This relies on proper tagging in the .pc files, else a too large number of libraries will ordinarily be output.</dd>
-<dt><i>&#8211;list-all</i></dt>
+<dt><i>--list-all</i></dt>
 <dd> List all modules found in the <i>pkg-config</i> path.</dd>
-<dt><i>&#8211;print-provides</i></dt>
+<dt><i>--print-provides</i></dt>
 <dd> List all modules the given packages provides.</dd>
-<dt><i>&#8211;print-requires</i></dt>
+<dt><i>--print-requires</i></dt>
 <dd> List all modules the given packages requires.</dd>
-<dt><i>&#8211;print-requires-private</i></dt>
-<dd> List all modules the given packages requires for static linking (see &#8211;static).</dd></dl>
+<dt><i>--print-requires-private</i></dt>
+<dd> List all modules the given packages requires for static linking (see --static).</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>
 <dt><i>PKG_CONFIG_PATH</i></dt>
@@ -139,10 +139,10 @@ PKG_CHECK_MODULES([MYSTUFF], [gtk + -2.0 &gt;= 1.3.5 libxml = 1.8.4])</p>
 <p> Similar to PKG_CHECK_MODULES, make sure that the first instance of this or PKG_CHECK_MODULES is called, or make sure to call PKG_CHECK_EXISTS manually.</p>
 </dd><dt><i>PKG_INSTALLDIR(DIRECTORY)</i></dt>
 <dd>
-<p> Substitutes the variable pkgconfigdir as the location where a module should install pkg-config .pc files. By default the directory is $libdir/pkgconfig, but the default can be changed by passing DIRECTORY. The user can override through the &#8211;with-pkgconfigdir parameter.</p>
+<p> Substitutes the variable pkgconfigdir as the location where a module should install pkg-config .pc files. By default the directory is $libdir/pkgconfig, but the default can be changed by passing DIRECTORY. The user can override through the --with-pkgconfigdir parameter.</p>
 </dd><dt><i>PKG_NOARCH_INSTALLDIR(DIRECTORY)</i></dt>
 <dd>
-<p> Substitutes the variable noarch_pkgconfigdir as the location where a module should install arch-independent pkg-config .pc files. By default the directory is $datadir/pkgconfig, but the default can be changed by passing DIRECTORY. The user can override through the &#8211;with-noarch-pkgconfigdir parameter.</p>
+<p> Substitutes the variable noarch_pkgconfigdir as the location where a module should install arch-independent pkg-config .pc files. By default the directory is $datadir/pkgconfig, but the default can be changed by passing DIRECTORY. The user can override through the --with-noarch-pkgconfigdir parameter.</p>
 </dd><dt><i>PKG_CHECK_VAR(VARIABLE, MODULE, CONFIG-VARIABLE, [ACTION-IF-FOUND], [ACTION-IF-NOT-FOUND])</i></dt>
 <dd>
 <p> Retrieves the value of the pkg-config variable CONFIG-VARIABLE from MODULE and stores it in VARIABLE. Note that repeated usage of VARIABLE is not recommended as the check will be skipped if the variable is already set. </p>
@@ -181,7 +181,7 @@ Cflags: -I${includedir}/glib-2.0 -I${libdir}/glib/include
 <dt><i>Requires:</i></dt>
 <dd> This is a comma-separated list of packages that are required by your package. Flags from dependent packages will be merged in to the flags reported for your package. Optionally, you can specify the version of the required package (using the operators =, &lt;, &gt;, &gt;=, &lt;=); specifying a version allows <i>pkg-config</i> to perform extra sanity checks. You may only mention the same package one time on the <i>Requires:</i> line. If the version of a package is unspecified, any version will be used with no checking.</dd>
 <dt><i>Requires.private:</i></dt>
-<dd> A list of packages required by this package. The difference from <i>Requires</i> is that the packages listed under <i>Requires.private</i> are not taken into account when a flag list is computed for dynamically linked executable (i.e., when &#8211;static was not specified). In the situation where each .pc file corresponds to a library, <i>Requires.private</i> shall be used exclusively to specify the dependencies between the libraries.</dd>
+<dd> A list of packages required by this package. The difference from <i>Requires</i> is that the packages listed under <i>Requires.private</i> are not taken into account when a flag list is computed for dynamically linked executable (i.e., when --static was not specified). In the situation where each .pc file corresponds to a library, <i>Requires.private</i> shall be used exclusively to specify the dependencies between the libraries.</dd>
 <dt><i>Conflicts:</i></dt>
 <dd> This optional line allows <i>pkg-config</i> to perform additional sanity checks, primarily to detect broken user installations. The syntax is the same as <i>Requires:</i> except that you can list the same package more than once here, for example &quot;foobar = 1.2.3, foobar = 1.2.5, foobar &gt;= 1.3&quot;, if you have reason to do so. If a version isn&#8217;t specified, then your package conflicts with all versions of the mentioned package. If a user tries to use your package and a conflicting package at the same time, then <i>pkg-config</i> will complain.</dd>
 <dt><i>Libs:</i></dt>

@@ -35,9 +35,9 @@ port  tcp/ip port number to listen on
     print debug information &#8211; ll&#8211; log &#8211; level[l] evel:string<br/>
                                                        constant(fatal, error, warn, info, debug, trace)<br/>
           use level l for the logger<br/>
-  -lc   &#8211;log-config  [f]ilename: string<br/>
+  -lc   --log-config  [f]ilename: string<br/>
           use config file f for the logger<br/>
-  +v    &#8211;verbose-pc<br/>
+  +v    --verbose-pc<br/>
           show presentation contexts in verbose mode</p>
 <h3>multi-process options</h3>
 <pre>
@@ -48,227 +48,227 @@ port  tcp/ip port number to listen on
 </pre>
 <h3>network options</h3>
 <p>association negotiation profile from configuration file:<br/>
-  -xf   &#8211;config-file  [f]ilename [p]rofile: string<br/>
+  -xf   --config-file  [f]ilename [p]rofile: string<br/>
           use profile p from config file f<br/>
-preferred network transfer syntaxes (not with &#8211;config-file):<br/>
-  +x=   &#8211;prefer-uncompr<br/>
+preferred network transfer syntaxes (not with --config-file):<br/>
+  +x=   --prefer-uncompr<br/>
           prefer explicit VR local byte order (default)<br/>
-  +xe   &#8211;prefer-little<br/>
+  +xe   --prefer-little<br/>
           prefer explicit VR little endian TS<br/>
-  +xb   &#8211;prefer-big<br/>
+  +xb   --prefer-big<br/>
           prefer explicit VR big endian TS<br/>
-  +xs   &#8211;prefer-lossless<br/>
+  +xs   --prefer-lossless<br/>
           prefer default JPEG lossless TS<br/>
-  +xy   &#8211;prefer-jpeg8<br/>
+  +xy   --prefer-jpeg8<br/>
           prefer default JPEG lossy TS for 8 bit data<br/>
-  +xx   &#8211;prefer-jpeg12<br/>
+  +xx   --prefer-jpeg12<br/>
           prefer default JPEG lossy TS for 12 bit data<br/>
-  +xv   &#8211;prefer-j2k-lossless<br/>
+  +xv   --prefer-j2k-lossless<br/>
           prefer JPEG 2000 lossless TS<br/>
-  +xw   &#8211;prefer-j2k-lossy<br/>
+  +xw   --prefer-j2k-lossy<br/>
           prefer JPEG 2000 lossy TS<br/>
-  +xt   &#8211;prefer-jls-lossless<br/>
+  +xt   --prefer-jls-lossless<br/>
           prefer JPEG-LS lossless TS<br/>
-  +xu   &#8211;prefer-jls-lossy<br/>
+  +xu   --prefer-jls-lossy<br/>
           prefer JPEG-LS lossy TS<br/>
-  +xm   &#8211;prefer-mpeg2<br/>
+  +xm   --prefer-mpeg2<br/>
           prefer MPEG2 Main Profile @ Main Level TS<br/>
-  +xh   &#8211;prefer-mpeg2-high<br/>
+  +xh   --prefer-mpeg2-high<br/>
           prefer MPEG2 Main Profile @ High Level TS<br/>
-  +xr   &#8211;prefer-rle<br/>
+  +xr   --prefer-rle<br/>
           prefer RLE lossless TS<br/>
-  +xd   &#8211;prefer-deflated<br/>
+  +xd   --prefer-deflated<br/>
           prefer deflated explicit VR little endian TS<br/>
-  +xi   &#8211;implicit<br/>
+  +xi   --implicit<br/>
           accept implicit VR little endian TS only<br/>
-  +xa   &#8211;accept-all<br/>
+  +xa   --accept-all<br/>
           accept all supported transfer syntaxes<br/>
 network host access control (tcp wrapper):<br/>
-  -ac   &#8211;access-full<br/>
+  -ac   --access-full<br/>
           accept connections from any host (default)<br/>
-  +ac   &#8211;access-control<br/>
+  +ac   --access-control<br/>
           enforce host access control rules<br/>
 other network options:<br/>
-  -id   &#8211;inetd<br/>
-          run from inetd super server (not with &#8211;fork)<br/>
+  -id   --inetd<br/>
+          run from inetd super server (not with --fork)<br/>
           (this option is available only on Posix platforms)<br/>
-  -ta   &#8211;acse-timeout  [s]econds: integer (default: 30)<br/>
+  -ta   --acse-timeout  [s]econds: integer (default: 30)<br/>
           timeout for ACSE messages<br/>
-  -td   &#8211;dimse-timeout  [s]econds: integer (default: unlimited)<br/>
+  -td   --dimse-timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for DIMSE messages<br/>
-  -aet  &#8211;aetitle  [a]etitle: string<br/>
+  -aet  --aetitle  [a]etitle: string<br/>
           set my AE title (default: STORESCP)<br/>
-  -pdu  &#8211;max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
+  -pdu  --max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
           set max receive pdu to n bytes (default: 16384)<br/>
-  -dhl  &#8211;disable-host-lookup<br/>
+  -dhl  --disable-host-lookup<br/>
           disable hostname lookup<br/>
-        &#8211;refuse<br/>
+        --refuse<br/>
           refuse association<br/>
-        &#8211;reject<br/>
+        --reject<br/>
           reject association if no implementation class UID<br/>
-        &#8211;ignore<br/>
+        --ignore<br/>
           ignore store data, receive but do not store<br/>
-        &#8211;sleep-after  [s]econds: integer<br/>
+        --sleep-after  [s]econds: integer<br/>
           sleep s seconds after store (default: 0)<br/>
-        &#8211;sleep-during  [s]econds: integer<br/>
+        --sleep-during  [s]econds: integer<br/>
           sleep s seconds during store (default: 0)<br/>
-        &#8211;abort-after<br/>
+        --abort-after<br/>
           abort association after receipt of C-STORE-RQ<br/>
           (but before sending response)<br/>
-        &#8211;abort-during<br/>
+        --abort-during<br/>
           abort association during receipt of C-STORE-RQ<br/>
-  -pm   &#8211;promiscuous<br/>
+  -pm   --promiscuous<br/>
           promiscuous mode, accept unknown SOP classes<br/>
-          (not with &#8211;config-file)<br/>
-  -up   &#8211;uid-padding<br/>
+          (not with --config-file)<br/>
+  -up   --uid-padding<br/>
           silently correct space-padded UIDs</p>
 <h2>output options</h2>
 <p>general:<br/>
-  -od   &#8211;output-directory  [d]irectory: string (default: &#8220;.&#8221;)<br/>
+  -od   --output-directory  [d]irectory: string (default: &#8220;.&#8221;)<br/>
           write received objects to existing directory d<br/>
 bit preserving mode:<br/>
-  -B    &#8211;normal<br/>
+  -B    --normal<br/>
           allow implicit format conversions (default)<br/>
-  +B    &#8211;bit-preserving<br/>
+  +B    --bit-preserving<br/>
           write data exactly as read<br/>
 output file format:<br/>
-  +F    &#8211;write-file<br/>
+  +F    --write-file<br/>
           write file format (default)<br/>
-  -F    &#8211;write-dataset<br/>
+  -F    --write-dataset<br/>
           write data set without file meta information<br/>
 output transfer syntax<br/>
-(not with &#8211;bit-preserving or compressed transmission):<br/>
-  +t=   &#8211;write-xfer-same<br/>
+(not with --bit-preserving or compressed transmission):<br/>
+  +t=   --write-xfer-same<br/>
           write with same TS as input (default)<br/>
-  +te   &#8211;write-xfer-little<br/>
+  +te   --write-xfer-little<br/>
           write with explicit VR little endian TS<br/>
-  +tb   &#8211;write-xfer-big<br/>
+  +tb   --write-xfer-big<br/>
           write with explicit VR big endian TS<br/>
-  +ti   &#8211;write-xfer-implicit<br/>
+  +ti   --write-xfer-implicit<br/>
           write with implicit VR little endian TS<br/>
-  +td   &#8211;write-xfer-deflated<br/>
+  +td   --write-xfer-deflated<br/>
           write with deflated explicit VR little endian TS<br/>
-post-1993 value representations (not with &#8211;bit-preserving):<br/>
-  +u    &#8211;enable-new-vr<br/>
+post-1993 value representations (not with --bit-preserving):<br/>
+  +u    --enable-new-vr<br/>
           enable support for new VRs (UN/UT) (default)<br/>
-  -u    &#8211;disable-new-vr<br/>
+  -u    --disable-new-vr<br/>
           disable support for new VRs, convert to OB<br/>
-group length encoding (not with &#8211;bit-preserving):<br/>
-  +g=   &#8211;group-length-recalc<br/>
+group length encoding (not with --bit-preserving):<br/>
+  +g=   --group-length-recalc<br/>
           recalculate group lengths if present (default)<br/>
-  +g    &#8211;group-length-create<br/>
+  +g    --group-length-create<br/>
           always write with group length elements<br/>
-  -g    &#8211;group-length-remove<br/>
+  -g    --group-length-remove<br/>
           always write without group length elements<br/>
-length encoding in sequences and items (not with &#8211;bit-preserving):<br/>
-  +e    &#8211;length-explicit<br/>
+length encoding in sequences and items (not with --bit-preserving):<br/>
+  +e    --length-explicit<br/>
           write with explicit lengths (default)<br/>
-  -e    &#8211;length-undefined<br/>
+  -e    --length-undefined<br/>
           write with undefined lengths<br/>
 data set trailing padding<br/>
-(not with &#8211;write-dataset or &#8211;bit-preserving):<br/>
-  -p    &#8211;padding-off<br/>
+(not with --write-dataset or --bit-preserving):<br/>
+  -p    --padding-off<br/>
           no padding (default)<br/>
-  +p    &#8211;padding-create  [f]ile-pad [i]tem-pad: integer<br/>
+  +p    --padding-create  [f]ile-pad [i]tem-pad: integer<br/>
           align file on multiple of f bytes and items on<br/>
           multiple of i bytes<br/>
-deflate compression level (only with &#8211;write-xfer-deflated/same):<br/>
-  +cl   &#8211;compression-level  [l]evel: integer (default: 6)<br/>
+deflate compression level (only with --write-xfer-deflated/same):<br/>
+  +cl   --compression-level  [l]evel: integer (default: 6)<br/>
           0=uncompressed, 1=fastest, 9=best compression<br/>
-sorting into subdirectories (not with &#8211;bit-preserving):<br/>
-  -ss   &#8211;sort-conc-studies  [p]refix: string<br/>
+sorting into subdirectories (not with --bit-preserving):<br/>
+  -ss   --sort-conc-studies  [p]refix: string<br/>
           sort studies using prefix p and a timestamp<br/>
-  -su   &#8211;sort-on-study-uid  [p]refix: string<br/>
+  -su   --sort-on-study-uid  [p]refix: string<br/>
           sort studies using prefix p and the Study Instance UID<br/>
-  -sp   &#8211;sort-on-patientname<br/>
+  -sp   --sort-on-patientname<br/>
           sort studies using the Patient&#8217;s Name and a timestamp<br/>
 filename generation:<br/>
-  -uf   &#8211;default-filenames<br/>
+  -uf   --default-filenames<br/>
           generate filename from instance UID (default)<br/>
-  +uf   &#8211;unique-filenames<br/>
+  +uf   --unique-filenames<br/>
           generate unique filenames<br/>
-  -tn   &#8211;timenames<br/>
+  -tn   --timenames<br/>
           generate filename from creation time<br/>
-  -fe   &#8211;filename-extension  [e]xtension: string<br/>
+  -fe   --filename-extension  [e]xtension: string<br/>
           append e to all filenames</p>
 <h3>event options</h3>
-<p>  -xcr  &#8211;exec-on-reception  [c]ommand: string<br/>
+<p>  -xcr  --exec-on-reception  [c]ommand: string<br/>
           execute command c after having received and processed<br/>
           one C-STORE-RQ message<br/>
-  -xcs  &#8211;exec-on-eostudy  [c]ommand: string<br/>
+  -xcs  --exec-on-eostudy  [c]ommand: string<br/>
           execute command c after having received and processed<br/>
           all C-STORE-RQ messages that belong to one study<br/>
-  -rns  &#8211;rename-on-eostudy<br/>
+  -rns  --rename-on-eostudy<br/>
           having received and processed all C-STORE-RQ messages<br/>
           that belong to one study, rename output files according<br/>
           to a certain pattern<br/>
-  -tos  &#8211;eostudy-timeout  [t]imeout: integer<br/>
+  -tos  --eostudy-timeout  [t]imeout: integer<br/>
           specifies a timeout of t seconds for end-of-study<br/>
           determination<br/>
-  -xs   &#8211;exec-sync<br/>
+  -xs   --exec-sync<br/>
           execute command synchronously in foreground</p>
 <h3>transport layer security (TLS) options</h3>
 <p>transport protocol stack:<br/>
-  -tls  &#8211;disable-tls<br/>
+  -tls  --disable-tls<br/>
           use normal TCP/IP connection (default)<br/>
-  +tls  &#8211;enable-tls  [p]rivate key file, [c]ertificate file: string<br/>
+  +tls  --enable-tls  [p]rivate key file, [c]ertificate file: string<br/>
           use authenticated secure TLS connection<br/>
-private key password (only with &#8211;enable-tls):<br/>
-  +ps   &#8211;std-passwd<br/>
+private key password (only with --enable-tls):<br/>
+  +ps   --std-passwd<br/>
           prompt user to type password on stdin (default)<br/>
-  +pw   &#8211;use-passwd  [p]assword: string<br/>
+  +pw   --use-passwd  [p]assword: string<br/>
           use specified password<br/>
-  -pw   &#8211;null-passwd<br/>
+  -pw   --null-passwd<br/>
           use empty string as password<br/>
 key and certificate file format:<br/>
-  -pem  &#8211;pem-keys<br/>
+  -pem  --pem-keys<br/>
           read keys and certificates as PEM file (default)<br/>
-  -der  &#8211;der-keys<br/>
+  -der  --der-keys<br/>
           read keys and certificates as DER file<br/>
 certification authority:<br/>
-  +cf   &#8211;add-cert-file  [c]ertificate filename: string<br/>
+  +cf   --add-cert-file  [c]ertificate filename: string<br/>
           add certificate file to list of certificates<br/>
-  +cd   &#8211;add-cert-dir  [c]ertificate directory: string<br/>
+  +cd   --add-cert-dir  [c]ertificate directory: string<br/>
           add certificates in d to list of certificates<br/>
 ciphersuite:<br/>
-  +cs   &#8211;cipher  [c]iphersuite name: string<br/>
+  +cs   --cipher  [c]iphersuite name: string<br/>
           add ciphersuite to list of negotiated suites<br/>
-  +dp   &#8211;dhparam  [f]ilename: string<br/>
+  +dp   --dhparam  [f]ilename: string<br/>
           read DH parameters for DH/DSS ciphersuites<br/>
 pseudo random generator:<br/>
-  +rs   &#8211;seed  [f]ilename: string<br/>
+  +rs   --seed  [f]ilename: string<br/>
           seed random generator with contents of f<br/>
-  +ws   &#8211;write-seed<br/>
-          write back modified seed (only with &#8211;seed)<br/>
-  +wf   &#8211;write-seed-file  [f]ilename: string (only with &#8211;seed)<br/>
+  +ws   --write-seed<br/>
+          write back modified seed (only with --seed)<br/>
+  +wf   --write-seed-file  [f]ilename: string (only with --seed)<br/>
           write modified seed to file f<br/>
 peer authentication:<br/>
-  -rc   &#8211;require-peer-cert<br/>
+  -rc   --require-peer-cert<br/>
           verify peer certificate, fail if absent (default)<br/>
-  -vc   &#8211;verify-peer-cert<br/>
+  -vc   --verify-peer-cert<br/>
           verify peer certificate if present<br/>
-  -ic   &#8211;ignore-peer-cert<br/>
+  -ic   --ignore-peer-cert<br/>
           don&#8217;t verify peer certificate</p>
 <h2>NOTES</h2>
 <p> The semantic impacts of the above mentioned options is clear for the majority of options. Some particular options, however, are so specific that they need detailed descriptions which will be given in this passage. </p>
-<p> Option <i>&#8211;sort-conc-studies</i> enables a user to sort all received DICOM objects into different subdirectories. The sorting will be done with regard to the studies the individual objects belong to, i.e. objects that belong to the same study will be stored in the same subdirectory. In general, a DICOM object d_n+1 is considered to belong to the same study as a DICOM object d_n if and only if d_n and d_n+1 show the exact same values in attribute Study Instance UID. The names of the resulting subdirectories always start with a prefix p which was passed to this option as a parameter. In addition to this prefix, the subdirectory names contain time stamp information with regard to the date and time of reception of this particular study&#8217;s first DICOM object. In detail, the determination of the subdirectory names pertains to the pattern </p>
+<p> Option <i>--sort-conc-studies</i> enables a user to sort all received DICOM objects into different subdirectories. The sorting will be done with regard to the studies the individual objects belong to, i.e. objects that belong to the same study will be stored in the same subdirectory. In general, a DICOM object d_n+1 is considered to belong to the same study as a DICOM object d_n if and only if d_n and d_n+1 show the exact same values in attribute Study Instance UID. The names of the resulting subdirectories always start with a prefix p which was passed to this option as a parameter. In addition to this prefix, the subdirectory names contain time stamp information with regard to the date and time of reception of this particular study&#8217;s first DICOM object. In detail, the determination of the subdirectory names pertains to the pattern </p>
 <p>[prefix] _[YYYYMMDD] _[HHMMSSPPP]</p>
 <p> where YYYY refers to year (4 digits), MM to month (01-12), DD to day (01-31), HH to hour (00-23), MM to minute (00-59), SS to second (00-59) and PPP to milliseconds (000-999). If the prefix is an empty string, the first &#8216;_&#8217; is omitted. </p>
-<p> The other <i>&#8211;sort-xxx</i> options work in a similar manner, only the subdirectory names are created differently. For option <i>&#8211;sort-on-study-uid</i> the pattern is </p>
+<p> The other <i>--sort-xxx</i> options work in a similar manner, only the subdirectory names are created differently. For option <i>--sort-on-study-uid</i> the pattern is </p>
 <p>[prefix] _[StudyInstanceUID]</p>
-<p> and for option <i>&#8211;sort-on-patientname</i> </p>
+<p> and for option <i>--sort-on-patientname</i> </p>
 <p>[PatientName] _[YYYYMMDD] _[HHMMSSPPP]</p>
-<p> where &#8216;PatientName&#8217; is replaced by &#8216;ANONYMOUS&#8217; if the data element is empty or absent in the data set. Please note, however, that for option <i>&#8211;sort-on-study-uid</i> the same subdirectory will be used for all DICOM objects that belong to the same study, i.e. in contrast to the other <i>&#8211;sort-xxx</i> options there is no guarantee that a study directory is ever completed. </p>
-<p> Option <i>&#8211;timenames</i> creates filenames from timestamps corresponding to the time, <code>storescp</code> writes a file to disk. The format is </p>
+<p> where &#8216;PatientName&#8217; is replaced by &#8216;ANONYMOUS&#8217; if the data element is empty or absent in the data set. Please note, however, that for option <i>--sort-on-study-uid</i> the same subdirectory will be used for all DICOM objects that belong to the same study, i.e. in contrast to the other <i>--sort-xxx</i> options there is no guarantee that a study directory is ever completed. </p>
+<p> Option <i>--timenames</i> creates filenames from timestamps corresponding to the time, <code>storescp</code> writes a file to disk. The format is </p>
 <p>[YYYYMMDDHHMMSSPPP] _[SERIALNO].[MD]</p>
-<p> where YYYY, MM, DD, HH, MM, SS, PPP are interpreted as described above. If more files are created at the same time, SERIALNO is inserted. It consists of a 4-digit, consecutive number (0000 to 9999). For the first file, that exists for a specific time, no number (and no &#8216;_&#8217;) is inserted at all. MD represents an identification code (2 letters) for the kind of object stored in the file (see notes on <i>&#8211;rename-on-eostudy</i>). </p>
-<p> Option <i>&#8211;filename-extension</i> appends a specified suffix to each filename (a dot &#8216;.&#8217; is not added automatically). This suffix is not appended to the filenames created by <i>&#8211;rename-on-eostudy</i> to maintain the length of 8 characters. </p>
-<p> Option <i>&#8211;exec-on-reception</i> allows to execute a certain command line after having received and processed one DICOM object (through a C-STORE-RQ message). The command line to be executed is passed to this option as a parameter. The specified command line may contain a number of placeholders which will be replaced at run time: </p>
+<p> where YYYY, MM, DD, HH, MM, SS, PPP are interpreted as described above. If more files are created at the same time, SERIALNO is inserted. It consists of a 4-digit, consecutive number (0000 to 9999). For the first file, that exists for a specific time, no number (and no &#8216;_&#8217;) is inserted at all. MD represents an identification code (2 letters) for the kind of object stored in the file (see notes on <i>--rename-on-eostudy</i>). </p>
+<p> Option <i>--filename-extension</i> appends a specified suffix to each filename (a dot &#8216;.&#8217; is not added automatically). This suffix is not appended to the filenames created by <i>--rename-on-eostudy</i> to maintain the length of 8 characters. </p>
+<p> Option <i>--exec-on-reception</i> allows to execute a certain command line after having received and processed one DICOM object (through a C-STORE-RQ message). The command line to be executed is passed to this option as a parameter. The specified command line may contain a number of placeholders which will be replaced at run time: </p>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>#p:</code> complete path to the output directory into which the last DICOM object was stored (not available with option <i>&#8211;ignore</i> though)</dd>
+<dd> <code>#p:</code> complete path to the output directory into which the last DICOM object was stored (not available with option <i>--ignore</i> though)</dd>
 <dt>&bull;</dt>
-<dd> <code>#f:</code> filename of the current output file (not available with option <i>&#8211;ignore</i> though)</dd>
+<dd> <code>#f:</code> filename of the current output file (not available with option <i>--ignore</i> though)</dd>
 <dt>&bull;</dt>
 <dd> <code>#a:</code> calling application entity title of the peer Storage SCU</dd>
 <dt>&bull;</dt>
@@ -276,13 +276,13 @@ peer authentication:<br/>
 <dt>&bull;</dt>
 <dd> <code>#r:</code> calling presentation address, i.e. hostname or IP address of the peer Storage SCU</dd></dl>
 <p> The specified command line is executed as a separate process, so that the execution of <code>storescp</code> will not be held back. </p>
-<p> Option <i>&#8211;exec-on-eostudy</i> allows to execute a certain command line when all DICOM objects that belong to one study have been received by <code>storescp</code>. The same placeholders as with <i>&#8211;exec-on-reception</i> may be used, except for &#8216;#f&#8217;, which is not supported. A study is considered complete by <code>storescp</code> when an object belonging to a different study is received or the timeout specified with <i>&#8211;eostudy-timeout</i> takes place. If option <i>&#8211;rename-on-eostudy</i> is in force, the renaming takes place before the external command is executed. </p>
-<p> Option <i>&#8211;rename-on-eostudy</i> refers to the above mentioned <i>&#8211;sort-xxx</i> options and can only be used in combination with one of these options. If a user specifies option <i>&#8211;rename-on-eostudy</i> and <code>storescp</code> determines that all DICOM objects that belong to a certain study have been received, all DICOM files that belong to the last study will be renamed in the corresponding output directory. The filenames into which the files are being renamed will be calculated using the pattern </p>
+<p> Option <i>--exec-on-eostudy</i> allows to execute a certain command line when all DICOM objects that belong to one study have been received by <code>storescp</code>. The same placeholders as with <i>--exec-on-reception</i> may be used, except for &#8216;#f&#8217;, which is not supported. A study is considered complete by <code>storescp</code> when an object belonging to a different study is received or the timeout specified with <i>--eostudy-timeout</i> takes place. If option <i>--rename-on-eostudy</i> is in force, the renaming takes place before the external command is executed. </p>
+<p> Option <i>--rename-on-eostudy</i> refers to the above mentioned <i>--sort-xxx</i> options and can only be used in combination with one of these options. If a user specifies option <i>--rename-on-eostudy</i> and <code>storescp</code> determines that all DICOM objects that belong to a certain study have been received, all DICOM files that belong to the last study will be renamed in the corresponding output directory. The filenames into which the files are being renamed will be calculated using the pattern </p>
 <pre><code>
 [prefix][consecutive numbering]
 </code></pre>
 <p> where [prefix] is a 2 character prefix that reveals the kind of DICOM object stored in the file and [consecutive numbering] is a consecutively numbered, 6-digit number, starting at &#8216;000001&#8217;. In general, the question if all DICOM objects that belong to one study have been received by <code>storescp</code> will be answered positively if and only if two consecutively received DICOM objects d_n and d_n+1 do not show the same values in attribute Study Instance UID; in such a case, d_n+1 is considered to belong to a new study. </p>
-<p> Using option <i>&#8211;eostudy-timeout</i> a user can modify the determination process to figure out if all DICOM objects that belong to one study have already been received by <code>storescp</code>. With regard to this fact, it is clear that this option can only be used in combination with at least one of the following options: <i>&#8211;sort-xxx</i>, <i>&#8211;exec-on-eostudy</i> and <i>&#8211;rename-on-eostudy</i>. If option <i>&#8211;eostudy-timeout</i> is specified, the end of a study is considered to have occurred not only if two consecutively received DICOM objects d_n and d_n+1 do not show the same values in attribute Study Instance UID, but also if whithin a time span of x seconds after the reception of a DICOM object d_n, no other DICOM object was received over the network. Note that the amount x of seconds (which determines the length of this time span) has to be passed to this option as a parameter.</p>
+<p> Using option <i>--eostudy-timeout</i> a user can modify the determination process to figure out if all DICOM objects that belong to one study have already been received by <code>storescp</code>. With regard to this fact, it is clear that this option can only be used in combination with at least one of the following options: <i>--sort-xxx</i>, <i>--exec-on-eostudy</i> and <i>--rename-on-eostudy</i>. If option <i>--eostudy-timeout</i> is specified, the end of a study is considered to have occurred not only if two consecutively received DICOM objects d_n and d_n+1 do not show the same values in attribute Study Instance UID, but also if whithin a time span of x seconds after the reception of a DICOM object d_n, no other DICOM object was received over the network. Note that the amount x of seconds (which determines the length of this time span) has to be passed to this option as a parameter.</p>
 <h3>DICOM Conformance</h3>
 <p> The <code>storescp</code> application supports the following SOP Classes as an SCP: </p>
 <pre>
@@ -413,7 +413,7 @@ LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
 BigEndianExplicitTransferSyntax                      1.2.840.10008.1.2.2
 </pre>
-<p> The default behaviour of the <code>storescp</code> application is to prefer transfer syntaxes having an explicit encoding over the default implicit transfer syntax. If <code>storescp</code> is running on big-endian hardware it will prefer BigEndianExplicit to LittleEndianExplicit transfer syntax (and vice versa). This behaviour can be changed with the <i>&#8211;prefer</i> options (see above). Using option <i>&#8211;accept-all</i> any of the following transfer syntaxes is supported: </p>
+<p> The default behaviour of the <code>storescp</code> application is to prefer transfer syntaxes having an explicit encoding over the default implicit transfer syntax. If <code>storescp</code> is running on big-endian hardware it will prefer BigEndianExplicit to LittleEndianExplicit transfer syntax (and vice versa). This behaviour can be changed with the <i>--prefer</i> options (see above). Using option <i>--accept-all</i> any of the following transfer syntaxes is supported: </p>
 <pre>
 LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
@@ -433,19 +433,19 @@ RLELosslessTransferSyntax                            1.2.840.10008.1.2.5
 <p> Additional Storage SOP Classes and Transfer Syntaxes can be used with the so-called &#8216;association negotiation profiles&#8217; (see below). </p>
 <p> The <code>storescp</code> application does not support extended negotiation by default. However, using an appropriate association negotiation profile (see below) the optional support for extended negotiation can be added to particular SOP classes.</p>
 <h3>Access Control</h3>
-<p> When compiled on Unix platforms with TCP wrapper support, host-based access control can be enabled with the <i>&#8211;access-control</i> command line option. In this case the access control rules defined in the system&#8217;s host access control tables for <code>storescp</code> are enforced. The default locations of the host access control tables are <i>/etc/hosts.allow</i> and <i>/etc/hosts.deny</i>. Further details are described in <code><a href="/docs/linux/man/5-hosts_access/">hosts_access</a></code>(5).</p>
+<p> When compiled on Unix platforms with TCP wrapper support, host-based access control can be enabled with the <i>--access-control</i> command line option. In this case the access control rules defined in the system&#8217;s host access control tables for <code>storescp</code> are enforced. The default locations of the host access control tables are <i>/etc/hosts.allow</i> and <i>/etc/hosts.deny</i>. Further details are described in <code><a href="/docs/linux/man/5-hosts_access/">hosts_access</a></code>(5).</p>
 <h3>Running storescp from inetd</h3>
 <p> On Posix platforms, <code>storescp</code> can be initiated through the inetd(8) super server. This requires that <code>storescp</code> be configured in the <i>/etc/inetd.conf</i> configuration file. A typical configuration line could look like this: </p>
 <pre>
 acr-nema stream tcp nowait root /usr/sbin/storescp -id +ac -od /tmp/storescp
 </pre>
-<p> where <i>-id</i> (<i>&#8211;inetd</i>) activates the inetd mode in which the DICOM association is actually accepted by inetd and passed to <code>storescp</code>, <i>+ac</i> (<i>&#8211;access-control</i>) activates the TCP wrapper based access control described above and <i>-od</i> (<i>&#8211;output-directory</i>) defines the directory in which <code>storescp</code> stores incoming DICOM objects. Note that the service name (&#8216;acr-nema&#8217; in this example) determines the port number on which DICOM associations are accepted and must be defined in <i>/etc/services</i>. When runnning from inetd, the stdout and stderr streams are redirected to files in the <i>/tmp</i> filesystem which can be identified by the filename starting with the prefix &#8216;storescp_&#8217;. </p>
+<p> where <i>-id</i> (<i>--inetd</i>) activates the inetd mode in which the DICOM association is actually accepted by inetd and passed to <code>storescp</code>, <i>+ac</i> (<i>--access-control</i>) activates the TCP wrapper based access control described above and <i>-od</i> (<i>--output-directory</i>) defines the directory in which <code>storescp</code> stores incoming DICOM objects. Note that the service name (&#8216;acr-nema&#8217; in this example) determines the port number on which DICOM associations are accepted and must be defined in <i>/etc/services</i>. When runnning from inetd, the stdout and stderr streams are redirected to files in the <i>/tmp</i> filesystem which can be identified by the filename starting with the prefix &#8216;storescp_&#8217;. </p>
 <p> Please note that when run through inetd, <code>storescp</code> is executed with root privileges, which may be a security risk.</p>
 <h3>Association Negotiation Profiles and Configuration Files</h3>
 <p> <code>storescp</code> supports a flexible mechanism for specifying the DICOM network association negotiation behaviour, based on so-called &#8216;association negotiation profiles&#8217; which may be read from a configuration file. The format and semantics of this configuration file are documented in <i>asconfig.txt</i>.</p>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

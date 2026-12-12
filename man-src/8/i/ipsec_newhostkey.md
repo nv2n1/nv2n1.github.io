@@ -10,7 +10,7 @@ description: "ipsec_newhostkey – generate a new raw RSA authentication key for
 <p>ipsec_newhostkey &#8211; generate a new raw RSA authentication key for a host</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec</code> <i>newhostkey</i> [[&#8211;quiet] | [&#8211;verbose]] [&#8211;nssdir<i>nssdir</i>] [&#8211;password&nbsp;<i>password</i>] [&#8211;bits&nbsp;<i>bits</i>] [&#8211;seeddev&nbsp;<i>device</i>] [&#8211;hostname&nbsp;<i>hostname</i>] [&#8211;output&nbsp;<i>filename</i>]</dt></dl>
+<dt> <code>ipsec</code> <i>newhostkey</i> [[--quiet] | [--verbose]] [--nssdir<i>nssdir</i>] [--password&nbsp;<i>password</i>] [--bits&nbsp;<i>bits</i>] [--seeddev&nbsp;<i>device</i>] [--hostname&nbsp;<i>hostname</i>] [--output&nbsp;<i>filename</i>]</dt></dl>
 <h2>Description</h2>
 <p><i>newhostkey</i></p>
 <dd>generates an RSA public/private key pair suitable for authenticating this host is generated and stored in the NSS database. </dd>

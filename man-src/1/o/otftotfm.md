@@ -40,7 +40,7 @@ mdefault}{TeXName}&quot; work correctly. See the EXAMPLE section for more; check
 <tr VALIGN=top>
 <td>TFM</td>
 <td>TEXMF/fonts/tfm/<i>vendor</i>/<i>typeface</i>/</td>
-<td><i>texname</i>[&#8211;base].tfm
+<td><i>texname</i>[--base].tfm
 </td>
 </tr>
 <tr VALIGN=top>
@@ -52,7 +52,7 @@ mdefault}{TeXName}&quot; work correctly. See the EXAMPLE section for more; check
 <tr VALIGN=top>
 <td>PL</td>
 <td>TEXMF/fonts/pl/<i>vendor</i>/<i>typeface</i>/</td>
-<td><i>texname</i>[&#8211;base].pl
+<td><i>texname</i>[--base].pl
 </td>
 </tr>
 <tr VALIGN=top>
@@ -120,55 +120,55 @@ mdefault}{TeXName}&quot; work correctly. See the EXAMPLE section for more; check
 <tr VALIGN=top>
 <td>TFM</td>
 <td>TFMDESTDIR</td>
-<td>&#8211;tfm-directory
+<td>--tfm-directory
 </td>
 </tr>
 <tr VALIGN=top>
 <td>VF</td>
 <td>VFDESTDIR</td>
-<td>&#8211;vf-directory
+<td>--vf-directory
 </td>
 </tr>
 <tr VALIGN=top>
 <td>PL</td>
 <td>PLDESTDIR</td>
-<td>&#8211;pl-directory
+<td>--pl-directory
 </td>
 </tr>
 <tr VALIGN=top>
 <td>VPL</td>
 <td>VPLDESTDIR</td>
-<td>&#8211;vpl-directory
+<td>--vpl-directory
 </td>
 </tr>
 <tr VALIGN=top>
 <td>encoding</td>
 <td>ENCODINGDESTDIR</td>
-<td>&#8211;encoding-directory
+<td>--encoding-directory
 </td>
 </tr>
 <tr VALIGN=top>
 <td>PFB</td>
 <td>T1DESTDIR</td>
-<td>&#8211;type1-directory
+<td>--type1-directory
 </td>
 </tr>
 <tr VALIGN=top>
 <td>TrueType</td>
 <td>TRUETYPEDESTDIR</td>
-<td>&#8211;truetype-directory
+<td>--truetype-directory
 </td>
 </tr>
 <tr VALIGN=top>
 <td>Type 42</td>
 <td>T42DESTDIR</td>
-<td>&#8211;type42-directory
+<td>--type42-directory
 </td>
 </tr>
 <tr VALIGN=top>
 <td>font map</td>
 <td>&#8211;</td>
-<td>&#8211;map-file
+<td>--map-file
 </td>
 </tr>
 </table>

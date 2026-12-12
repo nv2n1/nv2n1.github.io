@@ -58,14 +58,14 @@ description: "btrfs-restore – try to restore files from a damaged btrfs filesy
 <p> -D|&#8211;dry-run</p>
 <dl>
 <dd>dry run (only list files that would be recovered)</dd></dl>
-<p> &#8211;path-regex <i>&lt;regex&gt;</i></p>
+<p> --path-regex <i>&lt;regex&gt;</i></p>
 <dl>
 <dd>restore only filenames matching a regular expression (<code><a href="/docs/linux/man/7-regex/">regex</a></code>(7)) with a mandatory format </dd>
 <p> <code>^/(|home(|/username(|/Desktop(|/.*))))$</code> </p>
 <p> The format is not very comfortable and restores all files in the directories in the whole path, so this is not useful for restoring single file in a deep hierarchy.</dl>
 <p> -c</p>
 <dl>
-<dd>ignore case (&#8211;path-regex only)</dd></dl>
+<dd>ignore case (--path-regex only)</dd></dl>
 <h2>Exit Status</h2>
 <p><code>btrfs restore</code> returns a zero exit status if it succeeds. Non zero is returned in case of failure.</p>
 <h2>Availability</h2>

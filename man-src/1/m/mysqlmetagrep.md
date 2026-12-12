@@ -88,36 +88,36 @@ description: "mysqlmetagrep – Search Database Object Definitions"
 OPTIONS </p>
 <p> <code>mysqlmetagrep</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;body, -b </dd>
+<dd> &bull; --body, -b </dd>
 <p> Search the body of stored programs (procedures, functions, triggers, and events). The default is to match only the name.</dl>
 <dl>
-<dd> &bull; &#8211;database=&lt;pattern&gt; </dd>
+<dd> &bull; --database=&lt;pattern&gt; </dd>
 <p> Look only in databases matching this pattern.</dl>
 <dl>
-<dd> &bull; &#8211;format=&lt;format&gt;, -f&lt;format&gt; </dd>
+<dd> &bull; --format=&lt;format&gt;, -f&lt;format&gt; </dd>
 <p> Specify the output display format. Permitted format values are <code>grid</code>, <code>csv</code>, <code>tab</code>, and <code>vertical</code>. The default is <code>grid</code>.</dl>
 <dl>
-<dd> &bull; &#8211;object-types=&lt;types&gt;, &#8211;search-objects=&lt;types&gt; </dd>
+<dd> &bull; --object-types=&lt;types&gt;, --search-objects=&lt;types&gt; </dd>
 <p> Search only the object types named in <i>types</i>, which is a comma-separated list of one or more of the values <code>procedure</code>, <code>function</code>, <code>event</code>, <code>trigger</code>, <code>table</code>, and <code>database</code>. </p>
 <p> The default is to search in objects of all types.</dl>
 <dl>
-<dd> &bull; &#8211;pattern=&lt;pattern&gt;, -e=&lt;pattern&gt; </dd>
+<dd> &bull; --pattern=&lt;pattern&gt;, -e=&lt;pattern&gt; </dd>
 <p> The pattern to use when matching. This is required when the first nonoption argument looks like a connection specification rather than a pattern. </p>
 <p> If the <code>--pattern</code> option is given, the first nonoption argument is treated as a connection specifier, not as a pattern.</dl>
 <dl>
-<dd> &bull; &#8211;regexp, &#8211;basic-regexp, -G </dd>
+<dd> &bull; --regexp, --basic-regexp, -G </dd>
 <p> Perform pattern matches using the <code>REGEXP</code> operator. The default is to use <code>LIKE</code> for matching. This affects the <code>--database</code> and <code>--pattern</code> options.</dl>
 <dl>
-<dd> &bull; &#8211;server=&lt;source&gt; </dd>
+<dd> &bull; --server=&lt;source&gt; </dd>
 <p> Connection information for a server to search in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;]. Use this option multiple times to search multiple servers.</dl>
 <dl>
-<dd> &bull; &#8211;sql, &#8211;print-sql, -p </dd>
+<dd> &bull; --sql, --print-sql, -p </dd>
 <p> Print rather than executing the SQL code that would be executed to find all matching objects. This can be useful to save the statement for later execution or to use it as input for other programs.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> For the <code>--format</code> option, the permitted values are not case sensitive. In addition, values may be specified as any unambiguous prefix of a valid value. For example, <code>--format=g</code> specifies the grid format. An error occurs if a prefix matches more than one valid value. </p>
@@ -137,7 +137,7 @@ $ mysqlmetagrep-- pattern = "t_" --server = mats[at] localhost + -- -- -- -- -- 
 <p> To find all object that contain &#8216;t2&#8217; in the name or the body (for routines, triggers, and events): </p>
 <dl>
 <dd>
-$ mysqlmetagrep &#8211; b&#8211; pattern = &#8220;%t2%&#8221; &#8211;server = mats[at] localhost : 3306 + &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; -+ | Connection | Object Type | Object Name | Database |<br/>
+$ mysqlmetagrep &#8211; b&#8211; pattern = &#8220;%t2%&#8221; --server = mats[at] localhost : 3306 + &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; -+ | Connection | Object Type | Object Name | Database |<br/>
                                                   +&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; -+ | root : *@localhost : 3306 | TRIGGER | tr_foo | test |<br/>
                                                                                                                                                             | root : *@localhost : 3306 | TABLE | t2 | test |<br/>
                                                                                                                                                                      +&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; -+

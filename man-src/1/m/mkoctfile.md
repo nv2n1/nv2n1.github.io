@@ -48,7 +48,7 @@ description: "mkoctfile – Compile dynamic-load modules for GNU Octave"
 <dt><code>--mex</code></dt>
 <dd> Create a MEX file. Set the default output extension to <code>.mex</code>.</dd>
 <dt><code>-o </code><i>file</i>,<code> --output </code><i>file</i></dt>
-<dd> Output file name. Default extension is <code>.oct</code> (or <code>.mex</code> if &#8211;mex is specified) unless linking a stand-alone executable.</dd>
+<dd> Output file name. Default extension is <code>.oct</code> (or <code>.mex</code> if --mex is specified) unless linking a stand-alone executable.</dd>
 <dt><code>-p </code><i>VAR</i>,<code> --print </code><i>VAR</i></dt>
 <dd> Print configuration variable <i>VAR</i>. Recognized variables are:</dd>
 <dl>

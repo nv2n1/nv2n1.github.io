@@ -10,7 +10,7 @@ description: "magnifier – GNOME Magnifier (gnome-mag)"
 
 <p> magnifier &#8211; GNOME Magnifier (gnome-mag)</p>
 <h2>SYNOPSIS</h2>
-<p> <code>magnifier</code> [-vhmif?] [-t|&#8211;target-display STRING] [-s|&#8211;source-display STRING] [&#8211;cursor-set=STRING] [&#8211;cursor-size=INT] [&#8211;cursor-scale-factor=FLOAT] [&#8211;cursor-color=LONG] [-v|&#8211;vertical] [-h|&#8211;horizontal] [-m|&#8211;mouse-follow] [-r|&#8211;refresh-time INT] [&#8211;mouse-latency=INT] [-z|&#8211;zoom-factor FLOAT] [-i|&#8211;invert-image] [&#8211;no-initial-region] [&#8211;timing-iterations=INT] [&#8211;timing-output] [&#8211;timing-pan-rate=INT] [&#8211;timing-delta-x=INT] [&#8211;timing-delta-y=INT] [&#8211;smoothing-type=STRING] [-f|&#8211;fullscreen] [&#8211;smooth-scrolling] [-b|&#8211;border-size INT] [-c|&#8211;border-color LONG] [&#8211;use-test-pattern] [&#8211;override-redirect] [&#8211;ignore-damage] [-?|&#8211;help] [&#8211;usage]</p>
+<p> <code>magnifier</code> [-vhmif?] [-t|&#8211;target-display STRING] [-s|&#8211;source-display STRING] [--cursor-set=STRING] [--cursor-size=INT] [--cursor-scale-factor=FLOAT] [--cursor-color=LONG] [-v|&#8211;vertical] [-h|&#8211;horizontal] [-m|&#8211;mouse-follow] [-r|&#8211;refresh-time INT] [--mouse-latency=INT] [-z|&#8211;zoom-factor FLOAT] [-i|&#8211;invert-image] [--no-initial-region] [--timing-iterations=INT] [--timing-output] [--timing-pan-rate=INT] [--timing-delta-x=INT] [--timing-delta-y=INT] [--smoothing-type=STRING] [-f|&#8211;fullscreen] [--smooth-scrolling] [-b|&#8211;border-size INT] [-c|&#8211;border-color LONG] [--use-test-pattern] [--override-redirect] [--ignore-damage] [-?|&#8211;help] [--usage]</p>
 <h2>AVAILABILITY</h2>
 <p> The GNOME magnifier (gnome-mag) provides a command-line interface for standalone use, although its primary goal is to provide a set of magnification services for use by other client applications and assistive technologies, like Gnopernicus, Orca or LSR. This magnifier is compatible with operating systems using X Window System, although the magnifier will have a better performance and functionality when the Damage and Fixes extensions are present.</p>
 <h2>DESCRIPTION</h2>
@@ -58,7 +58,7 @@ description: "magnifier – GNOME Magnifier (gnome-mag)"
 <dt><code>--smoothing-type=STRING </code></dt>
 <dd> image smoothing algorithm to apply (bilinear-interpolation | none)</dd>
 <dt><code>-f, \--fullscreen </code></dt>
-<dd> fullscreen magnification, covers entire target display [REQUIRES &#8211;source-display and &#8211;target-display]</dd>
+<dd> fullscreen magnification, covers entire target display [REQUIRES --source-display and --target-display]</dd>
 <dt><code>--smooth-scrolling </code></dt>
 <dd> use smooth scrolling</dd>
 <dt><code>-b, --border-size=INT </code></dt>

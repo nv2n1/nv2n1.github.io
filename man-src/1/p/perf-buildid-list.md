@@ -17,19 +17,19 @@ description: "perf-buildid-list – List the buildids in a perf.data file"
 <p> This command displays the buildids found in a perf.data file, so that other tools can be used to fetch packages with matching symbol tables for use by perf report. </p>
 <p> It can also be used to show the build id of the running kernel or in an ELF file using -i/&#8211;input.</p>
 <h2>OPTIONS</h2>
-<p> -H, &#8211;with-hits</p>
+<p> -H, --with-hits</p>
 <dl>
 <dd> Show only DSOs with hits.</dd></dl>
-<p> -i, &#8211;input=</p>
+<p> -i, --input=</p>
 <dl>
 <dd> Input file name. (default: perf.data unless stdin is a fifo)</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> Don&#8217;t do ownership validation.</dd></dl>
-<p> -k, &#8211;kernel</p>
+<p> -k, --kernel</p>
 <dl>
 <dd> Show running kernel build id.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be more verbose.</dd></dl>
 <h2>SEE ALSO</h2>

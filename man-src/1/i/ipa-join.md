@@ -22,7 +22,7 @@ description: "ipa-join – Join a machine to an IPA realm and get a keytab for t
 <p> If a client host has already been joined to the IPA realm the ipa-join command will fail. The host will need to be removed from the server using `ipa host-del FQDN` in order to join the client to the realm. </p>
 <p> This command is normally executed by the ipa-client-install command as part of the enrollment process. </p>
 <p> The reverse is unenrollment. Unenrolling a host removes the Kerberos key on the IPA server. This prepares the host to be re-enrolled. This uses the host principal stored in /etc/krb5.conf to authenticate to the IPA server to perform the unenrollment. </p>
-<p> Please note, that while the ipa-join option removes the client from the domain, it does not actually uninstall the client or properly remove all of the IPA-related configuration. The only way to uninstall a client completely is to use ipa-client-install &#8211;uninstall (see <code><a href="/docs/linux/man/1-ipa-client-install/">ipa-client-install</a></code>(1)). </p>
+<p> Please note, that while the ipa-join option removes the client from the domain, it does not actually uninstall the client or properly remove all of the IPA-related configuration. The only way to uninstall a client completely is to use ipa-client-install --uninstall (see <code><a href="/docs/linux/man/1-ipa-client-install/">ipa-client-install</a></code>(1)). </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h,--hostname hostname</code></dt>

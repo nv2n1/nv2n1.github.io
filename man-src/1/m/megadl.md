@@ -22,30 +22,30 @@ megadl[--no - progress][--path&lt;path&gt;]&lt;links&gt;... megadl-- path - &lt;
 <dd> &bull; </dd>
 <p> <a rel="nofollow" href="https://mega.co.nz/#F!HIlFDajT!HLiVvQQkSe1d0ogxZuaOJg">https://mega.co.nz/#F!HIlFDajT!HLiVvQQkSe1d0ogxZuaOJg</a></dl>
 <p> When downloading individual files, these are placed into &lt;path&gt;. When downloading folders, the contents of the folder are placed into directory specified by &lt;path&gt;. </p>
-<p> To export files, you can use Mega.co.nz web application, or <code><a href="/docs/linux/man/1-megals/">megals</a></code>(1)&#8217;s &#8211;export option.</p>
+<p> To export files, you can use Mega.co.nz web application, or <code><a href="/docs/linux/man/1-megals/">megals</a></code>(1)&#8217;s --export option.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;path &lt;path&gt;</p>
+<p> --path &lt;path&gt;</p>
 <dl>
 <dd> Local directory to download to. Defaults to the current working directory. </dd>
 <p> If &lt;path&gt; is -, remote file will be streamed to stdout.</dl>
-<p> &#8211;no-progress</p>
+<p> --no-progress</p>
 <dl>
 <dd> Disable download progress reporting. This is implied when streaming.</dd></dl>
-<p> &#8211;debug [&lt;options&gt;]</p>
+<p> --debug [&lt;options&gt;]</p>
 <dl>
-<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. &#8211;debug api,fs) </dd>
+<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. --debug api,fs) </dd>
 <p> Available options are: </p>
 <dl>
 <dd> &bull; </dd>
 <p> api: Dump Mega.co.nz API calls</dl>
 <dl>
 <dd> &bull; </dd>
-<p> fs: Dump Mega.co.nz filesystem (may require &#8211;reload to actually print something)</dl>
+<p> fs: Dump Mega.co.nz filesystem (may require --reload to actually print something)</dl>
 <dl>
 <dd> &bull; </dd>
 <p> cache: Dump cache contents</dl>
 </dl>
-<p> &#8211;version</p>
+<p> --version</p>
 <dl>
 <dd> Show version information</dd></dl>
 <p> &lt;links&gt;</p>

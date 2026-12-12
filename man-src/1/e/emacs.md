@@ -41,7 +41,7 @@ description: "emacs – GNU project Emacs editor"
 <dt><code>--no-desktop</code></dt>
 <dd> Do not load a saved desktop.</dd>
 <dt><code>-Q</code>, <code>--quick</code></dt>
-<dd> Similar to &quot;-q &#8211;no-site-file &#8211;no-splash&quot;. Also, avoid processing X resources.</dd>
+<dd> Similar to &quot;-q --no-site-file --no-splash&quot;. Also, avoid processing X resources.</dd>
 <dt><code>--no-splash</code></dt>
 <dd> Do not display a splash screen during start-up.</dd>
 <dt><code>--debug-init</code></dt>
@@ -99,7 +99,7 @@ description: "emacs – GNU project Emacs editor"
 <p> When you specify a font, be sure to put a space between the switch and the font name.</p>
 <dt><code>--xrm=</code><i>resources</i></dt>
 <dd> Set additional X resources.</dd>
-<dt><code>--color</code>, &#8211;color=<i>mode</i></dt>
+<dt><code>--color</code>, --color=<i>mode</i></dt>
 <dd> Override color mode for character terminals; <i>mode</i> defaults to &quot;auto&quot;, and can also be &quot;never&quot;, &quot;auto&quot;, &quot;always&quot;, or a mode name like &quot;ansi8&quot;.</dd>
 <dt><code>-bw</code><i> pixels</i>, <code>--border-width=</code><i>pixels</i></dt>
 <dd> Set the <i>Emacs</i> window&#8217;s border width to the number of pixels specified by <i>pixels</i>. Defaults to one pixel on each side of the window.</dd>

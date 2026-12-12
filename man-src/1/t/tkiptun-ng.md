@@ -15,7 +15,7 @@ description: "tkiptun-ng – inject a few frames into a WPA TKIP network with Qo
 <p> <code>tkiptun-ng</code> is a tool created by Martin Beck aka hirte, a member of aircrack-ng team. This tool is able to inject a few frames into a WPA TKIP network with QoS. He worked with Erik Tews (who created PTW attack) for a conference in PacSec 2008: &quot;Gone in 900 Seconds, Some Crypto Issues with WPA&quot;.</p>
 <h2>OPERATION</h2>
 <dl>
-<dt><i>-H, &#8211;help</i></dt>
+<dt><i>-H, --help</i></dt>
 <dd> Shows the help screen.</dd>
 <dt><code>Filter options:</code></dt>
 <dt><i>-d &lt;dmac&gt;</i></dt>

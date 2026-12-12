@@ -39,7 +39,7 @@ description: "iked – Internet Key Exchange protocol daemon"
 <dt><code>-F</code></dt>
 <dd>Run in the foreground. does not detach itself from the terminal and does not become a daemon. Logs are output to the stderr.</dd>
 <dt><code>-P </code><i>outfile</i></dt>
-<dd>Record unencrypted IKE communication packets to the file. This option is available only if was compiled with &#8211;enable-pcap configuration option.</dd>
+<dd>Record unencrypted IKE communication packets to the file. This option is available only if was compiled with --enable-pcap configuration option.</dd>
 <dt><code>-V</code></dt>
 <dd>Show the version.</dd></dl>
 <p> Upon receiving SIGINT or SIGTERM, shuts down IKEv2 IKE_SAs with peer nodes by sending Informational exchange with Delete payload, deletes relevant IPsec SAs, and then exits. Upon receiving SIGHUP, similarly shuts down IKEv2 IKE_SAs and deletes relevant IPsec SAs, then reloads the configuration file. </p>

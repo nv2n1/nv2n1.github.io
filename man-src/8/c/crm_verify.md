@@ -38,10 +38,10 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <h2>Examples</h2>
 <p>Check the consistency of the configuration in the running cluster:</p>
 <dl>
-<dd># crm_verify &#8211;live-check</dd></dl>
+<dd># crm_verify --live-check</dd></dl>
 <p> Check the consistency of the configuration in a given file and produce verbose output:</p>
 <dl>
-<dd># crm_verify &#8211;xml-file file.xml &#8211;verbose</dd></dl>
+<dd># crm_verify --xml-file file.xml --verbose</dd></dl>
 <h2>Author</h2>
 <p>Written by Andrew Beekhof</p>
 <h2>Reporting Bugs</h2>

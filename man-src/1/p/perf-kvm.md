@@ -90,69 +90,69 @@ rate).
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> -i, &#8211;input=&lt;path&gt;</p>
+<p> -i, --input=&lt;path&gt;</p>
 <dl>
 <dd> Input file name.</dd></dl>
-<p> -o, &#8211;output=&lt;path&gt;</p>
+<p> -o, --output=&lt;path&gt;</p>
 <dl>
 <dd> Output file name.</dd></dl>
-<p> &#8211;host</p>
+<p> --host</p>
 <dl>
 <dd> Collect host side performance profile.</dd></dl>
-<p> &#8211;guest</p>
+<p> --guest</p>
 <dl>
 <dd> Collect guest side performance profile.</dd></dl>
-<p> &#8211;guestmount=&lt;path&gt;</p>
+<p> --guestmount=&lt;path&gt;</p>
 <dl>
-<dd> Guest os root file system mount directory. Users mounts guest os root directories under &lt;path&gt; by a specific filesystem access method, typically, sshfs. For example, start 2 guest os. The one&#8217;s pid is 8888 and the other&#8217;s is 9999. #mkdir /guestmount; cd/guestmount #sshfs -o allow_other,direct_io -p 5551 localhost:/ 8888/ #sshfs -o allow_other,direct_io -p 5552 localhost:/ 9999/ #perf kvm &#8211;host &#8211;guest &#8211;guestmount=~/guestmount top</dd></dl>
-<p> &#8211;guestkallsyms=&lt;path&gt;</p>
+<dd> Guest os root file system mount directory. Users mounts guest os root directories under &lt;path&gt; by a specific filesystem access method, typically, sshfs. For example, start 2 guest os. The one&#8217;s pid is 8888 and the other&#8217;s is 9999. #mkdir /guestmount; cd/guestmount #sshfs -o allow_other,direct_io -p 5551 localhost:/ 8888/ #sshfs -o allow_other,direct_io -p 5552 localhost:/ 9999/ #perf kvm --host --guest --guestmount=~/guestmount top</dd></dl>
+<p> --guestkallsyms=&lt;path&gt;</p>
 <dl>
 <dd> Guest os /proc/kallsyms file copy. <i>perf</i> kvm&#8217; reads it to get guest kernel symbols. Users copy it out from guest os.</dd></dl>
-<p> &#8211;guestmodules=&lt;path&gt;</p>
+<p> --guestmodules=&lt;path&gt;</p>
 <dl>
 <dd> Guest os /proc/modules file copy. <i>perf</i> kvm&#8217; reads it to get guest kernel module information. Users copy it out from guest os.</dd></dl>
-<p> &#8211;guestvmlinux=&lt;path&gt;</p>
+<p> --guestvmlinux=&lt;path&gt;</p>
 <dl>
 <dd> Guest os kernel vmlinux.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be more verbose (show counter open errors, etc).</dd></dl>
 <h2>STAT REPORT OPTIONS</h2>
-<p> &#8211;vcpu=&lt;value&gt;</p>
+<p> --vcpu=&lt;value&gt;</p>
 <dl>
 <dd> analyze events which occur on this vcpu. (default: all vcpus)</dd></dl>
-<p> &#8211;event=&lt;value&gt;</p>
+<p> --event=&lt;value&gt;</p>
 <dl>
 <dd> event to be analyzed. Possible values: vmexit, mmio (x86 only), ioport (x86 only). (default: vmexit)</dd></dl>
-<p> -k, &#8211;key=&lt;value&gt;</p>
+<p> -k, --key=&lt;value&gt;</p>
 <dl>
 <dd> Sorting key. Possible values: sample (default, sort by samples number), time (sort by average time).</dd></dl>
-<p> -p, &#8211;pid=</p>
+<p> -p, --pid=</p>
 <dl>
 <dd> Analyze events only for given process ID(s) (comma separated list).</dd></dl>
 <h2>STAT LIVE OPTIONS</h2>
-<p> -d, &#8211;display</p>
+<p> -d, --display</p>
 <dl>
 <dd> Time in seconds between display updates</dd></dl>
-<p> -m, &#8211;mmap-pages=</p>
+<p> -m, --mmap-pages=</p>
 <dl>
 <dd> Number of mmap data pages (must be a power of two) or size specification with appended unit character &#8211; B/K/M/G. The size is rounded up to have nearest pages power of two value.</dd></dl>
-<p> -a, &#8211;all-cpus</p>
+<p> -a, --all-cpus</p>
 <dl>
 <dd> System-wide collection from all CPUs.</dd></dl>
-<p> -p, &#8211;pid=</p>
+<p> -p, --pid=</p>
 <dl>
 <dd> Analyze events only for given process ID(s) (comma separated list).</dd></dl>
-<p> &#8211;vcpu=&lt;value&gt;</p>
+<p> --vcpu=&lt;value&gt;</p>
 <dl>
 <dd> analyze events which occur on this vcpu. (default: all vcpus)</dd></dl>
-<p> &#8211;event=&lt;value&gt;</p>
+<p> --event=&lt;value&gt;</p>
 <dl>
 <dd> event to be analyzed. Possible values: vmexit, mmio (x86 only), ioport (x86 only). (default: vmexit)</dd></dl>
-<p> -k, &#8211;key=&lt;value&gt;</p>
+<p> -k, --key=&lt;value&gt;</p>
 <dl>
 <dd> Sorting key. Possible values: sample (default, sort by samples number), time (sort by average time).</dd></dl>
-<p> &#8211;duration=&lt;value&gt;</p>
+<p> --duration=&lt;value&gt;</p>
 <dl>
 <dd> Show events other than HLT (x86 only) or Wait state (s390 only) that take longer than duration usecs.</dd></dl>
 <h2>SEE ALSO</h2>

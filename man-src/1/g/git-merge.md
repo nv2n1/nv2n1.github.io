@@ -28,76 +28,76 @@ A&#8211; &#8211; B&#8211; &#8211; C topic / D&#8211; &#8211; E&#8211; &#8211; F&
 <dd>
 A&#8211; &#8211; B&#8211; &#8211; C topic / D&#8211; &#8211; E&#8211; &#8211; F&#8211; &#8211; G&#8211; &#8211; H master
 </dd></dl>
-<p> The second syntax (&quot;<code>git merge --abort</code>&quot;) can only be run after the merge has resulted in conflicts. <i>git merge &#8211;abort</i> will abort the merge process and try to reconstruct the pre-merge state. However, if there were uncommitted changes when the merge started (and especially if those changes were further modified after the merge was started), <i>git merge &#8211;abort</i> will in some cases be unable to reconstruct the original (pre-merge) changes. Therefore: </p>
+<p> The second syntax (&quot;<code>git merge --abort</code>&quot;) can only be run after the merge has resulted in conflicts. <i>git merge --abort</i> will abort the merge process and try to reconstruct the pre-merge state. However, if there were uncommitted changes when the merge started (and especially if those changes were further modified after the merge was started), <i>git merge --abort</i> will in some cases be unable to reconstruct the original (pre-merge) changes. Therefore: </p>
 <p> <code>Warning</code>: Running <i>git merge</i> with non-trivial uncommitted changes is discouraged: while possible, it may leave you in a state that is hard to back out of in the case of a conflict. </p>
 <p> The third syntax (&quot;<code>git merge --continue</code>&quot;) can only be run after the merge has resulted in conflicts.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;commit, &#8211;no-commit</p>
+<p> --commit, --no-commit</p>
 <dl>
-<dd> Perform the merge and commit the result. This option can be used to override &#8211;no-commit. </dd>
-<p> With &#8211;no-commit perform the merge and stop just before creating a merge commit, to give the user a chance to inspect and further tweak the merge result before committing. </p>
-<p> Note that fast-forward updates do not create a merge commit and therefore there is no way to stop those merges with &#8211;no-commit. Thus, if you want to ensure your branch is not changed or updated by the merge command, use &#8211;no-ff with &#8211;no-commit.</dl>
-<p> &#8211;edit, -e, &#8211;no-edit</p>
+<dd> Perform the merge and commit the result. This option can be used to override --no-commit. </dd>
+<p> With --no-commit perform the merge and stop just before creating a merge commit, to give the user a chance to inspect and further tweak the merge result before committing. </p>
+<p> Note that fast-forward updates do not create a merge commit and therefore there is no way to stop those merges with --no-commit. Thus, if you want to ensure your branch is not changed or updated by the merge command, use --no-ff with --no-commit.</dl>
+<p> --edit, -e, --no-edit</p>
 <dl>
 <dd> Invoke an editor before committing successful mechanical merge to further edit the auto-generated merge message, so that the user can explain and justify the merge. The <code>--no-edit</code> option can be used to accept the auto-generated message (this is generally discouraged). The <code>--edit</code> (or <code>-e</code>) option is still useful if you are giving a draft message with the <code>-m</code> option from the command line and want to edit it in the editor. </dd>
 <p> Older scripts may depend on the historical behaviour of not allowing the user to edit the merge log message. They will see an editor opened when they run <code>git merge</code>. To make it easier to adjust such scripts to the updated behaviour, the environment variable <code>GIT_MERGE_AUTOEDIT</code> can be set to <code>no</code> at the beginning of them.</dl>
-<p> &#8211;cleanup=&lt;mode&gt;</p>
+<p> --cleanup=&lt;mode&gt;</p>
 <dl>
 <dd> This option determines how the merge message will be cleaned up before committing. See <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1) for more details. In addition, if the <i>&lt;mode&gt;</i> is given a value of <code>scissors</code>, scissors will be appended to <code>MERGE_MSG</code> before being passed on to the commit machinery in the case of a merge conflict.</dd></dl>
-<p> &#8211;ff, &#8211;no-ff, &#8211;ff-only</p>
+<p> --ff, --no-ff, --ff-only</p>
 <dl>
 <dd> Specifies how a merge is handled when the merged-in history is already a descendant of the current history. <code>--ff</code> is the default unless merging an annotated (and possibly signed) tag that is not stored in its natural place in the <code>refs/tags/</code> hierarchy, in which case <code>--no-ff</code> is assumed. </dd>
 <p> With <code>--ff</code>, when possible resolve the merge as a fast-forward (only update the branch pointer to match the merged branch; do not create a merge commit). When not possible (when the merged-in history is not a descendant of the current history), create a merge commit. </p>
 <p> With <code>--no-ff</code>, create a merge commit in all cases, even when the merge could instead be resolved as a fast-forward. </p>
 <p> With <code>--ff-only</code>, resolve the merge as a fast-forward when possible. When not possible, refuse to merge and exit with a non-zero status.</dl>
-<p> -S[&lt;keyid&gt;], &#8211;gpg-sign[=&lt;keyid&gt;], &#8211;no-gpg-sign</p>
+<p> -S[&lt;keyid&gt;], --gpg-sign[=&lt;keyid&gt;], --no-gpg-sign</p>
 <dl>
 <dd> GPG-sign the resulting merge commit. The <code>keyid</code> argument is optional and defaults to the committer identity; if specified, it must be stuck to the option without a space. <code>--no-gpg-sign</code> is useful to countermand both <code>commit.gpgSign</code> configuration variable, and earlier <code>--gpg-sign</code>.</dd></dl>
-<p> &#8211;log[=&lt;n&gt;], &#8211;no-log</p>
+<p> --log[=&lt;n&gt;], --no-log</p>
 <dl>
 <dd> In addition to branch names, populate the log message with one-line descriptions from at most &lt;n&gt; actual commits that are being merged. See also <code><a href="/docs/linux/man/1-git-fmt-merge-msg/">git-fmt-merge-msg</a></code>(1). </dd>
-<p> With &#8211;no-log do not list one-line descriptions from the actual commits being merged.</dl>
-<p> &#8211;signoff, &#8211;no-signoff</p>
+<p> With --no-log do not list one-line descriptions from the actual commits being merged.</dl>
+<p> --signoff, --no-signoff</p>
 <dl>
 <dd> Add a <code>Signed-off-by</code> trailer by the committer at the end of the commit log message. The meaning of a signoff depends on the project to which you&#8217;re committing. For example, it may certify that the committer has the rights to submit the work under the project&#8217;s license or agrees to some contributor representation, such as a Developer Certificate of Origin. (See m[blue]<code><a rel="nofollow" href="http://developercertificate.org">http://developercertificate.org</a></code>m[] for the one used by the Linux kernel and Git projects.) Consult the documentation or leadership of the project to which you&#8217;re contributing to understand how the signoffs are used in that project. </dd>
-<p> The &#8211;no-signoff option can be used to countermand an earlier &#8211;signoff option on the command line.</dl>
-<p> &#8211;stat, -n, &#8211;no-stat</p>
+<p> The --no-signoff option can be used to countermand an earlier --signoff option on the command line.</dl>
+<p> --stat, -n, --no-stat</p>
 <dl>
 <dd> Show a diffstat at the end of the merge. The diffstat is also controlled by the configuration option merge.stat. </dd>
-<p> With -n or &#8211;no-stat do not show a diffstat at the end of the merge.</dl>
-<p> &#8211;squash, &#8211;no-squash</p>
+<p> With -n or --no-stat do not show a diffstat at the end of the merge.</dl>
+<p> --squash, --no-squash</p>
 <dl>
 <dd> Produce the working tree and index state as if a real merge happened (except for the merge information), but do not actually make a commit, move the <code>HEAD</code>, or record <code>$GIT_DIR/MERGE_HEAD</code> (to cause the next <code>git commit</code> command to create a merge commit). This allows you to create a single commit on top of the current branch whose effect is the same as merging another branch (or more in case of an octopus). </dd>
-<p> With &#8211;no-squash perform the merge and commit the result. This option can be used to override &#8211;squash. </p>
-<p> With &#8211;squash, &#8211;commit is not allowed, and will fail.</dl>
+<p> With --no-squash perform the merge and commit the result. This option can be used to override --squash. </p>
+<p> With --squash, --commit is not allowed, and will fail.</dl>
 <p> &#8211;[no-]verify</p>
 <dl>
 <dd> By default, the pre-merge and commit-msg hooks are run. When <code>--no-verify</code> is given, these are bypassed. See also <code><a href="/docs/linux/man/5-githooks/">githooks</a></code>(5).</dd></dl>
-<p> -s &lt;strategy&gt;, &#8211;strategy=&lt;strategy&gt;</p>
+<p> -s &lt;strategy&gt;, --strategy=&lt;strategy&gt;</p>
 <dl>
 <dd> Use the given merge strategy; can be supplied more than once to specify them in the order they should be tried. If there is no <code>-s</code> option, a built-in list of strategies is used instead (<code>ort</code> when merging a single head, <code>octopus</code> otherwise).</dd></dl>
-<p> -X &lt;option&gt;, &#8211;strategy-option=&lt;option&gt;</p>
+<p> -X &lt;option&gt;, --strategy-option=&lt;option&gt;</p>
 <dl>
 <dd> Pass merge strategy specific option through to the merge strategy.</dd></dl>
-<p> &#8211;verify-signatures, &#8211;no-verify-signatures</p>
+<p> --verify-signatures, --no-verify-signatures</p>
 <dl>
 <dd> Verify that the tip commit of the side branch being merged is signed with a valid key, i.e. a key that has a valid uid: in the default trust model, this means the signing key has been signed by a trusted key. If the tip commit of the side branch is not signed with a valid key, the merge is aborted.</dd></dl>
-<p> &#8211;summary, &#8211;no-summary</p>
+<p> --summary, --no-summary</p>
 <dl>
-<dd> Synonyms to &#8211;stat and &#8211;no-stat; these are deprecated and will be removed in the future.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<dd> Synonyms to --stat and --no-stat; these are deprecated and will be removed in the future.</dd></dl>
+<p> -q, --quiet</p>
 <dl>
-<dd> Operate quietly. Implies &#8211;no-progress.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<dd> Operate quietly. Implies --no-progress.</dd></dl>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be verbose.</dd></dl>
-<p> &#8211;progress, &#8211;no-progress</p>
+<p> --progress, --no-progress</p>
 <dl>
 <dd> Turn progress on/off explicitly. If neither is specified, progress is shown if standard error is connected to a terminal. Note that not all merge strategies may support progress reporting.</dd></dl>
-<p> &#8211;autostash, &#8211;no-autostash</p>
+<p> --autostash, --no-autostash</p>
 <dl>
 <dd> Automatically create a temporary stash entry before the operation begins, record it in the special ref <code>MERGE_AUTOSTASH</code> and apply it after the operation ends. This means that you can run the operation on a dirty worktree. However, use with care: the final stash application after a successful merge might result in non-trivial conflicts.</dd></dl>
-<p> &#8211;allow-unrelated-histories</p>
+<p> --allow-unrelated-histories</p>
 <dl>
 <dd> By default, <code>git merge</code> command refuses to merge histories that do not share a common ancestor. This option can be used to override this safety when merging histories of two projects that started their lives independently. As that is a very rare occasion, no configuration variable to enable this by default exists and will not be added.</dd></dl>
 <p> -m &lt;msg&gt;</p>
@@ -105,27 +105,27 @@ A&#8211; &#8211; B&#8211; &#8211; C topic / D&#8211; &#8211; E&#8211; &#8211; F&
 <dd> Set the commit message to be used for the merge commit (in case one is created). </dd>
 <p> If <code>--log</code> is specified, a shortlog of the commits being merged will be appended to the specified message. </p>
 <p> The <i>git fmt-merge-msg</i> command can be used to give a good default for automated <i>git merge</i> invocations. The automated message can include the branch description.</dl>
-<p> -F &lt;file&gt;, &#8211;file=&lt;file&gt;</p>
+<p> -F &lt;file&gt;, --file=&lt;file&gt;</p>
 <dl>
 <dd> Read the commit message to be used for the merge commit (in case one is created). </dd>
 <p> If <code>--log</code> is specified, a shortlog of the commits being merged will be appended to the specified message.</dl>
-<p> &#8211;rerere-autoupdate, &#8211;no-rerere-autoupdate</p>
+<p> --rerere-autoupdate, --no-rerere-autoupdate</p>
 <dl>
 <dd> Allow the rerere mechanism to update the index with the result of auto-conflict resolution if possible.</dd></dl>
-<p> &#8211;overwrite-ignore, &#8211;no-overwrite-ignore</p>
+<p> --overwrite-ignore, --no-overwrite-ignore</p>
 <dl>
 <dd> Silently overwrite ignored files from the merge result. This is the default behavior. Use <code>--no-overwrite-ignore</code> to abort.</dd></dl>
-<p> &#8211;abort</p>
+<p> --abort</p>
 <dl>
 <dd> Abort the current conflict resolution process, and try to reconstruct the pre-merge state. If an autostash entry is present, apply it to the worktree. </dd>
-<p> If there were uncommitted worktree changes present when the merge started, <i>git merge &#8211;abort</i> will in some cases be unable to reconstruct these changes. It is therefore recommended to always commit or stash your changes before running <i>git merge</i>. </p>
-<p> <i>git merge &#8211;abort</i> is equivalent to <i>git reset &#8211;merge</i> when <code>MERGE_HEAD</code> is present unless <code>MERGE_AUTOSTASH</code> is also present in which case <i>git merge &#8211;abort</i> applies the stash entry to the worktree whereas <i>git reset &#8211;merge</i> will save the stashed changes in the stash list.</dl>
-<p> &#8211;quit</p>
+<p> If there were uncommitted worktree changes present when the merge started, <i>git merge --abort</i> will in some cases be unable to reconstruct these changes. It is therefore recommended to always commit or stash your changes before running <i>git merge</i>. </p>
+<p> <i>git merge --abort</i> is equivalent to <i>git reset --merge</i> when <code>MERGE_HEAD</code> is present unless <code>MERGE_AUTOSTASH</code> is also present in which case <i>git merge --abort</i> applies the stash entry to the worktree whereas <i>git reset --merge</i> will save the stashed changes in the stash list.</dl>
+<p> --quit</p>
 <dl>
 <dd> Forget about the current merge in progress. Leave the index and the working tree as-is. If <code>MERGE_AUTOSTASH</code> is present, the stash entry will be saved to the stash list.</dd></dl>
-<p> &#8211;continue</p>
+<p> --continue</p>
 <dl>
-<dd> After a <i>git merge</i> stops due to conflicts you can conclude the merge by running <i>git merge &#8211;continue</i> (see &quot;HOW TO RESOLVE CONFLICTS&quot; section below).</dd></dl>
+<dd> After a <i>git merge</i> stops due to conflicts you can conclude the merge by running <i>git merge --continue</i> (see &quot;HOW TO RESOLVE CONFLICTS&quot; section below).</dd></dl>
 <p> &lt;commit&gt;&#8230;</p>
 <dl>
 <dd> Commits, usually other branch heads, to merge into our branch. Specifying more than one commit will create a merge with more than two parents (affectionately called an Octopus merge). </dd>
@@ -209,7 +209,7 @@ let's go shopping.
 <dl>
 <dd> &bull; Decide not to merge. The only clean-ups you need are to reset the index file to the <code>HEAD</code> commit to reverse 2. and to clean up working tree changes made by 2. and 3.; <code>git merge --abort</code> can be used for this.</dd></dl>
 <dl>
-<dd> &bull; Resolve the conflicts. Git will mark the conflicts in the working tree. Edit the files into shape and <i>git add</i> them to the index. Use <i>git commit</i> or <i>git merge &#8211;continue</i> to seal the deal. The latter command checks whether there is a (interrupted) merge in progress before calling <i>git commit</i>.</dd></dl>
+<dd> &bull; Resolve the conflicts. Git will mark the conflicts in the working tree. Edit the files into shape and <i>git add</i> them to the index. Use <i>git commit</i> or <i>git merge --continue</i> to seal the deal. The latter command checks whether there is a (interrupted) merge in progress before calling <i>git commit</i>.</dd></dl>
 <p> You can work through the conflict with a number of tools: </p>
 <dl>
 <dd> &bull; Use a mergetool. <code>git mergetool</code> to launch a graphical mergetool which will work you through the merge.</dd></dl>
@@ -326,7 +326,7 @@ $ git merge --no-commit maint
 <dd> By default, Git does not create an extra merge commit when merging a commit that is a descendant of the current commit. Instead, the tip of the current branch is fast-forwarded. When set to <code>false</code>, this variable tells Git to create an extra merge commit in such a case (equivalent to giving the <code>--no-ff</code> option from the command line). When set to <code>only</code>, only such fast-forward merges are allowed (equivalent to giving the <code>--ff-only</code> option from the command line).</dd></dl>
 <p> merge.verifySignatures</p>
 <dl>
-<dd> If true, this is equivalent to the &#8211;verify-signatures command line option. See <code><a href="/docs/linux/man/1-git-merge/">git-merge</a></code>(1) for details.</dd></dl>
+<dd> If true, this is equivalent to the --verify-signatures command line option. See <code><a href="/docs/linux/man/1-git-merge/">git-merge</a></code>(1) for details.</dd></dl>
 <p> merge.branchdesc</p>
 <dl>
 <dd> In addition to branch names, populate the log message with the branch description text associated with them. Defaults to false.</dd></dl>

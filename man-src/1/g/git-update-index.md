@@ -35,41 +35,41 @@ git update - index
 <p> See also <code><a href="/docs/linux/man/1-git-add/">git-add</a></code>(1) for a more user-friendly way to do some of the most common operations on the index. </p>
 <p> The way <i>git update-index</i> handles files it is told about can be modified using the various options:</p>
 <h2>OPTIONS</h2>
-<p> &#8211;add</p>
+<p> --add</p>
 <dl>
 <dd> If a specified file isn&#8217;t in the index already then it&#8217;s added. Default behaviour is to ignore new files.</dd></dl>
-<p> &#8211;remove</p>
+<p> --remove</p>
 <dl>
 <dd> If a specified file is in the index but is missing then it&#8217;s removed. Default behavior is to ignore removed file.</dd></dl>
-<p> &#8211;refresh</p>
+<p> --refresh</p>
 <dl>
 <dd> Looks at the current index and checks to see if merges or updates are needed by checking stat() information.</dd></dl>
 <p> -q</p>
 <dl>
-<dd> Quiet. If &#8211;refresh finds that the index needs an update, the default behavior is to error out. This option makes <i>git update-index</i> continue anyway.</dd></dl>
-<p> &#8211;ignore-submodules</p>
+<dd> Quiet. If --refresh finds that the index needs an update, the default behavior is to error out. This option makes <i>git update-index</i> continue anyway.</dd></dl>
+<p> --ignore-submodules</p>
 <dl>
-<dd> Do not try to update submodules. This option is only respected when passed before &#8211;refresh.</dd></dl>
-<p> &#8211;unmerged</p>
+<dd> Do not try to update submodules. This option is only respected when passed before --refresh.</dd></dl>
+<p> --unmerged</p>
 <dl>
-<dd> If &#8211;refresh finds unmerged changes in the index, the default behavior is to error out. This option makes <i>git update-index</i> continue anyway.</dd></dl>
-<p> &#8211;ignore-missing</p>
+<dd> If --refresh finds unmerged changes in the index, the default behavior is to error out. This option makes <i>git update-index</i> continue anyway.</dd></dl>
+<p> --ignore-missing</p>
 <dl>
-<dd> Ignores missing files during a &#8211;refresh</dd></dl>
-<p> &#8211;cacheinfo &lt;mode&gt;,&lt;object&gt;,&lt;path&gt;, &#8211;cacheinfo &lt;mode&gt; &lt;object&gt; &lt;path&gt;</p>
+<dd> Ignores missing files during a --refresh</dd></dl>
+<p> --cacheinfo &lt;mode&gt;,&lt;object&gt;,&lt;path&gt;, --cacheinfo &lt;mode&gt; &lt;object&gt; &lt;path&gt;</p>
 <dl>
 <dd> Directly insert the specified info into the index. For backward compatibility, you can also give these three arguments as three separate parameters, but new users are encouraged to use a single-parameter form.</dd></dl>
-<p> &#8211;index-info</p>
+<p> --index-info</p>
 <dl>
 <dd> Read index information from stdin.</dd></dl>
-<p> &#8211;chmod=(+|-)x</p>
+<p> --chmod=(+|-)x</p>
 <dl>
 <dd> Set the execute permissions on the updated files.</dd></dl>
 <p> &#8211;[no-]assume-unchanged</p>
 <dl>
 <dd> When this flag is specified, the object names recorded for the paths are not updated. Instead, this option sets/unsets the &quot;assume unchanged&quot; bit for the paths. When the &quot;assume unchanged&quot; bit is on, the user promises not to change the file and allows Git to assume that the working tree file matches what is recorded in the index. If you want to change the working tree file, you need to unset the bit to tell Git. This is sometimes helpful when working with a big project on a filesystem that has very slow <a href="/docs/linux/man/2-lstat/">lstat</a>(2) system call (e.g. cifs). </dd>
 <p> Git will fail (gracefully) in case it needs to modify this file in the index e.g. when merging in a commit; thus, in case the assumed-untracked file is changed upstream, you will need to handle the situation manually.</dl>
-<p> &#8211;really-refresh</p>
+<p> --really-refresh</p>
 <dl>
 <dd> Like <code>--refresh</code>, but checks stat information unconditionally, without regard to the &quot;assume unchanged&quot; setting.</dd></dl>
 <p> &#8211;[no-]skip-worktree</p>
@@ -81,49 +81,49 @@ git update - index
 <p> &#8211;[no-]fsmonitor-valid</p>
 <dl>
 <dd> When one of these flags is specified, the object name recorded for the paths are not updated. Instead, these options set and unset the &quot;fsmonitor valid&quot; bit for the paths. See section &quot;File System Monitor&quot; below for more information.</dd></dl>
-<p> -g, &#8211;again</p>
+<p> -g, --again</p>
 <dl>
 <dd> Runs <i>git update-index</i> itself on the paths whose index entries are different from those from the <code>HEAD</code> commit.</dd></dl>
-<p> &#8211;unresolve</p>
+<p> --unresolve</p>
 <dl>
 <dd> Restores the <i>unmerged</i> or <i>needs updating</i> state of a file during a merge if it was cleared by accident.</dd></dl>
-<p> &#8211;info-only</p>
+<p> --info-only</p>
 <dl>
 <dd> Do not create objects in the object database for all &lt;file&gt; arguments that follow this flag; just insert their object IDs into the index.</dd></dl>
-<p> &#8211;force-remove</p>
+<p> --force-remove</p>
 <dl>
-<dd> Remove the file from the index even when the working directory still has such a file. (Implies &#8211;remove.)</dd></dl>
-<p> &#8211;replace</p>
+<dd> Remove the file from the index even when the working directory still has such a file. (Implies --remove.)</dd></dl>
+<p> --replace</p>
 <dl>
-<dd> By default, when a file <code>path</code> exists in the index, <i>git update-index</i> refuses an attempt to add <code>path/file</code>. Similarly if a file <code>path/file</code> exists, a file <code>path</code> cannot be added. With &#8211;replace flag, existing entries that conflict with the entry being added are automatically removed with warning messages.</dd></dl>
-<p> &#8211;stdin</p>
+<dd> By default, when a file <code>path</code> exists in the index, <i>git update-index</i> refuses an attempt to add <code>path/file</code>. Similarly if a file <code>path/file</code> exists, a file <code>path</code> cannot be added. With --replace flag, existing entries that conflict with the entry being added are automatically removed with warning messages.</dd></dl>
+<p> --stdin</p>
 <dl>
 <dd> Instead of taking list of paths from the command line, read list of paths from the standard input. Paths are separated by LF (i.e. one path per line) by default.</dd></dl>
-<p> &#8211;verbose</p>
+<p> --verbose</p>
 <dl>
 <dd> Report what is being added and removed from index.</dd></dl>
-<p> &#8211;index-version &lt;n&gt;</p>
+<p> --index-version &lt;n&gt;</p>
 <dl>
 <dd> Write the resulting index out in the named on-disk format version. Supported versions are 2, 3 and 4. The current default version is 2 or 3, depending on whether extra features are used, such as <code>git add -N</code>. </dd>
 <p> Version 4 performs a simple pathname compression that reduces index size by 30%-50% on large repositories, which results in faster load time. Version 4 is relatively young (first released in 1.8.0 in October 2012). Other Git implementations such as JGit and libgit2 may not support it yet.</dl>
 <p> -z</p>
 <dl>
 <dd> Only meaningful with <code>--stdin</code> or <code>--index-info</code>; paths are separated with NUL character instead of LF.</dd></dl>
-<p> &#8211;split-index, &#8211;no-split-index</p>
+<p> --split-index, --no-split-index</p>
 <dl>
 <dd> Enable or disable split index mode. If split-index mode is already enabled and <code>--split-index</code> is given again, all changes in $GIT_DIR/index are pushed back to the shared index file. </dd>
 <p> These options take effect whatever the value of the <code>core.splitIndex</code> configuration variable (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). But a warning is emitted when the change goes against the configured value, as the configured value will take effect next time the index is read and this will remove the intended effect of the option.</dl>
-<p> &#8211;untracked-cache, &#8211;no-untracked-cache</p>
+<p> --untracked-cache, --no-untracked-cache</p>
 <dl>
 <dd> Enable or disable untracked cache feature. Please use <code>--test-untracked-cache</code> before enabling it. </dd>
 <p> These options take effect whatever the value of the <code>core.untrackedCache</code> configuration variable (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). But a warning is emitted when the change goes against the configured value, as the configured value will take effect next time the index is read and this will remove the intended effect of the option.</dl>
-<p> &#8211;test-untracked-cache</p>
+<p> --test-untracked-cache</p>
 <dl>
 <dd> Only perform tests on the working directory to make sure untracked cache can be used. You have to manually enable untracked cache using <code>--untracked-cache</code> or <code>--force-untracked-cache</code> or the <code>core.untrackedCache</code> configuration variable afterwards if you really want to use it. If a test fails the exit code is 1 and a message explains what is not working as needed, otherwise the exit code is 0 and OK is printed.</dd></dl>
-<p> &#8211;force-untracked-cache</p>
+<p> --force-untracked-cache</p>
 <dl>
 <dd> Same as <code>--untracked-cache</code>. Provided for backwards compatibility with older versions of Git where <code>--untracked-cache</code> used to imply <code>--test-untracked-cache</code> but this option would enable the extension unconditionally.</dd></dl>
-<p> &#8211;fsmonitor, &#8211;no-fsmonitor</p>
+<p> --fsmonitor, --no-fsmonitor</p>
 <dl>
 <dd> Enable or disable files system monitor feature. These options take effect whatever the value of the <code>core.fsmonitor</code> configuration variable (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). But a warning is emitted when the change goes against the configured value, as the configured value will take effect next time the index is read and this will remove the intended effect of the option.</dd></dl>
 <p> &#8212;</p>
@@ -132,10 +132,10 @@ git update - index
 <p> &lt;file&gt;</p>
 <dl>
 <dd> Files to act on. Note that files beginning with <i>.</i> are discarded. This includes <code>./file</code> and <code>dir/./file</code>. If you don&#8217;t want this, then use cleaner names. The same applies to directories ending <i>/</i> and paths with <i>//</i></dd></dl>
-<h2>USING &#8211;REFRESH</h2>
+<h2>USING --REFRESH</h2>
 <p> <code>--refresh</code> does not calculate a new sha1 file or bring the index up to date for mode/content changes. But what it <code>does</code> do is to &quot;re-match&quot; the stat information of a file with the index, so that you can refresh the index for a file that hasn&#8217;t been changed but where the stat entry is out of date. </p>
 <p> For example, you&#8217;d want to do this after doing a <i>git read-tree</i>, to link up the stat index details with the proper files.</p>
-<h2>USING &#8211;CACHEINFO OR &#8211;INFO-ONLY</h2>
+<h2>USING --CACHEINFO OR --INFO-ONLY</h2>
 <p> <code>--cacheinfo</code> is used to register a file that is not in the current working directory. This is useful for minimum-checkout merging. </p>
 <p> To pretend you have a file at path with mode and sha1, say: </p>
 <dl>
@@ -146,14 +146,14 @@ $ git update-index --add --cacheinfo &lt;mode&gt;,&lt;sha1&gt;,&lt;path&gt;
 </dd></dl>
 <p> <code>--info-only</code> is used to register files without placing them in the object database. This is useful for status-only repositories. </p>
 <p> Both <code>--cacheinfo</code> and <code>--info-only</code> behave similarly: the index is updated but the object database isn&#8217;t. <code>--cacheinfo</code> is useful when the object is in the database but the file isn&#8217;t available locally. <code>--info-only</code> is useful when the file is available, but you do not wish to update the object database.</p>
-<h2>USING &#8211;INDEX-INFO</h2>
+<h2>USING --INDEX-INFO</h2>
 <p> <code>--index-info</code> is a more powerful mechanism that lets you feed multiple entry definitions from the standard input, and designed specifically for scripts. It can take inputs of three formats: </p>
 <dl>
 <dd> 1. mode SP type SP sha1 TAB path </dd>
 <p> This format is to stuff <code>git ls-tree</code> output into the index.</dl>
 <dl>
 <dd> 2. mode SP sha1 SP stage TAB path </dd>
-<p> This format is to put higher order stages into the index file and matches <i>git ls-files &#8211;stage</i> output.</dl>
+<p> This format is to put higher order stages into the index file and matches <i>git ls-files --stage</i> output.</dl>
 <dl>
 <dd> 3. mode SP sha1 TAB path </dd>
 <p> This format is no longer produced by any Git command, but is and will continue to be supported by <code>update-index --index-info</code>.</dl>
@@ -188,7 +188,7 @@ $ git ls-files -s
 <h2>USING &#8220;ASSUME UNCHANGED&#8221; BIT</h2>
 <p> Many operations in Git depend on your filesystem to have an efficient <code><a href="/docs/linux/man/2-lstat/">lstat</a>(2)</code> implementation, so that <code>st_mtime</code> information for working tree files can be cheaply checked to see if the file contents have changed from the version recorded in the index file. Unfortunately, some filesystems have inefficient <code><a href="/docs/linux/man/2-lstat/">lstat</a>(2)</code>. If your filesystem is one of them, you can set &quot;assume unchanged&quot; bit to paths you have not changed to cause Git not to do this check. Note that setting this bit on a path does not mean Git will check the contents of the file to see if it has changed &#8212; it makes Git to omit any checking and assume it has <code>not</code> changed. When you make changes to working tree files, you have to explicitly tell Git about it by dropping &quot;assume unchanged&quot; bit, either before or after you modify them. </p>
 <p> In order to set &quot;assume unchanged&quot; bit, use <code>--assume-unchanged</code> option. To unset, use <code>--no-assume-unchanged</code>. To see which files have the &quot;assume unchanged&quot; bit set, use <code>git ls-files -v</code> (see <code><a href="/docs/linux/man/1-git-ls-files/">git-ls-files</a></code>(1)). </p>
-<p> The command looks at <code>core.ignorestat</code> configuration variable. When this is true, paths updated with <code>git update-index paths&#8230;</code> and paths updated with other Git commands that update both index and working tree (e.g. <i>git apply &#8211;index</i>, <i>git checkout-index -u</i>, and <i>git read-tree -u</i>) are automatically marked as &quot;assume unchanged&quot;. Note that &quot;assume unchanged&quot; bit is <code>not</code> set if <code>git update-index --refresh</code> finds the working tree file matches the index (use <code>git update-index --really-refresh</code> if you want to mark them as &quot;assume unchanged&quot;).</p>
+<p> The command looks at <code>core.ignorestat</code> configuration variable. When this is true, paths updated with <code>git update-index paths&#8230;</code> and paths updated with other Git commands that update both index and working tree (e.g. <i>git apply --index</i>, <i>git checkout-index -u</i>, and <i>git read-tree -u</i>) are automatically marked as &quot;assume unchanged&quot;. Note that &quot;assume unchanged&quot; bit is <code>not</code> set if <code>git update-index --refresh</code> finds the working tree file matches the index (use <code>git update-index --really-refresh</code> if you want to mark them as &quot;assume unchanged&quot;).</p>
 <h2>EXAMPLES</h2>
 <p> To update and refresh only the files already checked out: </p>
 <dl>
@@ -248,7 +248,7 @@ $ git -c core.untrackedCache=false status
 <p> If you want to enable (or disable) this feature, it is easier to use the <code>core.fsmonitor</code> configuration variable (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)) than using the <code>--fsmonitor</code> option to <code>git update-index</code> in each repository, especially if you want to do so across all repositories you use, because you can set the configuration variable in your <code>$HOME/.gitconfig</code> just once and have it affect all repositories you touch. </p>
 <p> When the <code>core.fsmonitor</code> configuration variable is changed, the file system monitor is added to or removed from the index the next time a command reads the index. When <code>--[no-]fsmonitor</code> are used, the file system monitor is immediately added to or removed from the index.</p>
 <h2>CONFIGURATION</h2>
-<p> The command honors <code>core.filemode</code> configuration variable. If your repository is on a filesystem whose executable bits are unreliable, this should be set to <i>false</i> (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). This causes the command to ignore differences in file modes recorded in the index and the file mode on the filesystem if they differ only on executable bit. On such an unfortunate filesystem, you may need to use <i>git update-index &#8211;chmod=</i>. </p>
+<p> The command honors <code>core.filemode</code> configuration variable. If your repository is on a filesystem whose executable bits are unreliable, this should be set to <i>false</i> (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). This causes the command to ignore differences in file modes recorded in the index and the file mode on the filesystem if they differ only on executable bit. On such an unfortunate filesystem, you may need to use <i>git update-index --chmod=</i>. </p>
 <p> Quite similarly, if <code>core.symlinks</code> configuration variable is set to <i>false</i> (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)), symbolic links are checked out as plain files, and this command does not modify a recorded file mode from symbolic link to regular file. </p>
 <p> The command looks at <code>core.ignorestat</code> configuration variable. See <i>Using &quot;assume unchanged&quot; bit</i> section above. </p>
 <p> The command also looks at <code>core.trustctime</code> configuration variable. It can be useful when the inode change time is regularly modified by something outside Git (file system crawlers and backup systems use ctime for marking files processed) (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). </p>

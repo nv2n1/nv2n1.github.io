@@ -19,7 +19,7 @@ description: "xinput – utility to configure and test X input devices"
 <dd> Test if the X Input extension is available and return the version number of the program and the version supported by the server. This option does not require a device name.</dd></dl>
 <dl>
 <dt><code>--list [--short || --long || --name-only || --id-only] [</code><i>device</i>]</dt>
-<dd> If no argument is given list all the input devices. If an argument is given, show all the features of <i>device</i>. If &#8211;long is provided, the output includes detailed information about the capabilities of each devices. Otherwise, or if &#8211;short is provided, only the device names and some minimal information is listed. If &#8211;name-only is provided, the output is limited to the device names. One device name is listed per line. Note that the order the devices are listed is undefined. If &#8211;id-only is provided, the output is limited to the device IDs. One device ID is listed per line. Note that the order the devices are listed is undefined.</dd></dl>
+<dd> If no argument is given list all the input devices. If an argument is given, show all the features of <i>device</i>. If --long is provided, the output includes detailed information about the capabilities of each devices. Otherwise, or if --short is provided, only the device names and some minimal information is listed. If --name-only is provided, the output is limited to the device names. One device name is listed per line. Note that the order the devices are listed is undefined. If --id-only is provided, the output is limited to the device IDs. One device ID is listed per line. Note that the order the devices are listed is undefined.</dd></dl>
 <dl>
 <dt><code>--get-feedbacks </code><i>device</i></dt>
 <dd> Display the feedbacks of <i>device</i>.</dd></dl>
@@ -51,7 +51,7 @@ description: "xinput – utility to configure and test X input devices"
 <dt><code>--set-float-prop </code><i>device</i> <i>property</i> <i>value</i></dt>
 <dd> Sets a float property for the device. Deprecated, use <code>--set-prop</code> instead.</dd></dl>
 <dl>
-<dt><code>--set-prop [--type=</code><i>atom|float|int</i>] [&#8211;format=<i>8|16|32</i>] <i>device</i> <i>property</i> <i>value</i> [&#8230;]</dt>
+<dt><code>--set-prop [--type=</code><i>atom|float|int</i>] [--format=<i>8|16|32</i>] <i>device</i> <i>property</i> <i>value</i> [&#8230;]</dt>
 <dd> Set the property to the given value(s). If not specified, the format and type of the property are left as-is. The arguments are interpreted according to the property type. See Section <i>CHANGING PROPERTIES</i>.</dd></dl>
 <dl>
 <dt><code>--watch-props </code><i>device</i></dt>
@@ -64,7 +64,7 @@ description: "xinput – utility to configure and test X input devices"
 <dd> Register all extended events from <i>device</i> and enter an endless loop displaying events received. If the -proximity is given, ProximityIn and ProximityOut are registered.</dd></dl>
 <dl>
 <dt><code>--test-xi2 [--root] [</code><i>device</i>]</dt>
-<dd> Register for a number of XI2 events and display them. If a device is given, only events on this device are displayed. If &#8211;root is given, events are selected on the root window only. Otherwise, a new client window is created (similar to xev).</dd></dl>
+<dd> Register for a number of XI2 events and display them. If a device is given, only events on this device are displayed. If --root is given, events are selected on the root window only. Otherwise, a new client window is created (similar to xev).</dd></dl>
 <dl>
 <dt><code>--create-master </code><i>prefix</i> [sendCore] [enable]</dt>
 <dd> Create a new pair of master devices on an XI2-enabled server with the given <i>prefix</i>. The server will create one master pointer named &quot;<i>prefix</i> pointer&quot; and one master keyboard named &quot;<i>prefix</i> keyboard&quot;. If <i>sendCore</i> is 1, this pair of master devices is set to send core events (default). If <i>enable</i> is 1, this master device pair will be enabled immediately (default).</dd></dl>

@@ -10,9 +10,9 @@ description: "arm4_export – export the ARM 4 database in XML format"
 
 <p> arm4_export &#8211; export the ARM 4 database in XML format</p>
 <h2>SYNOPSIS</h2>
-<p> <code>arm4_export</code> <i>&#8211;help|-h</i><br/>
- <code>arm4_export</code> <i>&#8211;version|-V</i><br/>
- <code>arm4_export</code> [<i>&#8211;config|-C config_file</i>] [<i>&#8211;archive|-a archive_directory</i>]</p>
+<p> <code>arm4_export</code> <i>--help|-h</i><br/>
+ <code>arm4_export</code> <i>--version|-V</i><br/>
+ <code>arm4_export</code> [<i>--config|-C config_file</i>] [<i>--archive|-a archive_directory</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>arm4_export</code> program exports the <i>ARM 4</i> agent database to XML. This can then be used to archive the data or to facilitate conversion from one database type to another, or for upgrading agent versions. </p>
 <p> This is functionally equivalent to running the command <code>arm4_control export all</code>.</p>
@@ -25,7 +25,7 @@ description: "arm4_export – export the ARM 4 database in XML format"
 <dt><code>-C</code>, <code>--Config</code> <i>config_file</i></dt>
 <dd> specifies a configuration file for this instance instead of using the default configuration file. The default configuration file <i>/etc/arm4.conf</i> is used if none is specified.</dd>
 <dt><code>-a</code>, <code>--archive</code> <i>archive_directory</i></dt>
-<dd> read an archive created using the <code>arm4_control</code> <i>&#8211;archive</i> command.</dd></dl>
+<dd> read an archive created using the <code>arm4_control</code> <i>--archive</i> command.</dd></dl>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs at &lt;<a rel="nofollow" href="http://www.arm4.org">http://www.arm4.org</a>&gt;</p>
 <h2>COPYRIGHT</h2>

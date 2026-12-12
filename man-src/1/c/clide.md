@@ -64,7 +64,7 @@ description: "clide – color and style highlighting program for text"
 </pre>
 <p> The above expression searches for the word failed (using the i option after the second / means make the search case insensitive). It will change the word failed to have a foreground color of bold yellow (bright) and a background color of red.</p>
 <h3>PREDEFINED SEARCH PATTERNS</h3>
-<p> A list of helpful predefined search patterns is included with clide to make pattern matching easier for the user. A list of the patterns is available by running clide with the &#8211;listdefinitions option. You can also put your own definitions in files and use the -f option to include them. </p>
+<p> A list of helpful predefined search patterns is included with clide to make pattern matching easier for the user. A list of the patterns is available by running clide with the --listdefinitions option. You can also put your own definitions in files and use the -f option to include them. </p>
 <p> Using a predefined search expression is simply a matter of using its name for the first part of the -e argument, like this: </p>
 <pre>
  clide -e HOSTNAME,bold logfile.txt
@@ -110,7 +110,7 @@ INTERESTINGIPS /(
 <h2>SEE ALSO</h2>
 <p> pcre</p>
 <h2>WARMFUZZY</h2>
-<p> If you like clide, you should let the author know by sending a short message using the &#8211;warmfuzzy option, like this: </p>
+<p> If you like clide, you should let the author know by sending a short message using the --warmfuzzy option, like this: </p>
 <pre>
  clide --warmfuzzy &quot;I like clide&quot;
 </pre>

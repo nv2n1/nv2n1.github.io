@@ -218,7 +218,7 @@ description: "mpv – a media player"
 </tr>
 <tr VALIGN=top>
 <td> <code>~~/</code> </td>
-<td> If the subpath exists in any of the mpv&#8217;s config directories the path of the existing file/dir is returned. Otherwise this is equivalent to <code>~~home/</code>. Note that if &#8211;no-config is used <code>~~/foobar</code> will resolve to <code>foobar</code> which can be unexpected.
+<td> If the subpath exists in any of the mpv&#8217;s config directories the path of the existing file/dir is returned. Otherwise this is equivalent to <code>~~home/</code>. Note that if --no-config is used <code>~~/foobar</code> will resolve to <code>foobar</code> which can be unexpected.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -3223,7 +3223,7 @@ Connection: close</pre>
 <dt><code>--wayland-edge-pixels-touch=&lt;value&gt;</code></dt>
 <dd>Defines the size of an edge border (default: 32) to initiate client side resizes events in the wayland contexts with touch events.</dd>
 <dt><code>--spirv-compiler=&lt;compiler&gt;</code></dt>
-<dd>Controls which compiler is used to translate GLSL to SPIR-V. This is (currently) only relevant for <code>--gpu-api=vulkan</code> and <i>&#8211;gpu-api=d3d11</i>. The possible choices are currently only:</dd>
+<dd>Controls which compiler is used to translate GLSL to SPIR-V. This is (currently) only relevant for <code>--gpu-api=vulkan</code> and <i>--gpu-api=d3d11</i>. The possible choices are currently only:</dd>
 <dt><code>auto</code></dt>
 <dd>Use the first available compiler. (Default)</dd>
 <dt><code>shaderc</code></dt>
@@ -3463,7 +3463,7 @@ vec4 hook() {
 <dt><code>auto</code></dt>
 <dd>auto-select (default)</dd>
 <dt><code>cocoa</code></dt>
-<dd>Cocoa/macOS (deprecated, use &#8211;vo=libmpv instead)</dd>
+<dd>Cocoa/macOS (deprecated, use --vo=libmpv instead)</dd>
 <dt><code>win</code></dt>
 <dd>Win32/WGL</dd>
 <dt><code>winvk</code></dt>
@@ -4178,7 +4178,7 @@ vec4 hook() {
 <p> This also supports many of the options the <code>gpu</code> VO has, depending on the backend.</p>
 <dt><code>rpi</code> (Raspberry Pi)</dt>
 <dd>Native video output on the Raspberry Pi using the MMAL API. </dd>
-<p> This is deprecated. Use <code>--vo=gpu</code> instead, which is the default and provides the same functionality. The <code>rpi</code> VO will be removed in mpv 0.23.0. Its functionality was folded into &#8211;vo=gpu, which now uses RPI hardware decoding by treating it as a hardware overlay (without applying GL filtering). Also to be changed in 0.23.0: the &#8211;fs flag will be reset to &quot;no&quot; by default (like on the other platforms). </p>
+<p> This is deprecated. Use <code>--vo=gpu</code> instead, which is the default and provides the same functionality. The <code>rpi</code> VO will be removed in mpv 0.23.0. Its functionality was folded into --vo=gpu, which now uses RPI hardware decoding by treating it as a hardware overlay (without applying GL filtering). Also to be changed in 0.23.0: the --fs flag will be reset to &quot;no&quot; by default (like on the other platforms). </p>
 <p> The following deprecated global options are supported by this video output:</p>
 <dt><code>--rpi-display=&lt;number&gt;</code></dt>
 <dd>Select the display number on which the video overlay should be shown (default: 0).</dd>
@@ -4736,7 +4736,7 @@ type = gray-hex-16x16</pre>
 <dt><code>--ovoffset=&lt;value&gt;</code></dt>
 <dd>Shifts video data by the given time (in seconds) by shifting the pts values. Deprecated.</dd>
 <dt><code>--ovcopts=&lt;options&gt;</code></dt>
-<dd>Specifies the output video codec options for libavcodec. See &#8211;ovcopts=help for a full list of supported options.</dd>
+<dd>Specifies the output video codec options for libavcodec. See --ovcopts=help for a full list of supported options.</dd>
 <dt>Examples</dt>
 <dt><code>--ovc=mpeg4 --ovcopts=qscale=5</code></dt>
 <dd>selects constant quantizer scale 5 for MPEG-4 encoding.</dd>

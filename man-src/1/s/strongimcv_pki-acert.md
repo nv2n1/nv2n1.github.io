@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongimcv_pki-acert/"
 description: "pki –acert – Issue an attribute certificate"
 ---
 
-<p>pki &#8211;acert &#8211; Issue an attribute certificate</p>
+<p>pki --acert &#8211; Issue an attribute certificate</p>
 <h2>Synopsis</h2>
 <p>[ <code>--in </code><i>file</i> ] [ <code>--group </code><i>membership</i> ] <code>--issuerkey~</code><i>file</i><code>|--issuerkeyid~</code><i>hex</i> <code>--issuercert~</code><i>file</i> [ <code>--lifetime </code><i>hours</i> ] [ <code>--not-before </code><i>datetime</i> ] [ <code>--not-after </code><i>datetime</i> ] [ <code>--serial </code><i>hex</i> ] [ <code>--digest </code><i>digest</i> ] [ <code>--outform </code><i>encoding</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>
@@ -46,8 +46,8 @@ description: "pki –acert – Issue an attribute certificate"
 <dd>Encoding of the created certificate file. Either <i>der</i> (ASN.1 DER) or <i>pem</i> (Base64 PEM), defaults to <i>der</i>.</dd></dl>
 <h2>Examples</h2>
 <p>To save repetitive typing, command line options can be stored in files. Lets assume <i>acert.opt</i> contains the following contents: </p>
-<p>&nbsp;&nbsp;&#8211;issuercert aacert.der &#8211;issuerkey aakey.der &#8211;digest sha256 &#8211;lifetime 4 </p>
+<p>&nbsp;&nbsp;&#8211;issuercert aacert.der --issuerkey aakey.der --digest sha256 --lifetime 4 </p>
 <p> Then the following command can be used to issue an attribute certificate based on a holder certificate and the options above: </p>
-<p>&nbsp;&nbsp;pki &#8211;acert &#8211;options acert.opt &#8211;in holder.der &#8211;group sales &#8211;group finance -f pem </p>
+<p>&nbsp;&nbsp;pki --acert --options acert.opt --in holder.der --group sales --group finance -f pem </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-pki/">pki</a></code>(1)</p>

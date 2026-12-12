@@ -10,14 +10,14 @@ description: "Muscand – File scanner daemon for Museek"
 
 <p> <code>Muscand</code> &#8211; File scanner daemon for Museek</p>
 <h2>SYNOPSIS</h2>
-<p> <code>muscand</code> [-c &lt;<i>filename</i>&gt;] [&#8211;config &lt;<i>filename</i>&gt;] [-b] [&#8211;buddy] [-l] [&#8211;list] [-h] [&#8211;help] [-v] [&#8211;verbose] [&#8211;no-reload]</p>
+<p> <code>muscand</code> [-c &lt;<i>filename</i>&gt;] [--config &lt;<i>filename</i>&gt;] [-b] [--buddy] [-l] [--list] [-h] [--help] [-v] [--verbose] [--no-reload]</p>
 <h2>DESCRIPTION</h2>
 <p> Muscand is a FAM service that scans paths already configured by <i><a href="/docs/linux/man/1-muscan/">muscan</a></i>(1) or <i><a href="/docs/linux/man/1-musetup/">musetup</a></i>(1). If it detects changes to the paths, it will update the Shares Database it is watching after a few seconds. There are two available shares databases, Normal and Buddies-Only. Buddies-Only is an optional shares database that, if enabled, is only accessable by the users you&#8217;ve chosen as &quot;Buddies&quot;. </p>
 <p> Before running muscand, you will need a configured museekd, which can be done with <i><a href="/docs/linux/man/1-musetup/">musetup</a></i>(1) or fI&gt;<a href="/docs/linux/man/1-musetup-gtk/">musetup-gtk</a>(1), and add some shared paths with either of the setup tools or with <i><a href="/docs/linux/man/1-muscan/">muscan</a></i>(1).</p>
 <h2>OPTIONS</h2>
 <p> Muscand accepts the following options:</p>
 <dl>
-<dt><code>-c &lt;</code><i>filename</i>&gt;, &#8211;config &lt;<i>filename</i>&gt;</dt>
+<dt><code>-c &lt;</code><i>filename</i>&gt;, --config &lt;<i>filename</i>&gt;</dt>
 <dd> Use a different config file.</dd>
 <dt><code>-b, --buddy</code></dt>
 <dd> Select Buddy-Only Shares.</dd>
@@ -31,9 +31,9 @@ description: "Muscand – File scanner daemon for Museek"
 <p> To run this program the standard way type: </p>
 <p> muscand </p>
 <p> Alternativly you use a different config file with: </p>
-<p> muscand &#8211;config config.xml </p>
+<p> muscand --config config.xml </p>
 <p> Or, you can watch Buddy-Only shares: </p>
-<p> muscand &#8211;buddy </p>
+<p> muscand --buddy </p>
 <h2>FILES</h2>
 <dl>
 <dt>

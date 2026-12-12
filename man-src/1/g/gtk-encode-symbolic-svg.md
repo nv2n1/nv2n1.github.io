@@ -18,6 +18,6 @@ description: "gtk-encode-symbolic-svg – Symbolic icon conversion utility"
 <p> <i>PATH</i> is the name of a symbolic svg file, <i>WIDTH</i>x<i>HEIGHT</i> are the desired dimensions for the generated png file. </p>
 <p> To distinguish them from ordinary pngs, the generated files have the extension .symbolic.png.</p>
 <h2>OPTIONS</h2>
-<p> -o <i>DIRECTORY</i>, &#8211;output <i>DIRECTORY</i></p>
+<p> -o <i>DIRECTORY</i>, --output <i>DIRECTORY</i></p>
 <dl>
 <dd> Write png files to <i>DIRECTORY</i> instead of the current working directory.</dd></dl>

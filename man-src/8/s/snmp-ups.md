@@ -87,7 +87,7 @@ description: "snmp-ups – Multi-MIB Driver for SNMP UPS equipment"
 <h3>Shutdown</h3>
 <p>The shutdown sequence should be tested before relying on NUT to send a shutdown command to the UPS. The problem is that the host network stack may have been torn down by the time the driver is invoked to send the shutdown command. The driver attempts to send shutdown.return, shutdown.reboot, and load.off.delay commands to the UPS in sequence, stopping after the first supported command.</p>
 <h2>Installation</h2>
-<p>This driver is only built if the Net-SNMP development files are present at configuration time. You can also force it to be built by using configure &#8211;with-snmp=yes before calling make.</p>
+<p>This driver is only built if the Net-SNMP development files are present at configuration time. You can also force it to be built by using configure --with-snmp=yes before calling make.</p>
 <h2>Examples</h2>
 <p>The hostname of the UPS is specified with the &quot;port&quot; value in ups.conf: </p>
 <pre><code>[snmpv1]

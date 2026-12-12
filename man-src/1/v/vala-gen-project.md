@@ -16,13 +16,13 @@ description: "vala-gen-project – generate the and automake skeleton for your v
 <p> It can be used without specifing a project name, so that a gtk+ gui will be presented or directly from the command line.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-?, &#8211;help Show help options</dt>
-<dt>-p, &#8211;projectdir=DIRECTORY Project directory</dt>
-<dt>-t, &#8211;type=TYPE Project TYPE: gtk+, console</dt>
-<dt>-l, &#8211;license=TYPE License TYPE: gpl2, gpl3, lgpl2, lgpl3</dt>
-<dt>&#8211;version Display version number</dt>
-<dt>-a, &#8211;author=NAME Author name</dt>
-<dt>-e, &#8211;email=EMAIL Author email address</dt>
+<dt>-?, --help Show help options</dt>
+<dt>-p, --projectdir=DIRECTORY Project directory</dt>
+<dt>-t, --type=TYPE Project TYPE: gtk+, console</dt>
+<dt>-l, --license=TYPE License TYPE: gpl2, gpl3, lgpl2, lgpl3</dt>
+<dt>--version Display version number</dt>
+<dt>-a, --author=NAME Author name</dt>
+<dt>-e, --email=EMAIL Author email address</dt>
 </dl>
 <h2>EXAMPLES</h2>
 <dl>

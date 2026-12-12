@@ -35,21 +35,21 @@ ccrypt[mode][options][file...] ccencrypt[options][file...] ccdecrypt[options][fi
 <dl>
 <dt><code>-b, --brave</code></dt>
 <dd> When reading an encryption key from the terminal, ask the user only once for the key. By default, <code>ccrypt</code> will ask the user to enter such keys twice, as a safeguard against accidentally destroying data due to a mistyped key. Using the <code>--brave</code> option disables this safety check. Never use it, unless you know what you are doing. See also <code>--timid</code>.</dd>
-<dt><code>-E </code><i>var</i>, &#8211;envvar <i>var</i></dt>
+<dt><code>-E </code><i>var</i>, --envvar <i>var</i></dt>
 <dd> Read the keyword from the environment variable <i>var</i>. Note that this might be unsafe on certain systems, namely where users can use the <code>ps</code> command to see the environment of a process owner by another user. On most modern systems, however, such behavior of <code>ps</code> is disabled and the <code>-E</code> option should be safe there. Also, as an added security measure, <code>ccrypt</code> erases the keyword from its environment immediately after reading it.</dd>
 <dt><code>-f, --force</code></dt>
 <dd> Overwrite existing files or operate on write-protected files without asking any questions. Also, override <code>ccrypt</code>&#8216;s reluctance to write or read encrypted data to or from a terminal.</dd>
-<dt><code>-F </code><i>var</i>, &#8211;envvar2 <i>var</i></dt>
+<dt><code>-F </code><i>var</i>, --envvar2 <i>var</i></dt>
 <dd> Same as <code>-E</code>, except for second keyword (in keychange mode).</dd>
 <dt><code>-h, --help</code></dt>
 <dd> Help. Print usage information and exit.</dd>
-<dt><code>-H </code><i>key</i>, &#8211;key2 <i>key</i></dt>
+<dt><code>-H </code><i>key</i>, --key2 <i>key</i></dt>
 <dd> Same as <code>-K</code>, except for second keyword (in keychange mode).</dd>
-<dt><code>-k </code><i>file</i>, &#8211;keyfile <i>file</i></dt>
+<dt><code>-k </code><i>file</i>, --keyfile <i>file</i></dt>
 <dd> Read the keyword as the first line from the named file. In keychange mode, two keywords are read as the first two lines of the file. The filename &quot;-&quot; may be given for reading keywords from standard input. Using the <code>-k --</code> option and sending the keyword on stdin is probably the safest way to pass a keyword to <code>ccrypt</code> from another program or script.</dd>
-<dt><code>-K </code><i>key</i>, &#8211;key <i>key</i></dt>
+<dt><code>-K </code><i>key</i>, --key <i>key</i></dt>
 <dd> Specify the keyword on the command line. This is unsafe, because any other user can see the command line by running the <code>ps</code> command. Only use this option for testing purposes, and never with a real keyword.</dd>
-<dt><code>-y </code><i>file</i>, &#8211;keyref <i>file</i></dt>
+<dt><code>-y </code><i>file</i>, --keyref <i>file</i></dt>
 <dd> In encryption or keychange mode, check the encryption key against the named file, which must have been previously encrypted with the same key. Exit with an error message if the key does not match. This option is useful as an alternative to <code>--timid</code>, to guard against mistyped keys in situations where several files are encrypted with the same key. This option implies <code>--brave</code>, unless the <code>--timid</code> option is explicitly given after the <code>--keyref</code> option.</dd>
 <dt><code>-l, --symlinks</code></dt>
 <dd> Force encryption/decryption of symbolic links. By default, symbolic links are ignored except in cat or unixcrypt mode. Note that with the <code>-l</code> option, encryption/decryption of a symbolic link causes the suffix <code>.cpt</code> to be added/removed from the name of the link, not the name of the file pointed to.</dd>
@@ -57,11 +57,11 @@ ccrypt[mode][options][file...] ccencrypt[options][file...] ccdecrypt[options][fi
 <dd> Print license info and exit.</dd>
 <dt><code>-m, --mismatch</code></dt>
 <dd> Normally, <code>ccrypt</code> refuses to decrypt data with a key that does not seem to match. The <code>-m</code> option overrides this restriction. This can sometimes be useful in recovering data from a corrupted file (see RECOVERING DATA FROM CORRUPTED FILES). To avoid irretrievable loss of data when decrypting with a wrong key, this option cannot be used with modes that overwrite the input file.</dd>
-<dt><code>-P </code><i>prompt</i>, &#8211;prompt <i>prompt</i></dt>
+<dt><code>-P </code><i>prompt</i>, --prompt <i>prompt</i></dt>
 <dd> Use <i>prompt</i> instead of the default prompt &quot;Enter encryption/decryption key: &quot;. This may be useful in some shell scripts.</dd>
 <dt><code>-q, --quiet</code></dt>
 <dd> Suppress most warnings.</dd>
-<dt><code>-Q </code><i>prompt</i>, &#8211;prompt2 <i>prompt</i></dt>
+<dt><code>-Q </code><i>prompt</i>, --prompt2 <i>prompt</i></dt>
 <dd> Same as <code>-P</code>, except for second keyword (in keychange mode).</dd>
 <dt><code>-r, --recursive</code></dt>
 <dd> Traverse subdirectories recursively.</dd>
@@ -69,7 +69,7 @@ ccrypt[mode][options][file...] ccencrypt[options][file...] ccdecrypt[options][fi
 <dd> Traverse subdirectories recursively, and also follow symbolic links to subdirectories.</dd>
 <dt><code>-s, --strictsuffix</code></dt>
 <dd> Refuse to encrypt files that already have the <code>.cpt</code> suffix (or that selected with <code>-S</code>). This can be useful when adding some files to a directory of already encrypted files. This option has no effect in decryption or keychange mode.</dd>
-<dt><code>-S </code><i>.suf</i>, &#8211;suffix <i>.suf</i></dt>
+<dt><code>-S </code><i>.suf</i>, --suffix <i>.suf</i></dt>
 <dd> Use the suffix <i>.suf</i> instead of the default suffix <code>.cpt</code>.</dd>
 <dt><code>-t, --timid</code></dt>
 <dd> When reading an encryption key from the terminal, ask the user to enter the key twice. If the two entered keys are not identical, abort. This is a safeguard against accidentally destroying data by encrypting it with a mistyped key. Note: this behavior is now the default, and can be overridden with the <code>--brave</code> option.</dd>

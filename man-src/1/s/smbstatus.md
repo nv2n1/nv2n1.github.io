@@ -40,7 +40,7 @@ description: "smbstatus – report on current Samba connections"
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd> Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd> Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <p> -v|&#8211;verbose</p>

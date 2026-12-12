@@ -10,49 +10,49 @@ description: "grub-mkfont — Convert common font file formats into the PF2 form
 
 <p> <code>grub-mkfont</code> &#8212; Convert common font file formats into the PF2 format. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>grub-mkfont</code> [&#8211;ascii-bitmaps] [-a | &#8211;force-autohint]</p>
+<p> <code>grub-mkfont</code> [--ascii-bitmaps] [-a | --force-autohint]</p>
 <dl>
-<dd> [-b | &#8211;bold] [-c | &#8211;asce=<i>NUM</i>] [-d | &#8211;desc=<i>NUM</i>]</dd></dl>
+<dd> [-b | --bold] [-c | --asce=<i>NUM</i>] [-d | --desc=<i>NUM</i>]</dd></dl>
 <dl>
-<dd> [-i | &#8211;index=<i>NUM</i>] [-n | &#8211;name=<i>NAME</i>] [&#8211;no-bitmap]</dd></dl>
+<dd> [-i | --index=<i>NUM</i>] [-n | --name=<i>NAME</i>] [--no-bitmap]</dd></dl>
 <dl>
-<dd> [&#8211;no-hinting] &lt;-o | &#8211;output=<i>FILE</i>&gt;</dd></dl>
+<dd> [--no-hinting] &lt;-o | --output=<i>FILE</i>&gt;</dd></dl>
 <dl>
-<dd> [-r | &#8211;range=<i>FROM-TO</i>[<i>,FROM-TO</i>]] [-s | &#8211;size=<i>SIZE</i>]</dd></dl>
+<dd> [-r | --range=<i>FROM-TO</i>[<i>,FROM-TO</i>]] [-s | --size=<i>SIZE</i>]</dd></dl>
 <dl>
-<dd> [-v | &#8211;verbose] [&#8211;width-spec] <i>FONT_FILES</i> </dd>
+<dd> [-v | --verbose] [--width-spec] <i>FONT_FILES</i> </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-mkfont</code> converts font files from common formats into the PF2 format used by GRUB. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;ascii-bitmaps</dt>
+<dt>--ascii-bitmaps</dt>
 <dd> Save only bitmaps for ASCII characters. </dd>
-<dt>&#8211;force-autohint</dt>
+<dt>--force-autohint</dt>
 <dd> Force generation of automatic hinting. </dd>
-<dt>&#8211;bold</dt>
+<dt>--bold</dt>
 <dd> Convert font to bold. </dd>
-<dt>&#8211;asce=<i>NUM</i></dt>
+<dt>--asce=<i>NUM</i></dt>
 <dd> Set font ascent to <i>NUM</i>. </dd>
-<dt>&#8211;desc=<i>NUM</i></dt>
+<dt>--desc=<i>NUM</i></dt>
 <dd> Set font descent to <i>NUM</i>. </dd>
-<dt>&#8211;index=<i>NUM</i></dt>
+<dt>--index=<i>NUM</i></dt>
 <dd> Select face index <i>NUM</i>. </dd>
-<dt>&#8211;name=<i>NAME</i></dt>
+<dt>--name=<i>NAME</i></dt>
 <dd> Set font family to <i>NAME</i>. </dd>
-<dt>&#8211;no-bitmap</dt>
+<dt>--no-bitmap</dt>
 <dd> Ignore bitmap strikes when loading. </dd>
-<dt>&#8211;no-hinting</dt>
+<dt>--no-hinting</dt>
 <dd> Disable hinting. </dd>
-<dt>&#8211;output=<i>FILE</i></dt>
+<dt>--output=<i>FILE</i></dt>
 <dd> Save ouptut to <i>FILE</i>. This argument is required. </dd>
-<dt>&#8211;range=<i>FROM-TO</i><i>,FROM-TO</i></dt>
+<dt>--range=<i>FROM-TO</i><i>,FROM-TO</i></dt>
 <dd> Set the font ranges to each pair of <i>FROM</i>,<i>TO</i>. </dd>
-<dt>&#8211;size=<i>SIZE</i></dt>
+<dt>--size=<i>SIZE</i></dt>
 <dd> Set font size to <i>SIZE</i>. </dd>
-<dt>&#8211;verbose</dt>
+<dt>--verbose</dt>
 <dd> Print verbose messages. </dd>
-<dt>&#8211;width-spec</dt>
+<dt>--width-spec</dt>
 <dd> Create a width summary file. </dd>
 <dt><i>FONT_FILES</i></dt>
 <dd> The input files to be converted. </dd>

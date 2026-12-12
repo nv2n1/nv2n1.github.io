@@ -273,7 +273,7 @@ c c - header cpp - output c++ c++ - header c++ - cpp - output objective - c obje
 <p> The <code>--help=</code> option can be repeated on the command line. Each successive use displays its requested class of options, skipping those that have already been displayed. </p>
 <p> If the <code>-Q</code> option appears on the command line before the <code>--help=</code> option, then the descriptive text displayed by <code>--help=</code> is changed. Instead of describing the displayed options, an indication is given as to whether the option is enabled, disabled or set to a specific value (assuming that the compiler knows this at the point where the <code>--help=</code> option is used). </p>
 <p> Here is a truncated example from the ARM port of <code>gcc</code>: </p>
-<p>% gcc &#8211; Q &#8211; mabi = 2 &#8211;help = target &#8211; c<br/>
+<p>% gcc &#8211; Q &#8211; mabi = 2 --help = target &#8211; c<br/>
                                            The following options are target specific : -mabi = 2 &#8211; mabort &#8211; on &#8211; noreturn[disabled] &#8211; mapcs[disabled]</p>
 <p> The output is sensitive to the effects of previous command-line options, so for example it is possible to find out which optimizations are enabled at <code>-O2</code> by using: </p>
 <pre>

@@ -14,7 +14,7 @@ template&lt; class ForwardIt, class Size &gt;                                   
 ForwardIt destroy_n( ForwardIt first, Size n );
 template&lt; class ExecutionPolicy, class ForwardIt, class Size &gt;            (2) (since C++17)
 ForwardIt destroy_n( ExecutionPolicy&amp;&amp; policy, ForwardIt first, Size n );</code></pre>
-<p>1) Destroys the n objects in the range starting at first, as if by for (; n &gt; 0; (void)++first, &#8211;n)<br/>
+<p>1) Destroys the n objects in the range starting at first, as if by for (; n &gt; 0; (void)++first, --n)<br/>
     std::destroy_at(std::addressof(*first));<br/>
 2) Same as <code>(1)</code>, but executed according to policy. This overload does not participate in overload resolution unless std::is_execution_policy_v&lt;std::decay_t&lt;ExecutionPolicy&gt;&gt; is true </p>
 <h2>Parameters</h2>
@@ -38,7 +38,7 @@ No increment, assignment, comparison, or indirection through valid instances of 
 <p>&nbsp;&nbsp;template&lt;class ForwardIt, class Size&gt;<br/>
 &nbsp;&nbsp;ForwardIt destroy_n( ForwardIt first, Size n )<br/>
 &nbsp;&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;for (; n &gt; 0; (void) ++first, &#8211;n)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;for (; n &gt; 0; (void) ++first, --n)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::destroy_at(std::addressof(*first));<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;return first;<br/>
 &nbsp;&nbsp;}</p>

@@ -77,7 +77,7 @@ our $projectroot = &quot;/srv/git&quot;;
 <p> The default value of this variable is determined by the build-time configuration variable GITWEB_PROJECT_MAXDEPTH, which defaults to 2007.</dl>
 <p> $export_ok</p>
 <dl>
-<dd>Show repository only if this file exists (in repository). Only effective if this variable evaluates to true. Can be set when building gitweb by setting GITWEB_EXPORT_OK. This path is relative to GIT_DIR. git-daemon[1] uses <i>git-daemon-export-ok</i>, unless started with &#8211;export-all. By default this variable is not set, which means that this feature is turned off.</dd></dl>
+<dd>Show repository only if this file exists (in repository). Only effective if this variable evaluates to true. Can be set when building gitweb by setting GITWEB_EXPORT_OK. This path is relative to GIT_DIR. git-daemon[1] uses <i>git-daemon-export-ok</i>, unless started with --export-all. By default this variable is not set, which means that this feature is turned off.</dd></dl>
 <p> $export_auth_hook</p>
 <dl>
 <dd>Function used to determine which repositories should be shown. This subroutine should take one parameter, the full path to a project, and if it returns true, that project will be included in the projects list and can be accessed through gitweb as long as it fulfills the other requirements described by $export_ok, $projects_list, and $projects_maxdepth. Example: </dd>
@@ -106,7 +106,7 @@ our $projectroot = &quot;/srv/git&quot;;
 <p> $highlight_bin</p>
 <dl>
 <dd>Path to the highlight executable to use (it must be the one from m[blue]<code><a rel="nofollow" href="http://www.andre-simon.de">http://www.andre-simon.de</a></code>m[] due to assumptions about parameters and output). By default set to <i>highlight</i>; set it to full path to highlight executable if it is not installed on your web server&#8217;s PATH. Note that <i>highlight</i> feature must be set for gitweb to actually use syntax highlighting. </dd>
-<p> <code>NOTE</code>: if you want to add support for new file type (supported by &quot;highlight&quot; but not used by gitweb), you need to modify %highlight_ext or %highlight_basename, depending on whether you detect type of file based on extension (for example &quot;sh&quot;) or on its basename (for example &quot;Makefile&quot;). The keys of these hashes are extension and basename, respectively, and value for given key is name of syntax to be passed via &#8211;syntax &lt;syntax&gt; to highlighter. </p>
+<p> <code>NOTE</code>: if you want to add support for new file type (supported by &quot;highlight&quot; but not used by gitweb), you need to modify %highlight_ext or %highlight_basename, depending on whether you detect type of file based on extension (for example &quot;sh&quot;) or on its basename (for example &quot;Makefile&quot;). The keys of these hashes are extension and basename, respectively, and value for given key is name of syntax to be passed via --syntax &lt;syntax&gt; to highlighter. </p>
 <p> For example if repositories you are hosting use &quot;phtml&quot; extension for PHP files, and you want to have correct syntax-highlighting for those files, you can add the following to gitweb configuration: </p>
 <dl>
 <dd>
@@ -330,7 +330,7 @@ $highlight_ext{'phtml'} = 'php';</pre>
 <p> The remaining features cannot be overridden on a per project basis. </p>
 <p> search</p>
 <dl>
-<dd>Enable text search, which will list the commits which match author, committer or commit text to a given string; see the description of &#8211;author, &#8211;committer and &#8211;grep options in <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1) manpage. Enabled by default. </dd>
+<dd>Enable text search, which will list the commits which match author, committer or commit text to a given string; see the description of --author, --committer and --grep options in <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1) manpage. Enabled by default. </dd>
 <p> Project specific override is not supported.</dl>
 <p> forks</p>
 <dl>

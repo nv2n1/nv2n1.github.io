@@ -17,36 +17,36 @@ description: "alsadelay – a command to (re)initialize sound hardware"
 <p> Use <i>aplay -l</i> to list available cards and devices. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>&#8211;h,&#8211;help</i></dt>
+<dt><i>--h,&#8211;help</i></dt>
 <dd> Print help.</dd>
-<dt><i>&#8211;q,&#8211;quiet</i></dt>
+<dt><i>--q,&#8211;quiet</i></dt>
 <dd> Quiet mode.</dd>
-<dt><i>&#8211;y,&#8211;yes</i></dt>
+<dt><i>--y,&#8211;yes</i></dt>
 <dd> Do not ask any questions &#8211; answer is always yes.</dd>
-<dt><i>&#8211;c,&#8211;clean</i></dt>
+<dt><i>--c,&#8211;clean</i></dt>
 <dd> Clean temporary directory.</dd>
-<dt><i>&#8211;r,&#8211;remove</i></dt>
+<dt><i>--r,&#8211;remove</i></dt>
 <dd> Remove the alsa-delay config modifications (modprobe, pulse-audio).</dd>
-<dt><i>&#8211;tmpdir=&lt;DIR&gt;</i></dt>
+<dt><i>--tmpdir=&lt;DIR&gt;</i></dt>
 <dd> Set temporary directory. </dd>
 </dl>
 <h2>OPTIONS (for alsaloop daemon)</h2>
 <dl>
-<dt><i>&#8211;pdevice=&lt;DEV&gt;</i></dt>
+<dt><i>--pdevice=&lt;DEV&gt;</i></dt>
 <dd> Force playback device.</dd>
-<dt><i>&#8211;cdevice=&lt;DEV&gt;</i></dt>
+<dt><i>--cdevice=&lt;DEV&gt;</i></dt>
 <dd> Force capture device.</dd>
-<dt><i>&#8211;pctl=&lt;DEV&gt;</i></dt>
+<dt><i>--pctl=&lt;DEV&gt;</i></dt>
 <dd> Force playback control device.</dd>
-<dt><i>&#8211;cctl=&lt;DEV&gt;</i></dt>
+<dt><i>--cctl=&lt;DEV&gt;</i></dt>
 <dd> Force capture control device.</dd>
-<dt><i>&#8211;one=&lt;ARG&gt;</i></dt>
+<dt><i>--one=&lt;ARG&gt;</i></dt>
 <dd> Pass this argument to last thread.</dd>
-<dt><i>&#8211;arg=&lt;ARG&gt;</i></dt>
+<dt><i>--arg=&lt;ARG&gt;</i></dt>
 <dd> Pass this argument to all threads.</dd>
-<dt><i>&#8211;mix=&lt;ARG&gt;</i></dt>
+<dt><i>--mix=&lt;ARG&gt;</i></dt>
 <dd> Redirect ALSA mixer controls to OSS mixer (default is Master).</dd>
-<dt><i>&#8211;pa</i></dt>
+<dt><i>--pa</i></dt>
 <dd> Redirect pulse-audio to alsaloop. </dd>
 </dl>
 <h2>NOTE</h2>

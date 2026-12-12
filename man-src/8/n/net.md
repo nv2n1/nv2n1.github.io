@@ -10,7 +10,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p>net &#8211; Tool for administration of Samba and remote CIFS servers.</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>net {&lt;ads|rap|rpc&gt;} [-h|&#8211;help] [-w|&#8211;workgroup workgroup] [-W|&#8211;myworkgroup myworkgroup] [-U|&#8211;user user] [-I|&#8211;ipaddress ip-address] [-p|&#8211;port port] [-n myname] [-s conffile] [-S|&#8211;server server] [-l|&#8211;long] [-v|&#8211;verbose] [-f|&#8211;force] [-P|&#8211;machine-pass] [-d debuglevel] [-V] [&#8211;request-timeout seconds] [-t|&#8211;timeout seconds] [-i|&#8211;stdin] [&#8211;tallocreport]</dd></dl>
+<dd>net {&lt;ads|rap|rpc&gt;} [-h|&#8211;help] [-w|&#8211;workgroup workgroup] [-W|&#8211;myworkgroup myworkgroup] [-U|&#8211;user user] [-I|&#8211;ipaddress ip-address] [-p|&#8211;port port] [-n myname] [-s conffile] [-S|&#8211;server server] [-l|&#8211;long] [-v|&#8211;verbose] [-f|&#8211;force] [-P|&#8211;machine-pass] [-d debuglevel] [-V] [--request-timeout seconds] [-t|&#8211;timeout seconds] [-i|&#8211;stdin] [--tallocreport]</dd></dl>
 <h2>Description</h2>
 <p>This tool is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> The Samba net utility is meant to work just like the net utility available for windows and DOS. The first argument should be used to specify the protocol to use when executing a certain command. ADS is used for ActiveDirectory, RAP is using for old (Win9x/NT3) clients and RPC can be used for NT4 and Windows 2000. If this argument is omitted, net will try to determine it automatically. Not all commands are available on all protocols.</p>
@@ -54,19 +54,19 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p> -P|&#8211;machine-pass</p>
 <dl>
 <dd>Make queries to the external server using the machine account of the local server.</dd></dl>
-<p> &#8211;request-timeout 30</p>
+<p> --request-timeout 30</p>
 <dl>
 <dd>Let client requests timeout after 30 seconds the default is 10 seconds.</dd></dl>
 <p> -t|&#8211;timeout 30</p>
 <dl>
 <dd>Set timeout for client operations to 30 seconds.</dd></dl>
-<p> &#8211;use-ccache</p>
+<p> --use-ccache</p>
 <dl>
 <dd>Try to use the credentials cached by winbind.</dd></dl>
 <p> -i|&#8211;stdin</p>
 <dl>
 <dd>Take input for net commands from standard input.</dd></dl>
-<p> &#8211;tallocreport</p>
+<p> --tallocreport</p>
 <dl>
 <dd>Generate a talloc report while processing a net command.</dd></dl>
 <p> -T|&#8211;test</p>
@@ -90,40 +90,40 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p> -r|&#8211;reboot</p>
 <dl>
 <dd>Reboot a remote machine after a command has been successfully executed (e.g. in remote join operations).</dd></dl>
-<p> &#8211;force-full-repl</p>
+<p> --force-full-repl</p>
 <dl>
 <dd>When calling &quot;net rpc vampire keytab&quot; this option enforces a full re-creation of the generated keytab file.</dd></dl>
-<p> &#8211;single-obj-repl</p>
+<p> --single-obj-repl</p>
 <dl>
 <dd>When calling &quot;net rpc vampire keytab&quot; this option allows one to replicate just a single object to the generated keytab file.</dd></dl>
-<p> &#8211;clean-old-entries</p>
+<p> --clean-old-entries</p>
 <dl>
 <dd>When calling &quot;net rpc vampire keytab&quot; this option allows one to cleanup old entries from the generated keytab file.</dd></dl>
-<p> &#8211;db</p>
+<p> --db</p>
 <dl>
 <dd>Define dbfile for &quot;net idmap&quot; commands.</dd></dl>
-<p> &#8211;lock</p>
+<p> --lock</p>
 <dl>
 <dd>Activates locking of the dbfile for &quot;net idmap check&quot; command.</dd></dl>
 <p> -a|&#8211;auto</p>
 <dl>
 <dd>Activates noninteractive mode in &quot;net idmap check&quot;.</dd></dl>
-<p> &#8211;repair</p>
+<p> --repair</p>
 <dl>
 <dd>Activates repair mode in &quot;net idmap check&quot;.</dd></dl>
-<p> &#8211;acls</p>
+<p> --acls</p>
 <dl>
 <dd>Includes ACLs to be copied in &quot;net rpc share migrate&quot;.</dd></dl>
-<p> &#8211;attrs</p>
+<p> --attrs</p>
 <dl>
 <dd>Includes file attributes to be copied in &quot;net rpc share migrate&quot;.</dd></dl>
-<p> &#8211;timestamps</p>
+<p> --timestamps</p>
 <dl>
 <dd>Includes timestamps to be copied in &quot;net rpc share migrate&quot;.</dd></dl>
 <p> -X|&#8211;exclude DIRECTORY</p>
 <dl>
 <dd>Allows one to exclude directories when copying with &quot;net rpc share migrate&quot;.</dd></dl>
-<p> &#8211;destination SERVERNAME</p>
+<p> --destination SERVERNAME</p>
 <dl>
 <dd>Defines the target servername of migration process (defaults to localhost).</dd></dl>
 <p> -L|&#8211;local</p>
@@ -138,19 +138,19 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p> -R|&#8211;rid RID</p>
 <dl>
 <dd>Sets the rid of a group mapping (used in &quot;net groupmap set&quot;).</dd></dl>
-<p> &#8211;reg-version REG_VERSION</p>
+<p> --reg-version REG_VERSION</p>
 <dl>
 <dd>Assume database version {n|1,2,3} (used in &quot;net registry check&quot;).</dd></dl>
 <p> -o|&#8211;output FILENAME</p>
 <dl>
 <dd>Output database file (used in &quot;net registry check&quot;).</dd></dl>
-<p> &#8211;wipe</p>
+<p> --wipe</p>
 <dl>
 <dd>Create a new database from scratch (used in &quot;net registry check&quot;).</dd></dl>
-<p> &#8211;precheck PRECHECK_DB_FILENAME</p>
+<p> --precheck PRECHECK_DB_FILENAME</p>
 <dl>
 <dd>Defines filename for database prechecking (used in &quot;net registry import&quot;).</dd></dl>
-<p> &#8211;no-dns-updates</p>
+<p> --no-dns-updates</p>
 <dl>
 <dd>Do not perform DNS updates as part of &quot;net ads join&quot;.</dd></dl>
 <p> -e|&#8211;encrypt</p>
@@ -171,7 +171,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd>Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd>Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <h2>Commands</h2>
@@ -187,7 +187,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p>Tries to set the date and time of the local server to that on the remote server using /bin/date. The remote server must be specified with the -S option.</p>
 <h3>Time Zone</h3>
 <p>Displays the timezone in hours from GMT on the remote server. The remote server must be specified with the -S option.</p>
-<h3>[RPC|ADS] JOIN [TYPE] [&#8211;no-dns-updates] [-U username[%password]] [createupn=UPN] [createcomputer=OU] [machinepass=PASS] [osName=string osVer=string] [options]</h3>
+<h3>[RPC|ADS] JOIN [TYPE] [--no-dns-updates] [-U username[%password]] [createupn=UPN] [createcomputer=OU] [machinepass=PASS] [osName=string osVer=string] [options]</h3>
 <p>Join a domain. If the account already exists on the server, and [TYPE] is MEMBER, the machine will attempt to join automatically. (Assuming that the machine has been created in server manager) Otherwise, a password will be prompted for, and a new account may be created. </p>
 <p> [TYPE] may be PDC, BDC or MEMBER to specify the type of server joining the domain. </p>
 <p> [UPN] (ADS only) set the principalname attribute during the join. The default format is host/netbiosname [at] REALM. </p>
@@ -585,24 +585,24 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p>Restore the mappings from the specified file or stdin.</p>
 <h3>IDMAP SET SECRET &lt;DOMAIN&gt; &lt;secret&gt;</h3>
 <p>Store a secret for the specified domain, used primarily for domains that use idmap_ldap as a backend. In this case the secret is used as the password for the user DN used to bind to the ldap server.</p>
-<h3>IDMAP SET RANGE &lt;RANGE&gt; &lt;SID&gt; [index] [&#8211;db=&lt;DB&gt;]</h3>
+<h3>IDMAP SET RANGE &lt;RANGE&gt; &lt;SID&gt; [index] [--db=&lt;DB&gt;]</h3>
 <p>Store a domain-range mapping for a given domain (and index) in autorid database.</p>
-<h3>IDMAP SET CONFIG &lt;config&gt; [&#8211;db=&lt;DB&gt;]</h3>
+<h3>IDMAP SET CONFIG &lt;config&gt; [--db=&lt;DB&gt;]</h3>
 <p>Update CONFIG entry in autorid database.</p>
-<h3>IDMAP GET RANGE &lt;SID&gt; [index] [&#8211;db=&lt;DB&gt;]</h3>
+<h3>IDMAP GET RANGE &lt;SID&gt; [index] [--db=&lt;DB&gt;]</h3>
 <p>Get the range for a given domain and index from autorid database.</p>
-<h3>IDMAP GET RANGES [&lt;SID&gt;] [&#8211;db=&lt;DB&gt;]</h3>
+<h3>IDMAP GET RANGES [&lt;SID&gt;] [--db=&lt;DB&gt;]</h3>
 <p>Get ranges for all domains or for one identified by given SID.</p>
-<h3>IDMAP GET CONFIG [&#8211;db=&lt;DB&gt;]</h3>
+<h3>IDMAP GET CONFIG [--db=&lt;DB&gt;]</h3>
 <p>Get CONFIG entry from autorid database.</p>
-<h3>IDMAP DELETE MAPPING [-f] [&#8211;db=&lt;DB&gt;] &lt;ID&gt;</h3>
+<h3>IDMAP DELETE MAPPING [-f] [--db=&lt;DB&gt;] &lt;ID&gt;</h3>
 <p>Delete a mapping sid &lt;-&gt; gid or sid &lt;-&gt; uid from the IDMAP database. The mapping is given by &lt;ID&gt; which may either be a sid: S-x-&#8230;, a gid: &quot;GID number&quot; or a uid: &quot;UID number&quot;. Use -f to delete an invalid partial mapping &lt;ID&gt; -&gt; xx </p>
 <p> Use &quot;smbcontrol all idmap &#8230;&quot; to notify running smbd instances. See the <code><a href="/docs/linux/man/1-smbcontrol/">smbcontrol</a></code>(1) manpage for details.</p>
-<h3>IDMAP DELETE RANGE [-f] [&#8211;db=&lt;TDB&gt;] &lt;RANGE&gt;|(&lt;SID&gt; [&lt;INDEX&gt;])</h3>
+<h3>IDMAP DELETE RANGE [-f] [--db=&lt;TDB&gt;] &lt;RANGE&gt;|(&lt;SID&gt; [&lt;INDEX&gt;])</h3>
 <p>Delete a domain range mapping identified by &#8216;RANGE&#8217; or &quot;domain SID and INDEX&quot; from autorid database. Use -f to delete invalid mappings.</p>
-<h3>IDMAP DELETE RANGES [-f] [&#8211;db=&lt;TDB&gt;] &lt;SID&gt;</h3>
+<h3>IDMAP DELETE RANGES [-f] [--db=&lt;TDB&gt;] &lt;SID&gt;</h3>
 <p>Delete all domain range mappings for a domain identified by SID. Use -f to delete invalid mappings.</p>
-<h3>IDMAP CHECK [-v] [-r] [-a] [-T] [-f] [-l] [&#8211;db=&lt;DB&gt;]</h3>
+<h3>IDMAP CHECK [-v] [-r] [-a] [-T] [-f] [-l] [--db=&lt;DB&gt;]</h3>
 <p>Check and repair the IDMAP database. If no option is given a read only check of the database is done. Among others an interactive or automatic repair mode may be chosen with one of the following options: </p>
 <p> -r|&#8211;repair</p>
 <dl>
@@ -622,7 +622,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p> -l|&#8211;lock</p>
 <dl>
 <dd>Lock the database while doing the check.</dd></dl>
-<p> &#8211;db &lt;DB&gt;</p>
+<p> --db &lt;DB&gt;</p>
 <dl>
 <dd>Check the specified database.</dd></dl>
 <dl>
@@ -664,11 +664,11 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p>Deletes the user defined share by name. The Samba smbd daemon immediately notices this change, although it will not disconnect any users currently connected to the deleted share.</p>
 <h3>USERSHARE INFO [-l|&#8211;long] [wildcard sharename]</h3>
 <p>Get info on user defined shares owned by the current user matching the given pattern, or all users. </p>
-<p> net usershare info on its own dumps out info on the user defined shares that were created by the current user, or restricts them to share names that match the given wildcard pattern (&#8216;*&#8217; matches one or more characters, &#8216;?&#8217; matches only one character). If the &#8216;-l&#8217; or &#8216;&#8211;long&#8217; option is also given, it prints out info on user defined shares created by other users. </p>
+<p> net usershare info on its own dumps out info on the user defined shares that were created by the current user, or restricts them to share names that match the given wildcard pattern (&#8216;*&#8217; matches one or more characters, &#8216;?&#8217; matches only one character). If the &#8216;-l&#8217; or &#8216;--long&#8217; option is also given, it prints out info on user defined shares created by other users. </p>
 <p> The information given about a share looks like: [foobar] path=/home/jeremy comment=testme usershare_acl=Everyone:F guest_ok=n And is a list of the current settings of the user defined share that can be modified by the &quot;net usershare add&quot; command.</p>
 <h3>USERSHARE LIST [-l|&#8211;long] wildcard sharename</h3>
 <p>List all the user defined shares owned by the current user matching the given pattern, or all users. </p>
-<p> net usershare list on its own list out the names of the user defined shares that were created by the current user, or restricts the list to share names that match the given wildcard pattern (&#8216;*&#8217; matches one or more characters, &#8216;?&#8217; matches only one character). If the &#8216;-l&#8217; or &#8216;&#8211;long&#8217; option is also given, it includes the names of user defined shares created by other users.</p>
+<p> net usershare list on its own list out the names of the user defined shares that were created by the current user, or restricts the list to share names that match the given wildcard pattern (&#8216;*&#8217; matches one or more characters, &#8216;?&#8217; matches only one character). If the &#8216;-l&#8217; or &#8216;--long&#8217; option is also given, it includes the names of user defined shares created by other users.</p>
 <h3>[Rpc] Conf</h3>
 <p>Starting with version 3.2.0, a Samba server can be configured by data stored in registry. This configuration data can be edited with the new &quot;net conf&quot; commands. There is also the possibility to configure a remote Samba server by enabling the RPC conf mode and specifying the address of the remote server. </p>
 <p> The deployment of this configuration data can be activated in two levels from the <i>smb.conf</i> file: Share definitions from registry are activated by setting <i>registry shares</i> to &#8220;yes&#8221; in the [global] section and global configuration options are activated by setting m[blue]<code>include = registry</code>m[] in the [global] section for a mixed configuration or by setting m[blue]<code>config backend = registry</code>m[] in the [global] section for a registry-only configuration. See the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) manpage for details. </p>
@@ -701,7 +701,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <dd>net [rpc] conf delincludes &#8211; Delete includes from a share definition.</dd></dl>
 <h3>[Rpc] Conf List</h3>
 <p>Print the configuration data stored in the registry in a smb.conf-like format to standard output.</p>
-<h3>[RPC] CONF IMPORT [&#8211;test|-T] filename [section]</h3>
+<h3>[RPC] CONF IMPORT [--test|-T] filename [section]</h3>
 <p>This command imports configuration from a file in smb.conf format. If a section encountered in the input file is present in registry, its contents is replaced. Sections of registry configuration that have no counterpart in the input file are not affected. If you want to delete these, you will have to use the &quot;net conf drop&quot; or &quot;net conf delshare&quot; commands. Optionally, a section may be specified to restrict the effect of the import command to that specific section. A test mode is enabled by specifying the parameter &quot;-T&quot; on the commandline. In test mode, no changes are made to the registry, and the resulting configuration is printed to standard output instead.</p>
 <h3>[Rpc] Conf Listshares</h3>
 <p>List the names of the shares defined in registry.</p>
@@ -790,10 +790,10 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p>Get the security descriptor of the given <i>key</i> as a Security Descriptor Definition Language (SDDL) string.</p>
 <h3>REGISTRY SETSD_SDDL keysd</h3>
 <p>Set the security descriptor of the given <i>key</i> from a Security Descriptor Definition Language (SDDL) string <i>sd</i>.</p>
-<h3>REGISTRY IMPORT file [&#8211;precheck &lt;check-file&gt;] [opt]</h3>
+<h3>REGISTRY IMPORT file [--precheck &lt;check-file&gt;] [opt]</h3>
 <p>Import a registration entries (.reg) <i>file</i>. </p>
 <p> The following options are available: </p>
-<p> &#8211;precheck <i>check-file</i></p>
+<p> --precheck <i>check-file</i></p>
 <dl>
 <dd>This is a mechanism to check the existence or non-existence of certain keys or values specified in a precheck file before applying the import file. The import file will only be applied if the precheck succeeds. </dd>
 <p> The check-file follows the normal registry file syntax with the following semantics:</p>
@@ -812,7 +812,7 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p>Export a <i>key</i> to a registration entries (.reg) <i>file</i>.</p>
 <h3>REGISTRY CONVERT in out [[inopt] outopt]</h3>
 <p>Convert a registration entries (.reg) file <i>in</i>.</p>
-<h3>REGISTRY CHECK [-ravTl] [-o &lt;ODB&gt;] [&#8211;wipe] [&lt;DB&gt;]</h3>
+<h3>REGISTRY CHECK [-ravTl] [-o &lt;ODB&gt;] [--wipe] [&lt;DB&gt;]</h3>
 <p>Check and repair the registry database. If no option is given a read only check of the database is done. Among others an interactive or automatic repair mode may be chosen with one of the following options </p>
 <p> -r|&#8211;repair</p>
 <dl>
@@ -829,16 +829,16 @@ description: "net – Tool for administration of Samba and remote CIFS servers."
 <p> -l|&#8211;lock</p>
 <dl>
 <dd>Lock the database while doing the check.</dd></dl>
-<p> &#8211;reg-version={1,2,3}</p>
+<p> --reg-version={1,2,3}</p>
 <dl>
 <dd>Specify the format of the registry database. If not given it defaults to the value of the binary or, if an registry.tdb is explizitly stated at the commandline, to the value found in the INFO/version record.</dd></dl>
-<p> [&#8211;db] &lt;DB&gt;</p>
+<p> [--db] &lt;DB&gt;</p>
 <dl>
 <dd>Check the specified database.</dd></dl>
 <p> -o|&#8211;output &lt;ODB&gt;</p>
 <dl>
-<dd>Create a new registry database &lt;ODB&gt; instead of modifying the input. If &lt;ODB&gt; is already existing &#8211;wipe may be used to overwrite it.</dd></dl>
-<p> &#8211;wipe</p>
+<dd>Create a new registry database &lt;ODB&gt; instead of modifying the input. If &lt;ODB&gt; is already existing --wipe may be used to overwrite it.</dd></dl>
+<p> --wipe</p>
 <dl>
 <dd>Replace the registry database instead of modifying the input or overwrite an existing output database.</dd></dl>
 <dl>

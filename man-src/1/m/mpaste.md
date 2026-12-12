@@ -19,17 +19,17 @@ description: "mpaste – command-line client for https://paste.mate-desktop.org"
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><i>-t, &#8211;title &lt;TITLE&gt;</i></dt>
+<dt><i>-t, --title &lt;TITLE&gt;</i></dt>
 <dd> Title of the paste.</dd>
-<dt><i>-p, &#8211;private</i></dt>
+<dt><i>-p, --private</i></dt>
 <dd> Should this paste be private?</dd>
-<dt><i>-pwd, &#8211;password &lt;PASSWORD&gt;</i></dt>
+<dt><i>-pwd, --password &lt;PASSWORD&gt;</i></dt>
 <dd> Protect paste with a given password.</dd>
-<dt><i>-lang, &#8211;language &lt;LANG&gt;</i></dt>
+<dt><i>-lang, --language &lt;LANG&gt;</i></dt>
 <dd> Language that the paste is in.</dd>
-<dt><i>-ll, &#8211;language-list</i></dt>
+<dt><i>-ll, --language-list</i></dt>
 <dd> List all supported languages.</dd>
-<dt><i>-e, &#8211;expire &lt;MINUTES&gt;</i></dt>
+<dt><i>-e, --expire &lt;MINUTES&gt;</i></dt>
 <dd> Paste expires in a given number of minutes. </dd>
 </dl>
 <h2>BUGS</h2>

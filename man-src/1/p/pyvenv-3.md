@@ -10,7 +10,7 @@ description: "pyvenv-3.3 – create virtual python environments"
 
 <p> pyvenv-3.3 &#8211; create virtual python environments </p>
 <h2>DESCRIPTION</h2>
-<p> usage: venv [-h] [&#8211;system-site-packages] [&#8211;symlinks] [&#8211;clear] [&#8211;upgrade]</p>
+<p> usage: venv [-h] [--system-site-packages] [--symlinks] [--clear] [--upgrade]</p>
 <dl>
 <dd> ENV_DIR [ENV_DIR &#8230;]</dd></dl>
 <p> Creates virtual Python environments in one or more target directories.</p>

@@ -9,7 +9,7 @@ description: "DenyHosts – version: 2.8"
 
 <p>DenyHosts &#8211; version: 2.8</p>
 <h2>Description</h2>
-<p><code>DenyHosts</code> is a python program that automatically blocks ssh attacks by adding entries to /etc/hosts.deny. <code>DenyHosts</code> will also inform system administrators about offending hosts, attacked users and suspicious logins. Usage: /usr/sbin/denyhosts [-f logfile | <code>--file</code>=<i>logfile]</i> [ <code>-c</code> configfile | <code>--config</code>=<i>configfile]</i> [-i | <code>--ignore]</code> [-n | <code>--noemail]</code> [&#8211;purge] [&#8211;migrate] [&#8211;daemon] [&#8211;sync] [&#8211;version]</p>
+<p><code>DenyHosts</code> is a python program that automatically blocks ssh attacks by adding entries to /etc/hosts.deny. <code>DenyHosts</code> will also inform system administrators about offending hosts, attacked users and suspicious logins. Usage: /usr/sbin/denyhosts [-f logfile | <code>--file</code>=<i>logfile]</i> [ <code>-c</code> configfile | <code>--config</code>=<i>configfile]</i> [-i | <code>--ignore]</code> [-n | <code>--noemail]</code> [--purge] [--migrate] [--daemon] [--sync] [--version]</p>
 <dl>
 <dt><code>--file</code>:</dt>
 <dd>The name of log file to parse</dd>
@@ -26,7 +26,7 @@ description: "DenyHosts – version: 2.8"
 <dt> <code>--sync</code>: run DenyHosts synchronization mode</dt>
 <dt> <code>--version</code>: Prints the version of DenyHosts and exits</dt></dl>
 <dd>Note: multiple <code>--file</code> args can be processed. If multiple files are provided, <code>--ignore</code> is implied Note: in a Debian system, the default running mode is <code>daemon mode</code> and the configuration file is <code>/etc/denyhosts.conf</code></dd>
-<h3>When run in &#8211;daemon mode the following flags are ignored:</h3>
+<h3>When run in --daemon mode the following flags are ignored:</h3>
 <dl>
 <dt> <code>--file</code>, <code>--purge</code>, <code>--migrate</code>, <code>--sync</code>, <code>--verbose</code> </dt>
 <h2>See Also</h2>

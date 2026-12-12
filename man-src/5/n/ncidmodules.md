@@ -31,7 +31,7 @@ description: "ncidmodules.conf – ncid module configuration file"
 <h2>Examples</h2>
 <p>ncid command line options to call ncid-page at ring number 4:</p>
 <dl>
-<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ncid &#8211;call-prog &#8211;program ncid-page &#8211;ring 4
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ncid --call-prog --program ncid-page --ring 4
 </dd></dl>
 <p> set the email address for ncid-page in ncidmodules.conf:</p>
 <dl>

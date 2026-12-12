@@ -45,7 +45,7 @@ description: "pki-server-instance – Command-Line Interface for managing Certif
 <p> <code>pki-server [CLI options] instance-stop</code> &lt;instance ID&gt;</p>
 <dl>
 <dd>This command is to stop a CS instance. Note that currently this command cannot be used to stop <code>nuxwdog</code>-enabled instances.</dd></dl>
-<p> <code>pki-server [CLI options] instance-migrate</code> &#8211;tomcat &lt;version&gt; &lt;instance_ID&gt;</p>
+<p> <code>pki-server [CLI options] instance-migrate</code> --tomcat &lt;version&gt; &lt;instance_ID&gt;</p>
 <dl>
 <dd>There are differences in configuration between Apache Tomcat 7 and Apache Tomcat 8. This command reconfigures a CS instance to match the specified Tomcat version. This command can be used to migrate initially created under Tomcat 7 when Tomcat is upgraded.. See <code>pki-server migrate</code>(8) for further details.</dd></dl>
 <p> <code>pki-server [CLI options] instance-nuxwdog-enable</code> &lt;instance ID&gt;</p>

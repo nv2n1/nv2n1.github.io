@@ -12,7 +12,7 @@ description: "chmod – change file mode bits"
 <h2>SYNOPSIS</h2>
 <p> <code>chmod</code> [<i>OPTION</i>]&#8230; <i>MODE</i>[<i>,MODE</i>]&#8230; <i>FILE</i>&#8230;<br/>
  <code>chmod</code> [<i>OPTION</i>]&#8230; <i>OCTAL-MODE FILE</i>&#8230;<br/>
- <code>chmod</code> [<i>OPTION</i>]&#8230; <i>&#8211;reference=RFILE FILE</i>&#8230;</p>
+ <code>chmod</code> [<i>OPTION</i>]&#8230; <i>--reference=RFILE FILE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> This manual page documents the GNU version of <code>chmod</code>. <code>chmod</code> changes the file mode bits of each given file according to <i>mode</i>, which can be either a symbolic representation of changes to make, or an octal number representing the bit pattern for the new mode bits. </p>
 <p> The format of a symbolic mode is [<code>ugoa</code>&#8230;][[<code>-+=</code>][<i>perms</i>&#8230;]&#8230;], where <i>perms</i> is either zero or more letters from the set <code>rwxXst</code>, or a single letter from the set <code>ugo</code>. Multiple symbolic modes can be given, separated by commas. </p>

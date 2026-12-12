@@ -89,7 +89,7 @@ description: "pg_basebackup – take a base backup of a PostgreSQL cluster"
 <dd> Specifies the TCP port or local Unix domain socket file extension on which the server is listening for connections. Defaults to the <code>PGPORT</code> environment variable, if set, or a compiled-in default.</dd></dl>
 <p> <code>-s </code><i>interval</i>, <code>--status-interval=</code><i>interval</i></p>
 <dl>
-<dd> Specifies the number of seconds between status packets sent back to the server. This is required when streaming the transaction log (using &#8211;xlog=stream) if replication timeout is configured on the server, and allows for easier monitoring. A value of zero disables the status updates completely. The default value is 10 seconds.</dd></dl>
+<dd> Specifies the number of seconds between status packets sent back to the server. This is required when streaming the transaction log (using --xlog=stream) if replication timeout is configured on the server, and allows for easier monitoring. A value of zero disables the status updates completely. The default value is 10 seconds.</dd></dl>
 <p> <code>-U </code><i>username</i>, <code>--username=</code><i>username</i></p>
 <dl>
 <dd> User name to connect as.</dd></dl>

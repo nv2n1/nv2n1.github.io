@@ -44,7 +44,7 @@ pki[CLI options]&lt;subsystem&gt; - audit pki[CLI options]&lt;subsystem&gt; - au
 <h3>Modifying audit configuration</h3>
 <p> To modify the audit configuration in TPS, download the current configuration using the above <code>tps-audit-show</code> command, edit the file, then execute the following command: </p>
 <p> <code>pki &lt;TPS admin authentication&gt; tps-audit-mod --input &lt;input file&gt;</code> </p>
-<p> Optionally, a &#8211;output &lt;output file&gt; option may be specified to download the effective configuration after the modification. </p>
+<p> Optionally, a --output &lt;output file&gt; option may be specified to download the effective configuration after the modification. </p>
 <h2>AUTHORS</h2>
 <p> Endi S. Dewata &lt;edewata [at] redhat.com&gt;. </p>
 <h2>COPYRIGHT</h2>

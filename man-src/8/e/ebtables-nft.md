@@ -187,7 +187,7 @@ description: "ebtables – Ethernet bridge frame table administration (nft-based
 <dt><code>--ip6-icmp-type </code>[!] {<i>type</i>[:<i>type</i>]/<i>code</i>[:<i>code</i>]|<i>typename</i>}</dt>
 <dd>Specify ipv6-icmp type and code to match. Ranges for both type and code are supported. Type and code are separated by a slash. Valid numbers for type and range are 0 to 255. To match a single type including all valid codes, symbolic names can be used instead of numbers. The list of known type names is shown by the command </dd>
 <pre> ebtables --help ip6</pre>
-<p>This option is only valid for &#8211;ip6-prococol ipv6-icmp.</dl>
+<p>This option is only valid for --ip6-prococol ipv6-icmp.</dl>
 <h3>limit</h3>
 <p>This module matches at a limited rate using a token bucket filter. A rule using this extension will match until this limit is reached. It can be used with the <code>--log</code> watcher to give limited logging, for example. Its use is the same as the limit match of iptables.</p>
 <dl>

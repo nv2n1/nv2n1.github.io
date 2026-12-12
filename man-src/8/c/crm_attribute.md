@@ -52,22 +52,22 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <h2>Examples</h2>
 <p>Add a new node attribute called &#8216;location&#8217; with the value of &#8216;office&#8217; for host &#8216;myhost&#8217;:</p>
 <dl>
-<dd># crm_attribute &#8211;node myhost &#8211;name location &#8211;update office</dd></dl>
+<dd># crm_attribute --node myhost --name location --update office</dd></dl>
 <p> Query the value of the &#8216;location&#8217; node attribute for host &#8216;myhost&#8217;:</p>
 <dl>
-<dd># crm_attribute &#8211;node myhost &#8211;name location &#8211;query</dd></dl>
+<dd># crm_attribute --node myhost --name location --query</dd></dl>
 <p> Change the value of the &#8216;location&#8217; node attribute for host &#8216;myhost&#8217;:</p>
 <dl>
-<dd># crm_attribute &#8211;node myhost &#8211;name location &#8211;update backoffice</dd></dl>
+<dd># crm_attribute --node myhost --name location --update backoffice</dd></dl>
 <p> Delete the &#8216;location&#8217; node attribute for host &#8216;myhost&#8217;:</p>
 <dl>
-<dd># crm_attribute &#8211;node myhost &#8211;name location &#8211;delete</dd></dl>
+<dd># crm_attribute --node myhost --name location --delete</dd></dl>
 <p> Query the value of the cluster-delay cluster option:</p>
 <dl>
-<dd># crm_attribute &#8211;type crm_config &#8211;name cluster-delay &#8211;query</dd></dl>
+<dd># crm_attribute --type crm_config --name cluster-delay --query</dd></dl>
 <p> Query the value of the cluster-delay cluster option. Only print the value:</p>
 <dl>
-<dd># crm_attribute &#8211;type crm_config &#8211;name cluster-delay &#8211;query &#8211;quiet</dd></dl>
+<dd># crm_attribute --type crm_config --name cluster-delay --query --quiet</dd></dl>
 <h2>Author</h2>
 <p>Written by Andrew Beekhof</p>
 <h2>Reporting Bugs</h2>

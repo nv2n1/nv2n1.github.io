@@ -44,17 +44,17 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <h2>Examples</h2>
 <p>Obtain the two different configuration files by running cibadmin on the two cluster setups to compare:</p>
 <dl>
-<dd># cibadmin &#8211;query &gt; cib-old.xml</dd>
-<dd># cibadmin &#8211;query &gt; cib-new.xml</dd></dl>
+<dd># cibadmin --query &gt; cib-old.xml</dd>
+<dd># cibadmin --query &gt; cib-new.xml</dd></dl>
 <p> Calculate and save the difference between the two files:</p>
 <dl>
-<dd># crm_diff &#8211;original cib-old.xml &#8211;new cib-new.xml &gt; patch.xml</dd></dl>
+<dd># crm_diff --original cib-old.xml --new cib-new.xml &gt; patch.xml</dd></dl>
 <p> Apply the patch to the original file:</p>
 <dl>
-<dd># crm_diff &#8211;original cib-old.xml &#8211;patch patch.xml &gt; updated.xml</dd></dl>
+<dd># crm_diff --original cib-old.xml --patch patch.xml &gt; updated.xml</dd></dl>
 <p> Apply the patch to the running cluster:</p>
 <dl>
-<dd># cibadmin &#8211;patch patch.xml</dd></dl>
+<dd># cibadmin --patch patch.xml</dd></dl>
 <h2>Author</h2>
 <p>Written by Andrew Beekhof</p>
 <h2>Reporting Bugs</h2>

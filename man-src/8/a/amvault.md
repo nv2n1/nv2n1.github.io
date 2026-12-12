@@ -10,7 +10,7 @@ description: "amvault – Copy Amanda dumps from one volume to another"
 <p>amvault &#8211; Copy Amanda dumps from one volume to another</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amvault</code> [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [&#8211;dry-run | -n] [&#8211;quiet | -q] [&#8211;fulls-only] [&#8211;exact-match] [&#8211;export] [<code>--src-timestamp</code>&nbsp;<i>src-timestamp</i>]</dt>
+<dt> <code>amvault</code> [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [--dry-run | -n] [--quiet | -q] [--fulls-only] [--exact-match] [--export] [<code>--src-timestamp</code>&nbsp;<i>src-timestamp</i>]</dt>
 <dd><code>--label-template</code>&nbsp;<i>label-template</i> <code>--dst-changer</code>&nbsp;<i>dst-changer</i> [<code>--autolabel</code>&nbsp;<i>autolabel-arg</i>&#8230;]</dd>
 <dd><i>config</i> [<i>hostname</i>&nbsp;[&nbsp;<i>disk</i>&nbsp;[&nbsp;<i>date</i>&nbsp;[&nbsp;<i>level</i>&nbsp;[&nbsp;<i>hostname</i>&nbsp;[&#8230;]&nbsp;]&nbsp;]&nbsp;]&nbsp;]]</dd></dl>
 <h2>Warning</h2>

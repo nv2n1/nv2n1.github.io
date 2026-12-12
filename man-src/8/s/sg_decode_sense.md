@@ -9,7 +9,7 @@ description: "sg_decode_sense – decode SCSI sense data"
 
 <p>sg_decode_sense &#8211; decode SCSI sense data</p>
 <h2>Synopsis</h2>
-<p><code>sg_decode_sense</code> [<i>&#8211;binary=FN</i>] [<i>&#8211;file=FN</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;nospace</i>] [<i>&#8211;status=SS</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] [<i>&#8211;write=WFN</i>] [H1 H2 H3 &#8230;]</p>
+<p><code>sg_decode_sense</code> [<i>--binary=FN</i>] [<i>--file=FN</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--nospace</i>] [<i>--status=SS</i>] [<i>--verbose</i>] [<i>--version</i>] [<i>--write=WFN</i>] [H1 H2 H3 &#8230;]</p>
 <h2>Description</h2>
 <p>This utility takes SCSI sense data in binary or as a sequence of ASCII hexadecimal bytes and decodes it. The primary reference for the decoding is SPC-3 ANSI INCITS 408-2005 and the most recent draft SPC-4 revision 29 which can be found at <a rel="nofollow" href="http://www.t10.org">http://www.t10.org</a> and other locations on the internet. </p>
 <p> SCSI sense data is often found in kernel log files as a result of something going wrong but may just be informative. It is often shown as a sequence of hexadecimal bytes, starting with 70, 71, 72, 73, f0 or f1. Sense data could be up to 252 bytes long but typically is much shorter than that, 18 bytes long is often seen and is usually associated with the older &quot;fixed&quot; format sense data. </p>
@@ -22,11 +22,11 @@ description: "sg_decode_sense – decode SCSI sense data"
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
 <dt><code>-H</code>, <code>--hex</code></dt>
-<dd>this option is used in conjunction with <i>&#8211;write=WFN</i> in order to change the output written to <i>WFN</i> to lines of ASCII hex bytes suitable for a C language compiler. Each line contains up to 16 bytes (e.g. a line starting with &quot;0x3b,0x07,0x00,0xff&quot;).</dd>
+<dd>this option is used in conjunction with <i>--write=WFN</i> in order to change the output written to <i>WFN</i> to lines of ASCII hex bytes suitable for a C language compiler. Each line contains up to 16 bytes (e.g. a line starting with &quot;0x3b,0x07,0x00,0xff&quot;).</dd>
 <dt><code>-f</code>, <code>--file</code>=<i>FN</i></dt>
-<dd>the sense data is read in ASCII hexadecimal from a file called <i>FN</i>. The sense data should appear as a sequence of bytes separated by space, comma, tab or newline. Everything from and including a hash symbol to the end of that line is ignored. If <i>&#8211;nospace</i> is set then no separator is required between the ASCII hexadecimal digits in <i>FN</i> with bytes decoded from pairs of ASCII hexadecimal digits.</dd>
+<dd>the sense data is read in ASCII hexadecimal from a file called <i>FN</i>. The sense data should appear as a sequence of bytes separated by space, comma, tab or newline. Everything from and including a hash symbol to the end of that line is ignored. If <i>--nospace</i> is set then no separator is required between the ASCII hexadecimal digits in <i>FN</i> with bytes decoded from pairs of ASCII hexadecimal digits.</dd>
 <dt><code>-n</code>, <code>--nospace</code></dt>
-<dd>expect ASCII hexadecimal to be a string of hexadecimal digits with no spaces between them. Bytes are decoded by taking two hexadecimal digits at a time, so an even number of digits is expected. The string of hexadecimal digits may be on the command line (replacing &quot;H1 H2 H3&quot;) or spread across multiple lines the <i>FN</i> given to <i>&#8211;file=</i>.</dd>
+<dd>expect ASCII hexadecimal to be a string of hexadecimal digits with no spaces between them. Bytes are decoded by taking two hexadecimal digits at a time, so an even number of digits is expected. The string of hexadecimal digits may be on the command line (replacing &quot;H1 H2 H3&quot;) or spread across multiple lines the <i>FN</i> given to <i>--file=</i>.</dd>
 <dt><code>-s</code>, <code>--status</code>=<i>SS</i></dt>
 <dd>where <i>SS</i> is a SCSI status byte value, given in hexadecimal. The SCSI status byte is related to but distinct from sense data.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
@@ -34,7 +34,7 @@ description: "sg_decode_sense – decode SCSI sense data"
 <dt><code>-V</code>, <code>--version</code></dt>
 <dd>output version string then exit.</dd>
 <dt><code>-w</code>, <code>--write</code>=<i>WFN</i></dt>
-<dd>writes the sense data out to a file called <i>WFN</i>. If necessary <i>WFN</i> is created. If <i>WFN</i> exists then it is truncated prior to writing the sense data to it. If the <i>&#8211;hex</i> option is also given then ASCII hex is written to <i>WFN</i> (see the <i>&#8211;hex</i> option description); otherwise binary is written to <i>WFN</i>. This option is a convenience and may be helpful in converting the ASCII hexadecimal representation of sense data (or anything else) into the equivalent binary or a compilable ASCII hex form.</dd></dl>
+<dd>writes the sense data out to a file called <i>WFN</i>. If necessary <i>WFN</i> is created. If <i>WFN</i> exists then it is truncated prior to writing the sense data to it. If the <i>--hex</i> option is also given then ASCII hex is written to <i>WFN</i> (see the <i>--hex</i> option description); otherwise binary is written to <i>WFN</i>. This option is a convenience and may be helpful in converting the ASCII hexadecimal representation of sense data (or anything else) into the equivalent binary or a compilable ASCII hex form.</dd></dl>
 <h2>Notes</h2>
 <p>Unlike most utilities in this package, this utility does not access a SCSI device (logical unit). This utility accesses a library associated with this package. Amongst other things the library decodes SCSI sense data.</p>
 <h2>Examples</h2>

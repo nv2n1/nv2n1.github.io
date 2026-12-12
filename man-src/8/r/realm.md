@@ -67,8 +67,8 @@ description: "realm – Manage enrollment in realms"
 <p> The realm is first discovered, as we would with the <code>discover</code> command. If no domain is specified, then the domain assigned through DHCP is used as a default. </p>
 <p> After a successful join, the computer will be in a state where it is able to resolve remote user and group names from the realm. For kerberos realms, a computer account and host keytab is created. </p>
 <p> Joining arbitrary kerberos realms is not supported. The realm must have a supported mechanism for joining from a client machine, such as Active Directory or IPA. </p>
-<p> If the domain has been preconfigured, and unless &#8211;user is explicitly specified, an automatic join is attempted first. </p>
-<p> Note that the &#8211;user, &#8211;no-password, and &#8211;one-time-password options are mutually exclusive. At most one of them can be specified. </p>
+<p> If the domain has been preconfigured, and unless --user is explicitly specified, an automatic join is attempted first. </p>
+<p> Note that the --user, --no-password, and --one-time-password options are mutually exclusive. At most one of them can be specified. </p>
 <p> It is generally possible to use kerberos credentials to perform a join operation. Use the <code>kinit</code> command to acquire credentials prior to starting the join. Do not specify the <code>--user</code> argument, the user will be selected automatically from the credential cache. The <code>realm</code> respects the KRB5_CCACHE environment variable, but uses the default kerberos credential cache if it&#8217;s not present. Not all types of servers can be joined using kerberos credentials, some (like IPA) insist on prompting for a password. </p>
 <p> The following options can be used: </p>
 <p> <code>--automatic-id-mapping=no</code></p>

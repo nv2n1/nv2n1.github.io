@@ -290,7 +290,7 @@ issuer_processing&nbsp;=&nbsp;&#8216;strict&#8217;: if issuer information was no
 <p> <i>Example:</i><br/>
  require_issuerdn=&quot;no&quot; </p>
 <dt><code>filter</code></dt>
-<dd>filter ACL string &#8211; An ACL filter for the nordugridmap utility. Multiple allow/deny statements are possible. The fetched DNs are filtered against the specified rules before they are added to the generated mapfile. * can be used as a wildcard. You may run the nordugridmap with the &#8211;test command line option to see how the filters you specified work. If at least one allow filter is specified implicit deny is used at the end of ACL. If only deny filters are present &#8211; implicit allow used at the end. </dd>
+<dd>filter ACL string &#8211; An ACL filter for the nordugridmap utility. Multiple allow/deny statements are possible. The fetched DNs are filtered against the specified rules before they are added to the generated mapfile. * can be used as a wildcard. You may run the nordugridmap with the --test command line option to see how the filters you specified work. If at least one allow filter is specified implicit deny is used at the end of ACL. If only deny filters are present &#8211; implicit allow used at the end. </dd>
 <p> <i>Example:</i><br/>
  filter=&quot;deny *infn*&quot;<br/>
  filter=&quot;allow *NorduGrid*&quot; </p>
@@ -1565,7 +1565,7 @@ mkdir owner:group permissions_or:permissions_and&nbsp;&nbsp;&#8211; allow creati
 &nbsp;&nbsp;3 &#8211; INFO&nbsp;&nbsp;&nbsp;&nbsp;&#8211; processing information<br/>
 &nbsp;&nbsp;4 &#8211; VERBOSE &#8211; a bit more processing information<br/>
 &nbsp;&nbsp;5 &#8211; DEBUG&nbsp;&nbsp;&nbsp;&#8211; lot of processing information </dd>
-<p> When test run is requested (&#8211;test command line option of the nordugridmap) debug level is automatically set to 5 (DEBUG). Default is 2 (WARNING) </p>
+<p> When test run is requested (--test command line option of the nordugridmap) debug level is automatically set to 5 (DEBUG). Default is 2 (WARNING) </p>
 <p> <i>Example:</i><br/>
  debug=&quot;4&quot; </p>
 <dt><code>fetch_timeout</code></dt>

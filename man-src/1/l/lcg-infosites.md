@@ -61,7 +61,7 @@ description: "lcg-infosites – list grid service information matching given cri
 <dt><code>lfc</code>, <code>lfcLocal</code></dt>
 <dd> List the global or local LCG File Catalog endpoints. Each VO can have only a single global LFC at most, but (also) can have multiple local LFC instances.</dd>
 <dt><code>myproxy</code></dt>
-<dd> List the MyProxy service endpoints. If the &#8216;<i>&#8211;trust</i>&#8216; option is specified, only those endpoints are listed that support the given host as an <i>authorized renewer</i> of proxies. This allows the user to find MyProxy servers that support e.g. a given WMS host.</dd>
+<dd> List the MyProxy service endpoints. If the &#8216;<i>--trust</i>&#8216; option is specified, only those endpoints are listed that support the given host as an <i>authorized renewer</i> of proxies. This allows the user to find MyProxy servers that support e.g. a given WMS host.</dd>
 <dt><code>se</code></dt>
 <dd> If no &#8216;<code>-v</code>&#8216; option is supplied, list matching SE endpoints with their amounts of available and used space (deprecated legacy attributes, in kB) and their types. The type is <i>SRM</i> if the SE supports the Storage Resource Manager interface version 1.1 or 2.2, else <i>xroot</i> if it supports the <i>Xroot(d)</i> interface, else <i>gftp</i> if it supports <i>gsiftp</i> (GridFTP), else &#8216;-&#8216;. See the &#8216;<code>space</code>&#8216; selection for detailed information about SRM spaces. </dd>
 <p> If the &#8216;<code>-v</code>&#8216; option is supplied with argument &#8216;<code>1</code>&#8216;, list the matching SE endpoints. </p>

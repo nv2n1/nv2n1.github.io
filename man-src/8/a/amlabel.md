@@ -22,7 +22,7 @@ description: "amlabel – label an Amanda tape"
 <h2>Options</h2>
 <p><code>--barcode </code><i>barcode</i></p>
 <dl>
-<dd>With [&#8211;assign], assign the barcode to the label. Without [&#8211;assign], label the volume with that barcode.</dd></dl>
+<dd>With [--assign], assign the barcode to the label. Without [--assign], label the volume with that barcode.</dd></dl>
 <p> <code>--meta </code><i>meta-label</i></p>
 <dl>
 <dd>Assign the meta label to the label after labeling the volume.</dd></dl>

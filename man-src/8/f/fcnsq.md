@@ -9,10 +9,10 @@ description: "fcnsq – Fibre Channel Name Server Query Tool"
 
 <p>fcnsq &#8211; Fibre Channel Name Server Query Tool</p>
 <h2>Synopsis</h2>
-<p><code>fcnsq</code> <i>host</i> &#8211;gpn <i>port_id</i> [-q | &#8211;quiet] </p>
-<p> <code>fcnsq</code> <i>host</i> &#8211;gnn <i>port_id</i> [-q | &#8211;quiet] </p>
-<p> <code>fcnsq</code> <i>host</i> &#8211;gspn <i>port_id</i> [-q | &#8211;quiet] </p>
-<p> <code>fcnsq</code> <i>host</i> &#8211;gsnn <i>wwpn</i> [-q | &#8211;quiet] </p>
+<p><code>fcnsq</code> <i>host</i> --gpn <i>port_id</i> [-q | --quiet] </p>
+<p> <code>fcnsq</code> <i>host</i> --gnn <i>port_id</i> [-q | --quiet] </p>
+<p> <code>fcnsq</code> <i>host</i> --gspn <i>port_id</i> [-q | --quiet] </p>
+<p> <code>fcnsq</code> <i>host</i> --gsnn <i>wwpn</i> [-q | --quiet] </p>
 <p> <code>fcnsq</code> ?</p>
 <h2>Description</h2>
 <p>The <code>fcnsq</code> command performs Fibre Channel Name Server queries for a user-specified FC Host. The supported name server query commands include: Get Port Name (GPN), Get Node Name (GNN), Get Symbolic Node Name (GSNN), and Get Symbolic Port Name (GSPN) as described in FC-GS-3 for the Common Transport (CT) services. </p>

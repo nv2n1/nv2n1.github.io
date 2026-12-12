@@ -21,7 +21,7 @@ description: "git-shell – Restricted login shell for Git-only SSH access"
 <p> <i>git shell</i> accepts the following commands after the <code>-c</code> option: </p>
 <p> <i>git receive-pack &lt;argument&gt;</i>, <i>git upload-pack &lt;argument&gt;</i>, <i>git upload-archive &lt;argument&gt;</i></p>
 <dl>
-<dd> Call the corresponding server-side command to support the client&#8217;s <i>git push</i>, <i>git fetch</i>, or <i>git archive &#8211;remote</i> request.</dd></dl>
+<dd> Call the corresponding server-side command to support the client&#8217;s <i>git push</i>, <i>git fetch</i>, or <i>git archive --remote</i> request.</dd></dl>
 <p> <i>cvs server</i></p>
 <dl>
 <dd> Imitate a CVS server. See <code><a href="/docs/linux/man/1-git-cvsserver/">git-cvsserver</a></code>(1).</dd></dl>

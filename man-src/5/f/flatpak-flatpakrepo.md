@@ -47,7 +47,7 @@ description: "flatpak-flatpakrepo – Reference to a remote"
 <p> <code>Filter</code> (string)</p>
 <dl>
 <dd>The path of a local file to use to filter remote refs. See <code><a href="/docs/linux/man/1-flatpak-remote-add/">flatpak-remote-add</a></code>(1) for details on the format of the file. </dd>
-<p> Note: This field is treated a bit special by flatpak remote-add. If you install a remote with &#8211;if-not-exists then and the remote is already configured, then the filter field of the remote configuration will be update anyway. And, if the filter field is *not* specified then any existing filters are cleared. The goal here is to allow a pre-configured filtered remote to be replaced with the regular one if you add the normal upstream (unfiltered) flatpakrepo file.</dl>
+<p> Note: This field is treated a bit special by flatpak remote-add. If you install a remote with --if-not-exists then and the remote is already configured, then the filter field of the remote configuration will be update anyway. And, if the filter field is *not* specified then any existing filters are cleared. The goal here is to allow a pre-configured filtered remote to be replaced with the regular one if you add the normal upstream (unfiltered) flatpakrepo file.</dl>
 <p> <code>DeployCollectionID</code> (string)</p>
 <dl>
 <dd>The collection ID of the remote, if it has one. This uniquely identifies the collection of apps in the remote, to allow peer to peer redistribution. It is recommended to use this key over CollectionID because only newer clients pay attention to it (and older clients don&#8217;t handle collection IDs properly).</dd></dl>

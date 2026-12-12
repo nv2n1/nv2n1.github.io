@@ -10,7 +10,7 @@ description: "snapper – Command-line program for filesystem snapshot managemen
 <p>snapper &#8211; Command-line program for filesystem snapshot management</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>snapper</code> [<i>&#8211;global-opts</i>] <i>command</i> [<i>&#8211;command-opts</i>] [<i>command-arguments</i>]</dt>
+<dt> <code>snapper</code> [<i>--global-opts</i>] <i>command</i> [<i>--command-opts</i>] [<i>command-arguments</i>]</dt>
 <dt> <code>snapper</code> {&#8211;help}</dt></dl>
 <h2>Description</h2>
 <dd>Snapper is a command-line program for filesystem snapshot management. It can create, delete and compare snapshots and undo changes done between snapshots. </dd>
@@ -198,7 +198,7 @@ description: "snapper – Command-line program for filesystem snapshot managemen
 <dd>Read files to diff from file <i>file</i>.</dd></dl>
 <p> <code>--diff-cmd</code> <i>command</i></p>
 <dl>
-<dd>Command used for comparing files. The default is /usr/bin/diff &#8211;new-file &#8211;unified. The two files to compare are passed as parameters to the command.</dd></dl>
+<dd>Command used for comparing files. The default is /usr/bin/diff --new-file --unified. The two files to compare are passed as parameters to the command.</dd></dl>
 <p> <code>-x, --extensions</code> <i>options</i></p>
 <dl>
 <dd>Extra options passed to the diff command.</dd></dl>

@@ -18,7 +18,7 @@ description: "nessus-fetch – A simple utility to retrieve plugins from www.nes
 <dt><code>--register &lt;code&gt; </code></dt>
 <dd> Register the current Nessus installation to <a rel="nofollow" href="http://plugins.nessus.org.">http://plugins.nessus.org.</a> Registering entitles you to receive a complete feed of the newest Nessus plugins. To register, an <code>activation code</code> is required. Please see <a rel="nofollow" href="http://plugins.nessus.org">http://plugins.nessus.org</a> for more details on how to get such a code. </dd>
 <dt><code>--check </code></dt>
-<dd> Makes sure that nessus-fetch is properly configured to receive a direct plugin feed from plugins.nessus.org by attempting to login into the remote server with the username and password obtained with nessus-fetch &#8211;register. Please see <a rel="nofollow" href="http://plugins.nessus.org">http://plugins.nessus.org</a> for more details on how to get a direct plugin feed. </dd>
+<dd> Makes sure that nessus-fetch is properly configured to receive a direct plugin feed from plugins.nessus.org by attempting to login into the remote server with the username and password obtained with nessus-fetch --register. Please see <a rel="nofollow" href="http://plugins.nessus.org">http://plugins.nessus.org</a> for more details on how to get a direct plugin feed. </dd>
 <dt><code>--plugins-md5</code></dt>
 <dd> Obtains the MD5 of the remote plugin archive. Depending if the user registered or not, the file will be fetched from <a rel="nofollow" href="http://www.nessus.org">www.nessus.org</a> or plugins.nessus.org. A file named &#8216;all-2.0.tar.gz.md5&#8217; will be created in the current working directory. </dd>
 <dt><code>--plugins</code></dt>

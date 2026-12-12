@@ -10,7 +10,7 @@ description: "gtk-query-immodules-2.0 – Input method module registration utili
 <p>gtk-query-immodules-2.0 &#8211; Input method module registration utility </p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>gtk-query-immodules-2.0</code> [&#8211;update-cache] [module&#8230;]</dt></dl>
+<dt> <code>gtk-query-immodules-2.0</code> [--update-cache] [module&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>gtk-query-immodules-2.0</code></p>
 <dd>collects information about loadable input method modules for GTK+ and writes it to the default cache file location, or to stdout. </dd>
@@ -18,7 +18,7 @@ description: "gtk-query-immodules-2.0 – Input method module registration utili
 <p> If called with arguments, it looks for the specified modules. The arguments may be absolute or relative paths. </p>
 <p> Normally, the output of <code>gtk-query-immodules-2.0</code> is written to <i>libdir</i>/gtk-2.0/2.10.0/immodules.cache, where GTK+ looks for it by default. If it is written to some other location, the environment variable <code>GTK_IM_MODULE_FILE</code> can be set to point GTK+ at the file.</p>
 <h2>Options</h2>
-<p>&#8211;update-cache</p>
+<p>--update-cache</p>
 <dl>
 <dd>Write the output to the default cache location instead of stdout</dd></dl>
 <h2>Environment</h2>

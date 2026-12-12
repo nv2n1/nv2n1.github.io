@@ -11,8 +11,8 @@ description: "espdiff – apply the appropriate transformation to a set of patch
 <p> espdiff &#8211; apply the appropriate transformation to a set of patches </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>espdiff</code> [&#8211;deep-brainwave-mode] [&#8211;recurse] [&#8211;compare] [<i>file</i>&#8230;]</dt>
-<dt> <code>espdiff</code> {[&#8211;help] | [&#8211;version]}</dt></dl>
+<dt> <code>espdiff</code> [--deep-brainwave-mode] [--recurse] [--compare] [<i>file</i>&#8230;]</dt>
+<dt> <code>espdiff</code> {[--help] | [--version]}</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>espdiff</code></p>
 <dd>applies the appropriate transformation to a patch or set of patches, depending on what you intend to accomplish. </dd>

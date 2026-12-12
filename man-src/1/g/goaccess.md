@@ -20,7 +20,7 @@ description: "goaccess – fast web log analyzer and interactive viewer."
 <dd> This panel gives a summary of several metrics, some of them are: number of valid and invalid requests, time taken to analyze the data set, unique visitors, requested files, static files (CSS, ICO, JPG, etc) HTTP referrers, 404s, size of the parsed log file and bandwidth consumption.</dd>
 <dt>Unique visitors</dt>
 <dd> This panel shows metrics such as hits, unique visitors and cumulative bandwidth per date. HTTP requests containing the same IP, the same date, and the same user agent are considered a unique visitor. By default, it includes web crawlers/spiders.</dd>
-<dd> Optionally, date specificity can be set to the hour level using <i>&#8211;date-spec=hr</i> which will display dates such as 05/Jun/2016:16. This is great if you want to track your daily traffic at the hour level.</dd>
+<dd> Optionally, date specificity can be set to the hour level using <i>--date-spec=hr</i> which will display dates such as 05/Jun/2016:16. This is great if you want to track your daily traffic at the hour level.</dd>
 <dt>Requested files</dt>
 <dd> This panel displays the most highly requested files on your web server. It shows hits, unique visitors, and percentage, along with the cumulative bandwidth, protocol, and the request method used.</dd>
 <dt>Requested static files</dt>
@@ -36,7 +36,7 @@ description: "goaccess – fast web log analyzer and interactive viewer."
 <dd> This panel will report which browser the host used when it hit the server. It attempts to provide the most specific version of each browser.</dd>
 <dt>Visit Times</dt>
 <dd> This panel will display an hourly report. This option displays 24 data points, one for each hour of the day.</dd>
-<dd> Optionally, hour specificity can be set to the tenth of a minute level using <i>&#8211;hour-spec=min</i> which will display hours as 16:4 This is great if you want to spot peaks of traffic on your server.</dd>
+<dd> Optionally, hour specificity can be set to the tenth of a minute level using <i>--hour-spec=min</i> which will display hours as 16:4 This is great if you want to spot peaks of traffic on your server.</dd>
 <dt>Virtual Hosts</dt>
 <dd> This panel will display all the different virtual hosts parsed from the access log. This panel is displayed if <i>%v</i> is used within the log-format string.</dd>
 <dt>Referrers URLs</dt>
@@ -61,7 +61,7 @@ description: "goaccess – fast web log analyzer and interactive viewer."
 <dt>Tokyo Cabinet In-memory Hash Database</dt>
 <dd> An alternative to the default hash tables. It uses generic typing and thus it&#8217;s performance in terms of memory and speed is average.</dd></dl>
 <h2>CONFIGURATION</h2>
-<p> Multiple options can be used to configure GoAccess. For a complete up-to-date list of configure options, run <i>./configure &#8211;help</i></p>
+<p> Multiple options can be used to configure GoAccess. For a complete up-to-date list of configure options, run <i>./configure --help</i></p>
 <dl>
 <dt><code>--enable-debug</dt>
 <dd> Compile with debugging symbols and turn off compiler optimizations.</dd>
@@ -266,7 +266,7 @@ description: "goaccess – fast web log analyzer and interactive viewer."
 <dt>--no-csv-summary</dt>
 <dd> Disable summary metrics on the CSV output.</dd>
 <dt>--no-global-config</dt>
-<dd> Do not load the global configuration file. This directory should normally be /usr/local/etc, unless specified with </code><i>&#8211;sysconfdir=/dir.</i></dd>
+<dd> Do not load the global configuration file. This directory should normally be /usr/local/etc, unless specified with </code><i>--sysconfdir=/dir.</i></dd>
 <dt><code>--no-progress</dt>
 <dd> Disable progress metrics [total requests/requests per second].</dd>
 <dt>--no-tab-scroll</dt>
@@ -308,10 +308,10 @@ description: "goaccess – fast web log analyzer and interactive viewer."
 <p> Only if configured with --enable-tcb=btree</p>
 <dt>--load-from-disk</dt>
 <dd> Load previously stored data from disk. If reading persisted data only, the database files need to exist. See </code><i>keep-db-files</i> and examples below. </dd>
-<p> Only if configured with &#8211;enable-tcb=btree</p>
+<p> Only if configured with --enable-tcb=btree</p>
 <dt><code>--db-path=&lt;dir&gt;</dt>
 <dd> Path where the on-disk database files are stored. The default value is the </code><i>/tmp</i> directory. </dd>
-<p> Only if configured with &#8211;enable-tcb=btree</p>
+<p> Only if configured with --enable-tcb=btree</p>
 <dt><code>--xmmap=&lt;num&gt;</dt>
 <dd> Set the size in bytes of the extra mapped memory. The default value is 0. </dd>
 <p> Only if configured with --enable-tcb=btree</p>
@@ -443,7 +443,7 @@ description: "goaccess – fast web log analyzer and interactive viewer."
 <dd> # goaccess -f access.log -a -d -o report.json</dd></dl>
 <p> To generate a CSV file:</p>
 <dl>
-<dd> # goaccess -f access.log &#8211;no-csv-summary -o report.csv</dd>
+<dd> # goaccess -f access.log --no-csv-summary -o report.csv</dd>
 <dt>&bull;</dt>
 <dd> <i>-a</i> flag indicates that we want to process an agent-list for every host parsed.</dd>
 <dt>&bull;</dt>
@@ -454,16 +454,16 @@ description: "goaccess – fast web log analyzer and interactive viewer."
 <p> GoAccess has the ability the output real-time data in the HTML report. You can even email the HTML file since it is composed of a single file with no external file dependencies, how neat is that! </p>
 <p> To output an HTML report and set the WebSocket server to listen on port 7890 and localhost.</p>
 <dl>
-<dd> # goaccess -f access.log -o report.html &#8211;real-time-html</dd></dl>
+<dd> # goaccess -f access.log -o report.html --real-time-html</dd></dl>
 <p> If GoAccess is running and parsing logs on a specific host, you can specify the URL to which the client&#8217;s browser will connect to.</p>
 <dl>
-<dd> # goaccess -f access.log -o report.html &#8211;real-time-html &#8211;ws-url=goaccess.io</dd></dl>
+<dd> # goaccess -f access.log -o report.html --real-time-html --ws-url=goaccess.io</dd></dl>
 <p> To use a different port other than 7890, you can specify it as:</p>
 <dl>
-<dd> # goaccess -f access.log -o report.html &#8211;real-time-html &#8211;ws-url=goaccess.io &#8211;port=9870</dd></dl>
+<dd> # goaccess -f access.log -o report.html --real-time-html --ws-url=goaccess.io --port=9870</dd></dl>
 <p> And to bind the WebSocket server to a different address other than 0.0.0.0, you can specify it as:</p>
 <dl>
-<dd> # goaccess -f access.log -o report.html &#8211;real-time-html &#8211;ws-url=goaccess.io &#8211;addr=127.0.0.1</dd></dl>
+<dd> # goaccess -f access.log -o report.html --real-time-html --ws-url=goaccess.io --addr=127.0.0.1</dd></dl>
 <h3>MULTIPLE LOG FILES</h3>
 <p> Now if we want to add more flexibility to GoAccess, we can do a series of pipes. For instance: </p>
 <p> If we would like to process all <i>access.log.*.gz</i> we can do one of the following:</p>
@@ -513,24 +513,24 @@ description: "goaccess – fast web log analyzer and interactive viewer."
 <p> GoAccess has the ability to process logs incrementally through the on-disk B+Tree database. It works in the following way: </p>
 <dl>
 <dt>step]</dt>
-<dd> A data set must be persisted first with <i>&#8211;keep-db-files,</i> then the same data set can be loaded with <i>&#8211;load-from-disk.</i></dd>
+<dd> A data set must be persisted first with <i>--keep-db-files,</i> then the same data set can be loaded with <i>--load-from-disk.</i></dd>
 <dt>step]</dt>
 <dd> If new data is passed (piped or through a log file), it will append it to the original data set.</dd>
 <dt>step]</dt>
-<dd> To preserve the data at all times, <i>&#8211;keep-db-files</i> must be used.</dd>
+<dd> To preserve the data at all times, <i>--keep-db-files</i> must be used.</dd>
 <dt>step]</dt>
-<dd> If <i>&#8211;load-from-disk</i> is used without <i>&#8211;keep-db-files,</i> database files will be deleted upon closing the program.</dd></dl>
+<dd> If <i>--load-from-disk</i> is used without <i>--keep-db-files,</i> database files will be deleted upon closing the program.</dd></dl>
 <p> For instance:</p>
 <dl>
 <dd> // last month access log<br/>
- goaccess -f access.log.1 &#8211;keep-db-files</dd></dl>
+ goaccess -f access.log.1 --keep-db-files</dd></dl>
 <p> then, load it with</p>
 <dl>
 <dd> // append this month access log, and preserve new data<br/>
- goaccess -f access.log &#8211;load-from-disk &#8211;keep-db-files</dd></dl>
+ goaccess -f access.log --load-from-disk --keep-db-files</dd></dl>
 <p> To read persisted data only (without parsing new data)</p>
 <dl>
-<dd> goaccess &#8211;load-from-disk &#8211;keep-db-files</dd></dl>
+<dd> goaccess --load-from-disk --keep-db-files</dd></dl>
 <h2>NOTES</h2>
 <p> Each active panel has a total of 366 items or 50 in the real-time HTML report. The number of items is customizable using <i>max-items</i> However, only the CSV and JSON output allow a maximum number greater than the default value of 366 items per panel. </p>
 <p> Piping a log to GoAccess will disable the real-time functionality. This is due to the portability issue on determining the actual size of STDIN. However, a future release *might* include this feature. </p>

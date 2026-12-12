@@ -9,7 +9,7 @@ description: "bundle-doctor – Checks the bundle for common problems"
 
 <p><code>bundle-doctor</code> &#8211; Checks the bundle for common problems </p>
 <h2>Synopsis</h2>
-<p><code>bundle doctor</code> [&#8211;quiet] [&#8211;gemfile=GEMFILE]</p>
+<p><code>bundle doctor</code> [--quiet] [--gemfile=GEMFILE]</p>
 <h2>Description</h2>
 <p>Checks your Gemfile and gem environment for common problems. If issues are detected, Bundler prints them and exits status 1. Otherwise, Bundler prints a success message and exits status 0. </p>
 <p> Examples of common problems caught by bundle-doctor include:</p>

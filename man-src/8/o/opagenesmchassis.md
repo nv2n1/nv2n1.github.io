@@ -13,7 +13,7 @@ description: "opagenesmchassis"
 <p>opagenesmchassis [-u user] [-S] [-t <i>portsfile</i>] [-p <i>ports</i>]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text.</dd>
 <dt>-u <i>user</i></dt>
 <dd>User to perform command as. For chassis, the default is admin.</dd>

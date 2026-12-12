@@ -10,7 +10,7 @@ description: "nfstest_alloc – Space reservation tests"
 
 <p> nfstest_alloc &#8211; Space reservation tests</p>
 <h2>SYNOPSIS</h2>
-<p> nfstest_alloc &#8211;server &lt;server&gt; [options]</p>
+<p> nfstest_alloc --server &lt;server&gt; [options]</p>
 <h2>DESCRIPTION</h2>
 <p> Verify correct functionality of space reservations so applications are able to reserve or unreserve space for a file. The system call fallocate is used to manipulate the allocated disk space for a file, either to preallocate or deallocate it. For filesystems which support the fallocate system call, preallocation is done quickly by allocating blocks and marking them as uninitialized, requiring no I/O to the data blocks. This is much faster than creating a file and filling it with zeros. </p>
 <p> Basic allocate tests verify the disk space is actually preallocated or reserved for the given range by filling up the device after the allocation and make sure data can be written to the allocated range without any problems. Also, any data written outside the allocated range will fail with NFS4ERR_NOSPC when there is no more space left on the device. On the other hand, deallocating space will give the disk space back so it can be used by either the same file on regions not already preallocated or by different files without the risk of getting a no space error. </p>
@@ -19,116 +19,116 @@ description: "nfstest_alloc – Space reservation tests"
 <p> Negative testing is included whenever possible since some testing cannot be done at the protocol level because the fallocate system call does some error checking of its own and the NFS client won&#8217;t even send an ALLOCATE or DEALLOCATE operation to the server letting the server deal with the error. Negative tests include trying to allocate an invalid range, having an invalid value for either the offset or the length, trying to allocate or deallocate a region on a file opened as read only or the file is a non-regular file type. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> show this help message and exit</dd>
-<dt>-f FILE, &#8211;file=FILE</dt>
+<dt>-f FILE, --file=FILE</dt>
 <dd> File where options are specified besides the system wide file /etc/nfstest, user wide file $HOME/.nfstest or in the current directory .nfstest file </dd>
 </dl>
 <h3>NFS specific options:</h3>
 <dl>
-<dt>-s SERVER, &#8211;server=SERVER</dt>
+<dt>-s SERVER, --server=SERVER</dt>
 <dd> Server name or IP address</dd>
-<dt>-e EXPORT, &#8211;export=EXPORT</dt>
+<dt>-e EXPORT, --export=EXPORT</dt>
 <dd> Exported file system to mount [default: &#8216;/&#8217;]</dd>
-<dt>&#8211;nfsversion=NFSVERSION</dt>
+<dt>--nfsversion=NFSVERSION</dt>
 <dd> NFS version, e.g., 3, 4, 4.1, etc. [default: 4.2]</dd>
-<dt>-m MTPOINT, &#8211;mtpoint=MTPOINT</dt>
+<dt>-m MTPOINT, --mtpoint=MTPOINT</dt>
 <dd> Mount point [default: &#8216;/mnt/t&#8217;]</dd>
-<dt>-p PORT, &#8211;port=PORT</dt>
+<dt>-p PORT, --port=PORT</dt>
 <dd> NFS server port [default: 2049]</dd>
-<dt>&#8211;proto=PROTO</dt>
+<dt>--proto=PROTO</dt>
 <dd> NFS protocol name [default: &#8216;tcp&#8217;]</dd>
-<dt>&#8211;sec=SEC</dt>
+<dt>--sec=SEC</dt>
 <dd> Security flavor [default: &#8216;sys&#8217;]</dd>
-<dt>-o MTOPTS, &#8211;mtopts=MTOPTS</dt>
+<dt>-o MTOPTS, --mtopts=MTOPTS</dt>
 <dd> Mount options [default: &#8216;hard,rsize=4096,wsize=4096&#8217;]</dd>
-<dt>&#8211;datadir=DATADIR</dt>
+<dt>--datadir=DATADIR</dt>
 <dd> Data directory where files are created, directory is created on the mount point [default: &#8221;] </dd>
 </dl>
 <h3>Logging options:</h3>
 <dl>
-<dt>-v VERBOSE, &#8211;verbose=VERBOSE</dt>
+<dt>-v VERBOSE, --verbose=VERBOSE</dt>
 <dd> Verbose level for debug messages [default: &#8216;none&#8217;]</dd>
-<dt>&#8211;tverbose=TVERBOSE</dt>
+<dt>--tverbose=TVERBOSE</dt>
 <dd> Verbose level for test messages [default: &#8216;1&#8217;]</dd>
-<dt>&#8211;createlog</dt>
+<dt>--createlog</dt>
 <dd> Create log file</dd>
-<dt>&#8211;warnings</dt>
+<dt>--warnings</dt>
 <dd> Display warnings</dd>
-<dt>&#8211;tag=TAG</dt>
+<dt>--tag=TAG</dt>
 <dd> Informational tag, it is displayed as an INFO message [default: &#8221;] </dd>
 </dl>
 <h3>Packet trace options:</h3>
 <dl>
-<dt>&#8211;createtraces</dt>
+<dt>--createtraces</dt>
 <dd> Create a packet trace for each test</dd>
-<dt>&#8211;tbsize=TBSIZE</dt>
+<dt>--tbsize=TBSIZE</dt>
 <dd> Capture buffer size for tcpdump [default: &#8216;50000&#8217;]</dd>
-<dt>&#8211;trcdelay=TRCDELAY</dt>
+<dt>--trcdelay=TRCDELAY</dt>
 <dd> Seconds to delay before stopping packet trace [default: 0.0]</dd>
-<dt>&#8211;keeptraces</dt>
+<dt>--keeptraces</dt>
 <dd> Do not remove any trace files [default: remove trace files if no errors]</dd>
-<dt>&#8211;rmtraces</dt>
+<dt>--rmtraces</dt>
 <dd> Remove trace files [default: remove trace files if no errors]</dd>
-<dt>-i INTERFACE, &#8211;interface=INTERFACE</dt>
+<dt>-i INTERFACE, --interface=INTERFACE</dt>
 <dd> Device interface [default: automatically selected] </dd>
 </dl>
 <h3>File options:</h3>
 <dl>
-<dt>&#8211;nfiles=NFILES</dt>
+<dt>--nfiles=NFILES</dt>
 <dd> Number of files to create [default: 2]</dd>
-<dt>&#8211;filesize=FILESIZE</dt>
+<dt>--filesize=FILESIZE</dt>
 <dd> File size to use for test files [default: 65536]</dd>
-<dt>&#8211;rsize=RSIZE</dt>
+<dt>--rsize=RSIZE</dt>
 <dd> Read size to use when reading files [default: 4096]</dd>
-<dt>&#8211;wsize=WSIZE</dt>
+<dt>--wsize=WSIZE</dt>
 <dd> Write size to use when writing files [default: 4096]</dd>
-<dt>&#8211;iodelay=IODELAY</dt>
+<dt>--iodelay=IODELAY</dt>
 <dd> Seconds to delay I/O operations [default: 0.1]</dd>
-<dt>&#8211;offset-delta=OFFSET_DELTA</dt>
+<dt>--offset-delta=OFFSET_DELTA</dt>
 <dd> Read/Write offset delta [default: 4096] </dd>
 </dl>
 <h3>Path options:</h3>
 <dl>
-<dt>&#8211;sudo=SUDO</dt>
+<dt>--sudo=SUDO</dt>
 <dd> Full path of binary for sudo [default: &#8216;/usr/bin/sudo&#8217;]</dd>
-<dt>&#8211;tcpdump=TCPDUMP</dt>
+<dt>--tcpdump=TCPDUMP</dt>
 <dd> Full path of binary for tcpdump [default: &#8216;/usr/sbin/tcpdump&#8217;]</dd>
-<dt>&#8211;iptables=IPTABLES</dt>
+<dt>--iptables=IPTABLES</dt>
 <dd> Full path of binary for iptables [default: &#8216;/sbin/iptables&#8217;]</dd>
-<dt>&#8211;messages=MESSAGES</dt>
+<dt>--messages=MESSAGES</dt>
 <dd> Full path of log messages file [default: &#8216;/var/log/messages&#8217;]</dd>
-<dt>&#8211;tmpdir=TMPDIR</dt>
+<dt>--tmpdir=TMPDIR</dt>
 <dd> Temporary directory [default: &#8216;/tmp&#8217;] </dd>
 </dl>
 <h3>Debug options:</h3>
 <dl>
-<dt>&#8211;nocleanup</dt>
+<dt>--nocleanup</dt>
 <dd> Do not cleanup created files</dd>
-<dt>&#8211;bugmsgs=BUGMSGS</dt>
+<dt>--bugmsgs=BUGMSGS</dt>
 <dd> File containing test messages to mark as bugs if they failed</dd>
-<dt>&#8211;ignore</dt>
+<dt>--ignore</dt>
 <dd> Ignore all bugs given by bugmsgs</dd>
-<dt>&#8211;nomount</dt>
+<dt>--nomount</dt>
 <dd> Do not mount server and run the tests on local disk space</dd>
-<dt>&#8211;basename=BASENAME</dt>
+<dt>--basename=BASENAME</dt>
 <dd> Base name for all files and logs [default: automatically generated]</dd>
-<dt>&#8211;nfsdebug=NFSDEBUG</dt>
+<dt>--nfsdebug=NFSDEBUG</dt>
 <dd> Set NFS kernel debug flags and save log messages [default: &#8221;]</dd>
-<dt>&#8211;rpcdebug=RPCDEBUG</dt>
+<dt>--rpcdebug=RPCDEBUG</dt>
 <dd> Set RPC kernel debug flags and save log messages [default: &#8221;] </dd>
 </dl>
 <h3>Test options:</h3>
 <dl>
-<dt>&#8211;runtest=RUNTEST</dt>
+<dt>--runtest=RUNTEST</dt>
 <dd> Comma separated list of tests to run, if list starts with a &#8216;^&#8217; then all tests are run except the ones listed [default: &#8216;all&#8217;]</dd>
-<dt>&#8211;perf-fsize=PERF_FSIZE</dt>
+<dt>--perf-fsize=PERF_FSIZE</dt>
 <dd> Starting file size for the perf01 test [default: 1MB]</dd>
-<dt>&#8211;perf-mult=PERF_MULT</dt>
+<dt>--perf-mult=PERF_MULT</dt>
 <dd> File size multiplier for the perf01 test, the tests are performed for a file size which is a multiple of the previous test file size [default: 4]</dd>
-<dt>&#8211;perf-time=PERF_TIME</dt>
+<dt>--perf-time=PERF_TIME</dt>
 <dd> Run the performance test perf01 until the sub-test for the current file size executes for more than this time [default: 15]</dd></dl>
 <h2>TESTS</h2>
 <h3>alloc</h3>
@@ -194,8 +194,8 @@ Verify DEALLOCATE unreserves the disk space
 Verify ALLOCATE outperforms initializing the file to all zeros
 </pre>
 <h2>EXAMPLES</h2>
-<p> The only required option is &#8211;server<br/>
- $ nfstest_alloc &#8211;server 192.168.0.11</p>
+<p> The only required option is --server<br/>
+ $ nfstest_alloc --server 192.168.0.11</p>
 <h2>NOTES</h2>
 <p> The user id in the local host must have access to run commands as root using the &#8216;sudo&#8217; command without the need for a password. </p>
 <p> Tests which require filling up all the disk space on the mounted device should have exclusive access to the device. </p>

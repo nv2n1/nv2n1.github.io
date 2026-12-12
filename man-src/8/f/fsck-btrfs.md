@@ -13,7 +13,7 @@ description: "fsck.btrfs – do nothing, successfully"
 <h2>Description</h2>
 <p><code>fsck.btrfs</code> is a type of utility that should exist for any filesystem and is called during system setup when the corresponding <code>/etc/fstab</code> entries contain non-zero value for <code>fs_passno</code>, see <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5) for more. </p>
 <p> Traditional filesystems need to run their respective fsck utility in case the filesystem was not unmounted cleanly and the log needs to be replayed before mount. This is not needed for BTRFS. You should set fs_passno to 0. </p>
-<p> If you wish to check the consistency of a BTRFS filesystem or repair a damaged filesystem, see <code><a href="/docs/linux/man/8-btrfs-check/">btrfs-check</a></code>(8). By default filesystem consistency is checked, the repair mode is enabled via the <i>&#8211;repair</i> option (use with care!).</p>
+<p> If you wish to check the consistency of a BTRFS filesystem or repair a damaged filesystem, see <code><a href="/docs/linux/man/8-btrfs-check/">btrfs-check</a></code>(8). By default filesystem consistency is checked, the repair mode is enabled via the <i>--repair</i> option (use with care!).</p>
 <h2>Options</h2>
 <p>The options are all the same and detect if <code>fsck.btrfs</code> is executed in non-interactive mode and exits with success, otherwise prints a message about btrfs check.</p>
 <h2>Exit Status</h2>

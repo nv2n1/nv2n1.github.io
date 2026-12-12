@@ -10,7 +10,7 @@ description: "winbindd – Name Service Switch daemon for resolving names from N
 <p>winbindd &#8211; Name Service Switch daemon for resolving names from NT servers</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>winbindd [-D|&#8211;daemon] [-F|&#8211;foreground] [-S|&#8211;stdout] [-i|&#8211;interactive] [-d&nbsp;&lt;debug level&gt;] [-s&nbsp;&lt;smb config file&gt;] [-n|&#8211;no-caching] [&#8211;no-process-group]</dd></dl>
+<dd>winbindd [-D|&#8211;daemon] [-F|&#8211;foreground] [-S|&#8211;stdout] [-i|&#8211;interactive] [-d&nbsp;&lt;debug level&gt;] [-s&nbsp;&lt;smb config file&gt;] [-n|&#8211;no-caching] [--no-process-group]</dd></dl>
 <h2>Description</h2>
 <p>This program is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> winbindd is a daemon that provides a number of services to the Name Service Switch capability found in most modern C libraries, to arbitrary applications via PAM and ntlm_auth and to Samba itself. </p>
@@ -68,13 +68,13 @@ hosts: files dns wins</pre>
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd>Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd>Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <p> -?|&#8211;help</p>
 <dl>
 <dd>Print a summary of command line options.</dd></dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd>Display brief usage message.</dd></dl>
 <p> -i|&#8211;interactive</p>
@@ -83,7 +83,7 @@ hosts: files dns wins</pre>
 <p> -n|&#8211;no-caching</p>
 <dl>
 <dd>Disable some caching. This means winbindd will often have to wait for a response from the domain controller before it can respond to a client and this thus makes things slower. The results will however be more accurate, since results from the cache might not be up-to-date. This might also temporarily hang winbindd if the DC doesn&#8217;t respond. This does not disable the samlogon cache, which is required for group membership tracking in trusted environments.</dd></dl>
-<p> &#8211;no-process-group</p>
+<p> --no-process-group</p>
 <dl>
 <dd>Do not create a new process group for winbindd.</dd></dl>
 <h2>Name And Id Resolution</h2>
@@ -184,7 +184,7 @@ auth required /lib/security/pam_unix.so \
 <dd>Implementation of name service switch library.</dd></dl>
 <p> $LOCKDIR/winbindd_idmap.tdb</p>
 <dl>
-<dd>Storage for the Windows NT rid to UNIX user/group id mapping. The lock directory is specified when Samba is initially compiled using the <i>&#8211;with-lockdir</i> option. This directory is by default /usr/local/samba/var/locks.</dd></dl>
+<dd>Storage for the Windows NT rid to UNIX user/group id mapping. The lock directory is specified when Samba is initially compiled using the <i>--with-lockdir</i> option. This directory is by default /usr/local/samba/var/locks.</dd></dl>
 <p> $LOCKDIR/winbindd_cache.tdb</p>
 <dl>
 <dd>Storage for cached user and group information.</dd></dl>

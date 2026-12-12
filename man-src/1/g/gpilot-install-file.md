@@ -10,7 +10,7 @@ description: "gpilot-install-file – gnome-pilot file conduit scheduler"
 
 <p> gpilot-install-file &#8211; gnome-pilot file conduit scheduler </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gpilot-install-file</code> [<i>&#8211;now|&#8211;later</i>]<i> files</i>&#8230;</p>
+<p> <code>gpilot-install-file</code> [<i>--now|&#8211;later</i>]<i> files</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>gpilot-install-file</code> is a command line tool for scheduling files to be installed on a Palm PDA by the gnome-pilot file conduilt.</p>
 <h2>OPTIONS</h2>

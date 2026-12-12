@@ -16,56 +16,56 @@ megasync[-n][--no - progress]-- local&lt;path&gt; --remote&lt;remotepath&gt;
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> Sync remote and local directories. No files are ever overwritten or removed. </p>
-<p> Default direction is to upload files to the cloud. If you want to download files, you have to add &#8211;download option.</p>
+<p> Default direction is to upload files to the cloud. If you want to download files, you have to add --download option.</p>
 <h2>OPTIONS</h2>
-<p> -r &lt;remotepath&gt;, &#8211;remote &lt;remotepath&gt;</p>
+<p> -r &lt;remotepath&gt;, --remote &lt;remotepath&gt;</p>
 <dl>
 <dd> Remote directory path.</dd></dl>
-<p> -l &lt;path&gt;, &#8211;local &lt;path&gt;</p>
+<p> -l &lt;path&gt;, --local &lt;path&gt;</p>
 <dl>
 <dd> Local directory path.</dd></dl>
-<p> -d, &#8211;download</p>
+<p> -d, --download</p>
 <dl>
 <dd> Download files from the Mega.co.nz. The default is to upload.</dd></dl>
-<p> -n, &#8211;dryrun</p>
+<p> -n, --dryrun</p>
 <dl>
 <dd> Don&#8217;t perform any actual changes, just print what would be done.</dd></dl>
-<p> &#8211;no-progress</p>
+<p> --no-progress</p>
 <dl>
 <dd> Disable upload progress reporting.</dd></dl>
-<p> -u &lt;email&gt;, &#8211;username &lt;email&gt;</p>
+<p> -u &lt;email&gt;, --username &lt;email&gt;</p>
 <dl>
 <dd> Account username (email)</dd></dl>
-<p> -p &lt;password&gt;, &#8211;password &lt;password&gt;</p>
+<p> -p &lt;password&gt;, --password &lt;password&gt;</p>
 <dl>
 <dd> Account password</dd></dl>
-<p> &#8211;config &lt;path&gt;</p>
+<p> --config &lt;path&gt;</p>
 <dl>
 <dd> Load configuration from a file</dd></dl>
-<p> &#8211;ignore-config-file</p>
+<p> --ignore-config-file</p>
 <dl>
 <dd> Disable loading .megarc</dd></dl>
-<p> &#8211;no-ask-password</p>
+<p> --no-ask-password</p>
 <dl>
 <dd> Never ask interactively for a password</dd></dl>
-<p> &#8211;reload</p>
+<p> --reload</p>
 <dl>
 <dd> Reload filesystem cache</dd></dl>
-<p> &#8211;debug [&lt;options&gt;]</p>
+<p> --debug [&lt;options&gt;]</p>
 <dl>
-<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. &#8211;debug api,fs) </dd>
+<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. --debug api,fs) </dd>
 <p> Available options are: </p>
 <dl>
 <dd> &bull; </dd>
 <p> api: Dump Mega.co.nz API calls</dl>
 <dl>
 <dd> &bull; </dd>
-<p> fs: Dump Mega.co.nz filesystem (may require &#8211;reload to actually print something)</dl>
+<p> fs: Dump Mega.co.nz filesystem (may require --reload to actually print something)</dl>
 <dl>
 <dd> &bull; </dd>
 <p> cache: Dump cache contents</dl>
 </dl>
-<p> &#8211;version</p>
+<p> --version</p>
 <dl>
 <dd> Show version information</dd></dl>
 <h2>EXAMPLES</h2>

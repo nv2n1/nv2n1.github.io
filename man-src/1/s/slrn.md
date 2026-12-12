@@ -10,11 +10,11 @@ description: "slrn – An easy to use NNTP / spool based newsreader."
 
 <p> slrn &#8211; An easy to use NNTP / spool based newsreader. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>slrn</code> [-aCdknmw] [-C-] [-D<i>name</i>] [-f&nbsp;<i>newsrc-file</i>] [-i&nbsp;<i>config-file</i>] [-k0] [&#8211;create] [&#8211;debug&nbsp;<i>file</i>] [&#8211;help] [&#8211;inews] [&#8211;kill-log <i>file</i>] [&#8211;nntp [-h&nbsp;<i>server</i>] [-p&nbsp;<i>port</i>]] [&#8211;show-config] [&#8211;spool] [&#8211;version]</p>
+<p> <code>slrn</code> [-aCdknmw] [-C-] [-D<i>name</i>] [-f&nbsp;<i>newsrc-file</i>] [-i&nbsp;<i>config-file</i>] [-k0] [--create] [--debug&nbsp;<i>file</i>] [--help] [--inews] [--kill-log <i>file</i>] [--nntp [-h&nbsp;<i>server</i>] [-p&nbsp;<i>port</i>]] [--show-config] [--spool] [--version]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>slrn</i> is an easy to use but powerful NNTP / spool based newsreader. </p>
 <p> It is highly customizable, supports scoring, free key bindings and can be extended using the embedded S-Lang interpreter. </p>
-<p> To use slrn, you either need to set the <i>NNTPSERVER</i> environment variable to the server you want to read news from or specify a server on the command line. A <i>newsrc</i> file is needed, too. In case you do not yet have one, you can create it using &#8220;slrn -f ~/.jnewsrc &#8211;create&#8221;. </p>
+<p> To use slrn, you either need to set the <i>NNTPSERVER</i> environment variable to the server you want to read news from or specify a server on the command line. A <i>newsrc</i> file is needed, too. In case you do not yet have one, you can create it using &#8220;slrn -f ~/.jnewsrc --create&#8221;. </p>
 <p> Inside slrn, online help is available via the &#8216;?&#8217; key.</p>
 <h2>OPTIONS</h2>
 <p> The following options can be used when calling slrn from the command line. They override both environment variables and settings in private and global configuration files.</p>
@@ -26,13 +26,13 @@ description: "slrn – An easy to use NNTP / spool based newsreader."
 <dt>-C-</dt>
 <dd> Don&#8217;t use colors, even if the terminal supports it.</dd>
 <dt>-d</dt>
-<dd> Get group descriptions (taglines) from the news server. Please note that this may cause a download of several hundred kilobytes and thus can take a long time. The output is saved to a local file, so you only need to do this once. May not be specified in combination with <i>&#8211;create</i>.</dd>
+<dd> Get group descriptions (taglines) from the news server. Please note that this may cause a download of several hundred kilobytes and thus can take a long time. The output is saved to a local file, so you only need to do this once. May not be specified in combination with <i>--create</i>.</dd>
 <dt>-D<i>name</i></dt>
 <dd> Add name to the list of predefined preprocessing tokens, which can be used in your slrnrc file to have conditionally interpreted lines. See the slrn reference manual for details.</dd>
 <dt>-f <i>newsrc-file</i></dt>
 <dd> Use file as the newsrc file for this session. This is permanently set via the <i>server</i> configuration command.</dd>
 <dt>-h <i>host[:port]</i></dt>
-<dd> Connect to the NNTP server on <i>host</i>, overriding the <i>$NNTPSERVER</i> environment variable. If no <i>port</i> is given, the default NNTP port (119) will be used. This option is only accepted after <i>&#8211;nntp</i> or when NNTP is the default mode.</dd>
+<dd> Connect to the NNTP server on <i>host</i>, overriding the <i>$NNTPSERVER</i> environment variable. If no <i>port</i> is given, the default NNTP port (119) will be used. This option is only accepted after <i>--nntp</i> or when NNTP is the default mode.</dd>
 <dt>-i <i>config-file</i></dt>
 <dd> Read file as the initialization (slrnrc) file. The default is to use .slrnrc (or slrn.rc on VMS, OS/2 and Windows) in your home directory.</dd>
 <dt>-k</dt>
@@ -47,25 +47,25 @@ description: "slrn – An easy to use NNTP / spool based newsreader."
 <dd> Use port N to connect to the NNTP server.</dd>
 <dt>-w</dt>
 <dd> Wait for a key before switching to full screen mode, allowing the user to read startup messages.</dd>
-<dt>&#8211;create</dt>
+<dt>--create</dt>
 <dd> Read the active file (the list of all groups) from the news server to create an initial newsrc file.</dd>
-<dt>&#8211;debug <i>file</i></dt>
+<dt>--debug <i>file</i></dt>
 <dd> Write debugging output to <i>file</i>.</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Show help for command line switches.</dd>
-<dt>&#8211;inews</dt>
+<dt>--inews</dt>
 <dd> Use an external <i>inews program</i> to post articles.</dd>
-<dt>&#8211;kill-log <i>file</i></dt>
+<dt>--kill-log <i>file</i></dt>
 <dd> Keep a log of all articles that were killed by the scorefile in <i>file</i>.</dd>
-<dt>&#8211;nntp</dt>
-<dd> Use builtin NNTP support for reading and posting (an external program is used to post if slrn was compiled with &#8211;enable-force-inews).</dd>
-<dt>&#8211;pull</dt>
+<dt>--nntp</dt>
+<dd> Use builtin NNTP support for reading and posting (an external program is used to post if slrn was compiled with --enable-force-inews).</dd>
+<dt>--pull</dt>
 <dd> Spool outgoing articles locally for slrnpull to send.</dd>
-<dt>&#8211;show-config</dt>
+<dt>--show-config</dt>
 <dd> Print detailed information about slrn configuration.</dd>
-<dt>&#8211;spool</dt>
+<dt>--spool</dt>
 <dd> Read directly from spool.</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Print version and some compile time settings.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> <i>slrn</i> uses the following list of environment variables. Note: environment variables can be overridden by configuration files or command line switches.</p>

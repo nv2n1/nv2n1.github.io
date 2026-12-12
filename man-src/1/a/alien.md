@@ -80,7 +80,7 @@ alien[--to - deb][--to - rpm][--to - tgz][--to - slp][options] file[...]
 <dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Be verbose: Display each command <code>alien</code> runs in the process of converting a package.</dd>
 <dt><code>--veryverbose</code></dt>
-<dd> Be verbose as with &#8211;verbose, but also display the output of each command run. Some commands may generate a lot of output.</dd>
+<dd> Be verbose as with --verbose, but also display the output of each command run. Some commands may generate a lot of output.</dd>
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display a short usage summary.</dd>
 <dt><code>-V</code>, <code>--version</code></dt>
@@ -88,13 +88,13 @@ alien[--to - deb][--to - rpm][--to - tgz][--to - slp][options] file[...]
 <h2>EXAMPLES</h2>
 <p> Here are some examples of the use of <code>alien</code>:</p>
 <dl>
-<dt>alien &#8211;to-deb package.rpm</dt>
+<dt>alien --to-deb package.rpm</dt>
 <dd> Convert the package.rpm into a package.deb</dd>
-<dt>alien &#8211;to-rpm package.deb</dt>
+<dt>alien --to-rpm package.deb</dt>
 <dd> Convert the package.deb into a package.rpm</dd>
 <dt>alien -i package.rpm</dt>
-<dd> Convert the package.rpm into a package.deb (converting to a .deb package is default, so you need not specify &#8211;to-deb), and install the generated package.</dd>
-<dt>alien &#8211;to-deb &#8211;to-rpm &#8211;to-tgz &#8211;to-slp foo.deb bar.rpm baz.tgz</dt>
+<dd> Convert the package.rpm into a package.deb (converting to a .deb package is default, so you need not specify --to-deb), and install the generated package.</dd>
+<dt>alien --to-deb --to-rpm --to-tgz --to-slp foo.deb bar.rpm baz.tgz</dt>
 <dd> Creates 9 new packages. When it is done, foo bar and baz are available in all 4 package formats.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> <code>alien</code> recognizes the following environment variables:</p>

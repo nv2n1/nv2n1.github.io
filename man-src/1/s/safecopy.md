@@ -182,9 +182,9 @@ description: "safecopy – rescue data from a source that causes IO errors"
 <dd> <code>safecopy</code> source dest -f 10% -R 0 -Z 0 -o badblockfile<br/>
  <code>safecopy</code> source dest -f 1* -R 8 -Z 2 -I badblockfile</dd>
 <dd> <i>Alternate approach using the new preset features:</i></dd>
-<dd> <code>safecopy</code> source dest &#8211;stage1</dd>
-<dd> <code>safecopy</code> source dest &#8211;stage2</dd>
-<dd> <code>safecopy</code> source dest &#8211;stage3</dd>
+<dd> <code>safecopy</code> source dest --stage1</dd>
+<dd> <code>safecopy</code> source dest --stage2</dd>
+<dd> <code>safecopy</code> source dest --stage3</dd>
 <dt>&#8211; utilize some friends CD-ROM drives to complete the data from my damaged CD:</dt>
 <dd> <code>safecopy</code> /dev/mydrive imagefile &lt;someoptions&gt; -b &lt;myblocksize&gt; -o myblockfile<br/>
  <code>safecopy</code> /dev/otherdrive imagefile &lt;someoptions&gt; -b &lt;otherblocksize&gt; -I myblockfile -i &lt;myblocksize&gt; -o otherblockfile<br/>

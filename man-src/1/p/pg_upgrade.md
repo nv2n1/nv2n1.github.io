@@ -123,7 +123,7 @@ NET STOP pgsql-8.3  (PostgreSQL 8.3 and older used a different service name)
 </dl>
 <dl>
 <dd> 9. Run pg_upgrade: Always run the pg_upgrade binary of the new server, not the old one. pg_upgrade requires the specification of the old and new cluster&#8217;s data and executable (bin) directories. You can also specify user and port values, and whether you want the data linked instead of copied (the default). </dd>
-<p> If you use link mode, the upgrade will be much faster (no file copying), but you will not be able to access your old cluster once you start the new cluster after the upgrade. Link mode also requires that the old and new cluster data directories be in the same file system. See pg_upgrade &#8211;help for a full list of options. </p>
+<p> If you use link mode, the upgrade will be much faster (no file copying), but you will not be able to access your old cluster once you start the new cluster after the upgrade. Link mode also requires that the old and new cluster data directories be in the same file system. See pg_upgrade --help for a full list of options. </p>
 <p> For Windows users, you must be logged into an administrative account, and then start a shell as the postgres user and set the proper path: </p>
 <dl>
 <dd>

@@ -7,7 +7,7 @@ url: "/docs/linux/man/8-applygnupgdefaults/"
 description: "applygnupgdefaults – Run gpgconf –apply-defaults for all users."
 ---
 
-<p><code>applygnupgdefaults</code> &#8211; Run gpgconf &#8211;apply-defaults for all users.</p>
+<p><code>applygnupgdefaults</code> &#8211; Run gpgconf --apply-defaults for all users.</p>
 <h2>Synopsis</h2>
 <p><code>applygnupgdefaults</code> </p>
 <h2>Description</h2>

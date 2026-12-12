@@ -27,38 +27,38 @@ git apply[--stat][--numstat][--summary][--check][--index | --intent - to - add][
 <p> &lt;patch&gt;&#8230;</p>
 <dl>
 <dd> The files to read the patch from. <i>&#8211;</i> can be used to read from the standard input.</dd></dl>
-<p> &#8211;stat</p>
+<p> --stat</p>
 <dl>
 <dd> Instead of applying the patch, output diffstat for the input. Turns off &quot;apply&quot;.</dd></dl>
-<p> &#8211;numstat</p>
+<p> --numstat</p>
 <dl>
 <dd> Similar to <code>--stat</code>, but shows the number of added and deleted lines in decimal notation and the pathname without abbreviation, to make it more machine friendly. For binary files, outputs two <code>--</code> instead of saying <code>0 0</code>. Turns off &quot;apply&quot;.</dd></dl>
-<p> &#8211;summary</p>
+<p> --summary</p>
 <dl>
 <dd> Instead of applying the patch, output a condensed summary of information obtained from git diff extended headers, such as creations, renames and mode changes. Turns off &quot;apply&quot;.</dd></dl>
-<p> &#8211;check</p>
+<p> --check</p>
 <dl>
 <dd> Instead of applying the patch, see if the patch is applicable to the current working tree and/or the index file and detects errors. Turns off &quot;apply&quot;.</dd></dl>
-<p> &#8211;index</p>
+<p> --index</p>
 <dl>
 <dd> Apply the patch to both the index and the working tree (or merely check that it would apply cleanly to both if <code>--check</code> is in effect). Note that <code>--index</code> expects index entries and working tree copies for relevant paths to be identical (their contents and metadata such as file mode must match), and will raise an error if they are not, even if the patch would apply cleanly to both the index and the working tree in isolation.</dd></dl>
-<p> &#8211;cached</p>
+<p> --cached</p>
 <dl>
 <dd> Apply the patch to just the index, without touching the working tree. If <code>--check</code> is in effect, merely check that it would apply cleanly to the index entry.</dd></dl>
-<p> &#8211;intent-to-add</p>
+<p> --intent-to-add</p>
 <dl>
 <dd> When applying the patch only to the working tree, mark new files to be added to the index later (see <code>--intent-to-add</code> option in <code><a href="/docs/linux/man/1-git-add/">git-add</a></code>(1)). This option is ignored unless running in a Git repository and <code>--index</code> is not specified. Note that <code>--index</code> could be implied by other options such as <code>--cached</code> or <code>--3way</code>.</dd></dl>
 <p> -3, &#8211;3way</p>
 <dl>
 <dd> Attempt 3-way merge if the patch records the identity of blobs it is supposed to apply to and we have those blobs available locally, possibly leaving the conflict markers in the files in the working tree for the user to resolve. This option implies the <code>--index</code> option unless the <code>--cached</code> option is used, and is incompatible with the <code>--reject</code> option. When used with the <code>--cached</code> option, any conflicts are left at higher stages in the cache.</dd></dl>
-<p> &#8211;build-fake-ancestor=&lt;file&gt;</p>
+<p> --build-fake-ancestor=&lt;file&gt;</p>
 <dl>
 <dd> Newer <i>git diff</i> output has embedded <i>index information</i> for each blob to help identify the original version that the patch applies to. When this flag is given, and if the original versions of the blobs are available locally, builds a temporary index containing those blobs. </dd>
 <p> When a pure mode change is encountered (which has no index information), the information is read from the current index instead.</dl>
-<p> -R, &#8211;reverse</p>
+<p> -R, --reverse</p>
 <dl>
 <dd> Apply the patch in reverse.</dd></dl>
-<p> &#8211;reject</p>
+<p> --reject</p>
 <dl>
 <dd> For atomicity, <i>git apply</i> by default fails the whole patch and does not touch the working tree when some of the hunks do not apply. This option makes it apply the parts of the patch that are applicable, and leave the rejected hunks in corresponding *.rej files.</dd></dl>
 <p> -z</p>
@@ -71,30 +71,30 @@ git apply[--stat][--numstat][--summary][--check][--index | --intent - to - add][
 <p> -C&lt;n&gt;</p>
 <dl>
 <dd> Ensure at least &lt;n&gt; lines of surrounding context match before and after each change. When fewer lines of surrounding context exist they all must match. By default no context is ever ignored.</dd></dl>
-<p> &#8211;unidiff-zero</p>
+<p> --unidiff-zero</p>
 <dl>
 <dd> By default, <i>git apply</i> expects that the patch being applied is a unified diff with at least one line of context. This provides good safety measures, but breaks down when applying a diff generated with <code>--unified=0</code>. To bypass these checks use <code>--unidiff-zero</code>. </dd>
 <p> Note, for the reasons stated above usage of context-free patches is discouraged.</dl>
-<p> &#8211;apply</p>
+<p> --apply</p>
 <dl>
 <dd> If you use any of the options marked &quot;Turns off <i>apply</i>&quot; above, <i>git apply</i> reads and outputs the requested information without actually applying the patch. Give this flag after those flags to also apply the patch.</dd></dl>
-<p> &#8211;no-add</p>
+<p> --no-add</p>
 <dl>
 <dd> When applying a patch, ignore additions made by the patch. This can be used to extract the common part between two files by first running <i>diff</i> on them and applying the result with this option, which would apply the deletion part but not the addition part.</dd></dl>
-<p> &#8211;allow-binary-replacement, &#8211;binary</p>
+<p> --allow-binary-replacement, --binary</p>
 <dl>
 <dd> Historically we did not allow binary patch applied without an explicit permission from the user, and this flag was the way to do so. Currently we always allow binary patch application, so this is a no-op.</dd></dl>
-<p> &#8211;exclude=&lt;path-pattern&gt;</p>
+<p> --exclude=&lt;path-pattern&gt;</p>
 <dl>
 <dd> Don&#8217;t apply changes to files matching the given path pattern. This can be useful when importing patchsets, where you want to exclude certain files or directories.</dd></dl>
-<p> &#8211;include=&lt;path-pattern&gt;</p>
+<p> --include=&lt;path-pattern&gt;</p>
 <dl>
 <dd> Apply changes to files matching the given path pattern. This can be useful when importing patchsets, where you want to include certain files or directories. </dd>
 <p> When <code>--exclude</code> and <code>--include</code> patterns are used, they are examined in the order they appear on the command line, and the first match determines if a patch to each path is used. A patch to a path that does not match any include/exclude pattern is used by default if there is no include pattern on the command line, and ignored if there is any include pattern.</dl>
-<p> &#8211;ignore-space-change, &#8211;ignore-whitespace</p>
+<p> --ignore-space-change, --ignore-whitespace</p>
 <dl>
 <dd> When applying a patch, ignore changes in whitespace in context lines if necessary. Context lines will preserve their whitespace, and they will not undergo whitespace fixing regardless of the value of the <code>--whitespace</code> option. New lines will still be fixed, though.</dd></dl>
-<p> &#8211;whitespace=&lt;action&gt;</p>
+<p> --whitespace=&lt;action&gt;</p>
 <dl>
 <dd> When applying a patch, detect a new or modified line that has whitespace errors. What are considered whitespace errors is controlled by <code>core.whitespace</code> configuration. By default, trailing whitespaces (including lines that solely consist of whitespaces) and a space character that is immediately followed by a tab character inside the initial indent of the line are considered whitespace errors. </dd>
 <p> By default, the command outputs warning messages but applies the patch. When <code>git-apply</code> is used for statistics and not applying a patch, it defaults to <code>nowarn</code>. </p>
@@ -110,20 +110,20 @@ git apply[--stat][--numstat][--summary][--check][--index | --intent - to - add][
 <dl>
 <dd> &bull; <code>error-all</code> is similar to <code>error</code> but shows all errors.</dd></dl>
 </dl>
-<p> &#8211;inaccurate-eof</p>
+<p> --inaccurate-eof</p>
 <dl>
 <dd> Under certain circumstances, some versions of <i>diff</i> do not correctly detect a missing new-line at the end of the file. As a result, patches created by such <i>diff</i> programs do not record incomplete lines correctly. This option adds support for applying such patches by working around this bug.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Report progress to stderr. By default, only a message about the current patch being applied will be printed. This option will cause additional information to be reported.</dd></dl>
-<p> &#8211;recount</p>
+<p> --recount</p>
 <dl>
 <dd> Do not trust the line counts in the hunk headers, but infer them by inspecting the patch (e.g. after editing the patch without adjusting the hunk headers appropriately).</dd></dl>
-<p> &#8211;directory=&lt;root&gt;</p>
+<p> --directory=&lt;root&gt;</p>
 <dl>
 <dd> Prepend &lt;root&gt; to all filenames. If a &quot;-p&quot; argument was also passed, it is applied before prepending the new root. </dd>
 <p> For example, a patch that talks about updating <code>a/git-gui.sh</code> to <code>b/git-gui.sh</code> can be applied to the file in the working tree <code>modules/git-gui/git-gui.sh</code> by running <code>git apply --directory=modules/git-gui</code>.</dl>
-<p> &#8211;unsafe-paths</p>
+<p> --unsafe-paths</p>
 <dl>
 <dd> By default, a patch that affects outside the working area (either a Git controlled working tree, or the current working directory when &quot;git apply&quot; is used as a replacement of GNU patch) is rejected as a mistake (or a mischief). </dd>
 <p> When <code>git apply</code> is used as a &quot;better GNU patch&quot;, the user can pass the <code>--unsafe-paths</code> option to override this safety check. This option has no effect when <code>--index</code> or <code>--cached</code> is in use.</dl>

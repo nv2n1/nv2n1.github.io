@@ -10,7 +10,7 @@ description: "lxc-top – monitor container statistics"
 
 <p> lxc-top &#8211; monitor container statistics</p>
 <h2>SYNOPSIS</h2>
-<p> <code>lxc-top</code> [&#8211;help] [&#8211;max <i>count</i>] [&#8211;delay <i>delay</i>] [&#8211;sort <i>sortby</i>] [&#8211;reverse]</p>
+<p> <code>lxc-top</code> [--help] [--max <i>count</i>] [--delay <i>delay</i>] [--sort <i>sortby</i>] [--reverse]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>lxc-top</code> displays container statistics. The output is updated every <i>delay</i> seconds, and is ordered according to the <i>sortby</i> value given. Specifying <i>count</i> will limit the number of containers displayed, otherwise <code>lxc-top</code> will display as many containers as can fit in your terminal.</p>
 <h2>OPTIONS</h2>
@@ -25,7 +25,7 @@ description: "lxc-top – monitor container statistics"
 <dd> Reverse the default sort order. By default, names sort in ascending alphabetical order and values sort in descending amounts (ie. largest value first).</dd></dl>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>lxc-top &#8211;delay 1 &#8211;sort m</dt>
+<dt>lxc-top --delay 1 --sort m</dt>
 <dd> Display containers, updating every second, sorted by memory use.</dd></dl>
 <h2>NOTES</h2>
 <p> For performance reasons the kernel does not account kernel memory use unless a kernel memory limit is set. If a limit is not set, <code> lxc-top</code> will display kernel memory use as 0. If no containers are being accounted, the KMem column will not be displayed. A limit can be set by specifying </p>

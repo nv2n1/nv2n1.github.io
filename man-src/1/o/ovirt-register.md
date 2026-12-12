@@ -10,7 +10,7 @@ description: "ovirt-register – oVirt registration tool for hosts"
 
 <p> ovirt-register &#8211; oVirt registration tool for hosts</p>
 <h2>SYNOPSIS</h2>
-<p> ovirt-register &#8211;engine-fqdn ENGINE_FQDN [options]</p>
+<p> ovirt-register --engine-fqdn ENGINE_FQDN [options]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>ovirt-register</code> is a command line tool to register hosts to Engine.</p>
 <h2>OPTIONS</h2>
@@ -18,7 +18,7 @@ description: "ovirt-register – oVirt registration tool for hosts"
 <dt><code>-h, --help</code></dt>
 <dd> Displays a list of options.</dd>
 <dt><code>--engine-fqdn &lt;engine fqdn&gt;</code></dt>
-<dd> Specifies the Engine FQND for host registration (See also &#8211;check-fqdn)</dd>
+<dd> Specifies the Engine FQND for host registration (See also --check-fqdn)</dd>
 <dt><code>--node-fqdn &lt;node fqdn&gt;</code></dt>
 <dd> Node FQDN or IP address. If not provided, will be used system host name.</dd>
 <dt><code>--node-name &lt;node name&gt;</code></dt>

@@ -36,7 +36,7 @@ description: "voms-proxy-init – create a proxy with VOMS extensions"
 <p> <code>-certdir</code> <i>certdir</i> Non standard location where the trusted CAs certificates are kept. </p>
 <p> <code>-out</code> <i>proxyfile</i> Location of new proxy cert </p>
 <p> <code>-voms</code> <i>voms[:command]</i> Specifies the VOMS server to contact using the nickname voms. It also allows to send a specific command to the server. The default command is :all, and it gets all group membership information. Other commands are :/Role=rolename which grants the rolename VO-wide role if the server allows it, and :/group/Role=rolename which grants the role rolename only in the group /group, again only if the server allows it. </p>
-<p> Example : voms-proxy-init &#8211;voms myVO:/myVO/Role=VO-Admin </p>
+<p> Example : voms-proxy-init --voms myVO:/myVO/Role=VO-Admin </p>
 <p> <code>-order</code> <i>fqan</i> Specified fqans, if present, are put on top of the list of attributes returned by the server in the order in which they are passed (using more -order call). The order of the others is not specified. If some of the fqans are not returned no warning is given. Capability selection is not supported. </p>
 <p> <code>-include</code> <i>file</i> Includes file in the certificate (in a non critical extension) </p>
 <p> <code>-conf</code> <i>file</i> Read options from file. </p>

@@ -43,7 +43,7 @@ git format - patch[-k][(-o | --output - directory) &lt; dir &gt; | --stdout]
 <dl>
 <dd> &bull; The second and subsequent paragraphs of the commit log message.</dd></dl>
 <dl>
-<dd> &bull; The &quot;patch&quot;, which is the &quot;diff -p &#8211;stat&quot; output (see <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1)) between the commit and its parent.</dd></dl>
+<dd> &bull; The &quot;patch&quot;, which is the &quot;diff -p --stat&quot; output (see <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1)) between the commit and its parent.</dd></dl>
 <p> The log message and the patch is separated by a line with a three-dash line. </p>
 <p> There are two ways to specify which commits to operate on. </p>
 <dl>
@@ -57,39 +57,39 @@ git format - patch[-k][(-o | --output - directory) &lt; dir &gt; | --stdout]
 <p> When multiple patches are output, the subject prefix will instead be &quot;[PATCH n/m] &quot;. To force 1/1 to be added for a single patch, use <code>-n</code>. To omit patch numbers from the subject, use <code>-N</code>. </p>
 <p> If given <code>--thread</code>, <code>git-format-patch</code> will generate <code>In-Reply-To</code> and <code>References</code> headers to make the second and subsequent patch mails appear as replies to the first mail; this also generates a <code>Message-Id</code> header to reference.</p>
 <h2>OPTIONS</h2>
-<p> -p, &#8211;no-stat</p>
+<p> -p, --no-stat</p>
 <dl>
 <dd> Generate plain patches without any diffstats.</dd></dl>
-<p> -U&lt;n&gt;, &#8211;unified=&lt;n&gt;</p>
+<p> -U&lt;n&gt;, --unified=&lt;n&gt;</p>
 <dl>
 <dd> Generate diffs with &lt;n&gt; lines of context instead of the usual three.</dd></dl>
-<p> &#8211;output=&lt;file&gt;</p>
+<p> --output=&lt;file&gt;</p>
 <dl>
 <dd> Output to a specific file instead of stdout.</dd></dl>
-<p> &#8211;output-indicator-new=&lt;char&gt;, &#8211;output-indicator-old=&lt;char&gt;, &#8211;output-indicator-context=&lt;char&gt;</p>
+<p> --output-indicator-new=&lt;char&gt;, --output-indicator-old=&lt;char&gt;, --output-indicator-context=&lt;char&gt;</p>
 <dl>
 <dd> Specify the character used to indicate new, old or context lines in the generated patch. Normally they are <i>+</i>, <i>&#8211;</i> and &#8216; &#8216; respectively.</dd></dl>
-<p> &#8211;indent-heuristic</p>
+<p> --indent-heuristic</p>
 <dl>
 <dd> Enable the heuristic that shifts diff hunk boundaries to make patches easier to read. This is the default.</dd></dl>
-<p> &#8211;no-indent-heuristic</p>
+<p> --no-indent-heuristic</p>
 <dl>
 <dd> Disable the indent heuristic.</dd></dl>
-<p> &#8211;minimal</p>
+<p> --minimal</p>
 <dl>
 <dd> Spend extra time to make sure the smallest possible diff is produced.</dd></dl>
-<p> &#8211;patience</p>
+<p> --patience</p>
 <dl>
 <dd> Generate a diff using the &quot;patience diff&quot; algorithm.</dd></dl>
-<p> &#8211;histogram</p>
+<p> --histogram</p>
 <dl>
 <dd> Generate a diff using the &quot;histogram diff&quot; algorithm.</dd></dl>
-<p> &#8211;anchored=&lt;text&gt;</p>
+<p> --anchored=&lt;text&gt;</p>
 <dl>
 <dd> Generate a diff using the &quot;anchored diff&quot; algorithm. </dd>
 <p> This option may be specified more than once. </p>
 <p> If a line exists in both the source and destination, exists only once, and starts with this text, this algorithm attempts to prevent it from appearing as a deletion or addition in the output. It uses the &quot;patience diff&quot; algorithm internally.</dl>
-<p> &#8211;diff-algorithm={patience|minimal|histogram|myers}</p>
+<p> --diff-algorithm={patience|minimal|histogram|myers}</p>
 <dl>
 <dd> Choose a diff algorithm. The variants are as follows: </dd>
 <p> <code>default</code>, <code>myers</code></p>
@@ -105,20 +105,20 @@ git format - patch[-k][(-o | --output - directory) &lt; dir &gt; | --stdout]
 <dl>
 <dd> This algorithm extends the patience algorithm to &quot;support low-occurrence common elements&quot;.</dd></dl>
 <p> For instance, if you configured the <code>diff.algorithm</code> variable to a non-default value and want to use the default one, then you have to use <code>--diff-algorithm=default</code> option.</dl>
-<p> &#8211;stat[=&lt;width&gt;[,&lt;name-width&gt;[,&lt;count&gt;]]]</p>
+<p> --stat[=&lt;width&gt;[,&lt;name-width&gt;[,&lt;count&gt;]]]</p>
 <dl>
 <dd> Generate a diffstat. By default, as much space as necessary will be used for the filename part, and the rest for the graph part. Maximum width defaults to terminal width, or 80 columns if not connected to a terminal, and can be overridden by <code>&lt;width&gt;</code>. The width of the filename part can be limited by giving another width <code>&lt;name-width&gt;</code> after a comma. The width of the graph part can be limited by using <code>--stat-graph-width=&lt;width&gt;</code> (affects all commands generating a stat graph) or by setting <code>diff.statGraphWidth=&lt;width&gt;</code> (does not affect <code>git format-patch</code>). By giving a third parameter <code>&lt;count&gt;</code>, you can limit the output to the first <code>&lt;count&gt;</code> lines, followed by <code>&#8230;</code> if there are more. </dd>
 <p> These parameters can also be set individually with <code>--stat-width=&lt;width&gt;</code>, <code>--stat-name-width=&lt;name-width&gt;</code> and <code>--stat-count=&lt;count&gt;</code>.</dl>
-<p> &#8211;compact-summary</p>
+<p> --compact-summary</p>
 <dl>
 <dd> Output a condensed summary of extended header information such as file creations or deletions (&quot;new&quot; or &quot;gone&quot;, optionally &quot;+l&quot; if it&#8217;s a symlink) and mode changes (&quot;+x&quot; or &quot;-x&quot; for adding or removing executable bit respectively) in diffstat. The information is put between the filename part and the graph part. Implies <code>--stat</code>.</dd></dl>
-<p> &#8211;numstat</p>
+<p> --numstat</p>
 <dl>
 <dd> Similar to <code>--stat</code>, but shows number of added and deleted lines in decimal notation and pathname without abbreviation, to make it more machine friendly. For binary files, outputs two <code>--</code> instead of saying <code>0 0</code>.</dd></dl>
-<p> &#8211;shortstat</p>
+<p> --shortstat</p>
 <dl>
 <dd> Output only the last line of the <code>--stat</code> format containing total number of modified files, as well as number of added and deleted lines.</dd></dl>
-<p> -X[&lt;param1,param2,&#8230;&gt;], &#8211;dirstat[=&lt;param1,param2,&#8230;&gt;]</p>
+<p> -X[&lt;param1,param2,&#8230;&gt;], --dirstat[=&lt;param1,param2,&#8230;&gt;]</p>
 <dl>
 <dd> Output the distribution of relative amount of changes for each sub-directory. The behavior of <code>--dirstat</code> can be customized by passing it a comma separated list of parameters. The defaults are controlled by the <code>diff.dirstat</code> configuration variable (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). The following parameters are available: </dd>
 <p> <code>changes</code></p>
@@ -137,45 +137,45 @@ git format - patch[-k][(-o | --output - directory) &lt; dir &gt; | --stdout]
 <dl>
 <dd> An integer parameter specifies a cut-off percent (3% by default). Directories contributing less than this percentage of the changes are not shown in the output.</dd></dl>
 <p> Example: The following will count changed files, while ignoring directories with less than 10% of the total amount of changed files, and accumulating child directory counts in the parent directories: <code>--dirstat=files,10,cumulative</code>.</dl>
-<p> &#8211;cumulative</p>
+<p> --cumulative</p>
 <dl>
-<dd> Synonym for &#8211;dirstat=cumulative</dd></dl>
-<p> &#8211;dirstat-by-file[=&lt;param1,param2&gt;&#8230;]</p>
+<dd> Synonym for --dirstat=cumulative</dd></dl>
+<p> --dirstat-by-file[=&lt;param1,param2&gt;&#8230;]</p>
 <dl>
-<dd> Synonym for &#8211;dirstat=files,param1,param2&#8230;</dd></dl>
-<p> &#8211;summary</p>
+<dd> Synonym for --dirstat=files,param1,param2&#8230;</dd></dl>
+<p> --summary</p>
 <dl>
 <dd> Output a condensed summary of extended header information such as creations, renames and mode changes.</dd></dl>
-<p> &#8211;no-renames</p>
+<p> --no-renames</p>
 <dl>
 <dd> Turn off rename detection, even when the configuration file gives the default to do so.</dd></dl>
 <p> &#8211;[no-]rename-empty</p>
 <dl>
 <dd> Whether to use empty blobs as rename source.</dd></dl>
-<p> &#8211;full-index</p>
+<p> --full-index</p>
 <dl>
 <dd> Instead of the first handful of characters, show the full pre- and post-image blob object names on the &quot;index&quot; line when generating patch format output.</dd></dl>
-<p> &#8211;binary</p>
+<p> --binary</p>
 <dl>
 <dd> In addition to <code>--full-index</code>, output a binary diff that can be applied with <code>git-apply</code>.</dd></dl>
-<p> &#8211;abbrev[=&lt;n&gt;]</p>
+<p> --abbrev[=&lt;n&gt;]</p>
 <dl>
 <dd> Instead of showing the full 40-byte hexadecimal object name in diff-raw format output and diff-tree header lines, show the shortest prefix that is at least <i>&lt;n&gt;</i> hexdigits long that uniquely refers the object. In diff-patch output format, <code>--full-index</code> takes higher precedence, i.e. if <code>--full-index</code> is specified, full blob names will be shown regardless of <code>--abbrev</code>. Non default number of digits can be specified with <code>--abbrev=&lt;n&gt;</code>.</dd></dl>
-<p> -B[&lt;n&gt;][/&lt;m&gt;], &#8211;break-rewrites[=[&lt;n&gt;][/&lt;m&gt;]]</p>
+<p> -B[&lt;n&gt;][/&lt;m&gt;], --break-rewrites[=[&lt;n&gt;][/&lt;m&gt;]]</p>
 <dl>
 <dd> Break complete rewrite changes into pairs of delete and create. This serves two purposes: </dd>
 <p> It affects the way a change that amounts to a total rewrite of a file not as a series of deletion and insertion mixed together with a very few lines that happen to match textually as the context, but as a single deletion of everything old followed by a single insertion of everything new, and the number <code>m</code> controls this aspect of the -B option (defaults to 60%). <code>-B/70%</code> specifies that less than 30% of the original should remain in the result for Git to consider it a total rewrite (i.e. otherwise the resulting patch will be a series of deletion and insertion mixed together with context lines). </p>
 <p> When used with -M, a totally-rewritten file is also considered as the source of a rename (usually -M only considers a file that disappeared as the source of a rename), and the number <code>n</code> controls this aspect of the -B option (defaults to 50%). <code>-B20%</code> specifies that a change with addition and deletion compared to 20% or more of the file&#8217;s size are eligible for being picked up as a possible source of a rename to another file.</dl>
-<p> -M[&lt;n&gt;], &#8211;find-renames[=&lt;n&gt;]</p>
+<p> -M[&lt;n&gt;], --find-renames[=&lt;n&gt;]</p>
 <dl>
 <dd> Detect renames. If <code>n</code> is specified, it is a threshold on the similarity index (i.e. amount of addition/deletions compared to the file&#8217;s size). For example, <code>-M90%</code> means Git should consider a delete/add pair to be a rename if more than 90% of the file hasn&#8217;t changed. Without a <code>%</code> sign, the number is to be read as a fraction, with a decimal point before it. I.e., <code>-M5</code> becomes 0.5, and is thus the same as <code>-M50%</code>. Similarly, <code>-M05</code> is the same as <code>-M5%</code>. To limit detection to exact renames, use <code>-M100%</code>. The default similarity index is 50%.</dd></dl>
-<p> -C[&lt;n&gt;], &#8211;find-copies[=&lt;n&gt;]</p>
+<p> -C[&lt;n&gt;], --find-copies[=&lt;n&gt;]</p>
 <dl>
 <dd> Detect copies as well as renames. See also <code>--find-copies-harder</code>. If <code>n</code> is specified, it has the same meaning as for <code>-M&lt;n&gt;</code>.</dd></dl>
-<p> &#8211;find-copies-harder</p>
+<p> --find-copies-harder</p>
 <dl>
 <dd> For performance reasons, by default, <code>-C</code> option finds copies only if the original file of the copy was modified in the same changeset. This flag makes the command inspect unmodified files as candidates for the source of copy. This is a very expensive operation for large projects, so use it with caution. Giving more than one <code>-C</code> option has the same effect.</dd></dl>
-<p> -D, &#8211;irreversible-delete</p>
+<p> -D, --irreversible-delete</p>
 <dl>
 <dd> Omit the preimage for deletes, i.e. print only the header but not the diff between the preimage and <code>/dev/null</code>. The resulting patch is not meant to be applied with <code>patch</code> or <code>git apply</code>; this is solely for people who want to just concentrate on reviewing the text after the change. In addition, the output obviously lacks enough information to apply such a patch in reverse, even manually, hence the name of the option. </dd>
 <p> When used together with <code>-B</code>, omit also the preimage in the deletion part of a delete/create pair.</dl>
@@ -194,164 +194,164 @@ git format - patch[-k][(-o | --output - directory) &lt; dir &gt; | --stdout]
 <dl>
 <dd> &bull; Each other line contains a single pattern.</dd></dl>
 <p> Patterns have the same syntax and semantics as patterns used for <a href="/docs/linux/man/3-fnmatch/">fnmatch</a>(3) without the FNM_PATHNAME flag, except a pathname also matches a pattern if removing any number of the final pathname components matches the pattern. For example, the pattern &quot;<code>foo*bar</code>&quot; matches &quot;<code>fooasdfbar</code>&quot; and &quot;<code>foo/bar/baz/asdf</code>&quot; but not &quot;<code>foobarx</code>&quot;.</dl>
-<p> &#8211;skip-to=&lt;file&gt;, &#8211;rotate-to=&lt;file&gt;</p>
+<p> --skip-to=&lt;file&gt;, --rotate-to=&lt;file&gt;</p>
 <dl>
 <dd> Discard the files before the named &lt;file&gt; from the output (i.e. <i>skip to</i>), or move them to the end of the output (i.e. <i>rotate to</i>). These were invented primarily for use of the <code>git difftool</code> command, and may not be very useful otherwise.</dd></dl>
-<p> &#8211;relative[=&lt;path&gt;], &#8211;no-relative</p>
+<p> --relative[=&lt;path&gt;], --no-relative</p>
 <dl>
 <dd> When run from a subdirectory of the project, it can be told to exclude changes outside the directory and show pathnames relative to it with this option. When you are not in a subdirectory (e.g. in a bare repository), you can name which subdirectory to make the output relative to by giving a &lt;path&gt; as an argument. <code>--no-relative</code> can be used to countermand both <code>diff.relative</code> config option and previous <code>--relative</code>.</dd></dl>
-<p> -a, &#8211;text</p>
+<p> -a, --text</p>
 <dl>
 <dd> Treat all files as text.</dd></dl>
-<p> &#8211;ignore-cr-at-eol</p>
+<p> --ignore-cr-at-eol</p>
 <dl>
 <dd> Ignore carriage-return at the end of line when doing a comparison.</dd></dl>
-<p> &#8211;ignore-space-at-eol</p>
+<p> --ignore-space-at-eol</p>
 <dl>
 <dd> Ignore changes in whitespace at EOL.</dd></dl>
-<p> -b, &#8211;ignore-space-change</p>
+<p> -b, --ignore-space-change</p>
 <dl>
 <dd> Ignore changes in amount of whitespace. This ignores whitespace at line end, and considers all other sequences of one or more whitespace characters to be equivalent.</dd></dl>
-<p> -w, &#8211;ignore-all-space</p>
+<p> -w, --ignore-all-space</p>
 <dl>
 <dd> Ignore whitespace when comparing lines. This ignores differences even if one line has whitespace where the other line has none.</dd></dl>
-<p> &#8211;ignore-blank-lines</p>
+<p> --ignore-blank-lines</p>
 <dl>
 <dd> Ignore changes whose lines are all blank.</dd></dl>
-<p> -I&lt;regex&gt;, &#8211;ignore-matching-lines=&lt;regex&gt;</p>
+<p> -I&lt;regex&gt;, --ignore-matching-lines=&lt;regex&gt;</p>
 <dl>
 <dd> Ignore changes whose all lines match &lt;regex&gt;. This option may be specified more than once.</dd></dl>
-<p> &#8211;inter-hunk-context=&lt;lines&gt;</p>
+<p> --inter-hunk-context=&lt;lines&gt;</p>
 <dl>
 <dd> Show the context between diff hunks, up to the specified number of lines, thereby fusing hunks that are close to each other. Defaults to <code>diff.interHunkContext</code> or 0 if the config option is unset.</dd></dl>
-<p> -W, &#8211;function-context</p>
+<p> -W, --function-context</p>
 <dl>
 <dd> Show whole function as context lines for each change. The function names are determined in the same way as <code>git diff</code> works out patch hunk headers (see <i>Defining a custom hunk-header</i> in <code><a href="/docs/linux/man/5-gitattributes/">gitattributes</a></code>(5)).</dd></dl>
-<p> &#8211;ext-diff</p>
+<p> --ext-diff</p>
 <dl>
 <dd> Allow an external diff helper to be executed. If you set an external diff driver with <code><a href="/docs/linux/man/5-gitattributes/">gitattributes</a></code>(5), you need to use this option with <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1) and friends.</dd></dl>
-<p> &#8211;no-ext-diff</p>
+<p> --no-ext-diff</p>
 <dl>
 <dd> Disallow external diff drivers.</dd></dl>
-<p> &#8211;textconv, &#8211;no-textconv</p>
+<p> --textconv, --no-textconv</p>
 <dl>
 <dd> Allow (or disallow) external text conversion filters to be run when comparing binary files. See <code><a href="/docs/linux/man/5-gitattributes/">gitattributes</a></code>(5) for details. Because textconv filters are typically a one-way conversion, the resulting diff is suitable for human consumption, but cannot be applied. For this reason, textconv filters are enabled by default only for <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1) and <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1), but not for <code><a href="/docs/linux/man/1-git-format-patch/">git-format-patch</a></code>(1) or diff plumbing commands.</dd></dl>
-<p> &#8211;ignore-submodules[=&lt;when&gt;]</p>
+<p> --ignore-submodules[=&lt;when&gt;]</p>
 <dl>
 <dd> Ignore changes to submodules in the diff generation. &lt;when&gt; can be either &quot;none&quot;, &quot;untracked&quot;, &quot;dirty&quot; or &quot;all&quot;, which is the default. Using &quot;none&quot; will consider the submodule modified when it either contains untracked or modified files or its HEAD differs from the commit recorded in the superproject and can be used to override any settings of the <i>ignore</i> option in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1) or <code><a href="/docs/linux/man/5-gitmodules/">gitmodules</a></code>(5). When &quot;untracked&quot; is used submodules are not considered dirty when they only contain untracked content (but they are still scanned for modified content). Using &quot;dirty&quot; ignores all changes to the work tree of submodules, only changes to the commits stored in the superproject are shown (this was the behavior until 1.7.0). Using &quot;all&quot; hides all changes to submodules.</dd></dl>
-<p> &#8211;src-prefix=&lt;prefix&gt;</p>
+<p> --src-prefix=&lt;prefix&gt;</p>
 <dl>
 <dd> Show the given source prefix instead of &quot;a/&quot;.</dd></dl>
-<p> &#8211;dst-prefix=&lt;prefix&gt;</p>
+<p> --dst-prefix=&lt;prefix&gt;</p>
 <dl>
 <dd> Show the given destination prefix instead of &quot;b/&quot;.</dd></dl>
-<p> &#8211;no-prefix</p>
+<p> --no-prefix</p>
 <dl>
 <dd> Do not show any source or destination prefix.</dd></dl>
-<p> &#8211;line-prefix=&lt;prefix&gt;</p>
+<p> --line-prefix=&lt;prefix&gt;</p>
 <dl>
 <dd> Prepend an additional prefix to every line of output.</dd></dl>
-<p> &#8211;ita-invisible-in-index</p>
+<p> --ita-invisible-in-index</p>
 <dl>
-<dd> By default entries added by &quot;git add -N&quot; appear as an existing empty file in &quot;git diff&quot; and a new file in &quot;git diff &#8211;cached&quot;. This option makes the entry appear as a new file in &quot;git diff&quot; and non-existent in &quot;git diff &#8211;cached&quot;. This option could be reverted with <code>--ita-visible-in-index</code>. Both options are experimental and could be removed in future.</dd></dl>
+<dd> By default entries added by &quot;git add -N&quot; appear as an existing empty file in &quot;git diff&quot; and a new file in &quot;git diff --cached&quot;. This option makes the entry appear as a new file in &quot;git diff&quot; and non-existent in &quot;git diff --cached&quot;. This option could be reverted with <code>--ita-visible-in-index</code>. Both options are experimental and could be removed in future.</dd></dl>
 <p> For more detailed explanation on these common options, see also <code><a href="/docs/linux/man/7-gitdiffcore/">gitdiffcore</a></code>(7). </p>
 <p> -&lt;n&gt;</p>
 <dl>
 <dd> Prepare patches from the topmost &lt;n&gt; commits.</dd></dl>
-<p> -o &lt;dir&gt;, &#8211;output-directory &lt;dir&gt;</p>
+<p> -o &lt;dir&gt;, --output-directory &lt;dir&gt;</p>
 <dl>
 <dd> Use &lt;dir&gt; to store the resulting files, instead of the current working directory.</dd></dl>
-<p> -n, &#8211;numbered</p>
+<p> -n, --numbered</p>
 <dl>
 <dd> Name output in <i>[PATCH n/m]</i> format, even with a single patch.</dd></dl>
-<p> -N, &#8211;no-numbered</p>
+<p> -N, --no-numbered</p>
 <dl>
 <dd> Name output in <i>[PATCH]</i> format.</dd></dl>
-<p> &#8211;start-number &lt;n&gt;</p>
+<p> --start-number &lt;n&gt;</p>
 <dl>
 <dd> Start numbering the patches at &lt;n&gt; instead of 1.</dd></dl>
-<p> &#8211;numbered-files</p>
+<p> --numbered-files</p>
 <dl>
 <dd> Output file names will be a simple number sequence without the default first line of the commit appended.</dd></dl>
-<p> -k, &#8211;keep-subject</p>
+<p> -k, --keep-subject</p>
 <dl>
 <dd> Do not strip/add <i>[PATCH]</i> from the first line of the commit log message.</dd></dl>
-<p> -s, &#8211;signoff</p>
+<p> -s, --signoff</p>
 <dl>
 <dd> Add a <code>Signed-off-by</code> trailer to the commit message, using the committer identity of yourself. See the signoff option in <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1) for more information.</dd></dl>
-<p> &#8211;stdout</p>
+<p> --stdout</p>
 <dl>
 <dd> Print all commits to the standard output in mbox format, instead of creating a file for each one.</dd></dl>
-<p> &#8211;attach[=&lt;boundary&gt;]</p>
+<p> --attach[=&lt;boundary&gt;]</p>
 <dl>
 <dd> Create multipart/mixed attachment, the first part of which is the commit message and the patch itself in the second part, with <code>Content-Disposition: attachment</code>.</dd></dl>
-<p> &#8211;no-attach</p>
+<p> --no-attach</p>
 <dl>
 <dd> Disable the creation of an attachment, overriding the configuration setting.</dd></dl>
-<p> &#8211;inline[=&lt;boundary&gt;]</p>
+<p> --inline[=&lt;boundary&gt;]</p>
 <dl>
 <dd> Create multipart/mixed attachment, the first part of which is the commit message and the patch itself in the second part, with <code>Content-Disposition: inline</code>.</dd></dl>
-<p> &#8211;thread[=&lt;style&gt;], &#8211;no-thread</p>
+<p> --thread[=&lt;style&gt;], --no-thread</p>
 <dl>
 <dd> Controls addition of <code>In-Reply-To</code> and <code>References</code> headers to make the second and subsequent mails appear as replies to the first. Also controls generation of the <code>Message-Id</code> header to reference. </dd>
 <p> The optional &lt;style&gt; argument can be either <code>shallow</code> or <code>deep</code>. <i>shallow</i> threading makes every mail a reply to the head of the series, where the head is chosen from the cover letter, the <code>--in-reply-to</code>, and the first patch mail, in this order. <i>deep</i> threading makes every mail a reply to the previous one. </p>
 <p> The default is <code>--no-thread</code>, unless the <code>format.thread</code> configuration is set. If <code>--thread</code> is specified without a style, it defaults to the style specified by <code>format.thread</code> if any, or else <code>shallow</code>. </p>
 <p> Beware that the default for <i>git send-email</i> is to thread emails itself. If you want <code>git format-patch</code> to take care of threading, you will want to ensure that threading is disabled for <code>git send-email</code>.</dl>
-<p> &#8211;in-reply-to=&lt;message id&gt;</p>
+<p> --in-reply-to=&lt;message id&gt;</p>
 <dl>
 <dd> Make the first mail (or all the mails with <code>--no-thread</code>) appear as a reply to the given &lt;message id&gt;, which avoids breaking threads to provide a new patch series.</dd></dl>
-<p> &#8211;ignore-if-in-upstream</p>
+<p> --ignore-if-in-upstream</p>
 <dl>
 <dd> Do not include a patch that matches a commit in &lt;until&gt;..&lt;since&gt;. This will examine all patches reachable from &lt;since&gt; but not from &lt;until&gt; and compare them with the patches being generated, and any patch that matches is ignored.</dd></dl>
-<p> &#8211;cover-from-description=&lt;mode&gt;</p>
+<p> --cover-from-description=&lt;mode&gt;</p>
 <dl>
 <dd> Controls which parts of the cover letter will be automatically populated using the branch&#8217;s description. </dd>
 <p> If <code>&lt;mode&gt;</code> is <code>message</code> or <code>default</code>, the cover letter subject will be populated with placeholder text. The body of the cover letter will be populated with the branch&#8217;s description. This is the default mode when no configuration nor command line option is specified. </p>
 <p> If <code>&lt;mode&gt;</code> is <code>subject</code>, the first paragraph of the branch description will populate the cover letter subject. The remainder of the description will populate the body of the cover letter. </p>
 <p> If <code>&lt;mode&gt;</code> is <code>auto</code>, if the first paragraph of the branch description is greater than 100 bytes, then the mode will be <code>message</code>, otherwise <code>subject</code> will be used. </p>
 <p> If <code>&lt;mode&gt;</code> is <code>none</code>, both the cover letter subject and body will be populated with placeholder text.</dl>
-<p> &#8211;subject-prefix=&lt;subject prefix&gt;</p>
+<p> --subject-prefix=&lt;subject prefix&gt;</p>
 <dl>
 <dd> Instead of the standard <i>[PATCH]</i> prefix in the subject line, instead use <i>[&lt;subject prefix&gt;]</i>. This allows for useful naming of a patch series, and can be combined with the <code>--numbered</code> option.</dd></dl>
-<p> &#8211;filename-max-length=&lt;n&gt;</p>
+<p> --filename-max-length=&lt;n&gt;</p>
 <dl>
 <dd> Instead of the standard 64 bytes, chomp the generated output filenames at around <i>&lt;n&gt;</i> bytes (too short a value will be silently raised to a reasonable length). Defaults to the value of the <code>format.filenameMaxLength</code> configuration variable, or 64 if unconfigured.</dd></dl>
-<p> &#8211;rfc</p>
+<p> --rfc</p>
 <dl>
 <dd> Alias for <code>--subject-prefix=&quot;RFC PATCH&quot;</code>. RFC means &quot;Request For Comments&quot;; use this when sending an experimental patch for discussion rather than application.</dd></dl>
-<p> -v &lt;n&gt;, &#8211;reroll-count=&lt;n&gt;</p>
+<p> -v &lt;n&gt;, --reroll-count=&lt;n&gt;</p>
 <dl>
 <dd> Mark the series as the &lt;n&gt;-th iteration of the topic. The output filenames have <code>v&lt;n&gt;</code> prepended to them, and the subject prefix (&quot;PATCH&quot; by default, but configurable via the <code>--subject-prefix</code> option) has ` v&lt;n&gt;` appended to it. E.g. <code>--reroll-count=4</code> may produce <code>v4-0001-add-makefile.patch</code> file that has &quot;Subject: [PATCH v4 1/20] Add makefile&quot; in it. <code>&lt;n&gt;</code> does not have to be an integer (e.g. &quot;&#8211;reroll-count=4.4&quot;, or &quot;&#8211;reroll-count=4rev2&quot; are allowed), but the downside of using such a reroll-count is that the range-diff/interdiff with the previous version does not state exactly which version the new interation is compared against.</dd></dl>
-<p> &#8211;to=&lt;email&gt;</p>
+<p> --to=&lt;email&gt;</p>
 <dl>
 <dd> Add a <code>To:</code> header to the email headers. This is in addition to any configured headers, and may be used multiple times. The negated form <code>--no-to</code> discards all <code>To:</code> headers added so far (from config or command line).</dd></dl>
-<p> &#8211;cc=&lt;email&gt;</p>
+<p> --cc=&lt;email&gt;</p>
 <dl>
 <dd> Add a <code>Cc:</code> header to the email headers. This is in addition to any configured headers, and may be used multiple times. The negated form <code>--no-cc</code> discards all <code>Cc:</code> headers added so far (from config or command line).</dd></dl>
-<p> &#8211;from, &#8211;from=&lt;ident&gt;</p>
+<p> --from, --from=&lt;ident&gt;</p>
 <dl>
 <dd> Use <code>ident</code> in the <code>From:</code> header of each commit email. If the author ident of the commit is not textually identical to the provided <code>ident</code>, place a <code>From:</code> header in the body of the message with the original author. If no <code>ident</code> is given, use the committer ident. </dd>
 <p> Note that this option is only useful if you are actually sending the emails and want to identify yourself as the sender, but retain the original author (and <code>git am</code> will correctly pick up the in-body header). Note also that <code>git send-email</code> already handles this transformation for you, and this option should not be used if you are feeding the result to <code>git send-email</code>.</dl>
-<p> &#8211;add-header=&lt;header&gt;</p>
+<p> --add-header=&lt;header&gt;</p>
 <dl>
 <dd> Add an arbitrary header to the email headers. This is in addition to any configured headers, and may be used multiple times. For example, <code>--add-header=&quot;Organization: git-foo&quot;</code>. The negated form <code>--no-add-header</code> discards <code>all</code> (<code>To:</code>, <code>Cc:</code>, and custom) headers added so far from config or command line.</dd></dl>
 <p> &#8211;[no-]cover-letter</p>
 <dl>
 <dd> In addition to the patches, generate a cover letter file containing the branch description, shortlog and the overall diffstat. You can fill in a description in the file before sending it out.</dd></dl>
-<p> &#8211;encode-email-headers, &#8211;no-encode-email-headers</p>
+<p> --encode-email-headers, --no-encode-email-headers</p>
 <dl>
 <dd> Encode email headers that have non-ASCII characters with &quot;Q-encoding&quot; (described in RFC 2047), instead of outputting the headers verbatim. Defaults to the value of the <code>format.encodeEmailHeaders</code> configuration variable.</dd></dl>
-<p> &#8211;interdiff=&lt;previous&gt;</p>
+<p> --interdiff=&lt;previous&gt;</p>
 <dl>
 <dd> As a reviewer aid, insert an interdiff into the cover letter, or as commentary of the lone patch of a 1-patch series, showing the differences between the previous version of the patch series and the series currently being formatted. <code>previous</code> is a single revision naming the tip of the previous series which shares a common base with the series being formatted (for example <code>git format-patch --cover-letter --interdiff=feature/v1 -3 feature/v2</code>).</dd></dl>
-<p> &#8211;range-diff=&lt;previous&gt;</p>
+<p> --range-diff=&lt;previous&gt;</p>
 <dl>
 <dd> As a reviewer aid, insert a range-diff (see <code><a href="/docs/linux/man/1-git-range-diff/">git-range-diff</a></code>(1)) into the cover letter, or as commentary of the lone patch of a 1-patch series, showing the differences between the previous version of the patch series and the series currently being formatted. <code>previous</code> can be a single revision naming the tip of the previous series if it shares a common base with the series being formatted (for example <code>git format-patch --cover-letter --range-diff=feature/v1 -3 feature/v2</code>), or a revision range if the two versions of the series are disjoint (for example <code>git format-patch --cover-letter --range-diff=feature/v1~3..feature/v1 -3 feature/v2</code>). </dd>
 <p> Note that diff options passed to the command affect how the primary product of <code>format-patch</code> is generated, and they are not passed to the underlying <code>range-diff</code> machinery used to generate the cover-letter material (this may change in the future).</dl>
-<p> &#8211;creation-factor=&lt;percent&gt;</p>
+<p> --creation-factor=&lt;percent&gt;</p>
 <dl>
 <dd> Used with <code>--range-diff</code>, tweak the heuristic which matches up commits between the previous and current series of patches by adjusting the creation/deletion cost fudge factor. See <code><a href="/docs/linux/man/1-git-range-diff/">git-range-diff</a></code>(1)) for details.</dd></dl>
-<p> &#8211;notes[=&lt;ref&gt;], &#8211;no-notes</p>
+<p> --notes[=&lt;ref&gt;], --no-notes</p>
 <dl>
 <dd> Append the notes (see <code><a href="/docs/linux/man/1-git-notes/">git-notes</a></code>(1)) for the commit after the three-dash line. </dd>
 <p> The expected use case of this is to write supporting explanation for the commit that does not belong to the commit log message proper, and include it with the patch submission. While one can simply write these explanations after <code>format-patch</code> has run but before sending, keeping them as Git notes allows them to be maintained between versions of the patch series (but see the discussion of the <code>notes.rewrite</code> configuration options in <code><a href="/docs/linux/man/1-git-notes/">git-notes</a></code>(1) to use this workflow). </p>
@@ -359,29 +359,29 @@ git format - patch[-k][(-o | --output - directory) &lt; dir &gt; | --stdout]
 <p> &#8211;[no-]signature=&lt;signature&gt;</p>
 <dl>
 <dd> Add a signature to each message produced. Per RFC 3676 the signature is separated from the body by a line with &#8216;&#8211; &#8216; on it. If the signature option is omitted the signature defaults to the Git version number.</dd></dl>
-<p> &#8211;signature-file=&lt;file&gt;</p>
+<p> --signature-file=&lt;file&gt;</p>
 <dl>
-<dd> Works just like &#8211;signature except the signature is read from a file.</dd></dl>
-<p> &#8211;suffix=.&lt;sfx&gt;</p>
+<dd> Works just like --signature except the signature is read from a file.</dd></dl>
+<p> --suffix=.&lt;sfx&gt;</p>
 <dl>
 <dd> Instead of using <code>.patch</code> as the suffix for generated filenames, use specified suffix. A common alternative is <code>--suffix=.txt</code>. Leaving this empty will remove the <code>.patch</code> suffix. </dd>
 <p> Note that the leading character does not have to be a dot; for example, you can use <code>--suffix=-patch</code> to get <code>0001-description-of-my-change-patch</code>.</dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Do not print the names of the generated files to standard output.</dd></dl>
-<p> &#8211;no-binary</p>
+<p> --no-binary</p>
 <dl>
 <dd> Do not output contents of changes in binary files, instead display a notice that those files changed. Patches generated using this option cannot be applied properly, but they are still useful for code review.</dd></dl>
-<p> &#8211;zero-commit</p>
+<p> --zero-commit</p>
 <dl>
 <dd> Output an all-zero hash in each patch&#8217;s From header instead of the hash of the commit.</dd></dl>
 <p> &#8211;[no-]base[=&lt;commit&gt;]</p>
 <dl>
 <dd> Record the base tree information to identify the state the patch series applies to. See the BASE TREE INFORMATION section below for details. If &lt;commit&gt; is &quot;auto&quot;, a base commit is automatically chosen. The <code>--no-base</code> option overrides a <code>format.useAutoBase</code> configuration.</dd></dl>
-<p> &#8211;root</p>
+<p> --root</p>
 <dl>
 <dd> Treat the revision argument as a &lt;revision range&gt;, even if it is just a single commit (that would normally be treated as a &lt;since&gt;). Note that root commits included in the specified range are always formatted as creation patches, independently of this flag.</dd></dl>
-<p> &#8211;progress</p>
+<p> --progress</p>
 <dl>
 <dd> Show progress reports on stderr as patches are generated.</dd></dl>
 <h2>CONFIGURATION</h2>
@@ -416,10 +416,10 @@ Do the same for ia64 so we can have sleek &amp; trim looking<br/>
 &#8230;
 </dd></dl>
 <p> Typically it will be placed in a MUA&#8217;s drafts folder, edited to add timely commentary that should not go in the changelog after the three dashes, and then sent as a message whose body, in our example, starts with &quot;arch/arm config files were&#8230;&quot;. On the receiving end, readers can save interesting patches in a UNIX mailbox and apply them with <code><a href="/docs/linux/man/1-git-am/">git-am</a></code>(1). </p>
-<p> When a patch is part of an ongoing discussion, the patch generated by <i>git format-patch</i> can be tweaked to take advantage of the <i>git am &#8211;scissors</i> feature. After your response to the discussion comes a line that consists solely of &quot;<code>&#8212; &gt;8 &#8212;</code>&quot; (scissors and perforation), followed by the patch with unnecessary header fields removed: </p>
+<p> When a patch is part of an ongoing discussion, the patch generated by <i>git format-patch</i> can be tweaked to take advantage of the <i>git am --scissors</i> feature. After your response to the discussion comes a line that consists solely of &quot;<code>&#8212; &gt;8 &#8212;</code>&quot; (scissors and perforation), followed by the patch with unnecessary header fields removed: </p>
 <dl>
 <dd>
-&#8230; &gt; So we should do such &#8211; and-such.Makes sense to me.How about this patch ? &#8212; &gt; 8 &#8211;Subject : [IA64] Put ia64 config files on the Uwe Kleine &#8211; K &amp;ouml;<br/>
+&#8230; &gt; So we should do such &#8211; and-such.Makes sense to me.How about this patch ? &#8212; &gt; 8 --Subject : [IA64] Put ia64 config files on the Uwe Kleine &#8211; K &amp;ouml;<br/>
 nig diet<br/>
         arch /<br/>
     arm config files were slimmed down using a python script&#8230;

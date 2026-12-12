@@ -10,7 +10,7 @@ description: "xine-config – script to get information about the installed vers
 
 <p> xine-config &#8211; script to get information about the installed version of libxine</p>
 <h2>SYNOPSIS</h2>
-<p> <code>xine-config</code> [&#8211;prefix<i>[=DIR]</i>] [&#8211;exec-prefix<i>[=DIR]</i>] [&#8211;version] [&#8211;libs] [&#8211;cflags] [&#8211;objcflags] [&#8211;plugindir] [&#8211;datadir] [&#8211;scriptdir] [&#8211;localedir]</p>
+<p> <code>xine-config</code> [--prefix<i>[=DIR]</i>] [--exec-prefix<i>[=DIR]</i>] [--version] [--libs] [--cflags] [--objcflags] [--plugindir] [--datadir] [--scriptdir] [--localedir]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>xine-config is DEPRECATED. Use pkg-config instead.</i> </p>
 <p> <i>xine-config</i> is a tool that is used to determine the compiler and linker flags that should be used to compile and link programs that use <i>libxine</i>. It can also be used to determine the directories where <i>libxine</i> expects plugins.</p>
@@ -18,7 +18,7 @@ description: "xine-config – script to get information about the installed vers
 <p> <i>xine-config</i> accepts the following options, passing them on (possibly modified) to <i>pkg-config libxine</i>:</p>
 <dl>
 <dt><code>--version</code></dt>
-<dd> &#8211;modversion<br/>
+<dd> --modversion<br/>
  Print the currently installed version of <i>libxine</i> on the standard output.</dd>
 <dt><code>--libs</code></dt>
 <dt> <code>--cflags</code> </dt>
@@ -29,13 +29,13 @@ description: "xine-config – script to get information about the installed vers
 <dt> <code>--plugindir</code> </dt>
 <dt> <code>--datadir</code> </dt>
 <dt> <code>--scriptdir</code> </dt>
-<dt> <code>--localedir</code> &#8211;variable=&#8230;</dt>
+<dt> <code>--localedir</code> --variable=&#8230;</dt>
 <dd>Print the directory where, respectively, <i>libxine</i> binaries, plugins, data files, scripts and locale data are stored/expected.</dd>
 <dt><code>--prefix=PREFIX</code></dt>
-<dd> &#8211;define-variable=prefix=PREFIX<br/>
- If specified, use PREFIX instead of the installation prefix that <i>xine-lib</i> was built with. This option is also used for the exec prefix if &#8211;exec-prefix was not specified. </dd>
+<dd> --define-variable=prefix=PREFIX<br/>
+ If specified, use PREFIX instead of the installation prefix that <i>xine-lib</i> was built with. This option is also used for the exec prefix if --exec-prefix was not specified. </dd>
 <dt><code>--exec-prefix=PREFIX</code></dt>
-<dd> &#8211;define-variable=exec_prefix=PREFIX<br/>
+<dd> --define-variable=exec_prefix=PREFIX<br/>
  If specified, use PREFIX instead of the installation exec prefix that <i>xine-lib</i> was built with.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>xine-lib</code>(3), <code><a href="/docs/linux/man/1-xine/">xine</a></code>(1)</p>

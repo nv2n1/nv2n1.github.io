@@ -83,7 +83,7 @@ description: "usb_modeswitch – control the mode of 'multi-state' USB devices"
 <dt><code>-S</code> <code>--option-mode</code></dt>
 <dd> Send a special control message used by all Option devices</dd>
 <dt><code>-O</code> <code>--sony-mode</code></dt>
-<dd> Apply a special sequence used by Sony Ericsson devices. Implies option &#8211;check-success</dd>
+<dd> Apply a special sequence used by Sony Ericsson devices. Implies option --check-success</dd>
 <dt><code>-L</code> <code>--cisco-mode</code></dt>
 <dd> Send a sequence of bulk messages used by Cisco devices</dd>
 <dt><code>-R</code> <code>--reset-usb</code></dt>

@@ -124,7 +124,7 @@ tag = |(value1, value2)
 <dt><code>~/.quodlibet/current</code></dt>
 <dd> A &quot;key=value&quot; file containing information about the currently playing song.</dd>
 <dt><code>~/.quodlibet/control</code></dt>
-<dd> A FIFO connected to the most-recently-started instance of the program. &#8211;next, &#8211;previous, etc., use this to control the player.</dd>
+<dd> A FIFO connected to the most-recently-started instance of the program. --next, --previous, etc., use this to control the player.</dd>
 <dt><code>~/.quodlibet/plugins/</code></dt>
 <dd> Put plugins (from <i><a rel="nofollow" href="http://code.google.com/p/quodlibet/wiki/Guide_Plugins">http://code.google.com/p/quodlibet/wiki/Guide_Plugins</a></i>) here.</dd>
 <dt><code>~/.quodlibet/browsers/</code></dt>

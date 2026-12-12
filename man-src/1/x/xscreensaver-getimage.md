@@ -10,7 +10,7 @@ description: "xscreensaver-getimage – put some randomly-selected image on the 
 
 <p> xscreensaver-getimage &#8211; put some randomly-selected image on the root window </p>
 <h2>SYNOPSIS</h2>
-<p> <code>xscreensaver-getimage</code> [-display <i>host:display.screen</i>] [&#8211;verbose] window-id [pixmap-id]</p>
+<p> <code>xscreensaver-getimage</code> [-display <i>host:display.screen</i>] [--verbose] window-id [pixmap-id]</p>
 <h2>DESCRIPTION</h2>
 <p> The <i>xscreensaver-getimage</i> program is a helper program for the xscreensaver hacks that manipulate images. This is not a user-level command. </p>
 <p> This program selects a random image, and puts it on the specified window or pixmap. This image might be a snapshot of the desktop; or a frame captured from the system&#8217;s video input; or a randomly-selected image from disk. </p>

@@ -16,13 +16,13 @@ description: "hp-doctor – Self Diagnse Utility and Healing Utility"
 <h2>MODE</h2>
 <dl>
 <dt>Run in interactive mode:</dt>
-<dd> -i or &#8211;interactive (Default)</dd></dl>
+<dd> -i or --interactive (Default)</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd>
+<dd> -h or --help</dd>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd></dl>
 <h2>AUTHOR</h2>

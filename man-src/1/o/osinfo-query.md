@@ -21,7 +21,7 @@ $ osinfo - query os
 </code></pre>
 <p> Conditions allow filtering based on specific properties of an entity. For example, to filter only distros from the Fedora Project, use </p>
 <p>#List all operating systems<br/>
-$ osinfo &#8211; query os vendor = &#8220;Fedora Project&#8221; Short ID | Name&#8230; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;fedora1 | Fedora Core 1 &#8230; fedora2 | Fedora Core 2 &#8230;&#8230;</p>
+$ osinfo &#8211; query os vendor = &#8220;Fedora Project&#8221; Short ID | Name&#8230; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; --fedora1 | Fedora Core 1 &#8230; fedora2 | Fedora Core 2 &#8230;&#8230;</p>
 <p> The set of fields which are printed can be controlled using the <tt>&quot;--fields&quot;</tt> command line argument: </p>
 <pre><code>
 #List all operating systems

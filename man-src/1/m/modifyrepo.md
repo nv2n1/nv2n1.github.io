@@ -14,7 +14,7 @@ description: "modifyrepo – Modify a repomd (xml-rpm-metadata) repository"
 <h2>DESCRIPTION</h2>
 <p> <code>modifyrepo</code> is a program that allows you to insert arbitrary metadata into a repomd (xml-based rpm metadata) repository. </p>
 <h2>EXAMPLES</h2>
-<p> $ <code>modifyrepo</code> &#8211;mdtype=newmd metadata.xml /repository/repodata<br/>
+<p> $ <code>modifyrepo</code> --mdtype=newmd metadata.xml /repository/repodata<br/>
  Wrote: /repository/repodata/metadata.xml.gz<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type&nbsp;=&nbsp;newmd<br/>
 &nbsp;location&nbsp;=&nbsp;repodata/metadata.xml.gz<br/>

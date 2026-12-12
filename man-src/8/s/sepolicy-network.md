@@ -14,17 +14,17 @@ description: "sepolicy-network – Examine the SELinux Policy and generate a net
 <p>Use sepolicy network to examine SELinux Policy and generate network reports. </p>
 <h2>Options</h2>
 <dl>
-<dt><i>-a, &#8211;application</i></dt>
+<dt><i>-a, --application</i></dt>
 <dd>Generate a report listing the ports to which the specified init application is allowed to connect and or bind.</dd>
-<dt><i>-d, &#8211;domain </i></dt>
+<dt><i>-d, --domain </i></dt>
 <dd>Generate a report listing the ports to which the specified domain is allowed to connect and or bind.</dd>
-<dt><i>-l, &#8211;list </i></dt>
+<dt><i>-l, --list </i></dt>
 <dd>List all Network Port Types defined in SELinux Policy</dd>
-<dt><i>-h, &#8211;help </i></dt>
+<dt><i>-h, --help </i></dt>
 <dd>Display help message</dd>
-<dt><i>-t, &#8211;type</i></dt>
+<dt><i>-t, --type</i></dt>
 <dd>Generate a report listing the port numbers associate with the specified SELinux port type.</dd>
-<dt><i>-p, &#8211;port</i></dt>
+<dt><i>-p, --port</i></dt>
 <dd>Generate a report listing the SELinux port types associate with the specified port number. </dd>
 </dl>
 <h2>Examples</h2>

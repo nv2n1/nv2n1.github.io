@@ -18,21 +18,21 @@ description: "cifs.upcall – Userspace upcall helper for Common Internet File S
 <p>-c</p>
 <dl>
 <dd>This option is deprecated and is currently ignored.</dd></dl>
-<p> &#8211;krb5conf=/path/to/krb5.conf|-k /path/to/krb5.conf</p>
+<p> --krb5conf=/path/to/krb5.conf|-k /path/to/krb5.conf</p>
 <dl>
 <dd>This option allows administrators to set an alternate location for the krb5.conf file that cifs.upcall will use.</dd></dl>
-<p> &#8211;keytab=/path/to/keytab|-K /path/to/keytab</p>
+<p> --keytab=/path/to/keytab|-K /path/to/keytab</p>
 <dl>
 <dd>This option allows administrators to specify a keytab file to be used. When a user has no credential cache already established, cifs.upcall will attempt to use this keytab to acquire them. The default is the system-wide keytab /etc/krb5.keytab.</dd></dl>
-<p> &#8211;trust-dns|-t</p>
+<p> --trust-dns|-t</p>
 <dl>
 <dd>With krb5 upcalls, the name used as the host portion of the service principal defaults to the hostname portion of the UNC. This option allows the upcall program to reverse resolve the network address of the server in order to get the hostname. </dd>
 <p> This is less secure than not trusting DNS. When using this option, it&#8217;s possible that an attacker could get control of DNS and trick the client into mounting a different server altogether. It&#8217;s preferable to instead add server principals to the KDC for every possible hostname, but this option exists for cases where that isn&#8217;t possible. The default is to not trust reverse hostname lookups in this fashion.</dl>
-<p> &#8211;legacy-uid|-l</p>
+<p> --legacy-uid|-l</p>
 <dl>
 <dd>Traditionally, the kernel has sent only a single uid= parameter to the upcall for the SPNEGO upcall that&#8217;s used to determine what user&#8217;s credential cache to use. This parameter is affected by the uid= mount option, which also governs the ownership of files on the mount. </dd>
 <p> Newer kernels send a creduid= option as well, which contains what uid it thinks actually owns the credentials that it&#8217;s looking for. At mount time, this is generally set to the real uid of the user doing the mount. For multisession mounts, it&#8217;s set to the fsuid of the mount user. Set this option if you want cifs.upcall to use the older uid= parameter instead of the creduid= parameter.</dl>
-<p> &#8211;version|-v</p>
+<p> --version|-v</p>
 <dl>
 <dd>Print version number and exit.</dd></dl>
 <h2>Configuration For Keyctl</h2>

@@ -242,7 +242,7 @@ description: "nsd.conf – NSD configuration file"
 <dt><code>min-retry-time:</code> &lt;seconds&gt;</dt>
 <dd>Limit retry time for secondary zones.</dd>
 <dt><code>zonestats:</code> &lt;name&gt;</dt>
-<dd>When compiled with &#8211;enable-zone-stats NSD can collect statistics per zone. This name gives the group where statistics are added to. The groups are output from nsd-control stats and stats_noreset. Default is &quot;&quot;. You can use &quot;%s&quot; to use the name of the zone to track its statistics. If not compiled in, the option can be given but is ignored.</dd>
+<dd>When compiled with --enable-zone-stats NSD can collect statistics per zone. This name gives the group where statistics are added to. The groups are output from nsd-control stats and stats_noreset. Default is &quot;&quot;. You can use &quot;%s&quot; to use the name of the zone to track its statistics. If not compiled in, the option can be given but is ignored.</dd>
 <dt><code>include-pattern:</code> &lt;pattern-name&gt;</dt>
 <dd>The options from the given pattern are included at this point. The referenced pattern must be defined above this zone.</dd>
 <dt><code>rrl-whitelist:</code> &lt;rrltype&gt;</dt>

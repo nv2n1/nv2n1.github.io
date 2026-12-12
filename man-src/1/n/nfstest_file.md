@@ -18,44 +18,44 @@ description: "nfstest_file – Find all packets for a specific file"
 <p> Note: A packet call can be displayed out of order if the call is not matched by any of the file handles, state ids or names but its reply is matched so its corresponding call is displayed right before the reply. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> show this help message and exit</dd>
-<dt>-p PATH, &#8211;path=PATH</dt>
+<dt>-p PATH, --path=PATH</dt>
 <dd> Path relative to the mount point, the path can be specified by its file handle &#8216;FH:0xc3f001b4&#8217;. Also the relative path could start with a directory file handle &#8216;DH:0x0c35bb58/file_name&#8217;</dd>
-<dt>&#8211;stid=STID</dt>
+<dt>--stid=STID</dt>
 <dd> State id to include in the search</dd>
-<dt>-v VERBOSE, &#8211;verbose=VERBOSE</dt>
+<dt>-v VERBOSE, --verbose=VERBOSE</dt>
 <dd> Verbose level bitmask [default: 1]. bitmap 0x01: one line per packet. bitmap 0x02: one line per layer. bitmap 0x04: real verbose.</dd>
-<dt>-s START, &#8211;start=START</dt>
+<dt>-s START, --start=START</dt>
 <dd> Start index [default: 0]</dd>
-<dt>-e END, &#8211;end=END</dt>
+<dt>-e END, --end=END</dt>
 <dd> End index [default: 0]</dd>
-<dt>-z TZ, &#8211;tz=TZ</dt>
+<dt>-z TZ, --tz=TZ</dt>
 <dd> Time zone to use to display timestamps </dd>
 </dl>
 <h3>Packet display:</h3>
 <dl>
-<dt>&#8211;crc16=CRC16</dt>
+<dt>--crc16=CRC16</dt>
 <dd> Display CRC16 encoded strings [default: True]</dd>
-<dt>&#8211;crc32=CRC32</dt>
+<dt>--crc32=CRC32</dt>
 <dd> Display CRC32 encoded strings [default: True]</dd>
-<dt>&#8211;strsize=STRSIZE</dt>
+<dt>--strsize=STRSIZE</dt>
 <dd> Truncate all strings to this size [default: 0] </dd>
 </dl>
 <h3>Debug:</h3>
 <dl>
-<dt>&#8211;enum-check=ENUM_CHECK</dt>
+<dt>--enum-check=ENUM_CHECK</dt>
 <dd> If set to True, enums are strictly enforced [default: True]</dd>
-<dt>&#8211;debug-level=DEBUG_LEVEL</dt>
+<dt>--debug-level=DEBUG_LEVEL</dt>
 <dd> Set debug level messages</dd></dl>
 <h2>EXAMPLES</h2>
 <p> # Find all packets for relative path: nfstest_file -p data/name_d_1/name_d_2/name_f_13 nested_dir_v3.cap </p>
 <p> # Find all packets for relative path, starting with a directory file handle: nfstest_file -p DH:0x34ac5f28/name_d_1/name_d_2/name_f_13 nested_dir_v3.cap </p>
 <p> # Find all packets for file, starting with a directory file handle: nfstest_file -p DH:0x0c35bb58/name_f_13 nested_dir_v3.cap </p>
 <p> # Find all packets for file handle nfstest_file -p FH:0xc3f001b4 /tmp/trace.cap </p>
-<p> # Find all packets for file, including all operations for the given state id nfstest_file -p f00000001 &#8211;stid 0x0fd4 /tmp/trace.cap </p>
+<p> # Find all packets for file, including all operations for the given state id nfstest_file -p f00000001 --stid 0x0fd4 /tmp/trace.cap </p>
 <p> # Display all packets for file (one line per layer) nfstest_file -p f00000001 -v 2 /tmp/trace.cap </p>
 <p> # Display all packets for file<br/>
  # (real verbose, all items in each layer are displayed) nfstest_file -p f00000001 -v 4 /tmp/trace.cap </p>
@@ -65,10 +65,10 @@ description: "nfstest_file – Find all packets for a specific file"
 <p> # Display all packets truncating all strings to 100 bytes<br/>
  # This is useful when some packets are very large and there<br/>
  # is no need to display all the data<br/>
- $ nfstest_file -p f00000001 &#8211;strsize 100 -v 2 /tmp/trace.cap </p>
+ $ nfstest_file -p f00000001 --strsize 100 -v 2 /tmp/trace.cap </p>
 <p> # Display packets using India time zone<br/>
- $ nfstest_file -p f00000001 &#8211;tz &quot;UTC-5:30&quot; /tmp/trace.cap<br/>
- $ nfstest_file -p f00000001 &#8211;tz &quot;Asia/Kolkata&quot; /tmp/trace.cap </p>
+ $ nfstest_file -p f00000001 --tz &quot;UTC-5:30&quot; /tmp/trace.cap<br/>
+ $ nfstest_file -p f00000001 --tz &quot;Asia/Kolkata&quot; /tmp/trace.cap </p>
 <p> # Display all packets for file found in all trace files given<br/>
  # The packets are displayed in order using their timestamps<br/>
  $ nfstest_file -p f00000001 trace1.cap trace2.cap trace3.cap</p>

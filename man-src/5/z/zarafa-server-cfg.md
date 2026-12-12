@@ -445,7 +445,7 @@ description: "zarafa-server.cfg – The Zarafa configuration file"
 <dd>These scripts are called by the server when the external user source, like LDAP, is different from the users, groups and companies which are known to Zarafa. The script uses a environment variable to see which user, group or tenant is affected. The following parameter is used for the script: </dd>
 <p> <code>createuser_script</code></p>
 <dl>
-<dd><i>ZARAFA_USER</i> contains the new username. The script should at least call <code>zarafa-admin</code><i>&#8211;create-store</i><i>&quot;${ZARAFA_USER}&quot;</i> to correctly create the store for the new user. </dd>
+<dd><i>ZARAFA_USER</i> contains the new username. The script should at least call <code>zarafa-admin</code><i>--create-store</i><i>&quot;${ZARAFA_USER}&quot;</i> to correctly create the store for the new user. </dd>
 <p> Default: <i>/etc/zarafa/userscripts/createuser</i></dl>
 <p> <code>deleteuser_script</code></p>
 <dl>
@@ -555,7 +555,7 @@ description: "zarafa-server.cfg – The Zarafa configuration file"
 <p> Default: <i>1000000</i></dl>
 <p> <code>sync_gab_realtime</code></p>
 <dl>
-<dd>When set to &#8216;yes&#8217;, zarafa will synchronize the local user list whenever a list of users is requested (eg during zarafa-admin -l or when opening the addressbook). This was the default for zarafa 6.40.4 and earlier. When setting this value to &#8216;no&#8217;, synchronization will only occur during zarafa-admin &#8211;sync. This is useful for setups which have large addressbooks (more than 1000 entries in the addressbook). </dd>
+<dd>When set to &#8216;yes&#8217;, zarafa will synchronize the local user list whenever a list of users is requested (eg during zarafa-admin -l or when opening the addressbook). This was the default for zarafa 6.40.4 and earlier. When setting this value to &#8216;no&#8217;, synchronization will only occur during zarafa-admin --sync. This is useful for setups which have large addressbooks (more than 1000 entries in the addressbook). </dd>
 <p> This option is forced to &#8216;yes&#8217; when using the &#8216;db&#8217; plugin since synchronization is implicit in that case. </p>
 <p> Default: <i>yes</i></dl>
 <p> <code>counter_reset</code></p>

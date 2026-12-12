@@ -242,7 +242,7 @@ description: "variables(1) Linux manual page"
 <p>&nbsp;With 1 maps with identical names will be overwritten. </p>
 <p>&nbsp;&nbsp;Example: g.gisenv set=&quot;OVERWRITE=0&quot; </p>
 <p>&nbsp;&nbsp;You can force an overwrite for an individual command by adding&nbsp;&quot;&#8211;o&quot;&nbsp;to the command:&nbsp; </p>
-<p>&nbsp;&nbsp;r.in.gdal &#8211;o output=existing_map &#8230; </p>
+<p>&nbsp;&nbsp;r.in.gdal --o output=existing_map &#8230; </p>
 <h2>GRASS-related Files</h2>
 <p> $HOME/.grassrc6 </p>
 <p>&nbsp;&nbsp;stores the GRASS variables&nbsp;(but not environment variables) </p>

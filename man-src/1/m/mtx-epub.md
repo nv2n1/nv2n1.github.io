@@ -26,7 +26,7 @@ description: "mtx-epub – ConTeXt EPUB Helpers"
 <dt><code>--svgstyle</code></dt>
 <dd> use given tex style for svg generation (overloads style in specification)</dd>
 <dt><code>--all</code></dt>
-<dd> assume: &#8211;purge &#8211;rename &#8211;svgmath (for fast testing)</dd></dl>
+<dd> assume: --purge --rename --svgmath (for fast testing)</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>
 <p> <code>maillist:</code> ntg-context [at] ntg.nl / <a rel="nofollow" href="http://www.ntg.nl/mailman/listinfo/ntg-context">http://www.ntg.nl/mailman/listinfo/ntg-context</a> </p>

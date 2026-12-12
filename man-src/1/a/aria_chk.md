@@ -50,7 +50,7 @@ description: "aria_chk – Aria table-maintenance utility"
 <dt><code>-C</code>, <code>--check-only-changed</code></dt>
 <dd> Check only tables that have changed since last check.</dd>
 <dt><code>-f</code>, <code>--force</code></dt>
-<dd> Restart with &#8216;-r&#8217; if there are any errors in the table. States will be updated as with &#8216;&#8211;update-state&#8217;.</dd>
+<dd> Restart with &#8216;-r&#8217; if there are any errors in the table. States will be updated as with &#8216;--update-state&#8217;.</dd>
 <dt><code>-i</code>, <code>--information</code></dt>
 <dd> Print statistics information about table that is checked.</dd>
 <dt><code>-m</code>, <code>--medium-check</code></dt>
@@ -61,7 +61,7 @@ description: "aria_chk – Aria table-maintenance utility"
 <dd> Mark tables as crashed if any errors were found and clean if check didn&#8217;t find any errors but table was marked as &#8216;not clean&#8217; before. This allows one to get rid of warnings like &#8216;table not properly closed&#8217;. If table was updated, update also the timestamp for when the check was made. This option is on by default! Use <code>--skip-update-state</code> to disable.</dd>
 <dt> <code>--warning-for-wrong-transaction-id</code></dt>
 <dd>Give a warning if we find a transaction id in the table that is bigger than what exists in the control file. Use <code>--skip-</code>&#8230; to disable warning</dd></dl>
-<h3>Recover (repair)/ options (When using &#8216;&#8211;recover&#8217; or &#8216;&#8211;safe-recover&#8217;)</h3>
+<h3>Recover (repair)/ options (When using &#8216;--recover&#8217; or &#8216;--safe-recover&#8217;)</h3>
 <dl>
 <dt><code>-B</code>, <code>--backup</code></dt>
 <dd> Make a backup of the .MAD file as &#8216;filename-time.BAK&#8217;.</dd>
@@ -98,7 +98,7 @@ description: "aria_chk – Aria table-maintenance utility"
 <h3>Other actions</h3>
 <dl>
 <dt><code>-a</code>, <code>--analyze</code></dt>
-<dd> Analyze distribution of keys. Will make some joins in MariaDB faster. You can check the calculated distribution by using &#8216;&#8211;description <code>--verbose</code> table_name&#8217;.</dd>
+<dd> Analyze distribution of keys. Will make some joins in MariaDB faster. You can check the calculated distribution by using &#8216;--description <code>--verbose</code> table_name&#8217;.</dd>
 <dt><code>--stats_method</code>=<i>name</i></dt>
 <dd> Specifies how index statistics collection code should treat NULLs. Possible values of name are &quot;nulls_unequal&quot; (default for 4.1/5.0), &quot;nulls_equal&quot; (emulate 4.0), and &quot;nulls_ignored&quot;.</dd>
 <dt><code>-d</code>, <code>--description</code></dt>

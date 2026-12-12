@@ -105,7 +105,7 @@ description: "iptables/ip6tables — administration tool for IPv4/IPv6 packet fi
 <dt><code>-j</code>, <code>--jump</code> <i>target</i></dt>
 <dd>This specifies the target of the rule; i.e., what to do if the packet matches it. The target can be a user-defined chain (other than the one this rule is in), one of the special builtin targets which decide the fate of the packet immediately, or an extension (see <code>EXTENSIONS</code> below). If this option is omitted in a rule (and <code>-g</code> is not used), then matching the rule will have no effect on the packet&#8217;s fate, but the counters on the rule will be incremented.</dd>
 <dt><code>-g</code>, <code>--goto</code> <i>chain</i></dt>
-<dd>This specifies that the processing should continue in a user specified chain. Unlike the &#8211;jump option return will not continue processing in this chain but instead in the chain that called us via &#8211;jump.</dd>
+<dd>This specifies that the processing should continue in a user specified chain. Unlike the --jump option return will not continue processing in this chain but instead in the chain that called us via --jump.</dd>
 <dt>[<code>!</code>] <code>-i</code>, <code>--in-interface</code> <i>name</i></dt>
 <dd>Name of an interface via which a packet was received (only for packets entering the <code>INPUT</code>, <code>FORWARD</code> and <code>PREROUTING</code> chains). When the &quot;!&quot; argument is used before the interface name, the sense is inverted. If the interface name ends in a &quot;+&quot;, then any interface which begins with this name will match. If this option is omitted, any interface name will match.</dd>
 <dt>[<code>!</code>] <code>-o</code>, <code>--out-interface</code> <i>name</i></dt>

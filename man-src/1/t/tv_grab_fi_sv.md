@@ -10,18 +10,18 @@ description: "tv_grab_fi_sv – Grab TV listings for Finland in Swedish."
 
 <p> tv_grab_fi_sv &#8211; Grab TV listings for Finland in Swedish. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_fi_sv &#8211;help </p>
-<p> tv_grab_fi_sv &#8211;version </p>
-<p> tv_grab_fi_sv &#8211;capabilities </p>
-<p> tv_grab_fi_sv &#8211;description </p>
-<p> tv_grab_fi_sv [&#8211;config-file FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
-<p> tv_grab_fi_sv &#8211;configure [&#8211;config-file FILE] </p>
-<p> tv_grab_fi_sv &#8211;configure-api [&#8211;stage NAME]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;config-file&nbsp;FILE]&nbsp;[&#8211;output&nbsp;FILE] </p>
-<p> tv_grab_fi_sv &#8211;list-channels [&#8211;config-file FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug]</p>
+<p> tv_grab_fi_sv --help </p>
+<p> tv_grab_fi_sv --version </p>
+<p> tv_grab_fi_sv --capabilities </p>
+<p> tv_grab_fi_sv --description </p>
+<p> tv_grab_fi_sv [--config-file FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days N]&nbsp;[--offset N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug] </p>
+<p> tv_grab_fi_sv --configure [--config-file FILE] </p>
+<p> tv_grab_fi_sv --configure-api [--stage NAME]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--config-file&nbsp;FILE]&nbsp;[--output&nbsp;FILE] </p>
+<p> tv_grab_fi_sv --list-channels [--config-file FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug]</p>
 <h2>DESCRIPTION</h2>
 <p> Retrieves and displays TV listings for the Finnish YLE channels plus some of the most popular commercial channels. The data comes from <a rel="nofollow" href="http://www.yle.fi">www.yle.fi</a> and the Swedish listings are retrieved rather than the Finnish. Just like tv_grab_fi, this grabber relies on parsing HTML so it could very well stop working at any time. You have been warned.</p>
 <h2>OPTIONS</h2>

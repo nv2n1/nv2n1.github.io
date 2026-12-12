@@ -103,7 +103,7 @@ description: "mpqc – The Massively Parallel Quantum Chemistry program (MPQC) c
 <dl>
 <dt>-cca-load</dt>
 <dd> A colon-separated list of sidl class names for CCA components which will be instantiated from the libraries found in the path given by -cca-path</dd></dl>
-<p> Some MPI environments do not pass the command line to slave programs, but supply it when MPI_Init is called. To make MPQC call MPI_Init with the correct arguments as early as possible use the configure option &#8211;enable-always-use-mpi.</p>
+<p> Some MPI environments do not pass the command line to slave programs, but supply it when MPI_Init is called. To make MPQC call MPI_Init with the correct arguments as early as possible use the configure option --enable-always-use-mpi.</p>
 <h3>Environmental Variables</h3>
 <p> MPQC looks at five environmental variables to set up communication, find library files, and specify the default Integral object. Machine specific libraries and utilities to run programs in parallel might look at other environment variables as well. The five that apply on all platforms are: </p>
 <dl>

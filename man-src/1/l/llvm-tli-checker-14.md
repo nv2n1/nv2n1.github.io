@@ -38,7 +38,7 @@ FAIL: LLVM TLI doesn't match SDK libraries.
 <dt><code>--report=&lt;level&gt;</code></dt>
 <dd> The amount of information to report. &lt;level&gt; can be summary, discrepancy, or full. A summary report gives only the count of matching and mis-matching symbols; discrepancy lists the mis-matching symbols; and full lists all symbols known to TLI, matching or mis-matching. The default is discrepancy.</dd>
 <dt><code>--separate</code></dt>
-<dd> Read and report a summary for each library file separately. This can be useful to identify library files that don't contribute anything that TLI knows about. Implies –report=summary (can be overridden).</dd>
+<dd> Read and report a summary for each library file separately. This can be useful to identify library files that don't contribute anything that TLI knows about. Implies --report=summary (can be overridden).</dd>
 <dt><code>--triple=&lt;triple&gt;</code></dt>
 <dd> The triple to use for initializing TargetLibraryInfo.</dd>
 <dt><code>@&lt;FILE&gt;</code></dt>

@@ -43,65 +43,65 @@ dcmfile-out  DICOM output filename
 <p>input file format : +f&#8211; read &#8211; file<br/>
                                     read file format or<br/>
     data set(default) + fo&#8211; read &#8211; file &#8211; only read file format only<br/>
-        &#8211; f&#8211; read &#8211; dataset read data set without file meta information input transfer syntax : -t = &#8211;read &#8211; xfer &#8211; auto use TS recognition(default) &#8211; td&#8211; read &#8211; xfer &#8211; detect ignore TS specified in the file meta header<br/>
+        &#8211; f&#8211; read &#8211; dataset read data set without file meta information input transfer syntax : -t = --read &#8211; xfer &#8211; auto use TS recognition(default) &#8211; td&#8211; read &#8211; xfer &#8211; detect ignore TS specified in the file meta header<br/>
                                                                                                       &#8211; te&#8211; read &#8211; xfer &#8211; little read with explicit VR little endian TS<br/>
                                                                                                       &#8211; tb&#8211; read &#8211; xfer &#8211; big read with explicit VR big endian TS<br/>
                                                                                                       &#8211; ti&#8211; read &#8211; xfer &#8211; implicit read with implicit VR little endian TS</p>
 <h3>JPEG-LS encoding options</h3>
 <p>JPEG-LS process:<br/>
-  +el  &#8211;encode-lossless<br/>
+  +el  --encode-lossless<br/>
          encode JPEG-LS lossless only TS (default)<br/>
 #This options selects the JPEG &#8211; LS lossless only transfer syntax<br/>
 #and performs a lossless compression.<br/>
-  +en  &#8211;encode-nearlossless<br/>
+  +en  --encode-nearlossless<br/>
          encode JPEG-LS near-lossless TS (NEAR: 2)<br/>
 #This options selects the JPEG &#8211; LS lossy transfer syntax<br/>
 #and performs a near &#8211; lossless compression.<br/>
 JPEG-LS bit rate (near-lossless only):<br/>
-  +md  &#8211;max-deviation  [d]eviation: integer (default: 2)<br/>
+  +md  --max-deviation  [d]eviation: integer (default: 2)<br/>
          defines maximum deviation for an encoded pixel<br/>
 #This option specifies the maximum deviation for a single pixel from<br/>
 #the original pixel value.<br/>
 lossless compression:<br/>
-  +pr  &#8211;prefer-raw<br/>
+  +pr  --prefer-raw<br/>
          prefer raw encoder mode (default)<br/>
 #This option enables the raw encoder.The raw encoder encodes the<br/>
 #complete pixel cell as it was read from the source image without<br/>
 #performing any modifications.<br/>
-  +pc  &#8211;prefer-cooked<br/>
+  +pc  --prefer-cooked<br/>
          prefer cooked encoder mode<br/>
 #This option enables the cooked encoder.The cooked encoder moves<br/>
 #overlay data to separate tags(60xx, 3000) and only encodes the<br/>
 #stored bits in each pixel.<br/>
 JPEG-LS compression:<br/>
-  +t1  &#8211;threshold1  [t]hreshhold: integer (default for 8 bpp: 3)<br/>
+  +t1  --threshold1  [t]hreshhold: integer (default for 8 bpp: 3)<br/>
          set JPEG-LS encoding parameter threshold 1<br/>
-  +t2  &#8211;threshold2  [t]hreshhold: integer (default for 8 bpp: 7)<br/>
+  +t2  --threshold2  [t]hreshhold: integer (default for 8 bpp: 7)<br/>
          set JPEG-LS encoding parameter threshold 2<br/>
-  +t3  &#8211;threshold3  [t]hreshhold: integer (default for 8 bpp: 21)<br/>
+  +t3  --threshold3  [t]hreshhold: integer (default for 8 bpp: 21)<br/>
          set JPEG-LS encoding parameter threshold 3<br/>
-  +rs  &#8211;reset  [r]eset: integer (default: 64)<br/>
+  +rs  --reset  [r]eset: integer (default: 64)<br/>
          set JPEG-LS encoding parameter reset<br/>
-  +lm  &#8211;limit  [l]imit: integer (default: 0)<br/>
+  +lm  --limit  [l]imit: integer (default: 0)<br/>
          set JPEG-LS encoding parameter limit<br/>
 JPEG-LS interleave:<br/>
-  +il  &#8211;interleave-line<br/>
+  +il  --interleave-line<br/>
          force line-interleaved JPEG-LS images (default)<br/>
 #This flag forces line &#8211; interleaved mode for the resulting image.<br/>
 #In line &#8211; interleave mode each line from the source image is<br/>
 #compressed separately for each component and then the next line<br/>
 #is encoded.<br/>
-  +is  &#8211;interleave-sample<br/>
+  +is  --interleave-sample<br/>
          force sample-interleaved JPEG-LS images<br/>
 #This flag forces sample &#8211; interleaved mode for the resulting image.<br/>
 #In sample &#8211; interleave mode each pixel&#8217;s components are encoded before<br/>
 #the next pixe is encoded.<br/>
-  +in  &#8211;interleave-none<br/>
+  +in  --interleave-none<br/>
          force uninterleaved JPEG-LS images<br/>
 #This flag forces uninterleaved mode for the resulting image.<br/>
 #In this mode, each of the image&#8217;s components are completely encoded<br/>
 #before the next component is handled.<br/>
-  +iv  &#8211;interleave-default<br/>
+  +iv  --interleave-default<br/>
          use the fastest possible interleave mode<br/>
 #This flag selects an interleave mode based on the source image&#8217;s mode.<br/>
 #If possible, the image is not converted to a different interleave mode.</p>
@@ -187,8 +187,8 @@ JPEGLSLosslessTransferSyntax                   1.2.840.10008.1.2.4.80
 JPEGLSLossyTransferSyntax                      1.2.840.10008.1.2.4.81
 </pre>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

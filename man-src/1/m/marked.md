@@ -10,15 +10,15 @@ description: "marked – a javascript markdown parser"
 
 <p> marked &#8211; a javascript markdown parser</p>
 <h2>SYNOPSIS</h2>
-<p> <code>marked</code> [-o <i>&lt;output&gt;</i>] [-i <i>&lt;input&gt;</i>] [&#8211;help] [&#8211;tokens] [&#8211;pedantic] [&#8211;gfm] [&#8211;breaks] [&#8211;tables] [&#8211;sanitize] [&#8211;smart-lists] [&#8211;lang-prefix <i>&lt;prefix&gt;</i>] [&#8211;no-etc&#8230;] [&#8211;silent] [<i>filename</i>] </p>
+<p> <code>marked</code> [-o <i>&lt;output&gt;</i>] [-i <i>&lt;input&gt;</i>] [--help] [--tokens] [--pedantic] [--gfm] [--breaks] [--tables] [--sanitize] [--smart-lists] [--lang-prefix <i>&lt;prefix&gt;</i>] [--no-etc&#8230;] [--silent] [<i>filename</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>marked</code> is a full-featured javascript markdown parser, built for speed. It also includes multiple GFM features. </p>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>cat in.md | marked &gt; out.html</dt>
 <dt>echo &quot;hello *world*&quot; | marked</dt>
-<dt>marked -o out.html in.md &#8211;gfm</dt>
-<dt>marked &#8211;output=&quot;hello world.html&quot; -i in.md &#8211;no-breaks</dt>
+<dt>marked -o out.html in.md --gfm</dt>
+<dt>marked --output=&quot;hello world.html&quot; -i in.md --no-breaks</dt>
 </dl>
 <h2>OPTIONS</h2>
 <dl>

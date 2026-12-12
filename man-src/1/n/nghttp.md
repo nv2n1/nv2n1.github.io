@@ -37,7 +37,7 @@ description: "nghttp – HTTP/2 client"
 <dt><code>-H, --header=&lt;HEADER&gt;</code></dt>
 <dd> Add a header to the requests. Example: <i>-H</i>&#8216;:method: PUT&#8217;</dd>
 <dt><code>--trailer=&lt;HEADER&gt;</code></dt>
-<dd> Add a trailer header to the requests. &lt;HEADER&gt; must not include pseudo header field (header field name starting with &#8216;:&#8217;). To send trailer, one must use <i>-d</i> option to send request body. Example: <i>&#8211;trailer</i> &#8216;foo: bar&#8217;.</dd>
+<dd> Add a trailer header to the requests. &lt;HEADER&gt; must not include pseudo header field (header field name starting with &#8216;:&#8217;). To send trailer, one must use <i>-d</i> option to send request body. Example: <i>--trailer</i> &#8216;foo: bar&#8217;.</dd>
 <dt><code>--cert=&lt;CERT&gt;</code></dt>
 <dd> Use the specified client certificate file. The file must be in PEM format.</dd>
 <dt><code>--key=&lt;KEY&gt;</code></dt>
@@ -81,7 +81,7 @@ description: "nghttp – HTTP/2 client"
 <p> The &lt;SIZE&gt; argument is an integer and an optional unit (e.g., 10K is 10 * 1024). Units are K, M and G (powers of 1024). </p>
 <p> The &lt;DURATION&gt; argument is an integer and an optional unit (e.g., 1s is 1 second and 500ms is 500 milliseconds). Units are h, m, s or ms (hours, minutes, seconds and milliseconds, respectively). If a unit is omitted, a second is used as unit.</dl>
 <h2>DEPENDENCY BASED PRIORITY</h2>
-<p> nghttp sends priority hints to server by default unless <i>&#8211;no-dep</i> is used. nghttp mimics the way Firefox employs to manages dependency using idle streams. We follows the behaviour of Firefox Nightly as of April, 2015, and nghttp&#8217;s behaviour is very static and could be different from Firefox in detail. But reproducing the same behaviour of Firefox is not our goal. The goal is provide the easy way to test out the dependency priority in server implementation. </p>
+<p> nghttp sends priority hints to server by default unless <i>--no-dep</i> is used. nghttp mimics the way Firefox employs to manages dependency using idle streams. We follows the behaviour of Firefox Nightly as of April, 2015, and nghttp&#8217;s behaviour is very static and could be different from Firefox in detail. But reproducing the same behaviour of Firefox is not our goal. The goal is provide the easy way to test out the dependency priority in server implementation. </p>
 <p> When connection is established, nghttp sends 5 PRIORITY frames to idle streams 3, 5, 7, 9 and 11 to create &quot;anchor&quot; nodes in dependency tree: </p>
 <pre><code>
 + -- -- -+ | id = 0 |

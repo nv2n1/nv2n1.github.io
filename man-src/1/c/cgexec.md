@@ -10,7 +10,7 @@ description: "cgexec – run the task in given control groups"
 
 <p> cgexec &#8211; run the task in given control groups </p>
 <h2>SYNOPSIS</h2>
-<p> <code>cgexec</code> [<code>-h</code>] [<code>-g</code> &lt;<i>controllers&gt;:&lt;path</i>&gt;] [&#8211;sticky] <code>command</code> [<i>arguments</i>] </p>
+<p> <code>cgexec</code> [<code>-h</code>] [<code>-g</code> &lt;<i>controllers&gt;:&lt;path</i>&gt;] [--sticky] <code>command</code> [<i>arguments</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> The <code>cgexec</code> program executes the task <code>command</code> with arguments <code>arguments</code> in the given control groups. </p>
 <dl>

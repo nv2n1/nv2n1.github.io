@@ -11,7 +11,7 @@ description: "wc – print newline, word, and byte counts for each file"
 <p> wc &#8211; print newline, word, and byte counts for each file </p>
 <h2>SYNOPSIS</h2>
 <p> <code>wc</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;<br/>
- <code>wc</code> [<i>OPTION</i>]&#8230; <i>&#8211;files0-from=F</i></p>
+ <code>wc</code> [<i>OPTION</i>]&#8230; <i>--files0-from=F</i></p>
 <h2>DESCRIPTION</h2>
 <p> Print newline, word, and byte counts for each FILE, and a total line if more than one FILE is specified. A word is a non-zero-length sequence of characters delimited by white space. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>

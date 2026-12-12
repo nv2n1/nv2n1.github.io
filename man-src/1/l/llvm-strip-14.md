@@ -12,7 +12,7 @@ description: "llvm-strip – object stripping tool"
 <h2>SYNOPSIS</h2>
 <p> <code>llvm-strip</code> [<i>options</i>] <i>inputs...</i></p>
 <h2>DESCRIPTION</h2>
-<p> <code>llvm-strip</code> is a tool to strip sections and symbols from object files. If no other stripping or remove options are specified, <i>&#8211;strip-all</i> will be enabled. </p>
+<p> <code>llvm-strip</code> is a tool to strip sections and symbols from object files. If no other stripping or remove options are specified, <i>--strip-all</i> will be enabled. </p>
 <p> By default, the input files are modified in-place. If "-" is specified for the input file, the input is read from the program's standard input stream. </p>
 <p> If the input is an archive, any requested operations will be applied to each archive member individually. </p>
 <p> The tool is still in active development, but in most scenarios it works as a drop-in replacement for GNU's <code>strip</code>.</p>
@@ -28,7 +28,7 @@ description: "llvm-strip – object stripping tool"
 <dt><code>--help, -h</code></dt>
 <dd> Print a summary of command line options.</dd>
 <dt><code>--no-strip-all</code></dt>
-<dd> Disable <i>&#8211;strip-all</i>.</dd>
+<dd> Disable <i>--strip-all</i>.</dd>
 <dt><code>-o &lt;file&gt;</code></dt>
 <dd> Write output to &lt;file&gt;. Multiple input files cannot be used in combination with -o.</dd>
 <dt><code>--regex</code></dt>
@@ -49,7 +49,7 @@ description: "llvm-strip – object stripping tool"
 <dt><code>--version, -V</code></dt>
 <dd> Display the version of the <code>llvm-strip</code> executable.</dd>
 <dt><code>--wildcard, -w</code></dt>
-<dd> Allow wildcard syntax for symbol-related flags. On by default for section-related flags. Incompatible with –regex. </dd>
+<dd> Allow wildcard syntax for symbol-related flags. On by default for section-related flags. Incompatible with --regex. </dd>
 <p> Wildcard syntax allows the following special symbols: <center></p>
 <table>
 <tr VALIGN=top>

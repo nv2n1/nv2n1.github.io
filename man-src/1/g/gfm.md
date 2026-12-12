@@ -10,7 +10,7 @@ description: "gfm – a program to manipulate files for TI's handhelds"
 
 <p> gfm &#8211; a program to manipulate files for TI&#8217;s handhelds</p>
 <h2>SYNOPSYS</h2>
-<p> <code>gfm</code> [-h / &#8211;help] [-v / &#8211;version] filename </p>
+<p> <code>gfm</code> [-h / --help] [-v / --version] filename </p>
 <h2>DESCRIPTION</h2>
 <p> The <code>gfm</code> program allows you to group/ungroup files as well as add/remove/rename entries. </p>
 <h2>OPTIONS</h2>

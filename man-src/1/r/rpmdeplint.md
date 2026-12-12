@@ -21,7 +21,7 @@ rpmdeplint COMMAND[--repo NAME, PATH][RPMPATH]
 <dd> You can provide multiple repos of each type. The NAME may be anything you choose. The path must either be a filesystem path or a URL. In either case, the path is expected to point at <i>repodata/repomd.xml</i>.</dd>
 <dt><code>--repos-from-system</code></dt>
 <dd> Use yum repos from the system-wide configuration in <code>/etc/yum.conf</code> and <code>/etc/yum.repos.d/</code><i>*</i>.repo. Repos which are disabled in the configuration (<code>enabled=0</code>) are ignored. </dd>
-<p> This option can be combined with one or more <i>&#8211;repo</i> options.</dl>
+<p> This option can be combined with one or more <i>--repo</i> options.</dl>
 <h2>ARGUMENTS</h2>
 <dl>
 <dt><code>RPMPATH</code></dt>

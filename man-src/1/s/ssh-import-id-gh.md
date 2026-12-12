@@ -14,10 +14,10 @@ description: "ssh-import-id – retrieve one or more public keys from a public k
 <p> <code>ssh-import-id-lp USER_ID_1 [USER_ID_2] &#8230; [USER_ID_n]</code> </p>
 <p> <code>ssh-import-id-gh USER_ID_1 [USER_ID_2] &#8230; [USER_ID_n]</code> </p>
 <h2>OPTIONS</h2>
-<p>&nbsp;-h | &#8211;help<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>usage</p>
-<p>&nbsp;-o | &#8211;output F<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>write output to file&nbsp;&#8216;F&#8217;&nbsp;(default&nbsp;~/.ssh/authorized_keys, use&nbsp;&quot;-&quot;&nbsp;for standard out)</p>
-<p>&nbsp;-r | &#8211;remove&nbsp;&nbsp;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>remove keys from authorized keys file&nbsp;&#8216;F&#8217;</p>
-<p>&nbsp;-u | &#8211;useragent U<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>append U to the user agent string</p>
+<p>&nbsp;-h | --help<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>usage</p>
+<p>&nbsp;-o | --output F<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>write output to file&nbsp;&#8216;F&#8217;&nbsp;(default&nbsp;~/.ssh/authorized_keys, use&nbsp;&quot;-&quot;&nbsp;for standard out)</p>
+<p>&nbsp;-r | --remove&nbsp;&nbsp;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>remove keys from authorized keys file&nbsp;&#8216;F&#8217;</p>
+<p>&nbsp;-u | --useragent U<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>append U to the user agent string</p>
 <p>&nbsp;PROTO:USER_ID<tt>&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Protocol can be&nbsp;&#8216;lp&#8217;&nbsp;for Launchpad.net, or&nbsp;&#8216;gh&#8217;&nbsp;for Github.com</p>
 <h2>DESCRIPTION</h2>
 <p> This utility will securely contact a public keyserver and retrieve one or more user&#8217;s public keys, and append these to the current user&#8217;s <i>~/.ssh/authorized_keys</i> file, standard output or any other specified output file. </p>

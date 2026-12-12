@@ -15,7 +15,7 @@ description: "airdecap-ng – decrypt a WEP/WPA crypted pcap file"
 <p> <code>airdecap-ng</code> decrypts a WEP/WPA crypted pcap file to a uncrypted one by using the right WEP/WPA keys.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-H, &#8211;help</i></dt>
+<dt><i>-H, --help</i></dt>
 <dd> Shows the help screen.</dd>
 <dt><i>-l</i></dt>
 <dd> Do not remove the 802.11 header.</dd>

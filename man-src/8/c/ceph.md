@@ -340,7 +340,7 @@ description: "ceph – ceph administration tool"
 <p>Subcommand <code>rm</code> removes erasure code profile &lt;name&gt;. </p>
 <p> Usage: </p>
 <pre>ceph osd erasure-code-profile rm &lt;name&gt;</pre>
-<p>Subcommand <code>set</code> creates erasure code profile &lt;name&gt; with [&lt;key[=value]&gt; &#8230;] pairs. Add a &#8211;force at the end to override an existing profile (IT IS RISKY). </p>
+<p>Subcommand <code>set</code> creates erasure code profile &lt;name&gt; with [&lt;key[=value]&gt; &#8230;] pairs. Add a --force at the end to override an existing profile (IT IS RISKY). </p>
 <p> Usage: </p>
 <pre>ceph osd erasure-code-profile set &lt;name&gt; {&lt;profile&gt; [&lt;profile&gt;...]}</pre>
 <p>Subcommand <code>find</code> find osd &lt;id&gt; in the CRUSH map and shows its location. </p>
@@ -648,7 +648,7 @@ undersized...]}</pre>
 <dt><code>--admin-daemon ADMIN_SOCKET</code></dt>
 <dd>Submit admin-socket commands.</dd>
 <dt><code>--admin-socket ADMIN_SOCKET_NOPE</code></dt>
-<dd>You probably mean &#8211;admin-daemon</dd>
+<dd>You probably mean --admin-daemon</dd>
 <dt><code>-s, --status</code></dt>
 <dd>Show cluster status.</dd>
 <dt><code>-w, --watch</code></dt>

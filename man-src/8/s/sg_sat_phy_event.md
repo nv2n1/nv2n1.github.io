@@ -9,7 +9,7 @@ description: "sg_sat_phy_event – use ATA READ LOG EXT via a SAT pass-through t
 
 <p>sg_sat_phy_event &#8211; use ATA READ LOG EXT via a SAT pass-through to fetch SATA phy event counters</p>
 <h2>Synopsis</h2>
-<p><code>sg_sat_phy_event</code> [<i>&#8211;ck_cond</i>] [<i>&#8211;extend</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;ignore</i>] [<i>&#8211;len=</i>{16|12}] [<i>&#8211;raw</i>] [<i>&#8211;reset</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i></p>
+<p><code>sg_sat_phy_event</code> [<i>--ck_cond</i>] [<i>--extend</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--ignore</i>] [<i>--len=</i>{16|12}] [<i>--raw</i>] [<i>--reset</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>This utility sends an ATA READ LOG EXT with the log page (&quot;address&quot;) set to 11h to <i>DEVICE</i> and outputs the response. Log page 11h is defined in the SATA 2.5 standard and contains phy event counters. Rather than send this command directly to the <i>DEVICE</i>, are sent via a SCSI transport which is assumed to contain a SCSI to ATA Translation (SAT) Layer (SATL). The SATL may be in an operating system driver, in host bus adapter firmware or in some external enclosure. </p>
 <p> The SAT standard (SAT ANSI INCITS 431-2007, prior draft: sat-r09.pdf at <a rel="nofollow" href="http://www.t10.org">www.t10.org</a>) defines two SCSI &quot;ATA PASS-THROUGH&quot; commands: one using a 16 byte &quot;cdb&quot; and the other with a 12 byte cdb. This utility defaults to using the 16 byte cdb variant. SAT-2 is also a standard: SAT-2 ANSI INCITS 465-2010 and the draft prior to that is sat2r09.pdf . The SAT-3 project has started and the most recent draft is sat3r01.pdf .</p>
@@ -19,7 +19,7 @@ description: "sg_sat_phy_event – use ATA READ LOG EXT via a SAT pass-through t
 <dt><code>-c</code>, <code>--ck_cond</code></dt>
 <dd>sets the CK_COND bit in the ATA PASS-THROUGH SCSI cdb. The default setting is clear (i.e. 0). When set the SATL should yield a sense buffer containing a ATA Result descriptor irrespective of whether the command succeeded or failed. When clear the SATL should only yield a sense buffer containing a ATA Result descriptor if the command failed.</dd>
 <dt><code>-e</code>, <code>--extend</code></dt>
-<dd>sets the EXTEND bit in the ATA PASS-THROUGH SCSI cdb. The default setting is clear (i.e. 0). When set a 48 bit LBA command is sent to the device. This option has no effect when <i>&#8211;len=12</i>.</dd>
+<dd>sets the EXTEND bit in the ATA PASS-THROUGH SCSI cdb. The default setting is clear (i.e. 0). When set a 48 bit LBA command is sent to the device. This option has no effect when <i>--len=12</i>.</dd>
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd>outputs the usage message summarizing command line options then exits. Ignores <i>DEVICE</i> if given.</dd>
 <dt><code>-H</code>, <code>--hex</code></dt>

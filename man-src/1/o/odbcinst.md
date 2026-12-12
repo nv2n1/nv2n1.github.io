@@ -28,7 +28,7 @@ description: "odbcinst – An unixODBC tool for manipulating configuration files
 <dd> Calls SQLCreateDataSource </dd>
 <dt>-m</dt>
 <dd> Calls SQLManageDataSources </dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Prints program version and exits. </dd>
 </dl>
 <h3>OBJECTS</h3>

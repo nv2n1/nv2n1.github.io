@@ -30,7 +30,7 @@ description: "meld – Visual diff and merge tool for the GNOME Desktop"
  Load a saved comparison from a Meld comparison file</dd>
 <dt><code>--diff FILE1|DIR1 FILE2|DIR2 [FILE3|DIR3]</code></dt>
 <dd>
- Create a diff tab for the given files or directories. Note that &quot;<code>meld</code> &#8211;diff FILE1 FILE2&quot; is functionally equivalent to &quot;<code>meld</code> FILE1 FILE2&quot;. However, the <code>--diff</code> argument can be given multiple times for one invocation of <code>meld</code> which allows the user to automatically initiate multiple diffs when <code>meld</code> starts. See examples below.</dd>
+ Create a diff tab for the given files or directories. Note that &quot;<code>meld</code> --diff FILE1 FILE2&quot; is functionally equivalent to &quot;<code>meld</code> FILE1 FILE2&quot;. However, the <code>--diff</code> argument can be given multiple times for one invocation of <code>meld</code> which allows the user to automatically initiate multiple diffs when <code>meld</code> starts. See examples below.</dd>
 <dt><code>--help, -h</code></dt>
 <dd>
  Print application help and usage.</dd>
@@ -72,7 +72,7 @@ description: "meld – Visual diff and merge tool for the GNOME Desktop"
 <dt><code>meld</code> DIR1 DIR2 DIR3</dt>
 <dd>
  Initiate a recursive 3-way diff between directory DIR1, DIR2, and DIR3.</dd>
-<dt><code>meld</code> &#8211;diff FILE1 FILE2 &#8211;diff FILE3 FILE4</dt>
+<dt><code>meld</code> --diff FILE1 FILE2 --diff FILE3 FILE4</dt>
 <dd>
  Initiate a diff between FILE1 and FILE2, and a separate diff between FILE3 and FILE4.</dd></dl>
 <h2>BUGS</h2>

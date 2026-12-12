@@ -10,7 +10,7 @@ description: "kded5 – KDE daemon – triggers Sycoca database updates when nee
 <p>kded5 &#8211; KDE daemon &#8211; triggers Sycoca database updates when needed.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>kded5</code> [&#8211;check]</dt></dl>
+<dt> <code>kded5</code> [--check]</dt></dl>
 <h2>Description</h2>
 <p><code>kded5</code></p>
 <dd>consolidates several small services in one process. These are mostly D-Bus services provided by KDED modules, but it also manages sycoca (a binary cache of servicetypes, mimetypes and services used by KService) and KConfig update scripts as needed. </dd>

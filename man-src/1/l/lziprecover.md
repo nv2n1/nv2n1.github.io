@@ -35,7 +35,7 @@ description: "lziprecover – recovers data from damaged lzip files"
 <dt><code>-f</code>, <code>--force</code></dt>
 <dd> overwrite existing output files</dd>
 <dt><code>-i</code>, <code>--ignore-errors</code></dt>
-<dd> make &#8216;&#8211;range-decompress&#8217; ignore data errors</dd>
+<dd> make &#8216;--range-decompress&#8217; ignore data errors</dd>
 <dt><code>-k</code>, <code>--keep</code></dt>
 <dd> keep (don&#8217;t delete) input files</dd>
 <dt><code>-l</code>, <code>--list</code></dt>

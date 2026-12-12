@@ -48,8 +48,8 @@ description: "su – run a command with substitute user and group ID"
 <dd> Preserve the entire environment, i.e., do not set <code>HOME</code>, <code>SHELL</code>, <code>USER</code> or <code>LOGNAME</code>. This option is ignored if the option <code>--login</code> is specified.</dd></dl>
 <p> <code>-P</code>, <code>--pty</code></p>
 <dl>
-<dd> Create a pseudo-terminal for the session. The independent terminal provides better security as the user does not share a terminal with the original session. This can be used to avoid TIOCSTI ioctl terminal injection and other security attacks against terminal file descriptors. The entire session can also be moved to the background (e.g., &quot;su &#8211;pty &#8211; username -c application &amp;&quot;). If the pseudo-terminal is enabled, then <code>su</code> works as a proxy between the sessions (copy stdin and stdout). </dd>
-<p> This feature is mostly designed for interactive sessions. If the standard input is not a terminal, but for example a pipe (e.g., echo &quot;date&quot; | su &#8211;pty), then the ECHO flag for the pseudo-terminal is disabled to avoid messy output.</dl>
+<dd> Create a pseudo-terminal for the session. The independent terminal provides better security as the user does not share a terminal with the original session. This can be used to avoid TIOCSTI ioctl terminal injection and other security attacks against terminal file descriptors. The entire session can also be moved to the background (e.g., &quot;su --pty &#8211; username -c application &amp;&quot;). If the pseudo-terminal is enabled, then <code>su</code> works as a proxy between the sessions (copy stdin and stdout). </dd>
+<p> This feature is mostly designed for interactive sessions. If the standard input is not a terminal, but for example a pipe (e.g., echo &quot;date&quot; | su --pty), then the ECHO flag for the pseudo-terminal is disabled to avoid messy output.</dl>
 <p> <code>-s</code>, <code>--shell</code>=<i>shell</i></p>
 <dl>
 <dd> Run the specified <i>shell</i> instead of the default. The shell to run is selected according to the following rules, in order: </dd>

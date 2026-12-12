@@ -37,7 +37,7 @@ description: "inotifywait – wait for changes to files using inotify"
 <dt><code>-m, --monitor</code></dt>
 <dd> Instead of exiting after receiving a single event, execute indefinitely. The default behaviour is to exit after the first event occurs.</dd>
 <dt><code>-d, --daemon</code></dt>
-<dd> Same as &#8211;monitor, except run in the background logging events to a file that must be specified by &#8211;outfile. Implies &#8211;syslog.</dd>
+<dd> Same as --monitor, except run in the background logging events to a file that must be specified by --outfile. Implies --syslog.</dd>
 <dt><code>-o, --outfile &lt;file&gt;</code></dt>
 <dd> Output events to &lt;file&gt; rather than stdout.</dd>
 <dt><code>-s, --syslog</code></dt>
@@ -59,7 +59,7 @@ description: "inotifywait – wait for changes to files using inotify"
 <dt><code>-c, --csv</code></dt>
 <dd> Output in CSV (comma-separated values) format. This is useful when filenames may contain spaces, since in this case it is not safe to simply split the output at each space character. </dd>
 <dt><code>--timefmt &lt;fmt&gt;</code></dt>
-<dd> Set a time format string as accepted by <a href="/docs/linux/man/3-strftime/">strftime</a>(3) for use with the `%T&#8217; conversion in the &#8211;format option. </dd>
+<dd> Set a time format string as accepted by <a href="/docs/linux/man/3-strftime/">strftime</a>(3) for use with the `%T&#8217; conversion in the --format option. </dd>
 <dt><code>--format &lt;fmt&gt;</code></dt>
 <dd> Output in a user-specified format, using printf-like syntax. The event strings output are limited to around 4000 characters and will be truncated to this length. The following conversions are supported: </dd>
 <dt>%w</dt>
@@ -71,7 +71,7 @@ description: "inotifywait – wait for changes to files using inotify"
 <dt>%Xe</dt>
 <dd> Replaced with the Event(s) which occurred, separated by whichever character is in the place of `X&#8217;. </dd>
 <dt>%T</dt>
-<dd> Replaced with the current Time in the format specified by the &#8211;timefmt option, which should be a format string suitable for passing to <a href="/docs/linux/man/3-strftime/">strftime</a>(3). </dd>
+<dd> Replaced with the current Time in the format specified by the --timefmt option, which should be a format string suitable for passing to <a href="/docs/linux/man/3-strftime/">strftime</a>(3). </dd>
 </dl>
 <h2>EXIT STATUS</h2>
 <dl>

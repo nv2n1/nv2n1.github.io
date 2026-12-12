@@ -13,7 +13,7 @@ description: "pytrademgen –"
   Python wrapper around the C++ Simulated Travel Demand Generation Library
 </pre>
 <h2>SYNOPSIS</h2>
-<p> <code>pytrademgen</code> [&#8211;prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
+<p> <code>pytrademgen</code> [--prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>pytrademgen</i> is a small Python wrapper around the TraDemGen library. </p>
 <p> <i>pytrademgen</i> accepts the following options: </p>
@@ -21,7 +21,7 @@ description: "pytrademgen –"
 <p>&nbsp;Produce that message and show usage. </p>
 <p> <code>-l</code>, <code>--long</code> </p>
 <p>&nbsp;Produce long formatted output&nbsp;(rather than the shorter one). </p>
-<p> See the output of the `pytrademgen &#8211;help&#8217; command for default options.</p>
+<p> See the output of the `pytrademgen --help&#8217; command for default options.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-trademgen/">trademgen</a>(1)</code>, <code><a href="/docs/linux/man/1-trademgen-config/">trademgen-config</a></code>(1), <code><a href="/docs/linux/man/3-trademgen-library/">trademgen-library</a></code>(3)</p>
 <h2>SUPPORT</h2>

@@ -80,7 +80,7 @@ entry = value
  Here is a list of values: 0 Black, 1 Red, 2 Green, 3 Yellow, 4 Blue, 5 Magenta, 6 Cyan, 7 White</dd>
 <dt><code>[strings]</code></dt>
 <dt><code>utf8_encoding</code></dt>
-<dd>specifies the encoding to be used while displaying the packets in UTF-8 format. Use the `iconv &#8211;list` command for a list of supported encodings.</dd>
+<dd>specifies the encoding to be used while displaying the packets in UTF-8 format. Use the `iconv --list` command for a list of supported encodings.</dd>
 <dt><code>remote_broswer</code></dt>
 <dd>This command is executed by the remote_browser plugin each time it catches a good URL request into an HTTP connection. The command should be able to get 2 parameters:</dd>
 <dl>

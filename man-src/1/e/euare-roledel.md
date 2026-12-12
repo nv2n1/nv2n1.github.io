@@ -10,10 +10,10 @@ description: "euare-roledel – Delete a role"
 
 <p> euare-roledel &#8211; Delete a role</p>
 <h2>SYNOPSIS</h2>
-<p> euare-roledel [-c] [-p] [&#8211;as-account ACCOUNT] [-U URL]</p>
+<p> euare-roledel [-c] [-p] [--as-account ACCOUNT] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ROLE</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ROLE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Delete a role</p>
 <h3>positional arguments:</h3>

@@ -10,7 +10,7 @@ description: "WMXMMS – a dockable XMMS control applet."
 
 <p> WMXMMS &#8211; a dockable XMMS control applet.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>wmxmms</code> [-h] [&#8211;help] [-s <i>&lt;session&gt;</i>] [&#8211;session=<i>&lt;session&gt;</i>] [-c <i>&lt;command&gt;</i>] [&#8211;command=<i>&lt;command&gt;</i>] [-i <i>&lt;icon&gt;</i>] [&#8211;icon=<i>&lt;icon&gt;</i>] [-n] [&#8211;single] [-t] [&#8211;title] [&#8211;version]</p>
+<p> <code>wmxmms</code> [-h] [--help] [-s <i>&lt;session&gt;</i>] [--session=<i>&lt;session&gt;</i>] [-c <i>&lt;command&gt;</i>] [--command=<i>&lt;command&gt;</i>] [-i <i>&lt;icon&gt;</i>] [--icon=<i>&lt;icon&gt;</i>] [-n] [--single] [-t] [--title] [--version]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>WMXMMS</i> is a dock applet for the Window Maker window manager. From the applet you can start and control xmms. </p>
 <h2>OPTIONS</h2>

@@ -16,11 +16,11 @@ description: "hp-config_usb_printer – HP device config using USB"
 <h2>OPTIONS</h2>
 <dl>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd></dl>
+<dd> -h or --help</dd></dl>
 <h2>USB BUSDEVICE</h2>
 <dl>
 <dt>USB bus:device :</dt>

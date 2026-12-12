@@ -28,7 +28,7 @@ description: "dh – debhelper command sequencer"
 <p> When called only with this option, <code>dh</code> can be called from any directory (i.e. it does not need access to files from a source package).</p>
 <dt><code>--no-act</code></dt>
 <dd> Prints commands that would run for a given sequence, but does not run them. </dd>
-<p> Note that dh normally skips running commands that it knows will do nothing. With &#8211;no-act, the full list of commands in a sequence is printed.</dl>
+<p> Note that dh normally skips running commands that it knows will do nothing. With --no-act, the full list of commands in a sequence is printed.</dl>
 <p> Other options passed to <code>dh</code> are passed on to each command it runs. This can be used to set an option like <code>-v</code> or <code>-X</code> or <code>-N</code>, as well as for more specialised options.</p>
 <h2>EXAMPLES</h2>
 <p> To see what commands are included in a sequence, without actually doing anything: </p>

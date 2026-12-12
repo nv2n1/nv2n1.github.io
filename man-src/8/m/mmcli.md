@@ -405,7 +405,7 @@ description: "mmcli – Control and monitor the ModemManager"
  /org/freedesktop/ModemManager1/SMS/0 (received)
  $&gt; sudo mmcli -s 0 --create-file-with-data=/path/to/the/output/file</pre>
 <h3>GPS location status</h3>
-<p>You first need to check whether the modem has GPS-specific location capabilities. Note that we'll assume the modem is exposed as index 0; if you have more than one modem, just use &#8211;list-modems to check the proper modem index: </p>
+<p>You first need to check whether the modem has GPS-specific location capabilities. Note that we'll assume the modem is exposed as index 0; if you have more than one modem, just use --list-modems to check the proper modem index: </p>
 <pre> $ mmcli -m 0 --location-status
  /org/freedesktop/ModemManager1/Modem/0
  ----------------------------

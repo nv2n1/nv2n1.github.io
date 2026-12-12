@@ -19,9 +19,9 @@ description: "irqbalance – distribute hardware interrupts across processors on
 <dl>
 <dt><code>-o, --oneshot</code></dt>
 <dd> Causes irqbalance to be run once, after which the daemon exits.</dd>
-<dd> <code>-d, --debug</code> Causes irqbalance to print extra debug information. Implies &#8211;foreground. </dd>
+<dd> <code>-d, --debug</code> Causes irqbalance to print extra debug information. Implies --foreground. </dd>
 <dt><code>-f, --foreground</code></dt>
-<dd> Causes irqbalance to run in the foreground (without &#8211;debug). </dd>
+<dd> Causes irqbalance to run in the foreground (without --debug). </dd>
 <dt><code>-j, --journal</code></dt>
 <dd> Enables log output optimized for systemd-journal. </dd>
 <dt><code>-p, --powerthresh=&lt;threshold&gt;</code></dt>
@@ -29,7 +29,7 @@ description: "irqbalance – distribute hardware interrupts across processors on
 <dt><code>-i, --banirq=&lt;irqnum&gt;</code></dt>
 <dd> Add the specified IRQ to the set of banned IRQs. irqbalance will not affect the affinity of any IRQs on the banned list, allowing them to be specified manually. This option is additive and can be specified multiple times. For example to ban IRQs 43 and 44 from balancing, use the following command line: <code>irqbalance --banirq=43 --banirq=44</code> </dd>
 <dt><code>-m, --banmod=&lt;module_name&gt;</code></dt>
-<dd> Add the specified module to the set of banned modules, similar to &#8211;banirq. irqbalance will not affect the affinity of any IRQs of given modules, allowing them to be specified manually. This option is additive and can be specified multiple times. For example to ban all IRQs of module foo and module bar from balancing, use the following command line: <code>irqbalance --banmod=foo --banmod=bar</code> </dd>
+<dd> Add the specified module to the set of banned modules, similar to --banirq. irqbalance will not affect the affinity of any IRQs of given modules, allowing them to be specified manually. This option is additive and can be specified multiple times. For example to ban all IRQs of module foo and module bar from balancing, use the following command line: <code>irqbalance --banmod=foo --banmod=bar</code> </dd>
 <dt><code>-c, --deepestcache=&lt;integer&gt;</code></dt>
 <dd> This allows a user to specify the cache level at which irqbalance partitions cache domains. Specifying a deeper cache may allow a greater degree of flexibility for irqbalance to assign IRQ affinity to achieve greater performance increases, but setting a cache depth too large on some systems (specifically where all CPUs on a system share the deepest cache level), will cause irqbalance to see balancing as unnecessary. <code>irqbalance --deepestcache=2</code></dd></dl>
 <p> The default value for deepestcache is 2. </p>
@@ -51,15 +51,15 @@ description: "irqbalance – distribute hardware interrupts across processors on
 <dt><i>2</i></dt>
 <dd> This indicates that an error has occurred in the script, and it should be skipped (further processing to continue) </dd>
 <dt><code>-s, --pid=&lt;file&gt;</code></dt>
-<dd> Have irqbalance write its process id to the specified file. By default no pidfile is written. The written pidfile is automatically unlinked when irqbalance exits. It is ignored when used with &#8211;debug or &#8211;foreground.</dd>
+<dd> Have irqbalance write its process id to the specified file. By default no pidfile is written. The written pidfile is automatically unlinked when irqbalance exits. It is ignored when used with --debug or --foreground.</dd>
 <dt><code>-t, --interval=&lt;time&gt;</code></dt>
 <dd> Set the measurement time for irqbalance. irqbalance will sleep for &lt;time&gt; seconds between samples of the irq load on the system cpus. Defaults to 10.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>
 <dt><code>IRQBALANCE_ONESHOT</code></dt>
-<dd> Same as &#8211;oneshot. </dd>
+<dd> Same as --oneshot. </dd>
 <dt><code>IRQBALANCE_DEBUG</code></dt>
-<dd> Same as &#8211;debug. </dd>
+<dd> Same as --debug. </dd>
 <dt><code>IRQBALANCE_BANNED_CPUS</code></dt>
 <dd> Provides a mask of CPUs which irqbalance should ignore and never assign interrupts to. If not specified, irqbalance use mask of isolated and adaptive-ticks CPUs on the system as the default value. This is a hexmask without the leading '0x'. On systems with large numbers of processors, each group of eight hex digits is separated by a comma ','. i.e. 'export IRQBALANCE_BANNED_CPUS=fc0' would prevent irqbalance from assigning irqs to the 7th-12th cpus (cpu6-cpu11) or 'export IRQBALANCE_BANNED_CPUS=ff000000,00000001' would prevent irqbalance from assigning irqs to the 1st (cpu0) and 57th-64th cpus (cpu56-cpu63). Notes: This environment variable will be discarded, please use IRQBALANCE_BANNED_CPULIST instead. Before deleting this environment variable, Introduce a deprecation period first for the consider of compatibility. </dd>
 <dt><code>IRQBALANCE_BANNED_CPULIST</code></dt>

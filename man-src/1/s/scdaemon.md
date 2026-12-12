@@ -157,10 +157,10 @@ $ scdaemon --server -v
 </pre>
 </dd></dl>
 <h2>FILES</h2>
-<p> There are a few configuration files to control certain aspects of <code>scdaemons</code>&#8216;s operation. Unless noted, they are expected in the current home directory (see: [option &#8211;homedir]). </p>
+<p> There are a few configuration files to control certain aspects of <code>scdaemons</code>&#8216;s operation. Unless noted, they are expected in the current home directory (see: [option --homedir]). </p>
 <dl>
 <dt><code>scdaemon.conf</code></dt>
-<dd> This is the standard configuration file read by <code>scdaemon</code> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This default name may be changed on the command line (see: [option &#8211;options]). </dd>
+<dd> This is the standard configuration file read by <code>scdaemon</code> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This default name may be changed on the command line (see: [option --options]). </dd>
 <dt><code>scd-event</code></dt>
 <dd> If this file is present and executable, it will be called on veyer card reader&#8217;s status changed. An example of this script is provided with the distribution </dd>
 <dt><code>reader_</code><i>n</i>.status</dt>

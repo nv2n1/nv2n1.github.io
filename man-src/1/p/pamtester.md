@@ -43,7 +43,7 @@ description: "pamtester – test pluggable authentication module (PAM) facility"
 <dd> PAM_REFRESH_CRED</dd>
 <dt>&#8211;</dt>
 <dd> PAM_CHANGE_EXPIRED_AUTHTOK</dd></dl>
-<p> Additional authentication information such as the name of the remote user, the remote host and the tty can be supplied via <i>-I</i> (<i>&#8211;item</i>) option. </p>
+<p> Additional authentication information such as the name of the remote user, the remote host and the tty can be supplied via <i>-I</i> (<i>--item</i>) option. </p>
 <p> The following types of information are supported:</p>
 <dl>
 <dt>&#8211;</dt>

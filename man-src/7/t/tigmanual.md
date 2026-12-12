@@ -29,7 +29,7 @@ tig &lt; [Git command output]</pre>
 <p>All Git command options specified on the command line will be passed to the given command and all will be shell quoted before they are passed to the shell. </p>
 <dl>
 <dd> <code>Note</code>  </dd>
-<p> If you specify options for the main view, you should not use the &#8211;pretty option as this option will be set automatically to the format expected by the main view. </p>
+<p> If you specify options for the main view, you should not use the --pretty option as this option will be set automatically to the format expected by the main view. </p>
 </dl>
 <p> Example on how to view a commit and show both author and committer information: </p>
 <dl>
@@ -1019,7 +1019,7 @@ tig &lt; [Git command output]</pre>
 <pre>$ tig -- status</pre>
 </dd></dl>
 <h3>Limit by Date or Number</h3>
-<p>To speed up interaction with Git, you can limit the amount of commits to show both for the log and main view. Either limit by date using e.g. &#8211;since=1.month or limit by the number of commits using -n400. </p>
+<p>To speed up interaction with Git, you can limit the amount of commits to show both for the log and main view. Either limit by date using e.g. --since=1.month or limit by the number of commits using -n400. </p>
 <p> If you are only interested in changes that happened between two dates you can use: </p>
 <dl>
 <dd>
@@ -1027,7 +1027,7 @@ tig &lt; [Git command output]</pre>
 </dd></dl>
 <dl>
 <dd> <code>Note</code>  </dd>
-<p> If you want to avoid having to quote dates containing spaces you can use &quot;.&quot; instead, e.g. &#8211;after=May.5th. </p>
+<p> If you want to avoid having to quote dates containing spaces you can use &quot;.&quot; instead, e.g. --after=May.5th. </p>
 </dl>
 <h3>Limiting by Commit Ranges</h3>
 <p>Alternatively, commits can be limited to a specific range, such as &quot;all commits between <i>tag-1.0</i> and <i>tag-2.0</i>&quot;. For example: </p>

@@ -9,7 +9,7 @@ description: "migrate-ds.pl – Directory Server Migration script"
 
 <p>migrate-ds.pl &#8211; Directory Server Migration script</p>
 <h2>Synopsis</h2>
-<p><code>migrate-ds.pl </code> [&#8211;options] <code>&#8212;</code> [args]</p>
+<p><code>migrate-ds.pl </code> [--options] <code>&#8212;</code> [args]</p>
 <h2>Description</h2>
 <p>Directory Server Migration script &#8211; migrates Directory Server from older releases to the current release. This script will copy instances (data and configuration) from the old server root directory to their new FHS locations. This script does a copy only &#8211; the data in the old instances will be left untouched. The old instances must be shutdown first to ensure that the databases are copied safely. During migration your migrated instances will be started. </p>
 <h2>Options</h2>

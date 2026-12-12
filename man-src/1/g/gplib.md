@@ -17,25 +17,25 @@ description: "gplib – GNU PIC librarian"
 <p> <code>gplib</code> creates, modifies, and extracts from COFF archives for Microchip (TM) PIC (TM) micro-controllers. <code>gplib</code> is part of gputils. Check the <code><a href="/docs/linux/man/1-gputils/">gputils</a></code>(1) manpage for details on other GNU PIC utilities.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code>, &#8211;create</dt>
+<dt><code>-c</code>, --create</dt>
 <dd> Create a new library.</dd>
-<dt><code>-d</code>, &#8211;delete</dt>
+<dt><code>-d</code>, --delete</dt>
 <dd> Delete member from library.</dd>
-<dt><code>-h</code>, &#8211;help</dt>
+<dt><code>-h</code>, --help</dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>-n</code>, &#8211;no-index</dt>
+<dt><code>-n</code>, --no-index</dt>
 <dd> Don&#8217;t add symbol index.</dd>
-<dt><code>-q</code>, &#8211;quiet</dt>
+<dt><code>-q</code>, --quiet</dt>
 <dd> Quiet mode.</dd>
-<dt><code>-r</code>, &#8211;replace</dt>
+<dt><code>-r</code>, --replace</dt>
 <dd> Add or replace member from library.</dd>
-<dt><code>-s</code>, &#8211;symbols</dt>
+<dt><code>-s</code>, --symbols</dt>
 <dd> List global symbols in library.</dd>
-<dt><code>-t</code>, &#8211;list</dt>
+<dt><code>-t</code>, --list</dt>
 <dd> List members in library.</dd>
-<dt><code>-v</code>, &#8211;version</dt>
+<dt><code>-v</code>, --version</dt>
 <dd> Show the version information and exit.</dd>
-<dt><code>-x</code>, &#8211;extract</dt>
+<dt><code>-x</code>, --extract</dt>
 <dd> Extract member from library.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gputils/">gputils</a></code>(1)</p>

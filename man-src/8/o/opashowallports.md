@@ -13,7 +13,7 @@ description: "opashowallports (Switch and Host) Displays basic port state and st
  [-H &#8216;<i>chassis</i>&#8216;] [-S]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text.</dd>
 <dt>-C</dt>
 <dd>Performs operation against chassis. Default = host.</dd>

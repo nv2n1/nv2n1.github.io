@@ -10,10 +10,10 @@ description: "euwatch-disable-alarm-actions – Disable all actions for one or m
 
 <p> euwatch-disable-alarm-actions &#8211; Disable all actions for one or more alarms</p>
 <h2>SYNOPSIS</h2>
-<p> euwatch-disable-alarm-actions [&#8211;show-empty-fields] [-U URL]</p>
+<p> euwatch-disable-alarm-actions [--show-empty-fields] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID]</dt>
-<dd> [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ALARM [ALARM &#8230;]</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID]</dt>
+<dd> [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ALARM [ALARM &#8230;]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Disable all actions for one or more alarms</p>
 <h3>positional arguments:</h3>

@@ -225,11 +225,11 @@ description: "blender – a 3D modelling and rendering package"
 &nbsp;&#8230;will ignore 8 because there is no space between the -f and the frame value </p>
 <h3>Argument Order:</h3>
 <p> Arguments are executed in the order they are given. eg<br/>
-&nbsp;&nbsp;&quot;blender &#8211;background test.blend &#8211;render-frame 1 &#8211;render-output&nbsp;/tmp&quot;<br/>
-&nbsp;&#8230;will not render to&nbsp;/tmp because&nbsp;&#8216;&#8211;render-frame 1&#8217;&nbsp;renders before the output path is set<br/>
-&nbsp;&nbsp;&quot;blender &#8211;background &#8211;render-output&nbsp;/tmp test.blend &#8211;render-frame 1&quot;<br/>
+&nbsp;&nbsp;&quot;blender --background test.blend --render-frame 1 --render-output&nbsp;/tmp&quot;<br/>
+&nbsp;&#8230;will not render to&nbsp;/tmp because&nbsp;&#8216;--render-frame 1&#8217;&nbsp;renders before the output path is set<br/>
+&nbsp;&nbsp;&quot;blender --background --render-output&nbsp;/tmp test.blend --render-frame 1&quot;<br/>
 &nbsp;&#8230;will not render to&nbsp;/tmp because loading the blend file overwrites the render output that was set<br/>
-&nbsp;&nbsp;&quot;blender &#8211;background test.blend &#8211;render-output&nbsp;/tmp &#8211;render-frame 1&quot;&nbsp;works as expected. </p>
+&nbsp;&nbsp;&quot;blender --background test.blend --render-output&nbsp;/tmp --render-frame 1&quot;&nbsp;works as expected. </p>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p>&nbsp;&nbsp;<i>BLENDER_USER_CONFIG</i>&nbsp;Directory for user configuration files.<br/>
 &nbsp;&nbsp;<i>BLENDER_USER_SCRIPTS</i>&nbsp;Directory for user scripts.<br/>

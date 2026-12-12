@@ -73,9 +73,9 @@ docker image ls java:8
 docker image ls -a
 </pre>
 </dd></dl>
-<p> Previously, the docker image ls command supported the &#8211;tree and &#8211;dot arguments, which displayed different visualizations of the image data. Docker core removed this functionality in the 1.7 version. If you liked this functionality, you can still find it in the third-party dockviz tool: <a rel="nofollow" href="https://github.com/justone/dockviz.">https://github.com/justone/dockviz.</a> </p>
+<p> Previously, the docker image ls command supported the --tree and --dot arguments, which displayed different visualizations of the image data. Docker core removed this functionality in the 1.7 version. If you liked this functionality, you can still find it in the third-party dockviz tool: <a rel="nofollow" href="https://github.com/justone/dockviz.">https://github.com/justone/dockviz.</a> </p>
 <h2>Listing images in a desired format</h2>
-<p> When using the &#8211;format option, the image command will either output the data exactly as the template declares or, when using the table directive, will include column headers as well. You can use special characters like 	 for inserting tab spacing between columns. </p>
+<p> When using the --format option, the image command will either output the data exactly as the template declares or, when using the table directive, will include column headers as well. You can use special characters like 	 for inserting tab spacing between columns. </p>
 <p> The following example uses a template without headers and outputs the ID and Repository entries separated by a colon for all images: </p>
 <dl>
 <dd>

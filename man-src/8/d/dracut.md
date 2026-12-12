@@ -23,7 +23,7 @@ description: "dracut – low-level tool for generating an initramfs image"
 <pre># dracut</pre>
 </dd></dl>
 <p> This will generate a general purpose initramfs image, with all possible functionality resulting of the combination of the installed dracut modules and system tools. The image is /boot/initramfs-<i>&lt;kernel version&gt;</i>.img and contains the kernel modules of the currently active kernel with version <i>&lt;kernel version&gt;</i>. </p>
-<p> If the initramfs image already exists, dracut will display an error message, and to overwrite the existing image, you have to use the &#8211;force option. </p>
+<p> If the initramfs image already exists, dracut will display an error message, and to overwrite the existing image, you have to use the --force option. </p>
 <dl>
 <dd>
 <pre># dracut --force</pre>
@@ -43,7 +43,7 @@ description: "dracut – low-level tool for generating an initramfs image"
 <dd>
 <pre># dracut --kver 2.6.40-1.rc5.f20</pre>
 </dd></dl>
-<p> If you want to create lighter, smaller initramfs images, you may want to specify the &#8211;hostonly or -H option. Using this option, the resulting image will contain only those dracut modules, kernel modules and filesystems, which are needed to boot this specific machine. This has the drawback, that you can&#8217;t put the disk on another controller or machine, and that you can&#8217;t switch to another root filesystem, without recreating the initramfs image. </p>
+<p> If you want to create lighter, smaller initramfs images, you may want to specify the --hostonly or -H option. Using this option, the resulting image will contain only those dracut modules, kernel modules and filesystems, which are needed to boot this specific machine. This has the drawback, that you can&#8217;t put the disk on another controller or machine, and that you can&#8217;t switch to another root filesystem, without recreating the initramfs image. </p>
 <dl>
 <dd> <code>Note</code>  </dd>
 <p> On RHEL-7 the hostonly mode is the default mode. Generic &quot;non-hostonly&quot; images are created, if the dracut-config-generic rpm is installed. The rescue kernel entry in the bootloader menu is also a generic image. </p>
@@ -61,24 +61,24 @@ description: "dracut – low-level tool for generating an initramfs image"
 include ld.so.conf.d/*.conf</pre>
 </dd></dl>
 <h3>Adding dracut Modules</h3>
-<p>Some dracut modules are turned off by default and have to be activated manually. You can do this by adding the dracut modules to the configuration file <i>/etc/dracut.conf</i> or <i>/etc/dracut.conf.d/myconf.conf</i>. See <code><a href="/docs/linux/man/5-dracut-conf/">dracut.conf</a></code>(5). You can also add dracut modules on the command line by using the -a or &#8211;add option: </p>
+<p>Some dracut modules are turned off by default and have to be activated manually. You can do this by adding the dracut modules to the configuration file <i>/etc/dracut.conf</i> or <i>/etc/dracut.conf.d/myconf.conf</i>. See <code><a href="/docs/linux/man/5-dracut-conf/">dracut.conf</a></code>(5). You can also add dracut modules on the command line by using the -a or --add option: </p>
 <dl>
 <dd>
 <pre># dracut --add bootchart initramfs-bootchart.img</pre>
 </dd></dl>
-<p> To see a list of available dracut modules, use the &#8211;list-modules option: </p>
+<p> To see a list of available dracut modules, use the --list-modules option: </p>
 <dl>
 <dd>
 <pre># dracut --list-modules</pre>
 </dd></dl>
 <h3>Omitting dracut Modules</h3>
-<p>Sometimes you don&#8217;t want a dracut module to be included for reasons of speed, size or functionality. To do this, either specify the omit_dracutmodules variable in the <i>dracut.conf</i> or <i>/etc/dracut.conf.d/myconf.conf</i> configuration file (see <code><a href="/docs/linux/man/5-dracut-conf/">dracut.conf</a></code>(5)), or use the -o or &#8211;omit option on the command line: </p>
+<p>Sometimes you don&#8217;t want a dracut module to be included for reasons of speed, size or functionality. To do this, either specify the omit_dracutmodules variable in the <i>dracut.conf</i> or <i>/etc/dracut.conf.d/myconf.conf</i> configuration file (see <code><a href="/docs/linux/man/5-dracut-conf/">dracut.conf</a></code>(5)), or use the -o or --omit option on the command line: </p>
 <dl>
 <dd>
 <pre># dracut -o &quot;multipath lvm&quot; no-multipath-lvm.img</pre>
 </dd></dl>
 <h3>Adding Kernel Modules</h3>
-<p>If you need a special kernel module in the initramfs, which is not automatically picked up by dracut, you have the use the &#8211;add-drivers option on the command line or the drivers vaiable in the <i>/etc/dracut.conf</i> or <i>/etc/dracut.conf.d/myconf.conf</i> configuration file (see <code><a href="/docs/linux/man/5-dracut-conf/">dracut.conf</a></code>(5)): </p>
+<p>If you need a special kernel module in the initramfs, which is not automatically picked up by dracut, you have the use the --add-drivers option on the command line or the drivers vaiable in the <i>/etc/dracut.conf</i> or <i>/etc/dracut.conf.d/myconf.conf</i> configuration file (see <code><a href="/docs/linux/man/5-dracut-conf/">dracut.conf</a></code>(5)): </p>
 <dl>
 <dd>
 <pre># dracut --add-drivers mymod initramfs-with-mymod.img</pre>
@@ -88,7 +88,7 @@ include ld.so.conf.d/*.conf</pre>
 <p> The kernel command line usually can be configured in <i>/boot/grub2/grub.cfg</i> (or <i>/boot/efi/EFI/redhat/grub.cfg</i> for EFI systems), if grub2 is your bootloader and it also can be edited in the real boot process in the grub menu. </p>
 <p> The kernel command line can also be provided by the dhcp server with the root-path option. See the section called &#8220;Network Boot&#8221;. </p>
 <p> For a full reference of all kernel command line parameters, see <code>dracut.cmdline</code>(5). </p>
-<p> To get a quick start for the suitable kernel command line on your system, use the <i>&#8211;print-cmdline</i> option: </p>
+<p> To get a quick start for the suitable kernel command line on your system, use the <i>--print-cmdline</i> option: </p>
 <dl>
 <dd>
 <pre># dracut --print-cmdline
@@ -150,12 +150,12 @@ include ld.so.conf.d/*.conf</pre>
 <p> Of course, you could also omit the dracut modules in the initramfs creation process, but then you would lose the posibility to turn it on on demand.</dl>
 <h3>Injecting custom Files</h3>
 <p>To add your own files to the initramfs image, you have several possibilities. </p>
-<p> The &#8211;include option let you specify a source path and a target path. For example </p>
+<p> The --include option let you specify a source path and a target path. For example </p>
 <dl>
 <dd>
 <pre># dracut --include cmdline-preset /etc/cmdline.d/mycmdline.conf initramfs-cmdline-pre.img</pre>
 </dd></dl>
-<p> will create an initramfs image, where the file cmdline-preset will be copied inside the initramfs to <i>/etc/cmdline.d/mycmdline.conf</i>. &#8211;include can only be specified once. </p>
+<p> will create an initramfs image, where the file cmdline-preset will be copied inside the initramfs to <i>/etc/cmdline.d/mycmdline.conf</i>. --include can only be specified once. </p>
 <dl>
 <dd>
 <pre># mkdir -p rd.live.overlay/etc/cmdline.d
@@ -173,12 +173,12 @@ rd.live.overlay/
 # dracut --include rd.live.overlay / initramfs-rd.live.overlay.img</pre>
 </dd></dl>
 <p> This will put the contents of the rd.live.overlay directory into the root of the initramfs image. </p>
-<p> The &#8211;install option let you specify several files, which will get installed in the initramfs image at the same location, as they are present on initramfs creation time. </p>
+<p> The --install option let you specify several files, which will get installed in the initramfs image at the same location, as they are present on initramfs creation time. </p>
 <dl>
 <dd>
 <pre># dracut --install 'strace fsck.ext3 ssh' initramfs-dbg.img</pre>
 </dd></dl>
-<p> This will create an initramfs with the strace, fsck.ext3 and ssh executables, together with the libraries needed to start those. The &#8211;install option can be specified multiple times.</p>
+<p> This will create an initramfs with the strace, fsck.ext3 and ssh executables, together with the libraries needed to start those. The --install option can be specified multiple times.</p>
 <h3>Network Boot</h3>
 <p>If your root partition is on a network drive, you have to have the network dracut modules installed to create a network aware initramfs image. </p>
 <p> On a Red Hat Enterprise Linux or Fedora system, this means, you have to install the <i>dracut-network</i> rpm package: </p>
@@ -198,7 +198,7 @@ rd.live.overlay/
 
 <pre># dracut -m &quot;nfs network base&quot; initramfs-nfs-only.img</pre>
 </dl>
-<p> Then you would boot from this image with your target machine and reduce the size once more by creating it on the target machine with the &#8211;host-only option: </p>
+<p> Then you would boot from this image with your target machine and reduce the size once more by creating it on the target machine with the --host-only option: </p>
 <dl>
 <dd>
 <pre># dracut -m &quot;nfs network base&quot; --host-only initramfs-nfs-host-only.img</pre>
@@ -615,7 +615,7 @@ Key slot 0 unlocked.</pre>
 <dd>Mount <i>&lt;device&gt;</i> on <i>&lt;mountpoint&gt;</i> with <i>&lt;filesystem type&gt;</i> in the initramfs. <i>&lt;filesystem options&gt;</i>, <i>&lt;dump options&gt;</i> and <i>&lt;fsck order&gt;</i> can be specified, see fstab manpage for the details. The default <i>&lt;filesystem options&gt;</i> is &quot;defaults&quot;. The default <i>&lt;dump frequency&gt;</i> is &quot;0&quot;. the default <i>&lt;fsck order&gt;</i> is &quot;2&quot;.</dd></dl>
 <p> <code>--add-device</code> <i>&lt;device&gt;</i></p>
 <dl>
-<dd>Bring up <i>&lt;device&gt;</i> in initramfs, <i>&lt;device&gt;</i> should be the device name. This can be useful in hostonly mode for resume support when your swap is on LVM or an encrypted partition. [NB &#8211;device can be used for compatibility with earlier releases]</dd></dl>
+<dd>Bring up <i>&lt;device&gt;</i> in initramfs, <i>&lt;device&gt;</i> should be the device name. This can be useful in hostonly mode for resume support when your swap is on LVM or an encrypted partition. [NB --device can be used for compatibility with earlier releases]</dd></dl>
 <p> <code>-i, --include</code> <i>&lt;SOURCE&gt;</i> <i>&lt;TARGET&gt;</i></p>
 <dl>
 <dd>include the files in the SOURCE directory into the TARGET directory in the final initramfs. If SOURCE is a file, it will be installed to TARGET in the final initramfs. This parameter can be specified multiple times.</dd></dl>
@@ -636,7 +636,7 @@ Key slot 0 unlocked.</pre>
 <dd>install the space separated list of files into the initramfs, if they exist.</dd></dl>
 <p> <code>--gzip</code></p>
 <dl>
-<dd>Compress the generated initramfs using gzip. This will be done by default, unless another compression option or &#8211;no-compress is passed. Equivalent to &quot;&#8211;compress=gzip -9&quot;</dd></dl>
+<dd>Compress the generated initramfs using gzip. This will be done by default, unless another compression option or --no-compress is passed. Equivalent to &quot;&#8211;compress=gzip -9&quot;</dd></dl>
 <p> <code>--bzip2</code></p>
 <dl>
 <dd>Compress the generated initramfs using bzip2. </dd>
@@ -650,7 +650,7 @@ Key slot 0 unlocked.</pre>
 <dd>Compress the generated initramfs using lzma. </dd>
 <dl>
 <dd> <code>Warning</code> <br/>
- Make sure your kernel has lzma decompression support compiled in, otherwise you will not be able to boot. Equivalent to &quot;lzma &#8211;compress=lzma -9&quot; </dd>
+ Make sure your kernel has lzma decompression support compiled in, otherwise you will not be able to boot. Equivalent to &quot;lzma --compress=lzma -9&quot; </dd>
 </dl>
 </dl>
 <p> <code>--xz</code></p>
@@ -658,7 +658,7 @@ Key slot 0 unlocked.</pre>
 <dd>Compress the generated initramfs using xz. </dd>
 <dl>
 <dd> <code>Warning</code> <br/>
- Make sure your kernel has xz decompression support compiled in, otherwise you will not be able to boot. Equivalent to &quot;lzma &#8211;compress=xz &#8211;check=crc32 &#8211;lzma2=dict=1MiB&quot; </dd>
+ Make sure your kernel has xz decompression support compiled in, otherwise you will not be able to boot. Equivalent to &quot;lzma --compress=xz --check=crc32 --lzma2=dict=1MiB&quot; </dd>
 </dl>
 </dl>
 <p> <code>--lzo</code></p>

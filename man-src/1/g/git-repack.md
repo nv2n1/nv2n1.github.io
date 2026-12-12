@@ -44,45 +44,45 @@ git repack[-a][-A][-d][-f][-F][-l][-n][-q][-b][-m][--window = &lt;n&gt;][--depth
 <p> -n</p>
 <dl>
 <dd> Do not update the server information with <i>git update-server-info</i>. This option skips updating local catalog files needed to publish this repository (or a direct copy of it) over HTTP or FTP. See <code>git-update-server-info</code>(1).</dd></dl>
-<p> &#8211;window=&lt;n&gt;, &#8211;depth=&lt;n&gt;</p>
+<p> --window=&lt;n&gt;, --depth=&lt;n&gt;</p>
 <dl>
 <dd> These two options affect how the objects contained in the pack are stored using delta compression. The objects are first internally sorted by type, size and optionally names and compared against the other objects within <code>--window</code> to see if using delta compression saves space. <code>--depth</code> limits the maximum delta depth; making it too deep affects the performance on the unpacker side, because delta data needs to be applied that many times to get to the necessary object. </dd>
-<p> The default value for &#8211;window is 10 and &#8211;depth is 50. The maximum depth is 4095.</dl>
-<p> &#8211;threads=&lt;n&gt;</p>
+<p> The default value for --window is 10 and --depth is 50. The maximum depth is 4095.</dl>
+<p> --threads=&lt;n&gt;</p>
 <dl>
 <dd> This option is passed through to <code>git pack-objects</code>.</dd></dl>
-<p> &#8211;window-memory=&lt;n&gt;</p>
+<p> --window-memory=&lt;n&gt;</p>
 <dl>
 <dd> This option provides an additional limit on top of <code>--window</code>; the window size will dynamically scale down so as to not take up more than <i>&lt;n&gt;</i> bytes in memory. This is useful in repositories with a mix of large and small objects to not run out of memory with a large window, but still be able to take advantage of the large window for the smaller objects. The size can be suffixed with &quot;k&quot;, &quot;m&quot;, or &quot;g&quot;. <code>--window-memory=0</code> makes memory usage unlimited. The default is taken from the <code>pack.windowMemory</code> configuration variable. Note that the actual memory usage will be the limit multiplied by the number of threads used by <code><a href="/docs/linux/man/1-git-pack-objects/">git-pack-objects</a></code>(1).</dd></dl>
-<p> &#8211;max-pack-size=&lt;n&gt;</p>
+<p> --max-pack-size=&lt;n&gt;</p>
 <dl>
 <dd> Maximum size of each output pack file. The size can be suffixed with &quot;k&quot;, &quot;m&quot;, or &quot;g&quot;. The minimum size allowed is limited to 1 MiB. If specified, multiple packfiles may be created, which also prevents the creation of a bitmap index. The default is unlimited, unless the config variable <code>pack.packSizeLimit</code> is set. Note that this option may result in a larger and slower repository; see the discussion in <code>pack.packSizeLimit</code>.</dd></dl>
-<p> -b, &#8211;write-bitmap-index</p>
+<p> -b, --write-bitmap-index</p>
 <dl>
 <dd> Write a reachability bitmap index as part of the repack. This only makes sense when used with <code>-a</code>, <code>-A</code> or <code>-m</code>, as the bitmaps must be able to refer to all reachable objects. This option overrides the setting of <code>repack.writeBitmaps</code>. This option has no effect if multiple packfiles are created, unless writing a MIDX (in which case a multi-pack bitmap is created).</dd></dl>
-<p> &#8211;pack-kept-objects</p>
+<p> --pack-kept-objects</p>
 <dl>
 <dd> Include objects in <code>.keep</code> files when repacking. Note that we still do not delete <code>.keep</code> packs after <code>pack-objects</code> finishes. This means that we may duplicate objects, but this makes the option safe to use when there are concurrent pushes or fetches. This option is generally only useful if you are writing bitmaps with <code>-b</code> or <code>repack.writeBitmaps</code>, as it ensures that the bitmapped packfile has the necessary objects.</dd></dl>
-<p> &#8211;keep-pack=&lt;pack-name&gt;</p>
+<p> --keep-pack=&lt;pack-name&gt;</p>
 <dl>
 <dd> Exclude the given pack from repacking. This is the equivalent of having <code>.keep</code> file on the pack. <code>&lt;pack-name&gt;</code> is the pack file name without leading directory (e.g. <code>pack-123.pack</code>). The option could be specified multiple times to keep multiple packs.</dd></dl>
-<p> &#8211;unpack-unreachable=&lt;when&gt;</p>
+<p> --unpack-unreachable=&lt;when&gt;</p>
 <dl>
 <dd> When loosening unreachable objects, do not bother loosening any objects older than <code>&lt;when&gt;</code>. This can be used to optimize out the write of any objects that would be immediately pruned by a follow-up <code>git prune</code>.</dd></dl>
-<p> -k, &#8211;keep-unreachable</p>
+<p> -k, --keep-unreachable</p>
 <dl>
 <dd> When used with <code>-ad</code>, any unreachable objects from existing packs will be appended to the end of the packfile instead of being removed. In addition, any unreachable loose objects will be packed (and their loose counterparts removed).</dd></dl>
-<p> -i, &#8211;delta-islands</p>
+<p> -i, --delta-islands</p>
 <dl>
 <dd> Pass the <code>--delta-islands</code> option to <code>git-pack-objects</code>, see <code><a href="/docs/linux/man/1-git-pack-objects/">git-pack-objects</a></code>(1).</dd></dl>
-<p> -g=&lt;factor&gt;, &#8211;geometric=&lt;factor&gt;</p>
+<p> -g=&lt;factor&gt;, --geometric=&lt;factor&gt;</p>
 <dl>
 <dd> Arrange resulting pack structure so that each successive pack contains at least <code>&lt;factor&gt;</code> times the number of objects as the next-largest pack. </dd>
 <p> <code>git repack</code> ensures this by determining a &quot;cut&quot; of packfiles that need to be repacked into one in order to ensure a geometric progression. It picks the smallest set of packfiles such that as many of the larger packfiles (by count of objects contained in that pack) may be left intact. </p>
 <p> Unlike other repack modes, the set of objects to pack is determined uniquely by the set of packs being &quot;rolled-up&quot;; in other words, the packs determined to need to be combined in order to restore a geometric progression. </p>
 <p> When <code>--unpacked</code> is specified, loose objects are implicitly included in this &quot;roll-up&quot;, without respect to their reachability. This is subject to change in the future. This option (implying a drastically different repack mode) is not guaranteed to work with all other combinations of option to <code>git repack</code>. </p>
 <p> When writing a multi-pack bitmap, <code>git repack</code> selects the largest resulting pack as the preferred pack for object selection by the MIDX (see <code><a href="/docs/linux/man/1-git-multi-pack-index/">git-multi-pack-index</a></code>(1)).</dl>
-<p> -m, &#8211;write-midx</p>
+<p> -m, --write-midx</p>
 <dl>
 <dd> Write a multi-pack index (see <code><a href="/docs/linux/man/1-git-multi-pack-index/">git-multi-pack-index</a></code>(1)) containing the non-redundant packs.</dd></dl>
 <h2>CONFIGURATION</h2>

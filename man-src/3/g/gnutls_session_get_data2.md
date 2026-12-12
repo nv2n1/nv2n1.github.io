@@ -19,7 +19,7 @@ description: "gnutls_session_get_data2 – API function"
 <dt>gnutls_datum_t * data</dt>
 <dd> is a pointer to a datum that will hold the session.</dd></dl>
 <h2>DESCRIPTION</h2>
-<p> Returns all session parameters needed to be stored to support resumption. The client should call this, and store the returned session data. A session may be resumed later by calling <code>gnutls_session_set_data()</code>. This function must be called after a successful (full) handshake. It should not be used in resumed sessions &#8211;see <code>gnutls_session_is_resumed()</code>. </p>
+<p> Returns all session parameters needed to be stored to support resumption. The client should call this, and store the returned session data. A session may be resumed later by calling <code>gnutls_session_set_data()</code>. This function must be called after a successful (full) handshake. It should not be used in resumed sessions --see <code>gnutls_session_is_resumed()</code>. </p>
 <p> The returned <i>data</i> are allocated and must be released using <code>gnutls_free()</code>.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise an error code is returned.</p>

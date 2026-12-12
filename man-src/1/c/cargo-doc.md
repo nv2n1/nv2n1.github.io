@@ -14,14 +14,14 @@ description: "cargo-doc – Build a package's documentation"
 <h2>DESCRIPTION</h2>
 <p> Build a package&#8217;s documentation. </p>
 <p> By default the documentation for the local package and all dependencies is built. The output is all placed in &#8216;target/doc&#8217; in rustdoc&#8217;s usual format. </p>
-<p> If the &#8211;package argument is given, then SPEC is a package id specification which indicates which package should be built. If it is not given, then the current package is built. For more information on SPEC and its format, see the &quot;cargo help pkgid&quot; command.</p>
+<p> If the --package argument is given, then SPEC is a package id specification which indicates which package should be built. If it is not given, then the current package is built. For more information on SPEC and its format, see the &quot;cargo help pkgid&quot; command.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>-p </code>SPEC, &#8211;package SPEC &#8230;</dt>
+<dt><code>-p </code>SPEC, --package SPEC &#8230;</dt>
 <dd> Package to document.</dd>
 <dl>
 </dl>
@@ -33,7 +33,7 @@ description: "cargo-doc – Build a package's documentation"
 <dd> Don&#8217;t build documentation for dependencies.</dd>
 <dl>
 </dl>
-<dt><code>-j </code>N, &#8211;jobs N</dt>
+<dt><code>-j </code>N, --jobs N</dt>
 <dd> Number of parallel jobs, defaults to # of CPUs.</dd>
 <dl>
 </dl>

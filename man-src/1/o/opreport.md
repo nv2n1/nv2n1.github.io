@@ -26,7 +26,7 @@ description: "opreport – produce symbol or binary image summaries"
 <dt><code>--details / -d</code></dt>
 <dd> Show per-instruction details for all selected symbols. </dd>
 <dt><code>--exclude-dependent / -x</code></dt>
-<dd> Do not include application-specific images for libraries, kernel modules and the kernel. This option only makes sense if the profile session used &#8211;separate. </dd>
+<dd> Do not include application-specific images for libraries, kernel modules and the kernel. This option only makes sense if the profile session used --separate. </dd>
 <dt><code>--exclude-symbols / -e [symbols]</code></dt>
 <dd> Exclude all the symbols in the given comma-separated list. </dd>
 <dt><code>--global-percent / -%</code></dt>
@@ -42,7 +42,7 @@ description: "opreport – produce symbol or binary image summaries"
 <dt><code>--long-filenames / -f</code></dt>
 <dd> Output full paths instead of basenames. </dd>
 <dt><code>--merge / -m [lib,cpu,tid,tgid,unitmask,all]</code></dt>
-<dd> Merge any profiles separated in a &#8211;separate session. </dd>
+<dd> Merge any profiles separated in a --separate session. </dd>
 <dt><code>--no-header / -n</code></dt>
 <dd> Don&#8217;t output a header detailing profiling parameters. </dd>
 <dt><code>--output-file / -o [file]</code></dt>
@@ -50,14 +50,14 @@ description: "opreport – produce symbol or binary image summaries"
 <dt><code>--reverse-sort / -r</code></dt>
 <dd> Reverse the sort from the default. </dd>
 <dt><code>--session-dir=dir_path</code></dt>
-<dd> Use sample database from the specified directory <i>dir_path</i> instead of the default locations. If <i>&#8211;session-dir</i> is not specified, then <code>opreport</code> will search for samples in <i>&lt;current_dir&gt;/oprofile_data</i> first. If that directory does not exist, the standard session-dir of /var/lib/oprofile is used. </dd>
+<dd> Use sample database from the specified directory <i>dir_path</i> instead of the default locations. If <i>--session-dir</i> is not specified, then <code>opreport</code> will search for samples in <i>&lt;current_dir&gt;/oprofile_data</i> first. If that directory does not exist, the standard session-dir of /var/lib/oprofile is used. </dd>
 <dt><code>--show-address / -w</code></dt>
 <dd> Show each symbol&#8217;s VMA address. </dd>
 <dt><code>--sort / -s [vma,sample,symbol,debug,image]</code></dt>
 <dd> Sort the list of symbols by, respectively, symbol address, number of samples, symbol name, debug filename and line number, binary image filename. </dd>
 <dt><code>--symbols / -l</code></dt>
 <dd> List per-symbol information instead of a binary image summary.<br/>
- Usually, the total of all per-symbols samples for a given binary image equals the summary count for the binary image (shown by running <code>opreport</code> with no options). However, it&#8217;s possible for some sample addresses to fall outside the range of any symbols for a given binary image. In such cases, the total number of per-symbols samples for the binary image may be less than the summary count for the image. Running <code>opreport</code> with the <i>&#8211;verbose=debug</i> option will display an informational message when this difference is detected. This difference is typically very small and can be ignored. </dd>
+ Usually, the total of all per-symbols samples for a given binary image equals the summary count for the binary image (shown by running <code>opreport</code> with no options). However, it&#8217;s possible for some sample addresses to fall outside the range of any symbols for a given binary image. In such cases, the total number of per-symbols samples for the binary image may be less than the summary count for the image. Running <code>opreport</code> with the <i>--verbose=debug</i> option will display an informational message when this difference is detected. This difference is typically very small and can be ignored. </dd>
 <dt><code>--threshold / -t [percentage]</code></dt>
 <dd> Only output data for symbols that have more than the given percentage of total samples. </dd>
 <dt><code>--verbose / -V [options]</code></dt>

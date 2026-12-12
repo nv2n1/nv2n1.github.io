@@ -229,22 +229,22 @@ description: "grubby – command line tool used to configure bootloader menu ent
 </table>
 <p> The examples below quote strings that may have spaces or other whitespace in them. It is also perfectly valid to backslash escape these strings if that is more convenient. Add a new kernel entry and copy all options from the current default kernel. This is the behavior that most users will want.</p>
 <dl>
-<dd><code>grubby</code> &#8211;add-kernel=<i>new_kernel</i> &#8211;title=&quot;<i>entry_title</i>&quot; &#8211;initrd=&quot;<i>new_initrd</i>&quot; &#8211;copy-default</dd></dl>
+<dd><code>grubby</code> --add-kernel=<i>new_kernel</i> --title=&quot;<i>entry_title</i>&quot; --initrd=&quot;<i>new_initrd</i>&quot; --copy-default</dd></dl>
 <p> Add a new kernel entry with custom arguments</p>
 <dl>
-<dd><code>grubby</code> &#8211;add-kernel=<i>new_kernel</i> &#8211;title=&quot;<i>entry_title</i>&quot; &#8211;initrd=&quot;<i>new_initrd</i>&quot; &#8211;args=<i>kernel_args</i></dd></dl>
+<dd><code>grubby</code> --add-kernel=<i>new_kernel</i> --title=&quot;<i>entry_title</i>&quot; --initrd=&quot;<i>new_initrd</i>&quot; --args=<i>kernel_args</i></dd></dl>
 <p> Remove <code>all menu entries</code> for a specified kernel.</p>
 <dl>
-<dd><code>grubby</code> &#8211;remove-kernel=<i>old_kernel</i></dd></dl>
+<dd><code>grubby</code> --remove-kernel=<i>old_kernel</i></dd></dl>
 <p> Target a single menu entry to remove without targetting other entries with the same kernel.</p>
 <dl>
-<dd><code>grubby</code> &#8211;info=<i>old_kernel</i> <code>grubby</code> &#8211;remove-kernel=<i>menu_index</i></dd></dl>
+<dd><code>grubby</code> --info=<i>old_kernel</i> <code>grubby</code> --remove-kernel=<i>menu_index</i></dd></dl>
 <pre><code>Update the arguments for all entries of a specific kernel. New arguments get
 added while existing arguments get updated values.
 grubby --update-kernel=current_kernel --args=&quot;kernel_args&quot;</code></pre>
 <p> Remove the arguments for a single entry of a specific kernel.</p>
 <dl>
-<dd><code>grubby</code> &#8211;info=<i>current_kernel</i> </dd>
+<dd><code>grubby</code> --info=<i>current_kernel</i> </dd>
 <pre><code>grubby --remove-args=menu_index --args=&quot;kernel_args&quot;
 </code></pre>
 <h2>See Also</h2>

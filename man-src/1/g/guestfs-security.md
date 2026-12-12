@@ -63,7 +63,7 @@ untrusted filesystem-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --appl
 <dd> You are also running untrusted code from the guest (see &#8220;RUNNING COMMANDS&#8221; in <code>guestfs</code>(3)).</dd></dl>
 <p> The way to avoid this is to specify the expected disk format when adding disks (the optional <tt>&quot;format&quot;</tt> option to &#8220;guestfs_add_drive_opts&#8221; in <code>guestfs</code>(3)). You should always do this if the disk is raw format, and it's a good idea for other cases too. (See also &#8220;DISK IMAGE FORMATS&#8221; in <code>guestfs</code>(3)). </p>
 <p> For disks added from libvirt using calls like &#8220;guestfs_add_domain&#8221; in <code>guestfs</code>(3), the format is fetched from libvirt and passed through. </p>
-<p> For libguestfs tools, use the <i>&#8211;format</i> command line parameter as appropriate.</p>
+<p> For libguestfs tools, use the <i>--format</i> command line parameter as appropriate.</p>
 <h3>CVE-2011-4127</h3>
 <p> <a rel="nofollow" href="https://bugzilla.redhat.com/752375">https://bugzilla.redhat.com/752375</a> </p>
 <p> This is a bug in the kernel which allowed guests to overwrite parts of the host's drives which they should not normally have access to. </p>
@@ -78,7 +78,7 @@ untrusted filesystem-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --appl
 <p> It is sufficient to update libguestfs to a version that is not vulnerable: libguestfs ≥ 1.20.8, ≥ 1.22.2 or ≥ 1.23.2.</p>
 <h3>CVE-2013-4419</h3>
 <p> <a rel="nofollow" href="https://bugzilla.redhat.com/1016960">https://bugzilla.redhat.com/1016960</a> </p>
-<p> When using the <code><a href="/docs/linux/man/1-guestfish/">guestfish</a></code>(1) <i>&#8211;remote</i> or guestfish <i>&#8211;listen</i> options, guestfish would create a socket in a known location (<i>/tmp/.guestfish-$UID/socket-$PID</i>). </p>
+<p> When using the <code><a href="/docs/linux/man/1-guestfish/">guestfish</a></code>(1) <i>--remote</i> or guestfish <i>--listen</i> options, guestfish would create a socket in a known location (<i>/tmp/.guestfish-$UID/socket-$PID</i>). </p>
 <p> The location has to be a known one in order for both ends to communicate. However no checking was done that the containing directory (<i>/tmp/.guestfish-$UID</i>) is owned by the user. Thus another user could create this directory and potentially hijack sockets owned by another user's guestfish client or server. </p>
 <p> It is sufficient to update libguestfs to a version that is not vulnerable: libguestfs ≥ 1.20.12, ≥ 1.22.7 or ≥ 1.24.</p>
 <h3>Denial of service when inspecting disk images with corrupt btrfs volumes</h3>
@@ -106,7 +106,7 @@ untrusted filesystem-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --appl
 <p> If you use sVirt to confine qemu, that would thwart some attacks.</p>
 <h3>Permissions of <i>.ssh</i> and <i>.ssh/authorized_keys</i></h3>
 <p> <a rel="nofollow" href="https://bugzilla.redhat.com/1260778">https://bugzilla.redhat.com/1260778</a> </p>
-<p> The tools <code><a href="/docs/linux/man/1-virt-customize/">virt-customize</a></code>(1), <code><a href="/docs/linux/man/1-virt-sysprep/">virt-sysprep</a></code>(1) and <code><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></code>(1) have an <i>&#8211;ssh-inject</i> option for injecting an SSH key into virtual machine disk images. They may create a <i>~user/.ssh</i> directory and <i>~user/.ssh/authorized_keys</i> file in the guest to do this. </p>
+<p> The tools <code><a href="/docs/linux/man/1-virt-customize/">virt-customize</a></code>(1), <code><a href="/docs/linux/man/1-virt-sysprep/">virt-sysprep</a></code>(1) and <code><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></code>(1) have an <i>--ssh-inject</i> option for injecting an SSH key into virtual machine disk images. They may create a <i>~user/.ssh</i> directory and <i>~user/.ssh/authorized_keys</i> file in the guest to do this. </p>
 <p> In libguestfs &lt; 1.31.5 and libguestfs &lt; 1.30.2, the new directory and file would get mode <tt>0755</tt> and mode <tt>0644</tt> respectively. However these permissions (especially for <i>~user/.ssh</i>) are wider than the permissions that OpenSSH uses. In current libguestfs, the directory and file are created with mode <tt>0700</tt> and mode <tt>0600</tt>.</p>
 <h3>CVE-2015-8869</h3>
 <p> <a rel="nofollow" href="https://bugzilla.redhat.com/CVE-2015-8869">https://bugzilla.redhat.com/CVE-2015-8869</a> </p>

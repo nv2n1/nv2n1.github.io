@@ -216,7 +216,7 @@ description: "ssm – System Storage Manager: a single tool to manage your stora
 <pre># ssm -b btrfs create --raid 1 /dev/sda /dev/sdb</pre>
 <p>Using the lvm backend <code>create</code> a RAID 0 <code>volume</code> with devices <i>/dev/sda</i> and <i>/dev/sdb</i> with 128kB stripe size, ext4 file system and mount it on <i>/home</i>: </p>
 <pre># ssm create --raid 0 --stripesize 128k /dev/sda /dev/sdb /home</pre>
-<p><code>Create</code> a new <code>thinly provisioned volume</code> with a lvm backend using devices <i>/dev/sda</i> and <i>/dev/sdb</i> using <i>&#8211;virtual-size</i> option: </p>
+<p><code>Create</code> a new <code>thinly provisioned volume</code> with a lvm backend using devices <i>/dev/sda</i> and <i>/dev/sdb</i> using <i>--virtual-size</i> option: </p>
 <pre># ssm create --virtual-size 1T /dev/sda /dev/sdb</pre>
 <p><code>Create</code> a new <code>thinly provisioned volume</code> with a defined <code>thin pool</code> size and devices <i>/dev/sda</i> and <i>/dev/sdb</i>: </p>
 <pre># ssm create --size 50G --virtual-size 1T /dev/sda /dev/sdb</pre>

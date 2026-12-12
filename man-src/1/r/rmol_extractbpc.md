@@ -10,7 +10,7 @@ description: "rmol_extractBPC –"
 <p>rmol_extractBPC &#8211; </p>
 <pre> Command-line utility for the C++ Revenue Management Optimisation Library</pre>
 <h2>Synopsis</h2>
-<p><code>rmol_extractBPC</code> [&#8211;prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
+<p><code>rmol_extractBPC</code> [--prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
 <h2>Description</h2>
 <p><i>rmol_extractBPC</i> is a small program showing how to use the RMOL library. </p>
 <p> <i>rmol_extractBPC</i> accepts the following options: </p>
@@ -32,7 +32,7 @@ description: "rmol_extractBPC –"
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the&nbsp;(CSV)&nbsp;input file specifying the demand distribution parameters and resource&nbsp;(leg-cabin)&nbsp;capacities. </p>
 <p> <code>-l</code>, <code>--log</code> &lt;path-to-output-log-file&gt; </p>
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the output log file. </p>
-<p> See the output of the `rmol_extractBPC &#8211;help&#8217; command for default options.</p>
+<p> See the output of the `rmol_extractBPC --help&#8217; command for default options.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-rmol/">rmol</a>(1)</code>, <code><a href="/docs/linux/man/1-rmol-config/">rmol-config</a></code>(1), <code><a href="/docs/linux/man/3-rmol-library/">rmol-library</a></code>(3)</p>
 <h2>Support</h2>

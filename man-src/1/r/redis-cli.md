@@ -47,7 +47,7 @@ description: "redis-cli – Redis client"
 <dt><code>--latency</code></dt>
 <dd> Enter a special mode continuously sampling latency.</dd>
 <dt><code>--latency-history</code></dt>
-<dd> Like &#8211;latency but tracking latency changes over time. Default time interval is 15 sec. Change it using -i.</dd>
+<dd> Like --latency but tracking latency changes over time. Default time interval is 15 sec. Change it using -i.</dd>
 <dt><code>--latency-dist</code></dt>
 <dd> Shows latency as a spectrum, requires xterm 256 colors. Default time interval is 1 sec. Change it using -i.</dd>
 <dt><code>--lru-test</code></dt>
@@ -59,21 +59,21 @@ description: "redis-cli – Redis client"
 <dt><code>--pipe</code></dt>
 <dd> Transfer raw Redis protocol from stdin to server.</dd>
 <dt><code>--pipe-timeout </code><i>n</i></dt>
-<dd> In &#8211;pipe mode, abort with error if after sending all data. no reply is received within <i>n</i> seconds. Default timeout: 30. Use 0 to wait forever.</dd>
+<dd> In --pipe mode, abort with error if after sending all data. no reply is received within <i>n</i> seconds. Default timeout: 30. Use 0 to wait forever.</dd>
 <dt><code>--bigkeys</code></dt>
 <dd> Sample Redis keys looking for big keys.</dd>
 <dt><code>--scan</code></dt>
 <dd> List all keys using the SCAN command.</dd>
 <dt><code>--pattern </code><i>pat</i></dt>
-<dd> Useful with &#8211;scan to specify a SCAN pattern.</dd>
+<dd> Useful with --scan to specify a SCAN pattern.</dd>
 <dt><code>--intrinsic-latency </code><i>sec</i></dt>
 <dd> Run a test to measure intrinsic system latency. The test will run for the specified amount of seconds.</dd>
 <dt><code>--eval </code><i>file</i></dt>
 <dd> Send an EVAL command using the Lua script at <i>file</i>.</dd>
 <dt><code>--ldb</code></dt>
-<dd> Used with &#8211;eval enable the Redis Lua debugger.</dd>
+<dd> Used with --eval enable the Redis Lua debugger.</dd>
 <dt><code>--ldb-sync-mode</code></dt>
-<dd> Like &#8211;ldb but uses the synchronous Lua debugger, in this mode the server is blocked and script changes are are not rolled back from the server memory.</dd>
+<dd> Like --ldb but uses the synchronous Lua debugger, in this mode the server is blocked and script changes are are not rolled back from the server memory.</dd>
 <dt><code>--help</code></dt>
 <dd> Output this help and exit.</dd>
 <dt><code>--version</code></dt>
@@ -85,8 +85,8 @@ description: "redis-cli – Redis client"
 <dt>redis-cli get mypasswd</dt>
 <dt>redis-cli -r 100 lpush mylist x</dt>
 <dt>redis-cli -r 100 -i 1 info | grep used_memory_human:</dt>
-<dt>redis-cli &#8211;eval myscript.lua key1 key2 , arg1 arg2 arg3</dt>
-<dt>redis-cli &#8211;scan &#8211;pattern &#8216;*:12345*&#8217;</dt>
+<dt>redis-cli --eval myscript.lua key1 key2 , arg1 arg2 arg3</dt>
+<dt>redis-cli --scan --pattern &#8216;*:12345*&#8217;</dt>
 </dl>
 <h2>BUGS</h2>
 <p> See: <code><a rel="nofollow" href="http://redis.io/support">http://redis.io/support</a></code> and <code><a rel="nofollow" href="https://github.com/antirez/redis/issues">https://github.com/antirez/redis/issues</a></code> </p>

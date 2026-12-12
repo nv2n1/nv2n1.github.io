@@ -21,7 +21,7 @@ description: "wkhtmltopdf – html to pdf converter"
 <p> All options that can be specified for a page object can also be specified for a cover. </p>
 <p> A table of contents object inserts a table of contents into the output document. </p>
 <p>&nbsp;&nbsp;toc&nbsp;[TOC OPTION]&#8230; </p>
-<p> All options that can be specified for a page object can also be specified for a toc, further more the options from the TOC Options section can also be applied. The table of contents is generated via XSLT which means that it can be styled to look however you want it to look. To get an idea of how to do this you can dump the default xslt document by supplying the &#8211;dump-default-toc-xsl, and the outline it works on by supplying &#8211;dump-outline, see the Outline Options section. </p>
+<p> All options that can be specified for a page object can also be specified for a toc, further more the options from the TOC Options section can also be applied. The table of contents is generated via XSLT which means that it can be styled to look however you want it to look. To get an idea of how to do this you can dump the default xslt document by supplying the --dump-default-toc-xsl, and the outline it works on by supplying --dump-outline, see the Outline Options section. </p>
 <h2>Description</h2>
 <p> Converts one or more HTML pages into a PDF document, <code>not</code> using wkhtmltopdf patched qt. </p>
 <h2>Global Options</h2>
@@ -69,7 +69,7 @@ description: "wkhtmltopdf – html to pdf converter"
 <dt><code> --page-width</code> <i>&lt;unitreal&gt;</i></dt>
 <dd> Page width</dd>
 <dt><code>-q, --quiet</code></dt>
-<dd> Be less verbose, maintained for backwards compatibility; Same as using &#8211;log-level none</dd>
+<dd> Be less verbose, maintained for backwards compatibility; Same as using --log-level none</dd>
 <dt><code> --read-args-from-stdin</code></dt>
 <dd> Read command line arguments from stdin</dd>
 <dt><code> --readme</code></dt>
@@ -100,9 +100,9 @@ description: "wkhtmltopdf – html to pdf converter"
 <dt><code> --custom-header</code> <i>&lt;name&gt;</i> <i>&lt;value&gt;</i></dt>
 <dd> Set an additional HTTP header (repeatable)</dd>
 <dt><code> --custom-header-propagation</code></dt>
-<dd> Add HTTP headers specified by &#8211;custom-header for each resource request.</dd>
+<dd> Add HTTP headers specified by --custom-header for each resource request.</dd>
 <dt><code> --no-custom-header-propagation</code></dt>
-<dd> Do not add HTTP headers specified by &#8211;custom-header for each resource request.</dd>
+<dd> Do not add HTTP headers specified by --custom-header for each resource request.</dd>
 <dt><code> --debug-javascript</code></dt>
 <dd> Show javascript debugging output</dd>
 <dt><code> --no-debug-javascript</code></dt>
@@ -124,7 +124,7 @@ description: "wkhtmltopdf – html to pdf converter"
 <dt><code> --load-media-error-handling</code> <i>&lt;handler&gt;</i></dt>
 <dd> Specify how to handle media files that fail to load: abort, ignore or skip</dd>
 <dt><code> --disable-local-file-access</code></dt>
-<dd> Do not allowed conversion of a local file to read in other local files, unless explicitly allowed with &#8211;allow</dd>
+<dd> Do not allowed conversion of a local file to read in other local files, unless explicitly allowed with --allow</dd>
 <dt><code> --enable-local-file-access</code></dt>
 <dd> Allowed conversion of a local file to read in other local files.</dd>
 <dt><code> --minimum-font-size</code> <i>&lt;int&gt;</i></dt>
@@ -191,15 +191,15 @@ description: "wkhtmltopdf – html to pdf converter"
 &nbsp;*&nbsp;Printing using the screen media-type.<br/>
 &nbsp;*&nbsp;Disabling the smart shrink feature of WebKit. </p>
 <h2>Page sizes</h2>
-<p> The default page size of the rendered document is A4, but by using the &#8211;page-size option this can be changed to almost anything else, such as: A3, Letter and Legal. For a full list of supported pages sizes please see &lt;<a rel="nofollow" href="https://qt-project.org/doc/qt-4.8/qprinter.html#PaperSize-enum">https://qt-project.org/doc/qt-4.8/qprinter.html#PaperSize-enum</a>&gt;. </p>
-<p> For a more fine grained control over the page size the &#8211;page-height and &#8211;page-width options may be used </p>
+<p> The default page size of the rendered document is A4, but by using the --page-size option this can be changed to almost anything else, such as: A3, Letter and Legal. For a full list of supported pages sizes please see &lt;<a rel="nofollow" href="https://qt-project.org/doc/qt-4.8/qprinter.html#PaperSize-enum">https://qt-project.org/doc/qt-4.8/qprinter.html#PaperSize-enum</a>&gt;. </p>
+<p> For a more fine grained control over the page size the --page-height and --page-width options may be used </p>
 <h2>Reading arguments from stdin</h2>
-<p> If you need to convert a lot of pages in a batch, and you feel that wkhtmltopdf is a bit too slow to start up, then you should try &#8211;read-args-from-stdin, </p>
-<p> When &#8211;read-args-from-stdin each line of input sent to wkhtmltopdf on stdin will act as a separate invocation of wkhtmltopdf, with the arguments specified on the given line combined with the arguments given to wkhtmltopdf </p>
+<p> If you need to convert a lot of pages in a batch, and you feel that wkhtmltopdf is a bit too slow to start up, then you should try --read-args-from-stdin, </p>
+<p> When --read-args-from-stdin each line of input sent to wkhtmltopdf on stdin will act as a separate invocation of wkhtmltopdf, with the arguments specified on the given line combined with the arguments given to wkhtmltopdf </p>
 <p> For example one could do the following: </p>
 <p>&nbsp;&nbsp;echo&nbsp;&quot;<a rel="nofollow" href="https://qt-project.org/doc/qt-4.8/qapplication.html">https://qt-project.org/doc/qt-4.8/qapplication.html</a>&nbsp;qapplication.pdf&quot;&nbsp;&gt;&gt;&nbsp;cmds<br/>
 &nbsp;&nbsp;echo&nbsp;&quot;cover google.com&nbsp;<a rel="nofollow" href="https://en.wikipedia.org/wiki/Qt_(software)">https://en.wikipedia.org/wiki/Qt_(software)</a>&nbsp;qt.pdf&quot;&nbsp;&gt;&gt;&nbsp;cmds<br/>
-&nbsp;&nbsp;wkhtmltopdf &#8211;read-args-from-stdin &#8211;book&nbsp;&lt;&nbsp;cmds </p>
+&nbsp;&nbsp;wkhtmltopdf --read-args-from-stdin --book&nbsp;&lt;&nbsp;cmds </p>
 <h2>Page Breaking</h2>
 <p> The current page breaking algorithm of WebKit leaves much to be desired. Basically WebKit will render everything into one long page, and then cut it up into pages. This means that if you have two columns of text where one is vertically shifted by half a line. Then WebKit will cut a line into to pieces display the top half on one page. And the bottom half on another page. It will also break image in two and so on. If you are using the patched version of QT you can use the CSS page-break-inside property to remedy this somewhat. There is no easy solution to this problem, until this is solved try organizing your HTML documents such that it contains many lines on which pages can be cut cleanly. </p>
 <h2>Contact</h2>

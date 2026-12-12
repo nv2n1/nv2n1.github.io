@@ -10,7 +10,7 @@ description: "ocsinventory-agent – Unified client for OCS-Inventory"
 
 <p> ocsinventory-agent &#8211; Unified client for OCS-Inventory </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ocsinventory-agent</code> [&nbsp;<code>-fhilpruw</code>&nbsp;] [&nbsp;<i>&#8211;server server</i>&nbsp;|&nbsp;<i>&#8211;local&nbsp;/tmp</i>&nbsp;]&#8230;</p>
+<p> <code>ocsinventory-agent</code> [&nbsp;<code>-fhilpruw</code>&nbsp;] [&nbsp;<i>--server server</i>&nbsp;|&nbsp;<i>--local&nbsp;/tmp</i>&nbsp;]&#8230;</p>
 <h2>EXAMPLES</h2>
 <pre><code>
 % ocsinventory - agent-- server localhost
@@ -107,7 +107,7 @@ description: "ocsinventory-agent – Unified client for OCS-Inventory"
 <dt><code>--version</code>=<i></i><i>USER</i><i></i></dt>
 <dd> Print the version and exit.</dd>
 <dt><code>-w</code> <i></i><i>DURATION</i><i></i>, <code>--wait</code>=<i></i><i>DURATION</i><i></i></dt>
-<dd> Wait before initializing the connexion with the server. If <i></i><i>DURATION</i><i></i> equal <i>server</i> the agent will use the PROLOG_FREQ of the server to determine the duration of this periode. Exactly like it would had done if it was in &#8211;daemon mode. Else if duration is a numerical value, it will be used directly. </dd>
+<dd> Wait before initializing the connexion with the server. If <i></i><i>DURATION</i><i></i> equal <i>server</i> the agent will use the PROLOG_FREQ of the server to determine the duration of this periode. Exactly like it would had done if it was in --daemon mode. Else if duration is a numerical value, it will be used directly. </dd>
 <pre>
     % ocsinventory-agent --wait 5 --server localhost
 </pre>

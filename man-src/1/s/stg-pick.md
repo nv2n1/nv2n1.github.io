@@ -14,33 +14,33 @@ description: "stg-pick – Import a patch from a different branch or a commit ob
 stg pick[options][--]([&lt;patch1&gt;][&lt;patch2&gt;][&lt;patch3&gt;..&lt;patch4&gt;]) | &lt;commit&gt;
 </code></pre>
 <h2>DESCRIPTION</h2>
-<p> Import one or more patches from a different branch or a commit object into the current series. By default, the name of the imported patch is used as the name of the current patch. It can be overridden with the <i>&#8211;name</i> option. A commit object can be reverted with the <i>&#8211;revert</i> option. The log and author information are those of the commit object.</p>
+<p> Import one or more patches from a different branch or a commit object into the current series. By default, the name of the imported patch is used as the name of the current patch. It can be overridden with the <i>--name</i> option. A commit object can be reverted with the <i>--revert</i> option. The log and author information are those of the commit object.</p>
 <h2>OPTIONS</h2>
-<p> -n NAME, &#8211;name NAME</p>
+<p> -n NAME, --name NAME</p>
 <dl>
 <dd> Use NAME as the patch name.</dd></dl>
-<p> -B REF-BRANCH, &#8211;ref-branch REF-BRANCH</p>
+<p> -B REF-BRANCH, --ref-branch REF-BRANCH</p>
 <dl>
 <dd> Pick patches from BRANCH.</dd></dl>
-<p> -r, &#8211;revert</p>
+<p> -r, --revert</p>
 <dl>
 <dd> Revert the given commit object.</dd></dl>
-<p> -p COMMITID, &#8211;parent COMMITID</p>
+<p> -p COMMITID, --parent COMMITID</p>
 <dl>
 <dd> Use COMMITID as parent.</dd></dl>
-<p> -x, &#8211;expose</p>
+<p> -x, --expose</p>
 <dl>
 <dd> Append the imported commit id to the patch log.</dd></dl>
-<p> &#8211;fold</p>
+<p> --fold</p>
 <dl>
 <dd> Fold the commit object into the current patch.</dd></dl>
-<p> &#8211;update</p>
+<p> --update</p>
 <dl>
 <dd> Like fold but only update the current patch files.</dd></dl>
-<p> -f FILE, &#8211;file FILE</p>
+<p> -f FILE, --file FILE</p>
 <dl>
 <dd> Only fold the given file (can be used multiple times).</dd></dl>
-<p> &#8211;unapplied</p>
+<p> --unapplied</p>
 <dl>
 <dd> Keep the patch unapplied.</dd></dl>
 <h2>STGIT</h2>

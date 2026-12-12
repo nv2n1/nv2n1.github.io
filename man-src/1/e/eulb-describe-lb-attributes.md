@@ -10,10 +10,10 @@ description: "eulb-describe-lb-attributes – Show a load balancer's attributes"
 
 <p> eulb-describe-lb-attributes &#8211; Show a load balancer&#8217;s attributes</p>
 <h2>SYNOPSIS</h2>
-<p> eulb-describe-lb-attributes [&#8211;show-empty-fields] [-U URL]</p>
+<p> eulb-describe-lb-attributes [--show-empty-fields] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ELB</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ELB</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Show a load balancer&#8217;s attributes</p>
 <h3>positional arguments:</h3>

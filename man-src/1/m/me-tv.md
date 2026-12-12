@@ -10,7 +10,7 @@ description: "me-tv – a digital television (DVB) viewer for GNOME"
 
 <p> me-tv &#8211; a digital television (DVB) viewer for GNOME</p>
 <h2>SYNOPSIS</h2>
-<p> <code>me-tv</code> <i>[-?|&#8211;help]</i> <i>[-v|&#8211;verbose]</i> <i>[-s|&#8211;safe-mode]</i> <i>[-m|&#8211;minimised]</i> <i>[&#8211;disable-epg]</i> <i>[&#8211;disable-epg-thread]</i> <i>[&#8211;no-screensaver-inhibit]</i> <i>[&#8211;devices]</i> <i>[&#8211;read-timeout]</i> <i>[&#8211;display=DISPLAY]</i> </p>
+<p> <code>me-tv</code> <i>[-?|&#8211;help]</i> <i>[-v|&#8211;verbose]</i> <i>[-s|&#8211;safe-mode]</i> <i>[-m|&#8211;minimised]</i> <i>[--disable-epg]</i> <i>[--disable-epg-thread]</i> <i>[--no-screensaver-inhibit]</i> <i>[--devices]</i> <i>[--read-timeout]</i> <i>[--display=DISPLAY]</i> </p>
 <h2>DESCRIPTION</h2>
 <p> Me TV is a GTK desktop application for watching digital television services that use the DVB standard. Me TV works with DVB-T/C/S and ATSC cards that have kernel driver support. </p>
 <p> Me TV uses the xine video player to render its output onto its video window. Me TV reads the Electronic Program Guide (EPG) data that is transmitted over the air to populate a built-in program guide which can be used for scheduling recordings. </p>
@@ -32,7 +32,7 @@ description: "me-tv – a digital television (DVB) viewer for GNOME"
 <dt><code>--no-screensaver-inhibit</code></dt>
 <dd> Tells Me TV not to call the screensaver Inhibit/UnInhibit methods for GNOME Screensaver.</dd>
 <dt><code>--devices</code></dt>
-<dd> Only use the specified frontend devices. You can specify more than one device by using a comma or colon separator. (e.g. &#8211;devices=/dev/dvb/adapter0/frontend1)</dd>
+<dd> Only use the specified frontend devices. You can specify more than one device by using a comma or colon separator. (e.g. --devices=/dev/dvb/adapter0/frontend1)</dd>
 <dt><code>--read-timeout</code></dt>
 <dd> How long to wait (in seconds) before timing out while waiting for data from demuxer (default 5)</dd>
 <dt><code>--display=DISPLAY</code></dt>

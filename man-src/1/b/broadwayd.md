@@ -11,7 +11,7 @@ description: "broadwayd – Broadway display server"
 <p> broadwayd &#8211; Broadway display server </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>broadwayd</code> [&#8211;port&nbsp;<i>PORT</i>] [&#8211;address&nbsp;<i>ADDRESS</i>] [&#8211;unixsocket&nbsp;<i>ADDRESS</i>] [<i>:DISPLAY</i>]</dt></dl>
+<dt> <code>broadwayd</code> [--port&nbsp;<i>PORT</i>] [--address&nbsp;<i>ADDRESS</i>] [--unixsocket&nbsp;<i>ADDRESS</i>] [<i>:DISPLAY</i>]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>broadwayd</code></p>
 <dd>is a display server for the Broadway GDK backend. It allows multiple GTK+ applications to display their windows in the same web browser, by connecting to broadwayd. </dd>
@@ -37,12 +37,12 @@ openssl passwd -1  &gt; ~/.config/broadway.passwd
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> &#8211;port</p>
+<p> --port</p>
 <dl>
 <dd> Use <i>PORT</i> as the HTTP port, instead of the default 8080 + (<i>DISPLAY</i> &#8211; 1).</dd></dl>
-<p> &#8211;address</p>
+<p> --address</p>
 <dl>
 <dd> Use <i>ADDRESS</i> as the HTTP address, instead of the default <a rel="nofollow" href="http://127.0.0.1:">http://127.0.0.1:</a><i>PORT</i>.</dd></dl>
-<p> &#8211;unixsocket</p>
+<p> --unixsocket</p>
 <dl>
-<dd> Use <i>ADDRESS</i> as the unix domain socket address. This option overrides &#8211;address and &#8211;port. It is available only on Unix-like systems.</dd></dl>
+<dd> Use <i>ADDRESS</i> as the unix domain socket address. This option overrides --address and --port. It is available only on Unix-like systems.</dd></dl>

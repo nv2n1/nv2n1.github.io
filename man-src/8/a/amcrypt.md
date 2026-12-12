@@ -18,7 +18,7 @@ description: "amcrypt – reference crypt program for Amanda symmetric data encr
 <p> <code>amcrypt</code> calls <code>amaespipe</code> and pass the <code>passphrase</code> through file descriptor 3. The passphrase should be stored in ~amanda/.am_passphrase.</p>
 <h2>How To Create Encryption Keys For Amcrypt</h2>
 <p>1. Create 65 random encryption keys and encrypt those keys using gpg. Reading from /dev/random may take indefinitely long if kernel&#8217;s random entropy pool is empty. If that happens, do some other work on some other console (use keyboard, mouse and disks). </p>
-<p> head -c 2925 /dev/random | uuencode -m &#8211; | head -n 66 | tail -n 65 \ | gpg &#8211;symmetric -a &gt; ~amanda/.gnupg/am_key.gpg </p>
+<p> head -c 2925 /dev/random | uuencode -m &#8211; | head -n 66 | tail -n 65 \ | gpg --symmetric -a &gt; ~amanda/.gnupg/am_key.gpg </p>
 <p> This will ask for a passphrase. Remember this passphrase as you will need it in the next step. </p>
 <p> 2. Store the passphrase inside the home-directory of the AMANDA-user and protect it with proper permissions: </p>
 <pre>echo my_secret_passphrase &gt; ~amanda/.am_passphrase

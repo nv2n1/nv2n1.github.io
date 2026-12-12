@@ -10,7 +10,7 @@ description: "apt-mark – show, set and unset various settings for a package"
 <p>apt-mark &#8211; show, set and unset various settings for a package</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>apt-mark</code> {<code>-f=</code><i>filename</i> | {auto | manual}&nbsp;<i>pkg</i>&#8230; | {showauto | showmanual}&nbsp;[<i>pkg</i>&#8230;] } | {-v | &#8211;version} | {-h | &#8211;help}</dt>
+<dt> <code>apt-mark</code> {<code>-f=</code><i>filename</i> | {auto | manual}&nbsp;<i>pkg</i>&#8230; | {showauto | showmanual}&nbsp;[<i>pkg</i>&#8230;] } | {-v | --version} | {-h | --help}</dt>
 <dt> <code>apt-mark</code> {hold | unhold | install | remove | purge}&nbsp;<i>pkg</i>&#8230; | {showhold | showinstall | showremove | showpurge}&nbsp;[<i>pkg</i>&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>apt-mark</code></p>

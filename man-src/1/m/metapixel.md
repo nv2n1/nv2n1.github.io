@@ -13,7 +13,7 @@ description: "metapixel – generator for photomosaics"
 <dl>
 <dt> <code>metapixel-prepare</code> [<i>options</i>] [<i>srcdir</i>] [<i>destdir</i>] </dt>
 <dd>prepares the pictures in <i>srcdir</i> by creating resized images and a table file in <i>destdir</i> </dd>
-<dt> <code>metapixel</code> [<i>options</i>] [&#8211;metapixel&nbsp;<i>input.jpg</i>&nbsp;<i>output.png</i>&nbsp;&#8211;library&nbsp;<i>destdir</i>] </dt>
+<dt> <code>metapixel</code> [<i>options</i>] [--metapixel&nbsp;<i>input.jpg</i>&nbsp;<i>output.png</i>&nbsp;&#8211;library&nbsp;<i>destdir</i>] </dt>
 <dd>creates a photomosaic <i>output.png</i> using <i>input.jpg</i> as the input image and <i>destdir/tables.mxt</i> as table file </dd>
 </dl>
 <h2>DESCRIPTION</h2>
@@ -22,9 +22,9 @@ description: "metapixel – generator for photomosaics"
 <p> <code>metapixel-prepare</code> is a utility that needs to be run before metapixel can be used. It prepares your source images so that they can be used by <code>metapixel</code> to create the actual photomosaic. </p>
 <h2>USAGE</h2>
 <p> <code>metapixel-prepare </code><i>srcdir</i> <i>destdir</i> has to be run first. <i>srcdir</i> is the path to the directory containing the source images, e.g. <i>~/Pictures/Holidays</i>. <i>destdir</i>, e.g. <i>~/.metapixel</i>, is the path to the directory where you want to store the rescaled images and the <i>tables.mxt</i> index file. This directory should be created manually before running <code>metapixel-prepare</code>. </p>
-<p> <code>metapixel --metapixel </code><i>input.jpg</i> <i>output.png</i> &#8211;library <i>destdir</i> is then used to transform an image (<i>input.jpg</i>) into a mosaic (<i>output.png</i>) using the source images (described by <i>destdir/tables.mxt</i>). </p>
+<p> <code>metapixel --metapixel </code><i>input.jpg</i> <i>output.png</i> --library <i>destdir</i> is then used to transform an image (<i>input.jpg</i>) into a mosaic (<i>output.png</i>) using the source images (described by <i>destdir/tables.mxt</i>). </p>
 <h2>OPTIONS</h2>
-<p> The options are described in the README file or by running <code>metapixel</code> or <code>metapixel-prepare</code> with the &#8211;help option. </p>
+<p> The options are described in the README file or by running <code>metapixel</code> or <code>metapixel-prepare</code> with the --help option. </p>
 <h2>SEE ALSO</h2>
 <p> The README file is included in the Metapixel distribution. </p>
 <h2>AUTHOR</h2>

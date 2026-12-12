@@ -21,7 +21,7 @@ description: "opahostsmanalysis"
 <p>opahostsmanalysis [-b|-e] [-s] [-d <i>dir</i>]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text.</dd>
 <dt>-b</dt>
 <dd>Baseline mode. Default is the compare/check mode.</dd>

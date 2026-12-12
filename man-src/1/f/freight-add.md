@@ -33,7 +33,7 @@ description: "freight-add – add a package to Freight"
 <dt><code>FREIGHT_CONF</code></dt>
 <dd> The pathname of an alternate configuration file. See <code><a href="/docs/linux/man/5-freight/">freight</a></code>(5).</dd>
 <dt><code>FREIGHT_ADD_ERROR</code></dt>
-<dd> If not empty acts as &#8211;add-error option.</dd></dl>
+<dd> If not empty acts as --add-error option.</dd></dl>
 <h2>THEME SONG</h2>
 <p> The New Pornographers &#8211; &quot;All the Old Showstoppers&quot;</p>
 <h2>AUTHOR</h2>

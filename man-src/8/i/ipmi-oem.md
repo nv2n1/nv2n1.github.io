@@ -363,7 +363,7 @@ description: "ipmi-oem – IPMI OEM utility"
 <dl>
 <dl>
 <dt><code>get-led</code></dt>
-<dd>This OEM command will output current LED mode. <i>off</i> indicates the LED is steady off, <i>on</i> indicates the LED is steady on, <i>standby</i> indicates the LED blinks at a 100ms on, 2900ms off rate, <i>slow</i> indicates the LED is blinking at 1Hz, and <i>fast</i> indicates the LED is blinking at 4Hz. If the verbose option is set, sensor names will be output with their entity ID and instance when appropriate. (Similar to the <i>&#8211;entity-sensor-names</i> option in <code>ipmi-sensors.)</code> This OEM command requires access to the SDR. Command confirmed to work on Sun Fire 4140 with ILOM.</dd>
+<dd>This OEM command will output current LED mode. <i>off</i> indicates the LED is steady off, <i>on</i> indicates the LED is steady on, <i>standby</i> indicates the LED blinks at a 100ms on, 2900ms off rate, <i>slow</i> indicates the LED is blinking at 1Hz, and <i>fast</i> indicates the LED is blinking at 4Hz. If the verbose option is set, sensor names will be output with their entity ID and instance when appropriate. (Similar to the <i>--entity-sensor-names</i> option in <code>ipmi-sensors.)</code> This OEM command requires access to the SDR. Command confirmed to work on Sun Fire 4140 with ILOM.</dd>
 <dt><code>set-led </code><i>record_id</i> <i>off|on|standby|slow|fast</i></dt>
 <dd>This OEM command will configure LED modes. (See <i>get-led</i> above for description on LED modes.) This OEM command requires access to the SDR. Command confirmed to work on Sun Fire 4140 with ILOM.</dd></dl>
 </dl>

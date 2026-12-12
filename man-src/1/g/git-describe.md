@@ -15,49 +15,49 @@ git describe[--all][--tags][--contains][--abbrev = &lt;n&gt;][&lt;commit - ish&g
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> The command finds the most recent tag that is reachable from a commit. If the tag points to the commit, then only the tag is shown. Otherwise, it suffixes the tag name with the number of additional commits on top of the tagged object and the abbreviated object name of the most recent commit. The result is a &quot;human-readable&quot; object name which can also be used to identify the commit to other git commands. </p>
-<p> By default (without &#8211;all or &#8211;tags) <code>git describe</code> only shows annotated tags. For more information about creating annotated tags see the -a and -s options to <code><a href="/docs/linux/man/1-git-tag/">git-tag</a></code>(1). </p>
+<p> By default (without --all or --tags) <code>git describe</code> only shows annotated tags. For more information about creating annotated tags see the -a and -s options to <code><a href="/docs/linux/man/1-git-tag/">git-tag</a></code>(1). </p>
 <p> If the given object refers to a blob, it will be described as <code>&lt;commit-ish&gt;:&lt;path&gt;</code>, such that the blob can be found at <code>&lt;path&gt;</code> in the <code>&lt;commit-ish&gt;</code>, which itself describes the first commit in which this blob occurs in a reverse revision walk from HEAD.</p>
 <h2>OPTIONS</h2>
 <p> &lt;commit-ish&gt;&#8230;</p>
 <dl>
 <dd> Commit-ish object names to describe. Defaults to HEAD if omitted.</dd></dl>
-<p> &#8211;dirty[=&lt;mark&gt;], &#8211;broken[=&lt;mark&gt;]</p>
+<p> --dirty[=&lt;mark&gt;], --broken[=&lt;mark&gt;]</p>
 <dl>
-<dd> Describe the state of the working tree. When the working tree matches HEAD, the output is the same as &quot;git describe HEAD&quot;. If the working tree has local modification &quot;-dirty&quot; is appended to it. If a repository is corrupt and Git cannot determine if there is local modification, Git will error out, unless &#8216;&#8211;broken&#8217; is given, which appends the suffix &quot;-broken&quot; instead.</dd></dl>
-<p> &#8211;all</p>
+<dd> Describe the state of the working tree. When the working tree matches HEAD, the output is the same as &quot;git describe HEAD&quot;. If the working tree has local modification &quot;-dirty&quot; is appended to it. If a repository is corrupt and Git cannot determine if there is local modification, Git will error out, unless &#8216;--broken&#8217; is given, which appends the suffix &quot;-broken&quot; instead.</dd></dl>
+<p> --all</p>
 <dl>
 <dd> Instead of using only the annotated tags, use any ref found in <code>refs/</code> namespace. This option enables matching any known branch, remote-tracking branch, or lightweight tag.</dd></dl>
-<p> &#8211;tags</p>
+<p> --tags</p>
 <dl>
 <dd> Instead of using only the annotated tags, use any tag found in <code>refs/tags</code> namespace. This option enables matching a lightweight (non-annotated) tag.</dd></dl>
-<p> &#8211;contains</p>
+<p> --contains</p>
 <dl>
-<dd> Instead of finding the tag that predates the commit, find the tag that comes after the commit, and thus contains it. Automatically implies &#8211;tags.</dd></dl>
-<p> &#8211;abbrev=&lt;n&gt;</p>
+<dd> Instead of finding the tag that predates the commit, find the tag that comes after the commit, and thus contains it. Automatically implies --tags.</dd></dl>
+<p> --abbrev=&lt;n&gt;</p>
 <dl>
 <dd> Instead of using the default number of hexadecimal digits (which will vary according to the number of objects in the repository with a default of 7) of the abbreviated object name, use &lt;n&gt; digits, or as many digits as needed to form a unique object name. An &lt;n&gt; of 0 will suppress long format, only showing the closest tag.</dd></dl>
-<p> &#8211;candidates=&lt;n&gt;</p>
+<p> --candidates=&lt;n&gt;</p>
 <dl>
 <dd> Instead of considering only the 10 most recent tags as candidates to describe the input commit-ish consider up to &lt;n&gt; candidates. Increasing &lt;n&gt; above 10 will take slightly longer but may produce a more accurate result. An &lt;n&gt; of 0 will cause only exact matches to be output.</dd></dl>
-<p> &#8211;exact-match</p>
+<p> --exact-match</p>
 <dl>
-<dd> Only output exact matches (a tag directly references the supplied commit). This is a synonym for &#8211;candidates=0.</dd></dl>
-<p> &#8211;debug</p>
+<dd> Only output exact matches (a tag directly references the supplied commit). This is a synonym for --candidates=0.</dd></dl>
+<p> --debug</p>
 <dl>
 <dd> Verbosely display information about the searching strategy being employed to standard error. The tag name will still be printed to standard out.</dd></dl>
-<p> &#8211;long</p>
+<p> --long</p>
 <dl>
 <dd> Always output the long format (the tag, the number of commits and the abbreviated commit name) even when it matches a tag. This is useful when you want to see parts of the commit object name in &quot;describe&quot; output, even when the commit in question happens to be a tagged version. Instead of just emitting the tag name, it will describe such a commit as v1.2-0-gdeadbee (0th commit since tag v1.2 that points at object deadbee&#8230;.).</dd></dl>
-<p> &#8211;match &lt;pattern&gt;</p>
+<p> --match &lt;pattern&gt;</p>
 <dl>
 <dd> Only consider tags matching the given <code><a href="/docs/linux/man/7-glob/">glob</a>(7)</code> pattern, excluding the &quot;refs/tags/&quot; prefix. If used with <code>--all</code>, it also considers local branches and remote-tracking references matching the pattern, excluding respectively &quot;refs/heads/&quot; and &quot;refs/remotes/&quot; prefix; references of other types are never considered. If given multiple times, a list of patterns will be accumulated, and tags matching any of the patterns will be considered. Use <code>--no-match</code> to clear and reset the list of patterns.</dd></dl>
-<p> &#8211;exclude &lt;pattern&gt;</p>
+<p> --exclude &lt;pattern&gt;</p>
 <dl>
-<dd> Do not consider tags matching the given <code><a href="/docs/linux/man/7-glob/">glob</a>(7)</code> pattern, excluding the &quot;refs/tags/&quot; prefix. If used with <code>--all</code>, it also does not consider local branches and remote-tracking references matching the pattern, excluding respectively &quot;refs/heads/&quot; and &quot;refs/remotes/&quot; prefix; references of other types are never considered. If given multiple times, a list of patterns will be accumulated and tags matching any of the patterns will be excluded. When combined with &#8211;match a tag will be considered when it matches at least one &#8211;match pattern and does not match any of the &#8211;exclude patterns. Use <code>--no-exclude</code> to clear and reset the list of patterns.</dd></dl>
-<p> &#8211;always</p>
+<dd> Do not consider tags matching the given <code><a href="/docs/linux/man/7-glob/">glob</a>(7)</code> pattern, excluding the &quot;refs/tags/&quot; prefix. If used with <code>--all</code>, it also does not consider local branches and remote-tracking references matching the pattern, excluding respectively &quot;refs/heads/&quot; and &quot;refs/remotes/&quot; prefix; references of other types are never considered. If given multiple times, a list of patterns will be accumulated and tags matching any of the patterns will be excluded. When combined with --match a tag will be considered when it matches at least one --match pattern and does not match any of the --exclude patterns. Use <code>--no-exclude</code> to clear and reset the list of patterns.</dd></dl>
+<p> --always</p>
 <dl>
 <dd> Show uniquely abbreviated commit object as fallback.</dd></dl>
-<p> &#8211;first-parent</p>
+<p> --first-parent</p>
 <dl>
 <dd> Follow only the first parent commit upon seeing a merge commit. This is useful when you wish to not match tags on branches merged in the history of the target commit.</dd></dl>
 <h2>EXAMPLES</h2>
@@ -79,7 +79,7 @@ v1.0.4-14-g2414721
 v1.0.4
 </pre>
 </dd></dl>
-<p> With &#8211;all, the command can use branch heads as references, so the output shows the reference path as well: </p>
+<p> With --all, the command can use branch heads as references, so the output shows the reference path as well: </p>
 <dl>
 <dd>
 [torvalds @g5 git] $ git describe&#8211; all&#8211; abbrev = 4 v1 .0.5 ^ 2 tags / v1 .0.0 &#8211; 21 &#8211; g975b
@@ -91,7 +91,7 @@ v1.0.4
                                                    heads / lt / describe - 7 - g975b
 </code></pre>
 </dd></dl>
-<p> With &#8211;abbrev set to 0, the command can be used to find the closest tagname without any suffix: </p>
+<p> With --abbrev set to 0, the command can be used to find the closest tagname without any suffix: </p>
 <dl>
 <dd>
 <pre>

@@ -59,7 +59,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
  virt-builder fedora-20 --root-password file:/tmp/rootpw
 </pre>
 <p> Create a Fedora 20 image. The root password is taken from the file <i>/tmp/rootpw</i>. </p>
-<p> Note if you <i>don&#8217;t</i> set <i>&#8211;root-password</i> then the guest is given a <i>random</i> root password. </p>
+<p> Note if you <i>don&#8217;t</i> set <i>--root-password</i> then the guest is given a <i>random</i> root password. </p>
 <p> You can also create user accounts. See &#8220;USERS AND PASSWORDS&#8221; below.</p>
 <h3>Set the hostname</h3>
 <pre>
@@ -81,7 +81,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
  virt-builder fedora-20 --update --selinux-relabel
 </pre>
 <h3>Customizing the installation</h3>
-<p> There are many options that let you customize the installation. These include: <i>&#8211;run</i>/<i>&#8211;run-command</i>, which run a shell script or command while the disk image is being generated and lets you add or edit files that go into the disk image. <i>&#8211;firstboot</i>/<i>&#8211;firstboot-command</i>, which let you add scripts/commands that are run the first time the guest boots. <i>&#8211;edit</i> to edit files. <i>&#8211;upload</i> to upload files. </p>
+<p> There are many options that let you customize the installation. These include: <i>--run</i>/<i>--run-command</i>, which run a shell script or command while the disk image is being generated and lets you add or edit files that go into the disk image. <i>--firstboot</i>/<i>--firstboot-command</i>, which let you add scripts/commands that are run the first time the guest boots. <i>--edit</i> to edit files. <i>--upload</i> to upload files. </p>
 <p> For example: </p>
 <pre>
  cat &lt;&lt;'EOF' &gt; /tmp/yum-update.sh
@@ -116,27 +116,27 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
  mkdir /tmp/mount
  mount LABEL=EXTRA /tmp/mount
 </pre>
-<p> You can have multiple <i>&#8211;attach</i> options, and the format can be any disk format (not just an ISO). </p>
-<p> See also: <i>&#8211;run</i>, &#8220;Installing packages at build time from a side repository&#8221;, <i><a href="/docs/linux/man/1-genisoimage/">genisoimage</a></i>(1), <i><a href="/docs/linux/man/1-virt-make-fs/">virt-make-fs</a></i>(1).</p>
+<p> You can have multiple <i>--attach</i> options, and the format can be any disk format (not just an ISO). </p>
+<p> See also: <i>--run</i>, &#8220;Installing packages at build time from a side repository&#8221;, <i><a href="/docs/linux/man/1-genisoimage/">genisoimage</a></i>(1), <i><a href="/docs/linux/man/1-virt-make-fs/">virt-make-fs</a></i>(1).</p>
 <dt><code>--attach-format</code> FORMAT</dt>
-<dd> Specify the disk format for the next <i>&#8211;attach</i> option. The <tt>&quot;FORMAT&quot;</tt> is usually <tt>&quot;raw&quot;</tt> or <tt>&quot;qcow2&quot;</tt>. Use <tt>&quot;raw&quot;</tt> for ISOs.</dd>
+<dd> Specify the disk format for the next <i>--attach</i> option. The <tt>&quot;FORMAT&quot;</tt> is usually <tt>&quot;raw&quot;</tt> or <tt>&quot;qcow2&quot;</tt>. Use <tt>&quot;raw&quot;</tt> for ISOs.</dd>
 <dt><code>--cache</code> DIR</dt>
 <dt><code>--no-cache</code></dt>
-<dd> <i>&#8211;cache</i> DIR sets the directory to use/check for cached template files. If not set, defaults to either <i></i>$XDG_CACHE_HOME<i>/virt-builder/</i> or <i></i>$HOME<i>/.cache/virt-builder/</i>. </dd>
-<p> <i>&#8211;no-cache</i> disables template caching.</p>
+<dd> <i>--cache</i> DIR sets the directory to use/check for cached template files. If not set, defaults to either <i></i>$XDG_CACHE_HOME<i>/virt-builder/</i> or <i></i>$HOME<i>/.cache/virt-builder/</i>. </dd>
+<p> <i>--no-cache</i> disables template caching.</p>
 <dt><code>--cache-all-templates</code></dt>
 <dd> Download all templates to the cache and then exit. See &#8220;CACHING&#8221;. </dd>
-<p> Note this doesn&#8217;t cache everything. More templates might be uploaded. Also this doesn&#8217;t cache packages (the <i>&#8211;install</i>, <i>&#8211;update</i> options).</p>
+<p> Note this doesn&#8217;t cache everything. More templates might be uploaded. Also this doesn&#8217;t cache packages (the <i>--install</i>, <i>--update</i> options).</p>
 <dt><code>--check-signature</code></dt>
 <dt><code>--no-check-signature</code></dt>
-<dd> Check/don&#8217;t check the digital signature of the OS template. The default is to check the signature and exit if it is not correct. Using <i>&#8211;no-check-signature</i> bypasses this check. </dd>
-<p> See also <i>&#8211;fingerprint</i>.</p>
+<dd> Check/don&#8217;t check the digital signature of the OS template. The default is to check the signature and exit if it is not correct. Using <i>--no-check-signature</i> bypasses this check. </dd>
+<p> See also <i>--fingerprint</i>.</p>
 <dt><code>--colors</code></dt>
 <dt><code>--colours</code></dt>
 <dd> Use ANSI colour sequences to colourize messages. This is the default when the output is a tty. If the output of the program is redirected to a file, ANSI colour sequences are disabled unless you use this option.</dd>
 <dt><code>--curl</code> CURL</dt>
 <dd> Specify an alternate <i><a href="/docs/linux/man/1-curl/">curl</a></i>(1) binary. You can also use this to add curl parameters, for example to disable https certificate checks: </dd>
-<p>virt &#8211; builder&#8211; curl &#8220;curl &#8211;insecure&#8221;[&#8230;]</p>
+<p>virt &#8211; builder&#8211; curl &#8220;curl --insecure&#8221;[&#8230;]</p>
 <dt><code>--delete-cache</code></dt>
 <dd> Delete the template cache. See &#8220;CACHING&#8221;.</dd>
 <dt><code>--no-delete-on-failure</code></dt>
@@ -148,25 +148,25 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dt><code>--format</code> qcow2</dt>
 <dt><code>--format</code> raw</dt>
 <dd> For ordinary builds, this selects the output format. The default is <i>raw</i>. </dd>
-<p> With <i>&#8211;get-kernel</i> this specifies the input format. </p>
+<p> With <i>--get-kernel</i> this specifies the input format. </p>
 <p> To create an old-style qcow2 file (for compatibility with RHEL 6 or very old qemu &lt; 1.1), after running virt-builder, use this command: </p>
 <pre>
  qemu-img amend -f qcow2 -o compat=0.10 output.qcow2
 </pre>
 <dt><code>--get-kernel</code> IMAGE</dt>
 <dd> This option extracts the kernel and initramfs from a previously built disk image called <tt>&quot;IMAGE&quot;</tt> (in fact it works for any VM disk image, not just ones built using virt-builder). </dd>
-<p> The kernel and initramfs are written to the current directory, unless you also specify the <i>&#8211;output</i> <tt>&quot;outputdir&quot;</tt> <code>directory</code> name. </p>
-<p> The format of the disk image is automatically detected unless you specify it by using the <i>&#8211;format</i> option. </p>
+<p> The kernel and initramfs are written to the current directory, unless you also specify the <i>--output</i> <tt>&quot;outputdir&quot;</tt> <code>directory</code> name. </p>
+<p> The format of the disk image is automatically detected unless you specify it by using the <i>--format</i> option. </p>
 <p> In the case where the guest contains multiple kernels, the one with the highest version number is chosen. To extract arbitrary kernels from the disk image, see <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1). To extract the entire <i>/boot</i> directory of a guest, see <i><a href="/docs/linux/man/1-virt-copy-out/">virt-copy-out</a></i>(1).</p>
 <dt><code>--gpg</code> GPG</dt>
 <dd> Specify an alternate <i><a href="/docs/linux/man/1-gpg/">gpg</a></i>(1) (GNU Privacy Guard) binary. You can also use this to add gpg parameters, for example to specify an alternate home directory: </dd>
-<p>virt &#8211; builder&#8211; gpg &#8220;gpg &#8211;homedir /tmp&#8221;[&#8230;]</p>
+<p>virt &#8211; builder&#8211; gpg &#8220;gpg --homedir /tmp&#8221;[&#8230;]</p>
 <dt><code>-l</code></dt>
 <dt><code>--list</code></dt>
 <dt><code>--list --list-format</code> format</dt>
 <dt><code>--list --long</code></dt>
 <dd> List available templates. </dd>
-<p> It is possible to choose with <i>&#8211;list-format</i> the output format for the list templates:</p>
+<p> It is possible to choose with <i>--list-format</i> the output format for the list templates:</p>
 <dl>
 <dl>
 <dt><code>short</code></dt>
@@ -179,13 +179,13 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 </dl>
 <dl>
 <dd>
-<p> <i>&#8211;long</i> is a shorthand for the <tt>&quot;long&quot;</tt> format. </p>
-<p> See also: <i>&#8211;source</i>, <i>&#8211;notes</i>, &#8220;SOURCES OF TEMPLATES&#8221;.</dd></dl>
+<p> <i>--long</i> is a shorthand for the <tt>&quot;long&quot;</tt> format. </p>
+<p> See also: <i>--source</i>, <i>--notes</i>, &#8220;SOURCES OF TEMPLATES&#8221;.</dd></dl>
 <dt><code>--machine-readable</code></dt>
 <dd> This option is used to make the output more machine friendly when being parsed by other programs. See &#8220;MACHINE READABLE OUTPUT&#8221; below.</dd>
 <dt><code>-m</code> MB</dt>
 <dt><code>--memsize</code> MB</dt>
-<dd> Change the amount of memory allocated to <i>&#8211;run</i> scripts. Increase this if you find that <i>&#8211;run</i> scripts or the <i>&#8211;install</i> option are running out of memory. </dd>
+<dd> Change the amount of memory allocated to <i>--run</i> scripts. Increase this if you find that <i>--run</i> scripts or the <i>--install</i> option are running out of memory. </dd>
 <p> The default can be found with this command: </p>
 <pre>
  guestfish get-memsize
@@ -193,11 +193,11 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dt><code>--network</code></dt>
 <dt><code>--no-network</code></dt>
 <dd> Enable or disable network access from the guest during the installation. </dd>
-<p> Enabled is the default. Use <i>&#8211;no-network</i> to disable access. </p>
+<p> Enabled is the default. Use <i>--no-network</i> to disable access. </p>
 <p> The network only allows outgoing connections and has other minor limitations. See &#8220;NETWORK&#8221; in <i><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></i>(1). </p>
-<p> If you use <i>&#8211;no-network</i> then certain other options such as <i>&#8211;install</i> will not work. </p>
+<p> If you use <i>--no-network</i> then certain other options such as <i>--install</i> will not work. </p>
 <p> This does not affect whether the guest can access the network once it has been booted, because that is controlled by your hypervisor or cloud environment and has nothing to do with virt-builder. </p>
-<p> Generally speaking you should <i>not</i> use <i>&#8211;no-network</i>. But here are some reasons why you might want to:</p>
+<p> Generally speaking you should <i>not</i> use <i>--no-network</i>. But here are some reasons why you might want to:</p>
 <dl>
 <dl>
 <dt>1.</dt>
@@ -215,14 +215,14 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dd> Do not sync the output file on exit. </dd>
 <p> Virt-builder fsync&#8217;s the output file or disk image when it exits. </p>
 <p> The reason is that qemu/KVM&#8217;s default caching mode is <tt>&quot;none&quot;</tt> or <tt>&quot;directsync&quot;</tt>, both of which bypass the host page cache. Therefore these would not work correctly if you immediately started the guest after running virt-builder &#8211; they would not see the complete output file. (Note that you should not use these caching modes &#8211; they are fundamentally broken for this and other reasons.) </p>
-<p> If you are not using these broken caching modes, you can use <i>&#8211;no-sync</i> to avoid this unnecessary sync and gain considerable extra performance.</p>
+<p> If you are not using these broken caching modes, you can use <i>--no-sync</i> to avoid this unnecessary sync and gain considerable extra performance.</p>
 <dt><code>--notes</code> os-version</dt>
 <dd> List any notes associated with this guest, then exit (this does not do the install).</dd>
 <dt><code>-o</code> filename</dt>
 <dt><code>--output</code> filename</dt>
 <dd> Write the output to <i>filename</i>. If you don&#8217;t specify this option, then the output filename is generated by taking the <tt>&quot;os-version&quot;</tt> string and adding <tt>&quot;.img&quot;</tt> (for raw format) or <tt>&quot;.qcow2&quot;</tt> (for qcow2 format). </dd>
 <p> Note that the output filename could be a device, partition or logical volume. </p>
-<p> When used with <i>&#8211;get-kernel</i>, this option specifies the output directory.</p>
+<p> When used with <i>--get-kernel</i>, this option specifies the output directory.</p>
 <dt><code>--print-cache</code></dt>
 <dd> Print information about the template cache. See &#8220;CACHING&#8221;.</dd>
 <dt><code>-q</code></dt>
@@ -234,14 +234,14 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <p> If the size is not specified, then one of two things happens. If the output is a file, then the size is the same as the template. If the output is a device, partition, etc then the size of that device is used. </p>
 <p> To specify size in bytes, the number must be followed by the lowercase letter <i>b</i>, eg: <tt>&quot;--size 10737418240b&quot;</tt>.</p>
 <dt><code>--smp</code> N</dt>
-<dd> Enable N ≥ 2 virtual CPUs for <i>&#8211;run</i> scripts to use.</dd>
+<dd> Enable N ≥ 2 virtual CPUs for <i>--run</i> scripts to use.</dd>
 <dt><code>--source</code> URL</dt>
 <dd> Set the source URL to look for indexes. </dd>
 <p> You can give this option multiple times to specify multiple sources. </p>
 <p> See also &#8220;SOURCES OF TEMPLATES&#8221; below. </p>
-<p> Note that you should not point <i>&#8211;source</i> to sources that you don&#8217;t trust (unless the source is signed by someone you do trust). See also the <i>&#8211;no-network</i> option.</p>
+<p> Note that you should not point <i>--source</i> to sources that you don&#8217;t trust (unless the source is signed by someone you do trust). See also the <i>--no-network</i> option.</p>
 <dt><code>--no-warn-if-partition</code></dt>
-<dd> Do not emit a warning if the output device is a partition. This warning avoids a common user error when writing to a USB key or external drive, when you should normally write to the whole device (<i>&#8211;output /dev/sdX</i>), not to a partition on the device (<i>&#8211;output /dev/sdX1</i>). Use this option to <i>suppress</i> this warning.</dd>
+<dd> Do not emit a warning if the output device is a partition. This warning avoids a common user error when writing to a USB key or external drive, when you should normally write to the whole device (<i>--output /dev/sdX</i>), not to a partition on the device (<i>--output /dev/sdX1</i>). Use this option to <i>suppress</i> this warning.</dd>
 <dt><code>-v</code></dt>
 <dt><code>--verbose</code></dt>
 <dd> Enable debug messages and/or produce verbose output. </dd>
@@ -269,7 +269,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
  edit /some/file:\
    s/^OPT=.*/OPT=ok/
 </pre>
-<p> The commands are handled in the same order as they are in the file, as if they were specified as <i>&#8211;delete /some/file</i> on the command line.</p>
+<p> The commands are handled in the same order as they are in the file, as if they were specified as <i>--delete /some/file</i> on the command line.</p>
 <dt><code>--copy</code> SOURCE:DEST</dt>
 <dd> Copy files or directories recursively inside the guest. </dd>
 <p> Wildcards cannot be used.</p>
@@ -282,7 +282,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <pre>
  virt-customize --delete '/var/log/*.log'.
 </pre>
-<p> See also: <i>&#8211;upload</i>, <i>&#8211;scrub</i>.</p>
+<p> See also: <i>--upload</i>, <i>--scrub</i>.</p>
 <dt><code>--edit</code> FILE:EXPR</dt>
 <dd> Edit <tt>&quot;FILE&quot;</tt> using the Perl expression <tt>&quot;EXPR&quot;</tt>. </dd>
 <p> Be careful to properly quote the expression to prevent it from being altered by the shell. </p>
@@ -291,15 +291,15 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dt><code>--firstboot</code> SCRIPT</dt>
 <dd> Install <tt>&quot;SCRIPT&quot;</tt> inside the guest, so that when the guest first boots up, the script runs (as root, late in the boot process). </dd>
 <p> The script is automatically chmod +x after installation in the guest. </p>
-<p> The alternative version <i>&#8211;firstboot-command</i> is the same, but it conveniently wraps the command up in a single line script for you. </p>
-<p> You can have multiple <i>&#8211;firstboot</i> options. They run in the same order that they appear on the command line. </p>
+<p> The alternative version <i>--firstboot-command</i> is the same, but it conveniently wraps the command up in a single line script for you. </p>
+<p> You can have multiple <i>--firstboot</i> options. They run in the same order that they appear on the command line. </p>
 <p> Please take a look at &#8220;FIRST BOOT SCRIPTS&#8221; for more information and caveats about the first boot scripts. </p>
-<p> See also <i>&#8211;run</i>.</p>
+<p> See also <i>--run</i>.</p>
 <dt><code>--firstboot-command</code> &#8216;CMD+ARGS&#8216;</dt>
 <dd> Run command (and arguments) inside the guest when the guest first boots up (as root, late in the boot process). </dd>
-<p> You can have multiple <i>&#8211;firstboot</i> options. They run in the same order that they appear on the command line. </p>
+<p> You can have multiple <i>--firstboot</i> options. They run in the same order that they appear on the command line. </p>
 <p> Please take a look at &#8220;FIRST BOOT SCRIPTS&#8221; for more information and caveats about the first boot scripts. </p>
-<p> See also <i>&#8211;run</i>.</p>
+<p> See also <i>--run</i>.</p>
 <dt><code>--firstboot-install</code> PKG,PKG..</dt>
 <dd> Install the named packages (a comma-separated list). These are installed when the guest first boots using the guest&#8217;s package manager (eg. apt, yum, etc.) and the guest&#8217;s network connection. </dd>
 <p> For an overview on the different ways to install packages, see &#8220;INSTALLING PACKAGES&#8221;.</p>
@@ -308,7 +308,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dt><code>--install</code> PKG,PKG..</dt>
 <dd> Install the named packages (a comma-separated list). These are installed during the image build using the guest&#8217;s package manager (eg. apt, yum, etc.) and the host&#8217;s network connection. </dd>
 <p> For an overview on the different ways to install packages, see &#8220;INSTALLING PACKAGES&#8221;. </p>
-<p> See also <i>&#8211;update</i>, <i>&#8211;uninstall</i>.</p>
+<p> See also <i>--update</i>, <i>--uninstall</i>.</p>
 <dt><code>--link</code> TARGET:LINK[:LINK..]</dt>
 <dd> Create symbolic link(s) in the guest, starting at <tt>&quot;LINK&quot;</tt> and pointing at <tt>&quot;TARGET&quot;</tt>.</dd>
 <dt><code>--mkdir</code> DIR</dt>
@@ -328,24 +328,24 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <p> <tt>&quot;sha256&quot;</tt> and <tt>&quot;sha512&quot;</tt> require glibc ≥ 2.7 (check <i><a href="/docs/linux/man/3-crypt/">crypt</a></i>(3) inside the guest). </p>
 <p> <tt>&quot;md5&quot;</tt> will work with relatively old Linux guests (eg. RHEL 3), but is not secure against modern attacks. </p>
 <p> The default is <tt>&quot;sha512&quot;</tt> unless libguestfs detects an old guest that didn&#8217;t have support for SHA-512, in which case it will use <tt>&quot;md5&quot;</tt>. You can override libguestfs by specifying this option. </p>
-<p> Note this does not change the default password encryption used by the guest when you create new user accounts inside the guest. If you want to do that, then you should use the <i>&#8211;edit</i> option to modify <tt>&quot;/etc/sysconfig/authconfig&quot;</tt> (Fedora, RHEL) or <tt>&quot;/etc/pam.d/common-password&quot;</tt> (Debian, Ubuntu).</p>
+<p> Note this does not change the default password encryption used by the guest when you create new user accounts inside the guest. If you want to do that, then you should use the <i>--edit</i> option to modify <tt>&quot;/etc/sysconfig/authconfig&quot;</tt> (Fedora, RHEL) or <tt>&quot;/etc/pam.d/common-password&quot;</tt> (Debian, Ubuntu).</p>
 <dt><code>--root-password</code> SELECTOR</dt>
 <dd> Set the root password. </dd>
 <p> See &#8220;USERS AND PASSWORDS&#8221; for the format of the <tt>&quot;SELECTOR&quot;</tt> field, and also how to set up user accounts. </p>
-<p> Note: In virt-builder, if you <i>don&#8217;t</i> set <i>&#8211;root-password</i> then the guest is given a <i>random</i> root password.</p>
+<p> Note: In virt-builder, if you <i>don&#8217;t</i> set <i>--root-password</i> then the guest is given a <i>random</i> root password.</p>
 <dt><code>--run</code> SCRIPT</dt>
 <dd> Run the shell script (or any program) called <tt>&quot;SCRIPT&quot;</tt> on the disk image. The script runs virtualized inside a small appliance, chrooted into the guest filesystem. </dd>
 <p> The script is automatically chmod +x. </p>
-<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>&#8211;attach</i>). You can also upload data files (<i>&#8211;upload</i>). </p>
-<p> You can have multiple <i>&#8211;run</i> options. They run in the same order that they appear on the command line. </p>
-<p> See also: <i>&#8211;firstboot</i>, <i>&#8211;attach</i>, <i>&#8211;upload</i>.</p>
+<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>--attach</i>). You can also upload data files (<i>--upload</i>). </p>
+<p> You can have multiple <i>--run</i> options. They run in the same order that they appear on the command line. </p>
+<p> See also: <i>--firstboot</i>, <i>--attach</i>, <i>--upload</i>.</p>
 <dt><code>--run-command</code> &#8216;CMD+ARGS&#8216;</dt>
 <dd> Run the command and arguments on the disk image. The command runs virtualized inside a small appliance, chrooted into the guest filesystem. </dd>
-<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>&#8211;attach</i>). You can also upload data files (<i>&#8211;upload</i>). </p>
-<p> You can have multiple <i>&#8211;run-command</i> options. They run in the same order that they appear on the command line. </p>
-<p> See also: <i>&#8211;firstboot</i>, <i>&#8211;attach</i>, <i>&#8211;upload</i>.</p>
+<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>--attach</i>). You can also upload data files (<i>--upload</i>). </p>
+<p> You can have multiple <i>--run-command</i> options. They run in the same order that they appear on the command line. </p>
+<p> See also: <i>--firstboot</i>, <i>--attach</i>, <i>--upload</i>.</p>
 <dt><code>--scrub</code> FILE</dt>
-<dd> Scrub a file from the guest. This is like <i>&#8211;delete</i> except that:</dd>
+<dd> Scrub a file from the guest. This is like <i>--delete</i> except that:</dd>
 <dl>
 <dl>
 <dt>&bull;</dt>
@@ -367,7 +367,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <p> See &#8220;SUBSCRIPTION-MANAGER&#8221; for the format of the <tt>&quot;SELECTOR&quot;</tt> field.</p>
 <dt><code>--sm-register</code></dt>
 <dd> Register the guest using <tt>&quot;subscription-manager&quot;</tt>. </dd>
-<p> This requires credentials being set using <i>&#8211;sm-credentials</i>.</p>
+<p> This requires credentials being set using <i>--sm-credentials</i>.</p>
 <dt><code>--sm-remove</code></dt>
 <dd> Remove all the subscriptions from the guest using <tt>&quot;subscription-manager&quot;</tt>.</dd>
 <dt><code>--sm-unregister</code></dt>
@@ -375,7 +375,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dt><code>--ssh-inject</code> USER[:SELECTOR]</dt>
 <dd> Inject an ssh key so the given <tt>&quot;USER&quot;</tt> will be able to log in over ssh without supplying a password. The <tt>&quot;USER&quot;</tt> must exist already in the guest. </dd>
 <p> See &#8220;SSH KEYS&#8221; for the format of the <tt>&quot;SELECTOR&quot;</tt> field. </p>
-<p> You can have multiple <i>&#8211;ssh-inject</i> options, for different users and also for more keys for each user.</p>
+<p> You can have multiple <i>--ssh-inject</i> options, for different users and also for more keys for each user.</p>
 <dt><code>--timezone</code> TIMEZONE</dt>
 <dd> Set the default timezone of the guest to <tt>&quot;TIMEZONE&quot;</tt>. Use a location string like <tt>&quot;Europe/London&quot;</tt></dd>
 <dt><code>--touch</code> FILE</dt>
@@ -386,22 +386,22 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dd> This command recursively truncates all files under <tt>&quot;PATH&quot;</tt> to zero-length.</dd>
 <dt><code>--uninstall</code> PKG,PKG..</dt>
 <dd> Uninstall the named packages (a comma-separated list). These are removed during the image build using the guest&#8217;s package manager (eg. apt, yum, etc.). Dependent packages may also need to be uninstalled to satisfy the request. </dd>
-<p> See also <i>&#8211;install</i>, <i>&#8211;update</i>.</p>
+<p> See also <i>--install</i>, <i>--update</i>.</p>
 <dt><code>--update</code></dt>
 <dd> Do the equivalent of <tt>&quot;yum update&quot;</tt>, <tt>&quot;apt-get upgrade&quot;</tt>, or whatever command is required to update the packages already installed in the template to their latest versions. </dd>
-<p> See also <i>&#8211;install</i>, <i>&#8211;uninstall</i>.</p>
+<p> See also <i>--install</i>, <i>--uninstall</i>.</p>
 <dt><code>--upload</code> FILE:DEST</dt>
 <dd> Upload local file <tt>&quot;FILE&quot;</tt> to destination <tt>&quot;DEST&quot;</tt> in the disk image. File owner and permissions from the original are preserved, so you should set them to what you want them to be in the disk image. </dd>
 <p> <tt>&quot;DEST&quot;</tt> could be the final filename. This can be used to rename the file on upload. </p>
 <p> If <tt>&quot;DEST&quot;</tt> is a directory name (which must already exist in the guest) then the file is uploaded into that directory, and it keeps the same name as on the local filesystem. </p>
-<p> See also: <i>&#8211;mkdir</i>, <i>&#8211;delete</i>, <i>&#8211;scrub</i>.</p>
+<p> See also: <i>--mkdir</i>, <i>--delete</i>, <i>--scrub</i>.</p>
 <dt><code>--write</code> FILE:CONTENT</dt>
 <dd> Write <tt>&quot;CONTENT&quot;</tt> to <tt>&quot;FILE&quot;</tt>.</dd></dl>
 <h2>REFERENCE</h2>
 <h3>INSTALLING PACKAGES</h3>
 <p> There are several approaches to installing packages or applications in the guest which have different trade-offs. </p>
 <p> <i>Installing packages at build time</i> </p>
-<p> If the guest OS you are installing is similar to the host OS (eg. both are Linux), and if libguestfs supports network connections, then you can use <i>&#8211;install</i> to install packages like this: </p>
+<p> If the guest OS you are installing is similar to the host OS (eg. both are Linux), and if libguestfs supports network connections, then you can use <i>--install</i> to install packages like this: </p>
 <pre>
  virt-builder fedora-20 --install inkscape
 </pre>
@@ -444,14 +444,14 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
  apt-cdrom -d=/tmp/mount add
  apt-get -y install famousdatabase
 </pre>
-<p> Use the <i>&#8211;attach</i> option to attach the CD / disk image and the <i>&#8211;run</i> option to run the script: </p>
+<p> Use the <i>--attach</i> option to attach the CD / disk image and the <i>--run</i> option to run the script: </p>
 <pre>
  virt-builder fedora-20 \
    --attach extra-packages.iso \
    --run /tmp/install.sh
 </pre>
 <h3>USERS AND PASSWORDS</h3>
-<p> The <i>&#8211;root-password</i> option is used to change the root password (otherwise a random password is used). This option takes a password <tt>&quot;SELECTOR&quot;</tt> in one of the following formats:</p>
+<p> The <i>--root-password</i> option is used to change the root password (otherwise a random password is used). This option takes a password <tt>&quot;SELECTOR&quot;</tt> in one of the following formats:</p>
 <dl>
 <dt><code>--root-password</code> file:FILENAME</dt>
 <dd> Read the root password from <tt>&quot;FILENAME&quot;</tt>. The whole first line of this file is the replacement password. Any other lines are ignored. You should create the file with mode 0600 to ensure no one else can read it.</dd>
@@ -471,7 +471,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dt><code>--root-password</code> locked:disabled</dt>
 <dd> The root account is locked <i>and</i> password is disabled.</dd></dl>
 <p> <i>Creating user accounts</i> </p>
-<p> To create user accounts, use the <i><a href="/docs/linux/man/8-useradd/">useradd</a></i>(8) command with &#8211;firstboot-command like this: </p>
+<p> To create user accounts, use the <i><a href="/docs/linux/man/8-useradd/">useradd</a></i>(8) command with --firstboot-command like this: </p>
 <pre>
  virt-builder --firstboot-command \
     'useradd -m -p &quot;&quot; rjones ; chage -d 0 rjones'
@@ -487,14 +487,14 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 </pre>
 <p> See <i><a href="/docs/linux/man/1-localectl/">localectl</a></i>(1) and <a rel="nofollow" href="https://www.happyassassin.net/2013/11/23/keyboard-layouts-in-fedora-20-and-previously/">https://www.happyassassin.net/2013/11/23/keyboard-layouts-in-fedora-20-and-previously/</a> for more details. </p>
 <p> <i>Keyboard layout using /etc/sysconfig/keyboard</i> </p>
-<p> For RHEL ≤ 6, Fedora ≤ 18 and similar, upload or modify the keyboard configuration file using the <i>&#8211;upload</i>, <i>&#8211;write</i> or <i>&#8211;edit</i> options. For example: </p>
+<p> For RHEL ≤ 6, Fedora ≤ 18 and similar, upload or modify the keyboard configuration file using the <i>--upload</i>, <i>--write</i> or <i>--edit</i> options. For example: </p>
 <pre>
  virt-builder centos-6 \
    --edit '/etc/sysconfig/keyboard: s/^KEYTABLE=.*/KEYTABLE=&quot;uk&quot;/'
 </pre>
 <p> The format of this file can be found documented in many places online. </p>
 <p> <i>Keyboard layout with Debian-derived distros</i> </p>
-<p> For Debian-derived distros using <i>/etc/default/keyboard</i>, upload or modify the keyboard file using the <i>&#8211;upload</i>, <i>&#8211;write</i> or <i>&#8211;edit</i> options. For example: </p>
+<p> For Debian-derived distros using <i>/etc/default/keyboard</i>, upload or modify the keyboard file using the <i>--upload</i>, <i>--write</i> or <i>--edit</i> options. For example: </p>
 <pre>
  virt-builder debian-7 \
    --edit '/etc/default/keyboard: s/^XKBLAYOUT=.*/XKBLAYOUT=&quot;gb&quot;/'
@@ -505,7 +505,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <p> However there is no single setting which controls this, since extra packages may need to be installed to support console and X fonts, and keyboard input methods. The packages required, and their configuration is highly distro-specific, and it is outside the scope of virt-builder to do this. </p>
 <p> This section contains examples for some common Linux distributions. </p>
 <p> <i>Setting Japanese in Fedora 20</i> </p>
-<p>virt &#8211; builder fedora &#8211; 20 &#8211;size 20G &#8211;update&#8211; install @japanese &#8211; support&#8211; install @xfce&#8211; install xorg &#8211; x11 &#8211; server &#8211; Xorg, xorg &#8211; x11 &#8211; drivers, rsyslog&#8211; link / usr / lib / systemd / system / graphical.target : / etc / systemd / system / default.target&#8211; firstboot &#8211; command &#8216;localectl set-locale LANG=ja_JP.utf8&#8217; &#8211;firstboot &#8211; command &#8216;localectl set-keymap jp&#8217; &#8211;firstboot &#8211; command &#8216;systemctl isolate graphical.target&#8217;</p>
+<p>virt &#8211; builder fedora &#8211; 20 --size 20G --update&#8211; install @japanese &#8211; support&#8211; install @xfce&#8211; install xorg &#8211; x11 &#8211; server &#8211; Xorg, xorg &#8211; x11 &#8211; drivers, rsyslog&#8211; link / usr / lib / systemd / system / graphical.target : / etc / systemd / system / default.target&#8211; firstboot &#8211; command &#8216;localectl set-locale LANG=ja_JP.utf8&#8217; --firstboot &#8211; command &#8216;localectl set-keymap jp&#8217; --firstboot &#8211; command &#8216;systemctl isolate graphical.target&#8217;</p>
 <p> <i>Setting Japanese in Debian 7 (Wheezy)</i> </p>
 <p> Note that although this enables Japanese in the text console too, it is unlikely that you will see properly rendered Japanese there. However Japanese is properly rendered in X applications and terminals. </p>
 <p>pkgs = locales, xfce4,<br/>
@@ -515,9 +515,9 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
     xfonts &#8211; intl &#8211; japanese, xfonts &#8211; intl &#8211; japanese &#8211; big,<br/>
     iceweasel &#8211; l10n &#8211; ja, manpages &#8211; ja</p>
 <p>                                          virt &#8211;<br/>
-                               builder debian &#8211; 7 &#8211;size 20G &#8211;install $pkgs&#8211; edit &#8216;/etc/inittab: s,^#([1-9].*respawn.*/sbin/getty.*),$1,&#8217; &#8211;edit &#8216;/etc/locale.gen: s,^#\s*ja,ja,&#8217; &#8211;write &#8216;/etc/default/locale:LANG=&#8221;ja_JP.UTF-8&#8243;&#8216; &#8211;run &#8211; command &#8220;locale-gen&#8221;</p>
+                               builder debian &#8211; 7 --size 20G --install $pkgs&#8211; edit &#8216;/etc/inittab: s,^#([1-9].*respawn.*/sbin/getty.*),$1,&#8217; --edit &#8216;/etc/locale.gen: s,^#\s*ja,ja,&#8217; --write &#8216;/etc/default/locale:LANG=&#8221;ja_JP.UTF-8&#8243;&#8216; --run &#8211; command &#8220;locale-gen&#8221;</p>
 <h3>LOG FILE</h3>
-<p> Scripts and package installation that runs at build time (<i>&#8211;run</i>, <i>&#8211;run-command</i>, <i>&#8211;install</i>, <i>&#8211;update</i>, but <i>not</i> firstboot) is logged in one of the following locations:</p>
+<p> Scripts and package installation that runs at build time (<i>--run</i>, <i>--run-command</i>, <i>--install</i>, <i>--update</i>, but <i>not</i> firstboot) is logged in one of the following locations:</p>
 <dl>
 <dt><i>/tmp/builder.log</i></dt>
 <dd> On Linux, BSD and other guests.</dd>
@@ -525,10 +525,10 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dd> On Windows, DOS guests.</dd>
 <dt><i>/builder.log</i></dt>
 <dd> If <i>/tmp</i> or <i>C:\Temp</i> is missing.</dd></dl>
-<p> If you don&#8217;t want the log file to appear in the final image, then use the <i>&#8211;no-logfile</i> command line option.</p>
+<p> If you don&#8217;t want the log file to appear in the final image, then use the <i>--no-logfile</i> command line option.</p>
 <h3>SSH KEYS</h3>
-<p> The <i>&#8211;ssh-inject</i> option is used to inject ssh keys for users in the guest, so they can login without supplying a password. </p>
-<p> The <tt>&quot;SELECTOR&quot;</tt> part of the option value is optional; in this case, <i>&#8211;ssh-inject</i> <tt>&quot;USER&quot;</tt> means that we look in the <i>current</i> user&#8217;s <i>~/.ssh</i> directory to find the default public ID file. That key is uploaded. &#8220;default public ID&#8221; is the <i>default_ID_file</i> file described in <i><a href="/docs/linux/man/1-ssh-copy-id/">ssh-copy-id</a></i>(1). </p>
+<p> The <i>--ssh-inject</i> option is used to inject ssh keys for users in the guest, so they can login without supplying a password. </p>
+<p> The <tt>&quot;SELECTOR&quot;</tt> part of the option value is optional; in this case, <i>--ssh-inject</i> <tt>&quot;USER&quot;</tt> means that we look in the <i>current</i> user&#8217;s <i>~/.ssh</i> directory to find the default public ID file. That key is uploaded. &#8220;default public ID&#8221; is the <i>default_ID_file</i> file described in <i><a href="/docs/linux/man/1-ssh-copy-id/">ssh-copy-id</a></i>(1). </p>
 <p> If specified, the <tt>&quot;SELECTOR&quot;</tt> can be in one of the following formats:</p>
 <dl>
 <dt><code>--ssh-inject</code> USER:file:FILENAME</dt>
@@ -537,7 +537,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dd> Use the specified <tt>&quot;KEY_STRING&quot;</tt>. <tt>&quot;KEY_STRING&quot;</tt> is usually a public string like <i>ssh-rsa </i><i>AAAA&#8230;.</i><i> user [at] localhost</i>.</dd></dl>
 <p> In any case, the <i>~USER/.ssh</i> directory and the <i>~USER/.ssh/authorized_keys</i> file will be created if not existing already.</p>
 <h3>FIRST BOOT SCRIPTS</h3>
-<p> The <i>&#8211;firstboot</i> and <i>&#8211;firstboot-command</i> options allow you to execute commands at the first boot of the guest. To do so, an init script for the guest init system is installed, which takes care of running all the added scripts and commands. </p>
+<p> The <i>--firstboot</i> and <i>--firstboot-command</i> options allow you to execute commands at the first boot of the guest. To do so, an init script for the guest init system is installed, which takes care of running all the added scripts and commands. </p>
 <p> Supported operating systems are:</p>
 <dl>
 <dt>Linux</dt>
@@ -550,13 +550,13 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <p> The output of the first boot scripts is available in the guest as <i>C:\Program Files\Red Hat\Firstboot\log.txt</i>.</dl>
 <h3>SUBSCRIPTION-MANAGER</h3>
 <p> It is possible to automate the registration and attaching of the system using <tt>&quot;subscription-manager&quot;</tt>. This is typical on Red Hat Enterprise Linux guests. There are few options which ease this process, avoid executing commands manually and exposing passwords on command line. </p>
-<p> <i>&#8211;sm-register</i> starts the registration process, and requires <i>&#8211;sm-credentials</i> to be specified; the format of the <tt>&quot;SELECTOR&quot;</tt> of <i>&#8211;sm-credentials</i> is one of the following formats:</p>
+<p> <i>--sm-register</i> starts the registration process, and requires <i>--sm-credentials</i> to be specified; the format of the <tt>&quot;SELECTOR&quot;</tt> of <i>--sm-credentials</i> is one of the following formats:</p>
 <dl>
 <dt><code>--sm-credentials</code> USER:file:FILENAME</dt>
 <dd> Read the password for the specified <tt>&quot;USER&quot;</tt> from <i></i><i>FILENAME</i><i></i>.</dd>
 <dt><code>--sm-credentials</code> USER:password:PASSWORD</dt>
 <dd> Use the literal string <tt>&quot;PASSWORD&quot;</tt> for the specified <tt>&quot;USER&quot;</tt>.</dd></dl>
-<p> <i>&#8211;sm-attach</i> attaches the system to subscriptions; the format of its <tt>&quot;SELECTOR&quot;</tt> is one of the following:</p>
+<p> <i>--sm-attach</i> attaches the system to subscriptions; the format of its <tt>&quot;SELECTOR&quot;</tt> is one of the following:</p>
 <dl>
 <dt><code>--sm-attach</code> auto</dt>
 <dd> <tt>&quot;subscription-manager&quot;</tt> attaches to the best-fitting subscriptions for the system.</dd>
@@ -564,7 +564,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dd> Read the pool ID from <i></i><i>FILENAME</i><i></i>.</dd>
 <dt><code>--sm-attach</code> pool:POOL</dt>
 <dd> Use the literal string <tt>&quot;POOL&quot;</tt> as pool ID.</dd></dl>
-<p> <i>&#8211;sm-remove</i> removes all the subscriptions from the guest, while <i>&#8211;sm-unregister</i> completely unregister the system.</p>
+<p> <i>--sm-remove</i> removes all the subscriptions from the guest, while <i>--sm-unregister</i> completely unregister the system.</p>
 <h3>INSTALLATION PROCESS</h3>
 <p> When you invoke virt-builder, installation proceeds as follows:</p>
 <dl>
@@ -578,23 +578,23 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dt>&bull;</dt>
 <dd> The template image is resized into the destination, using <i><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></i>(1).</dd>
 <dt>&bull;</dt>
-<dd> Extra disks are attached (<i>&#8211;attach</i>).</dd>
+<dd> Extra disks are attached (<i>--attach</i>).</dd>
 <dt>&bull;</dt>
 <dd> A new random seed is generated for the guest.</dd>
 <dt>&bull;</dt>
 <dd> Guest customization is performed, in the order specified on the command line.</dd>
 <dt>&bull;</dt>
-<dd> SELinux relabelling is done (<i>&#8211;selinux-relabel</i>).</dd></dl>
+<dd> SELinux relabelling is done (<i>--selinux-relabel</i>).</dd></dl>
 <h3>IMPORTING THE DISK IMAGE</h3>
 <p> <i>Importing into libvirt</i> </p>
-<p> Import the disk image into libvirt using <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1) <i>&#8211;import</i> option. </p>
-<p>virt &#8211; install&#8211; import&#8211; name guest&#8211; ram 2048 &#8211;disk path = disk.img, format = raw&#8211; os &#8211; variant fedora20</p>
+<p> Import the disk image into libvirt using <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1) <i>--import</i> option. </p>
+<p>virt &#8211; install&#8211; import&#8211; name guest&#8211; ram 2048 --disk path = disk.img, format = raw&#8211; os &#8211; variant fedora20</p>
 <p> Notes:</p>
 <dl>
 <dt>1.</dt>
-<dd> You <i>must</i> specify the correct format. The format is <tt>&quot;raw&quot;</tt> unless you used virt-builder&#8217;s <i>&#8211;format</i> option.</dd>
+<dd> You <i>must</i> specify the correct format. The format is <tt>&quot;raw&quot;</tt> unless you used virt-builder&#8217;s <i>--format</i> option.</dd>
 <dt>2.</dt>
-<dd> <i>&#8211;os-variant</i> is highly recommended, because it will present optimum devices to enable the guest to run most efficiently. To get a list of all variants, do: </dd>
+<dd> <i>--os-variant</i> is highly recommended, because it will present optimum devices to enable the guest to run most efficiently. To get a list of all variants, do: </dd>
 <pre>
  osinfo-query os
 </pre>
@@ -603,8 +603,8 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dd> You can run virt-install as root or non-root. Each works slightly differently because libvirt manages a different set of virtual machines for each user. In particular virt-manager normally shows the root-owned VMs, whereas Boxes shows the user-owned VMs, and other tools probably work differently as well.</dd></dl>
 <p> <i>Importing into OpenStack</i> </p>
 <p> Import the image into Glance (the OpenStack image store) by doing: </p>
-<p>glance image &#8211; create&#8211; name fedora &#8211; 20 &#8211; image&#8211; file fedora &#8211; 20.img &#8211;disk &#8211; format raw&#8211; container &#8211; format bare&#8211; is &#8211; public True</p>
-<p> The <i>&#8211;file</i> parameter is the virt-builder-generated disk image. It should match virt-builder&#8217;s <i>&#8211;output</i> option. The <i>&#8211;disk-format</i> parameter should match virt-builder&#8217;s <i>&#8211;format</i> option (or <tt>&quot;raw&quot;</tt> if you didn&#8217;t use that option). The <i>&#8211;container-format</i> should always be <tt>&quot;bare&quot;</tt> since virt-builder doesn&#8217;t put images into containers. </p>
+<p>glance image &#8211; create&#8211; name fedora &#8211; 20 &#8211; image&#8211; file fedora &#8211; 20.img --disk &#8211; format raw&#8211; container &#8211; format bare&#8211; is &#8211; public True</p>
+<p> The <i>--file</i> parameter is the virt-builder-generated disk image. It should match virt-builder&#8217;s <i>--output</i> option. The <i>--disk-format</i> parameter should match virt-builder&#8217;s <i>--format</i> option (or <tt>&quot;raw&quot;</tt> if you didn&#8217;t use that option). The <i>--container-format</i> should always be <tt>&quot;bare&quot;</tt> since virt-builder doesn&#8217;t put images into containers. </p>
 <p> You can use the <tt>&quot;glance image-show </tt>fedora-20-image<tt>&quot;</tt> command to display the properties of the image. </p>
 <p> To boot up an instance of your image on a Nova compute node, do: </p>
 <pre>
@@ -621,19 +621,19 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
    -m 2048 \
    -drive file=disk.img,format=raw,if=virtio
 </pre>
-<p> As with libvirt, it is very important that the correct format is chosen. It will be <tt>&quot;raw&quot;</tt> unless the <i>&#8211;format</i> option was used.</p>
+<p> As with libvirt, it is very important that the correct format is chosen. It will be <tt>&quot;raw&quot;</tt> unless the <i>--format</i> option was used.</p>
 <h3>CONFIGURATION MANAGEMENT</h3>
 <p> <i>Puppet</i> </p>
 <p> To enable the Puppet agent in a guest, install the package, point the configuration at your Puppetmaster, and ensure the agent runs at boot. </p>
 <p> A typical virt-builder command would be: </p>
-<p>virt &#8211; builder fedora &#8211; 20 &#8211;hostname client.example.com&#8211; update&#8211; install puppet&#8211; edit &#8216;/etc/puppet/puppet.conf: s / ^\[agent\] / [agent]
+<p>virt &#8211; builder fedora &#8211; 20 --hostname client.example.com&#8211; update&#8211; install puppet&#8211; edit &#8216;/etc/puppet/puppet.conf: s / ^\[agent\] / [agent]
  server = puppetmaster.example.com / &#8216; \<br/>
-   &#8211;run-command &#8216; systemctl enable puppet&#8217; \<br/>
-   &#8211;selinux-relabel</p>
+   --run-command &#8216; systemctl enable puppet&#8217; \<br/>
+   --selinux-relabel</p>
 <p> The precise instructions vary according to the Linux distro. For further information see: <a rel="nofollow" href="http://docs.puppetlabs.com/guides/installation.htm">http://docs.puppetlabs.com/guides/installation.htm</a></p>
 <h3>DEBUGGING BUILDS</h3>
 <p> If virt-builder itself fails, then enable debugging (<i>-v</i>) and report a bug (see &#8220;BUGS&#8221; below). </p>
-<p> If virt-builder fails because some script or package it is installing fails, try using <i>&#8211;no-delete-on-failure</i> to preserve the output file, and continue reading this section. </p>
+<p> If virt-builder fails because some script or package it is installing fails, try using <i>--no-delete-on-failure</i> to preserve the output file, and continue reading this section. </p>
 <p> If virt-builder is successful but the image doesn&#8217;t work, here are some things to try:</p>
 <dl>
 <dt>Use virt-rescue</dt>
@@ -728,7 +728,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 </pre>
 <p> You can host this on any web or FTP server, or a local or network filesystem. </p>
 <p> <i>Setting up a </i><i>GPG</i><i> key</i> </p>
-<p> If you don&#8217;t have a GnuPG key, you will need to set one up. (Strictly speaking this is optional, but if your index and template files are not signed then virt-builder users will have to use the <i>&#8211;no-check-signature</i> flag every time they use virt-builder.) </p>
+<p> If you don&#8217;t have a GnuPG key, you will need to set one up. (Strictly speaking this is optional, but if your index and template files are not signed then virt-builder users will have to use the <i>--no-check-signature</i> flag every time they use virt-builder.) </p>
 <p> To create a key, see the GPG manual <a rel="nofollow" href="http://www.gnupg.org/gph/en/manual.html.">http://www.gnupg.org/gph/en/manual.html.</a> </p>
 <p> Export your GPG public key: </p>
 <pre>
@@ -759,7 +759,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <p> The following fields can appear:</p>
 <dl>
 <dt>&quot;name=NAME&quot;</dt>
-<dd> The user-friendly name of this template. This is displayed in the <i>&#8211;list</i> output but is otherwise not significant.</dd>
+<dd> The user-friendly name of this template. This is displayed in the <i>--list</i> output but is otherwise not significant.</dd>
 <dt>&quot;osinfo=ID&quot;</dt>
 <dd> This optional field maps the operating system to the associated libosinfo ID.  Virt-builder does not use it (yet).</dd>
 <dt>&quot;arch=ARCH&quot;</dt>
@@ -790,23 +790,23 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dt>&quot;format=raw&quot;</dt>
 <dt>&quot;format=qcow2&quot;</dt>
 <dd> Specify the format of the disk image (before it was compressed). If not given, the format is autodetected, but generally it is better to be explicit about the intended format. </dd>
-<p> Note this is the source format, which is different from the <i>&#8211;format</i> option (requested output format). Virt-builder does on-the-fly conversion from the source format to the requested output format.</p>
+<p> Note this is the source format, which is different from the <i>--format</i> option (requested output format). Virt-builder does on-the-fly conversion from the source format to the requested output format.</p>
 <dt>&quot;size=NNN&quot;</dt>
 <dd> The virtual size of the image in bytes. This is the size of the image when uncompressed. If using a non-raw format such as qcow2 then it means the virtual disk size, not the size of the qcow2 file. </dd>
 <p> This field is required. </p>
-<p> Virt-builder also uses this as the minimum size that users can request via the <i>&#8211;size</i> option, or as the default size if there is no <i>&#8211;size</i> option.</p>
+<p> Virt-builder also uses this as the minimum size that users can request via the <i>--size</i> option, or as the default size if there is no <i>--size</i> option.</p>
 <dt>&quot;compressed_size=NNN&quot;</dt>
-<dd> The compressed size of the disk image in bytes. This is just used for information (when using <i>&#8211;list &#8211;long</i>).</dd>
+<dd> The compressed size of the disk image in bytes. This is just used for information (when using <i>--list --long</i>).</dd>
 <dt>&quot;expand=/dev/sdaX&quot;</dt>
-<dd> When expanding the image to its final size, instruct <i><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></i>(1) to expand the named partition in the guest image to fill up all available space. This works like the virt-resize <i>&#8211;expand</i> option. </dd>
+<dd> When expanding the image to its final size, instruct <i><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></i>(1) to expand the named partition in the guest image to fill up all available space. This works like the virt-resize <i>--expand</i> option. </dd>
 <p> You should usually put the device name of the guest&#8217;s root filesystem here. </p>
 <p> It&#8217;s a good idea to use this, but not required. If the field is omitted then virt-resize will create an extra partition at the end of the disk to cover the free space, which is much less user-friendly.</p>
 <dt>&quot;lvexpand=/dev/VolGroup/LogVol&quot;</dt>
-<dd> When expanding the image to its final size, instruct <i><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></i>(1) to expand the named logical volume in the guest image to fill up all available space. This works like the virt-resize <i>&#8211;lv-expand</i> option. </dd>
+<dd> When expanding the image to its final size, instruct <i><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></i>(1) to expand the named logical volume in the guest image to fill up all available space. This works like the virt-resize <i>--lv-expand</i> option. </dd>
 <p> If the guest uses LVM2 you should usually put the LV of the guest&#8217;s root filesystem here. If the guest does not use LVM2 or its root filesystem is not on an LV, don&#8217;t use this option.</p>
 <dt>&quot;notes=NOTES&quot;</dt>
 <dd> Any notes that go with this image, especially notes describing what packages are in the image, how the image was prepared, and licensing information. </dd>
-<p> This information is shown in the <i>&#8211;notes</i> and <i>&#8211;list</i> <i>&#8211;long</i> modes. </p>
+<p> This information is shown in the <i>--notes</i> and <i>--list</i> <i>--long</i> modes. </p>
 <p> You can use multi-line notes here by indenting each new line with at least one character of whitespace (even on blank lines): </p>
 <pre>
  notes=This image was prepared using
@@ -816,19 +816,19 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
   ...
 </pre>
 <dt>&quot;hidden=true&quot;</dt>
-<dd> Using the hidden flag prevents the template from being listed by the <i>&#8211;list</i> option (but it is still installable). This is used for test images.</dd>
+<dd> Using the hidden flag prevents the template from being listed by the <i>--list</i> option (but it is still installable). This is used for test images.</dd>
 <dt>&quot;aliases=ALIAS1 ALIAS2 &#8230;&quot;</dt>
 <dd> This optional field specifies a list of aliases, separated by spaces, for the image. For example, an alias could be used to always point to the latest version of a certain image, leaving the old versions available in the index instead of updating the same image (see the <tt>&quot;revision&quot;</tt> field).</dd></dl>
 <p> <i>Running virt-builder against multiple sources</i> </p>
-<p> It is possible to use multiple sources with virt-builder. The recommended way is to deploy <i>.conf</i> files pointing to the index files. Another way is to specify the sources using multiple <i>&#8211;source</i> and/or <i>&#8211;fingerprint</i> options: </p>
+<p> It is possible to use multiple sources with virt-builder. The recommended way is to deploy <i>.conf</i> files pointing to the index files. Another way is to specify the sources using multiple <i>--source</i> and/or <i>--fingerprint</i> options: </p>
 <pre>
  virt-builder \
    --source <a rel="nofollow" href="http://example.com/s1/index.asc">http://example.com/s1/index.asc</a> \
    --source <a rel="nofollow" href="http://example.com/s2/index.asc">http://example.com/s2/index.asc</a>
 </pre>
 <p> You can provide N or 1 fingerprints. In the case where you provide N fingerprints, N = number of sources and there is a 1-1 correspondence between each source and each fingerprint: </p>
-<p>virt &#8211; builder&#8211; source http: //example.com/s1/index.asc &#8211;fingerprint &#8216;0123 &#8230;&#8217; \<br/>
-   &#8211;source http://example.com/s2/index.asc &#8211;fingerprint &#8216;9876 &#8230;&#8217;</p>
+<p>virt &#8211; builder&#8211; source http: //example.com/s1/index.asc --fingerprint &#8216;0123 &#8230;&#8217; \<br/>
+   --source http://example.com/s2/index.asc --fingerprint &#8216;9876 &#8230;&#8217;</p>
 <p> In the case where you provide 1 fingerprint, the same fingerprint is used for all sources. </p>
 <p> You <tt>&quot;must&quot;</tt> provide at least 1 fingerprint. </p>
 <p> <i>Licensing of templates</i> </p>
@@ -858,14 +858,14 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <pre>
  virt-builder --cache-all-templates
 </pre>
-<p> To disable the template cache, use <i>&#8211;no-cache</i>. </p>
+<p> To disable the template cache, use <i>--no-cache</i>. </p>
 <p> Only templates are cached. The index and detached digital signatures are not cached. </p>
 <p> <i>Caching packages</i> </p>
-<p> Virt-builder uses <i><a href="/docs/linux/man/1-curl/">curl</a></i>(1) to download files and it also uses the current <tt>&quot;http_proxy&quot;</tt> (etc) settings when installing packages (<i>&#8211;install</i>, <i>&#8211;update</i>). </p>
+<p> Virt-builder uses <i><a href="/docs/linux/man/1-curl/">curl</a></i>(1) to download files and it also uses the current <tt>&quot;http_proxy&quot;</tt> (etc) settings when installing packages (<i>--install</i>, <i>--update</i>). </p>
 <p> You may therefore want to set those environment variables in order to maximize the amount of local caching that happens. See &#8220;ENVIRONMENT VARIABLES&#8221; and <i><a href="/docs/linux/man/1-curl/">curl</a></i>(1). </p>
 <p> <i>Local mirrors</i> </p>
 <p> To increase both speed and reliability of installing packages, you can set up a local mirror of the target distribution, and point the guest package manager at that. </p>
-<p> Because of the order in which each phase of installation happens, you cannot use <i>&#8211;write</i> (to point the package manager at a repo) followed by <i>&#8211;install</i> (to install from that repo). The <i>&#8211;write</i> and <i>&#8211;install</i> steps run in the opposite order, regardless of their order on the command line. You have to do this using <i>&#8211;run-command</i> instead of <i>&#8211;install</i>. </p>
+<p> Because of the order in which each phase of installation happens, you cannot use <i>--write</i> (to point the package manager at a repo) followed by <i>--install</i> (to install from that repo). The <i>--write</i> and <i>--install</i> steps run in the opposite order, regardless of their order on the command line. You have to do this using <i>--run-command</i> instead of <i>--install</i>. </p>
 <p> Using a local mirror with Fedora </p>
 <p> To install a Fedora guest using a local mirror: </p>
 <pre><code>
@@ -897,18 +897,18 @@ virt - builder fedora - 20 --edit '/etc/yum.repos.d/fedora.repo: s{.*baseurl =.*
 <h3>DIGITAL SIGNATURES</h3>
 <p> Virt-builder uses GNU Privacy Guard (GnuPG or gpg) to verify that the index and templates have not been tampered with. </p>
 <p> The source points to an index file, which is optionally signed. </p>
-<p> Virt-builder downloads the index and checks that the signature is valid and the signer&#8217;s fingerprint matches the specified fingerprint (ie. the one specified in <i>gpgkey=..</i> in the <i>.conf</i>, or with <i>&#8211;fingerprint</i>, in that order). </p>
+<p> Virt-builder downloads the index and checks that the signature is valid and the signer&#8217;s fingerprint matches the specified fingerprint (ie. the one specified in <i>gpgkey=..</i> in the <i>.conf</i>, or with <i>--fingerprint</i>, in that order). </p>
 <p> For checking against the built-in public key/fingerprint, this requires importing the public key into the user&#8217;s local gpg keyring (that&#8217;s just the way that gpg works). </p>
 <p> When a template is downloaded, its signature is checked in the same way. </p>
-<p> Although the signatures are optional, if you don&#8217;t have them then virt-builder users will have to use <i>&#8211;no-check-signature</i> on the command line. This prevents an attacker from replacing the signed index file with an unsigned index file and having virt-builder silently work without checking the signature. In any case it is highly recommended that you always create signed index and templates.</p>
+<p> Although the signatures are optional, if you don&#8217;t have them then virt-builder users will have to use <i>--no-check-signature</i> on the command line. This prevents an attacker from replacing the signed index file with an unsigned index file and having virt-builder silently work without checking the signature. In any case it is highly recommended that you always create signed index and templates.</p>
 <h3>ARCHITECTURE</h3>
 <p> Virt-builder can build a guest for any architecture no matter what the host architecture is. For example an x86-64 guest on an ARM host. </p>
-<p> However certain options may not work, specifically options that require running commands in the guest during the build process: <i>&#8211;install</i>, <i>&#8211;update</i>, <i>&#8211;run</i>, <i>&#8211;run-command</i>. You may need to replace these with their firstboot-equivalents. </p>
+<p> However certain options may not work, specifically options that require running commands in the guest during the build process: <i>--install</i>, <i>--update</i>, <i>--run</i>, <i>--run-command</i>. You may need to replace these with their firstboot-equivalents. </p>
 <p> An x86-64 host building 32 bit i686 guests should work without any special steps.</p>
 <h3>SECURITY</h3>
 <p> Virt-builder does not need to run as root (in fact, should not be run as root), and doesn&#8217;t use setuid, <tt>&quot;sudo&quot;</tt> or any similar mechanism. </p>
-<p> <i>&#8211;install</i>, <i>&#8211;update</i>, <i>&#8211;run</i> and <i>&#8211;run-command</i> are implemented using an appliance (a small virtual machine) so these commands do not run on the host. If you are using the libguestfs libvirt backend and have SELinux enabled then the virtual machine is additionally encapsulated in an SELinux container (sVirt). </p>
-<p> However these options will have access to the host&#8217;s network and since the template may contain untrusted code, the code might try to access host network resources which it should not. You can use <i>&#8211;no-network</i> to prevent this. </p>
+<p> <i>--install</i>, <i>--update</i>, <i>--run</i> and <i>--run-command</i> are implemented using an appliance (a small virtual machine) so these commands do not run on the host. If you are using the libguestfs libvirt backend and have SELinux enabled then the virtual machine is additionally encapsulated in an SELinux container (sVirt). </p>
+<p> However these options will have access to the host&#8217;s network and since the template may contain untrusted code, the code might try to access host network resources which it should not. You can use <i>--no-network</i> to prevent this. </p>
 <p> Firstboot commands run in the context of the guest when it is booted, and so the security of your hypervisor / cloud should be considered. </p>
 <p> Virt-builder injects a random seed into every guest which it builds. This helps to ensure that TCP sequence numbers, UUIDs, ssh host keys etc are truly random when the guest boots. </p>
 <p> You should check digital signatures and not ignore any signing errors.</p>
@@ -918,17 +918,17 @@ virt - builder fedora - 20 --edit '/etc/yum.repos.d/fedora.repo: s{.*baseurl =.*
 <p> Another thing you should <i>not</i> do is to boot the guest, then clone the booted disk image. The reason is that some guests create unique machine IDs, SSH host keys and so on at first boot, and you would not want clones to have duplicate identities. </p>
 <p> See also: <i><a href="/docs/linux/man/1-virt-sysprep/">virt-sysprep</a></i>(1).</p>
 <h3>PERFORMANCE</h3>
-<p> The most important aspect of getting good performance is caching. Templates gets downloaded into the cache the first time they are used, or if you use the <i>&#8211;cache-all-templates</i> option. See &#8220;CACHING&#8221; above for further information. </p>
-<p> Packages required for the <i>&#8211;install</i> and <i>&#8211;update</i> options are downloaded using the host network connection. Setting the <tt>&quot;http_proxy&quot;</tt>, <tt>&quot;https_proxy&quot;</tt> and <tt>&quot;ftp_proxy&quot;</tt> environment variables to point to a local web cache may ensure they only need to be downloaded once. You can also try using a local package repository, although this can be complex to set up and varies according to which Linux distro you are trying to install. </p>
-<p> <i>Using &#8211;no-sync</i> </p>
-<p> Use <i>&#8211;no-sync</i>. However read the caveats in the &#8220;OPTIONS&#8221; section above, since this can cause disk corruption if not used correctly. </p>
+<p> The most important aspect of getting good performance is caching. Templates gets downloaded into the cache the first time they are used, or if you use the <i>--cache-all-templates</i> option. See &#8220;CACHING&#8221; above for further information. </p>
+<p> Packages required for the <i>--install</i> and <i>--update</i> options are downloaded using the host network connection. Setting the <tt>&quot;http_proxy&quot;</tt>, <tt>&quot;https_proxy&quot;</tt> and <tt>&quot;ftp_proxy&quot;</tt> environment variables to point to a local web cache may ensure they only need to be downloaded once. You can also try using a local package repository, although this can be complex to set up and varies according to which Linux distro you are trying to install. </p>
+<p> <i>Using --no-sync</i> </p>
+<p> Use <i>--no-sync</i>. However read the caveats in the &#8220;OPTIONS&#8221; section above, since this can cause disk corruption if not used correctly. </p>
 <p> <i>Skipping virt-resize</i> </p>
 <p> Virt-builder can skip the virt-resize step under certain conditions. This makes virt-builder much faster. The conditions are:</p>
 <dl>
 <dt>&bull;</dt>
 <dd> the output must be a regular file (not a block device), <code>and</code></dd>
 <dt>&bull;</dt>
-<dd> the user did <code>not</code> use the <i>&#8211;size</i> option, <code>and</code></dd>
+<dd> the user did <code>not</code> use the <i>--size</i> option, <code>and</code></dd>
 <dt>&bull;</dt>
 <dd> the output format is the same as the template format (usually raw).</dd></dl>
 <p> <i>pxzcat</i> </p>
@@ -936,21 +936,21 @@ virt - builder fedora - 20 --edit '/etc/yum.repos.d/fedora.repo: s{.*baseurl =.*
 <p> <i>User-Mode Linux</i> </p>
 <p> You can use virt-builder with the User-Mode Linux (UML) backend. This may be faster when running virt-builder inside a virtual machine (eg. in the cloud). </p>
 <p> To enable the UML backend, read the instructions in &#8220;USER-MODE LINUX BACKEND&#8221; in <i>guestfs</i>(3). </p>
-<p> Currently you have to use the <i>&#8211;no-network</i> option. This should be fixed in a future version. </p>
+<p> Currently you have to use the <i>--no-network</i> option. This should be fixed in a future version. </p>
 <p> The qcow2 output format is not supported by UML.  You can only create raw-format guests.</p>
 <h3>SELINUX</h3>
 <p> Guests which use SELinux (such as Fedora and Red Hat Enterprise Linux) require that each file has a correct SELinux label. </p>
 <p> Virt-builder does not know how to give new files a label, so there are two possible strategies it can use to ensure correct labelling:</p>
 <dl>
-<dt>Using <i>&#8211;selinux-relabel</i></dt>
+<dt>Using <i>--selinux-relabel</i></dt>
 <dd> This runs <i><a href="/docs/linux/man/8-setfiles/">setfiles</a></i>(8) just before finalizing the guest, which sets SELinux labels correctly in the disk image. </dd>
 <p> This is the recommended method.</p>
-<dt><i>&#8211;touch</i> <i>/.autorelabel</i></dt>
+<dt><i>--touch</i> <i>/.autorelabel</i></dt>
 <dd> Guest templates may already contain a file called <i>/.autorelabel</i> or you may touch it. </dd>
 <p> For guests that use SELinux, this causes <i><a href="/docs/linux/man/8-restorecon/">restorecon</a></i>(8) to run at first boot. Guests will reboot themselves once the first time you use them, which is normal and harmless.</dl>
-<p> Please note that if your guest uses SELinux, and you are doing operations on it which might create new files or change existing ones, you are recommended to use <i>&#8211;selinux-relabel</i>. This will help in making sure that files have the right SELinux labels.</p>
+<p> Please note that if your guest uses SELinux, and you are doing operations on it which might create new files or change existing ones, you are recommended to use <i>--selinux-relabel</i>. This will help in making sure that files have the right SELinux labels.</p>
 <h2>MACHINE READABLE OUTPUT</h2>
-<p> The <i>&#8211;machine-readable</i> option can be used to make the output more machine friendly, which is useful when calling virt-builder from other programs, GUIs etc. </p>
+<p> The <i>--machine-readable</i> option can be used to make the output more machine friendly, which is useful when calling virt-builder from other programs, GUIs etc. </p>
 <p> Use the option on its own to query the capabilities of the virt-builder binary. Typical output looks like this: </p>
 <pre>
  $ virt-builder --machine-readable
@@ -978,7 +978,7 @@ virt - builder fedora - 20 --edit '/etc/yum.repos.d/fedora.repo: s{.*baseurl =.*
 <dl>
 <dl>
 <dt><i>rhsrvany.exe</i></dt>
-<dd> This is the RHSrvAny Windows binary, used to install a &#8220;firstboot&#8221; script in Windows guests. It is required if you intend to use the <i>&#8211;firstboot</i> or <i>&#8211;firstboot-command</i> options with Windows guests. </dd>
+<dd> This is the RHSrvAny Windows binary, used to install a &#8220;firstboot&#8221; script in Windows guests. It is required if you intend to use the <i>--firstboot</i> or <i>--firstboot-command</i> options with Windows guests. </dd>
 <p> See also: <tt>&quot;<a rel="nofollow" href="https://github.com/rwmjones/rhsrvany">https://github.com/rwmjones/rhsrvany</a>&quot;</tt></dl>
 </dl>
 <dl>

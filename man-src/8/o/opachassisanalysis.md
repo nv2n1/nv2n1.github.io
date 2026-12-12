@@ -20,7 +20,7 @@ description: "opachassisanalysis"
  [-F <i>chassisfile</i>] [-H#8217#160;&#8217;<i>chassis</i>&#8216;]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text.</dd>
 <dt>-b</dt>
 <dd>Baseline mode. Default is the compare/check mode.</dd>

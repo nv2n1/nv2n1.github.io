@@ -9,7 +9,7 @@ description: "bundle-platform – Displays platform compatibility information"
 
 <p><code>bundle-platform</code> &#8211; Displays platform compatibility information </p>
 <h2>Synopsis</h2>
-<p><code>bundle platform</code> [&#8211;ruby]</p>
+<p><code>bundle platform</code> [--ruby]</p>
 <h2>Description</h2>
 <p><code>platform</code> will display information from your Gemfile, Gemfile.lock, and Ruby VM about your platform. </p>
 <p> For instance, using this Gemfile(5):</p>

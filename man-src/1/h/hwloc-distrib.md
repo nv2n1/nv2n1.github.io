@@ -56,25 +56,25 @@ description: "hwloc-distrib – Build a number of cpu masks distributed on the s
 &nbsp;0x000000f0<br/>
 &nbsp;0x0000f000 </p>
 <p> To distribute only among the second package, the topology should be restricted: </p>
-<p>&nbsp;$&nbsp;hwloc-distrib &#8211;restrict&nbsp;$(hwloc-calc package:1)&nbsp;4<br/>
+<p>&nbsp;$&nbsp;hwloc-distrib --restrict&nbsp;$(hwloc-calc package:1)&nbsp;4<br/>
 &nbsp;0x00000010<br/>
 &nbsp;0x00000020<br/>
 &nbsp;0x00000040<br/>
 &nbsp;0x00000080 </p>
 <p> To get a single processor of each CPU masks (prevent migration in case of binding) </p>
-<p>&nbsp;$&nbsp;hwloc-distrib 4 &#8211;single<br/>
+<p>&nbsp;$&nbsp;hwloc-distrib 4 --single<br/>
 &nbsp;0x00000001<br/>
 &nbsp;0x00000100<br/>
 &nbsp;0x00000010<br/>
 &nbsp;0x00001000 </p>
 <p> Each output line may be converted independently with hwloc-calc: </p>
-<p>&nbsp;$&nbsp;hwloc-distrib 4 &#8211;single | hwloc-calc &#8211;taskset<br/>
+<p>&nbsp;$&nbsp;hwloc-distrib 4 --single | hwloc-calc --taskset<br/>
 &nbsp;0x1<br/>
 &nbsp;0x100<br/>
 &nbsp;0x10<br/>
 &nbsp;0x1000 </p>
 <p> To convert the output into a list of processors that may be passed to dplace -c inside a mpirun command line: </p>
-<p>&nbsp;$&nbsp;hwloc-distrib 4 &#8211;single | xargs hwloc-calc &#8211;pulist<br/>
+<p>&nbsp;$&nbsp;hwloc-distrib 4 --single | xargs hwloc-calc --pulist<br/>
 &nbsp;0,8,4,16</p>
 <h2>RETURN VALUE</h2>
 <p> Upon successful execution, hwloc-distrib displays one or more CPU mask strings. The return value is 0. </p>

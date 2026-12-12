@@ -31,7 +31,7 @@ abipkgdiff [option] &lt;package1&gt; &lt;package2&gt;
 <dd> <code>--help | -h</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
-<dd> <i>&#8211;version | -v</i> </dd>
+<dd> <i>--version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
 <dd> <code>--debug-info-pkg1 | --d1</code> &lt;path&gt; </dd>

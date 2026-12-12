@@ -72,7 +72,7 @@ description: "lttng — LTTng 2.x tracer control command line tool"
 <p> For now, the only calibration implemented is that of the kernel function instrumentation (kretprobes). </p>
 <p> * Calibrate kernel function instrumentation </p>
 <p> Let&#8217;s use an example to show this calibration. We use an i7 processor with 4 general-purpose PMU registers. This information is available by issuing dmesg, looking for &quot;generic registers&quot;. </p>
-<p> This sequence of commands will gather a trace executing a kretprobe hooked on an empty function, gathering PMU counters LLC (Last Level Cache) misses information (see lttng add-context &#8211;help to see the list of available PMU counters). </p>
+<p> This sequence of commands will gather a trace executing a kretprobe hooked on an empty function, gathering PMU counters LLC (Last Level Cache) misses information (see lttng add-context --help to see the list of available PMU counters). </p>
 <pre><code>
 #lttng create calibrate - function
 #lttng enable - event calibrate-- kernel-- function lttng_calibrate_kretprobe
@@ -265,7 +265,7 @@ $ lttng enable-channel -k -C 4096
         &quot;app_component:na*&quot;
 </pre>
 <dt><code>--loglevel NAME</code></dt>
-<dd> Tracepoint loglevel range from 0 to loglevel. Listed in the help (-h). For the JUL domain, the loglevel ranges are detailed with the &#8211;help option thus starting from SEVERE to FINEST.</dd>
+<dd> Tracepoint loglevel range from 0 to loglevel. Listed in the help (-h). For the JUL domain, the loglevel ranges are detailed with the --help option thus starting from SEVERE to FINEST.</dd>
 <dt><code>--loglevel-only NAME</code></dt>
 <dd> Tracepoint loglevel (only this loglevel). The loglevel or loglevel-only options should be combined with a tracepoint name or tracepoint wildcard.</dd>
 <dt><code>--probe (addr | symbol | symbol+offset)</code></dt>
@@ -414,7 +414,7 @@ $ lttng snapshot record -n new_name_snapshot
 <dt><code>-n, --name NAME</code></dt>
 <dd> Name of the snapshot&#8217;s output.</dd>
 <dt><code>-m, --max-size SIZE</code></dt>
-<dd> Maximum size in bytes of the snapshot. The maxium size does not include the metadata file. Human readable format is accepted: {+k,+M,+G}. For instance, &#8211;max-size 5M</dd>
+<dd> Maximum size in bytes of the snapshot. The maxium size does not include the metadata file. Human readable format is accepted: {+k,+M,+G}. For instance, --max-size 5M</dd>
 <dt><code>-C, --ctrl-url URL</code></dt>
 <dd> Set control path URL. (Must use -D also)</dd>
 <dt><code>-D, --data-url URL</code></dt>
@@ -434,7 +434,7 @@ $ lttng snapshot record -n new_name_snapshot
 <p> <code>stop</code> [NAME] [OPTIONS]</p>
 <dl>
 <dd> Stop tracing </dd>
-<p> It will stop tracing for all tracers for a specific tracing session. Before returning, the command checks for data availability meaning that it will wait until the trace is readable for the session. Use &#8211;no-wait to avoid this behavior. </p>
+<p> It will stop tracing for all tracers for a specific tracing session. Before returning, the command checks for data availability meaning that it will wait until the trace is readable for the session. Use --no-wait to avoid this behavior. </p>
 <p> If NAME is omitted, the session name is taken from the .lttngrc file. </p>
 <p> <code>OPTIONS:</code> </p>
 <dl>
@@ -470,8 +470,8 @@ $ lttng snapshot record -n new_name_snapshot
 <dd> Specify viewer and/or options to use This will completely override the default viewers so please make sure to specify the full command. The trace directory path of the session will be appended at the end to the arguments</dd></dl>
 </dl>
 <h2>JUL DOMAIN</h2>
-<p> This section explains the JUL domain (-j, &#8211;jul) where JUL stands for Java Util Logging. You can use that feature by using the <code>liblttng-ust-jul.so</code> from the <a href="/docs/linux/man/3-lttng-ust/">lttng-ust</a>(3) project. </p>
-<p> The LTTng Java Agent uses JNI to link the UST tracer to the Java application that uses the agent. Thus, it behaves similarly to the UST domain (-u). When enabling events with the JUL domain, you enable a Logger name that will then be mapped to a default UST tracepoint called <code>lttng_jul:jul_event</code> in the <code>lttng_jul_channel</code>. Using the lttng-ctl API, any JUL events must use the tracepoint event type (same as &#8211;tracepoint). </p>
+<p> This section explains the JUL domain (-j, --jul) where JUL stands for Java Util Logging. You can use that feature by using the <code>liblttng-ust-jul.so</code> from the <a href="/docs/linux/man/3-lttng-ust/">lttng-ust</a>(3) project. </p>
+<p> The LTTng Java Agent uses JNI to link the UST tracer to the Java application that uses the agent. Thus, it behaves similarly to the UST domain (-u). When enabling events with the JUL domain, you enable a Logger name that will then be mapped to a default UST tracepoint called <code>lttng_jul:jul_event</code> in the <code>lttng_jul_channel</code>. Using the lttng-ctl API, any JUL events must use the tracepoint event type (same as --tracepoint). </p>
 <p> Because of the default immutable channel (<code>lttng_jul_channel</code>), the <code>enable-channel</code> command CAN NOT be used with the JUL domain thus not having any -j option. </p>
 <p> For JUL event, loglevels are supported with the JUL ABI values. Use <code>lttng enable-event -h</code> to list them. Wildcards are NOT supported except the &quot;*&quot; meaning all events (same as -a). </p>
 <p> Exactly like the UST domain, if the Java application has the same UID as you, you can trace it. Same goes for the tracing group accessing root applications. </p>
@@ -492,7 +492,7 @@ $ lttng start
 <p> Note that all command line options override environment variables. </p>
 <dl>
 <dt>LTTNG_SESSIOND_PATH</dt>
-<dd> Allows one to specify the full session daemon binary path to lttng command line tool. You can also use &#8211;sessiond-path option having the same effect.</dd></dl>
+<dd> Allows one to specify the full session daemon binary path to lttng command line tool. You can also use --sessiond-path option having the same effect.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-babeltrace/">babeltrace</a>(1),</code> <code><a href="/docs/linux/man/3-lttng-ust/">lttng-ust</a>(3),</code> <code><a href="/docs/linux/man/8-lttng-sessiond/">lttng-sessiond</a>(8),</code> <code><a href="/docs/linux/man/8-lttng-relayd/">lttng-relayd</a>(8),</code> </p>
 <h2>BUGS</h2>

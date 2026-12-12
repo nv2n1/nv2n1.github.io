@@ -16,42 +16,42 @@ description: "virt-viewer – display the graphical console for a virtual machin
 <h2>OPTIONS</h2>
 <p> The following options are accepted when running <tt>&quot;virt-viewer&quot;</tt>:</p>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display command line help summary</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Display program version number</dd>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd> Display information about the connection</dd>
-<dt>-c URI, &#8211;connect=URI</dt>
+<dt>-c URI, --connect=URI</dt>
 <dd> Specify the hypervisor connection URI</dd>
-<dt>-w, &#8211;wait</dt>
+<dt>-w, --wait</dt>
 <dd> Wait for the domain to start up before attempting to connect to the console</dd>
-<dt>-r, &#8211;reconnect</dt>
+<dt>-r, --reconnect</dt>
 <dd> Automatically reconnect to the domain if it shuts down and restarts</dd>
-<dt>-z PCT, &#8211;zoom=PCT</dt>
+<dt>-z PCT, --zoom=PCT</dt>
 <dd> Zoom level of the display window in percentage. Range 10-400.</dd>
-<dt>-d, &#8211;direct</dt>
+<dt>-d, --direct</dt>
 <dd> Do not attempt to tunnel the console over SSH, even if the main connection URI used SSH.</dd>
-<dt>-a, &#8211;attach</dt>
+<dt>-a, --attach</dt>
 <dd> Instead of making a direct TCP/UNIX socket connection to the remote display, ask libvirt to provide a pre-connected socket for the display. This avoids the need to authenticate with the remote display server directly. This option will only work when connecting to a guest that is running on the same host as the virt-viewer program. If attaching to the guest via libvirt fails, virt-viewer will automatically fallback to trying a regular direct TCP/UNIX socket connection.</dd>
-<dt>-f, &#8211;full-screen</dt>
+<dt>-f, --full-screen</dt>
 <dd> Start with the window maximised to fullscreen </dd>
 <p> If supported, the remote display will be reconfigured to match the physical client monitor configuration, by enabling or disabling extra monitors as necessary. This is currently implemented by the Spice backend only. </p>
 <p> To specify which client monitors are used in fullscreen mode, see the CONFIGURATION section below.</p>
-<dt>&#8211;debug</dt>
+<dt>--debug</dt>
 <dd> Print debugging information</dd>
-<dt>-H HOTKEYS, &#8211;hotkeys HOTKEYS</dt>
+<dt>-H HOTKEYS, --hotkeys HOTKEYS</dt>
 <dd> Set global hotkey bindings. By default, keyboard shortcuts only work when the guest display widget does not have focus. Any actions specified in <code>HOTKEYS</code> will be effective even when the guest display widget has input focus. The format for <code>HOTKEYS</code> is &lt;action1&gt;=&lt;key1&gt;[+&lt;key2&gt;][,&lt;action2&gt;=&lt;key3&gt;[+&lt;key4&gt;]]. Key-names are case-insensitive. Valid actions are: toggle-fullscreen, release-cursor, secure-attention, smartcard-insert and smartcard-remove. The <tt>&quot;secure-attention&quot;</tt> action sends a secure attention sequence (Ctrl+Alt+Del) to the guest. Examples: </dd>
 <pre>
   --hotkeys=toggle-fullscreen=shift+f11,release-cursor=shift+f12
   --hotkeys=release-cursor=ctrl+alt
 </pre>
 <p> Note that hotkeys for which no binding is given are disabled. Although the hotkeys specified here are handled by the client, it is still possible to send these key combinations to the guest via a menu item.</p>
-<dt>-k, &#8211;kiosk</dt>
+<dt>-k, --kiosk</dt>
 <dd> Start in kiosk mode. In this mode, the application will start in fullscreen with minimal UI. It will prevent the user from quitting or performing any interaction outside of usage of the remote desktop session. </dd>
 <p> Note that it can&#8217;t offer a complete secure solution by itself. Your kiosk system must have additional configuration and security settings to lock down the OS. In particular, you must configure or disable the window manager, limit the session capabilities, use some restart/watchdog mechanism, disable VT switching etc.</p>
-<dt>&#8211;kiosk-quit &lt;never|on-disconnect&gt;</dt>
-<dd> By default, when kiosk mode is enabled, virt-viewer will remain open when the connection to the remote server is terminated. By setting kiosk-quit option to &#8220;on-disconnect&#8221; value, virt-viewer will quit instead. Please note that &#8211;reconnect takes precedence over this option, and will attempt to do a reconnection before it quits.</dd></dl>
+<dt>--kiosk-quit &lt;never|on-disconnect&gt;</dt>
+<dd> By default, when kiosk mode is enabled, virt-viewer will remain open when the connection to the remote server is terminated. By setting kiosk-quit option to &#8220;on-disconnect&#8221; value, virt-viewer will quit instead. Please note that --reconnect takes precedence over this option, and will attempt to do a reconnection before it quits.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> A small number of configuration options can be controlled by editing the settings file located in the user configuration directory: </p>
 <pre>

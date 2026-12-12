@@ -52,37 +52,37 @@ mysqldiff-- server1 = root[at] host1-- server2 = root[at] host2-- difftype = sql
 OPTIONS </p>
 <p> <code>mysqldiff</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;changes-for=&lt;direction&gt; </dd>
+<dd> &bull; --changes-for=&lt;direction&gt; </dd>
 <p> Specify the server to show transformations to match the other server. For example, to see the transformation for transforming object definitions on server1 to match the corresponding definitions on server2, use <code>--changes-for=server1</code>. Permitted values are <code>server1</code> and <code>server2</code>. The default is <code>server1</code>.</dl>
 <dl>
-<dd> &bull; &#8211;difftype=&lt;difftype&gt;, -d&lt;difftype&gt; </dd>
+<dd> &bull; --difftype=&lt;difftype&gt;, -d&lt;difftype&gt; </dd>
 <p> Specify the difference display format. Permitted format values are <code>unified</code>, <code>context</code>, <code>differ</code>, and <code>sql</code>. The default is <code>unified</code>.</dl>
 <dl>
-<dd> &bull; &#8211;force </dd>
+<dd> &bull; --force </dd>
 <p> Do not halt at the first difference found. Process all objects to find all differences.</dl>
 <dl>
-<dd> &bull; &#8211;quiet, -q </dd>
+<dd> &bull; --quiet, -q </dd>
 <p> Do not print anything. Return only an exit code of success or failure.</dl>
 <dl>
-<dd> &bull; &#8211;server1=&lt;source&gt; </dd>
+<dd> &bull; --server1=&lt;source&gt; </dd>
 <p> Connection information for the first server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;server2=&lt;source&gt; </dd>
+<dd> &bull; --server2=&lt;source&gt; </dd>
 <p> Connection information for the second server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;show-reverse </dd>
+<dd> &bull; --show-reverse </dd>
 <p> Produce a transformation report containing the SQL statements to conform the object definitions specified in reverse. For example, if <code>--changes-for</code> is set to server1, also generate the transformation for server2. Note: The reverse changes are annotated and marked as comments.</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <dl>
-<dd> &bull; &#8211;width=&lt;number&gt; </dd>
+<dd> &bull; --width=&lt;number&gt; </dd>
 <p> Change the display width of the test report. The default is 75 characters.</dl>
 <p>NOTES </p>
 <p> You must provide connection parameters (user, host, password, and so forth) for an account that has the appropriate privileges to access all objects to be compared. </p>
@@ -143,8 +143,8 @@ CREATE TABLE dbx.table3(num int, notes char(30), misc char(55));
 <p> To generate a set of SQL statements that transform the definition of db1.table1 to dbx.table3, use this command: </p>
 <dl>
 <dd>
-$ mysqldiff &#8211;server1=root [at] host1 &#8211;server2=root [at] host2 \<br/>
-      &#8211;changes-for=server1 &#8211;difftype=sql \<br/>
+$ mysqldiff --server1=root [at] host1 --server2=root [at] host2 \<br/>
+      --changes-for=server1 --difftype=sql \<br/>
       db1.table1:dbx.table3<br/>
 #server1 on host1 : &#8230; connected.<br/>
 #server2 on host2 : &#8230; connected.<br/>
@@ -158,8 +158,8 @@ Compare failed.One or more differences found.
 <p> To generate a set of SQL statements that transform the definition of dbx.table3 to db1.table1, use this command: </p>
 <dl>
 <dd>
-$ mysqldiff &#8211;server1=root [at] host1 &#8211;server2=root [at] host2 \<br/>
-      &#8211;changes-for=server2 &#8211;difftype=sql \<br/>
+$ mysqldiff --server1=root [at] host1 --server2=root [at] host2 \<br/>
+      --changes-for=server2 --difftype=sql \<br/>
       db1.table1:dbx.table3<br/>
 #server1 on host1 : &#8230; connected.<br/>
 #server2 on host2 : &#8230; connected.<br/>

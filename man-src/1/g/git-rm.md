@@ -24,10 +24,10 @@ git rm[-f | --force][-n][-r][--cached][--ignore - unmatch]
 <p> The command removes only the paths that are known to Git. </p>
 <p> File globbing matches across directory boundaries. Thus, given two directories <code>d</code> and <code>d2</code>, there is a difference between using <code>git rm &#8216;d*&#8217;</code> and <code>git rm &#8216;d/*&#8217;</code>, as the former will also remove all of directory <code>d2</code>. </p>
 <p> For more details, see the <i>pathspec</i> entry in <code><a href="/docs/linux/man/7-gitglossary/">gitglossary</a></code>(7).</dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> Override the up-to-date check.</dd></dl>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
 <dd> Don&#8217;t actually remove any file(s). Instead, just show if they exist in the index and would otherwise be removed by the command.</dd></dl>
 <p> -r</p>
@@ -36,22 +36,22 @@ git rm[-f | --force][-n][-r][--cached][--ignore - unmatch]
 <p> &#8212;</p>
 <dl>
 <dd> This option can be used to separate command-line options from the list of files, (useful when filenames might be mistaken for command-line options).</dd></dl>
-<p> &#8211;cached</p>
+<p> --cached</p>
 <dl>
 <dd> Use this option to unstage and remove paths only from the index. Working tree files, whether modified or not, will be left alone.</dd></dl>
-<p> &#8211;ignore-unmatch</p>
+<p> --ignore-unmatch</p>
 <dl>
 <dd> Exit with a zero status even if no files matched.</dd></dl>
-<p> &#8211;sparse</p>
+<p> --sparse</p>
 <dl>
 <dd> Allow updating index entries outside of the sparse-checkout cone. Normally, <code>git rm</code> refuses to update index entries whose paths do not fit within the sparse-checkout cone. See <code><a href="/docs/linux/man/1-git-sparse-checkout/">git-sparse-checkout</a></code>(1) for more.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> <code>git rm</code> normally outputs one line (in the form of an <code>rm</code> command) for each file removed. This option suppresses that output.</dd></dl>
-<p> &#8211;pathspec-from-file=&lt;file&gt;</p>
+<p> --pathspec-from-file=&lt;file&gt;</p>
 <dl>
 <dd> Pathspec is passed in <code>&lt;file&gt;</code> instead of commandline args. If <code>&lt;file&gt;</code> is exactly <code>--</code> then standard input is used. Pathspec elements are separated by LF or CR/LF. Pathspec elements can be quoted as explained for the configuration variable <code>core.quotePath</code> (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). See also <code>--pathspec-file-nul</code> and global <code>--literal-pathspecs</code>.</dd></dl>
-<p> &#8211;pathspec-file-nul</p>
+<p> --pathspec-file-nul</p>
 <dl>
 <dd> Only meaningful with <code>--pathspec-from-file</code>. Pathspec elements are separated with NUL character and all other characters are taken literally (including newlines and quotes).</dd></dl>
 <h2>REMOVING FILES THAT HAVE DISAPPEARED FROM THE FILESYSTEM</h2>
@@ -85,7 +85,7 @@ git diff --name-only --diff-filter=D -z | xargs -0 git rm --cached
 </pre>
 </dd></dl>
 <h2>SUBMODULES</h2>
-<p> Only submodules using a gitfile (which means they were cloned with a Git version 1.7.8 or newer) will be removed from the work tree, as their repository lives inside the .git directory of the superproject. If a submodule (or one of those nested inside it) still uses a .git directory, <code>git rm</code> will move the submodules git directory into the superprojects git directory to protect the submodule&#8217;s history. If it exists the submodule.&lt;name&gt; section in the <code><a href="/docs/linux/man/5-gitmodules/">gitmodules</a></code>(5) file will also be removed and that file will be staged (unless &#8211;cached or -n are used). </p>
+<p> Only submodules using a gitfile (which means they were cloned with a Git version 1.7.8 or newer) will be removed from the work tree, as their repository lives inside the .git directory of the superproject. If a submodule (or one of those nested inside it) still uses a .git directory, <code>git rm</code> will move the submodules git directory into the superprojects git directory to protect the submodule&#8217;s history. If it exists the submodule.&lt;name&gt; section in the <code><a href="/docs/linux/man/5-gitmodules/">gitmodules</a></code>(5) file will also be removed and that file will be staged (unless --cached or -n are used). </p>
 <p> A submodule is considered up to date when the HEAD is the same as recorded in the index, no tracked files are modified and no untracked files that aren&#8217;t ignored are present in the submodules work tree. Ignored files are deemed expendable and won&#8217;t stop a submodule&#8217;s work tree from being removed. </p>
 <p> If you only want to remove the local checkout of a submodule from your work tree without committing the removal, use <code><a href="/docs/linux/man/1-git-submodule/">git-submodule</a></code>(1) <code>deinit</code> instead. Also see <code><a href="/docs/linux/man/7-gitsubmodules/">gitsubmodules</a></code>(7) for details on submodule removal.</p>
 <h2>EXAMPLES</h2>

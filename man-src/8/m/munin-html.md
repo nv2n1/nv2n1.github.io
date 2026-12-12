@@ -13,15 +13,15 @@ description: "munin-html – A program to generate html-pages in an Munin instal
 <h2>Options</h2>
 <dl>
 <dt><code>--service &lt;service&gt;</code></dt>
-<dd>Limit services to those of &lt;service&gt;. Multiple &#8211;service options may be supplied. [unset]</dd>
+<dd>Limit services to those of &lt;service&gt;. Multiple --service options may be supplied. [unset]</dd>
 <dt><code>--host &lt;host&gt;</code></dt>
-<dd>Limit hosts to those of &lt;host&lt;gt&gt;. Multiple &#8211;host options may be supplied. [unset]</dd>
+<dd>Limit hosts to those of &lt;host&lt;gt&gt;. Multiple --host options may be supplied. [unset]</dd>
 <dt><code>--config &lt;file&gt;</code></dt>
 <dd>Use &lt;file&gt; as configuration file. [/etc/munin/munin.conf]</dd>
 <dt><code>--help</code></dt>
 <dd>View help message.</dd>
 <dt><code>--[no]debug</code></dt>
-<dd>If set, view debug messages. [&#8211;nodebug]</dd></dl>
+<dd>If set, view debug messages. [--nodebug]</dd></dl>
 <h2>Description</h2>
 <p>Munin-html is a part of the package Munin, which is used in combination with Munin&#8217;s node. Munin is a group of programs to gather data from Munin&#8217;s nodes, graph them, create html-pages, and optionally warn Nagios about any off-limit values. </p>
 <p> Munin-html creates the html pages.</p>

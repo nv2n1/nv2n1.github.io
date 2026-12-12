@@ -16,11 +16,11 @@ description: "gftp – file transfer client for *NIX based machines."
 <h2>OPTIONS</h2>
 <p> You may enter a url on the command line that gFTP will automatically connect to when it starts up.</p>
 <dl>
-<dt>&#8211;help, -h</dt>
+<dt>--help, -h</dt>
 <dd> Display program usage.</dd>
-<dt>&#8211;info</dt>
+<dt>--info</dt>
 <dd> Display some information about how gFTP was built. Please send the output of this command when submitting a bug report.</dd>
-<dt>&#8211;version, -v</dt>
+<dt>--version, -v</dt>
 <dd> Display the current version of gFTP.</dd>
 <dt>proto</dt>
 <dd> This specifies the protocol that should be used. It can currently be one of the following options: ftp, ftps, http, https, ssh, fsp, local and bookmark. If omitted, the protocol specified by the default_protocol option will be used.</dd>

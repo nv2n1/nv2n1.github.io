@@ -598,7 +598,7 @@ description: "upstart-events – Well-known Upstart events summary"
 <tr VALIGN=top>
 <td ALIGN=center>B</td>
 <td><code><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></code>(1)</td>
-<td>Run with &quot;<i>&#8211;activation=upstart&quot;</i>
+<td>Run with &quot;<i>--activation=upstart&quot;</i>
 </td>
 </tr>
 <tr VALIGN=top>
@@ -800,7 +800,7 @@ description: "upstart-events – Well-known Upstart events summary"
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>N</td>
-<td> Emitted when the <i>&#8211;dev-wait-time</i> timeout is exceeded for <code><a href="/docs/linux/man/8-mountall/">mountall</a></code>(8). This defaults to 30 seconds.
+<td> Emitted when the <i>--dev-wait-time</i> timeout is exceeded for <code><a href="/docs/linux/man/8-mountall/">mountall</a></code>(8). This defaults to 30 seconds.
 </td>
 </tr>
 <tr VALIGN=top>

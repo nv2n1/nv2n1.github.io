@@ -11,7 +11,7 @@ description: "gnome-disk-image-mounter – Attach and mount disk images"
 <p> gnome-disk-image-mounter &#8211; Attach and mount disk images </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>gnome-disk-image-mounter</code> [&#8211;writable] [<i>URI</i>&#8230;]</dt></dl>
+<dt> <code>gnome-disk-image-mounter</code> [--writable] [<i>URI</i>&#8230;]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>gnome-disk-image-mounter</code></p>
 <dd>can be used to set up disk images. Both regular files and <i>GVfs</i> URIs (such as <a href="smb://filer/media/file.iso)">smb://filer/media/file.iso)</a> can be used in the <i>URI</i> parameter. If no <i>URI</i>s are given and a window server is running, a graphical file chooser will be presented. </dd>

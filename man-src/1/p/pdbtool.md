@@ -82,10 +82,10 @@ pdbtool dump -p patterndb.xml  -P 'sshd'
 <dd> Color the terminal output to highlight the part of the message that was successfully parsed.</dd></dl>
 <p> <code>--debug-csv</code> or <code>-C</code></p>
 <dl>
-<dd> Print the debugging information returned by the <i>&#8211;debug-pattern</i> option as comma-separated values.</dd></dl>
+<dd> Print the debugging information returned by the <i>--debug-pattern</i> option as comma-separated values.</dd></dl>
 <p> <code>--debug-pattern</code> or <code>-D</code></p>
 <dl>
-<dd> Print debugging information about the pattern matching. See also the <i>&#8211;debug-csv</i> option.</dd></dl>
+<dd> Print debugging information about the pattern matching. See also the <i>--debug-csv</i> option.</dd></dl>
 <p> <code>--file=&lt;filename-with-path&gt;</code> or <code>-f</code></p>
 <dl>
 <dd> Process the messages of the specified log file with the pattern database. This option allows to classify messages offline, and to apply the pattern database to already existing logfiles. To read the messages from the standard input (stdin), specify a hyphen (<i>&#8211;</i>) character instead of a filename.</dd></dl>
@@ -162,7 +162,7 @@ pdbtool merge --recursive --directory /home/me/mypatterns/  --pdb /var/lib/syslo
 <dd> Include a generated name in the parsers, for example, <i>.dict.string1</i>, <i>.dict.string2</i>, and so on.</dd></dl>
 <p> <code>--support=&lt;number&gt;</code> or <code>-S</code></p>
 <dl>
-<dd> A pattern is added to the output pattern database if at least the specified percentage of log messages from the input logfile match the pattern. For example, if the input logfile contains 1000 log messages and the <i>&#8211;support=3.0</i> option is used, a pattern is created only if the pattern matches at least 3 percent of the log messages (that is, 30 log messages). If patternize does not create enough patterns, try to decrease the support value. </dd>
+<dd> A pattern is added to the output pattern database if at least the specified percentage of log messages from the input logfile match the pattern. For example, if the input logfile contains 1000 log messages and the <i>--support=3.0</i> option is used, a pattern is created only if the pattern matches at least 3 percent of the log messages (that is, 30 log messages). If patternize does not create enough patterns, try to decrease the support value. </dd>
 <p> Default value: <i>4.0</i></dl>
 <p> Example: </p>
 <dl>

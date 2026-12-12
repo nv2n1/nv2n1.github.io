@@ -20,14 +20,14 @@ stg uncommit[--]&lt;patch - name - 1&gt;[&lt;patch - name - 2&gt;...] stg uncomm
 <p> The -t/&#8211;to option specifies that all commits up to and including the given commit should be uncommitted. </p>
 <p> Only commits with exactly one parent can be uncommitted; in other words, you can&#8217;t uncommit a merge.</p>
 <h2>OPTIONS</h2>
-<p> -n NUMBER, &#8211;number NUMBER</p>
+<p> -n NUMBER, --number NUMBER</p>
 <dl>
 <dd> Uncommit the specified number of commits.</dd></dl>
-<p> -t TO, &#8211;to TO</p>
+<p> -t TO, --to TO</p>
 <dl>
 <dd> Uncommit to the specified commit.</dd></dl>
-<p> -x, &#8211;exclusive</p>
+<p> -x, --exclusive</p>
 <dl>
-<dd> Exclude the commit specified by the &#8211;to option.</dd></dl>
+<dd> Exclude the commit specified by the --to option.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

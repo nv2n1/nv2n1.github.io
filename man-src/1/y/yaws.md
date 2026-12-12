@@ -22,9 +22,9 @@ description: "yaws – yet another webserver"
 <dt><code>-D | --daemon</code></dt>
 <dd> Daemon mode. This will start yaws as a daemon.</dd>
 <dt><code>--heart</code></dt>
-<dd> This will cause the yaws system to be automatically restarted in case it should crash. This switch also requires the <i>&#8211;daemon</i> switch to be present.</dd>
+<dd> This will cause the yaws system to be automatically restarted in case it should crash. This switch also requires the <i>--daemon</i> switch to be present.</dd>
 <dt><code>--heart-restart=C,T</code></dt>
-<dd> This controls the number of restarts in a given time period that heart tolerates before refusing to restart Yaws. By default, heart allows up to 5 restarts within a 60 second period before refusing to restart Yaws again. This option allows up to <i>C</i> restarts in <i>T</i> seconds instead. To allow infinite restarts, set both <i>C</i> and <i>T</i> to 0. This switch automatically enables the <i>&#8211;heart</i> switch.</dd>
+<dd> This controls the number of restarts in a given time period that heart tolerates before refusing to restart Yaws. By default, heart allows up to 5 restarts within a 60 second period before refusing to restart Yaws again. This option allows up to <i>C</i> restarts in <i>T</i> seconds instead. To allow infinite restarts, set both <i>C</i> and <i>T</i> to 0. This switch automatically enables the <i>--heart</i> switch.</dd>
 <dt><code>--debug</code></dt>
 <dd> Debug mode. This will produce some auxiliary error output for some error conditions. It will also start the otp sasl lib for additional error printouts.</dd>
 <dt><code>--nodebug</code></dt>
@@ -40,9 +40,9 @@ description: "yaws – yet another webserver"
 <dt><code>--tracehttp</code></dt>
 <dd> HTTP trace mode. All HTTP messages will be written to a trace file called trace.http in the log directory. </dd>
 <dt><code>--traceout</code></dt>
-<dd> When yaws is put into trace mode using either &#8211;tracetraf or &#8211;tracehttp, traces are written to files. If we provide the &#8211;traceout flag, the trace will also be written to stdout. </dd>
+<dd> When yaws is put into trace mode using either --tracetraf or --tracehttp, traces are written to files. If we provide the --traceout flag, the trace will also be written to stdout. </dd>
 <dt><code>--trace</code></dt>
-<dd> Sames as &#8211;tracetraf &#8211;traceout. I.e. trace everything and write to stdout. </dd>
+<dd> Sames as --tracetraf --traceout. I.e. trace everything and write to stdout. </dd>
 <dt><code>--mnesiadir dir</code></dt>
 <dd> Start Mnesia in directory &lt;dir&gt; </dd>
 <dt><code>--sname xxx</code></dt>
@@ -63,8 +63,8 @@ description: "yaws – yet another webserver"
 <dl>
 <dt><code>--id ID</code></dt>
 <dd> This flag sets the id. If we&#8217;re starting a daemon (or an interactive system) it gives the Yaws server the identity ID. This means that the server will write all internal files into the directory $HOME/.yaws/yaws/ID. </dd>
-<p> Yaws also creates a file called ${VARDIR}/run/yaws/ctl-${ID} which contains the portnumber the daemon is listening on for control request by the control command such as &quot;yaws &#8211;hup&quot; etc. </p>
-<p> If we&#8217;re invoking a control command which should perform some control function on the daemon, we may have to give the &#8211;id flag also to the control command. If we don&#8217;t do this the control command may interact with the wrong daemon due to finding the wrong &quot;ctl&quot; file. </p>
+<p> Yaws also creates a file called ${VARDIR}/run/yaws/ctl-${ID} which contains the portnumber the daemon is listening on for control request by the control command such as &quot;yaws --hup&quot; etc. </p>
+<p> If we&#8217;re invoking a control command which should perform some control function on the daemon, we may have to give the --id flag also to the control command. If we don&#8217;t do this the control command may interact with the wrong daemon due to finding the wrong &quot;ctl&quot; file. </p>
 <p> The daemon may also optionally specify the &quot;id&quot; in the yaws.conf configuration file. </p>
 <dt><code>--umask MASK</code></dt>
 <dd> Set the umask for the daemon to MASK. </dd>
@@ -103,7 +103,7 @@ description: "yaws – yet another webserver"
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>
 <dt><code>HOME</code></dt>
-<dd> Is used to determine where we write the temporary files. By default all tmp files end up in $HOME/.yaws. This includes the JIT files that are the result of processed .yaws files and also the so called control file that is used by the daemon to write the port number to which it is listening for control commands such as &quot;yaws &#8211;status&quot; </dd>
+<dd> Is used to determine where we write the temporary files. By default all tmp files end up in $HOME/.yaws. This includes the JIT files that are the result of processed .yaws files and also the so called control file that is used by the daemon to write the port number to which it is listening for control commands such as &quot;yaws --status&quot; </dd>
 <p> Thus HOME is the handle we use in the control commands to find the control file so that we know where to connect to. </p>
 <dt><code>YAWSHOME</code></dt>
 <dd> Can be used to override the HOME variable. This is useful when we for example are running yaws under port binding programs such as authpriv. </dd>

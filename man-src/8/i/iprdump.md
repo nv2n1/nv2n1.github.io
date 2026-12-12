@@ -12,7 +12,7 @@ description: "iprdump – IBM Power RAID adapter dump utility"
 <p><code>iprdump [-d directory]</code> </p>
 <p> <code>iprdump --version --debug --use-polling --use-uevents</code></p>
 <h2>Description</h2>
-<p><code>iprdump</code> is used to gather information in the event of an adapter failure. The dump data will by default be saved in the /var/log/ directory with the prefix iprdump.# where # will be the dump ID of the file. The ipr dump utility will make a log in the system error log when a dump is taken. Iprdump should be started as a service daemon instead of run directly. Nevertheless, it can also be started at any time and will properly handle adapters being dynamically added and removed from the system. When it is run directly it will stay running forever in order to process any dump that might occur. You can start it with &quot;iprdump &#8211;daemon&quot; to force it into the background.</p>
+<p><code>iprdump</code> is used to gather information in the event of an adapter failure. The dump data will by default be saved in the /var/log/ directory with the prefix iprdump.# where # will be the dump ID of the file. The ipr dump utility will make a log in the system error log when a dump is taken. Iprdump should be started as a service daemon instead of run directly. Nevertheless, it can also be started at any time and will properly handle adapters being dynamically added and removed from the system. When it is run directly it will stay running forever in order to process any dump that might occur. You can start it with &quot;iprdump --daemon&quot; to force it into the background.</p>
 <h2>Options</h2>
 <dl>
 <dt><code>--version</code></dt>

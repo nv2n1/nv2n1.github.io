@@ -10,7 +10,7 @@ description: "amrestore – low-level data-extraction from Amanda volumes"
 <p>amrestore &#8211; low-level data-extraction from Amanda volumes</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amrestore</code> [&#8211;config&nbsp;<i>config</i>] [-r | -c | -C] [-b&nbsp;<i>blocksize</i>] [-f&nbsp;<i>filenum</i>] [-l&nbsp;<i>label</i>] [-p] [-h] [&#8211;exact-match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [{<i>changerspec</i>} | {[&#8211;holding]&nbsp;<i>holdingfile</i>}] [<i>hostname</i>&nbsp;[&nbsp;<i>diskname</i>&nbsp;[&nbsp;<i>datestamp</i>&nbsp;[&nbsp;<i>hostname</i>&nbsp;[&nbsp;<i>diskname</i>&nbsp;[&nbsp;<i>datestamp</i>&nbsp;&#8230;&nbsp;]&nbsp;]&nbsp;]&nbsp;]&nbsp;]]</dt></dl>
+<dt> <code>amrestore</code> [--config&nbsp;<i>config</i>] [-r | -c | -C] [-b&nbsp;<i>blocksize</i>] [-f&nbsp;<i>filenum</i>] [-l&nbsp;<i>label</i>] [-p] [-h] [--exact-match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [{<i>changerspec</i>} | {[--holding]&nbsp;<i>holdingfile</i>}] [<i>hostname</i>&nbsp;[&nbsp;<i>diskname</i>&nbsp;[&nbsp;<i>datestamp</i>&nbsp;[&nbsp;<i>hostname</i>&nbsp;[&nbsp;<i>diskname</i>&nbsp;[&nbsp;<i>datestamp</i>&nbsp;&#8230;&nbsp;]&nbsp;]&nbsp;]&nbsp;]&nbsp;]]</dt></dl>
 <dd>Note that this is the only Amanda command which does not take a configuration name as its first argument.</dd>
 <h2>Description</h2>
 <p><i>Amrestore</i> is a very low-level tool for extracting data from Amanda volumes. It does not consult any catalog information or other metadata, basing its operations only on the headers found on the volume. This makes it an appropriate tool for bare-metal restores of an Amanda server, or other situations where the catalog is not available. </p>

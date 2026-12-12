@@ -48,7 +48,7 @@ virt - alignment - scan[--options] - d domname virt - alignment - scan[--options
 <dl>
 <dt>col 1</dt>
 <dd> The device and partition name (eg. <i>/dev/sda1</i> meaning the first partition on the first block device). </dd>
-<p> When listing all libvirt domains (no <i>-a</i> or <i>-d</i> option given) this column is prefixed by the libvirt name or UUID (if <i>&#8211;uuid</i> is given). eg: <tt>&quot;WinXP:/dev/sda1&quot;</tt></p>
+<p> When listing all libvirt domains (no <i>-a</i> or <i>-d</i> option given) this column is prefixed by the libvirt name or UUID (if <i>--uuid</i> is given). eg: <tt>&quot;WinXP:/dev/sda1&quot;</tt></p>
 <dt>col 2</dt>
 <dd> the start of the partition in bytes</dd>
 <dt>col 3</dt>
@@ -66,7 +66,7 @@ virt - alignment - scan[--options] - d domname virt - alignment - scan[--options
 <dt><code>-a</code> file</dt>
 <dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
+<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option.</p>
 <dt><code>-a </code><code>URI</code></dt>
 <dt><code>--add </code><code>URI</code></dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
@@ -79,7 +79,7 @@ virt - alignment - scan[--options] - d domname virt - alignment - scan[--options
 <dd> Add all the disks from the named libvirt guest. Domain UUIDs can be used instead of names.</dd>
 <dt><code>--format=raw|qcow2|..</code></dt>
 <dt><code>--format</code></dt>
-<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
+<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
  virt-alignment-scan --format=raw -a disk.img

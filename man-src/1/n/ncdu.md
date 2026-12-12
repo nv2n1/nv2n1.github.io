@@ -41,20 +41,20 @@ description: "ncdu – NCurses Disk Usage"
 <dd> Quiet mode. While scanning or importing the directory, ncdu will update the screen 10 times a second by default, this will be decreased to once every 2 seconds in quiet mode. Use this feature to save bandwidth over remote connections. This option has no effect when <tt>&quot;-0&quot;</tt> is used.</dd>
 <dt>-r</dt>
 <dd> Read-only mode. This will disable the built-in file deletion feature. This option has no effect when <tt>&quot;-o&quot;</tt> is used, because there will not be a browser interface in that case. It has no effect when <tt>&quot;-f&quot;</tt> is used, either, because the deletion feature is disabled in that case anyway.</dd>
-<dt>&#8211;si</dt>
+<dt>--si</dt>
 <dd> List sizes using base 10 prefixes, that is, powers of 1000 (KB, MB, etc), as defined in the International System of Units (SI), instead of the usual base 2 prefixes, that is, powers of 1024 (KiB, MiB, etc).</dd>
-<dt>&#8211;confirm-quit</dt>
+<dt>--confirm-quit</dt>
 <dd> Requires a confirmation before quitting ncdu. Very helpful when you accidentally press &#8216;q&#8217; during or after a very long scan.</dd></dl>
 <h3>Scan Options</h3>
 <p> These options affect the scanning progress, and have no effect when importing directory information from a file.</p>
 <dl>
 <dt>-x</dt>
 <dd> Do not cross filesystem boundaries, i.e. only count files and directories on the same filesystem as the directory being scanned.</dd>
-<dt>&#8211;exclude <i></i><i>PATTERN</i><i></i></dt>
+<dt>--exclude <i></i><i>PATTERN</i><i></i></dt>
 <dd> Exclude files that match <i></i><i>PATTERN</i><i></i>. The files will still be displayed by default, but are not counted towards the disk usage statistics. This argument can be added multiple times to add more patterns.</dd>
-<dt>-X <i></i><i>FILE</i><i></i>, &#8211;exclude-from <i></i><i>FILE</i><i></i></dt>
+<dt>-X <i></i><i>FILE</i><i></i>, --exclude-from <i></i><i>FILE</i><i></i></dt>
 <dd> Exclude files that match any pattern in <i></i><i>FILE</i><i></i>. Patterns should be separated by a newline.</dd>
-<dt>&#8211;exclude-caches</dt>
+<dt>--exclude-caches</dt>
 <dd> Exclude directories containing CACHEDIR.TAG.  The directories will still be displayed, but not their content, and they are not counted towards the disk usage statistics. See <a rel="nofollow" href="http://www.brynosaurus.com/cachedir/">http://www.brynosaurus.com/cachedir/</a></dd></dl>
 <h2>KEYS</h2>
 <dl>

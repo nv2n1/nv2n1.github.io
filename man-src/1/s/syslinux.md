@@ -45,7 +45,7 @@ description: "syslinux – install the SYSLINUX bootloader on a FAT filesystem"
 <dt><code>-S</code>, <code>--sectors</code> <i>sector-count</i></dt>
 <dd> Override the detected number of sectors for the geometry.</dd>
 <dt><code>-z</code>, <code>--zipdrive</code></dt>
-<dd> Assume zipdrive geometry (<i>&#8211;heads 64 &#8211;sectors 32).</dd></dl>
+<dd> Assume zipdrive geometry (<i>--heads 64 --sectors 32).</dd></dl>
 <p> </i></p>
 <h2>FILES</h2>
 <h3>Configuration file</h3>

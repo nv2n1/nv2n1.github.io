@@ -24,7 +24,7 @@ description: "drawtiming – generate timing diagram from signal description"
 <dt><code>--pagesize </code><i>WidthxHeight</i></dt>
 <dd> Scale the diagram to fit given image size.</dd>
 <dt><code>--aspect</code></dt>
-<dd> Maintain fixed aspect ratio if &#8211;pagesize given.</dd>
+<dd> Maintain fixed aspect ratio if --pagesize given.</dd>
 <dt><code>--cell-height </code><i>H</i></dt>
 <dd> Height of the each signal in pixels. Default is 32.</dd>
 <dt><code>--cell-width </code><i>W</i></dt>

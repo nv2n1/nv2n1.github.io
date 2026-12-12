@@ -17,7 +17,7 @@ git mergetool[--tool = &lt;tool&gt;][-y | --[no - ] prompt][&lt;file&gt;...]
 <p> Use <code>git mergetool</code> to run one of several merge utilities to resolve merge conflicts. It is typically run after <i>git merge</i>. </p>
 <p> If one or more &lt;file&gt; parameters are given, the merge tool program will be run to resolve differences on each file (skipping those without conflicts). Specifying a directory will include all unresolved files in that path. If no &lt;file&gt; names are specified, <i>git mergetool</i> will run the merge tool program on every file with merge conflicts.</p>
 <h2>OPTIONS</h2>
-<p> -t &lt;tool&gt;, &#8211;tool=&lt;tool&gt;</p>
+<p> -t &lt;tool&gt;, --tool=&lt;tool&gt;</p>
 <dl>
 <dd> Use the merge resolution program specified by &lt;tool&gt;. Valid values include emerge, gvimdiff, kdiff3, meld, vimdiff, and tortoisemerge. Run <code>git mergetool --tool-help</code> for the list of valid &lt;tool&gt; settings. </dd>
 <p> If a merge resolution program is not specified, <i>git mergetool</i> will use the configuration variable <code>merge.tool</code>. If the configuration variable <code>merge.tool</code> is not set, <i>git mergetool</i> will pick a suitable default. </p>
@@ -25,19 +25,19 @@ git mergetool[--tool = &lt;tool&gt;][-y | --[no - ] prompt][&lt;file&gt;...]
 <p> Instead of running one of the known merge tool programs, <i>git mergetool</i> can be customized to run an alternative program by specifying the command line to invoke in a configuration variable <code>mergetool.&lt;tool&gt;.cmd</code>. </p>
 <p> When <i>git mergetool</i> is invoked with this tool (either through the <code>-t</code> or <code>--tool</code> option or the <code>merge.tool</code> configuration variable) the configured command line will be invoked with <code>$BASE</code> set to the name of a temporary file containing the common base for the merge, if available; <code>$LOCAL</code> set to the name of a temporary file containing the contents of the file on the current branch; <code>$REMOTE</code> set to the name of a temporary file containing the contents of the file to be merged, and <code>$MERGED</code> set to the name of the file to which the merge tool should write the result of the merge resolution. </p>
 <p> If the custom merge tool correctly indicates the success of a merge resolution with its exit code, then the configuration variable <code>mergetool.&lt;tool&gt;.trustExitCode</code> can be set to <code>true</code>. Otherwise, <i>git mergetool</i> will prompt the user to indicate the success of the resolution after the custom tool has exited.</dl>
-<p> &#8211;tool-help</p>
+<p> --tool-help</p>
 <dl>
 <dd> Print a list of merge tools that may be used with <code>--tool</code>.</dd></dl>
-<p> -y, &#8211;no-prompt</p>
+<p> -y, --no-prompt</p>
 <dl>
 <dd> Don&#8217;t prompt before each invocation of the merge resolution program. This is the default if the merge resolution program is explicitly specified with the <code>--tool</code> option or with the <code>merge.tool</code> configuration variable.</dd></dl>
-<p> &#8211;prompt</p>
+<p> --prompt</p>
 <dl>
 <dd> Prompt before each invocation of the merge resolution program to give the user a chance to skip the path.</dd></dl>
-<p> -g, &#8211;gui</p>
+<p> -g, --gui</p>
 <dl>
 <dd> When <i>git-mergetool</i> is invoked with the <code>-g</code> or <code>--gui</code> option the default merge tool will be read from the configured <code>merge.guitool</code> variable instead of <code>merge.tool</code>. If <code>merge.guitool</code> is not set, we will fallback to the tool configured under <code>merge.tool</code>.</dd></dl>
-<p> &#8211;no-gui</p>
+<p> --no-gui</p>
 <dl>
 <dd> This overrides a previous <code>-g</code> or <code>--gui</code> setting and reads the default merge tool will be read from the configured <code>merge.tool</code> variable.</dd></dl>
 <p> -O&lt;orderfile&gt;</p>

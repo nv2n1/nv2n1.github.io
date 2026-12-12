@@ -10,7 +10,7 @@ description: "tv_extractinfo_en – read English-language listings and extract i
 
 <p> tv_extractinfo_en &#8211; read English-language listings and extract info from programme descriptions. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_extractinfo_en [&#8211;help] [&#8211;output FILE] [FILE&#8230;]</p>
+<p> tv_extractinfo_en [--help] [--output FILE] [FILE&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Read XMLTV data and attempt to extract information from English-language programme descriptions, putting it into machine-readable form. For example the human-readable text &#8216;(repeat)&#8217; in a programme description might be replaced by the XML element &lt;previously-shown&gt;. </p>
 <p> <code>--output </code><code>FILE</code> write to FILE rather than standard output </p>

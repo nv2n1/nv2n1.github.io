@@ -63,12 +63,12 @@ description: "epylog.conf – epylog configuration"
  &gt; mkdir -m 0700 /etc/epylog/gpg</dd>
 <dt><code>gpg_recipients</code></dt>
 <dd>List of PGP key id&#8217;s to use when encrypting the report. The keys must be in the pubring specified in gpg_keyringdir. If this option is omitted, epylog will encrypt to all keys found in the pubring. To add a public key to a keyring, you can use the following command.<br/>
- &gt; gpg [&#8211;homedir=/etc/epylog/gpg] &#8211;import pubkey.gpg<br/>
- You can generate the pubkey.gpg file by running &quot;gpg &#8211;export KEYID&quot; on your workstation, or you can use &quot;gpg &#8211;search&quot; to import the public keys from the keyserver.</dd>
+ &gt; gpg [--homedir=/etc/epylog/gpg] --import pubkey.gpg<br/>
+ You can generate the pubkey.gpg file by running &quot;gpg --export KEYID&quot; on your workstation, or you can use &quot;gpg --search&quot; to import the public keys from the keyserver.</dd>
 <dt><code>gpg_signers</code></dt>
 <dd>To use the signing option, you will first need to generate a private key:<br/>
- &gt; gpg [&#8211;homedir=/etc/epylog/gpg] &#8211;gen-key<br/>
- Create a <code>sign-only RSA key</code> and leave the passphrase empty. You can then use &quot;gpg &#8211;export&quot; to export the key you have generated and import it on the workstation where you read mail.<br/>
+ &gt; gpg [--homedir=/etc/epylog/gpg] --gen-key<br/>
+ Create a <code>sign-only RSA key</code> and leave the passphrase empty. You can then use &quot;gpg --export&quot; to export the key you have generated and import it on the workstation where you read mail.<br/>
  If gpg_signers is not set, the report will not be signed. </dd>
 </dl>
 <h2>File Publisher</h2>

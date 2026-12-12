@@ -18,20 +18,20 @@ description: "sdl-config – script to get information about the installed versi
 <dt><code>--cflags</code></dt>
 <dd> Print the compiler flags that are necessary to compile a program or library that uses SDL.</dd>
 <dt><code>--exec-prefix=</code><i>DIR</i></dt>
-<dd> If specified, use <i>DIR</i> instead of the installation exec prefix that SDL was build with when computing the output for the &#8211;exec-prefix option. This option must be specified before any of the &#8211;cflags, and &#8211;libs options.</dd>
+<dd> If specified, use <i>DIR</i> instead of the installation exec prefix that SDL was build with when computing the output for the --exec-prefix option. This option must be specified before any of the --cflags, and --libs options.</dd>
 <dt><code>--libs</code></dt>
 <dd> Print the linker flags that are necessary to link a program that uses SDL.</dd>
 <dt><code>--prefix=</code><i>DIR</i></dt>
-<dd> If specified, use DIR instead of the installation prefix that SDL was built with when computing the output for the &#8211;prefix, and &#8211;exec-prefix options. This option is also used for the exec prefix if &#8211;exec-prefix was not specified. This option must be specified before any of the &#8211;cflags, and &#8211;libs options.</dd>
+<dd> If specified, use DIR instead of the installation prefix that SDL was built with when computing the output for the --prefix, and --exec-prefix options. This option is also used for the exec prefix if --exec-prefix was not specified. This option must be specified before any of the --cflags, and --libs options.</dd>
 <dt><code>--static-libs</code></dt>
 <dd> Print the linker flags that are necessary to statically link a program that uses SDL.</dd>
 <dt><code>--version</code></dt>
 <dd> Prints the currently installed version of SDL on standard output.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>gcc -o main.o $(sdl-config &#8211;cflags) main.c</dt>
+<dt>gcc -o main.o $(sdl-config --cflags) main.c</dt>
 <dd> is how you might use <code>sdl-config</code> to compile a C source file for an executable program.</dd>
-<dt>gcc -o my_app $(sdl-config &#8211;libs) main.o util.o</dt>
+<dt>gcc -o my_app $(sdl-config --libs) main.o util.o</dt>
 <dd> is how you might use <code>sdl-config</code> to link compiled objects into an executable program.</dd></dl>
 <h2>AUTHOR</h2>
 <p> The Simple DirectMedia Layer (SDL) library was written by Sam Lantinga. </p>

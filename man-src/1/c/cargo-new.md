@@ -13,7 +13,7 @@ description: "cargo-new – Create a new cargo package"
 <p> cargo new [OPTIONS] &lt;PATH&gt;</p>
 <h2>DESCRIPTION</h2>
 <p> Create a new cargo package at &lt;PATH&gt;. </p>
-<p> Use the &#8211;vcs option to control the version control system to use.</p>
+<p> Use the --vcs option to control the version control system to use.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h, --help</code></dt>

@@ -12,7 +12,7 @@ description: "xmlto – apply an XSL stylesheet to an XML document"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>xmlto</code> [<code>-o</code>&nbsp;<i>output_dir</i>] [<code>-x</code>&nbsp;<i>custom_xsl</i>] [<code>-m</code>&nbsp;<i>xsl_fragment</i>] [<code>-v</code>] [<code>-p</code>&nbsp;<i>postprocessor_opts</i>] [<code>--extensions</code>] [<code>--searchpath</code>&nbsp;<i>path</i>] [<code>--skip-validation</code>] [<code>--stringparam</code>&nbsp;<i>paramname</i>=<i>paramvalue</i>] [<code>--noclean</code>] [<code>--noautosize</code>] [<code>--noextensions</code>] [<code>--with-fop</code>] [<code>--with-dblatex</code>] {<i>format</i>} {<i>file</i>}</dt>
-<dt> <code>xmlto</code> {[&#8211;help] | [&#8211;version]}</dt></dl>
+<dt> <code>xmlto</code> {[--help] | [--version]}</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>The purpose of <code>xmlto</code> is to convert an XML <i>file</i> to the desired <i>format</i> using whatever means necessary. This may involve two steps: </dd>
 <dl>

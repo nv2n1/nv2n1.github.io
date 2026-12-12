@@ -92,7 +92,7 @@ shell&gt; <code>ndb_mgm -e &quot;SHOW&quot;</code>
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;tab=path
+<td COLSPAN=2> --tab=path
 </td>
 </tr>
 </table>
@@ -107,7 +107,7 @@ shell&gt; <code>ndb_mgm -e &quot;SHOW&quot;</code>
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;fields-enclosed-by=char
+<td COLSPAN=2> --fields-enclosed-by=char
 </td>
 </tr>
 <tr VALIGN=top>
@@ -135,7 +135,7 @@ shell&gt; <code>ndb_mgm -e &quot;SHOW&quot;</code>
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;fields-optionally-enclosed-by
+<td COLSPAN=2> --fields-optionally-enclosed-by
 </td>
 </tr>
 <tr VALIGN=top>
@@ -163,7 +163,7 @@ shell&gt; <code>ndb_mgm -e &quot;SHOW&quot;</code>
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;fields-terminated-by=char
+<td COLSPAN=2> --fields-terminated-by=char
 </td>
 </tr>
 <tr VALIGN=top>
@@ -191,7 +191,7 @@ shell&gt; <code>ndb_mgm -e &quot;SHOW&quot;</code>
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;hex
+<td COLSPAN=2> --hex
 </td>
 </tr>
 </table>
@@ -206,7 +206,7 @@ shell&gt; <code>ndb_mgm -e &quot;SHOW&quot;</code>
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;fields-terminated-by=char
+<td COLSPAN=2> --fields-terminated-by=char
 </td>
 </tr>
 <tr VALIGN=top>
@@ -235,7 +235,7 @@ shell&gt; <code>ndb_mgm -e &quot;SHOW&quot;</code>
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;append
+<td COLSPAN=2> --append
 </td>
 </tr>
 </table>
@@ -264,7 +264,7 @@ ndb_restore other_options db_name, [db_name[, &#8230;] | tbl_name[, tbl_name][, 
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;include-databases=db-list
+<td COLSPAN=2> --include-databases=db-list
 </td>
 </tr>
 <tr VALIGN=top>
@@ -290,7 +290,7 @@ ndb_restore other_options db_name, [db_name[, &#8230;] | tbl_name[, tbl_name][, 
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;include-tables=table-list
+<td COLSPAN=2> --include-tables=table-list
 </td>
 </tr>
 <tr VALIGN=top>
@@ -370,7 +370,7 @@ shell &gt; ndb_restore[&#8230;]&#8211; include &#8211; databases = db1, db2&#821
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;exclude-databases=db-list
+<td COLSPAN=2> --exclude-databases=db-list
 </td>
 </tr>
 <tr VALIGN=top>
@@ -396,7 +396,7 @@ shell &gt; ndb_restore[&#8230;]&#8211; include &#8211; databases = db1, db2&#821
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;exclude-tables=table-list
+<td COLSPAN=2> --exclude-tables=table-list
 </td>
 </tr>
 <tr VALIGN=top>
@@ -508,7 +508,7 @@ shell &gt; ndb_restore[...]-- exclude - databases = db1, db2-- exclude - tables 
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;exclude-missing-columns
+<td COLSPAN=2> --exclude-missing-columns
 </td>
 </tr>
 </table>
@@ -522,7 +522,7 @@ shell &gt; ndb_restore[...]-- exclude - databases = db1, db2-- exclude - tables 
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;disable-indexes
+<td COLSPAN=2> --disable-indexes
 </td>
 </tr>
 </table>
@@ -536,7 +536,7 @@ shell &gt; ndb_restore[...]-- exclude - databases = db1, db2-- exclude - tables 
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;rebuild-indexes
+<td COLSPAN=2> --rebuild-indexes
 </td>
 </tr>
 </table>

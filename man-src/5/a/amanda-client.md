@@ -78,7 +78,7 @@ description: "amanda-client.conf – Client configuration file for Amanda, the A
 <dd>Default: <i>No default</i>. The key file the ssh auth will use, it must be the private key. If this parameter is not specified, then the deafult ssh key will be used.</dd></dl>
 <p> <code>gnutar_list_dir</code> <i> string</i></p>
 <dl>
-<dd>Default from configure <i>&#8211;with-gnutar-listdir=DIR</i>. The directory where gnutar keep its state file.</dd></dl>
+<dd>Default from configure <i>--with-gnutar-listdir=DIR</i>. The directory where gnutar keep its state file.</dd></dl>
 <p> <code>amandates</code> <i> string</i></p>
 <dl>
 <dd>Default: <i>/etc/amandates</i>. The file where amanda keep the last date of each dumplevel.</dd></dl>
@@ -123,13 +123,13 @@ description: "amanda-client.conf – Client configuration file for Amanda, the A
 <dd>Default: <i>0</i>. Debug level of the sendbackup process</dd></dl>
 <p> <code>reserved-udp-port</code> int,int</p>
 <dl>
-<dd>Default: &#8211;with-udpportrange or <i>512,1023</i>. Reserved udp port that will be used (amrecover with bsd or bsdudp)</dd></dl>
+<dd>Default: --with-udpportrange or <i>512,1023</i>. Reserved udp port that will be used (amrecover with bsd or bsdudp)</dd></dl>
 <p> <code>reserved-tcp-port</code> int,int</p>
 <dl>
-<dd>Default: &#8211;with-low-tcpportrange or <i>512,1023</i>. Reserved tcp port that will be used (amrecover with bsdtcp)</dd></dl>
+<dd>Default: --with-low-tcpportrange or <i>512,1023</i>. Reserved tcp port that will be used (amrecover with bsdtcp)</dd></dl>
 <p> <code>unreserved-tcp-port</code> int,int</p>
 <dl>
-<dd>Default: &#8211;with-tcpportrange or <i>1025,65536</i>. Unreserved tcp port that will be used (bsd, bsdudp)</dd></dl>
+<dd>Default: --with-tcpportrange or <i>1025,65536</i>. Unreserved tcp port that will be used (bsd, bsdudp)</dd></dl>
 <h2>Author</h2>
 <p>James da Silva, &lt;jds [at] amanda.org&gt;: Original text </p>
 <p> Stefan G. Weichinger, &lt;sgw [at] amanda.org&gt;, maintainer of the <i>Amanda</i>-documentation: XML-conversion, major update, splitting</p>

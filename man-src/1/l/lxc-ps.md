@@ -16,9 +16,9 @@ description: "lxc-ps – list the processes belonging to a specific container."
 <p> The additionnal specified ps options must not remove the default ps header and the pid information, to be able to have the <code>lxc-ps</code> to find the container associated to processes.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>&#8211;name NAME</i></dt>
+<dt><i>--name NAME</i></dt>
 <dd> specify the container <i>NAME</i> to limit the output to the processes belonging to this container name.</dd>
-<dt><i>&#8211;lxc</i></dt>
+<dt><i>--lxc</i></dt>
 <dd> limit the output to the processes belonging to all lxc containers.</dd>
 <dt><code>[ps options]</code></dt>
 <dd> The option passed to <code>lxc-ps</code> are the same as the <code>ps</code> command.</dd></dl>

@@ -11,9 +11,9 @@ description: "oggz-comment — List or edit comments in an Ogg file."
 <p> oggz-comment &#8212; List or edit comments in an Ogg file.<br/>
 &nbsp;</p>
 <h2>SYNOPSIS</h2>
-<p> <code>oggz-comment</code> [-l | &#8211;list ] </p>
-<p> <code>oggz-comment</code> [-o <code>filename</code> | &#8211;output <code>filename</code> ] [-d | &#8211;delete ] [-a | &#8211;all ] [-s <code>serialno</code> | &#8211;serialno <code>serialno</code> ] [-c <code>content-type</code> | &#8211;content-type <code>content-type</code> ] filename </p>
-<p> <code>oggz-comment</code> [-h | &#8211;help ] [-v | &#8211;version ]</p>
+<p> <code>oggz-comment</code> [-l | --list ] </p>
+<p> <code>oggz-comment</code> [-o <code>filename</code> | --output <code>filename</code> ] [-d | --delete ] [-a | --all ] [-s <code>serialno</code> | --serialno <code>serialno</code> ] [-c <code>content-type</code> | --content-type <code>content-type</code> ] filename </p>
+<p> <code>oggz-comment</code> [-h | --help ] [-v | --version ]</p>
 <h2>Description</h2>
 <p> <code>oggz-comment</code> lists or edits the comments of an Ogg file.<br/>
 &nbsp;</p>
@@ -22,27 +22,27 @@ description: "oggz-comment — List or edit comments in an Ogg file."
 &nbsp;</p>
 <h3>Listing options</h3>
 <dl>
-<dt>-l, &#8211;list</dt>
+<dt>-l, --list</dt>
 <dd> List the comments in the given file.</dd></dl>
 <h3>Editing options</h3>
 <dl>
-<dt>-o <code>filename</code>, &#8211;output <code>filename</code></dt>
+<dt>-o <code>filename</code>, --output <code>filename</code></dt>
 <dd> Write output to the specified <code>filename</code>.<br/>
 &nbsp;</dd>
-<dt>-d, &#8211;delete</dt>
+<dt>-d, --delete</dt>
 <dd> Delete comments before editing.</dd>
-<dt>-a, &#8211;all</dt>
+<dt>-a, --all</dt>
 <dd> Edit comments for all logical bitstreams.</dd>
-<dt>-c <code>content-type</code>, &#8211;content-type <code>content-type</code></dt>
+<dt>-c <code>content-type</code>, --content-type <code>content-type</code></dt>
 <dd> Edit comments of the logical bitstreams with specified <code>content-type</code>. Run <code><a href="/docs/linux/man/1-oggz-known-codecs/">oggz-known-codecs</a></code><code>(1)</code> for a full list of codecs known by the installed version of oggz.<br/>
 &nbsp;</dd>
-<dt>-s <code>serialno</code>, &#8211;serialno <code>serialno</code></dt>
+<dt>-s <code>serialno</code>, --serialno <code>serialno</code></dt>
 <dd> Edit comments of the logical bitstream with specified <code>serialno</code>.</dd></dl>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display usage information and exit.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Output version information and exit. </dd>
 </dl>
 <h2>EXAMPLES</h2>

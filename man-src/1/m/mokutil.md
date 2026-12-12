@@ -10,50 +10,50 @@ description: "mokutil – utility to manipulate machine owner keys"
 
 <p> mokutil &#8211; utility to manipulate machine owner keys</p>
 <h2>SYNOPSIS</h2>
-<p> <code>mokutil</code> [&#8211;list-enrolled | -l]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;mokx | -X])<br/>
- <code>mokutil</code> [&#8211;list-new | -N]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;mokx | -X])<br/>
- <code>mokutil</code> [&#8211;list-delete | -D]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;mokx | -X])<br/>
- <code>mokutil</code> [&#8211;import <i>keylist</i>| -i <i>keylist</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[&#8211;root-pw | -P]&nbsp;|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;simple-hash | -s]&nbsp;|&nbsp;[&#8211;mokx | -X])<br/>
- <code>mokutil</code> [&#8211;delete <i>keylist</i> | -d <i>keylist</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[&#8211;root-pw | -P]&nbsp;|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;simple-hash | -s]&nbsp;|&nbsp;[&#8211;mokx |- X])<br/>
- <code>mokutil</code> [&#8211;revoke-import]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;mokx | -X])<br/>
- <code>mokutil</code> [&#8211;revoke-delete]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;mokx | -X])<br/>
- <code>mokutil</code> [&#8211;export | -x]<br/>
- <code>mokutil</code> [&#8211;password | -p]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[&#8211;root-pw | -P]&nbsp;|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;simple-hash | -s])<br/>
- <code>mokutil</code> [&#8211;clear-password | -c]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;simple-hash | -s])<br/>
- <code>mokutil</code> [&#8211;disable-validation]<br/>
- <code>mokutil</code> [&#8211;enable-validation]<br/>
- <code>mokutil</code> [&#8211;sb-state]<br/>
- <code>mokutil</code> [&#8211;test-key <i>keyfile</i> | -t <i>keyfile</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;mokx | -X])<br/>
- <code>mokutil</code> [&#8211;reset]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[&#8211;root-pw | -P]&nbsp;|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;simple-hash | -s]&nbsp;|&nbsp;[&#8211;mok | -X])<br/>
- <code>mokutil</code> [&#8211;generate-hash=<i>password</i> | -g<i>password</i>]<br/>
- <code>mokutil</code> [&#8211;ignore-db]<br/>
- <code>mokutil</code> [&#8211;use-db]<br/>
- <code>mokutil</code> [&#8211;import-hash <i>hash</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[&#8211;root-pw | -P]&nbsp;|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;simple-hash | -s]&nbsp;|&nbsp;[&#8211;mokx | -X])<br/>
- <code>mokutil</code> [&#8211;delete-hash <i>hash</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([&#8211;hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[&#8211;root-pw | -P]&nbsp;|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;simple-hash | -s]&nbsp;|&nbsp;[&#8211;mokx | -X])<br/>
- <code>mokutil</code> [&#8211;set-verbosity (<i>true</i> | <i>false</i>)]<br/>
- <code>mokutil</code> [&#8211;pk]<br/>
- <code>mokutil</code> [&#8211;kek]<br/>
- <code>mokutil</code> [&#8211;db]<br/>
- <code>mokutil</code> [&#8211;dbx] </p>
+<p> <code>mokutil</code> [--list-enrolled | -l]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--mokx | -X])<br/>
+ <code>mokutil</code> [--list-new | -N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--mokx | -X])<br/>
+ <code>mokutil</code> [--list-delete | -D]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--mokx | -X])<br/>
+ <code>mokutil</code> [--import <i>keylist</i>| -i <i>keylist</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[--root-pw | -P]&nbsp;|<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--simple-hash | -s]&nbsp;|&nbsp;[--mokx | -X])<br/>
+ <code>mokutil</code> [--delete <i>keylist</i> | -d <i>keylist</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[--root-pw | -P]&nbsp;|<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--simple-hash | -s]&nbsp;|&nbsp;[--mokx |- X])<br/>
+ <code>mokutil</code> [--revoke-import]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--mokx | -X])<br/>
+ <code>mokutil</code> [--revoke-delete]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--mokx | -X])<br/>
+ <code>mokutil</code> [--export | -x]<br/>
+ <code>mokutil</code> [--password | -p]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[--root-pw | -P]&nbsp;|<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--simple-hash | -s])<br/>
+ <code>mokutil</code> [--clear-password | -c]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--simple-hash | -s])<br/>
+ <code>mokutil</code> [--disable-validation]<br/>
+ <code>mokutil</code> [--enable-validation]<br/>
+ <code>mokutil</code> [--sb-state]<br/>
+ <code>mokutil</code> [--test-key <i>keyfile</i> | -t <i>keyfile</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--mokx | -X])<br/>
+ <code>mokutil</code> [--reset]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[--root-pw | -P]&nbsp;|<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--simple-hash | -s]&nbsp;|&nbsp;[--mok | -X])<br/>
+ <code>mokutil</code> [--generate-hash=<i>password</i> | -g<i>password</i>]<br/>
+ <code>mokutil</code> [--ignore-db]<br/>
+ <code>mokutil</code> [--use-db]<br/>
+ <code>mokutil</code> [--import-hash <i>hash</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[--root-pw | -P]&nbsp;|<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--simple-hash | -s]&nbsp;|&nbsp;[--mokx | -X])<br/>
+ <code>mokutil</code> [--delete-hash <i>hash</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;([--hash-file&nbsp;<i>hashfile</i>&nbsp;| -f&nbsp;<i>hashfile</i>]&nbsp;|&nbsp;[--root-pw | -P]&nbsp;|<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--simple-hash | -s]&nbsp;|&nbsp;[--mokx | -X])<br/>
+ <code>mokutil</code> [--set-verbosity (<i>true</i> | <i>false</i>)]<br/>
+ <code>mokutil</code> [--pk]<br/>
+ <code>mokutil</code> [--kek]<br/>
+ <code>mokutil</code> [--db]<br/>
+ <code>mokutil</code> [--dbx] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>mokutil</code> is a tool to import or delete the machines owner keys (MOK) stored in the database of shim. </p>
 <h2>OPTIONS</h2>
@@ -96,7 +96,7 @@ description: "mokutil – utility to manipulate machine owner keys"
 <dd> Use the root password hash from /etc/shadow</dd>
 <dt><code>-s, --simple-hash</code></dt>
 <dd> Use the old SHA256 password hash method to hash the password<br/>
- Note: &#8211;root-pw invalidates &#8211;simple-hash</dd>
+ Note: --root-pw invalidates --simple-hash</dd>
 <dt><code>--ignore-db</code></dt>
 <dd> Tell shim to not use the keys in db to verify EFI images</dd>
 <dt><code>--use-db</code></dt>

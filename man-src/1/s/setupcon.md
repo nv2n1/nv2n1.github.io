@@ -33,7 +33,7 @@ description: "setupcon – sets up the font and the keyboard on the console"
 <dt><code>--save</code></dt>
 <dd> This option can be useful if you want to use <code>setupcon</code> early in the boot process while <i>/usr</i> is not yet mounted and the required data are not available. This option will make <code>setupcon</code> copy the required files in <i>/etc/console-setup/</i> in order to make them available before <i>/usr</i> is mounted. If you use <code>setupcon</code> early in the boot process, then you should run it with this option after every change of the console configuration. </dd>
 <dt><code>--save-only</code></dt>
-<dd> The same as <i>&#8211;save</i>, but does not setup anything. This option can be useful if you want to save the required files while the screen is controlled by a X server. </dd>
+<dd> The same as <i>--save</i>, but does not setup anything. This option can be useful if you want to save the required files while the screen is controlled by a X server. </dd>
 <dt><code>--save-keyboard&nbsp;</code><i>FILE</i></dt>
 <dd> For use by initrd builders. Do not configure anything. Save an usable keyboard layout in <i>FILE</i>. </dd>
 <dt><code>--setup-dir&nbsp;</code><i>DIR</i></dt>

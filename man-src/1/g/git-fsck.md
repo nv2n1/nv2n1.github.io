@@ -22,47 +22,47 @@ git fsck[--tags][--root][--unreachable][--cache][--no - reflogs]
 <p> &lt;object&gt;</p>
 <dl>
 <dd> An object to treat as the head of an unreachability trace. </dd>
-<p> If no objects are given, <i>git fsck</i> defaults to using the index file, all SHA-1 references in <code>refs</code> namespace, and all reflogs (unless &#8211;no-reflogs is given) as heads.</dl>
-<p> &#8211;unreachable</p>
+<p> If no objects are given, <i>git fsck</i> defaults to using the index file, all SHA-1 references in <code>refs</code> namespace, and all reflogs (unless --no-reflogs is given) as heads.</dl>
+<p> --unreachable</p>
 <dl>
 <dd> Print out objects that exist but that aren&#8217;t reachable from any of the reference nodes.</dd></dl>
 <p> &#8211;[no-]dangling</p>
 <dl>
 <dd> Print objects that exist but that are never <i>directly</i> used (default). <code>--no-dangling</code> can be used to omit this information from the output.</dd></dl>
-<p> &#8211;root</p>
+<p> --root</p>
 <dl>
 <dd> Report root nodes.</dd></dl>
-<p> &#8211;tags</p>
+<p> --tags</p>
 <dl>
 <dd> Report tags.</dd></dl>
-<p> &#8211;cache</p>
+<p> --cache</p>
 <dl>
 <dd> Consider any object recorded in the index also as a head node for an unreachability trace.</dd></dl>
-<p> &#8211;no-reflogs</p>
+<p> --no-reflogs</p>
 <dl>
 <dd> Do not consider commits that are referenced only by an entry in a reflog to be reachable. This option is meant only to search for commits that used to be in a ref, but now aren&#8217;t, but are still in that corresponding reflog.</dd></dl>
-<p> &#8211;full</p>
+<p> --full</p>
 <dl>
-<dd> Check not just objects in GIT_OBJECT_DIRECTORY ($GIT_DIR/objects), but also the ones found in alternate object pools listed in GIT_ALTERNATE_OBJECT_DIRECTORIES or $GIT_DIR/objects/info/alternates, and in packed Git archives found in $GIT_DIR/objects/pack and corresponding pack subdirectories in alternate object pools. This is now default; you can turn it off with &#8211;no-full.</dd></dl>
-<p> &#8211;connectivity-only</p>
+<dd> Check not just objects in GIT_OBJECT_DIRECTORY ($GIT_DIR/objects), but also the ones found in alternate object pools listed in GIT_ALTERNATE_OBJECT_DIRECTORIES or $GIT_DIR/objects/info/alternates, and in packed Git archives found in $GIT_DIR/objects/pack and corresponding pack subdirectories in alternate object pools. This is now default; you can turn it off with --no-full.</dd></dl>
+<p> --connectivity-only</p>
 <dl>
 <dd> Check only the connectivity of reachable objects, making sure that any objects referenced by a reachable tag, commit, or tree is present. This speeds up the operation by avoiding reading blobs entirely (though it does still check that referenced blobs exist). This will detect corruption in commits and trees, but not do any semantic checks (e.g., for format errors). Corruption in blob objects will not be detected at all. </dd>
 <p> Unreachable tags, commits, and trees will also be accessed to find the tips of dangling segments of history. Use <code>--no-dangling</code> if you don&#8217;t care about this output and want to speed it up further.</dl>
-<p> &#8211;strict</p>
+<p> --strict</p>
 <dl>
 <dd> Enable more strict checking, namely to catch a file mode recorded with g+w bit set, which was created by older versions of Git. Existing repositories, including the Linux kernel, Git itself, and sparse repository have old objects that triggers this check, but it is recommended to check new projects with this flag.</dd></dl>
-<p> &#8211;verbose</p>
+<p> --verbose</p>
 <dl>
 <dd> Be chatty.</dd></dl>
-<p> &#8211;lost-found</p>
+<p> --lost-found</p>
 <dl>
 <dd> Write dangling objects into .git/lost-found/commit/ or .git/lost-found/other/, depending on type. If the object is a blob, the contents are written into the file, rather than its object name.</dd></dl>
-<p> &#8211;name-objects</p>
+<p> --name-objects</p>
 <dl>
 <dd> When displaying names of reachable objects, in addition to the SHA-1 also display a name that describes <code>how</code> they are reachable, compatible with <code><a href="/docs/linux/man/1-git-rev-parse/">git-rev-parse</a></code>(1), e.g. <code>HEAD@{1234567890}~25^2:src/</code>.</dd></dl>
 <p> &#8211;[no-]progress</p>
 <dl>
-<dd> Progress status is reported on the standard error stream by default when it is attached to a terminal, unless &#8211;no-progress or &#8211;verbose is specified. &#8211;progress forces progress status even if the standard error stream is not directed to a terminal.</dd></dl>
+<dd> Progress status is reported on the standard error stream by default when it is attached to a terminal, unless --no-progress or --verbose is specified. --progress forces progress status even if the standard error stream is not directed to a terminal.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> fsck.&lt;msg-id&gt;</p>
 <dl>

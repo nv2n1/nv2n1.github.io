@@ -26,7 +26,7 @@ description: "sane-teco3 – SANE backend for TECO / RELISYS scanners"
 <h2>Options</h2>
 <p>Valid command line options and their syntax can be listed by using: </p>
 <dl>
-<dd>scanimage &#8211;help -d teco3</dd></dl>
+<dd>scanimage --help -d teco3</dd></dl>
 <dl>
 <dt><code>Scan Mode</code></dt>
 <dt><code>--mode Black &amp; White|Grayscale|Color</code></dt>

@@ -9,7 +9,7 @@ description: "scsi_temperature – fetch the temperature of a SCSI device"
 
 <p>scsi_temperature &#8211; fetch the temperature of a SCSI device</p>
 <h2>Synopsis</h2>
-<p><code>scsi_temperature</code> [<i>&#8211;help</i>] [<i>&#8211;verbose</i>] <i>DEVICE</i> [<i>DEVICE</i>]*</p>
+<p><code>scsi_temperature</code> [<i>--help</i>] [<i>--verbose</i>] <i>DEVICE</i> [<i>DEVICE</i>]*</p>
 <h2>Description</h2>
 <p>This bash shell script calls the sg_logs utility on each given <i>DEVICE</i> in order to find the device&#8217;s temperature. The Temperature log page is checked first and if it is not available then the Informational Exceptions log page is checked.</p>
 <h2>Options</h2>

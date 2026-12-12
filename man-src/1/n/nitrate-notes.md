@@ -60,7 +60,7 @@ description: "Release Notes – python-nitrate release notes"
 <dt>&bull;</dt>
 <dd> New unit test cases implemented, many improved</dd>
 <dt>&bull;</dt>
-<dd> Added support for performance tests (&#8211;performance)</dd>
+<dd> Added support for performance tests (--performance)</dd>
 <dt>&bull;</dt>
 <dd> Overall test summary printed at the end of testing </dd>
 <p> API Changes </p>

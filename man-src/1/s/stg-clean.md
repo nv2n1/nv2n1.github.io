@@ -16,10 +16,10 @@ description: "stg-clean – Delete the empty patches in the series"
 <h2>DESCRIPTION</h2>
 <p> Delete the empty patches in the whole series or only those applied or unapplied. A patch is considered empty if the two commit objects representing its boundaries refer to the same tree object.</p>
 <h2>OPTIONS</h2>
-<p> -a, &#8211;applied</p>
+<p> -a, --applied</p>
 <dl>
 <dd> Delete the empty applied patches.</dd></dl>
-<p> -u, &#8211;unapplied</p>
+<p> -u, --unapplied</p>
 <dl>
 <dd> Delete the empty unapplied patches.</dd></dl>
 <h2>STGIT</h2>

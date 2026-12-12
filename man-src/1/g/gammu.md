@@ -15,10 +15,10 @@ description: "Gammu – Does some neat things with your cellular phone or modem.
 <p> This program is a tool for mobile phones. Many vendors and phones are supported, for actual listing see &lt;<a rel="nofollow" href="http://cihar.com/gammu/phonedb/">http://cihar.com/gammu/phonedb/</a>&gt;. </p>
 <h2>OPTIONS</h2>
 <p> Parameters before command configure gammu behaviour:<br/>
- -c / &#8211;config &lt;filename&gt; &#8230; name of configuration file<br/>
- -s / &#8211;section &lt;confign&gt; &#8230; section of config file to use, eg. 42<br/>
- -d / &#8211;debug &lt;level&gt; &#8230; debug level (see <a href="/docs/linux/man/5-gammurc/">gammurc</a>(5) for possible values)<br/>
- -f / &#8211;debug-file &lt;filename&gt; &#8230; file for logging debug messages </p>
+ -c / --config &lt;filename&gt; &#8230; name of configuration file<br/>
+ -s / --section &lt;confign&gt; &#8230; section of config file to use, eg. 42<br/>
+ -d / --debug &lt;level&gt; &#8230; debug level (see <a href="/docs/linux/man/5-gammurc/">gammurc</a>(5) for possible values)<br/>
+ -f / --debug-file &lt;filename&gt; &#8230; file for logging debug messages </p>
 <h3>Commands</h3>
 <p> Commands can be specified with or without leading &#8211;. </p>
 <h3>Calls</h3>

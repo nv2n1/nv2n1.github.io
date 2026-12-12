@@ -10,7 +10,7 @@ description: "ipsec_barf – spew out collected IPsec debugging information"
 <p>ipsec_barf &#8211; spew out collected IPsec debugging information</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec</code> <i>barf</i> [&#8211;short &#8211;maxlines&nbsp;<i>&lt;100&gt;</i>]</dt></dl>
+<dt> <code>ipsec</code> <i>barf</i> [--short --maxlines&nbsp;<i>&lt;100&gt;</i>]</dt></dl>
 <h2>Description</h2>
 <p><i>Barf</i></p>
 <dd>outputs (on standard output) a collection of debugging information (contents of files, selections from logs, etc.) related to the IPsec encryption/authentication system. It is primarily a convenience for remote debugging, a single command which packages up (and labels) all information that might be relevant to diagnosing a problem in IPsec. </dd>

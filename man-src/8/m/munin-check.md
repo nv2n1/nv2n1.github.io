@@ -9,7 +9,7 @@ description: "munin-check – A program to fix permissions of Munin directories 
 
 <p>munin-check &#8211; A program to fix permissions of Munin directories and files</p>
 <h2>Synopsis</h2>
-<p>munin-check [&#8211;options]</p>
+<p>munin-check [--options]</p>
 <h2>Options</h2>
 <dl>
 <dt><code>-h|--help</code></dt>

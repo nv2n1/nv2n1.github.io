@@ -10,113 +10,113 @@ description: "tuxpaint — \"Tux Paint\", a drawing program for young children."
 
 <p> tuxpaint &#8212; &quot;Tux Paint&quot;, a drawing program for young children. </p>
 <h2>SYNOPSYS</h2>
-<p> <code>tuxpaint</code> [&#8211;help &#8211;version &#8211;verbose-version &#8211;usage &#8211;copying] </p>
+<p> <code>tuxpaint</code> [--help --version --verbose-version --usage --copying] </p>
 <dl>
 <dt><code>tuxpaint</code></dt>
-<dd> [&#8211;fullscreen]<br/>
- [&#8211;allowscreensaver]<br/>
- [&#8211;WIDTHxHEIGHT]<br/>
- [&#8211;native]<br/>
- [&#8211;orient=portrait]<br/>
- [&#8211;startblank]<br/>
- [&#8211;nosound]<br/>
- [&#8211;noquit]<br/>
- [&#8211;noprint]<br/>
- [&#8211;printdelay=<i>SECONDS</i>]<br/>
- [&#8211;printcfg]<br/>
- [&#8211;altprintalways | &#8211;altprintnever]<br/>
- [&#8211;papersize <i>PAPERSIZE</i> | &#8211;papersize help]<br/>
- [&#8211;simpleshapes]<br/>
- [&#8211;uppercase]<br/>
- [&#8211;grab]<br/>
- [&#8211;noshortcuts]<br/>
- [&#8211;nowheelmouse]<br/>
- [&#8211;nobuttondistinction]<br/>
- [&#8211;nofancycursors]<br/>
- [&#8211;hidecursor]<br/>
- [&#8211;nooutlines]<br/>
- [&#8211;nostamps]<br/>
- [&#8211;nostampcontrols]<br/>
- [&#8211;nomagiccontrols]<br/>
- [&#8211;nolabel]<br/>
- [&#8211;mirrorstamps]<br/>
- [&#8211;mouse-accessibility]<br/>
- [&#8211;onscreen-keyboard]<br/>
- [&#8211;joystick-dev=<i>DEVICE</i>]<br/>
- [&#8211;joystick-dev=list]<br/>
- [&#8211;joystick-slowness=<i>SPEED</i>]<br/>
- [&#8211;joystick-threshold=<i>THRESHOLD</i>]<br/>
- [&#8211;joystick-maxsteps=<i>STEPS</i>]<br/>
- [&#8211;joystick-hat-timeout=<i>MILLISECONDS</i>]<br/>
- [&#8211;joystick-hat-slowness=<i>SPEED</i>]<br/>
- [&#8211;joystick-btn-escape=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-brush=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-stamp=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-lines=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-shapes=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-text=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-label=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-magic=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-undo=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-redo=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-eraser=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-new=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-open=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-save=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-pgsetup=<i>BUTTON</i>]<br/>
- [&#8211;joystick-btn-print=<i>BUTTON</i>]<br/>
- [&#8211;joystick-buttons-ignore=<i>BUTTON1,BUTTON2,&#8230;</i>]<br/>
- [&#8211;stampsize=<i>SIZE</i>]<br/>
- [&#8211;keyboard]<br/>
- [&#8211;nosysfonts]<br/>
- [&#8211;alllocalefonts]<br/>
- [&#8211;savedir <i>DIR</i>]<br/>
- [&#8211;datadir <i>DIR</i>]<br/>
- [&#8211;saveover]<br/>
- [&#8211;saveovernew]<br/>
- [&#8211;nosave]<br/>
- [&#8211;autosave]<br/>
- [&#8211;colorfile <i>FILE</i>] </dd>
+<dd> [--fullscreen]<br/>
+ [--allowscreensaver]<br/>
+ [--WIDTHxHEIGHT]<br/>
+ [--native]<br/>
+ [--orient=portrait]<br/>
+ [--startblank]<br/>
+ [--nosound]<br/>
+ [--noquit]<br/>
+ [--noprint]<br/>
+ [--printdelay=<i>SECONDS</i>]<br/>
+ [--printcfg]<br/>
+ [--altprintalways | --altprintnever]<br/>
+ [--papersize <i>PAPERSIZE</i> | --papersize help]<br/>
+ [--simpleshapes]<br/>
+ [--uppercase]<br/>
+ [--grab]<br/>
+ [--noshortcuts]<br/>
+ [--nowheelmouse]<br/>
+ [--nobuttondistinction]<br/>
+ [--nofancycursors]<br/>
+ [--hidecursor]<br/>
+ [--nooutlines]<br/>
+ [--nostamps]<br/>
+ [--nostampcontrols]<br/>
+ [--nomagiccontrols]<br/>
+ [--nolabel]<br/>
+ [--mirrorstamps]<br/>
+ [--mouse-accessibility]<br/>
+ [--onscreen-keyboard]<br/>
+ [--joystick-dev=<i>DEVICE</i>]<br/>
+ [--joystick-dev=list]<br/>
+ [--joystick-slowness=<i>SPEED</i>]<br/>
+ [--joystick-threshold=<i>THRESHOLD</i>]<br/>
+ [--joystick-maxsteps=<i>STEPS</i>]<br/>
+ [--joystick-hat-timeout=<i>MILLISECONDS</i>]<br/>
+ [--joystick-hat-slowness=<i>SPEED</i>]<br/>
+ [--joystick-btn-escape=<i>BUTTON</i>]<br/>
+ [--joystick-btn-brush=<i>BUTTON</i>]<br/>
+ [--joystick-btn-stamp=<i>BUTTON</i>]<br/>
+ [--joystick-btn-lines=<i>BUTTON</i>]<br/>
+ [--joystick-btn-shapes=<i>BUTTON</i>]<br/>
+ [--joystick-btn-text=<i>BUTTON</i>]<br/>
+ [--joystick-btn-label=<i>BUTTON</i>]<br/>
+ [--joystick-btn-magic=<i>BUTTON</i>]<br/>
+ [--joystick-btn-undo=<i>BUTTON</i>]<br/>
+ [--joystick-btn-redo=<i>BUTTON</i>]<br/>
+ [--joystick-btn-eraser=<i>BUTTON</i>]<br/>
+ [--joystick-btn-new=<i>BUTTON</i>]<br/>
+ [--joystick-btn-open=<i>BUTTON</i>]<br/>
+ [--joystick-btn-save=<i>BUTTON</i>]<br/>
+ [--joystick-btn-pgsetup=<i>BUTTON</i>]<br/>
+ [--joystick-btn-print=<i>BUTTON</i>]<br/>
+ [--joystick-buttons-ignore=<i>BUTTON1,BUTTON2,&#8230;</i>]<br/>
+ [--stampsize=<i>SIZE</i>]<br/>
+ [--keyboard]<br/>
+ [--nosysfonts]<br/>
+ [--alllocalefonts]<br/>
+ [--savedir <i>DIR</i>]<br/>
+ [--datadir <i>DIR</i>]<br/>
+ [--saveover]<br/>
+ [--saveovernew]<br/>
+ [--nosave]<br/>
+ [--autosave]<br/>
+ [--colorfile <i>FILE</i>] </dd>
 <dt><code>tuxpaint (defaults)</code></dt>
-<dd> [&#8211;windowed]<br/>
- [&#8211;disablescreensaver]<br/>
+<dd> [--windowed]<br/>
+ [--disablescreensaver]<br/>
  [&#8211;800&#215;600]<br/>
- [&#8211;orient=landscape]<br/>
- [&#8211;startlast]<br/>
- [&#8211;sound]<br/>
- [&#8211;quit]<br/>
- [&#8211;print]<br/>
- [&#8211;printdelay=0]<br/>
- [&#8211;noprintcfg]<br/>
- [&#8211;altprintmod]<br/>
- [&#8211;complexshapes]<br/>
- [&#8211;mixedcase]<br/>
- [&#8211;dontgrab]<br/>
- [&#8211;shortcuts]<br/>
- [&#8211;wheelmouse]<br/>
- [&#8211;buttondistinction]<br/>
- [&#8211;fancycursors]<br/>
- [&#8211;showcursor]<br/>
- [&#8211;outlines]<br/>
- [&#8211;stamps]<br/>
- [&#8211;stampcontrols]<br/>
- [&#8211;magiccontrols]<br/>
- [&#8211;label]<br/>
- [&#8211;dontmirrorstamps]<br/>
- [&#8211;stampsize=default]<br/>
- [&#8211;mouse]<br/>
- [&#8211;sysfonts]<br/>
- [&#8211;currentlocalefont]<br/>
- [&#8211;saveoverask]<br/>
- [&#8211;save]<br/>
- [&#8211;noautosave] </dd>
+ [--orient=landscape]<br/>
+ [--startlast]<br/>
+ [--sound]<br/>
+ [--quit]<br/>
+ [--print]<br/>
+ [--printdelay=0]<br/>
+ [--noprintcfg]<br/>
+ [--altprintmod]<br/>
+ [--complexshapes]<br/>
+ [--mixedcase]<br/>
+ [--dontgrab]<br/>
+ [--shortcuts]<br/>
+ [--wheelmouse]<br/>
+ [--buttondistinction]<br/>
+ [--fancycursors]<br/>
+ [--showcursor]<br/>
+ [--outlines]<br/>
+ [--stamps]<br/>
+ [--stampcontrols]<br/>
+ [--magiccontrols]<br/>
+ [--label]<br/>
+ [--dontmirrorstamps]<br/>
+ [--stampsize=default]<br/>
+ [--mouse]<br/>
+ [--sysfonts]<br/>
+ [--currentlocalefont]<br/>
+ [--saveoverask]<br/>
+ [--save]<br/>
+ [--noautosave] </dd>
 <dt><code>tuxpaint</code></dt>
-<dd> [&#8211;locale <i>LOCALE</i>] </dd>
+<dd> [--locale <i>LOCALE</i>] </dd>
 <dt><code>tuxpaint</code></dt>
-<dd> [&#8211;lang <i>LANGUAGE</i> | &#8211;lang help] </dd>
+<dd> [--lang <i>LANGUAGE</i> | --lang help] </dd>
 <dt><code>tuxpaint</code></dt>
-<dd> [&#8211;nosysconfig]<br/>
- [&#8211;nolockfile] </dd>
+<dd> [--nosysconfig]<br/>
+ [--nolockfile] </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <i>Tux Paint</i> is a drawing program for young children. It is meant to be easy and fun to use. It provides a simple interface and fixed canvas size, and provides access to previous images using a thumbnail browser (i.e., no access to the underlying filesystem). </p>
@@ -140,25 +140,25 @@ description: "tuxpaint — \"Tux Paint\", a drawing program for young children."
 <dt><code>--fullscreen --windowed</code></dt>
 <dd> Run <i>Tux Paint</i> in full-screen mode, or in a window (default). </dd>
 <dt><code>--allowscreensaver --disablescreensaver</code></dt>
-<dd> Normally, <i>tuxpaint</i> disables your screensaver. Use &#8211;allowscreensaver to prevent this from happening. </dd>
+<dd> Normally, <i>tuxpaint</i> disables your screensaver. Use --allowscreensaver to prevent this from happening. </dd>
 <dt><code>--native</code></dt>
 <dd> When in fullscreen mode, use the system&#8217;s default screen resolution. </dd>
 <dt><code>--WIDTHxHEIGHT</code></dt>
-<dd> Run <i>Tux Paint</i> in a particularly-sized window, or at a particular fullscreen resolution (if &#8211;native is not used). Default is 800&#215;600. Minimum width is 640. Minimum height is 480. Portrait and landscape orientations are both supported. (Also see &#8211;orient, below.) </dd>
+<dd> Run <i>Tux Paint</i> in a particularly-sized window, or at a particular fullscreen resolution (if --native is not used). Default is 800&#215;600. Minimum width is 640. Minimum height is 480. Portrait and landscape orientations are both supported. (Also see --orient, below.) </dd>
 <dt><code>--orient=landscape --orient=portrait</code></dt>
-<dd> If &#8211;orient=portraitis set, asks <i>Tux Paint</i> to swap the WIDTH and HEIGHT values it uses for windowed or fullscreen mode, without having to actually change the WIDTH and HEIGHT values in the configuration file or on the command-line. (This is useful on devices where the screen can be rotated, e.g. tablet PCs.) </dd>
+<dd> If --orient=portraitis set, asks <i>Tux Paint</i> to swap the WIDTH and HEIGHT values it uses for windowed or fullscreen mode, without having to actually change the WIDTH and HEIGHT values in the configuration file or on the command-line. (This is useful on devices where the screen can be rotated, e.g. tablet PCs.) </dd>
 <dt><code>--nosound --sound</code></dt>
 <dd> Disable or enable (default) sound. </dd>
 <dt><code>--noquit --quit</code></dt>
 <dd> Disable or enable (default) the on-screen <i>Quit</i> button and <i>Escape</i> key sequence for quitting <i>Tux Paint</i>. Instead, use the window close button in the titlebar, the <i>Alt+F4</i> key sequence, or the <i>Shift+Control+Escape</i> key sequence. </dd>
 <dt><code>--noprint --print</code></dt>
 <dd> Disable or enable (default) the <i>Print</i> command within <i>Tux Paint</i>. </dd>
-<dt><code>--printdelay=</code><i>SECONDS</i> &#8211;printdelay=0</dt>
+<dt><code>--printdelay=</code><i>SECONDS</i> --printdelay=0</dt>
 <dd> Only allow printing (via the <i>Print</i> command) once every <i>SECONDS</i> seconds. Default is 0 (no limitation). </dd>
 <dt><code>--printcfg --noprintcfg</code></dt>
-<dd> (Windows and Mac OS X only.) Enable or disable loading and saving of printer settings. By default, <i>Tux Paint</i> will print to the default printer with default settings. Pressing <i>[ALT]</i> while pushing the <i>Print</i> button will cause a printer dialog to appear (as long as you&#8217;re not in fullscreen mode; see also &#8211;altprintalways and &#8211;altprintnever, below.) Unless &#8211;noprintcfg is used, your previous settings will be loaded when <i>Tux Paint</i> starts up, and setting changes will be saved for next time. </dd>
+<dd> (Windows and Mac OS X only.) Enable or disable loading and saving of printer settings. By default, <i>Tux Paint</i> will print to the default printer with default settings. Pressing <i>[ALT]</i> while pushing the <i>Print</i> button will cause a printer dialog to appear (as long as you&#8217;re not in fullscreen mode; see also --altprintalways and --altprintnever, below.) Unless --noprintcfg is used, your previous settings will be loaded when <i>Tux Paint</i> starts up, and setting changes will be saved for next time. </dd>
 <dt><code>--altprintmod --altprintnever --altprintalways</code></dt>
-<dd> These options control whether an system printer dialog appears when the user clicks the <i>Print</i> button. By default (&#8211;altprintmod), pressing <i>[ALT]</i> while clicking <i>Print</i> will bring up a dialog (unless you&#8217;re in fullscreen mode). With &#8211;altprintalways, the dialog will always appear, even if <i>[ALT]</i> is not being held. With &#8211;altprintnever, the dialog will never appear, even if <i>[ALT]</i> is being held. </dd>
+<dd> These options control whether an system printer dialog appears when the user clicks the <i>Print</i> button. By default (--altprintmod), pressing <i>[ALT]</i> while clicking <i>Print</i> will bring up a dialog (unless you&#8217;re in fullscreen mode). With --altprintalways, the dialog will always appear, even if <i>[ALT]</i> is not being held. With --altprintnever, the dialog will never appear, even if <i>[ALT]</i> is being held. </dd>
 <dt><code>--papersize </code><i>PAPERSIZE</i></dt>
 <dd> (Only when PostScript printing is used &#8211; not Windows, Mac OS X or BeOS.) Ask <i>Tux Paint</i> to generate PostScript of a particular paper size. Valid sizes are those supported by libpaper. See <a href="/docs/linux/man/5-papersize/">papersize</a>(5). </dd>
 <dt><code>--simpleshapes --complexshapes</code></dt>
@@ -170,9 +170,9 @@ description: "tuxpaint — \"Tux Paint\", a drawing program for young children."
 <dt><code>--noshortcuts --shortcuts</code></dt>
 <dd> If <i>noshortcuts</i> mode, keyboard shortcuts (e.g., Ctrl+S for Save) will be disabled. Default mode is <i>shortcuts enabled</i>. </dd>
 <dt><code>--nowheelmouse --wheelmouse</code></dt>
-<dd> By default, the wheel (jog dial) on a mouse will be used to scroll the <i>selector</i> on the right of the screen. This can be disabled, and the wheel completely ignored, with the <i>&#8211;nowheelmouse</i> option. This is useful for children who aren&#8217;t yet comfortable with the mouse. Default is to support the wheel. </dd>
+<dd> By default, the wheel (jog dial) on a mouse will be used to scroll the <i>selector</i> on the right of the screen. This can be disabled, and the wheel completely ignored, with the <i>--nowheelmouse</i> option. This is useful for children who aren&#8217;t yet comfortable with the mouse. Default is to support the wheel. </dd>
 <dt><code>--nobuttondistinction --buttondistinction</code></dt>
-<dd> By default, only mouse button #1 (typically the leftmost mouse button on mice with more than one button) can be used for interacting with <i>Tux Paint</i>. With the <i>&#8211;nobuttondistinction</i> option, mouse buttons #2 (middle) and #3 (right) can be used, as well. This is useful for children who aren&#8217;t yet comfortable with the mouse. Default is to only recognize button #1. </dd>
+<dd> By default, only mouse button #1 (typically the leftmost mouse button on mice with more than one button) can be used for interacting with <i>Tux Paint</i>. With the <i>--nobuttondistinction</i> option, mouse buttons #2 (middle) and #3 (right) can be used, as well. This is useful for children who aren&#8217;t yet comfortable with the mouse. Default is to only recognize button #1. </dd>
 <dt><code>--nofancycursors --fancycursors</code></dt>
 <dd> Disable or enable (default) the &#8216;fancy&#8217; mouse pointer shapes in <i>Tux Paint</i>. While the shapes are larger, and context sensitive, some environments have trouble displaying the mouse pointer, and/or leave &#8216;trails&#8217; on the screen. </dd>
 <dt><code>--hidecursor --showcursor</code></dt>
@@ -193,7 +193,7 @@ description: "tuxpaint — \"Tux Paint\", a drawing program for young children."
 <dd> In this mode, instead of clicking, dragging and releasing (e.g., to draw), you click, move, and click again to end the motion. </dd>
 <dt><code>--onscreen-keyboard</code></dt>
 <dd> Presents a clickable on-screen keyboard when using the <i>Text</i> and <i>Label</i> tools. </dd>
-<dt><code>--stampsize=</code><i>size</i> &#8211;stampsize=default</dt>
+<dt><code>--stampsize=</code><i>size</i> --stampsize=default</dt>
 <dd> Sets the default size of all stamps, relative to their possible sizes (determined by <i>Tux Paint</i>, based on the dimensions of both the stamps themselves, and the drawing canvas). Valid values are from 0 (smallest) to 10 (largest). Use <i>default</i> to let <i>Tux Paint</i> choose (this is the default setting). </dd>
 <dt><code>--keyboard --mouse</code></dt>
 <dd> The <i>keyboard</i> option lets the mouse pointer in <i>Tux Paint</i> be controlled with the keyboard. The <i>arrow keys</i> move the pointer. <i>Spacebar</i> acts as the mouse button. </dd>
@@ -206,13 +206,13 @@ description: "tuxpaint — \"Tux Paint\", a drawing program for young children."
 <dt><code>--datadir </code><i>DIR</i></dt>
 <dd> Specify where <i>Tux Paint</i> should look for personal data files (brushes, stamps, etc.). </dd>
 <dt><code>--saveover --saveovernew --saveoverask</code></dt>
-<dd> If, when saving a picture, an older version of the file will be overwritten, <i>Tux Paint</i> will, by default, ask for confirmation: either <i>save over</i> the old file, or <i>create</i> a new file. This prompt can be disabled with <i>&#8211;saveover</i> (which always saves over older versions of pictures) or <i>&#8211;saveovernew</i> (which always saves a new file). The default is to prompt (<i>&#8211;saveoverask</i>). </dd>
+<dd> If, when saving a picture, an older version of the file will be overwritten, <i>Tux Paint</i> will, by default, ask for confirmation: either <i>save over</i> the old file, or <i>create</i> a new file. This prompt can be disabled with <i>--saveover</i> (which always saves over older versions of pictures) or <i>--saveovernew</i> (which always saves a new file). The default is to prompt (<i>--saveoverask</i>). </dd>
 <dt><code>--nosave --save</code></dt>
 <dd> The <i>nosave</i> option disables <i>Tux Paint&#8217;s</i> ability to save files. This can be used in situations where the program is only being used for fun, or in a test environment. </dd>
 <dt><code>--autosave --noautosave</code></dt>
 <dd> The <i>autosave</i> option prevents <i>Tux Paint</i> from asking whether you want to save the current picture when quitting, and assumes you do. </dd>
 <dt><code>--startblank --startlast</code></dt>
-<dd> When you start <i>Tux Paint</i>, it loads the last image that was being worked on. The <i>&#8211;startblank</i> option disables this, so it always starts with a blank canvas. The default behavior is <i>&#8211;startlast</i>. </dd>
+<dd> When you start <i>Tux Paint</i>, it loads the last image that was being worked on. The <i>--startblank</i> option disables this, so it always starts with a blank canvas. The default behavior is <i>--startlast</i>. </dd>
 <dt><code>--colorfile </code><i>FILE</i></dt>
 <dd> This option allows you to override the default color palette in <i>Tux Paint</i> and replace it with your own. The file should be a plain ASCII text file containing one color description per line. Colors may be in decimal or 6- or 3-digit hexadecimal, and followed by a description. (For example, &quot;<i>#000 Black</i>&quot; and &quot;<i>255 192 64 Orange</i>&quot;.) </dd>
 </dl>
@@ -489,7 +489,7 @@ description: "tuxpaint — \"Tux Paint\", a drawing program for young children."
 <h2>FILES</h2>
 <dl>
 <dt><code>/etc/tuxpaint/tuxpaint.conf</code></dt>
-<dd> System-wide configuration file. It is read first (unless the <i>&#8211;nosysconfig</i> option was given on the command-line).</dd>
+<dd> System-wide configuration file. It is read first (unless the <i>--nosysconfig</i> option was given on the command-line).</dd>
 <dl>
 <dd>
 <p> (Created during installation.)</dd></dl>
@@ -509,7 +509,7 @@ description: "tuxpaint — \"Tux Paint\", a drawing program for young children."
 <dd>
 <p> (Created when <i>Tux Paint</i> is <i>Quit</i>.)</dd></dl>
 <dt><code>$HOME/.tuxpaint/lockfile.dat</code></dt>
-<dd> A lockfile that prevents <i>Tux Paint</i> from being launched more than once every 30 seconds. Disable checking the lockfile by using the &#8216;&#8211;nolockfile&#8217; command-line argument.</dd>
+<dd> A lockfile that prevents <i>Tux Paint</i> from being launched more than once every 30 seconds. Disable checking the lockfile by using the &#8216;--nolockfile&#8217; command-line argument.</dd>
 <dl>
 <dd>
 <p> (There&#8217;s no reason to delete the lockfile, as it contains a timestamp inside which causes it to expire after 30 seconds.)</dd></dl>

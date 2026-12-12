@@ -36,7 +36,7 @@ require DBD::mysql;
     ...
 }
 </code></pre>
-<p> If you don&#8217;t know <i>chroot()</i>, think of an FTP server where you can see a certain directory tree only after logging in. See also the &#8211;group and &#8211;user options.</p>
+<p> If you don&#8217;t know <i>chroot()</i>, think of an FTP server where you can see a certain directory tree only after logging in. See also the --group and --user options.</p>
 <dt><code>--configfile=file</code></dt>
 <dd> Config files are assumed to return a single hash ref that overrides the arguments of the new method. However, command line arguments in turn take precedence over the config file. See the &#8220;CONFIGURATION FILE&#8221; section in the DBI::ProxyServer documentation for details on the config file.</dd>
 <dt><code>--debug</code></dt>
@@ -44,7 +44,7 @@ require DBD::mysql;
 <dt><code>--facility=mode</code></dt>
 <dd> (UNIX only) Facility to use for Sys::Syslog. The default is <code>daemon</code>.</dd>
 <dt><code>--group=gid</code></dt>
-<dd> After doing a <i>bind()</i>, change the real and effective GID to the given. This is useful, if you want your server to bind to a privileged port (&lt;1024), but don&#8217;t want the server to execute as root. See also the &#8211;user option. </dd>
+<dd> After doing a <i>bind()</i>, change the real and effective GID to the given. This is useful, if you want your server to bind to a privileged port (&lt;1024), but don&#8217;t want the server to execute as root. See also the --user option. </dd>
 <p> GID&#8216;s can be passed as group names or numeric values.</p>
 <dt><code>--localaddr=ip</code></dt>
 <dd> By default a daemon is listening to any IP number that a machine has. This attribute allows to restrict the server to the given IP number.</dd>
@@ -54,13 +54,13 @@ require DBD::mysql;
 <dd> Be default logging messages will be written to the syslog (Unix) or to the event log (Windows NT). On other operating systems you need to specify a log file. The special value &#8220;STDERR&#8221; forces logging to stderr. See Net::Daemon::Log for details.</dd>
 <dt><code>--mode=modename</code></dt>
 <dd> The server can run in three different modes, depending on the environment. </dd>
-<p> If you are running Perl 5.005 and did compile it for threads, then the server will create a new thread for each connection. The thread will execute the server&#8217;s <i>Run()</i> method and then terminate. This mode is the default, you can force it with &#8220;&#8211;mode=threads&#8221;. </p>
-<p> If threads are not available, but you have a working <i>fork()</i>, then the server will behave similar by creating a new process for each connection. This mode will be used automatically in the absence of threads or if you use the &#8220;&#8211;mode=fork&#8221; option. </p>
-<p> Finally there&#8217;s a single-connection mode: If the server has accepted a connection, he will enter the <i>Run()</i> method. No other connections are accepted until the <i>Run()</i> method returns (if the client disconnects). This operation mode is useful if you have neither threads nor <i>fork()</i>, for example on the Macintosh. For debugging purposes you can force this mode with &#8220;&#8211;mode=single&#8221;.</p>
+<p> If you are running Perl 5.005 and did compile it for threads, then the server will create a new thread for each connection. The thread will execute the server&#8217;s <i>Run()</i> method and then terminate. This mode is the default, you can force it with &#8220;--mode=threads&#8221;. </p>
+<p> If threads are not available, but you have a working <i>fork()</i>, then the server will behave similar by creating a new process for each connection. This mode will be used automatically in the absence of threads or if you use the &#8220;--mode=fork&#8221; option. </p>
+<p> Finally there&#8217;s a single-connection mode: If the server has accepted a connection, he will enter the <i>Run()</i> method. No other connections are accepted until the <i>Run()</i> method returns (if the client disconnects). This operation mode is useful if you have neither threads nor <i>fork()</i>, for example on the Macintosh. For debugging purposes you can force this mode with &#8220;--mode=single&#8221;.</p>
 <dt><code>--pidfile=file</code></dt>
 <dd> (UNIX only) If this option is present, a PID file will be created at the given location. Default is to not create a pidfile.</dd>
 <dt><code>--user=uid</code></dt>
-<dd> After doing a <i>bind()</i>, change the real and effective UID to the given. This is useful, if you want your server to bind to a privileged port (&lt;1024), but don&#8217;t want the server to execute as root. See also the &#8211;group and the &#8211;chroot options. </dd>
+<dd> After doing a <i>bind()</i>, change the real and effective UID to the given. This is useful, if you want your server to bind to a privileged port (&lt;1024), but don&#8217;t want the server to execute as root. See also the --group and the --chroot options. </dd>
 <p> UID&#8216;s can be passed as group names or numeric values.</p>
 <dt><code>--version</code></dt>
 <dd> Supresses startup of the server; instead the version string will be printed and the program exits immediately.</dd></dl>

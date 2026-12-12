@@ -12,7 +12,7 @@ description: "g-ir-generate – typelib generator"
 <h2>SYNOPSIS</h2>
 <p> <code>g-ir-generate</code> [OPTION&#8230;] FILES&#8230;</p>
 <h2>DESCRIPTION</h2>
-<p> g-ir-generate is an GIR generator, using the repository API. It generates GIR files from a raw typelib or in a shared library (&#8211;shlib). The output will be written to standard output unless the &#8211;output is specified.</p>
+<p> g-ir-generate is an GIR generator, using the repository API. It generates GIR files from a raw typelib or in a shared library (--shlib). The output will be written to standard output unless the --output is specified.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>, --help</code></dt>

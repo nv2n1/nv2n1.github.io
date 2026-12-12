@@ -14,7 +14,7 @@ description: "ifuse – Mount directories of an iOS device locally using fuse."
 <h2>DESCRIPTION</h2>
 <p> Mount directories of an iOS device locally using fuse. By default the media directory is mounted, options allow to also mount the sandbox container of an app, an app&#8217;s documents folder or even the root filesystem on jailbroken devices. </p>
 <p> Example: </p>
-<p> $ ifuse /media/iPhone &#8211;root </p>
+<p> $ ifuse /media/iPhone --root </p>
 <p> This mounts the root filesystem of the first attached device on this computer in the directory /media/iPhone. </p>
 <p> Regular users are able to unmount fuse mounts using &quot;fusermount -u MOUNTPOINT&quot;. </p>
 <h2>OPTIONS</h2>

@@ -20,7 +20,7 @@ abicompat[options][&lt;application&gt;&lt;shared - library - first - version&gt;
 <dd> <code>--help</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
-<dd> <i>&#8211;version | -v</i> </dd>
+<dd> <i>--version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
 <dd> <code>--list-undefined-symbols | -u</code> </dd>

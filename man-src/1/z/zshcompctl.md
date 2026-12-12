@@ -195,7 +195,7 @@ compctl &#8211; K whoson talk
 <dl>
 <dl>
 <dd>
-compctl &#8211; x &#8216;r[-exec,;]&#8217; &#8211; l &#8221; &#8211;find
+compctl &#8211; x &#8216;r[-exec,;]&#8217; &#8211; l &#8221; --find
 </dd></dl>
 <p> completes arguments between `<code>-exec</code>&#8216; and the following `<code>;</code>&#8216; (or the end of the command line if there is no such string) as if they were a separate command line.</dl>
 <dt><code>-h</code> <i>cmd</i></dt>

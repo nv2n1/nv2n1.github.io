@@ -14,10 +14,10 @@ description: "ndctl – Manage \"libnvdimm\" subsystem devices (Non-volatile Mem
 ndctl[--version][--help][OPTIONS] COMMAND[ARGS]
 </code></pre>
 <h2>OPTIONS</h2>
-<p> -v, &#8211;version</p>
+<p> -v, --version</p>
 <dl>
 <dd> Display ndctl version.</dd></dl>
-<p> -h, &#8211;help</p>
+<p> -h, --help</p>
 <dl>
 <dd> Run ndctl help command.</dd></dl>
 <h2>DESCRIPTION</h2>

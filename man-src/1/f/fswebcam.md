@@ -44,9 +44,9 @@ description: "fswebcam – Small and simple webcam for *nix."
 <dd> Saves the PID of the background process to the specified file. Ignored when not using background mode. </dd>
 <dt><code>--log</code> <i>[file/syslog:]&lt;filename&gt;</i></dt>
 <dd> Redirect log messages to a file or syslog. For example</dd>
-<dd> &#8211;log output.log<br/>
- &#8211;log file:output.log<br/>
- &#8211;log syslog </dd>
+<dd> --log output.log<br/>
+ --log file:output.log<br/>
+ --log syslog </dd>
 <dt><code>--gmt</code></dt>
 <dd> Use GMT instead of the local timezone when formatting text with <code>strftime</code>. </dd>
 </dl>
@@ -66,7 +66,7 @@ description: "fswebcam – Small and simple webcam for *nix."
 <dd> Default is &quot;0&quot;. </dd>
 <dt><code>--list-inputs</code></dt>
 <dd> List available inputs for the selected source or device.</dd>
-<dd> fswebcam -d v4l2:/dev/video1 &#8211;list-inputs </dd>
+<dd> fswebcam -d v4l2:/dev/video1 --list-inputs </dd>
 <dt><code>-t</code>, <code>--tuner</code> <i>&lt;tuner number&gt;</i></dt>
 <dd> Set the tuner to use. </dd>
 <dt><code>-f</code>, <code>--frequency</code> <i>&lt;frequency&gt;</i></dt>
@@ -110,21 +110,21 @@ description: "fswebcam – Small and simple webcam for *nix."
 <dd> Default is to use mmap(), falling back on read() if mmap() is unavailable. </dd>
 <dt><code>-s</code>, <code>--set</code> <i>&lt;name=value&gt;</dt>
 <dd> Set a control. These are used by the source modules to control image or device parameters. Numeric values can be expressed as a percentage of there maximum range or a literal value, for example:</dd>
-<dd> &#8211;set brightness=50% &#8211;set framerate=5</dd>
+<dd> --set brightness=50% --set framerate=5</dd>
 <dd> Non-numeric controls are also supported:</dd>
-<dd> &#8211;set lights=on</dd>
+<dd> --set lights=on</dd>
 <dd> V4L2 features a type of control called a &#8216;button&#8217;. These controls do not take any value, but trigger an action. For example:</dd>
-<dd> &#8211;set &quot;Restore Factory Settings&quot;</dd>
+<dd> --set &quot;Restore Factory Settings&quot;</dd>
 <dd> Control names and values are not case sensitive.</dd>
 <dd> Note</i>: Available controls will vary depending in the source module and devices used. For more information see the <code>--list-controls</code> option. </dd>
 <dt><code>--list-controls</code></dt>
 <dd> List available controls and their current values for the selected source module and device. For example:</dd>
-<dd> fswebcam -d v4l2:/dev/video2 &#8211;list-controls </dd>
+<dd> fswebcam -d v4l2:/dev/video2 --list-controls </dd>
 </dl>
 <h3>Output Options</h3>
 <dl>
 <dt>These options are performed in the order they appear on the command line, only effecting images output later on the command line. For example:</dt>
-<dd> fswebcam -r 640&#215;480 output1.jpeg &#8211;scale 320&#215;240 output2.jpeg</dd>
+<dd> fswebcam -r 640&#215;480 output1.jpeg --scale 320&#215;240 output2.jpeg</dd>
 <dd> Will create two images, &quot;output1.jpeg&quot; containing a full resolution copy of the captured image and &quot;output2.jpeg&quot; containing the same captured image but scaled to half the size. </dd>
 <dt><code>--no-banner</code></dt>
 <dd> Disable the banner. </dd>
@@ -194,12 +194,12 @@ description: "fswebcam – Small and simple webcam for *nix."
 <p> Note: This only reverts the image itself, and not options such as font, colours and overlay. </p>
 <dt><code>--flip</code> <i>&lt;direction[,direction]&gt;</dt>
 <dd> Flips the image. Direction can be (h)orizontal or (v)ertical. Example:</dd>
-<dd> &#8211;flip h Flips the image horizontally.<br/>
- &#8211;flip h,v Flips the image both horizontally and vertically. </dd>
+<dd> --flip h Flips the image horizontally.<br/>
+ --flip h,v Flips the image both horizontally and vertically. </dd>
 <dt></i><code>--crop</code> <i>&lt;dimensions[,offset]&gt;</i></dt>
 <dd> Crop the image. With no offset the cropped area will be the center of the image. Example:</dd>
-<dd> &#8211;crop 320&#215;240 Crops the center 320&#215;240 area of the image.<br/>
- &#8211;crop 10&#215;10,0x0 Crops the 10&#215;10 area at the top left corner of the image. </dd>
+<dd> --crop 320&#215;240 Crops the center 320&#215;240 area of the image.<br/>
+ --crop 10&#215;10,0x0 Crops the 10&#215;10 area at the top left corner of the image. </dd>
 <dt><code>--scale</code> &lt;dimensions&gt;</dt>
 <dd> Scale the image.</dd>
 <dd> Example: &quot;&#8211;scale 640&#215;480&quot; scales the image up or down to 640&#215;480.</dd>

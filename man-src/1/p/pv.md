@@ -88,7 +88,7 @@ description: "pv – monitor the progress of data through a pipe"
 <dt><code>-l, --line-mode</code></dt>
 <dd> Instead of counting bytes, count lines (newline characters). The progress bar will only move when a new line is found, and the value passed to the <code>-s</code> option will be interpreted as a line count. Note that file sizes are not automatically calculated when this option is used, to avoid having to read all files twice.</dd>
 <dt><code>-0, --null</code></dt>
-<dd> Count lines as null terminated. This option implies &#8211;line-mode.</dd>
+<dd> Count lines as null terminated. This option implies --line-mode.</dd>
 <dt><code>-i SEC, --interval SEC</code></dt>
 <dd> Wait <code>SEC</code> seconds between updates. The default is to update every second. Note that this can be a decimal such as 0.1.</dd>
 <dt><code>-w WIDTH, --width WIDTH</code></dt>

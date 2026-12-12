@@ -18,7 +18,7 @@ description: "docker-context-create – Create a context"
 <p> Kubernetes endpoint config: </p>
 <p> NAME DESCRIPTION from Copy named context&#8217;s Kubernetes endpoint configuration config-file Path to a Kubernetes config file context-override Overrides the context set in the kubernetes config file namespace-override Overrides the namespace set in the kubernetes config file </p>
 <p> Example: </p>
-<p> $ docker context create my-context &#8211;description &quot;some description&quot; &#8211;docker &quot;host=<a href="tcp://myserver:2376,ca=~/ca-file,cert=~/cert-file,key=~/key-file">tcp://myserver:2376,ca=~/ca-file,cert=~/cert-file,key=~/key-file</a>&quot; </p>
+<p> $ docker context create my-context --description &quot;some description&quot; --docker &quot;host=<a href="tcp://myserver:2376,ca=~/ca-file,cert=~/cert-file,key=~/key-file">tcp://myserver:2376,ca=~/ca-file,cert=~/cert-file,key=~/key-file</a>&quot; </p>
 <h2>OPTIONS</h2>
 <p> <code>--default-stack-orchestrator</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Default orchestrator for stack operations to use with this context (swarm|kubernetes|all)</p>
 <p> <code>--description</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Description of the context</p>

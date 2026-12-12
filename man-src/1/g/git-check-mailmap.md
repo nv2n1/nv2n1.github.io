@@ -16,7 +16,7 @@ description: "git-check-mailmap – Show canonical names and email addresses of 
 <h2>DESCRIPTION</h2>
 <p> For each &#8220;Name &lt;user [at] host&gt;&#8221; or &#8220;&lt;user [at] host&gt;&#8221; from the command-line or standard input (when using <code>--stdin</code>), look up the person&#8217;s canonical name and email address (see &quot;Mapping Authors&quot; below). If found, print them; otherwise print the input as-is.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl>
 <dd> Read contacts, one per line, from the standard input after exhausting contacts provided on the command-line.</dd></dl>
 <h2>OUTPUT</h2>

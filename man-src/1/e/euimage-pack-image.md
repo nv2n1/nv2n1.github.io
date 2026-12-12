@@ -10,9 +10,9 @@ description: "euimage-pack-image – ***TECH PREVIEW***"
 
 <p> euimage-pack-image &#8211; ***TECH PREVIEW***</p>
 <h2>SYNOPSIS</h2>
-<p> euimage-pack-image [&#8211;progress | <code>--no-progress]</code> [&#8211;debug] [&#8211;debugger]</p>
+<p> euimage-pack-image [--progress | <code>--no-progress]</code> [--debug] [--debugger]</p>
 <dl>
-<dt>[&#8211;version] [-h]</dt>
+<dt>[--version] [-h]</dt>
 <dd> IMAGE_FILE MD_FILE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> ***TECH PREVIEW***</p>

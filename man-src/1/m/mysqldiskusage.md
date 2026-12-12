@@ -36,43 +36,43 @@ description: "mysqldiskusage – Show Database Disk Usage"
 OPTIONS </p>
 <p> <code>mysqldiskusage</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;all, -a </dd>
+<dd> &bull; --all, -a </dd>
 <p> Display all disk usage. This includes usage for databases, logs, and InnoDB tablespaces.</dl>
 <dl>
-<dd> &bull; &#8211;binlog, -b </dd>
+<dd> &bull; --binlog, -b </dd>
 <p> Display binary log usage.</dl>
 <dl>
-<dd> &bull; &#8211;empty, -m </dd>
+<dd> &bull; --empty, -m </dd>
 <p> Include empty databases.</dl>
 <dl>
-<dd> &bull; &#8211;format=&lt;format&gt;, -f&lt;format&gt; </dd>
+<dd> &bull; --format=&lt;format&gt;, -f&lt;format&gt; </dd>
 <p> Specify the output display format. Permitted format values are <code>grid</code>, <code>csv</code>, <code>tab</code>, and <code>vertical</code>. The default is <code>grid</code>.</dl>
 <dl>
-<dd> &bull; &#8211;innodb, -i </dd>
+<dd> &bull; --innodb, -i </dd>
 <p> Display InnoDB tablespace usage. This includes information about the shared InnoDB tablespace as well as .idb files for InnoDB tables with their own tablespace.</dl>
 <dl>
-<dd> &bull; &#8211;logs, -l </dd>
+<dd> &bull; --logs, -l </dd>
 <p> Display general query log, error log, and slow query log usage.</dl>
 <dl>
-<dd> &bull; &#8211;no-headers, -h </dd>
+<dd> &bull; --no-headers, -h </dd>
 <p> Do not display column headers. This option applies only for <code>csv</code> and <code>tab</code> output.</dl>
 <dl>
-<dd> &bull; &#8211;quiet, -q </dd>
+<dd> &bull; --quiet, -q </dd>
 <p> Suppress informational messages.</dl>
 <dl>
-<dd> &bull; &#8211;relaylog, -r </dd>
+<dd> &bull; --relaylog, -r </dd>
 <p> Display relay log usage.</dl>
 <dl>
-<dd> &bull; &#8211;server=&lt;server&gt; </dd>
+<dd> &bull; --server=&lt;server&gt; </dd>
 <p> Connection information for the server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p> For the <code>--format</code> option, the permitted values are not case sensitive. In addition, values may be specified as any unambiguous prefix of a valid value. For example, <code>--format=g</code> specifies the grid format. An error occurs if a prefix matches more than one valid value.<br/>
 NOTES </p>

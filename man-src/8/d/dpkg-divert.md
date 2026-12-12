@@ -62,15 +62,15 @@ description: "dpkg-divert – override a package's version of a file"
 <h2>Examples</h2>
 <p>To divert all copies of a <i>/usr/bin/example</i> to <i>/usr/bin/example.foo</i>, i.e. directs all packages providing <i>/usr/bin/example</i> to install it as <i>/usr/bin/example.foo</i>, performing the rename if required:</p>
 <dl>
-<dd>dpkg-divert &#8211;divert /usr/bin/example.foo &#8211;rename /usr/bin/example</dd></dl>
+<dd>dpkg-divert --divert /usr/bin/example.foo --rename /usr/bin/example</dd></dl>
 <p> To remove that diversion:</p>
 <dl>
-<dd>dpkg-divert &#8211;rename &#8211;remove /usr/bin/example  To divert any package trying to install <i>/usr/bin/example</i> to <i>/usr/bin/example.foo</i>, except your own <i>wibble</i> package:</dd>
+<dd>dpkg-divert --rename --remove /usr/bin/example  To divert any package trying to install <i>/usr/bin/example</i> to <i>/usr/bin/example.foo</i>, except your own <i>wibble</i> package:</dd>
 <dl>
-<dd>dpkg-divert &#8211;package wibble &#8211;divert /usr/bin/example.foo &#8211;rename /usr/bin/example</dd></dl>
+<dd>dpkg-divert --package wibble --divert /usr/bin/example.foo --rename /usr/bin/example</dd></dl>
 <p> To remove that diversion:</p>
 <dl>
-<dd>dpkg-divert &#8211;package wibble &#8211;rename &#8211;remove /usr/bin/example</dd></dl>
+<dd>dpkg-divert --package wibble --rename --remove /usr/bin/example</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1). </p>
 </dl>

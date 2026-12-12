@@ -10,7 +10,7 @@ description: "grid-matching – Executes occupancy grid matching techniques"
 
 <p> grid-matching &#8211; Executes occupancy grid matching techniques </p>
 <h2>SYNOPSIS</h2>
-<p> grid-matching &#8211;match &#8211;map1=<i>grid1.simplemap</i> &#8211;map2=<i>grid1.simplemap</i> [<i>options</i>] grid-matching &#8211;detect-test &#8211;map1=<i>grid1.simplemap</i> [<i>options</i>]</p>
+<p> grid-matching --match --map1=<i>grid1.simplemap</i> --map2=<i>grid1.simplemap</i> [<i>options</i>] grid-matching --detect-test --map1=<i>grid1.simplemap</i> [<i>options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>grid-matching</code> is a command-line application which takes two maps as input and computes a Sum-Of-Gaussians (SOG) density distribution for the 2D transformation between them, if they are found to match.</p>
 <h2>OPTIONS</h2>

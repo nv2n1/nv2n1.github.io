@@ -25,7 +25,7 @@ description: "parted – a partition manipulation program"
 <dd>never prompts for user intervention</dd>
 <dt><code>-v, --version</code></dt>
 <dd>displays the version</dd>
-<dt><code>-a </code><i>alignment-type</i>, &#8211;align <i>alignment-type</i></dt>
+<dt><code>-a </code><i>alignment-type</i>, --align <i>alignment-type</i></dt>
 <dd>Set alignment for newly created partitions, valid alignment types are:</dd>
 <dl>
 <dl>

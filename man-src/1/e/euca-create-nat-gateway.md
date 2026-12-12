@@ -10,10 +10,10 @@ description: "euca-create-nat-gateway – Create a new VPC NAT gateway"
 
 <p> euca-create-nat-gateway &#8211; Create a new VPC NAT gateway</p>
 <h2>SYNOPSIS</h2>
-<p> euca-create-nat-gateway <code>-s</code> SUBNET <code>-a</code> ALLOC [&#8211;client-token TOKEN]</p>
+<p> euca-create-nat-gateway <code>-s</code> SUBNET <code>-a</code> ALLOC [--client-token TOKEN]</p>
 <dl>
-<dt>[&#8211;show-empty-fields] [-U URL]</dt>
-<dd> [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dt>[--show-empty-fields] [-U URL]</dt>
+<dd> [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Create a new VPC NAT gateway</p>
 <h3>optional arguments:</h3>

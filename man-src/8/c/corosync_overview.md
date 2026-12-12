@@ -30,7 +30,7 @@ description: "corosync_overview – Corosync overview"
  Writing corosync key to /etc/corosync/authkey. </p>
 <p> After this operation, a private key will be in the file /etc/corosync/authkey. This private key must be copied to every processor in the cluster. If the private key isn&#8217;t the same for every node, those nodes with nonmatching private keys will not be able to join the same configuration. </p>
 <p> Copy the key to some security transportable storage or use ssh to transmit the key from node to node. Then install the key with the command: </p>
-<p> unix#: install -D &#8211;group=0 &#8211;owner=0 &#8211;mode=0400 /path_to_authkey/authkey /etc/corosync/authkey </p>
+<p> unix#: install -D --group=0 --owner=0 --mode=0400 /path_to_authkey/authkey /etc/corosync/authkey </p>
 <p> If a message &quot;Invalid digest&quot; appears from the corosync executive, the keys are not consistent between processors. </p>
 <p> Finally run the corosync executive. If corosync is packaged from a distro, it may be set to start on system start. It may also be turned off by default in which case the init script for corosync must be enabled.</p>
 <h2>Using Libraries</h2>

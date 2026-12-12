@@ -17,7 +17,7 @@ description: "calf – a audio plugin library"
 &nbsp;*&nbsp;Multimode filter&nbsp;(selectable 12dB/24dB/36dB rolloff, lowpass or highpass)&nbsp;with inertia/smoothing for cutoff for more&nbsp;&quot;analog&quot;&nbsp;sound when tweaking.<br/>
 &nbsp;*&nbsp;Vintage delay &#8211; in other words, a very simple simulation of tape echo, with a filter in a feedback loop.<br/>
 &nbsp;*&nbsp;Simple monophonic synthesizer with 2 oscillators, multimode filter and an envelope.<br/>
-&nbsp;*&nbsp;Optional: electric organ synthesizer and rotary speaker emulation, best used together&nbsp;(use&nbsp;&quot;configure &#8211;enable-experimental&quot;&nbsp;to enable them) The plugins are available in following formats: </p>
+&nbsp;*&nbsp;Optional: electric organ synthesizer and rotary speaker emulation, best used together&nbsp;(use&nbsp;&quot;configure --enable-experimental&quot;&nbsp;to enable them) The plugins are available in following formats: </p>
 <p>&nbsp;*&nbsp;LADSPA&nbsp;(all effect plugins)<br/>
 &nbsp;*&nbsp;DSSI&nbsp;(both synthesizers and effects), including DSSI GUI<br/>
 &nbsp;*&nbsp;Standalone JACK client application with GTK+-based GUI&nbsp;(new: it is possible to run several plugins simultaneously in one JACK client, and connect them in chains using standard JACK facilities)<br/>

@@ -42,7 +42,7 @@ description: "btrfs-subvolume – manage btrfs subvolumes"
 <dd>Delete the subvolume(s) from the filesystem. </dd>
 <p> If <i>&lt;subvolume&gt;</i> is not a subvolume, btrfs returns an error but continues if there are more arguments to process. </p>
 <p> The corresponding directory is removed instantly but the data blocks are removed later in the background. The command returns immediately. See <code>btrfs subvolume sync</code> how to wait until the subvolume gets completely removed. </p>
-<p> The deletion does not involve full transaction commit by default due to performance reasons. As a consequence, the subvolume may appear again after a crash. Use one of the <i>&#8211;commit</i> options to wait until the operation is safely stored on the device. </p>
+<p> The deletion does not involve full transaction commit by default due to performance reasons. As a consequence, the subvolume may appear again after a crash. Use one of the <i>--commit</i> options to wait until the operation is safely stored on the device. </p>
 <p> <code>Options</code> </p>
 <p> -c|&#8211;commit-after</p>
 <dl>
@@ -61,7 +61,7 @@ description: "btrfs-subvolume – manage btrfs subvolumes"
 <dl>
 <dd>Get the default subvolume of the filesystem <i>&lt;path&gt;</i>. </dd>
 <p> The output format is similar to <code>subvolume list</code> command.</dl>
-<p> <code>list</code> [options] [-G [+|-]<i>&lt;value&gt;</i>] [-C [+|-]<i>&lt;value&gt;</i>] [&#8211;sort=rootid,gen,ogen,path] <i>&lt;path&gt;</i></p>
+<p> <code>list</code> [options] [-G [+|-]<i>&lt;value&gt;</i>] [-C [+|-]<i>&lt;value&gt;</i>] [--sort=rootid,gen,ogen,path] <i>&lt;path&gt;</i></p>
 <dl>
 <dd>List the subvolumes present in the filesystem <i>&lt;path&gt;</i>. </dd>
 <p> For every subvolume the following information is shown by default: </p>
@@ -125,10 +125,10 @@ description: "btrfs-subvolume – manage btrfs subvolumes"
 <p> -C [+|-]<i>&lt;value&gt;</i></p>
 <dl>
 <dd>list subvolumes in the filesystem that its ogeneration is &gt;=, &lt;= or = value. The usage is the same to <i>-G</i> option.</dd></dl>
-<p> &#8211;sort=rootid,gen,ogen,path</p>
+<p> --sort=rootid,gen,ogen,path</p>
 <dl>
 <dd>list subvolumes in order by specified items. you can add &#8216;+&#8217; or &#8216;-&#8216; in front of each items, &#8216;+&#8217; means ascending, &#8216;-&#8216; means descending. The default is ascending. </dd>
-<p> for &#8211;sort you can combine some items together by &#8216;,&#8217;, just like &#8211;sort=+ogen,-gen,path,rootid.</dl>
+<p> for --sort you can combine some items together by &#8216;,&#8217;, just like --sort=+ogen,-gen,path,rootid.</dl>
 </dl>
 </dl>
 <p> <code>set-default</code> [<i>&lt;subvolume&gt;</i>|<i>&lt;id&gt;</i> <i>&lt;path&gt;</i>]</p>

@@ -10,7 +10,7 @@ description: "grub-editenv — Manage the GRUB environment block."
 
 <p> <code>grub-editenv</code> &#8212; Manage the GRUB environment block. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>grub-editenv</code> [-v | &#8211;verbose] [<i>FILE</i>]</p>
+<p> <code>grub-editenv</code> [-v | --verbose] [<i>FILE</i>]</p>
 <dl>
 <dd> &lt;create | list | set <i>NAME</i>=<i>VALUE</i> | unset <i>NAME</i>&gt; </dd>
 </dl>

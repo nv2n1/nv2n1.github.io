@@ -106,9 +106,9 @@ description: "nvim – edit text"
 <dt><code>--api-info</code></dt>
 <dd> Dump API metadata serialized to msgpack and exit.</dd>
 <dt><code>--embed</code></dt>
-<dd> Use standard input and standard output as a msgpack-rpc channel. :help &#8211;embed</dd>
+<dd> Use standard input and standard output as a msgpack-rpc channel. :help --embed</dd>
 <dt><code>--headless</code></dt>
-<dd> Do not start a UI. When supplied with &#8211;embed this implies that the embedding application does not intend to (immediately) start a UI. Also useful for &quot;scraping&quot; messages in a pipe. :help &#8211;headless</dd>
+<dd> Do not start a UI. When supplied with --embed this implies that the embedding application does not intend to (immediately) start a UI. Also useful for &quot;scraping&quot; messages in a pipe. :help --headless</dd>
 <dt><code>--listen </code><i>address</i></dt>
 <dd> Start RPC server on this pipe or TCP socket.</dd>
 <dt><code>-h , -help</code></dt>

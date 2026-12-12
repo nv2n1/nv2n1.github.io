@@ -16,17 +16,17 @@ description: "lshal – list HAL devices"
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><i>-m, &#8211;monitor</i></dt>
+<dt><i>-m, --monitor</i></dt>
 <dd> Print changes emitted by the <code>hald</code> daemon.</dd>
-<dt><i>-s, &#8211;short</i></dt>
+<dt><i>-s, --short</i></dt>
 <dd> Short output.</dd>
-<dt><i>-t, &#8211;tree</i></dt>
+<dt><i>-t, --tree</i></dt>
 <dd> Display the devices organized in a tree.</dd>
-<dt><i>-u, &#8211;show</i></dt>
+<dt><i>-u, --show</i></dt>
 <dd> Show only the given UDI (<i>Unique Device Identifier</i>).</dd>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd> Print out usage.</dd>
-<dt><i>-V, &#8211;version</i></dt>
+<dt><i>-V, --version</i></dt>
 <dd> Print the version. </dd>
 </dl>
 <h2>BUGS</h2>

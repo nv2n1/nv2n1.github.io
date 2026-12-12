@@ -36,7 +36,7 @@ description: "corosync-notifyd – Listen for important corosync events and send
  corosync-notifyd[18505]: r2[1550100672] ip:192.168.100.92 joined<br/>
  corosync-notifyd[18505]: r2[1550100672] ip:192.168.100.92 left </p>
 <p> $ corosync-notifyd -d<br/>
- Note this output below is from &quot;dbus-monitor &#8211;system&quot; </p>
+ Note this output below is from &quot;dbus-monitor --system&quot; </p>
 <pre><code>signal sender=:1.216 -&gt; dest=(null destination) serial=2 path=/com/redhat/cluster/corosync;
 interface=com.redhat.cluster.corosync; member=ConnectionStateChange
 string &quot;troll&quot;

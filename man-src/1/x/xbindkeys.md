@@ -46,7 +46,7 @@ description: "xbindkeys – a grabbing keys program for X"
 <p> XBindKeys uses a configuration files. This file is $HOME/.xbindkeysrc, used only for one user. All whitespace is ignored in the files except for within the commands names double quotes. </p>
 <p> The configuration file consists of commands names in double quotes, and associated keys in the next line. </p>
 <p> Comments are started with a pound (#) and extend to the end of the line. </p>
-<p> You can see a default file with the &#8211;defaults option or create a default $HOME/.xbindkeysrc with </p>
+<p> You can see a default file with the --defaults option or create a default $HOME/.xbindkeysrc with </p>
 <pre>
  'xbindkeys --defaults &gt; $HOME/.xbindkeysrc'.
 </pre>
@@ -57,8 +57,8 @@ description: "xbindkeys – a grabbing keys program for X"
     &quot;command to start &amp;&quot;
        associated key
 </pre>
-<p> To specify an associated key, you can use &#8216;xbindkeys &#8211;key&#8217; or<br/>
-&nbsp;&#8216;xbindkeys &#8211;multikey&#8217;&nbsp;and put one of the two lines in the&nbsp; configuration file. </p>
+<p> To specify an associated key, you can use &#8216;xbindkeys --key&#8217; or<br/>
+&nbsp;&#8216;xbindkeys --multikey&#8217;&nbsp;and put one of the two lines in the&nbsp; configuration file. </p>
 <p> A list of keys is in /usr/include/X11/keysym.h and in /usr/include/X11/keysymdef.h. The XK_ is not needed. </p>
 <p> List of modifiers: </p>
 <pre>

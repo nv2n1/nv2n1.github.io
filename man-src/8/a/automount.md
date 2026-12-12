@@ -14,42 +14,42 @@ description: "automount – manage autofs mount points"
 <p>The <code>automount</code> program is used to manage mount points for autofs, the inlined Linux automounter. <code>automount</code> works by reading the <code><a href="/docs/linux/man/5-auto-master/">auto.master</a></code>(5) map and sets up mount points for each entry in the master map allowing them to be automatically mounted when accessed. The file systems are then automatically umounted after a period of inactivity.</p>
 <h2>Options</h2>
 <dl>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd>Print brief help on program usage.</dd>
-<dt><i>-p, &#8211;pid-file</i></dt>
+<dt><i>-p, --pid-file</i></dt>
 <dd>Write the pid of the daemon to the specified file.</dd>
-<dt><i>-t &lt;seconds&gt;, &#8211;timeout &lt;seconds&gt;</i></dt>
+<dt><i>-t &lt;seconds&gt;, --timeout &lt;seconds&gt;</i></dt>
 <dd>Set the global minimum timeout, in seconds, until directories are unmounted. The default is 10 minutes. Setting the timeout to zero disables umounts completely. The internal program default is 10 minutes, but the default installed configuration overrides this and sets the timeout to 5 minutes to be consistent with earlier autofs releases.</dd>
-<dt><i>-M &lt;seconds&gt;, &#8211;master-wait &lt;seconds&gt;</i></dt>
+<dt><i>-M &lt;seconds&gt;, --master-wait &lt;seconds&gt;</i></dt>
 <dd>Set the maximum time to wait for the master map to become available if it cannot be read at program start.</dd>
-<dt><i>-n &lt;seconds&gt;, &#8211;negative-timeout &lt;seconds&gt;</i></dt>
+<dt><i>-n &lt;seconds&gt;, --negative-timeout &lt;seconds&gt;</i></dt>
 <dd>Set the default timeout for caching failed key lookups. The default is 60 seconds.</dd>
-<dt><i>-v, &#8211;verbose</i></dt>
+<dt><i>-v, --verbose</i></dt>
 <dd>Enables logging of general status and progress messages for all autofs managed mounts.</dd>
-<dt><i>-d, &#8211;debug</i></dt>
+<dt><i>-d, --debug</i></dt>
 <dd>Enables logging of general status and progress messages as well as debugging messages for all autofs managed mounts.</dd>
-<dt><i>-Dvariable=value, &#8211;define variable=value</i></dt>
+<dt><i>-Dvariable=value, --define variable=value</i></dt>
 <dd>Define a global macro substitution variable. Global definitions are over-ridden macro definitions of the same name specified in mount entries.</dd>
-<dt><i>-f, &#8211;foreground</i></dt>
+<dt><i>-f, --foreground</i></dt>
 <dd>Run the daemon in the foreground and log to stderr instead of syslog.&quot;</dd>
-<dt><i>-r, &#8211;random-multimount-selection</i></dt>
+<dt><i>-r, --random-multimount-selection</i></dt>
 <dd>Enables the use of ramdom selection when choosing a host from a list of replicated servers.</dd>
-<dt><i>-m, &#8211;dumpmaps [&lt;map type&gt; &lt;map name&gt;]</i></dt>
+<dt><i>-m, --dumpmaps [&lt;map type&gt; &lt;map name&gt;]</i></dt>
 <dd>With no parameters, list information about the configured automounter maps, then exit. </dd>
 <p> If the dumpmaps option is given and is followed by two parameters, &quot;&lt;map type&gt; &lt;map name&gt;&quot; then simple &quot;&lt;key, value&gt;&quot; pairs that would be read in by a map read are printed to stdout if the given map type and map name are found in the map configuration. </p>
 <p> If the map is an LDAP map and there is more than one map of same name in different base dns only the first map encountered by autofs will be listed. Similarly, if the map is a file map and there is more than one map of the same name in different directories, only the first map encountered will be listed. </p>
 <p> If the map type is an old style multi-map and any one of the map names in the multi-map entry matches the given map name the entries that would be used by autofs for the whole multi-map will be listed.</p>
-<dt><i>-O, &#8211;global-options</i></dt>
+<dt><i>-O, --global-options</i></dt>
 <dd>Allows the specification of global mount options used for all master map entries. These options will either replace or be appened to options given in a master map entry depending on the APPEND_OPTIONS configuration setting.</dd>
-<dt><i>-V, &#8211;version</i></dt>
+<dt><i>-V, --version</i></dt>
 <dd>Display the version number, then exit.</dd>
-<dt><i>-l, &#8211;set-log-priority priority path [path,&#8230;]</i></dt>
+<dt><i>-l, --set-log-priority priority path [path,&#8230;]</i></dt>
 <dd>Set the daemon log priority to the specified value. Valid values include the numbers 0-7, or the strings emerg, alert, crit, err, warning, notice, info, or debug. Log level debug will log everything, log levels info, warn (or warning), or notice with enable the daemon verbose logging. Any other level will set basic logging. Note that enabling debug or verbose logging in the autofs global configuration will override dynamic log level changes. For example, if verbose logging is set in the configuration then attempting to set logging to basic logging, by using alert, crit, err or emerg won&#8217;t stop the verbose logging. However, setting logging to debug will lead to everything (debug logging) being logged witch can then also be disabled, returning the daemon to verbose logging. This option can be specified to change the logging priority of an already running automount process.</dd></dl>
 <p> The <i>path</i> argument corresponds to the automounted path name as specified in the master map.</p>
 <dl>
-<dt><i>-C, &#8211;dont-check-daemon</i></dt>
+<dt><i>-C, --dont-check-daemon</i></dt>
 <dd>Don&#8217;t check if the daemon is currently running (see NOTES).</dd>
-<dt><i>-F, &#8211;force</i></dt>
+<dt><i>-F, --force</i></dt>
 <dd>Force an unlink umount of existing mounts under autofs managed mount points during startup. This can cause problems for processes with working directories within these mounts (see NOTES).</dd></dl>
 <h2>Arguments</h2>
 <p><code>automount</code> takes one optional argument, the name of the master map to use.</p>

@@ -19,7 +19,7 @@ description: "pccardctl – PCMCIA card control utility lspcmcia – display ext
 <dt><code>status</code></dt>
 <dd>Display the current socket status flags.</dd>
 <dt><code>config</code></dt>
-<dd>Display the socket configuration, including power settings, interrupt and I/O window settings, and configuration registers. &#8211;not yet implemented</dd>
+<dd>Display the socket configuration, including power settings, interrupt and I/O window settings, and configuration registers. --not yet implemented</dd>
 <dt><code>ident</code></dt>
 <dd>Display card identification information, including product identification strings, manufacturer ID codes, and function ID codes. Not yet implemented for cardbus cards. Use lspci instead.</dd>
 <dt><code>info</code></dt>

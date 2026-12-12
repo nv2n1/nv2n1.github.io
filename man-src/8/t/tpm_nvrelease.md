@@ -27,7 +27,7 @@ description: "tpm_nvrelease"
 <dd>Use a secret of all zeros (20 bytes of zeros) as the owner&#8217;s secret.</dd>
 <dt><code>-o, --pwdo</code></dt>
 <dd>The owner password. </dd>
-<p> A password may be directly provided for example by using &#8216;&#8211;pwdo=password&#8217; or &#8216;-opassword&#8217;. If no password is provided with this option then the program will prompt the user for the password.</p>
+<p> A password may be directly provided for example by using &#8216;--pwdo=password&#8217; or &#8216;-opassword&#8217;. If no password is provided with this option then the program will prompt the user for the password.</p>
 <dt><code>-i, --index</code></dt>
 <dd>The index of the NVRAM area that is to be released. The parameter may either be a decimal number or a hexadecimal number starting with &#8216;0x&#8217;.</dd></dl>
 <h2>See Also</h2>

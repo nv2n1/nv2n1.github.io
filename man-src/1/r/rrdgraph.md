@@ -64,7 +64,7 @@ description: "rrdgraph – Round Robin Database tool graphing functions"
 <p> [<code>-y</code>|<code>--y-grid</code> <i>grid step</i><code>:</code><i>label factor</i>] </p>
 <p> [<code>-y</code>|<code>--y-grid</code> <code>none</code>] </p>
 <p> Y-axis grid lines appear at each <i>grid step</i> interval. Labels are placed every <i>label factor</i> lines. You can specify <tt>&quot;-y none&quot;</tt> to suppress the grid and labels altogether. The default for this option is to automatically select sensible values. </p>
-<p> If you have set &#8211;y-grid to &#8216;none&#8217; not only the labels get suppressed, also the space reserved for the labels is removed. You can still add space manually if you use the &#8211;units-length command to explicitly reserve space. </p>
+<p> If you have set --y-grid to &#8216;none&#8217; not only the labels get suppressed, also the space reserved for the labels is removed. You can still add space manually if you use the --units-length command to explicitly reserve space. </p>
 <p> [<code>-Y</code>|<code>--alt-y-grid</code>] </p>
 <p> Place the Y grid dynamically based on the graph&#8217;s Y range. The algorithm ensures that you always have a grid, that there are enough but not too many grid lines, and that the grid is metric. That is the grid lines are placed every 1, 2, 5 or 10 units. This parameter will also ensure that you get enough decimals displayed even if your graph goes from 69.998 to 70.001. (contributed by Sasha Mikheev). </p>
 <p> [<code>-o</code>|<code>--logarithmic</code>] </p>
@@ -108,8 +108,8 @@ rrdtool graph[...]-- daemon unix : / var / run / rrdcached.sock[...]
 <p> A green arrow is made by: <tt>&quot;--color ARROW#00FF00&quot;</tt> </p>
 <p> [<code>--grid-dash</code> <i>on</i><code>:</code><i>off</i>] </p>
 <p> by default the grid is drawn in a 1 on, 1 off pattern. With this option you can set this yourself </p>
-<p> &#8211;grid-dash 1:3    for a dot grid</p>
-<p> &#8211;grid-dash 1:0    for uninterrupted grid lines</p>
+<p> --grid-dash 1:3    for a dot grid</p>
+<p> --grid-dash 1:0    for uninterrupted grid lines</p>
 <p> [<code>--border</code> <i>width</i>]] </p>
 <p> Width in pixels for the 3d border drawn around the image. Default 2, 0 disables the border. See <tt>&quot;SHADEA&quot;</tt> and <tt>&quot;SHADEB&quot;</tt> above for setting the border color. </p>
 <p> [<code>--dynamic-labels</code>] </p>
@@ -119,7 +119,7 @@ rrdtool graph[...]-- daemon unix : / var / run / rrdcached.sock[...]
 <p> [<code>-n</code>|<code>--font</code> <i></i><i>FONTTAG</i><i></i><code>:</code><i>size</i><code>:</code>[<i>font</i>]] </p>
 <p> This lets you customize which font to use for the various text elements on the RRD graphs. <tt>&quot;DEFAULT&quot;</tt> sets the default value for all elements, <tt>&quot;TITLE&quot;</tt> for the title, <tt>&quot;AXIS&quot;</tt> for the axis labels, <tt>&quot;UNIT&quot;</tt> for the vertical unit label, <tt>&quot;LEGEND&quot;</tt> for the graph legend, <tt>&quot;WATERMARK&quot;</tt> for the watermark on the edge of the graph. </p>
 <p> Use Times for the title: <tt>&quot;--font TITLE:13:Times&quot;</tt> </p>
-<p> Note that you need to quote the argument to <code>--font</code> if the font-name contains whitespace: &#8211;font &#8220;TITLE:13:Some Font&#8221; </p>
+<p> Note that you need to quote the argument to <code>--font</code> if the font-name contains whitespace: --font &#8220;TITLE:13:Some Font&#8221; </p>
 <p> If you do not give a font string you can modify just the size of the default font: <tt>&quot;--font TITLE:13:&quot;</tt>. </p>
 <p> If you specify the size 0 then you can modify just the font without touching the size. This is especially useful for altering the default font without resetting the default fontsizes: <tt>&quot;--font DEFAULT:0:Courier&quot;</tt>. </p>
 <p> RRDtool comes with a preset default font. You can set the environment variable <tt>&quot;RRD_DEFAULT_FONT&quot;</tt> if you want to change this. </p>

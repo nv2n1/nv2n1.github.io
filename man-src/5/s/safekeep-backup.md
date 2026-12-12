@@ -136,7 +136,7 @@ description: "safekeep.backup – Configuration file for a '"
 <dd>The size of the snapshot. Unallocated space must exist on the volume group. It is recommended that it is about 15-20% of the original device&#8217;s size. This can be specified as a percentage, e.g. 20%, which is equivalent to 20% of the logical volume. Other values as listed for <a href="/docs/linux/man/8-lvcreate/">lvcreate</a>(8) can also be given. Optional, defaults to <i>snapshot.size</i> as specified in safekeep.conf.</dd></dl>
 <p> /backup/setup/snapshot/@tag</p>
 <dl>
-<dd>A list of tags to be added to the snapshot, with the &#8211;addtag argument to <a href="/docs/linux/man/8-lvcreate/">lvcreate</a>(8). The @tag entry consists of a , separated list of tags. An @ is automatically added to each generated tag. Optional for a &lt;snapshot&gt; element.</dd></dl>
+<dd>A list of tags to be added to the snapshot, with the --addtag argument to <a href="/docs/linux/man/8-lvcreate/">lvcreate</a>(8). The @tag entry consists of a , separated list of tags. An @ is automatically added to each generated tag. Optional for a &lt;snapshot&gt; element.</dd></dl>
 <p> /backup/setup/snapshot/@mountoptions</p>
 <dl>
 <dd>Mount options to be used with the snapshot device. This is normally not required, as the default options should suit routine usage. Optional for a &lt;snapshot&gt; element.</dd></dl>

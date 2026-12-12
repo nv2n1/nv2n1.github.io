@@ -10,7 +10,7 @@ description: "nickle – a desk calculator language"
 
 <p> nickle &#8211; a desk calculator language </p>
 <h2>SYNOPSIS</h2>
-<p> nickle [&#8211;help|&#8211;usage] [-f file] [-l library] [-e expr] [ script ] [&#8211;] [arg &#8230;]</p>
+<p> nickle [--help|&#8211;usage] [-f file] [-l library] [-e expr] [ script ] [&#8211;] [arg &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>Nickle</i> is a desk calculator language with powerful programming and scripting capabilities. Nickle supports a variety of datatypes, especially arbitrary precision integers, rationals, and imprecise reals. The input language vaguely resembles C. Some things in C which do not translate easily are different, some design choices have been made differently, and a very few features are simply missing.</p>
 <h2>USAGE</h2>

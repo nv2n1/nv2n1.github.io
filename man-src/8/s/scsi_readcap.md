@@ -9,7 +9,7 @@ description: "scsi_readcap – do SCSI READ CAPACITY command on disks"
 
 <p>scsi_readcap &#8211; do SCSI READ CAPACITY command on disks</p>
 <h2>Synopsis</h2>
-<p><code>scsi_readcap</code> [<i>&#8211;brief</i>] [<i>&#8211;help</i>] [<i>&#8211;long</i>] [<i>&#8211;verbose</i>] <i>DEVICE</i> [<i>DEVICE</i>]*</p>
+<p><code>scsi_readcap</code> [<i>--brief</i>] [<i>--help</i>] [<i>--long</i>] [<i>--verbose</i>] <i>DEVICE</i> [<i>DEVICE</i>]*</p>
 <h2>Description</h2>
 <p>This bash shell script calls the sg_readcap utility on each given <i>DEVICE</i>. This will send a SCSI READ CAPACITY command to each <i>DEVICE</i>. </p>
 <p> The default action of this script is to send the 10 byte cdb READ CAPACITY(10) command to each <i>DEVICE</i>. If a response indicates the number of blocks is greater than or equal to &#8216;2**32 &#8211; 1&#8217; then the READ CAPACITY(16) is sent and its response is output.</p>

@@ -19,19 +19,19 @@ description: "gplink – GNU PIC linker"
 <dl>
 <dt><code>-a FMT</code>,<code> --hex-format FMT</code></dt>
 <dd> gplink supports inhx8m, inhx8s, inhx16, and inhx32 hex file formats. This option controls which hex file format is used. The default is inhx32.</dd>
-<dt><code>-c</code>, &#8211;object</dt>
+<dt><code>-c</code>, --object</dt>
 <dd> Output an executable object.</dd>
-<dt><code>-d</code>, &#8211;debug</dt>
+<dt><code>-d</code>, --debug</dt>
 <dd> Display debug messages.</dd>
 <dt><code>-f VALUE</code>,<code> --fill VALUE</code></dt>
 <dd> Fill unused unprotected program memory with value. The value supercedes the linker script fill value. The value must not be greater than 0xffff. The value is hex. The value may be preceeded by &quot;0x&quot;.</dd>
-<dt><code>-h</code>, &#8211;help</dt>
+<dt><code>-h</code>, --help</dt>
 <dd> Show the usage message and exit.</dd>
 <dt><code>-I DIR</code>,<code> --include DIR</code></dt>
 <dd> Specify include directory.</dd>
-<dt><code>-l</code>, &#8211;no-list</dt>
+<dt><code>-l</code>, --no-list</dt>
 <dd> Disable list file output.</dd>
-<dt><code>-m</code>, &#8211;map</dt>
+<dt><code>-m</code>, --map</dt>
 <dd> Output a map file.</dd>
 <dt><code>--mplink-compatible</code></dt>
 <dd> This option sets the MPLINK compatibility mode.</dd>
@@ -39,9 +39,9 @@ description: "gplink – GNU PIC linker"
 <dd> Alternate name of the output file.</dd>
 <dt><code>-O OPT</code>,<code> --optimize OPT</code></dt>
 <dd> Optimization level. Default value is 1.</dd>
-<dt><code>-q</code>, &#8211;quiet</dt>
+<dt><code>-q</code>, --quiet</dt>
 <dd> Suppress anything sent to standard output.</dd>
-<dt><code>-r</code>, &#8211;use-shared</dt>
+<dt><code>-r</code>, --use-shared</dt>
 <dd> Attempt to relocate unshared data sections to shared memory if relocation fails.</dd>
 <dt><code>-s FILE</code>,<code> --script FILE</code></dt>
 <dd> Linker script.</dd>
@@ -49,9 +49,9 @@ description: "gplink – GNU PIC linker"
 <dd> Create a stack section.</dd>
 <dt><code>-u</code>,<code> --macro symbol=[value]</code></dt>
 <dd> Add macro value for script.</dd>
-<dt><code>-v</code>, &#8211;version</dt>
+<dt><code>-v</code>, --version</dt>
 <dd> Show the version information and exit.</dd>
-<dt><code>-w</code>, &#8211;processor-mismatch</dt>
+<dt><code>-w</code>, --processor-mismatch</dt>
 <dd> Disable &quot;processor mismatch&quot; warning.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gputils/">gputils</a></code>(1)</p>

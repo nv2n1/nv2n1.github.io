@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongimcv_pki-self/"
 description: "pki –self – Create a self-signed certificate"
 ---
 
-<p>pki &#8211;self &#8211; Create a self-signed certificate</p>
+<p>pki --self &#8211; Create a self-signed certificate</p>
 <h2>Synopsis</h2>
 <p>[<code>--in</code> <i>file</i>|<i></i><code>--keyid</code> <i>hex</i>] [ <code>--type </code><i>t</i> ] <code>--dn~</code><i>distinguished-name</i> [ <code>--san </code><i>subjectAltName</i> ] [ <code>--lifetime </code><i>days</i> ] [ <code>--not-before </code><i>datetime</i> ] [ <code>--not-after </code><i>datetime</i> ] [ <code>--serial </code><i>hex</i> ] [ <code>--flag </code><i>flag</i> ] [ <code>--digest </code><i>digest</i> ] [ <code>--ca</code> ] [ <code>--ocsp </code><i>uri</i> ] [ <code>--pathlen </code><i>len</i> ] [ <code>--nc-permitted </code><i>name</i> ] [ <code>--nc-excluded </code><i>name</i> ] [ <code>--policy-mapping </code><i>mapping</i> ] [ <code>--policy-explicit </code><i>len</i> ] [ <code>--policy-inhibit </code><i>len</i> ] [ <code>--policy-any </code><i>len</i> ] [ <code>--cert-policy </code><i>oid&nbsp;</i>[<code>--cps-uri&nbsp;</code><i>uri</i>]&nbsp;[<code>--user-notice&nbsp;</code><i>text</i>] ] [ <code>--outform </code><i>encoding</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>
@@ -75,7 +75,7 @@ description: "pki –self – Create a self-signed certificate"
 <dd>User notice for certificatePolicy.</dd></dl>
 <h2>Examples</h2>
 <p>Generate a self-signed certificate using the given RSA key: </p>
-<p>&nbsp;&nbsp;pki &#8211;self &#8211;in key.der &#8211;dn&nbsp;&quot;C=CH, O=strongSwan, CN=moon&quot;&nbsp;\<br/>
-&#8211;san moon.strongswan.org&nbsp;&gt;&nbsp;cert.der</p>
+<p>&nbsp;&nbsp;pki --self --in key.der --dn&nbsp;&quot;C=CH, O=strongSwan, CN=moon&quot;&nbsp;\<br/>
+--san moon.strongswan.org&nbsp;&gt;&nbsp;cert.der</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-pki/">pki</a></code>(1)</p>

@@ -11,8 +11,8 @@ description: "teseq – manual page for teseq 1.0.0"
 <p> teseq &#8211; manual page for teseq 1.0.0</p>
 <h2>SYNOPSIS</h2>
 <p> <code>teseq</code> [<i>-CLDEx</i>] [<i>in</i>] [<i>out</i>]<br/>
- <code>teseq</code> <i>-h | &#8211;help</i><br/>
- <code>teseq</code> <i>-V | &#8211;version</i></p>
+ <code>teseq</code> <i>-h | --help</i><br/>
+ <code>teseq</code> <i>-V | --version</i></p>
 <h2>DESCRIPTION</h2>
 <p> Format text with terminal escapes and control sequences for human consumption.</p>
 <dl>

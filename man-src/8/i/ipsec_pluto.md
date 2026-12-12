@@ -10,35 +10,35 @@ description: "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying
 <p>ipsec_pluto, ipsec_whack, pluto &#8211; ipsec whack : IPsec IKE keying daemon and control interface</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec</code> <i>pluto</i> [&#8211;help] [&#8211;version] [&#8211;leak-detective] [&#8211;config&nbsp;<i>filename</i>] [&#8211;vendorid&nbsp;<i>VID</i>] [&#8211;nofork] [&#8211;stderrlog] [&#8212;-plutostderrlogtime] [&#8211;logfile&nbsp;<i>filename</i>] [&#8211;use-klips] [&#8211;use-mast] [&#8211;use-netkey] [&#8211;use-nostack] [&#8211;uniqueids] [&#8211;virtual-private&nbsp;<i>network_list</i>] [&#8211;keep-alive&nbsp;<i>delay_sec</i>] [&#8211;force-busy] [&#8211;nocrsend] [&#8211;strictcrlpolicy] [&#8211;crlcheckinterval] [&#8211;interface&nbsp;<i>interfacename</i>] [&#8211;listen&nbsp;<i>ipaddr</i>] [&#8211;ikeport&nbsp;<i>portnumber</i>] [&#8211;natikeport&nbsp;<i>portnumber</i>] [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;secretsfile&nbsp;<i>secrets-file</i>] [&#8211;nhelpers&nbsp;<i>number</i>] [&#8211;seedbits&nbsp;<i>numbits</i>] [&#8211;perpeerlog] [&#8211;perpeerlogbase&nbsp;<i>dirname</i>] [&#8211;ipsecdir&nbsp;<i>dirname</i>] [&#8211;nssdir&nbsp;<i>dirname</i>] [&#8211;coredir&nbsp;<i>dirname</i>] [&#8211;statsbin&nbsp;<i>filename</i>] [&#8211;secctx-attr-type&nbsp;<i>number</i>]</dt>
-<dt> <code>ipsec</code> <i>whack</i> [&#8211;help] [&#8211;version]</dt>
-<dt> <code>ipsec</code> <i>whack</i> [&#8211;debug-none] [&#8211;debug-all] [&#8211;debug-raw] [&#8211;debug-crypt] [&#8211;debug-parsing] [&#8211;debug-emitting] [&#8211;debug-control] [&#8211;debug-lifecycle] [&#8211;debug-kernel] [&#8211;debug-pfkey] [&#8211;debug-nat-t] [&#8211;debug-dpd] [&#8211;debug-dns] [&#8211;debug-oppo] [&#8211;debug-oppoinfo] [&#8211;debug-whackwatch] [&#8211;debug-private] [&#8211;debug-x509]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;name&nbsp;<i>connection-name</i> [[&#8211;ipv4] | [&#8211;ipv6]] [[&#8211;tunnelipv4] | [&#8211;tunnelipv6]]</dt>
-<dd>[&#8211;id&nbsp;<i>identity</i>] [&#8211;host&nbsp;<i>ip-address</i>] [&#8211;cert&nbsp;<i>friendly_name</i>] [&#8211;ckaid&nbsp;<i>CKAID</i>] [&#8211;ca&nbsp;<i>distinguished name</i>] [&#8211;groups&nbsp;<i>access control groups</i>] [&#8211;sendcert yes | forced | always | ifasked | no | never] [&#8211;sendca none | issuer | all] [&#8211;certtype&nbsp;<i>number</i>] [&#8211;ikeport&nbsp;<i>portnumber</i>] [&#8211;nexthop&nbsp;<i>ip-address</i>] [[&#8211;client&nbsp;<i>subnet</i>] | [&#8211;clientwithin&nbsp;<i>subnet</i>]] [&#8211;clientprotoport&nbsp;<i>protocol</i>/<i>port</i>] [&#8211;srcip&nbsp;<i>ip-address</i>] [&#8211;xauthserver] [&#8211;xauthclient] [&#8211;modecfgserver] [&#8211;modecfgclient] [&#8211;modecfgdns1&nbsp;<i>ip-address</i>] [&#8211;modecfgdns2&nbsp;<i>ip-address</i>] [&#8211;modecfgdomain&nbsp;<i>DNS-domain</i>] [&#8211;modecfgbanner&nbsp;<i>login-banner</i>] [&#8211;dnskeyondemand] [&#8211;updown&nbsp;<i>updown</i>]</dd>
-<dd>&#8211;to</dd>
-<dd>[&#8211;id&nbsp;<i>identity</i>] [&#8211;host&nbsp;<i>ip-address</i>] [&#8211;cert&nbsp;<i>friendly_name</i>] [&#8211;ckaid&nbsp;<i>CKAID</i>] [&#8211;ca&nbsp;<i>distinguished name</i>] [&#8211;groups&nbsp;<i>access control groups</i>] [&#8211;sendcert yes | always | ifasked | no | never] [&#8211;certtype&nbsp;<i>number</i>] [&#8211;ikeport&nbsp;<i>port-number</i>] [&#8211;nexthop&nbsp;<i>ip-address</i>] [&#8211;client&nbsp;<i>subnet</i>] [&#8211;clientwithin&nbsp;<i>subnet</i>] [&#8211;clientprotoport&nbsp;<i>protocol</i>/<i>port</i>] [&#8211;srcip&nbsp;<i>ip-address</i>] [&#8211;xauthserver] [&#8211;xauthclient] [&#8211;modecfgserver] [&#8211;modecfgclient] [&#8211;modecfgdns1&nbsp;<i>ip-address</i>] [&#8211;modecfgdns2&nbsp;<i>ip-address</i>] [&#8211;modecfgdomain&nbsp;<i>DNS-domain</i>] [&#8211;dnskeyondemand] [&#8211;updown&nbsp;<i>updown</i>]</dd>
-<dd>[&#8211;tunnel] [&#8211;psk] [&#8211;rsasig] [&#8211;encrypt] [&#8211;authenticate] [&#8211;compress] [&#8211;pfs] [&#8211;pfsgroup&nbsp;[modp1024]&nbsp;|&nbsp;[modp1536]&nbsp;|&nbsp;[modp2048]&nbsp;|&nbsp;[modp3072]&nbsp;|&nbsp;[modp4096]&nbsp;|&nbsp;[modp6144]&nbsp;|&nbsp;[modp8192]&nbsp;|&nbsp;[dh22]&nbsp;|&nbsp;[dh23]&nbsp;|&nbsp;[dh24]] [&#8211;disablearrivalcheck] [&#8211;ikelifetime&nbsp;<i>seconds</i>] [&#8211;ipseclifetime&nbsp;<i>seconds</i>] [&#8211;rekeymargin&nbsp;<i>seconds</i>] [&#8211;rekeyfuzz&nbsp;<i>percentage</i>] [&#8211;keyingtries&nbsp;<i>count</i>] [&#8211;esp&nbsp;<i>esp-algos</i>] [&#8211;dontrekey] [&#8211;aggrmode] [&#8211;modecfgpull] [&#8211;metric&nbsp;<i>metric</i>] [&#8211;nflog-group&nbsp;<i>nflognum</i>] [&#8211;conn-mark&nbsp;<i>mark/mask</i>] [[&#8211;dpddelay&nbsp;<i>seconds</i>] | [&#8211;dpdtimeout&nbsp;<i>seconds</i>]] [&#8211;dpdaction&nbsp;[clear]&nbsp;|&nbsp;[hold]&nbsp;|&nbsp;[restart]] [&#8211;forceencaps] [&#8211;no-keep-alive] [[&#8211;initiateontraffic]&nbsp;|&nbsp;[&#8211;pass]&nbsp;|&nbsp;[&#8211;drop]&nbsp;|&nbsp;[&#8211;reject]] [[&#8211;failnone]&nbsp;|&nbsp;[&#8211;failpass]&nbsp;|&nbsp;[&#8211;faildrop]&nbsp;|&nbsp;[&#8211;failreject]] [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;label&nbsp;<i>string</i>]</dd>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;keyid&nbsp;<i>id</i> [&#8211;addkey] [&#8211;pubkeyrsa&nbsp;<i>key</i>] [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;label&nbsp;<i>string</i>]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;myid&nbsp;<i>id</i></dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;listen | &#8211;unlisten [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;label&nbsp;<i>string</i>]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;busy | &#8211;relax [&#8211;ctlbase&nbsp;<i>path</i>]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;route | &#8211;unroute &#8211;name&nbsp;<i>connection-name</i> [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;label&nbsp;<i>string</i>]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;initiate | [&#8211;remote-host&nbsp;<i>ip-address</i>] | &#8211;terminate &#8211;name&nbsp;<i>connection-name</i> [&#8211;xauthuser&nbsp;<i>user</i>] [&#8211;xauthpass&nbsp;<i>pass</i>] [&#8211;asynchronous] [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;label&nbsp;<i>string</i>]</dt>
-<dt> <code>ipsec</code> <i>whack</i> [[&#8211;tunnelipv4] | [&#8211;tunnelipv6]] &#8211;oppohere&nbsp;<i>ip-address</i> &#8211;oppothere&nbsp;<i>ip-address</i></dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;crash [ipaddress]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;whackrecord [filename]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;whackstoprecord</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;name&nbsp;<i>connection-name</i> &#8211;delete [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;label&nbsp;<i>string</i>]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;deletestate&nbsp;<i>state-number</i> [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;label&nbsp;<i>string</i>]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;deleteuser &#8211;name&nbsp;<i>username</i> [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;label&nbsp;<i>string</i>]</dt>
-<dt> <code>ipsec</code> <i>whack</i> [&#8211;name&nbsp;<i>connection-name</i>] [&#8211;debug-none] [&#8211;debug-all] [&#8211;debug-raw] [&#8211;debug-crypt] [&#8211;debug-parsing] [&#8211;debug-emitting] [&#8211;debug-control] [&#8211;debug-controlmore] [&#8211;debug-lifecycle] [&#8211;debug-klips] [&#8211;debug-pfkey] [&#8211;debug-dns] [&#8211;debug-dpd] [&#8211;debug-natt] [&#8211;debug-oppo] [&#8211;debug-oppoinfo] [&#8211;debug-whackwatch] [&#8211;debug-private] [&#8211;impair-bust-mi2] [&#8211;impair-bust-mr2] [&#8211;impair-sa-fail] [&#8211;impair-die-oninfo] [&#8211;impair-jacob-two-two] [&#8211;impair-major-version-bump] [&#8211;impair-minor-version-bump] [&#8211;impair-retransmits] [&#8211;impair-send-bogus-isakmp-flag] [&#8211;impair-send-ikev2-ke] [&#8211;impair-send-key-size-check] [&#8211;impair-send-no-delete]</dt>
-<dt> <code>ipsec</code> <i>whack</i> [&#8211;utc] [&#8211;listall] [&#8211;listpubkeys] [&#8211;listcerts] [&#8211;listcacerts] [&#8211;listcrls]</dt>
-<dt> <code>ipsec</code> <i>whack</i> [&#8211;utc] [&#8211;rereadsecrets] [&#8211;fetchcrls] [&#8211;rereadall]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;listevents</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;purgeocsp</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;status [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;label&nbsp;<i>string</i>]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;trafficstatus &#8211;shuntstatus [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;label&nbsp;<i>string</i>]</dt>
-<dt> <code>ipsec</code> <i>whack</i> &#8211;shutdown [&#8211;ctlbase&nbsp;<i>path</i>] [&#8211;label&nbsp;<i>string</i>]</dt></dl>
+<dt> <code>ipsec</code> <i>pluto</i> [--help] [--version] [--leak-detective] [--config&nbsp;<i>filename</i>] [--vendorid&nbsp;<i>VID</i>] [--nofork] [--stderrlog] [&#8212;-plutostderrlogtime] [--logfile&nbsp;<i>filename</i>] [--use-klips] [--use-mast] [--use-netkey] [--use-nostack] [--uniqueids] [--virtual-private&nbsp;<i>network_list</i>] [--keep-alive&nbsp;<i>delay_sec</i>] [--force-busy] [--nocrsend] [--strictcrlpolicy] [--crlcheckinterval] [--interface&nbsp;<i>interfacename</i>] [--listen&nbsp;<i>ipaddr</i>] [--ikeport&nbsp;<i>portnumber</i>] [--natikeport&nbsp;<i>portnumber</i>] [--ctlbase&nbsp;<i>path</i>] [--secretsfile&nbsp;<i>secrets-file</i>] [--nhelpers&nbsp;<i>number</i>] [--seedbits&nbsp;<i>numbits</i>] [--perpeerlog] [--perpeerlogbase&nbsp;<i>dirname</i>] [--ipsecdir&nbsp;<i>dirname</i>] [--nssdir&nbsp;<i>dirname</i>] [--coredir&nbsp;<i>dirname</i>] [--statsbin&nbsp;<i>filename</i>] [--secctx-attr-type&nbsp;<i>number</i>]</dt>
+<dt> <code>ipsec</code> <i>whack</i> [--help] [--version]</dt>
+<dt> <code>ipsec</code> <i>whack</i> [--debug-none] [--debug-all] [--debug-raw] [--debug-crypt] [--debug-parsing] [--debug-emitting] [--debug-control] [--debug-lifecycle] [--debug-kernel] [--debug-pfkey] [--debug-nat-t] [--debug-dpd] [--debug-dns] [--debug-oppo] [--debug-oppoinfo] [--debug-whackwatch] [--debug-private] [--debug-x509]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --name&nbsp;<i>connection-name</i> [[--ipv4] | [--ipv6]] [[--tunnelipv4] | [--tunnelipv6]]</dt>
+<dd>[--id&nbsp;<i>identity</i>] [--host&nbsp;<i>ip-address</i>] [--cert&nbsp;<i>friendly_name</i>] [--ckaid&nbsp;<i>CKAID</i>] [--ca&nbsp;<i>distinguished name</i>] [--groups&nbsp;<i>access control groups</i>] [--sendcert yes | forced | always | ifasked | no | never] [--sendca none | issuer | all] [--certtype&nbsp;<i>number</i>] [--ikeport&nbsp;<i>portnumber</i>] [--nexthop&nbsp;<i>ip-address</i>] [[--client&nbsp;<i>subnet</i>] | [--clientwithin&nbsp;<i>subnet</i>]] [--clientprotoport&nbsp;<i>protocol</i>/<i>port</i>] [--srcip&nbsp;<i>ip-address</i>] [--xauthserver] [--xauthclient] [--modecfgserver] [--modecfgclient] [--modecfgdns1&nbsp;<i>ip-address</i>] [--modecfgdns2&nbsp;<i>ip-address</i>] [--modecfgdomain&nbsp;<i>DNS-domain</i>] [--modecfgbanner&nbsp;<i>login-banner</i>] [--dnskeyondemand] [--updown&nbsp;<i>updown</i>]</dd>
+<dd>--to</dd>
+<dd>[--id&nbsp;<i>identity</i>] [--host&nbsp;<i>ip-address</i>] [--cert&nbsp;<i>friendly_name</i>] [--ckaid&nbsp;<i>CKAID</i>] [--ca&nbsp;<i>distinguished name</i>] [--groups&nbsp;<i>access control groups</i>] [--sendcert yes | always | ifasked | no | never] [--certtype&nbsp;<i>number</i>] [--ikeport&nbsp;<i>port-number</i>] [--nexthop&nbsp;<i>ip-address</i>] [--client&nbsp;<i>subnet</i>] [--clientwithin&nbsp;<i>subnet</i>] [--clientprotoport&nbsp;<i>protocol</i>/<i>port</i>] [--srcip&nbsp;<i>ip-address</i>] [--xauthserver] [--xauthclient] [--modecfgserver] [--modecfgclient] [--modecfgdns1&nbsp;<i>ip-address</i>] [--modecfgdns2&nbsp;<i>ip-address</i>] [--modecfgdomain&nbsp;<i>DNS-domain</i>] [--dnskeyondemand] [--updown&nbsp;<i>updown</i>]</dd>
+<dd>[--tunnel] [--psk] [--rsasig] [--encrypt] [--authenticate] [--compress] [--pfs] [--pfsgroup&nbsp;[modp1024]&nbsp;|&nbsp;[modp1536]&nbsp;|&nbsp;[modp2048]&nbsp;|&nbsp;[modp3072]&nbsp;|&nbsp;[modp4096]&nbsp;|&nbsp;[modp6144]&nbsp;|&nbsp;[modp8192]&nbsp;|&nbsp;[dh22]&nbsp;|&nbsp;[dh23]&nbsp;|&nbsp;[dh24]] [--disablearrivalcheck] [--ikelifetime&nbsp;<i>seconds</i>] [--ipseclifetime&nbsp;<i>seconds</i>] [--rekeymargin&nbsp;<i>seconds</i>] [--rekeyfuzz&nbsp;<i>percentage</i>] [--keyingtries&nbsp;<i>count</i>] [--esp&nbsp;<i>esp-algos</i>] [--dontrekey] [--aggrmode] [--modecfgpull] [--metric&nbsp;<i>metric</i>] [--nflog-group&nbsp;<i>nflognum</i>] [--conn-mark&nbsp;<i>mark/mask</i>] [[--dpddelay&nbsp;<i>seconds</i>] | [--dpdtimeout&nbsp;<i>seconds</i>]] [--dpdaction&nbsp;[clear]&nbsp;|&nbsp;[hold]&nbsp;|&nbsp;[restart]] [--forceencaps] [--no-keep-alive] [[--initiateontraffic]&nbsp;|&nbsp;[--pass]&nbsp;|&nbsp;[--drop]&nbsp;|&nbsp;[--reject]] [[--failnone]&nbsp;|&nbsp;[--failpass]&nbsp;|&nbsp;[--faildrop]&nbsp;|&nbsp;[--failreject]] [--ctlbase&nbsp;<i>path</i>] [--label&nbsp;<i>string</i>]</dd>
+<dt> <code>ipsec</code> <i>whack</i> --keyid&nbsp;<i>id</i> [--addkey] [--pubkeyrsa&nbsp;<i>key</i>] [--ctlbase&nbsp;<i>path</i>] [--label&nbsp;<i>string</i>]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --myid&nbsp;<i>id</i></dt>
+<dt> <code>ipsec</code> <i>whack</i> --listen | --unlisten [--ctlbase&nbsp;<i>path</i>] [--label&nbsp;<i>string</i>]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --busy | --relax [--ctlbase&nbsp;<i>path</i>]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --route | --unroute --name&nbsp;<i>connection-name</i> [--ctlbase&nbsp;<i>path</i>] [--label&nbsp;<i>string</i>]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --initiate | [--remote-host&nbsp;<i>ip-address</i>] | --terminate --name&nbsp;<i>connection-name</i> [--xauthuser&nbsp;<i>user</i>] [--xauthpass&nbsp;<i>pass</i>] [--asynchronous] [--ctlbase&nbsp;<i>path</i>] [--label&nbsp;<i>string</i>]</dt>
+<dt> <code>ipsec</code> <i>whack</i> [[--tunnelipv4] | [--tunnelipv6]] --oppohere&nbsp;<i>ip-address</i> --oppothere&nbsp;<i>ip-address</i></dt>
+<dt> <code>ipsec</code> <i>whack</i> --crash [ipaddress]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --whackrecord [filename]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --whackstoprecord</dt>
+<dt> <code>ipsec</code> <i>whack</i> --name&nbsp;<i>connection-name</i> --delete [--ctlbase&nbsp;<i>path</i>] [--label&nbsp;<i>string</i>]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --deletestate&nbsp;<i>state-number</i> [--ctlbase&nbsp;<i>path</i>] [--label&nbsp;<i>string</i>]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --deleteuser --name&nbsp;<i>username</i> [--ctlbase&nbsp;<i>path</i>] [--label&nbsp;<i>string</i>]</dt>
+<dt> <code>ipsec</code> <i>whack</i> [--name&nbsp;<i>connection-name</i>] [--debug-none] [--debug-all] [--debug-raw] [--debug-crypt] [--debug-parsing] [--debug-emitting] [--debug-control] [--debug-controlmore] [--debug-lifecycle] [--debug-klips] [--debug-pfkey] [--debug-dns] [--debug-dpd] [--debug-natt] [--debug-oppo] [--debug-oppoinfo] [--debug-whackwatch] [--debug-private] [--impair-bust-mi2] [--impair-bust-mr2] [--impair-sa-fail] [--impair-die-oninfo] [--impair-jacob-two-two] [--impair-major-version-bump] [--impair-minor-version-bump] [--impair-retransmits] [--impair-send-bogus-isakmp-flag] [--impair-send-ikev2-ke] [--impair-send-key-size-check] [--impair-send-no-delete]</dt>
+<dt> <code>ipsec</code> <i>whack</i> [--utc] [--listall] [--listpubkeys] [--listcerts] [--listcacerts] [--listcrls]</dt>
+<dt> <code>ipsec</code> <i>whack</i> [--utc] [--rereadsecrets] [--fetchcrls] [--rereadall]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --listevents</dt>
+<dt> <code>ipsec</code> <i>whack</i> --purgeocsp</dt>
+<dt> <code>ipsec</code> <i>whack</i> --status [--ctlbase&nbsp;<i>path</i>] [--label&nbsp;<i>string</i>]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --trafficstatus --shuntstatus [--ctlbase&nbsp;<i>path</i>] [--label&nbsp;<i>string</i>]</dt>
+<dt> <code>ipsec</code> <i>whack</i> --shutdown [--ctlbase&nbsp;<i>path</i>] [--label&nbsp;<i>string</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>pluto</code></p>
 <dd>is an IKE (&quot;IPsec Key Exchange&quot;) daemon. <code>whack</code> is an auxiliary program to allow requests to be made to a running <code>pluto</code>. </dd>
@@ -65,14 +65,14 @@ description: "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying
 <h3>Before Running Pluto</h3>
 <p><code>pluto</code> runs as a daemon with userid root. Before running it, a few things must be set up. </p>
 <p> <code>pluto</code> requires a working IPsec stack. </p>
-<p> <code>pluto</code> supports multiple public networks (that is, networks that are considered insecure and thus need to have their traffic encrypted or authenticated). It discovers the public interfaces to use by looking at all interfaces that are configured (the <code>--interface</code> option can be used to limit the interfaces considered). It does this only when <code>whack</code> tells it to &#8211;listen, so the interfaces must be configured by then. Each interface with a name of the form <code>ipsec</code>[0-9] is taken as a <code>KLIPS</code> virtual public interface. Another network interface with the same IP address (the first one found will be used) is taken as the corresponding real public interface. The <code>--listen</code> can be used to limit listening on only 1 IP address of a certain interface. <code><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></code>(8) or <code><a href="/docs/linux/man/8-ip/">ip</a></code>(8) with the <code>-a</code> flag will show the name and status of each network interface. </p>
+<p> <code>pluto</code> supports multiple public networks (that is, networks that are considered insecure and thus need to have their traffic encrypted or authenticated). It discovers the public interfaces to use by looking at all interfaces that are configured (the <code>--interface</code> option can be used to limit the interfaces considered). It does this only when <code>whack</code> tells it to --listen, so the interfaces must be configured by then. Each interface with a name of the form <code>ipsec</code>[0-9] is taken as a <code>KLIPS</code> virtual public interface. Another network interface with the same IP address (the first one found will be used) is taken as the corresponding real public interface. The <code>--listen</code> can be used to limit listening on only 1 IP address of a certain interface. <code><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></code>(8) or <code><a href="/docs/linux/man/8-ip/">ip</a></code>(8) with the <code>-a</code> flag will show the name and status of each network interface. </p>
 <p> <code>pluto</code> requires a database of preshared secrets and RSA private keys. This is described in the <code><a href="/docs/linux/man/5-ipsec-secrets/">ipsec.secrets</a></code>(5). <code>pluto</code> is told of RSA public keys via <code>whack</code> commands. If the connection is Opportunistic, and no RSA public key is known, <code>pluto</code> will attempt to fetch RSA keys using the Domain Name System.</p>
 <h3>Setting up KLIPS for pluto</h3>
 <p>The most basic network topology that <code>pluto</code> supports has two security gateways negotiating on behalf of client subnets. The diagram of RGB&#8217;s testbed is a good example (see <i>klips/doc/rgb_setup.txt</i>). </p>
 <p> The file INSTALL in the base directory of this distribution explains how to start setting up the whole system, including <code>KLIPS</code>. </p>
 <p> Make sure that the security gateways have routes to each other. This is usually covered by the default route, but may require issuing <code><a href="/docs/linux/man/8-route/">route</a></code>(8) commands. The route must go through a particular IP interface (we will assume it is <i>eth0</i>, but it need not be). The interface that connects the security gateway to its client must be a different one. </p>
 <p> It is necessary to issue a <code><a href="/docs/linux/man/8-ipsec_tncfg/">ipsec_tncfg</a></code>(8) command on each gateway. The required command is: </p>
-<p> &nbsp;&nbsp;&nbsp;ipsec tncfg &#8211;attach &#8211;virtual ipsec0 &#8211;physical eth0 </p>
+<p> &nbsp;&nbsp;&nbsp;ipsec tncfg --attach --virtual ipsec0 --physical eth0 </p>
 <p> A command to set up the ipsec0 virtual interface will also need to be run. It will have the same parameters as the command used to set up the physical interface to which it has just been connected using <code><a href="/docs/linux/man/8-ipsec_tncfg/">ipsec_tncfg</a></code>(8).</p>
 <h3>Setting up NETKEY for pluto</h3>
 <p>No special requirements are necessary to use NETKEY &#8211; it ships with all modern versions of Linux 2.4 and 2.6. however, note that certain vendors or older distributions use old versions or backports of NETKEY which are broken. If possible use a NETKEY version that is at least based on, or backported from Linux 2.6.11 or newer.</p>
@@ -97,8 +97,8 @@ description: "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying
 <p>To understand how to use <code>pluto</code>, it is helpful to understand a little about its internal state. Furthermore, the terminology is needed to decipher some of the diagnostic messages. </p>
 <p> Pluto supports <code>food groups</code> for Opportunistic IPsec. The policies for these are located in /etc/ipsec.d/policies, or another directory as specified by <code>--ipsecdir</code>. </p>
 <p> Pluto supports X.509 Certificates. All certificate handling is done using the NSS library and all certificate material is stored in an NSS database in /etc/ipsec.d or another directory as specified by <code>--ipsecdir</code>. </p>
-<p> Pluto may core dump. It will normally do so into the current working directory. You can specify the &#8211;coredir option for pluto, or specify the dumpdir= option in ipsec.conf. </p>
-<p> If you are investigating a potential memory leak in pluto, start pluto with the &#8211;leak-detective option. Before the leak causes the system or pluto to die, shut down pluto in the regular way. pluto will display a list of leaks it has detected. </p>
+<p> Pluto may core dump. It will normally do so into the current working directory. You can specify the --coredir option for pluto, or specify the dumpdir= option in ipsec.conf. </p>
+<p> If you are investigating a potential memory leak in pluto, start pluto with the --leak-detective option. Before the leak causes the system or pluto to die, shut down pluto in the regular way. pluto will display a list of leaks it has detected. </p>
 <p> The <i>(potential) connection</i> database describes attributes of a connection. These include the IP addresses of the hosts and client subnets and the security characteristics desired. <code>pluto</code> requires this information (simply called a connection) before it can respond to a request to build an SA. Each connection is given a name when it is created, and all references are made using this name. </p>
 <p> During the IKE exchange to build an SA, the information about the negotiation is represented in a <i>state object</i>. Each state object reflects how far the negotiation has reached. Once the negotiation is complete and the SA established, the state object remains to represent the SA. When the SA is terminated, the state object is discarded. Each State object is given a serial number and this is used to refer to the state objects in logged messages. </p>
 <p> Each state object corresponds to a connection and can be thought of as an instantiation of that connection. At any particular time, there may be any number of state objects corresponding to a particular connection. Often there is one representing an ISAKMP SA and another representing an IPsec SA. </p>
@@ -189,10 +189,10 @@ description: "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying
 <dd>this end is an xauthclient. To bring this connection up with the <code>--initiate</code> also requires the client to specify <code>--xauthuser username</code> and <code>--xauthpass password </code></dd></dl>
 <p> <code>--xauthuser</code></p>
 <dl>
-<dd>The username for the xauth authentication.This option is normally passed along by <code><a href="/docs/linux/man/8-ipsec_auto/">ipsec_auto</a></code>(8) when an xauth connection is started using <i>ipsec auto &#8211;up conn</i></dd></dl>
+<dd>The username for the xauth authentication.This option is normally passed along by <code><a href="/docs/linux/man/8-ipsec_auto/">ipsec_auto</a></code>(8) when an xauth connection is started using <i>ipsec auto --up conn</i></dd></dl>
 <p> <code>--xauthpass</code></p>
 <dl>
-<dd>The password for the xauth authentication. This option is normally passed along by <code><a href="/docs/linux/man/8-ipsec_auto/">ipsec_auto</a></code>(8) when an xauth connection is started using <i>ipsec auto &#8211;up conn</i></dd></dl>
+<dd>The password for the xauth authentication. This option is normally passed along by <code><a href="/docs/linux/man/8-ipsec_auto/">ipsec_auto</a></code>(8) when an xauth connection is started using <i>ipsec auto --up conn</i></dd></dl>
 <p> <code>--modecfgserver</code></p>
 <dl>
 <dd>this end is an Mode Config server</dd></dl>
@@ -362,7 +362,7 @@ description: "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying
 <p> The initiate form tells <code>pluto</code> to initiate a negotiation with another <code>pluto</code> (or other IKE daemon) according to the named connection. Initiation requires a route that <code>--route</code> would provide; if none is in place at the time an IPsec SA is being installed, <code>pluto</code> attempts to set one up. </p>
 <p> <code>--initiate</code>, <code>--name</code>&nbsp;<i>connection-name</i>, <code>--asynchronous</code></p>
 <dl>
-<dd>The initiate form of the <code>whack</code> command will relay back from <code>pluto</code> status information via the UNIX domain socket (unless &#8211;asynchronous is specified). The status information is meant to look a bit like that from <code>FTP</code>. Currently <code>whack</code> simply copies this to stderr. When the request is finished (eg. the SAs are established or <code>pluto</code> gives up), <code>pluto</code> closes the channel, causing <code>whack</code> to terminate.</dd></dl>
+<dd>The initiate form of the <code>whack</code> command will relay back from <code>pluto</code> status information via the UNIX domain socket (unless --asynchronous is specified). The status information is meant to look a bit like that from <code>FTP</code>. Currently <code>whack</code> simply copies this to stderr. When the request is finished (eg. the SAs are established or <code>pluto</code> gives up), <code>pluto</code> closes the channel, causing <code>whack</code> to terminate.</dd></dl>
 <p> The opportunistic initiate form is mainly used for debugging. </p>
 <p> <code>--tunnelipv4</code>, <code>--tunnelipv6</code>, <code>--oppohere</code>&nbsp;<i>ip-address</i>, <code>--oppothere</code>&nbsp;<i>ip-address</i></p>
 <dl>
@@ -422,19 +422,19 @@ description: "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying
 <p> &nbsp;&nbsp;&nbsp;ipsec pluto </p>
 <p> The command will immediately return, but a <code>pluto</code> process will be left running, waiting for requests from <code>whack</code> or a peer. </p>
 <p> Using <code>whack</code>, several potential connections would be described: </p>
-<p> &nbsp;&nbsp;&nbsp;ipsec whack &#8211;name silly &#8211;host 127.0.0.1 &#8211;to &#8211;host 127.0.0.2 &#8211;ikelifetime 900 &#8211;ipseclifetime 800 &#8211;keyingtries 3 </p>
+<p> &nbsp;&nbsp;&nbsp;ipsec whack --name silly --host 127.0.0.1 --to --host 127.0.0.2 --ikelifetime 900 --ipseclifetime 800 --keyingtries 3 </p>
 <p> Since this silly connection description specifies neither encryption, authentication, nor tunneling, it could only be used to establish an ISAKMP SA. </p>
-<p> &nbsp;&nbsp;&nbsp;ipsec whack &#8211;name conn_name &#8211;host 10.0.0.1 &#8211;client 10.0.1.0/24 &#8211;to &#8211;host 10.0.0.2 &#8211;client 10.0.2.0/24 &#8211;encrypt </p>
+<p> &nbsp;&nbsp;&nbsp;ipsec whack --name conn_name --host 10.0.0.1 --client 10.0.1.0/24 --to --host 10.0.0.2 --client 10.0.2.0/24 --encrypt </p>
 <p> This is something that must be done on both sides. If the other side is <code>pluto</code>, the same <code>whack</code> command could be used on it (the command syntax is designed to not distinguish which end is ours). </p>
 <p> Now that the connections are specified, <code>pluto</code> is ready to handle requests and replies via the public interfaces. We must tell it to discover those interfaces and start accepting messages from peers: </p>
-<p> &nbsp;&nbsp;&nbsp;ipsec whack &#8211;listen </p>
+<p> &nbsp;&nbsp;&nbsp;ipsec whack --listen </p>
 <p> If we don&#8217;t immediately wish to bring up a secure connection between the two clients, we might wish to prevent insecure traffic. The routing form asks <code>pluto</code> to cause the packets sent from our client to the peer&#8217;s client to be routed through the ipsec0 device; if there is no SA, they will be discarded: </p>
-<p> &nbsp;&nbsp;&nbsp;ipsec whack &#8211;route conn_name </p>
+<p> &nbsp;&nbsp;&nbsp;ipsec whack --route conn_name </p>
 <p> Finally, we are ready to get <code>pluto</code> to initiate negotiation for an IPsec SA (and implicitly, an ISAKMP SA): </p>
-<p> &nbsp;&nbsp;&nbsp;ipsec whack &#8211;initiate &#8211;name conn_name </p>
+<p> &nbsp;&nbsp;&nbsp;ipsec whack --initiate --name conn_name </p>
 <p> A small log of interesting events will appear on standard output (other logging is sent to syslog). </p>
 <p> <code>whack</code> can also be used to terminate <code>pluto</code> cleanly, tearing down all SAs that it has negotiated. </p>
-<p> &nbsp;&nbsp;&nbsp;ipsec whack &#8211;shutdown </p>
+<p> &nbsp;&nbsp;&nbsp;ipsec whack --shutdown </p>
 <p> Notification of any IPSEC SA deletion, but not ISAKMP SA deletion is sent to the peer. Unfortunately, such Notification is not reliable. Furthermore, <code>pluto</code> itself ignores Notifications.</p>
 <h3>Xauth</h3>
 <p>If <code>pluto</code> needs additional authentication, such as defined by the XAUTH specifications, then it may ask <code>whack</code> to prompt the operator for username or passwords. Typically, these will be entered interactively. A GUI that wraps around <code>whack</code> may look for the 041 (username) or 040 (password) prompts, and display them to the user. </p>
@@ -569,7 +569,7 @@ description: "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying
 <dl>
 <dd>log goes to standard out {default is to use <code>syslogd</code>(8))</dd></dl>
 <p> For example </p>
-<p> pluto &#8211;secretsfile ipsec.secrets &#8211;ctlbase pluto.base &#8211;ikeport 8500 &#8211;nofork &#8211;use-nostack &#8211;stderrlog</p>
+<p> pluto --secretsfile ipsec.secrets --ctlbase pluto.base --ikeport 8500 --nofork --use-nostack --stderrlog</p>
 <dl>
 </dl>
 <p> lets one test <code>pluto</code> without using the superuser account. </p>
@@ -625,15 +625,15 @@ description: "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying
 <dd>log when connections are initiated due to acquires from the kernel. This is often useful to know, but can be extremely chatty on a busy system.</dd></dl>
 <p> <code>--debug-whackwatch</code></p>
 <dl>
-<dd>if set, causes pluto not to release the whack &#8211;initiate channel until the SA is completely up. This will cause the requestor to possibly wait forever while pluto unsuccessfully negotiates. Used often in test cases.</dd></dl>
+<dd>if set, causes pluto not to release the whack --initiate channel until the SA is completely up. This will cause the requestor to possibly wait forever while pluto unsuccessfully negotiates. Used often in test cases.</dd></dl>
 <p> <code>--debug-private</code></p>
 <dl>
 <dd>allow debugging output with private keys.</dd></dl>
 <p> The debug form of the <code>whack</code> command will change the selection in a running <code>pluto</code>. If a connection name is specified, the flags are added whenever <code>pluto</code> has identified that it is dealing with that connection. Unfortunately, this is often part way into the operation being observed. </p>
 <p> For example, to start a <code>pluto</code> with a display of the structure of input and output: </p>
-<p> pluto &#8211;debug-emitting &#8211;debug-parsing </p>
+<p> pluto --debug-emitting --debug-parsing </p>
 <p> To later change this <code>pluto</code> to only display raw bytes: </p>
-<p> whack &#8211;debug-raw </p>
+<p> whack --debug-raw </p>
 <p> Hint: ISAKMP SAs are often kept alive by IKEs even after the IPsec SA is established. This allows future IPsec SA&#8217;s to be negotiated directly. If one of the IKEs is restarted, the other may try to use the ISAKMP SA but the new IKE won&#8217;t know about it. This can lead to much confusion. <code>pluto</code> is not yet smart enough to get out of such a mess.</p>
 <h3>Pluto&#8217;s Behaviour When Things Go Wrong</h3>
 <p>When <code>pluto</code> doesn&#8217;t understand or accept a message, it just ignores the message. It is not yet capable of communicating the problem to the other IKE daemon (in the future it might use Notifications to accomplish this in many cases). It does log a diagnostic. </p>
@@ -662,24 +662,24 @@ description: "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying
 <dd>MD5 and SHA1 hashing are supported for packet authentication in both kinds of SAs.</dd></dl>
 <p> &bull;</p>
 <dl>
-<dd>The ESP, AH, or AH plus ESP are supported. If, and only if, AH and ESP are combined, the ESP need not have its own authentication component. The selection is controlled by the &#8211;encrypt and &#8211;authenticate flags.</dd></dl>
+<dd>The ESP, AH, or AH plus ESP are supported. If, and only if, AH and ESP are combined, the ESP need not have its own authentication component. The selection is controlled by the --encrypt and --authenticate flags.</dd></dl>
 <p> &bull;</p>
 <dl>
 <dd>Each of these may be combined with IPCOMP Deflate compression, but only if the potential connection specifies compression and only if KLIPS is configured with IPCOMP support.</dd></dl>
 <p> &bull;</p>
 <dl>
-<dd>The IPSEC SAs may be tunnel or transport mode, where appropriate. The &#8211;tunnel flag controls this when <code>pluto</code> is initiating.</dd></dl>
+<dd>The IPSEC SAs may be tunnel or transport mode, where appropriate. The --tunnel flag controls this when <code>pluto</code> is initiating.</dd></dl>
 <p> &bull;</p>
 <dl>
-<dd>When responding to an ISAKMP SA proposal, the maximum acceptable lifetime is eight hours. The default is one hour. There is no minimum. The &#8211;ikelifetime flag controls this when <code>pluto</code> is initiating.</dd></dl>
+<dd>When responding to an ISAKMP SA proposal, the maximum acceptable lifetime is eight hours. The default is one hour. There is no minimum. The --ikelifetime flag controls this when <code>pluto</code> is initiating.</dd></dl>
 <p> &bull;</p>
 <dl>
-<dd>When responding to an IPSEC SA proposal, the maximum acceptable lifetime is one day. The default is eight hours. There is no minimum. The &#8211;ipseclifetime flag controls this when <code>pluto</code> is initiating.</dd></dl>
+<dd>When responding to an IPSEC SA proposal, the maximum acceptable lifetime is one day. The default is eight hours. There is no minimum. The --ipseclifetime flag controls this when <code>pluto</code> is initiating.</dd></dl>
 <p> &bull;</p>
 <dl>
-<dd>PFS is acceptable, and will be proposed if the &#8211;pfs flag was specified. The DH group proposed will be the same as negotiated for Phase 1.</dd></dl>
+<dd>PFS is acceptable, and will be proposed if the --pfs flag was specified. The DH group proposed will be the same as negotiated for Phase 1.</dd></dl>
 <h2>Signals</h2>
-<p><code>Pluto</code> responds to <code>SIGHUP</code> by issuing a suggestion that &#8220;<code>whack</code> &#8211;listen&#8221; might have been intended. </p>
+<p><code>Pluto</code> responds to <code>SIGHUP</code> by issuing a suggestion that &#8220;<code>whack</code> --listen&#8221; might have been intended. </p>
 <p> <code>Pluto</code> exits when it receives <code>SIGTERM</code>.</p>
 <h2>Exit Status</h2>
 <p><code>pluto</code> normally forks a daemon process, so the exit status is normally a very preliminary result. </p>

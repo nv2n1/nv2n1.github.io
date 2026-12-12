@@ -25,13 +25,13 @@ description: "cloud-publish-image – publish a cloud image"
 <dd> publish to bucket/&lt;publish_path&gt;, default: bucket/&lt;basename(image)&gt;</dd>
 <dt><code>-t|--type &lt;type&gt;</code></dt>
 <dd> type is one of kernel/ramdisk/image/auto. if type is &#8216;image&#8217;, then:<br/>
-&nbsp;&nbsp;-k | &#8211;kernel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;k : use previously registered kernel with id&nbsp;&#8216;k&#8217;<br/>
+&nbsp;&nbsp;-k | --kernel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;k : use previously registered kernel with id&nbsp;&#8216;k&#8217;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify&nbsp;&#8216;none&#8217;&nbsp;for no kernel<br/>
-&nbsp;&nbsp;-K | &#8211;kernel-file&nbsp;&nbsp;f : bundle, upload, use file&nbsp;&#8216;f&#8217;&nbsp;as kernel<br/>
-&nbsp;&nbsp;-r | &#8211;ramdisk&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r : use previously registered ramdisk with id&nbsp;&#8216;r&#8217;<br/>
+&nbsp;&nbsp;-K | --kernel-file&nbsp;&nbsp;f : bundle, upload, use file&nbsp;&#8216;f&#8217;&nbsp;as kernel<br/>
+&nbsp;&nbsp;-r | --ramdisk&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r : use previously registered ramdisk with id&nbsp;&#8216;r&#8217;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify&nbsp;&#8216;none&#8217;&nbsp;for no ramdisk<br/>
-&nbsp;&nbsp;-R | &#8211;ramdisk-file f : bundle, upload, use file&nbsp;&#8216;f&#8217;&nbsp;as ramdisk<br/>
-&nbsp;&nbsp;-B | &#8211;block-device-mapping m : specify block device mapping in bundle </dd>
+&nbsp;&nbsp;-R | --ramdisk-file f : bundle, upload, use file&nbsp;&#8216;f&#8217;&nbsp;as ramdisk<br/>
+&nbsp;&nbsp;-B | --block-device-mapping m : specify block device mapping in bundle </dd>
 <dt><code>--save-downloaded d</code></dt>
 <dd> save the download image to directory &#8216;d&#8217; (applicable only if TARBALL is an URL)</dd>
 <dt><code>-v|--verbose</code></dt>

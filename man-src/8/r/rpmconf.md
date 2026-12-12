@@ -7,7 +7,7 @@ url: "/docs/linux/man/8-rpmconf/"
 description: "rpmconf – This tool search for .rpmnew, .rpmsave and .rpmorigfiles and ask you what to do with them: Keep current version, place back old version or watch the diff. -a, –all check configuration fil..."
 ---
 
-<p>rpmconf &#8211; This tool search for .rpmnew, .rpmsave and .rpmorigfiles and ask you what to do with them: Keep current version, place back old version or watch the diff. -a, &#8211;all check configuration files of all packages -opackage, &#8211;owner=package check only configuration files of given package -ftype, &#8211;frontend=type define which frontend should be used for merging -c, &#8211;clean Find and delete orphaned .rpmnew and .rpmsave files. -d, &#8211;debug Dry run. Just show which file will be deleted. -V, &#8211;version Display rpmconf version. -Z Display SELinux context of old and new file.</p>
+<p>rpmconf &#8211; This tool search for .rpmnew, .rpmsave and .rpmorigfiles and ask you what to do with them: Keep current version, place back old version or watch the diff. -a, --all check configuration files of all packages -opackage, --owner=package check only configuration files of given package -ftype, --frontend=type define which frontend should be used for merging -c, --clean Find and delete orphaned .rpmnew and .rpmsave files. -d, --debug Dry run. Just show which file will be deleted. -V, --version Display rpmconf version. -Z Display SELinux context of old and new file.</p>
 <h2>Synopsis</h2>
 <pre><code>rpmconf</code> [ <code>options </code><i>...</i> ] 
  [ <code>-a, --all</code> ] 
@@ -28,7 +28,7 @@ description: "rpmconf – This tool search for .rpmnew, .rpmsave and .rpmorigfil
 <dt><code>-c, --clean</code></dt>
 <dd>Find all .rpmnew and .rpmsave files in /etc and /var directories. List all files, which belongs to installed packages. Then it write all files which are orphaned and ask you if it is safe to delete them.</dd>
 <dt><code>-d, --debug</code></dt>
-<dd>Dry run. Instead of executing an action (move/remove of file) it will be echoed to standard output. However executable for merging of configuration files is executed. Beware that this option is position sensitive. And only action specified after &#8211;debug are dry run. E.g. &#8211;all &#8211;debug &#8211;clean, will run in dry run mode only for &#8211;clean, but not for &#8211;all.</dd>
+<dd>Dry run. Instead of executing an action (move/remove of file) it will be echoed to standard output. However executable for merging of configuration files is executed. Beware that this option is position sensitive. And only action specified after --debug are dry run. E.g. --all --debug --clean, will run in dry run mode only for --clean, but not for --all.</dd>
 <dt><code>-V, --version</code></dt>
 <dd>Display rpmconf version. This option expect that this script is installed as rpm package.</dd>
 <dt><code>-Z</code></dt>

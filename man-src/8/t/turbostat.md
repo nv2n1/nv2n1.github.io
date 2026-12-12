@@ -12,7 +12,7 @@ description: "turbostat – Report processor frequency and idle statistics"
 <p><code> turbostat</code> [<code>Options</code>] command<br/>
  <code>turbostat</code> [<code>Options</code>] [<code>--interval seconds</code>]</p>
 <h2>Description</h2>
-<p><code>turbostat </code> reports processor topology, frequency, idle power-state statistics, temperature and power on X86 processors. There are two ways to invoke turbostat. The first method is to supply a <code>command</code>, which is forked and statistics are printed upon its completion. The second method is to omit the command, and turbostat displays statistics every 5 seconds. The 5-second interval can be changed using the &#8211;interval option. Some information is not available on older processors.</p>
+<p><code>turbostat </code> reports processor topology, frequency, idle power-state statistics, temperature and power on X86 processors. There are two ways to invoke turbostat. The first method is to supply a <code>command</code>, which is forked and statistics are printed upon its completion. The second method is to omit the command, and turbostat displays statistics every 5 seconds. The 5-second interval can be changed using the --interval option. Some information is not available on older processors.</p>
 <h3>Options</h3>
 <p>Options can be specified with a single or double &#8216;-&#8216;, and only as much of the option name as necessary to disambiguate it from others is necessary. Note that options are case-sensitive. <code>--add attributes</code> add column with counter having specified &#8216;attributes&#8217;. The &#8216;location&#8217; attribute is required, all others are optional. </p>
 <pre> location: {<code>msrDDD</code> | <code>msr0xXXX</code>}
@@ -51,7 +51,7 @@ Note that multiple CPUs per core indicate support for Intel(R) Hyper-Threading T
 <code>PKG_%</code> percent of the interval that RAPL throttling was active on the Package.
 <code>RAM_%</code> percent of the interval that RAPL throttling was active on DRAM.</pre>
 <h2>Periodic Example</h2>
-<p>Without any parameters, turbostat displays statistics ever 5 seconds. Periodic output goes to stdout, by default, unless &#8211;out is used to specify an output file. The 5-second interval can be changed with th &quot;-i sec&quot; option. Or a command may be specified as in &quot;FORK EXAMPLE&quot; below. </p>
+<p>Without any parameters, turbostat displays statistics ever 5 seconds. Periodic output goes to stdout, by default, unless --out is used to specify an output file. The 5-second interval can be changed with th &quot;-i sec&quot; option. Or a command may be specified as in &quot;FORK EXAMPLE&quot; below. </p>
 <p> The first row of statistics is a summary for the entire system. For residency % columns, the summary is a weighted average. For Temperature columns, the summary is the column maximum. For Watts columns, the summary is a system total. Subsequent rows show per-CPU statistics. </p>
 <pre>[root@ivy]# ./turbostat
  Core CPU Avg_MHz Busy% Bzy_MHz TSC_MHz SMI CPU%c1 CPU%c3 CPU%c6 CPU%c7 CoreTmp PkgTmp Pkg%pc2 Pkg%pc3 Pkg%pc6 Pkg%pc7 PkgWatt CorWatt GFXWatt 
@@ -113,9 +113,9 @@ cpu3: MSR_IA32_THERM_STATUS: 0x88490000 (27 C +/- 1)
  3 7 0 0.00 3879 3498 0 0.04
 ^C</pre>
 <p>The <code>max efficiency</code> frequency, a.k.a. Low Frequency Mode, is the frequency available at the minimum package voltage. The <code>TSC frequency</code> is the base frequency of the processor &#8212; this should match the brand string in /proc/cpuinfo. This base frequency should be sustainable on all CPUs indefinitely, given nominal power and cooling. The remaining rows show what maximum turbo frequency is possible depending on the number of idle cores. Note that not all information is available on all processors. </p>
-<p> The &#8211;debug option adds additional columns to the measurement ouput, including CPU idle power-state residency processor temperature sensor readinds. See the field definitions above.</p>
+<p> The --debug option adds additional columns to the measurement ouput, including CPU idle power-state residency processor temperature sensor readinds. See the field definitions above.</p>
 <h2>Fork Example</h2>
-<p>If turbostat is invoked with a command, it will fork that command and output the statistics gathered after the command exits. In this case, turbostat output goes to stderr, by default. Output can instead be saved to a file using the &#8211;out option. eg. Here a cycle soaker is run on 1 CPU (see %c0) for a few seconds until ^C while the other CPUs are mostly idle: </p>
+<p>If turbostat is invoked with a command, it will fork that command and output the statistics gathered after the command exits. In this case, turbostat output goes to stderr, by default. Output can instead be saved to a file using the --out option. eg. Here a cycle soaker is run on 1 CPU (see %c0) for a few seconds until ^C while the other CPUs are mostly idle: </p>
 <pre>root@ivy: turbostat cat /dev/zero &gt; /dev/null
 ^C
  Core CPU Avg_MHz Busy% Bzy_MHz TSC_MHz SMI CPU%c1 CPU%c3 CPU%c6 CPU%c7 CoreTmp PkgTmp Pkg%pc2 Pkg%pc3 Pkg%pc6 Pkg%pc7 PkgWatt CorWatt GFXWatt 

@@ -14,19 +14,19 @@ description: "sepolicy-interface – Print interface information based on the in
 <p>Use sepolicy interface to print interfaces information based on SELinux Policy. </p>
 <h2>Options</h2>
 <dl>
-<dt><i>-a, &#8211;list_admin</i></dt>
+<dt><i>-a, --list_admin</i></dt>
 <dd>List all domains with admin interface</dd>
-<dt><i>-c, &#8211;compile</i></dt>
+<dt><i>-c, --compile</i></dt>
 <dd>Test compile of interfaces</dd>
-<dt><i>-h, &#8211;help </i></dt>
+<dt><i>-h, --help </i></dt>
 <dd>Display help message</dd>
-<dt><i>-i, &#8211;interface</i></dt>
+<dt><i>-i, --interface</i></dt>
 <dd>Interface(s) to be displayed</dd>
-<dt><i>-l, &#8211;list</i></dt>
+<dt><i>-l, --list</i></dt>
 <dd>List all interfaces</dd>
-<dt><i>-u, &#8211;list_user</i></dt>
+<dt><i>-u, --list_user</i></dt>
 <dd>List all domains with SELinux user role interface</dd>
-<dt><i>-v, &#8211;verbose</i></dt>
+<dt><i>-v, --verbose</i></dt>
 <dd>Display extended information about the interface including parameters and desctiprion if available. </dd>
 </dl>
 <h2>Author</h2>

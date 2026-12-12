@@ -259,7 +259,7 @@ from Tripwire is working correctly.
 <dt><code>-E</code>, <code>--signed-report</code></dt>
 <dd>Specifies that the <i>Tripwire</i> report will be signed. If no passphrase is specified on the command line, <code>tripwire</code> will prompt for the local passphrase.</dd>
 <dt><code>-i</code><i> list</i>, <code>--ignore</code><i> list</i></dt>
-<dd>Do not compute or compare the properties specified in <i>list</i>. Any of the letter codes (abcdgimnprstulCHMS) specified in propertymasks can be excluded. Use of this option overrides information from the policy file. The format to be used for <i>list</i> is a double-quoted, comma-delimited list of properties (e.g.&nbsp;<i>&#8211;ignore&nbsp;&quot;p,c,m&quot;</i>).</dd>
+<dd>Do not compute or compare the properties specified in <i>list</i>. Any of the letter codes (abcdgimnprstulCHMS) specified in propertymasks can be excluded. Use of this option overrides information from the policy file. The format to be used for <i>list</i> is a double-quoted, comma-delimited list of properties (e.g.&nbsp;<i>--ignore&nbsp;&quot;p,c,m&quot;</i>).</dd>
 <dt><code>-l </code>{ <i>level </i>| <i>name </i>}, <code>--severity </code>{ <i>level </i>| <i>name </i>}</dt>
 <dd>Check only policy rules with severity greater than or equal to the given level. The level may be specified as a number or as a name. Severity names are defined as follows: </dd>
 <pre> Low 33

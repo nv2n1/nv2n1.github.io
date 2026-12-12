@@ -27,7 +27,7 @@ description: "deluge – a bittorrent client"
 <dt><code>-s&nbsp;</code><i>default_ui</i>,&nbsp;<code>--set-default-ui=</code><i>default_ui</i></dt>
 <dd> Sets the default UI to be run when no UI is specified</dd>
 <dt><code>-a&nbsp;</code><i>args</i>,&nbsp;<code>--args=</code><i>args</i></dt>
-<dd> Arguments to pass to a UI, -a &#8216;&#8211;option args&#8217; </dd>
+<dd> Arguments to pass to a UI, -a &#8216;--option args&#8217; </dd>
 </dl>
 <h3>Logging Options</h3>
 <dl>

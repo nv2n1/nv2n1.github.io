@@ -52,7 +52,7 @@ description: "tar – an archiving utility"
 <p> tar -cvf etc.tar /etc or tar -c -v -f etc.tar /etc </p>
 <p> In <code>GNU </code>or<code> long-option style</code>, each option begins with two dashes and has a meaningful name, consisting of lower-case letters and dashes. When used, the long option can be abbreviated to its initial letters, provided that this does not create ambiguity. Arguments to long options are supplied either as a separate command line word, immediately following the option, or separated from the option by an equals sign with no intervening whitespace. Optional arguments must always use the latter method. </p>
 <p> Here are several ways of writing the example command in this style: </p>
-<p> tar &#8211;create &#8211;file etc.tar &#8211;verbose /etc or (abbreviating some options): tar &#8211;cre &#8211;file=etc.tar &#8211;verb /etc </p>
+<p> tar --create --file etc.tar --verbose /etc or (abbreviating some options): tar --cre --file=etc.tar --verb /etc </p>
 <p> The options in all three styles can be intermixed, although doing so with old options is not encouraged.</p>
 <h3>Operation mode</h3>
 <p> The options listed in the table below tell GNU <code>tar</code> what operation it is to perform. Exactly one of them must be given. Meaning of non-optional arguments depends on the operation mode requested.</p>
@@ -277,10 +277,10 @@ description: "tar – an archiving utility"
 <dt><code>-f</code>, <code>--file</code>=<i>ARCHIVE</i></dt>
 <dd> Use archive file or device <i>ARCHIVE</i>. If this option is not given, <code>tar</code> will first examine the environment variable `TAPE&#8217;. If it is set, its value will be used as the archive name. Otherwise, <code>tar</code> will assume the compiled-in default. The default value can be inspected either using the <code>--show-defaults</code> option, or at the end of the <code>tar --help</code> output. </dd>
 <p> An archive name that has a colon in it specifies a file or device on a remote machine. The part before the colon is taken as the machine name or IP address, and the part after it as the file or device pathname, e.g.: </p>
-<p> &#8211;file=remotehost:/dev/sr0 </p>
+<p> --file=remotehost:/dev/sr0 </p>
 <p> An optional username can be prefixed to the hostname, placing a <code>@</code> sign between them. </p>
 <p> By default, the remote host is accessed via the <code><a href="/docs/linux/man/1-rsh/">rsh</a></code>(1) command. Nowadays it is common to use <code><a href="/docs/linux/man/1-ssh/">ssh</a></code>(1) instead. You can do so by giving the following command line option: </p>
-<p> &#8211;rsh-command=/usr/bin/ssh </p>
+<p> --rsh-command=/usr/bin/ssh </p>
 <p> The remote machine should have the <code><a href="/docs/linux/man/8-rmt/">rmt</a></code>(8) command installed. If its pathname does not match <code>tar</code>&#8216;s default, you can inform <code>tar</code> about the correct pathname using the <code>--rmt-command</code> option.</p>
 <dt><code>--force-local</code></dt>
 <dd> Archive file is local even if it has a colon.</dd>
@@ -500,7 +500,7 @@ description: "tar – an archiving utility"
 <dt><code>--checkpoint-action</code>=<i>ACTION</i></dt>
 <dd> Run <i>ACTION</i> on each checkpoint.</dd>
 <dt><code>--clamp-mtime</code></dt>
-<dd> Only set time when the file is more recent than what was given with &#8211;mtime.</dd>
+<dd> Only set time when the file is more recent than what was given with --mtime.</dd>
 <dt><code>--full-time</code></dt>
 <dd> Print file time to its full resolution.</dd>
 <dt><code>--index-file</code>=<i>FILE</i></dt>
@@ -578,7 +578,7 @@ description: "tar – an archiving utility"
 <dd> &quot;Ignoring unknown extended header keyword &#8216;%s&#8217;&quot;</dd>
 <dt><code>decompress-program</code></dt>
 <dd> Controls verbose description of failures occurring when trying to run alternative decompressor programs. This warning is disabled by default (unless <code>--verbose</code> is used). A common example of what you can get when using this warning is: </dd>
-<p> $ tar &#8211;warning=decompress-program -x -f archive.Z tar (child): cannot run compress: No such file or directory tar (child): trying gzip </p>
+<p> $ tar --warning=decompress-program -x -f archive.Z tar (child): cannot run compress: No such file or directory tar (child): trying gzip </p>
 <p> This means that <code>tar</code> first tried to decompress <code>archive.Z</code> using <code>compress</code>, and, when that failed, switched to <code>gzip</code>.</p>
 <dt><code>record-size</code></dt>
 <dd> &quot;Record size = %lu blocks&quot;</dd>

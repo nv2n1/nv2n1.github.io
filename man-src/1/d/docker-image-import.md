@@ -67,7 +67,7 @@ description: "docker-image-import – Import the contents from a tarball to crea
 </pre>
 </dd></dl>
 <h2>When the daemon supports multiple operating systems</h2>
-<p> If the daemon supports multiple operating systems, and the image being imported does not match the default operating system, it may be necessary to add &#8211;platform. This would be necessary when importing a Linux image into a Windows daemon. </p>
+<p> If the daemon supports multiple operating systems, and the image being imported does not match the default operating system, it may be necessary to add --platform. This would be necessary when importing a Linux image into a Windows daemon. </p>
 <dl>
 <dd>
 <pre>

@@ -58,7 +58,7 @@ description: "tf – TinyFugue, a MUD client"
 <p> Do the above four things at varying intervals, or at a rapid-fire rate. </p>
 <p> Log a session to a file. </p>
 <p> Separate LP and Diku style prompts from normal output. </p>
-<p> Page output using a &#8211;More&#8211; prompt. </p>
+<p> Page output using a --More&#8211; prompt. </p>
 <p> Recall previously received text. </p>
 <h2>CONFIGURATION FILES</h2>
 <p> <i>TF</i> will attempt to read two files when starting. The first is a public configuration file &quot;stdlib.tf&quot;, located in TFLIBDIR. TFLIBDIR is defined when <i>TF</i> is installed, and is often /usr/local/lib/tf.lib, or under the home directory of the installer. This library contains many macros and definitions essential to the correct operation of <i>TF.</i> </p>

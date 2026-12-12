@@ -31,7 +31,7 @@ xrdcp - old[options] source destination
 <dl>
 <dd> debug level: 1 (low), 2 (medium), 3 (high) </dd>
 </dl>
-<p> {<code>-F</code> | &#8211;coerce}</p>
+<p> {<code>-F</code> | --coerce}</p>
 <dl>
 <dd> ignores locking semantics on the destination file. This option may lead to file corruption if not properly used. </dd>
 </dl>
@@ -39,11 +39,11 @@ xrdcp - old[options] source destination
 <dl>
 <dd> re-creates a file if it is already present. </dd>
 </dl>
-<p> {<code>-h</code> | &#8211;help}</p>
+<p> {<code>-h</code> | --help}</p>
 <dl>
 <dd> displays usage information. </dd>
 </dl>
-<p> {<code>-H</code> | &#8211;license}</p>
+<p> {<code>-H</code> | --license}</p>
 <dl>
 <dd> displays license terms and conditions. </dd>
 </dl>

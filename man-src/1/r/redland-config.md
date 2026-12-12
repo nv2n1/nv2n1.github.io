@@ -10,7 +10,7 @@ description: "redland-config – script to get information about the installed v
 
 <p> redland-config &#8211; script to get information about the installed version of Redland </p>
 <h2>SYNOPSIS</h2>
-<p> <code>redland-config</code> [&#8211;cflags] [&#8211;help] [&#8211;libs] [&#8211;libtool-libs] [&#8211;prefix<i>[=DIR]</i>] [&#8211;private-libs] [&#8211;version-decimal] [&#8211;version]</p>
+<p> <code>redland-config</code> [--cflags] [--help] [--libs] [--libtool-libs] [--prefix<i>[=DIR]</i>] [--private-libs] [--version-decimal] [--version]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>redland-config</i> is a tool that is used to determine the compile and linker flags that should be used to compile and link programs that use the Redland RDF library.</p>
 <h2>OPTIONS</h2>
@@ -29,7 +29,7 @@ description: "redland-config – script to get information about the installed v
 <dt><code>--cflags</code></dt>
 <dd> Print the compiler flags that are necessary to compile a redland program.</dd>
 <dt><code>--prefix=PREFIX</code></dt>
-<dd> If specified, use PREFIX instead of the installation prefix that redland was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option must be specified before any &#8211;libs or &#8211;cflags options.</dd></dl>
+<dd> If specified, use PREFIX instead of the installation prefix that redland was built with when computing the output for the --cflags and --libs options. This option must be specified before any --libs or --cflags options.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-redland/">redland</a></code>(3),</p>
 <h2>AUTHOR</h2>

@@ -13,7 +13,7 @@ description: "mimetype – Determine file type"
 <p> mimetype [options] [-] files</p>
 <h2>DESCRIPTION</h2>
 <p> This script tries to determine the mime type of a file using the Shared MIME-info database. It is intended as a kind of <i><a href="/docs/linux/man/1-file/">file</a>(1)</i> work-alike, but uses mimetypes instead of descriptions. </p>
-<p> If one symlinks the <i>file</i> command to <i>mimetype</i> it will behave a little more compatible, see &#8220;&#8211;file-compat&#8221;. Commandline options to specify alternative magic files are not implemented the same because of the conflicting data formats. Also the wording of the descriptions will differ. </p>
+<p> If one symlinks the <i>file</i> command to <i>mimetype</i> it will behave a little more compatible, see &#8220;--file-compat&#8221;. Commandline options to specify alternative magic files are not implemented the same because of the conflicting data formats. Also the wording of the descriptions will differ. </p>
 <p> For naming switches I followed the manpage of <i><a href="/docs/linux/man/1-file/">file</a></i>(1) version 4.02 when possible. They seem to differ completely from the spec in the &#8216;utilities&#8217; chapter of IEEE Std 1003.1-2001 (POSIX).</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -25,21 +25,21 @@ description: "mimetype – Determine file type"
 <dt><code>--database</code>=<i>mimedir</i>:<i>mimedir</i>:&#8230;</dt>
 <dd> Force the program to look in these directories for the shared mime-info database. The directories specified by the basedir specification are ignored.</dd>
 <dt><code>-d</code>, <code>--describe</code></dt>
-<dd> Print file descriptions instead of mime types, this is the default when using &#8220;&#8211;file-compat&#8221;.</dd>
+<dd> Print file descriptions instead of mime types, this is the default when using &#8220;--file-compat&#8221;.</dd>
 <dt><code>-D</code>, <code>--debug</code></dt>
 <dd> Print debug information about how the mimetype was determined.</dd>
 <dt><code>-f</code> <i>namefile</i>, <code>--namefile</code>=<i>namefile</i></dt>
 <dd> Read the names of the files to be examined from the file &#8216;namefile&#8217; (one per line) before the argument list.</dd>
 <dt><code>--file-compat</code></dt>
 <dd> Make mimetype behave a little more <i><a href="/docs/linux/man/1-file/">file</a></i>(1) compatible. This is turned on automatically when you call mimetype by a link called &#8216;file&#8217;. </dd>
-<p> A single &#8216;-&#8216; won&#8217;t be considered a separator between options and filenames anymore, but becomes identical to &#8220;&#8211;stdin&#8221;. ( You can still use &#8216;&#8211;&#8216; as separator, but that is not backward compatible with the original file command. ) Also the default becomes to print descriptions instead of mimetypes.</p>
+<p> A single &#8216;-&#8216; won&#8217;t be considered a separator between options and filenames anymore, but becomes identical to &#8220;--stdin&#8221;. ( You can still use &#8216;&#8211;&#8216; as separator, but that is not backward compatible with the original file command. ) Also the default becomes to print descriptions instead of mimetypes.</p>
 <dt><code>-F</code> <i>string</i>, <code>--separator</code>=<i>string</i></dt>
 <dd> Use string as custom separator between the file name and its mimetype or description, defaults to &#8216;:&#8217; .</dd>
 <dt><code>-h</code>, <code>--help</code></dt>
 <dt><code>-u</code>, <code>--usage</code></dt>
 <dd> Print a help message and exits.</dd>
 <dt><code>-i</code>, <code>--mimetype</code></dt>
-<dd> Use mime types, opposite to &#8220;&#8211;describe&#8221;, this is the default when _not_ using &#8220;&#8211;file-compat&#8221;.</dd>
+<dd> Use mime types, opposite to &#8220;--describe&#8221;, this is the default when _not_ using &#8220;--file-compat&#8221;.</dd>
 <dt><code>-L</code>, <code>--dereference</code></dt>
 <dd> Follow symbolic links.</dd>
 <dt><code>-l</code> <i>code</i>, <code>--language</code>=<i>code</i></dt>
@@ -82,12 +82,12 @@ description: "mimetype – Determine file type"
 <dt><i>BASE/mime/magic</i></dt>
 <dd> Compiled information about magic numbers.</dd>
 <dt><i>BASE/mime/MEDIA/SUBTYPE.xml</i></dt>
-<dd> Descriptions of a mimetype in multiple languages, used for the &#8220;&#8211;describe&#8221; switch.</dd></dl>
+<dd> Descriptions of a mimetype in multiple languages, used for the &#8220;--describe&#8221; switch.</dd></dl>
 <h2>DIAGNOSTICS</h2>
 <p> If a file has an empty mimetype or an empty description, most probably the file doesn&#8217;t exist and the given name doesn&#8217;t match any globs. An empty description can also mean that there is no description available in the language you specified. </p>
 <p> The program exits with a non-zero exit value if either the commandline arguments failed, a module it depends on wasn&#8217;t found or the shared mime-info database wasn&#8217;t accessible. See File::MimeInfo for more details.</p>
 <h2>TODO</h2>
-<p> The &#8216;&#8211;all&#8217; switch doesn&#8217;t really show all matches, but only one per mime-typing method. This needs to be implemented in the modules first.</p>
+<p> The &#8216;--all&#8217; switch doesn&#8217;t really show all matches, but only one per mime-typing method. This needs to be implemented in the modules first.</p>
 <h2>BUGS</h2>
 <p> No known bugs, please mail the author if you find one. </p>
 <p> <code>mimetype</code> doesn&#8217;t provide a switch for looking inside compressed files because it seems to me that this can only be done by un-compressing the file, something that defeats the purpose. On the other hand the option should exist for strict compatibility with <i><a href="/docs/linux/man/1-file/">file</a></i>(1). Possibly a subclass should be made for this one day.</p>

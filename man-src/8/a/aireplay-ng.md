@@ -16,7 +16,7 @@ description: "aireplay-ng – inject packets into a wireless network to generate
  This feature needs driver patching.</p>
 <h2>Options</h2>
 <dl>
-<dt><i>-H, &#8211;help</i></dt>
+<dt><i>-H, --help</i></dt>
 <dd>Shows the help screen.</dd></dl>
 <dl>
 <dt><code>Filter options:</code></dt>
@@ -88,28 +88,28 @@ description: "aireplay-ng – inject packets into a wireless network to generate
 <dt><code>Miscellaneous options:</code></dt>
 <dt><i>-R</i></dt>
 <dd>disable /dev/rtc usage.</dd></dl>
-<p> <i>&#8211;ignore-negative-one</i> if the interface&#8217;s channel can&#8217;t be determined ignore the mismatch, needed for unpatched cfg80211 </p>
+<p> <i>--ignore-negative-one</i> if the interface&#8217;s channel can&#8217;t be determined ignore the mismatch, needed for unpatched cfg80211 </p>
 <dl>
 <dt><code>Attack modes: </code></dt>
-<dt><i>-0 &lt;count&gt;, &#8211;deauth=&lt;count&gt;</i></dt>
+<dt><i>-0 &lt;count&gt;, --deauth=&lt;count&gt;</i></dt>
 <dd>This attack sends deauthentication packets to one or more clients which are currently associated with a particular access point. Deauthenticating clients can be done for a number of reasons: Recovering a hidden ESSID. This is an ESSID which is not being broadcast. Another term for this is &quot;cloaked&quot; or Capturing WPA/WPA2 handshakes by forcing clients to reauthenticate or Generate ARP requests (Windows clients sometimes flush their ARP cache when disconnected). Of course, this attack is totally useless if there are no associated wireless client or on fake authentications.</dd>
-<dt><i>-1 &lt;delay&gt;, &#8211;fakeauth=&lt;delay&gt;</i></dt>
+<dt><i>-1 &lt;delay&gt;, --fakeauth=&lt;delay&gt;</i></dt>
 <dd>The fake authentication attack allows you to perform the two types of WEP authentication (Open System and Shared Key) plus associate with the access point (AP). This is useful is only useful when you need an associated MAC address in various aireplay-ng attacks and there is currently no associated client. It should be noted that the fake authentication attack does NOT generate any ARP packets. Fake authentication cannot be used to authenticate/associate with WPA/WPA2 Access Points.</dd>
-<dt><i>-2, &#8211;interactive</i></dt>
+<dt><i>-2, --interactive</i></dt>
 <dd>This attack allows you to choose a specific packet for replaying (injecting). The attack can obtain packets to replay from two sources. The first being a live flow of packets from your wireless card. The second being from a pcap file. Reading from a file is an often overlooked feature of aireplay-ng. This allows you read packets from other capture sessions or quite often, various attacks generate pcap files for easy reuse. A common use of reading a file containing a packet your created with packetforge-ng.</dd>
-<dt><i>-3, &#8211;arpreplay</i></dt>
+<dt><i>-3, --arpreplay</i></dt>
 <dd>The classic ARP request replay attack is the most effective way to generate new initialization vectors (IVs), and works very reliably. The program listens for an ARP packet then retransmits it back to the access point. This, in turn, causes the access point to repeat the ARP packet with a new IV. The program retransmits the same ARP packet over and over. However, each ARP packet repeated by the access point has a new IVs. It is all these new IVs which allow you to determine the WEP key.</dd>
-<dt><i>-4, &#8211;chopchop</i></dt>
+<dt><i>-4, --chopchop</i></dt>
 <dd>This attack, when successful, can decrypt a WEP data packet without knowing the key. It can even work against dynamic WEP. This attack does not recover the WEP key itself, but merely reveals the plaintext. However, some access points are not vulnerable to this attack. Some may seem vulnerable at first but actually drop data packets shorter that 60 bytes. If the access point drops packets shorter than 42 bytes, aireplay tries to guess the rest of the missing data, as far as the headers are predictable. If an IP packet is captured, it additionally checks if the checksum of the header is correct after guessing the missing parts of it. This attack requires at least one WEP data packet.</dd>
-<dt><i>-5, &#8211;fragment</i></dt>
+<dt><i>-5, --fragment</i></dt>
 <dd>This attack, when successful, can obtain 1500 bytes of PRGA (pseudo random generation algorithm). This attack does not recover the WEP key itself, but merely obtains the PRGA. The PRGA can then be used to generate packets with packetforge-ng which are in turn used for various injection attacks. It requires at least one data packet to be received from the access point in order to initiate the attack.</dd>
-<dt><i>-6, &#8211;caffe-latte</i></dt>
+<dt><i>-6, --caffe-latte</i></dt>
 <dd>In general, for an attack to work, the attacker has to be in the range of an AP and a connected client (fake or real). Caffe Latte attacks allows one to gather enough packets to crack a WEP key without the need of an AP, it just need a client to be in range.</dd>
-<dt><i>-7, &#8211;cfrag</i></dt>
+<dt><i>-7, --cfrag</i></dt>
 <dd>This attack turns IP or ARP packets from a client into ARP request against the client. This attack works especially well against ad-hoc networks. As well it can be used against softAP clients and normal AP clients.</dd>
-<dt><i>-8, &#8211;migmode</i></dt>
+<dt><i>-8, --migmode</i></dt>
 <dd>This attack works against Cisco Aironet access points configured in WPA Migration Mode, which enables both WPA and WEP clients to associate to an access point using the same Service Set Identifier (SSID). The program listens for a WEP-encapsulated broadcast ARP packet, bitflips it to make it into an ARP coming from the attacker&#8217;s MAC address and retransmits it to the access point. This, in turn, causes the access point to repeat the ARP packet with a new IV and also to forward the ARP reply to the attacker with a new IV. The program retransmits the same ARP packet over and over. However, each ARP packet repeated by the access point has a new IV as does the ARP reply forwarded to the attacker by the access point. It is all these new IVs which allow you to determine the WEP key.</dd>
-<dt><i>-9, &#8211;test</i></dt>
+<dt><i>-9, --test</i></dt>
 <dd>Tests injection and quality.</dd></dl>
 <h2>Fragmentation Versus Chopchop</h2>
 <p><code>Fragmentation:</code></p>

@@ -42,13 +42,13 @@ description: "localedef – compile locale definition files"
 <h3>Other options</h3>
 <p> Some of the following options are sensible only for certain operations; generally, it should be self-evident which ones. Notice that <code>-f</code> and <code>-c</code> are reversed from what you might expect; that is, <code>-f</code> is not the same as <code>--force</code>.</p>
 <dl>
-<dt><code>-f</code><i> charmapfile</i>, &#8211;charmap=<i>charmapfile</i></dt>
+<dt><code>-f</code><i> charmapfile</i>, --charmap=<i>charmapfile</i></dt>
 <dd> Specify the file that defines the character set that is used by the input file. If <i>charmapfile</i> contains a slash character (&#8216;/&#8217;), it is interpreted as the name of the character map. Otherwise, the file is sought in the current directory and the default directory for character maps. If the environment variable <code>I18NPATH</code> is set, <i>$I18NPATH/charmaps/</i> and <i>$I18NPATH/</i> are also searched after the current directory. The default directory for character maps is printed by <code>localedef --help</code>.</dd>
-<dt><code>-i</code><i> inputfile</i>, &#8211;inputfile=<i>inputfile</i></dt>
+<dt><code>-i</code><i> inputfile</i>, --inputfile=<i>inputfile</i></dt>
 <dd> Specify the locale definition file to compile. The file is sought in the current directory and the default directory for locale definition files. If the environment variable <code>I18NPATH</code> is set, <i>$I18NPATH/locales/</i> and <i>$I18NPATH</i> are also searched after the current directory. The default directory for locale definition files is printed by <code>localedef --help</code>.</dd>
-<dt><code>-u</code><i> repertoirefile</i>, &#8211;repertoire-map=<i>repertoirefile</i></dt>
+<dt><code>-u</code><i> repertoirefile</i>, --repertoire-map=<i>repertoirefile</i></dt>
 <dd> Read mappings from symbolic names to Unicode code points from <i>repertoirefile</i>. If <i>repertoirefile</i> contains a slash character (&#8216;/&#8217;), it is interpreted as the pathname of the repertoire map. Otherwise, the file is sought in the current directory and the default directory for repertoire maps. If the environment variable <code>I18NPATH</code> is set, <i>$I18NPATH/repertoiremaps/</i> and <i>$I18NPATH</i> are also searched after the current directory. The default directory for repertoire maps is printed by <code>localedef --help</code>.</dd>
-<dt><code>-A</code><i> aliasfile</i>, &#8211;alias-file=<i>aliasfile</i></dt>
+<dt><code>-A</code><i> aliasfile</i>, --alias-file=<i>aliasfile</i></dt>
 <dd> Use <i>aliasfile</i> to look up aliases for locale names. There is no default aliases file.</dd>
 <dt><code>-c</code>, <code>--force</code></dt>
 <dd> Write the output files even if warnings were generated about the input file.</dd>

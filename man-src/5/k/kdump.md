@@ -33,8 +33,8 @@ description: "kdump.conf – configuration file for kdump kernel."
 <p> Ignored for raw device dumps. If unset, will default to /var/crash.</dl>
 <p> <code>core_collector &lt;command&gt; &lt;options&gt;</code></p>
 <dl>
-<dd>This allows you to specify the command to copy the vmcore. You could use the dump filtering program makedumpfile, the default one, to retrieve your core, which on some arches can drastically reduce core file size. See /sbin/makedumpfile &#8211;help for a list of options. Note that the -i and -g options are not needed here, as the initrd will automatically be populated with a config file appropriate for the running kernel. </dd>
-<p> Note 1: About default core collector: Default core_collector for raw/ssh dump is: &quot;makedumpfile -F -l &#8211;message-level 1 -d 31&quot;. Default core_collector for other targets is: &quot;makedumpfile -l &#8211;message-level 1 -d 31&quot;. Even if core_collector option is commented out in kdump.conf, makedumpfile is default core collector and kdump uses it internally. If one does not want makedumpfile as default core_collector, then they need to specify one using core_collector option to change the behavior. </p>
+<dd>This allows you to specify the command to copy the vmcore. You could use the dump filtering program makedumpfile, the default one, to retrieve your core, which on some arches can drastically reduce core file size. See /sbin/makedumpfile --help for a list of options. Note that the -i and -g options are not needed here, as the initrd will automatically be populated with a config file appropriate for the running kernel. </dd>
+<p> Note 1: About default core collector: Default core_collector for raw/ssh dump is: &quot;makedumpfile -F -l --message-level 1 -d 31&quot;. Default core_collector for other targets is: &quot;makedumpfile -l --message-level 1 -d 31&quot;. Even if core_collector option is commented out in kdump.conf, makedumpfile is default core collector and kdump uses it internally. If one does not want makedumpfile as default core_collector, then they need to specify one using core_collector option to change the behavior. </p>
 <p> Note 2: If &quot;makedumpfile -F&quot; is used then you will get a flattened format vmcore.flat, you will need to use &quot;makedumpfile -R&quot; to rearrange the dump data from stdard input to a normal dumpfile (readable with analysis tools). ie. &quot;makedumpfile -R vmcore &lt; vmcore.flat&quot; </p>
 </dl>
 <p> <code>kdump_post &lt;binary | script&gt;</code></p>
@@ -97,11 +97,11 @@ description: "kdump.conf – configuration file for kdump kernel."
 <dd>blacklist option was recently being used to prevent loading modules in initramfs. General terminology for blacklist has been that module is present in initramfs but it is not actually loaded in kernel. Hence retaining blacklist option creates more confusing behavior. It has been deprecated. </dd>
 <p> Instead use rd.driver.blacklist option on second kernel to blacklist a certain module. One can edit /etc/sysconfig/kdump.conf and edit KDUMP_COMMANDLINE_APPEND to pass kernel command line options. Refer to dracut.cmdline man page for more details on module blacklist option.</dl>
 <h2>Examples</h2>
-<p>Here is some examples for core_collector option:  Above will effectively be translated to:  Above will effectively be translated to: makedumpfile -l &#8211;message-level 1 -d 31 /proc/vmcore &lt;dest-path&gt;/vmcore</dl>
+<p>Here is some examples for core_collector option:  Above will effectively be translated to:  Above will effectively be translated to: makedumpfile -l --message-level 1 -d 31 /proc/vmcore &lt;dest-path&gt;/vmcore</dl>
 <p> For dump targets like raw and ssh, in general, core collector should expect one argument (source file) and should output the processed core on standard output (There is one exception of &quot;scp&quot;, discussed later). This standard output will be saved to destination using appropriate commands. raw dumps examples:</p>
 <dl>
 <dt>ex3.</dt>
-<dd>core_collector &quot;cat&quot; Above will effectively be translated to.  Above will effectively be translated to. makedumpfile -F -l &#8211;message-level 1 -d 31 | dd of=&lt;target-device&gt;</dd></dl>
+<dd>core_collector &quot;cat&quot; Above will effectively be translated to.  Above will effectively be translated to. makedumpfile -F -l --message-level 1 -d 31 | dd of=&lt;target-device&gt;</dd></dl>
 <p> ssh dumps examples</p>
 <dl>
 <dt>ex5.</dt>

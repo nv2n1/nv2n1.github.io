@@ -71,12 +71,12 @@ description: "mongorestore – MongoDB Data Restoration Tool"
 <dt><code>--sslPEMKeyFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the <code>.pem</code> file that contains both the SSL certificate and key. Specify the file name of the <code>.pem</code> file using relative or absolute paths. </p>
-<p> This option is required when using the <i>&#8211;ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
+<p> This option is required when using the <i>--ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslPEMKeyPassword &lt;value&gt;</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>&#8211;sslPEMKeyFile</i>). Use <i>&#8211;sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongorestore</code> will redact the password from all logging and reporting output. </p>
-<p> If the private key in the PEM file is encrypted and you do not specify <i>&#8211;sslPEMKeyPassword</i>, <code>mongorestore</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
+<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>--sslPEMKeyFile</i>). Use <i>--sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongorestore</code> will redact the password from all logging and reporting output. </p>
+<p> If the private key in the PEM file is encrypted and you do not specify <i>--sslPEMKeyPassword</i>, <code>mongorestore</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslCRLFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
@@ -88,7 +88,7 @@ description: "mongorestore – MongoDB Data Restoration Tool"
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslFIPSMode</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Directs <code>mongorestore</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>&#8211;sslFIPSMode</i>. </p>
+<p> Directs <code>mongorestore</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>--sslFIPSMode</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--username &lt;username&gt;, -u</code></dt>
 <dd> Specifies a username with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--password</code> and <code>--authenticationDatabase</code> options.</dd>
@@ -96,37 +96,37 @@ description: "mongorestore – MongoDB Data Restoration Tool"
 <dd> Specifies a password with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--username</code> and <code>--authenticationDatabase</code> options.</dd>
 <dt><code>--authenticationDatabase &lt;dbname&gt;</code></dt>
 <dd> New in version 2.4. </dd>
-<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongorestore</code> assumes that the database specified as the argument to the <i>&#8211;db</i> option holds the user&#8217;s credentials.</p>
+<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongorestore</code> assumes that the database specified as the argument to the <i>--db</i> option holds the user&#8217;s credentials.</p>
 <dt><code>--authenticationMechanism &lt;name&gt;</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Specifies the authentication mechanism. By default, the authentication mechanism is <code>MONGODB-CR</code>, which is the MongoDB challenge/response authentication mechanism. In MongoDB Enterprise, <code>mongorestore</code> also includes support for <code>GSSAPI</code> to handle Kerberos authentication. See <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication">http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication</a> for more information about Kerberos authentication.</p>
 <dt><code>--dbpath &lt;path&gt;</code></dt>
-<dd> Specifies the directory of the MongoDB data files. If used, the <i>&#8211;dbpath</i> option enables <code>mongorestore</code> to attach directly to local data files without a running <code>mongod</code>. When run with <i>&#8211;dbpath</i>, <code>mongorestore</code> locks access to the data directory. No <code>mongod</code> can access the same path while the process runs.</dd>
+<dd> Specifies the directory of the MongoDB data files. If used, the <i>--dbpath</i> option enables <code>mongorestore</code> to attach directly to local data files without a running <code>mongod</code>. When run with <i>--dbpath</i>, <code>mongorestore</code> locks access to the data directory. No <code>mongod</code> can access the same path while the process runs.</dd>
 <dt><code>--directoryperdb</code></dt>
-<dd> When used in conjunction with the corresponding option in <code>mongod</code>, allows <code>mongorestore</code> to access data from MongoDB instances that use an on-disk format where every database has a distinct directory. This option is only relevant when specifying the <i>&#8211;dbpath</i> option.</dd>
+<dd> When used in conjunction with the corresponding option in <code>mongod</code>, allows <code>mongorestore</code> to access data from MongoDB instances that use an on-disk format where every database has a distinct directory. This option is only relevant when specifying the <i>--dbpath</i> option.</dd>
 <dt><code>--journal</code></dt>
-<dd> Allows <code>mongorestore</code> operations to use the durability <i>journal</i> to ensure data files remain valid and recoverable. This option is only relevant when specifying the <i>&#8211;dbpath</i> option.</dd>
+<dd> Allows <code>mongorestore</code> operations to use the durability <i>journal</i> to ensure data files remain valid and recoverable. This option is only relevant when specifying the <i>--dbpath</i> option.</dd>
 <dt><code>--db &lt;database&gt;, -d</code></dt>
 <dd> Specifies a database for <code>mongorestore</code> to restore data <i>into</i>. If the database does not exist, <code>mongorestore</code> creates the database. If you do not specify a <code>&lt;db&gt;</code>, <code>mongorestore</code> creates new databases that correspond to the databases where data originated and data may be overwritten. Use this option to restore data into a MongoDB instance that already has data. </dd>
-<p> <i>&#8211;db</i> does <i>not</i> control which <i>BSON</i> files <code>mongorestore</code> restores. You must use the <code>mongorestore</code> <i>path option</i> to limit that restored data.</p>
+<p> <i>--db</i> does <i>not</i> control which <i>BSON</i> files <code>mongorestore</code> restores. You must use the <code>mongorestore</code> <i>path option</i> to limit that restored data.</p>
 <dt><code>--collection &lt;collection&gt;, -c</code></dt>
-<dd> Specifies a single collection for <code>mongorestore</code> to restore. If you do not specify <i>&#8211;collection</i>, <code>mongorestore</code> takes the collection name from the input filename. If the input file has an extension, MongoDB omits the extension of the file from the collection name.</dd>
+<dd> Specifies a single collection for <code>mongorestore</code> to restore. If you do not specify <i>--collection</i>, <code>mongorestore</code> takes the collection name from the input filename. If the input file has an extension, MongoDB omits the extension of the file from the collection name.</dd>
 <dt><code>--objcheck</code></dt>
-<dd> Forces <code>mongorestore</code> to validate all requests from clients upon receipt to ensure that clients never insert invalid documents into the database. For objects with a high degree of sub-document nesting, <i>&#8211;objcheck</i> can have a small impact on performance. You can set <i>&#8211;noobjcheck</i> to disable object checking at run-time. </dd>
-<p> Changed in version 2.4: MongoDB enables <i>&#8211;objcheck</i> by default, to prevent any client from inserting malformed or invalid BSON into a MongoDB database. </p>
+<dd> Forces <code>mongorestore</code> to validate all requests from clients upon receipt to ensure that clients never insert invalid documents into the database. For objects with a high degree of sub-document nesting, <i>--objcheck</i> can have a small impact on performance. You can set <i>--noobjcheck</i> to disable object checking at run-time. </dd>
+<p> Changed in version 2.4: MongoDB enables <i>--objcheck</i> by default, to prevent any client from inserting malformed or invalid BSON into a MongoDB database. </p>
 <dt><code>--noobjcheck</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Disables the default document validation that MongoDB performs on all incoming BSON documents.</p>
 <dt><code>--filter &lt;JSON&gt;</code></dt>
-<dd> Limits the documents that <code>mongorestore</code> imports to only those documents that match the JSON document specified as <code>&#8216;&lt;JSON&gt;&#8217;</code>. Be sure to include the document in single quotes to avoid interaction with your system&#8217;s shell environment. For an example of <i>&#8211;filter</i>, see <i>backup-restore-filter</i>.</dd>
+<dd> Limits the documents that <code>mongorestore</code> imports to only those documents that match the JSON document specified as <code>&#8216;&lt;JSON&gt;&#8217;</code>. Be sure to include the document in single quotes to avoid interaction with your system&#8217;s shell environment. For an example of <i>--filter</i>, see <i>backup-restore-filter</i>.</dd>
 <dt><code>--drop</code></dt>
 <dd> Modifies the restoration procedure to drop every collection from the target database before restoring the collection from the dumped backup.</dd>
 <dt><code>--oplogReplay</code></dt>
-<dd> Replays the <i>oplog</i> after restoring the dump to ensure that the current state of the database reflects the point-in-time backup captured with the &quot;<i>mongodump &#8211;oplog</i>&quot; command. For an example of <i>&#8211;oplogReplay</i>, see <i>backup-restore-oplogreplay</i>.</dd>
+<dd> Replays the <i>oplog</i> after restoring the dump to ensure that the current state of the database reflects the point-in-time backup captured with the &quot;<i>mongodump --oplog</i>&quot; command. For an example of <i>--oplogReplay</i>, see <i>backup-restore-oplogreplay</i>.</dd>
 <dt><code>--oplogLimit &lt;timestamp&gt;</code></dt>
 <dd> New in version 2.2. </dd>
 <p> Prevents <code>mongorestore</code> from applying <i>oplog</i> entries newer than the <code>&lt;timestamp&gt;</code>. Specify <code>&lt;timestamp&gt;</code> values in the form of <code>&lt;time_t&gt;:&lt;ordinal&gt;</code>, where <code>&lt;time_t&gt;</code> is the seconds since the UNIX epoch, and <code>&lt;ordinal&gt;</code> represents a counter of operations in the oplog that occurred in the specified second. </p>
-<p> You must use <i>&#8211;oplogLimit</i> in conjunction with the <i>&#8211;oplogReplay</i> option.</p>
+<p> You must use <i>--oplogLimit</i> in conjunction with the <i>--oplogReplay</i> option.</p>
 <dt><code>--keepIndexVersion</code></dt>
 <dd> Prevents <code>mongorestore</code> from upgrading the index to the latest version during the restoration process.</dd>
 <dt><code>--noIndexRestore</code></dt>

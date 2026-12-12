@@ -15,17 +15,17 @@ description: "sgpio – captive backplane LED control utility"
 <p> Serial General Purpose Input Output (SGPIO) is a communication method used between a main board and a variety of internal and external hard disk drive bay enclosures. This utility can be used to control LEDs in an enclosure. For more information about SGPIO, please consult the SFF-8485 Specification.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> displays a short help text</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> displays the utility and AHCI SGPIO specification</dd>
-<dt>-d, &#8211;disk</dt>
+<dt>-d, --disk</dt>
 <dd> disk name of LED location. Names are sda,sdb,sdc,&#8230; Multiple names can be provided in a comma-delimited list.</dd>
-<dt>-p, &#8211;port</dt>
+<dt>-p, --port</dt>
 <dd> SATA port number of LED location, can be used if a disk name is no longer valid. 0,1,2,3,&#8230; Multiple ports can be provided in a comma-delimited list.</dd>
-<dt>-s, &#8211;status</dt>
+<dt>-s, --status</dt>
 <dd> status of the LED to set. LED status is: locate, fault, rebuild, off</dd>
-<dt>-f, &#8211;freq</dt>
+<dt>-f, --freq</dt>
 <dd> Set the frequency at which the LED should blink (in Hz). Frequency should be an integer between 1 and 10. </dd>
 </dl>
 <h2>EXAMPLES</h2>

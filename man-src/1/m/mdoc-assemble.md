@@ -13,7 +13,7 @@ description: "mdoc assemble – Compile documentation for use in monodoc(1)"
 <p> <code>mdoc assemble</code> [OPTIONS]+ PATHS+</p>
 <h2>DESCRIPTION</h2>
 <p> <code>mdoc assemble</code> creates <i>.tree</i> and <i>.zip</i> files from <i>PATHS</i> for use in the <code>monodoc</code>(1) documentation browser. </p>
-<p> The input files must have a supported <i>format</i>, specified with the <i>&#8211;format</i> option. </p>
+<p> The input files must have a supported <i>format</i>, specified with the <i>--format</i> option. </p>
 <p> The <i>.tree</i> and <i>.zip</i> files are copied into <code>monodoc</code>&#8216;s <i>sources</i> directory, alongside a <i>.source</i> file which is used by <code>monodoc</code>(1) to specify where the documentation should be displayed. </p>
 <p> The <i>.source</i> file has the following format: </p>
 <pre><code>
@@ -30,8 +30,8 @@ description: "mdoc assemble – Compile documentation for use in monodoc(1)"
 <p> The <i>/monodoc/node</i> node is an optional node that specifies where in the monodoc tree the documentation should be displayed, and <i>//node</i> elements may be nested to any depth to create trees. <i>//node/@label</i> is the label that will be displayed within the monodoc tree. </p>
 <p> <i>//node/@name</i> is the name of the monodoc tree node, and may be used as the value of the <i>/monodoc/source/@path</i> value. </p>
 <p> <i>//node/@parent</i> is the node name to use as the parent node. <i>$MONO_INSTALL_PREFIX/lib/monodoc/monodoc.xml</i> contains a list of such names, and this can be any <i>//node/@name</i> value. If the <i>//node/@parent</i> value isn&#8217;t found, then it&#8217;s inserted under the &quot;Various&quot; tree node. </p>
-<p> The <i>/monodoc/source/@provider</i> attribute specifies which format provider should be used when reading the <i>.tree</i> and <i>.zip</i> files; this <i>must</i> correspond to one of the <i>&#8211;format</i> values. </p>
-<p> The <i>/monodoc/source/@basefile</i> attribute specifies the filename prefix for the documentation files. This must be the same prefix as used with the <i>&#8211;out</i> parameter. There should be <i>no</i> filename extension on this value. </p>
+<p> The <i>/monodoc/source/@provider</i> attribute specifies which format provider should be used when reading the <i>.tree</i> and <i>.zip</i> files; this <i>must</i> correspond to one of the <i>--format</i> values. </p>
+<p> The <i>/monodoc/source/@basefile</i> attribute specifies the filename prefix for the documentation files. This must be the same prefix as used with the <i>--out</i> parameter. There should be <i>no</i> filename extension on this value. </p>
 <p> The <i>/monodoc/source/@path</i> attribute specifies the parent node in <code>monodoc</code>(1)&#8217;s tree view where the documentation will be inserted. See the <i>$MONO_INSTALL_PREFIX/lib/monodoc/monodoc.xml</i> file for a list of <i>PATH</i> values (the <i>//node/@name</i> values), or it may be a <i>//node/@name</i> value in the same <i>.source</i> file. </p>
 <p> Once the <i>BASEFILE.source</i> has been written, the documentation can be installed so that <code>monodoc</code>(1) will display the documentation with the command: </p>
 <pre>
@@ -44,7 +44,7 @@ description: "mdoc assemble – Compile documentation for use in monodoc(1)"
 <dd> Specifies the documentation format used within <i>PATHS</i>. Valid <i>FORMAT</i> values include: <i>ecma</i>, <i>ecmaspec</i>, <i>error</i>, <i>hb</i>, <i>man</i>, <i>simple</i>, and <i>xhtml</i>. </dd>
 <p> See the <i>FORMATS</i> section below for more information about these formats. </p>
 <p> The default format (if none is specifed) is <i>ecma</i>. </p>
-<p> The <i>&#8211;format</i> option may be interleaved with <i>PATHS</i> to change the format used for the remaining parameters (until the next <i>&#8211;format</i> option is seen), e.g.: </p>
+<p> The <i>--format</i> option may be interleaved with <i>PATHS</i> to change the format used for the remaining parameters (until the next <i>--format</i> option is seen), e.g.: </p>
 <pre>
   mdoc assemble -o PREFIX A B --format=man C D --format=xhtml E
 </pre>

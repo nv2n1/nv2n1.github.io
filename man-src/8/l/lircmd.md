@@ -23,8 +23,8 @@ description: "lircmd – LIRC mouse daemon translates infrared signals into mous
 <dt><code>-u</code> <code>--uinput</code></dt>
 <dd>generate Linux input events</dd></dl>
 <h2>Options</h2>
-<p>If you provide the &#8211;nodaemon option lircmd won&#8217;t fork to background. </p>
-<p> On Linux systems the &#8211;uinput option will enable automatic generation of Linux input events. lircmd will open /dev/input/uinput and inject the simulated mouse events into the Linux kernel rather than creating the /dev/lircm device.</p>
+<p>If you provide the --nodaemon option lircmd won&#8217;t fork to background. </p>
+<p> On Linux systems the --uinput option will enable automatic generation of Linux input events. lircmd will open /dev/input/uinput and inject the simulated mouse events into the Linux kernel rather than creating the /dev/lircm device.</p>
 <h2>Files</h2>
 <p>lircmd will use syslogd to output error messages. It depends on your system configuration where they will show up. </p>
 <p> The options file is by default /etc/lirc/lirc_options.conf; lircmd handles the values under the [lircd] section in this file. The location can be changed using the -O/&#8211;options-file command-line option or using the environment variable LIRC_OPTIONS_PATH. The values here are used as defaults for any option not present on command line.</p>

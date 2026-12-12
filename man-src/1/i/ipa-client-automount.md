@@ -22,8 +22,8 @@ description: "ipa-client-automount – Configure automount and NFS for IPA"
 <dt>o</dt>
 <dd> /etc/autofs_ldap_auth.conf </dd>
 <dt>By default this will use DNS discovery to attempt to determine the IPA server(s) to use. If IPA servers are discovered then the automount client will be configured to use DNS discovery.</dt>
-<dt>If DNS discovery fails or a specific server is desired, use the &#8211;server option.</dt>
-<dt>The default automount location is named default. To specify a different one use the &#8211;location option.</dt>
+<dt>If DNS discovery fails or a specific server is desired, use the --server option.</dt>
+<dt>The default automount location is named default. To specify a different one use the --location option.</dt>
 <dt>The IPA client must already be configured in order to configure automount. The IPA client is configured as part of a server installation.</dt>
 <dt>There are two ways to configure automount. The default is to use sssd to manage the automount maps. Alternatively autofs can configured to bind to LDAP over GSSAPI and authenticate using the machine&#8217;s host principal.</dt>
 <dt>The nsswitch automount service is configured to use either sss or ldap and files depending on whether SSSD is configured or not.</dt>

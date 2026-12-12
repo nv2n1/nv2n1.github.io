@@ -94,9 +94,9 @@ description: "uncrustify – C, C++, C#, D, Java and Pawn source code beautifier
 <dd> uncrustify -c my.cfg -d foo.d</dd>
 <dt>Process a source tree, output to a different tree.</dt>
 <dd> find src -name &quot;*.[ch]&quot; &gt; files.txt<br/>
- uncrustify -c my.cfg -F files.txt &#8211;prefix out</dd>
+ uncrustify -c my.cfg -F files.txt --prefix out</dd>
 <dt>Process a source tree in-place.</dt>
-<dd> uncrustify -c my.cfg &#8211;no-backup $(find src -name &quot;*.[ch]&quot;) </dd>
+<dd> uncrustify -c my.cfg --no-backup $(find src -name &quot;*.[ch]&quot;) </dd>
 </dl>
 <h2>NOTES</h2>
 <p> Use comments containing &#8216; *INDENT-OFF*&#8217; and &#8216; *INDENT-ON*&#8217; to disable processing of parts of the source file. </p>

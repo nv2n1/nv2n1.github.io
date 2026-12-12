@@ -26,12 +26,12 @@ tracker3 daemon --miner &lt;miner&gt; --resume &lt;cookie&gt;
 <p> <code>-p, --list-processes</code></p>
 <dl>
 <dd> This lists all Tracker processes in the system.</dd></dl>
-<p> *-k, &#8211;kill</p>
+<p> *-k, --kill</p>
 <dl>
 <dd> This uses SIGKILL to stop all Tracker processes found matching the parameter, if no extra parameter is passed, &quot;all&quot; will be assumed. This is not advised unless you are having problems stopping Tracker in the first place. This <code>GUARANTEES</code> death.</dd></dl>
-<p> *-t, &#8211;terminate=</p>
+<p> *-t, --terminate=</p>
 <dl>
-<dd> This uses SIGTERM to stop all Tracker processes. This is recommended over &#8211;kill because it gives the processes time to shutdown cleanly.</dd></dl>
+<dd> This uses SIGTERM to stop all Tracker processes. This is recommended over --kill because it gives the processes time to shutdown cleanly.</dd></dl>
 <p> <code>-s, --start</code></p>
 <dl>
 <dd> Starts all miners.</dd></dl>

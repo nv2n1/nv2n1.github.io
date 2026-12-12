@@ -9,7 +9,7 @@ description: "sg_rbuf – reads data using SCSI READ BUFFER command"
 
 <p>sg_rbuf &#8211; reads data using SCSI READ BUFFER command</p>
 <h2>Synopsis</h2>
-<p><code>sg_rbuf</code> [<i>&#8211;buffer=EACH</i>] [<i>&#8211;dio</i>] [<i>&#8211;help</i>] [<i>&#8211;mmap</i>] [<i>&#8211;quick</i>] [<i>&#8211;size=OVERALL</i>] [<i>&#8211;test</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i> </p>
+<p><code>sg_rbuf</code> [<i>--buffer=EACH</i>] [<i>--dio</i>] [<i>--help</i>] [<i>--mmap</i>] [<i>--quick</i>] [<i>--size=OVERALL</i>] [<i>--test</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i> </p>
 <p> <code>sg_rbuf</code> [<i>-b=EACH_KIB</i>] [<i>-d</i>] [<i>-m</i>] [<i>-q</i>] [<i>-s=OVERALL_MIB</i>] [<i>-t</i>] [<i>-v</i>] [<i>-V</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>This command reads data with the SCSI READ BUFFER command and then discards it. Typically the data being read is from a disk&#8217;s memory cache. It is assumed that the data is sourced quickly (although this is not guaranteed by the SCSI standards) so that it is faster than reading data from the media. This command is designed for timing transfer speeds across a SCSI transport. </p>
@@ -59,22 +59,22 @@ description: "sg_rbuf – reads data using SCSI READ BUFFER command"
 <h2>Exit Status</h2>
 <p>The exit status of sg_rbuf is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
 <h2>Older Command Line Options</h2>
-<p>The options in this section were the only ones available prior to sg3_utils version 1.23 . In sg3_utils version 1.23 and later these older options can be selected by either setting the SG3_UTILS_OLD_OPTS environment variable or using &#8216;&#8211;old&#8217; (or &#8216;-O) as the first option.</p>
+<p>The options in this section were the only ones available prior to sg3_utils version 1.23 . In sg3_utils version 1.23 and later these older options can be selected by either setting the SG3_UTILS_OLD_OPTS environment variable or using &#8216;--old&#8217; (or &#8216;-O) as the first option.</p>
 <dl>
 <dt><code>-b</code>=<i>EACH_KIB</i></dt>
-<dd>where <i>EACH_KIB</i> is the number of Kilobytes (i.e. 1024 byte units) to be transferred by each READ BUFFER command. Similar to the <i>&#8211;buffer=EACH</i> option in the main description but the units are different.</dd>
+<dd>where <i>EACH_KIB</i> is the number of Kilobytes (i.e. 1024 byte units) to be transferred by each READ BUFFER command. Similar to the <i>--buffer=EACH</i> option in the main description but the units are different.</dd>
 <dt><code>-d</code></dt>
-<dd>use direct IO if available. Equivalent to the <i>&#8211;dio</i> option in the main description.</dd>
+<dd>use direct IO if available. Equivalent to the <i>--dio</i> option in the main description.</dd>
 <dt><code>-m</code></dt>
-<dd>use memory mapped IO if available. Equivalent to the <i>&#8211;mmap</i> option in the main description.</dd>
+<dd>use memory mapped IO if available. Equivalent to the <i>--mmap</i> option in the main description.</dd>
 <dt><code>-N</code></dt>
 <dd>switch to the newer style options.</dd>
 <dt><code>-q</code></dt>
-<dd>only transfer the data into kernel buffers (typically by DMA from the SCSI adapter card) and do not move it into the user space. Equivalent to the <i>&#8211;quick</i> option in the main description.</dd>
+<dd>only transfer the data into kernel buffers (typically by DMA from the SCSI adapter card) and do not move it into the user space. Equivalent to the <i>--quick</i> option in the main description.</dd>
 <dt><code>-s</code>=<i>OVERALL_MIB</i></dt>
-<dd>where <i>OVERALL_MIB</i> is the size of total transfer in Megabytes (1048576 bytes). Similar to the <i>&#8211;size=OVERALL</i> option in the main description but the units are different.</dd>
+<dd>where <i>OVERALL_MIB</i> is the size of total transfer in Megabytes (1048576 bytes). Similar to the <i>--size=OVERALL</i> option in the main description but the units are different.</dd>
 <dt><code>-t</code></dt>
-<dd>times the bulk data transfer component of this command. Equivalent to the <i>&#8211;time</i> option in the main description.</dd>
+<dd>times the bulk data transfer component of this command. Equivalent to the <i>--time</i> option in the main description.</dd>
 <dt><code>-v</code></dt>
 <dd>increase level of verbosity. Can be used multiple times.</dd>
 <dt><code>-V</code></dt>

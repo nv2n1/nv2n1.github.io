@@ -78,6 +78,6 @@ description: "chkweb – runs the LaTeX parts of a CWEB file through chktex"
 <p> None.</p>
 <h2>AUTHOR</h2>
 <p> Jens T. Berger Thielemann, <i>&lt;jensthi [at] ifi.uio.no&gt;</i> </p>
-<p> This manual page was cobbled together by Clint Adams &lt;schizo [at] debian.org&gt;, based on the output of &quot;chktex &#8211;help&quot; and <a href="/docs/linux/man/1-deweb/">deweb</a>(1).</p>
+<p> This manual page was cobbled together by Clint Adams &lt;schizo [at] debian.org&gt;, based on the output of &quot;chktex --help&quot; and <a href="/docs/linux/man/1-deweb/">deweb</a>(1).</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-deweb/">deweb</a>(1), <a href="/docs/linux/man/1-chktex/">chktex</a>(1)</code> </p>

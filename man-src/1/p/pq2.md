@@ -66,13 +66,13 @@ description: "pq2 – The command line interface to a dataset meta-repository ba
 <dt><code>--outfile</code> &lt;<i>output file</i>&gt;</dt>
 <dd> Defines the file where to save the output of the analysis in binary form (ROOT file); this output can be used as starting point for a next run, allowing to run over many datasets in separate steps.</dd>
 <dt><code>--infile</code> &lt;<i>input file</i>&gt;</dt>
-<dd> Defines the ROOT file from where to fetch the output of a previous run (saved with &#8211;outfile).</dd>
+<dd> Defines the ROOT file from where to fetch the output of a previous run (saved with --outfile).</dd>
 <dt><code>-i</code> &lt;<i>ignored servers</i>&gt;</dt>
 <dd> Specify a server or a comma-separated list of servers to be ignored in the analysis; this allows to exclude, for example, the redirector.</dd>
 <dt><code>-e</code> &lt;<i>excluded servers</i>&gt;</dt>
 <dd> Specify a server or a comma-separated list of servers to be excluded from the target servers; this can be used, for example, to determine the files movements to drain a server.</dd>
 <dt><code>--plot</code> [&lt;<i>plot file</i>&gt;]</dt>
-<dd> Defines the file with the output plot with the original distribution with the server names and the +-10% limits; the extension (if known) defines the format; the default format is &#8216;png&#8217; and the default name &#8216;plot.png&#8217;. The plot can also be obtained directly from a binary output file (saved with &#8216;&#8211;outfile &lt;outfile&gt;.root&#8217;) but just specifying &#8216;&#8211;infile &lt;outfile&gt;.root &#8211;plot&#8217; </dd>
+<dd> Defines the file with the output plot with the original distribution with the server names and the +-10% limits; the extension (if known) defines the format; the default format is &#8216;png&#8217; and the default name &#8216;plot.png&#8217;. The plot can also be obtained directly from a binary output file (saved with &#8216;--outfile &lt;outfile&gt;.root&#8217;) but just specifying &#8216;--infile &lt;outfile&gt;.root --plot&#8217; </dd>
 </dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> See <i>setup-pq2</i>(1).</p>

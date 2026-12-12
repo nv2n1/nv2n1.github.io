@@ -13,7 +13,7 @@ description: "fslint-gui – A GUI wrapper for the individual fslint command lin
 <p> <code>fslint-gui</code> [<i>OPTIONS</i>] [<i>PATHS</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> fslint is a toolset to find various problems with filesystems, including duplicate files and problematic filenames etc. </p>
-<p> Individual command line tools are available in addition to the GUI and to access them, one can change to, or add to $PATH the /usr/share/fslint/fslint directory on a standard install. Each of these commands in that directory have a &#8211;help option which further details its parameters. </p>
+<p> Individual command line tools are available in addition to the GUI and to access them, one can change to, or add to $PATH the /usr/share/fslint/fslint directory on a standard install. Each of these commands in that directory have a --help option which further details its parameters. </p>
 <p> <code>findup</code> &#8211; find DUPlicate files </p>
 <p> <code>findnl</code> &#8211; find Name Lint (problems with filenames) </p>
 <p> <code>findu8</code> &#8211; find filenames with invalid utf8 encoding </p>

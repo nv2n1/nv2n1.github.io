@@ -29,15 +29,15 @@ description: "hdparm – get/set SATA/IDE device parameters"
 <dd>Check the current IDE power mode status, which will always be one of <code>unknown</code> (drive does not support this command), <code>active/idle</code> (normal operation), <code>standby</code> (low power mode, drive has spun down), or <code>sleeping</code> (lowest power mode, drive is completely shut down). The <code>-S, -y, -Y,</code> and <code>-Z</code> options can be used to manipulate the IDE power modes.</dd>
 <dt><i>-d</i></dt>
 <dd>Get/set the &quot;using_dma&quot; flag for this drive. This option now works with most combinations of drives and PCI interfaces which support DMA and which are known to the kernel IDE driver. It is also a good idea to use the appropriate <code>-X</code> option in combination with <code>-d1</code> to ensure that the drive itself is programmed for the correct DMA mode, although most BIOSs should do this for you at boot time. Using DMA nearly always gives the best performance, with fast I/O throughput and low CPU usage. But there are at least a few configurations of chipsets and drives for which DMA does not make much of a difference, or may even slow things down (on really messed up hardware!). Your mileage may vary.</dd>
-<dt><i>&#8211;dco-freeze</i></dt>
+<dt><i>--dco-freeze</i></dt>
 <dd>DCO stands for Device Configuration Overlay, a way for vendors to selectively disable certain features of a drive. The <code>--dco-freeze</code> option will freeze/lock the current drive configuration, thereby preventing software (or malware) from changing any DCO settings until after the next power-on reset.</dd>
-<dt><i>&#8211;dco-identify</i></dt>
+<dt><i>--dco-identify</i></dt>
 <dd>Query and dump information regarding drive configuration settings which can be disabled by the vendor or OEM installer. These settings show capabilities of the drive which might be disabled by the vendor for &quot;enhanced compatibility&quot;. When disabled, they are otherwise hidden and will not show in the <code>-I</code> identify output. For example, system vendors sometimes disable 48_bit addressing on large drives, for compatibility (and loss of capacity) with a specific BIOS. In such cases, <code>--dco-identify</code> will show that the drive is 48_bit capable, but <code>-I</code> will not show it, and nor will the drive accept 48_bit commands.</dd>
-<dt><i>&#8211;dco-restore</i></dt>
+<dt><i>--dco-restore</i></dt>
 <dd>Reset all drive settings, features, and accessible capacities back to factory defaults and full capabilities. This command will fail if DCO is frozen/locked, or if a <code>-Np</code> maximum size restriction has also been set. This is <code>EXTREMELY DANGEROUS</code> and will very likely cause massive loss of data. <code>DO NOT USE THIS COMMAND.</code></dd>
-<dt><i>&#8211;direct</i></dt>
+<dt><i>--direct</i></dt>
 <dd>Use the kernel&#8217;s &quot;O_DIRECT&quot; flag when performing a <code>-t</code> timing test. This bypasses the page cache, causing the reads to go directly from the drive into hdparm&#8217;s buffers, using so-called &quot;raw&quot; I/O. In many cases, this can produce results that appear much faster than the usual page cache method, giving a better indication of raw device and driver performance.</dd>
-<dt><i>&#8211;drq-hsm-error</i></dt>
+<dt><i>--drq-hsm-error</i></dt>
 <dd><code>VERY DANGEROUS, DON&#8217;T EVEN THINK ABOUT USING IT.</code> This option causes hdparm to issue an IDENTIFY command to the kernel, but incorrectly marked as a &quot;non-data&quot; command. This results in the drive being left with its DataReQust(DRQ) line &quot;stuck&quot; high. This confuses the kernel drivers, and may crash the system immediately with massive data loss. The option exists to help in testing and fortifying the kernel against similar real-world drive malfunctions. <code>VERY DANGEROUS, DO NOT USE!!</code></dd>
 <dt><i>-D</i></dt>
 <dd>Enable/disable the on-drive defect management feature, whereby the drive firmware tries to automatically manage defective sectors by relocating them to &quot;spare&quot; sectors reserved by the factory for such. Control of this feature via the <code>-D</code> option is not supported for most modern drives since ATA-4; thus this command may fail.</dd>
@@ -45,13 +45,13 @@ description: "hdparm – get/set SATA/IDE device parameters"
 <dd>Set cd/dvd drive speed. This is NOT necessary for regular operation, as the drive will automatically switch speeds on its own. But if you want to play with it, just supply a speed number after the option, usually a number like 2 or 4. This can be useful in some cases, though, to smooth out DVD video playback.</dd>
 <dt><i>-f</i></dt>
 <dd>Sync and flush the buffer cache for the device on exit. This operation is also performed internally as part of the <code>-t</code> and <code>-T</code> timings and other options.</dd>
-<dt><i>&#8211;fallocate</i></dt>
+<dt><i>--fallocate</i></dt>
 <dd>This option currently works only on ext4 and xfs filesystem types. When used, this must be the only option given. It requires two parameters: the desired file size in kibibytes (byte count divided by 1024), followed by the pathname for the new file. It will create a new file of the specified size, but without actually having to write any data to the file. This will normally complete very quickly, and without thrashing the storage device.</dd>
 <dd>E.g., create a 10 kibibyte file: <code>hdparm --fallocate 10 temp_file</code></dd>
-<dt><i>&#8211;fibmap</i></dt>
+<dt><i>--fibmap</i></dt>
 <dd>When used, this must be the only option given. It requires a file path as a parameter, and will print out a list of the block extents (sector ranges) occupied by that file on disk. Sector numbers are given as absolute LBA numbers, referenced from sector 0 of the physical device rather than from the partition or filesystem. This information can then be used for a variety of purposes, such as examining the degree of fragmentation of larger files, or determining appropriate sectors to deliberately corrupt during fault-injection testing procedures.</dd>
 <dd>This option uses the new FIEMAP (file extent map) ioctl() when available, and falls back to the older FIBMAP (file block map) ioctl() otherwise. Note that FIBMAP suffers from a 32-bit block-number interface, and thus not work beyond 8 TB or 16 TB. FIBMAP is also very slow, and does not deal well with preallocated uncommitted extents in ext4/xfs filesystems, unless a sync() is done before using this option.</dd>
-<dt><i>&#8211;fwdownload</i></dt>
+<dt><i>--fwdownload</i></dt>
 <dd>When used, this should be the only option given. It requires a file path immediately after the option, indicating where the new drive firmware should be read from. The contents of this file will be sent to the drive using the (S)ATA <code>DOWNLOAD MICROCODE</code> command, using either transfer protocol 7 (entire file at once), or, if the drive supports it, transfer protocol 3 (segmented download). This command is <code>EXTREMELY DANGEROUS</code> and could destroy both the drive and all data on it. <code>DO NOT USE THIS COMMAND.</code> The <code>--fwdownload-mode3</code> , <code>--fwdownload-mode3-max</code> , and <code>--fwdownload-mode7</code> variations on basic <code>--fwdownload</code> allow overriding automatic protocol detection in favour of forcing hdparm to use a specific transfer protocol, for testing purposes only.</dd>
 <dt><i>-F</i></dt>
 <dd>Flush the on-drive write cache buffer (older drives may not implement this).</dd>
@@ -63,17 +63,17 @@ description: "hdparm – get/set SATA/IDE device parameters"
 <dd>Read the temperature from some (mostly Hitachi) drives. Also reports if the temperature is within operating condition range (this may not be reliable). Does not cause the drive to spin up if idle.</dd>
 <dt><i>-i</i></dt>
 <dd>Display the identification info which the kernel drivers (IDE, libata) have stored from boot/configuration time. This may differ from the current information obtainable directly from the drive itself with the <code>-I</code> option. The data returned may or may not be current, depending on activity since booting the system. For a more detailed interpretation of the identification info, refer to <i>AT Attachment Interface for Disk Drives,</i> ANSI ASC X3T9.2 working draft, revision 4a, April 19/93, and later editions.</dd>
-<dt><i>&#8211;idle-immediate</i></dt>
+<dt><i>--idle-immediate</i></dt>
 <dd>Issue an ATA IDLE_IMMEDIATE command, to put the drive into a lower power state. Usually the device remains spun-up.</dd>
-<dt><i>&#8211;idle-unload</i></dt>
+<dt><i>--idle-unload</i></dt>
 <dd>Issue an ATA IDLE_IMMEDIATE_WITH_UNLOAD command, to unload or park the heads and put the drive into a lower power state. Usually the device remains spun-up.</dd>
 <dt><i>-I</i></dt>
 <dd>Request identification info directly from the drive, which is displayed in a new expanded format with considerably more detail than with the older <code>-i</code> option.</dd>
-<dt><i>&#8211;Iraw &lt;pathname&gt;</i></dt>
+<dt><i>--Iraw &lt;pathname&gt;</i></dt>
 <dd>This option dumps the drive&#8217;s identify data in raw binary to the specified file.</dd>
-<dt><i>&#8211;Istdin</i></dt>
+<dt><i>--Istdin</i></dt>
 <dd>This is a special variation on the <code>-I</code> option, which accepts a drive identification block as standard input instead of using a /dev/hd* parameter. The format of this block must be <code>exactly</code> the same as that found in the /proc/ide/*/hd*/identify &quot;files&quot;, or that produced by the <code>--Istdout</code> option described below. This variation is designed for use with collected &quot;libraries&quot; of drive identification information, and can also be used on ATAPI drives which may give media errors with the standard mechanism. When <code>--Istdin</code> is used, it must be the *only* parameter given.</dd>
-<dt><i>&#8211;Istdout</i></dt>
+<dt><i>--Istdout</i></dt>
 <dd>This option dumps the drive&#8217;s identify data in hex to stdout, in a format similar to that from /proc/ide/*/identify, and suitable for later use with the <code>--Istdin</code> option.</dd>
 <dt><i>-J</i></dt>
 <dd>Get/set the Western Digital (WD) Green Drive&#8217;s &quot;idle3&quot; timeout value. This timeout controls how often the drive parks its heads and enters a low power consumption state. The factory default is eight (8) seconds, which is a very poor choice for use with Linux. Leaving it at the default will result in hundreds of thousands of head load/unload cycles in a very short period of time. The drive mechanism is only rated for 300,000 to 1,000,000 cycles, so leaving it at the default could result in premature failure, not to mention the performance impact of the drive often having to wake-up before doing routine I/O.</dd>
@@ -87,7 +87,7 @@ description: "hdparm – get/set SATA/IDE device parameters"
 <dd>Set the drive&#8217;s doorlock flag. Setting this to <code>1</code> will lock the door mechanism of some removable hard drives (e.g., Syquest, ZIP, Jazz..), and setting it to <code>0</code> will unlock the door mechanism. Normally, Linux maintains the door locking mechanism automatically, depending on drive usage (locked whenever a filesystem is mounted). But on system shutdown, this can be a nuisance if the root partition is on a removable disk, since the root partition is left mounted (read-only) after shutdown. So, by using this command to unlock the door <code>after</code> the root filesystem is remounted read-only, one can then remove the cartridge from the drive after shutdown.</dd>
 <dt><i>-m</i></dt>
 <dd>Get/set sector count for multiple sector I/O on the drive. A setting of <code>0</code> disables this feature. Multiple sector mode (aka IDE Block Mode), is a feature of most modern IDE hard drives, permitting the transfer of multiple sectors per I/O interrupt, rather than the usual one sector per interrupt. When this feature is enabled, it typically reduces operating system overhead for disk I/O by 30-50%. On many systems, it also provides increased data throughput of anywhere from 5% to 50%. Some drives, however (most notably the WD Caviar series), seem to run slower with multiple mode enabled. Your mileage may vary. Most drives support the minimum settings of 2, 4, 8, or 16 (sectors). Larger settings may also be possible, depending on the drive. A setting of 16 or 32 seems optimal on many systems. Western Digital recommends lower settings of 4 to 8 on many of their drives, due tiny (32 KiB) drive buffers and non-optimized buffering algorithms. The <code>-i</code> option can be used to find the maximum setting supported by an installed drive (look for MaxMultSect in the output). Some drives claim to support multiple mode, but lose data at some settings. Under rare circumstances, such failures can result in <code>massive filesystem corruption.</code></dd>
-<dt><i>&#8211;make-bad-sector</i></dt>
+<dt><i>--make-bad-sector</i></dt>
 <dd>Deliberately create a bad sector (aka. &quot;media error&quot;) on the disk. <code>EXCEPTIONALLY DANGEROUS. DO NOT USE THIS OPTION!!</code> This can be useful for testing of device/RAID error recovery mechanisms. The sector number is given as a (base10) parameter after the option. Depending on the device, hdparm will choose one of two possible ATA commands for corrupting the sector. The WRITE_LONG works on most drives, but only up to the 28-bit sector boundary. Some very recent drives (2008) may support the new WRITE_UNCORRECTABLE_EXT command, which works for any LBA48 sector. If available, hdparm will use that in preference to WRITE_LONG. The WRITE_UNCORRECTABLE_EXT command itself presents a choice of how the new bad sector should behave. By default, it will look like any other bad sector, and the drive may take some time to retry and fail on subsequent READs of the sector. However, if a single letter <code>f</code> is prepended immediately in front of the first digit of the sector number parameter, then hdparm will issue a &quot;flagged&quot; WRITE_UNCORRECTABLE_EXT, which causes the drive to merely flag the sector as bad (rather than genuinely corrupt it), and subsequent READs of the sector will fail immediately (rather than after several retries). Note also that the <code>--repair-sector</code> option can be used to restore (any) bad sectors when they are no longer needed, including sectors that were genuinely bad (the drive will likely remap those to a fresh area on the media).</dd>
 <dt><i>-M</i></dt>
 <dd>Get/set Automatic Acoustic Management (AAM) setting. Most modern harddisk drives have the ability to speed down the head movements to reduce their noise output. The possible values are between 0 and 254. 128 is the most quiet (and therefore slowest) setting and 254 the fastest (and loudest). Some drives have only two levels (quiet / fast), while others may have different levels between 128 and 254. At the moment, most drives only support 3 options, off, quiet, and fast. These have been assigned the values 0, 128, and 254 at present, respectively, but integer space has been incorporated for future expansion, should this change.</dd>
@@ -95,13 +95,13 @@ description: "hdparm – get/set SATA/IDE device parameters"
 <dd>Get or set the &quot;ignore_write_errors&quot; flag in the driver. Do NOT play with this without grokking the driver source code first.</dd>
 <dt><i>-N</i></dt>
 <dd>Get/set max visible number of sectors, also known as the <code>Host Protected Area</code> setting. Without a parameter, <code>-N</code> displays the current setting, which is reported as two values: the first gives the current max sectors setting, and the second shows the native (real) hardware limit for the disk. The difference between these two values indicates how many sectors of the disk are currently hidden from the operating system, in the form of a <code>Host Protected Area (HPA).</code> This area is often used by computer makers to hold diagnostic software, and/or a copy of the originally provided operating system for recovery purposes. Another possible use is to hide the true capacity of a very large disk from a BIOS/system that cannot normally cope with drives of that size (e.g., most current {2010} BIOSs cannot deal with drives larger than 2 TB, so an HPA could be used to cause a 3 TB drive to report itself as a 2 TB drive). To change the current max (VERY DANGEROUS, DATA LOSS IS EXTREMELY LIKELY), a new value should be provided (in base10) immediately following the <code>-N</code> option. This value is specified as a count of sectors, rather than the &quot;max sector address&quot; of the drive. Drives have the concept of a temporary (volatile) setting which is lost on the next hardware reset, as well as a more permanent (non-volatile) value which survives resets and power cycles. By default, <code>-N</code> affects only the temporary (volatile) setting. To change the permanent (non-volatile) value, prepend a leading <code>p</code> character immediately before the first digit of the value. Drives are supposed to allow only a single permanent change per session. A hardware reset (or power cycle) is required before another permanent <code>-N</code> operation can succeed. Note that any attempt to set this value may fail if the disk is being accessed by other software at the same time. This is because setting the value requires a pair of back-to-back drive commands, but there is no way to prevent some other command from being inserted between them by the kernel. So if it fails initially, just try again. Kernel support for <code>-N</code> is buggy for many adapter types across many kernel versions, in that an incorrect (too small) max size value is sometimes reported. As of the 2.6.27 kernel, this does finally seem to be working on most hardware.</dd>
-<dt><i>&#8211;offset</i></dt>
+<dt><i>--offset</i></dt>
 <dd>Offsets to given number of GiB (1024*1024*1024) when performing <code>-t</code> timings of device reads. Speed changes (about twice) along many mechanical drives. Usually the maximum is at the beginning, but not always. Solid-state drives (SSDs) should show similar timings regardless of offset.</dd>
 <dt><i>-p</i></dt>
 <dd>Attempt to reprogram the IDE interface chipset for the specified PIO mode, or attempt to auto-tune for the &quot;best&quot; PIO mode supported by the drive. This feature is supported in the kernel for only a few &quot;known&quot; chipsets, and even then the support is iffy at best. Some IDE chipsets are unable to alter the PIO mode for a single drive, in which case this option may cause the PIO mode for <i>both</i> drives to be set. Many IDE chipsets support either fewer or more than the standard six (0 to 5) PIO modes, so the exact speed setting that is actually implemented will vary by chipset/driver sophistication. <i>Use with extreme caution!</i> This feature includes zero protection for the unwary, and an unsuccessful outcome may result in <i>severe filesystem corruption!</i></dd>
 <dt><i>-P</i></dt>
 <dd>Set the maximum sector count for the drive&#8217;s internal prefetch mechanism. Not all drives support this feature, and it was dropped from the official spec as of ATA-4.</dd>
-<dt><i>&#8211;prefer-ata12</i></dt>
+<dt><i>--prefer-ata12</i></dt>
 <dd>When using the SAT (SCSI ATA Translation) protocol, hdparm normally prefers to use the 16-byte command format whenever possible. But some USB drive enclosures don&#8217;t work correctly with 16-byte commands. This option can be used to force use of the smaller 12-byte command format with such drives. hdparm will still revert to 16-byte commands for things that cannot be done with the 12-byte format (e.g., sector accesses beyond 28-bits).</dd>
 <dt><i>-q</i></dt>
 <dd>Handle the next option quietly, suppressing normal output (but not error messages). This is useful for reducing screen clutter when running from system startup scripts. Not applicable to the <code>-i</code> or <code>-v</code> or <code>-t</code> or <code>-T</code> options.</dd>
@@ -111,24 +111,24 @@ description: "hdparm – get/set SATA/IDE device parameters"
 <dd>Get/set read-only flag for the device. When set, Linux disallows write operations on the device.</dd>
 <dt><i>-R</i></dt>
 <dd>Get/set Write-Read-Verify feature, if the drive supports it. Usage: <code>-R0</code> (disable) or <code>-R1</code> (enable). This feature is intended to have the drive firmware automatically read-back any data that is written by software, to verify that the data was successfully written. This is generally overkill, and can slow down disk writes by as much as a factor of two (or more).</dd>
-<dt><i>&#8211;read-sector</i></dt>
+<dt><i>--read-sector</i></dt>
 <dd>Reads from the specified sector number, and dumps the contents in hex to standard output. The sector number must be given (base10) after this option. hdparm will issue a low-level read (completely bypassing the usual block layer read/write mechanisms) for the specified sector. This can be used to definitively check whether a given sector is bad (media error) or not (doing so through the usual mechanisms can sometimes give false positives).</dd>
-<dt><i>&#8211;repair-sector</i></dt>
+<dt><i>--repair-sector</i></dt>
 <dd>This is an alias for the <code>--write-sector</code> option. VERY DANGEROUS.</dd>
 <dt><i>-s</i></dt>
 <dd>Enable/disable the power-on in standby feature, if supported by the drive. <code>VERY DANGEROUS.</code> Do not use unless you are absolutely certain that both the system BIOS (or firmware) and the operating system kernel (Linux &gt;= 2.6.22) support probing for drives that use this feature. When enabled, the drive is powered-up in the <code>standby</code> mode to allow the controller to sequence the spin-up of devices, reducing the instantaneous current draw burden when many drives share a power supply. Primarily for use in large RAID setups. This feature is usually disabled and the drive is powered-up in the <code>active</code> mode (see -C above). Note that a drive may also allow enabling this feature by a jumper. Some SATA drives support the control of this feature by pin 11 of the SATA power connector. In these cases, this command may be unsupported or may have no effect.</dd>
 <dt><i>-S</i></dt>
 <dd>Put the drive into idle (low-power) mode, and also set the standby (spindown) timeout for the drive. This timeout value is used by the drive to determine how long to wait (with no disk activity) before turning off the spindle motor to save power. Under such circumstances, the drive may take as long as 30 seconds to respond to a subsequent disk access, though most drives are much quicker. The encoding of the timeout value is somewhat peculiar. A value of zero means &quot;timeouts are disabled&quot;: the device will not automatically enter standby mode. Values from 1 to 240 specify multiples of 5 seconds, yielding timeouts from 5 seconds to 20 minutes. Values from 241 to 251 specify from 1 to 11 units of 30 minutes, yielding timeouts from 30 minutes to 5.5 hours. A value of 252 signifies a timeout of 21 minutes. A value of 253 sets a vendor-defined timeout period between 8 and 12 hours, and the value 254 is reserved. 255 is interpreted as 21 minutes plus 15 seconds. Note that some older drives may have very different interpretations of these values.</dd>
-<dt><i>&#8211;set-sector-size</i></dt>
+<dt><i>--set-sector-size</i></dt>
 <dd>For drives which support reconfiguring of the Logical Sector Size, this flag can be used to specify the new desired sector size in bytes. <code>VERY DANGEROUS. This most likely will scramble all data on the drive.</code> The specified size must be one of 512, 520, 528, 4096, 4160, or 4224. Very few drives support values other than 512 and 4096. Eg. <code>hdparm --set-sector-size 4096 /dev/sdb</code></dd>
 <dt><i>-t</i></dt>
 <dd>Perform timings of device reads for benchmark and comparison purposes. For meaningful results, this operation should be repeated 2-3 times on an otherwise inactive system (no other active processes) with at least a couple of megabytes of free memory. This displays the speed of reading through the buffer cache to the disk without any prior caching of data. This measurement is an indication of how fast the drive can sustain sequential data reads under Linux, without any filesystem overhead. To ensure accurate measurements, the buffer cache is flushed during the processing of <i>-t</i> using the BLKFLSBUF ioctl.</dd>
 <dt><i>-T</i></dt>
 <dd>Perform timings of cache reads for benchmark and comparison purposes. For meaningful results, this operation should be repeated 2-3 times on an otherwise inactive system (no other active processes) with at least a couple of megabytes of free memory. This displays the speed of reading directly from the Linux buffer cache without disk access. This measurement is essentially an indication of the throughput of the processor, cache, and memory of the system under test.</dd>
-<dt><i>&#8211;trim-sector-ranges</i></dt>
+<dt><i>--trim-sector-ranges</i></dt>
 <dd>For Solid State Drives (SSDs). <code>EXCEPTIONALLY DANGEROUS. DO NOT USE THIS OPTION!!</code> Tells the drive firmware to discard unneeded data sectors, destroying any data that may have been present within them. This makes those sectors available for immediate use by the firmware&#8217;s garbage collection mechanism, to improve scheduling for wear-leveling of the flash media. This option expects one or more sector range pairs immediately after the option: an LBA starting address, a colon, and a sector count (max 65535), with no intervening spaces. <code>EXCEPTIONALLY DANGEROUS. DO NOT USE THIS OPTION!!</code></dd>
 <dd>E.g., <code>hdparm --trim-sector-ranges 1000:4 7894:16 /dev/sdz</code></dd>
-<dt><i>&#8211;trim-sector-ranges-stdin</i></dt>
+<dt><i>--trim-sector-ranges-stdin</i></dt>
 <dd>Identical to <code>--trim-sector-ranges</code> above, except the list of lba:count pairs is read from stdin rather than being specified on the command line. This can be used to avoid problems with excessively long command lines. It also permits batching of many more sector ranges into single commands to the drive, up to the currently configured transfer limit (max_sectors_kb).</dd>
 <dt><i>-u</i></dt>
 <dd>Get/set the interrupt-unmask flag for the drive. A setting of <code>1</code> permits the driver to unmask other interrupts during processing of a disk interrupt, which greatly improves Linux&#8217;s responsiveness and eliminates &quot;serial port overrun&quot; errors. <code>Use this feature with caution:</code> some drive/controller combinations do not tolerate the increased I/O latencies possible when this feature is enabled, resulting in <code>massive filesystem corruption.</code> In particular, <code>CMD-640B</code> and <code>RZ1000</code> (E)IDE interfaces can be <code>unreliable</code> (due to a hardware flaw) when this option is used with kernel versions earlier than 2.0.13. Disabling the <code>IDE prefetch</code> feature of these interfaces (usually a BIOS/CMOS setting) provides a safe fix for the problem for use with earlier kernels.</dd>
@@ -136,11 +136,11 @@ description: "hdparm – get/set SATA/IDE device parameters"
 <dd>Display some basic settings, similar to -acdgkmur for IDE. This is also the default behaviour when no options are specified.</dd>
 <dt><i>-V</i></dt>
 <dd>Display program version and exit immediately.</dd>
-<dt><i>&#8211;verbose</i></dt>
+<dt><i>--verbose</i></dt>
 <dd>Display extra diagnostics from some commands.</dd>
 <dt><i>-w</i></dt>
 <dd>Perform a device reset <code>(DANGEROUS).</code> Do NOT use this option. It exists for unlikely situations where a reboot might otherwise be required to get a confused drive back into a useable state.</dd>
-<dt><i>&#8211;write-sector</i></dt>
+<dt><i>--write-sector</i></dt>
 <dd>Writes zeros to the specified sector number. VERY DANGEROUS. The sector number must be given (base10) after this option. hdparm will issue a low-level write (completely bypassing the usual block layer read/write mechanisms) to the specified sector. This can be used to force a drive to repair a bad sector (media error).</dd>
 <dt><i>-W</i></dt>
 <dd>Get/set the IDE/SATA drive&#8217;s write-caching feature.</dd>
@@ -157,28 +157,28 @@ description: "hdparm – get/set SATA/IDE device parameters"
 <h2>ATA Security Feature Set</h2>
 <p>These switches are <code>DANGEROUS</code> to experiment with, and might not work with some kernels. <code>USE AT YOUR OWN RISK.</code></p>
 <dl>
-<dt><i>&#8211;security-help</i></dt>
-<dd>Display terse usage info for all of the &#8211;security-* options.</dd>
-<dt><i>&#8211;security-freeze</i></dt>
-<dd>Freeze the drive&#8217;s security settings. The drive does not accept any security commands until next power-on reset. Use this function in combination with &#8211;security-unlock to protect drive from any attempt to set a new password. Can be used standalone, too. No other options are permitted on the command line with this one.</dd>
-<dt><i>&#8211;security-prompt-for-password</i></dt>
-<dd>Prompt for the &#8211;security PWD rather than getting from the command line args. This avoids having passwords show up in shell history or in /proc/self/cmdline during execution.</dd>
-<dt><i>&#8211;security-unlock PWD</i></dt>
-<dd>Unlock the drive, using password PWD. Password is given as an ASCII string and is padded with NULs to reach 32 bytes. The applicable drive password is selected with the &#8211;user-master switch (default is &quot;user&quot; password). No other options are permitted on the command line with this one.</dd>
-<dt><i>&#8211;security-set-pass PWD</i></dt>
-<dd>Lock the drive, using password PWD (Set Password) <code>(DANGEROUS).</code> Password is given as an ASCII string and is padded with NULs to reach 32 bytes. Use the special password <code>NULL</code> to set an empty password. The applicable drive password is selected with the &#8211;user-master switch (default is &quot;user&quot; password) and the applicable security mode with the &#8211;security-mode switch. No other options are permitted on the command line with this one.</dd>
-<dt><i>&#8211;security-disable PWD</i></dt>
-<dd>Disable drive locking, using password PWD. Password is given as an ASCII string and is padded with NULs to reach 32 bytes. The applicable drive password is selected with the &#8211;user-master switch (default is &quot;user&quot; password). No other options are permitted on the command line with this one.</dd>
-<dt><i>&#8211;security-erase PWD</i></dt>
-<dd>Erase (locked) drive, using password PWD <code>(DANGEROUS).</code> Password is given as an ASCII string and is padded with NULs to reach 32 bytes. Use the special password <code>NULL</code> to represent an empty password. The applicable drive password is selected with the &#8211;user-master switch (default is &quot;user&quot; password). No other options are permitted on the command line with this one.</dd>
-<dt><i>&#8211;security-erase-enhanced PWD</i></dt>
-<dd>Enhanced erase (locked) drive, using password PWD <code>(DANGEROUS).</code> Password is given as an ASCII string and is padded with NULs to reach 32 bytes. The applicable drive password is selected with the &#8211;user-master switch (default is &quot;user&quot; password). No other options are permitted on the command line with this one.</dd>
-<dt><i>&#8211;user-master USER</i></dt>
-<dd>Specifies which password (user/master) to select. <code>Defaults to user password.</code> Only useful in combination with &#8211;security-unlock, &#8211;security-set-pass, &#8211;security-disable, &#8211;security-erase or &#8211;security-erase-enhanced.<br/>
+<dt><i>--security-help</i></dt>
+<dd>Display terse usage info for all of the --security-* options.</dd>
+<dt><i>--security-freeze</i></dt>
+<dd>Freeze the drive&#8217;s security settings. The drive does not accept any security commands until next power-on reset. Use this function in combination with --security-unlock to protect drive from any attempt to set a new password. Can be used standalone, too. No other options are permitted on the command line with this one.</dd>
+<dt><i>--security-prompt-for-password</i></dt>
+<dd>Prompt for the --security PWD rather than getting from the command line args. This avoids having passwords show up in shell history or in /proc/self/cmdline during execution.</dd>
+<dt><i>--security-unlock PWD</i></dt>
+<dd>Unlock the drive, using password PWD. Password is given as an ASCII string and is padded with NULs to reach 32 bytes. The applicable drive password is selected with the --user-master switch (default is &quot;user&quot; password). No other options are permitted on the command line with this one.</dd>
+<dt><i>--security-set-pass PWD</i></dt>
+<dd>Lock the drive, using password PWD (Set Password) <code>(DANGEROUS).</code> Password is given as an ASCII string and is padded with NULs to reach 32 bytes. Use the special password <code>NULL</code> to set an empty password. The applicable drive password is selected with the --user-master switch (default is &quot;user&quot; password) and the applicable security mode with the --security-mode switch. No other options are permitted on the command line with this one.</dd>
+<dt><i>--security-disable PWD</i></dt>
+<dd>Disable drive locking, using password PWD. Password is given as an ASCII string and is padded with NULs to reach 32 bytes. The applicable drive password is selected with the --user-master switch (default is &quot;user&quot; password). No other options are permitted on the command line with this one.</dd>
+<dt><i>--security-erase PWD</i></dt>
+<dd>Erase (locked) drive, using password PWD <code>(DANGEROUS).</code> Password is given as an ASCII string and is padded with NULs to reach 32 bytes. Use the special password <code>NULL</code> to represent an empty password. The applicable drive password is selected with the --user-master switch (default is &quot;user&quot; password). No other options are permitted on the command line with this one.</dd>
+<dt><i>--security-erase-enhanced PWD</i></dt>
+<dd>Enhanced erase (locked) drive, using password PWD <code>(DANGEROUS).</code> Password is given as an ASCII string and is padded with NULs to reach 32 bytes. The applicable drive password is selected with the --user-master switch (default is &quot;user&quot; password). No other options are permitted on the command line with this one.</dd>
+<dt><i>--user-master USER</i></dt>
+<dd>Specifies which password (user/master) to select. <code>Defaults to user password.</code> Only useful in combination with --security-unlock, --security-set-pass, --security-disable, --security-erase or --security-erase-enhanced.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;user password<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;master password </dd>
-<dt><i>&#8211;security-mode MODE</i></dt>
-<dd>Specifies which security mode (high/maximum) to set. <code>Defaults to high.</code> Only useful in combination with &#8211;security-set-pass.<br/>
+<dt><i>--security-mode MODE</i></dt>
+<dd>Specifies which security mode (high/maximum) to set. <code>Defaults to high.</code> Only useful in combination with --security-set-pass.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;h&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;high security<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maximum security </dd>
 <p> <code>THIS FEATURE IS EXPERIMENTAL AND NOT WELL TESTED. USE AT YOUR OWN RISK.</code></dl>

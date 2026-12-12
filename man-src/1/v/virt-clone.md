@@ -13,10 +13,10 @@ description: "virt-clone – clone existing virtual machine images"
 <p> <code>virt-clone</code> [OPTION]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>virt-clone</code> is a command line tool for cloning existing virtual machine images using the <tt>&quot;libvirt&quot;</tt> hypervisor management library. It will copy the disk images of any existing virtual machine, and define a new guest with an identical virtual hardware configuration. Elements which require uniqueness will be updated to avoid a clash between old and new guests. </p>
-<p> By default, virt-clone will show an error if the necessary information to clone the guest is not provided. The &#8211;auto-clone option will generate all needed input, aside from the source guest to clone. </p>
+<p> By default, virt-clone will show an error if the necessary information to clone the guest is not provided. The --auto-clone option will generate all needed input, aside from the source guest to clone. </p>
 <p> Please note, virt-clone does not change anything _inside_ the guest OS, it only duplicates disks and does host side changes. So things like changing passwords, changing static IP address, etc are outside the scope of this tool. For these types of changes, please see <code>virt-sysprep</code>.</p>
 <h2>GENERAL OPTIONS</h2>
-<p> Most options are not required. Minimum requirements are &#8211;original or &#8211;original-xml (to specify the guest to clone), &#8211;name, and appropriate storage options via -file.</p>
+<p> Most options are not required. Minimum requirements are --original or --original-xml (to specify the guest to clone), --name, and appropriate storage options via -file.</p>
 <dl>
 <dt><code>--connect</code> URI</dt>
 <dd> Connect to a non-default hypervisor. See <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1) for details</dd>
@@ -49,9 +49,9 @@ description: "virt-clone – clone existing virtual machine images"
 <dt><code>--nonsparse</code></dt>
 <dd> Fully allocate the new storage if the path being cloned is a sparse file. See <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1) for more details on sparse vs. nonsparse.</dd>
 <dt><code>--preserve-data</code></dt>
-<dd> No storage is cloned: disk images specific by &#8211;file are preserved as is, and referenced in the new clone XML. This is useful if you want to clone a VM XML template, but not the storage contents.</dd>
+<dd> No storage is cloned: disk images specific by --file are preserved as is, and referenced in the new clone XML. This is useful if you want to clone a VM XML template, but not the storage contents.</dd>
 <dt><code>--reflink</code></dt>
-<dd> When &#8211;reflink is specified, perform a lightweight copy. This is much faster if source images and destination images are all on the same btrfs filesystem. If COW copy is not possible, then virt-clone fails.</dd>
+<dd> When --reflink is specified, perform a lightweight copy. This is much faster if source images and destination images are all on the same btrfs filesystem. If COW copy is not possible, then virt-clone fails.</dd>
 <dt><code>-m</code> MAC</dt>
 <dt><code>--mac</code> MAC</dt>
 <dd> Fixed MAC address for the guest; If this parameter is omitted, or the value <tt>&quot;RANDOM&quot;</tt> is specified a suitable address will be randomly generated. Addresses are applied sequentially to the networks as they are listed in the original guest XML.</dd>

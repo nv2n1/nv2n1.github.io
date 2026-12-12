@@ -66,11 +66,11 @@ description: "pdfroff – create PDF documents using groff"
 <dd> This collation step may be required to move <i>tables of contents</i> to the start of the finished PDF document, when formatting with traditional macro packages, which print them at the end. However, users should not normally need to specify <i>PDFROFF_COLLATE</i>, (and indeed, are not encouraged to do so). If unspecified, <code>pdfroff</code> uses <code><a href="/docs/linux/man/1-sed/">sed</a></code>(1) by default, which normally suffices.</dd>
 <dd> If <i>PDFROFF_COLLATE</i> <i>is</i> specified, then it must act as a filter, accepting a list of file name arguments, and write its output to the <i>stdout</i> stream, whence it is piped to the <i>PDFROFF_POSTPROCESSOR_COMMAND</i>, to produce the finished PDF output.</dd>
 <dd> When specifying <i>PDFROFF_COLLATE</i>, it is normally necessary to also specify <i>PDFROFF_KILL_NULL_PAGES</i>.</dd>
-<dd> <i>PDFROFF_COLLATE</i> is ignored, if <code>pdfroff</code> is invoked with the <i>&#8211;no-kill-null-pages</i> option.</dd>
+<dd> <i>PDFROFF_COLLATE</i> is ignored, if <code>pdfroff</code> is invoked with the <i>--no-kill-null-pages</i> option.</dd>
 <dt><i>PDFROFF_KILL_NULL_PAGES</i></dt>
 <dd> Specifies options to be passed to the <i>PDFROFF_COLLATE</i> program.</dd>
 <dd> It should not normally be necessary to specify <i>PDFROFF_KILL_NULL_PAGES</i>. The internal default is a <code><a href="/docs/linux/man/1-sed/">sed</a></code>(1) script, which is intended to remove completely blank pages from the collated output stream, and which should be appropriate in most applications of <code>pdfroff</code>. However, if any alternative to <code><a href="/docs/linux/man/1-sed/">sed</a></code>(1) is specified for <i>PDFROFF_COLLATE</i>, then it is likely that a corresponding alternative specification for <i>PDFROFF_KILL_NULL_PAGES</i> is required.</dd>
-<dd> As in the case of <i>PDFROFF_COLLATE</i>, <i>PDFROFF_KILL_NULL_PAGES</i> is ignored, if <code>pdfroff</code> is invoked with the <i>&#8211;no-kill-null-pages</i> option.</dd>
+<dd> As in the case of <i>PDFROFF_COLLATE</i>, <i>PDFROFF_KILL_NULL_PAGES</i> is ignored, if <code>pdfroff</code> is invoked with the <i>--no-kill-null-pages</i> option.</dd>
 <dt><i>PDFROFF_POSTPROCESSOR_COMMAND</i></dt>
 <dd> Specifies the command to be used for the final document conversion from PostScript intermediate output to PDF. It must behave as a filter, writing its output to the <i>stdout</i> stream, and must accept an arbitrary number of <i>files &#8230;</i> arguments, with the special case of <i>&#8211;</i> representing the <i>stdin</i> stream.</dd>
 <dd> If unspecified, <i>PDFROFF_POSTPROCESSOR_COMMAND</i> defaults to</dd>

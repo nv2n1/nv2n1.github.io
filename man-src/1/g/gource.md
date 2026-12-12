@@ -27,7 +27,7 @@ description: "Gource – a software version control visualization"
 <dt><code> --stop-position POSITION</code></dt>
 <dd> Stop (exit) at some position in the log (does not work with STDIN).</dd>
 <dt><code> --stop-on-idle</code></dt>
-<dd> Stop on break in activity. May be combined with &#8211;stop-position.</dd>
+<dd> Stop on break in activity. May be combined with --stop-position.</dd>
 <dt><code> --stop-at-end</code></dt>
 <dd> Stop (exit) at the end of the log / stream.</dd>
 <dt><code> --loop</code></dt>
@@ -109,19 +109,19 @@ description: "Gource – a software version control visualization"
 <dt><code>--output-ppm-stream FILE</code></dt>
 <dd> Write frames as PPM to a file (&#8216;-&#8216; for STDOUT).</dd>
 <dt><code>--output-framerate FPS</code></dt>
-<dd> Framerate of output (used with &#8211;output-ppm-stream).</dd>
+<dd> Framerate of output (used with --output-ppm-stream).</dd>
 <dt><code>path</code></dt>
-<dd> Either a Git or Mercurial directory, a pre-generated log file (see &#8211;git-log-command, &#8211;hg-log-command or the custom log format) or &#8216;-&#8216; to read STDIN. If path is ommited <i>gource</i> will attempt to read a log from the current directory.</dd></dl>
+<dd> Either a Git or Mercurial directory, a pre-generated log file (see --git-log-command, --hg-log-command or the custom log format) or &#8216;-&#8216; to read STDIN. If path is ommited <i>gource</i> will attempt to read a log from the current directory.</dd></dl>
 <h2>GIT AND MERCURIAL EXAMPLES</h2>
 <p> View the log of the respository in the current path: </p>
 <p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i>gource</i> </p>
 <p> View the log of a project in the specified directory: </p>
 <p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i>gource</i> my-project-dir </p>
-<p> Save a copy of the log using in a special log format and play it back (example is for Git, Mercurial users see &#8211;hg-log-command): </p>
+<p> Save a copy of the log using in a special log format and play it back (example is for Git, Mercurial users see --hg-log-command): </p>
 <p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; cd my-git-project<br/>
- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `<i>gource</i> &#8211;git-log-command` &gt; my-git-project.log<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `<i>gource</i> --git-log-command` &gt; my-git-project.log<br/>
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i>gource</i> my-git-project.log </p>
-<p> NOTE: &#8211;git-log-command assumes you have a recent version of git that supports all the options. You may need to modify the command line to work with an older version (changing %aN to %an for instance). </p>
+<p> NOTE: --git-log-command assumes you have a recent version of git that supports all the options. You may need to modify the command line to work with an older version (changing %aN to %an for instance). </p>
 <h2>OTHER VERSION CONTROL SYSTEMS</h2>
 <p> The Gource homepage has guides and examples for using Gource with other version control systems: </p>
 <p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; CVS &#8211; <a rel="nofollow" href="http://code.google.com/p/gource/wiki/CVS">http://code.google.com/p/gource/wiki/CVS</a><br/>
@@ -137,7 +137,7 @@ description: "Gource – a software version control visualization"
 <p> See the guide on the homepage for examples of recording videos with Gource: </p>
 <p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a rel="nofollow" href="http://code.google.com/p/gource/wiki/Videos">http://code.google.com/p/gource/wiki/Videos</a> </p>
 <h2>INTERFACE</h2>
-<p> The time shown in the top left of the screen is set initially from the first log entry read and is incremented according to the simulation speed (&#8211;seconds-per-day). </p>
+<p> The time shown in the top left of the screen is set initially from the first log entry read and is incremented according to the simulation speed (--seconds-per-day). </p>
 <p> Pressing SPACE at any time will pause/unpause the simulation. While paused you may use the mouse to inspect the detail of individual files and users. </p>
 <p> TAB cycles through selecting the current visible users. </p>
 <p> The camera mode, either tracking activity, or showing the entire code tree, can be toggled using the V key. </p>

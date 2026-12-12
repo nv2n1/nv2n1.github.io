@@ -35,83 +35,83 @@ A-- - B-- - C origin / master / D-- - E-- - F-- - G-- - H master
 <p> In Git 1.7.0 or later, to cancel a conflicting merge, use <code>git reset --merge</code>. <code>Warning</code>: In older versions of Git, running <i>git pull</i> with uncommitted changes is discouraged: while possible, it leaves you in a state that may be hard to back out of in the case of a conflict. </p>
 <p> If any of the remote changes overlap with local uncommitted changes, the merge will be automatically canceled and the work tree untouched. It is generally best to get any local changes in working order before pulling or stash them away with <code><a href="/docs/linux/man/1-git-stash/">git-stash</a></code>(1).</p>
 <h2>OPTIONS</h2>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> This is passed to both underlying git-fetch to squelch reporting of during transfer, and underlying git-merge to squelch output during merging.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
-<dd> Pass &#8211;verbose to git-fetch and git-merge.</dd></dl>
+<dd> Pass --verbose to git-fetch and git-merge.</dd></dl>
 <p> &#8211;[no-]recurse-submodules[=yes|on-demand|no]</p>
 <dl>
 <dd> This option controls if new commits of populated submodules should be fetched, and if the working trees of active submodules should be updated, too (see <code><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></code>(1), <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1) and <code><a href="/docs/linux/man/5-gitmodules/">gitmodules</a></code>(5)). </dd>
 <p> If the checkout is done via rebase, local submodule commits are rebased as well. </p>
 <p> If the update is done via merge, the submodule conflicts are resolved and checked out.</dl>
 <h3>Options related to merging</h3>
-<p> &#8211;commit, &#8211;no-commit</p>
+<p> --commit, --no-commit</p>
 <dl>
-<dd> Perform the merge and commit the result. This option can be used to override &#8211;no-commit. Only useful when merging. </dd>
-<p> With &#8211;no-commit perform the merge and stop just before creating a merge commit, to give the user a chance to inspect and further tweak the merge result before committing. </p>
-<p> Note that fast-forward updates do not create a merge commit and therefore there is no way to stop those merges with &#8211;no-commit. Thus, if you want to ensure your branch is not changed or updated by the merge command, use &#8211;no-ff with &#8211;no-commit.</dl>
-<p> &#8211;edit, -e, &#8211;no-edit</p>
+<dd> Perform the merge and commit the result. This option can be used to override --no-commit. Only useful when merging. </dd>
+<p> With --no-commit perform the merge and stop just before creating a merge commit, to give the user a chance to inspect and further tweak the merge result before committing. </p>
+<p> Note that fast-forward updates do not create a merge commit and therefore there is no way to stop those merges with --no-commit. Thus, if you want to ensure your branch is not changed or updated by the merge command, use --no-ff with --no-commit.</dl>
+<p> --edit, -e, --no-edit</p>
 <dl>
 <dd> Invoke an editor before committing successful mechanical merge to further edit the auto-generated merge message, so that the user can explain and justify the merge. The <code>--no-edit</code> option can be used to accept the auto-generated message (this is generally discouraged). </dd>
 <p> Older scripts may depend on the historical behaviour of not allowing the user to edit the merge log message. They will see an editor opened when they run <code>git merge</code>. To make it easier to adjust such scripts to the updated behaviour, the environment variable <code>GIT_MERGE_AUTOEDIT</code> can be set to <code>no</code> at the beginning of them.</dl>
-<p> &#8211;cleanup=&lt;mode&gt;</p>
+<p> --cleanup=&lt;mode&gt;</p>
 <dl>
 <dd> This option determines how the merge message will be cleaned up before committing. See <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1) for more details. In addition, if the <i>&lt;mode&gt;</i> is given a value of <code>scissors</code>, scissors will be appended to <code>MERGE_MSG</code> before being passed on to the commit machinery in the case of a merge conflict.</dd></dl>
-<p> &#8211;ff-only</p>
+<p> --ff-only</p>
 <dl>
-<dd> Only update to the new history if there is no divergent local history. This is the default when no method for reconciling divergent histories is provided (via the &#8211;rebase=* flags).</dd></dl>
-<p> &#8211;ff, &#8211;no-ff</p>
+<dd> Only update to the new history if there is no divergent local history. This is the default when no method for reconciling divergent histories is provided (via the --rebase=* flags).</dd></dl>
+<p> --ff, --no-ff</p>
 <dl>
 <dd> When merging rather than rebasing, specifies how a merge is handled when the merged-in history is already a descendant of the current history. If merging is requested, <code>--ff</code> is the default unless merging an annotated (and possibly signed) tag that is not stored in its natural place in the <code>refs/tags/</code> hierarchy, in which case <code>--no-ff</code> is assumed. </dd>
 <p> With <code>--ff</code>, when possible resolve the merge as a fast-forward (only update the branch pointer to match the merged branch; do not create a merge commit). When not possible (when the merged-in history is not a descendant of the current history), create a merge commit. </p>
 <p> With <code>--no-ff</code>, create a merge commit in all cases, even when the merge could instead be resolved as a fast-forward.</dl>
-<p> -S[&lt;keyid&gt;], &#8211;gpg-sign[=&lt;keyid&gt;], &#8211;no-gpg-sign</p>
+<p> -S[&lt;keyid&gt;], --gpg-sign[=&lt;keyid&gt;], --no-gpg-sign</p>
 <dl>
 <dd> GPG-sign the resulting merge commit. The <code>keyid</code> argument is optional and defaults to the committer identity; if specified, it must be stuck to the option without a space. <code>--no-gpg-sign</code> is useful to countermand both <code>commit.gpgSign</code> configuration variable, and earlier <code>--gpg-sign</code>.</dd></dl>
-<p> &#8211;log[=&lt;n&gt;], &#8211;no-log</p>
+<p> --log[=&lt;n&gt;], --no-log</p>
 <dl>
 <dd> In addition to branch names, populate the log message with one-line descriptions from at most &lt;n&gt; actual commits that are being merged. See also <code><a href="/docs/linux/man/1-git-fmt-merge-msg/">git-fmt-merge-msg</a></code>(1). Only useful when merging. </dd>
-<p> With &#8211;no-log do not list one-line descriptions from the actual commits being merged.</dl>
-<p> &#8211;signoff, &#8211;no-signoff</p>
+<p> With --no-log do not list one-line descriptions from the actual commits being merged.</dl>
+<p> --signoff, --no-signoff</p>
 <dl>
 <dd> Add a <code>Signed-off-by</code> trailer by the committer at the end of the commit log message. The meaning of a signoff depends on the project to which you&#8217;re committing. For example, it may certify that the committer has the rights to submit the work under the project&#8217;s license or agrees to some contributor representation, such as a Developer Certificate of Origin. (See m[blue]<code><a rel="nofollow" href="http://developercertificate.org">http://developercertificate.org</a></code>m[] for the one used by the Linux kernel and Git projects.) Consult the documentation or leadership of the project to which you&#8217;re contributing to understand how the signoffs are used in that project. </dd>
-<p> The &#8211;no-signoff option can be used to countermand an earlier &#8211;signoff option on the command line.</dl>
-<p> &#8211;stat, -n, &#8211;no-stat</p>
+<p> The --no-signoff option can be used to countermand an earlier --signoff option on the command line.</dl>
+<p> --stat, -n, --no-stat</p>
 <dl>
 <dd> Show a diffstat at the end of the merge. The diffstat is also controlled by the configuration option merge.stat. </dd>
-<p> With -n or &#8211;no-stat do not show a diffstat at the end of the merge.</dl>
-<p> &#8211;squash, &#8211;no-squash</p>
+<p> With -n or --no-stat do not show a diffstat at the end of the merge.</dl>
+<p> --squash, --no-squash</p>
 <dl>
 <dd> Produce the working tree and index state as if a real merge happened (except for the merge information), but do not actually make a commit, move the <code>HEAD</code>, or record <code>$GIT_DIR/MERGE_HEAD</code> (to cause the next <code>git commit</code> command to create a merge commit). This allows you to create a single commit on top of the current branch whose effect is the same as merging another branch (or more in case of an octopus). </dd>
-<p> With &#8211;no-squash perform the merge and commit the result. This option can be used to override &#8211;squash. </p>
-<p> With &#8211;squash, &#8211;commit is not allowed, and will fail. </p>
+<p> With --no-squash perform the merge and commit the result. This option can be used to override --squash. </p>
+<p> With --squash, --commit is not allowed, and will fail. </p>
 <p> Only useful when merging.</dl>
 <p> &#8211;[no-]verify</p>
 <dl>
 <dd> By default, the pre-merge and commit-msg hooks are run. When <code>--no-verify</code> is given, these are bypassed. See also <code><a href="/docs/linux/man/5-githooks/">githooks</a></code>(5). Only useful when merging.</dd></dl>
-<p> -s &lt;strategy&gt;, &#8211;strategy=&lt;strategy&gt;</p>
+<p> -s &lt;strategy&gt;, --strategy=&lt;strategy&gt;</p>
 <dl>
 <dd> Use the given merge strategy; can be supplied more than once to specify them in the order they should be tried. If there is no <code>-s</code> option, a built-in list of strategies is used instead (<code>ort</code> when merging a single head, <code>octopus</code> otherwise).</dd></dl>
-<p> -X &lt;option&gt;, &#8211;strategy-option=&lt;option&gt;</p>
+<p> -X &lt;option&gt;, --strategy-option=&lt;option&gt;</p>
 <dl>
 <dd> Pass merge strategy specific option through to the merge strategy.</dd></dl>
-<p> &#8211;verify-signatures, &#8211;no-verify-signatures</p>
+<p> --verify-signatures, --no-verify-signatures</p>
 <dl>
 <dd> Verify that the tip commit of the side branch being merged is signed with a valid key, i.e. a key that has a valid uid: in the default trust model, this means the signing key has been signed by a trusted key. If the tip commit of the side branch is not signed with a valid key, the merge is aborted. </dd>
 <p> Only useful when merging.</dl>
-<p> &#8211;summary, &#8211;no-summary</p>
+<p> --summary, --no-summary</p>
 <dl>
-<dd> Synonyms to &#8211;stat and &#8211;no-stat; these are deprecated and will be removed in the future.</dd></dl>
-<p> &#8211;autostash, &#8211;no-autostash</p>
+<dd> Synonyms to --stat and --no-stat; these are deprecated and will be removed in the future.</dd></dl>
+<p> --autostash, --no-autostash</p>
 <dl>
 <dd> Automatically create a temporary stash entry before the operation begins, record it in the special ref <code>MERGE_AUTOSTASH</code> and apply it after the operation ends. This means that you can run the operation on a dirty worktree. However, use with care: the final stash application after a successful merge might result in non-trivial conflicts.</dd></dl>
-<p> &#8211;allow-unrelated-histories</p>
+<p> --allow-unrelated-histories</p>
 <dl>
 <dd> By default, <code>git merge</code> command refuses to merge histories that do not share a common ancestor. This option can be used to override this safety when merging histories of two projects that started their lives independently. As that is a very rare occasion, no configuration variable to enable this by default exists and will not be added. </dd>
 <p> Only useful when merging.</dl>
-<p> -r, &#8211;rebase[=false|true|merges|interactive]</p>
+<p> -r, --rebase[=false|true|merges|interactive]</p>
 <dl>
 <dd> When true, rebase the current branch on top of the upstream branch after fetching. If there is a remote-tracking branch corresponding to the upstream branch and the upstream branch was rebased since last fetched, the rebase uses that information to avoid rebasing non-local changes. </dd>
 <p> When set to <code>merges</code>, rebase using <code>git rebase --rebase-merges</code> so that the local merge commits are included in the rebase (see <code><a href="/docs/linux/man/1-git-rebase/">git-rebase</a></code>(1) for details). </p>
@@ -124,99 +124,99 @@ A-- - B-- - C origin / master / D-- - E-- - F-- - G-- - H master
  This is a potentially <i>dangerous</i> mode of operation. It rewrites history, which does not bode well when you published that history already. Do <code>not</code> use this option unless you have read <code><a href="/docs/linux/man/1-git-rebase/">git-rebase</a></code>(1) carefully. </dd>
 </dl>
 </dl>
-<p> &#8211;no-rebase</p>
+<p> --no-rebase</p>
 <dl>
-<dd> This is shorthand for &#8211;rebase=false.</dd></dl>
+<dd> This is shorthand for --rebase=false.</dd></dl>
 <h3>Options related to fetching</h3>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd> Fetch all remotes.</dd></dl>
-<p> -a, &#8211;append</p>
+<p> -a, --append</p>
 <dl>
 <dd> Append ref names and object names of fetched refs to the existing contents of <code>.git/FETCH_HEAD</code>. Without this option old data in <code>.git/FETCH_HEAD</code> will be overwritten.</dd></dl>
-<p> &#8211;atomic</p>
+<p> --atomic</p>
 <dl>
 <dd> Use an atomic transaction to update local refs. Either all refs are updated, or on error, no refs are updated.</dd></dl>
-<p> &#8211;depth=&lt;depth&gt;</p>
+<p> --depth=&lt;depth&gt;</p>
 <dl>
 <dd> Limit fetching to the specified number of commits from the tip of each remote branch history. If fetching to a <i>shallow</i> repository created by <code>git clone</code> with <code>--depth=&lt;depth&gt;</code> option (see <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1)), deepen or shorten the history to the specified number of commits. Tags for the deepened commits are not fetched.</dd></dl>
-<p> &#8211;deepen=&lt;depth&gt;</p>
+<p> --deepen=&lt;depth&gt;</p>
 <dl>
-<dd> Similar to &#8211;depth, except it specifies the number of commits from the current shallow boundary instead of from the tip of each remote branch history.</dd></dl>
-<p> &#8211;shallow-since=&lt;date&gt;</p>
+<dd> Similar to --depth, except it specifies the number of commits from the current shallow boundary instead of from the tip of each remote branch history.</dd></dl>
+<p> --shallow-since=&lt;date&gt;</p>
 <dl>
 <dd> Deepen or shorten the history of a shallow repository to include all reachable commits after &lt;date&gt;.</dd></dl>
-<p> &#8211;shallow-exclude=&lt;revision&gt;</p>
+<p> --shallow-exclude=&lt;revision&gt;</p>
 <dl>
 <dd> Deepen or shorten the history of a shallow repository to exclude commits reachable from a specified remote branch or tag. This option can be specified multiple times.</dd></dl>
-<p> &#8211;unshallow</p>
+<p> --unshallow</p>
 <dl>
 <dd> If the source repository is complete, convert a shallow repository to a complete one, removing all the limitations imposed by shallow repositories. </dd>
 <p> If the source repository is shallow, fetch as much as possible so that the current repository has the same history as the source repository.</dl>
-<p> &#8211;update-shallow</p>
+<p> --update-shallow</p>
 <dl>
 <dd> By default when fetching from a shallow repository, <code>git fetch</code> refuses refs that require updating .git/shallow. This option updates .git/shallow and accept such refs.</dd></dl>
-<p> &#8211;negotiation-tip=&lt;commit|glob&gt;</p>
+<p> --negotiation-tip=&lt;commit|glob&gt;</p>
 <dl>
 <dd> By default, Git will report, to the server, commits reachable from all local refs to find common commits in an attempt to reduce the size of the to-be-received packfile. If specified, Git will only report commits reachable from the given tips. This is useful to speed up fetches when the user knows which local ref is likely to have commits in common with the upstream ref being fetched. </dd>
 <p> This option may be specified more than once; if so, Git will report commits reachable from any of the given commits. </p>
 <p> The argument to this option may be a glob on ref names, a ref, or the (possibly abbreviated) SHA-1 of a commit. Specifying a glob is equivalent to specifying this option multiple times, one for each matching ref name. </p>
 <p> See also the <code>fetch.negotiationAlgorithm</code> and <code>push.negotiate</code> configuration variables documented in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1), and the <code>--negotiate-only</code> option below.</dl>
-<p> &#8211;negotiate-only</p>
+<p> --negotiate-only</p>
 <dl>
 <dd> Do not fetch anything from the server, and instead print the ancestors of the provided <code>--negotiation-tip=*</code> arguments, which we have in common with the server. </dd>
 <p> Internally this is used to implement the <code>push.negotiate</code> option, see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dl>
-<p> &#8211;dry-run</p>
+<p> --dry-run</p>
 <dl>
 <dd> Show what would be done, without making any changes.</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> When <i>git fetch</i> is used with <code>&lt;src&gt;:&lt;dst&gt;</code> refspec it may refuse to update the local branch as discussed in the <code>&lt;refspec&gt;</code> part of the <code><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></code>(1) documentation. This option overrides that check.</dd></dl>
-<p> -k, &#8211;keep</p>
+<p> -k, --keep</p>
 <dl>
 <dd> Keep downloaded pack.</dd></dl>
-<p> &#8211;prefetch</p>
+<p> --prefetch</p>
 <dl>
 <dd> Modify the configured refspec to place all refs into the <code>refs/prefetch/</code> namespace. See the <code>prefetch</code> task in <code><a href="/docs/linux/man/1-git-maintenance/">git-maintenance</a></code>(1).</dd></dl>
-<p> -p, &#8211;prune</p>
+<p> -p, --prune</p>
 <dl>
-<dd> Before fetching, remove any remote-tracking references that no longer exist on the remote. Tags are not subject to pruning if they are fetched only because of the default tag auto-following or due to a &#8211;tags option. However, if tags are fetched due to an explicit refspec (either on the command line or in the remote configuration, for example if the remote was cloned with the &#8211;mirror option), then they are also subject to pruning. Supplying <code>--prune-tags</code> is a shorthand for providing the tag refspec.</dd></dl>
-<p> &#8211;no-tags</p>
+<dd> Before fetching, remove any remote-tracking references that no longer exist on the remote. Tags are not subject to pruning if they are fetched only because of the default tag auto-following or due to a --tags option. However, if tags are fetched due to an explicit refspec (either on the command line or in the remote configuration, for example if the remote was cloned with the --mirror option), then they are also subject to pruning. Supplying <code>--prune-tags</code> is a shorthand for providing the tag refspec.</dd></dl>
+<p> --no-tags</p>
 <dl>
 <dd> By default, tags that point at objects that are downloaded from the remote repository are fetched and stored locally. This option disables this automatic tag following. The default behavior for a remote may be specified with the remote.&lt;name&gt;.tagOpt setting. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;refmap=&lt;refspec&gt;</p>
+<p> --refmap=&lt;refspec&gt;</p>
 <dl>
 <dd> When fetching refs listed on the command line, use the specified refspec (can be given more than once) to map the refs to remote-tracking branches, instead of the values of <code>remote.*.fetch</code> configuration variables for the remote repository. Providing an empty <code>&lt;refspec&gt;</code> to the <code>--refmap</code> option causes Git to ignore the configured refspecs and rely entirely on the refspecs supplied as command-line arguments. See section on &quot;Configured Remote-tracking Branches&quot; for details.</dd></dl>
-<p> -t, &#8211;tags</p>
+<p> -t, --tags</p>
 <dl>
-<dd> Fetch all tags from the remote (i.e., fetch remote tags <code>refs/tags/*</code> into local tags with the same name), in addition to whatever else would otherwise be fetched. Using this option alone does not subject tags to pruning, even if &#8211;prune is used (though tags may be pruned anyway if they are also the destination of an explicit refspec; see <code>--prune</code>).</dd></dl>
-<p> -j, &#8211;jobs=&lt;n&gt;</p>
+<dd> Fetch all tags from the remote (i.e., fetch remote tags <code>refs/tags/*</code> into local tags with the same name), in addition to whatever else would otherwise be fetched. Using this option alone does not subject tags to pruning, even if --prune is used (though tags may be pruned anyway if they are also the destination of an explicit refspec; see <code>--prune</code>).</dd></dl>
+<p> -j, --jobs=&lt;n&gt;</p>
 <dl>
 <dd> Number of parallel children to be used for all forms of fetching. </dd>
 <p> If the <code>--multiple</code> option was specified, the different remotes will be fetched in parallel. If multiple submodules are fetched, they will be fetched in parallel. To control them independently, use the config settings <code>fetch.parallel</code> and <code>submodule.fetchJobs</code> (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). </p>
 <p> Typically, parallel recursive and multi-remote fetches will be faster. By default fetches are performed sequentially, not in parallel.</dl>
-<p> &#8211;set-upstream</p>
+<p> --set-upstream</p>
 <dl>
 <dd> If the remote is fetched successfully, add upstream (tracking) reference, used by argument-less <code><a href="/docs/linux/man/1-git-pull/">git-pull</a></code>(1) and other commands. For more information, see <code>branch.&lt;name&gt;.merge</code> and <code>branch.&lt;name&gt;.remote</code> in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;upload-pack &lt;upload-pack&gt;</p>
+<p> --upload-pack &lt;upload-pack&gt;</p>
 <dl>
 <dd> When given, and the repository to fetch from is handled by <i>git fetch-pack</i>, <code>--exec=&lt;upload-pack&gt;</code> is passed to the command to specify non-default path for the command run on the other end.</dd></dl>
-<p> &#8211;progress</p>
+<p> --progress</p>
 <dl>
 <dd> Progress status is reported on the standard error stream by default when it is attached to a terminal, unless -q is specified. This flag forces progress status even if the standard error stream is not directed to a terminal.</dd></dl>
-<p> -o &lt;option&gt;, &#8211;server-option=&lt;option&gt;</p>
+<p> -o &lt;option&gt;, --server-option=&lt;option&gt;</p>
 <dl>
 <dd> Transmit the given string to the server when communicating using protocol version 2. The given string must not contain a NUL or LF character. The server&#8217;s handling of server options, including unknown ones, is server-specific. When multiple <code>--server-option=&lt;option&gt;</code> are given, they are all sent to the other side in the order listed on the command line.</dd></dl>
-<p> &#8211;show-forced-updates</p>
+<p> --show-forced-updates</p>
 <dl>
-<dd> By default, git checks if a branch is force-updated during fetch. This can be disabled through fetch.showForcedUpdates, but the &#8211;show-forced-updates option guarantees this check occurs. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;no-show-forced-updates</p>
+<dd> By default, git checks if a branch is force-updated during fetch. This can be disabled through fetch.showForcedUpdates, but the --show-forced-updates option guarantees this check occurs. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
+<p> --no-show-forced-updates</p>
 <dl>
-<dd> By default, git checks if a branch is force-updated during fetch. Pass &#8211;no-show-forced-updates or set fetch.showForcedUpdates to false to skip this check for performance reasons. If used during <i>git-pull</i> the &#8211;ff-only option will still check for forced updates before attempting a fast-forward update. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> -4, &#8211;ipv4</p>
+<dd> By default, git checks if a branch is force-updated during fetch. Pass --no-show-forced-updates or set fetch.showForcedUpdates to false to skip this check for performance reasons. If used during <i>git-pull</i> the --ff-only option will still check for forced updates before attempting a fast-forward update. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
+<p> -4, --ipv4</p>
 <dl>
 <dd> Use IPv4 addresses only, ignoring IPv6 addresses.</dd></dl>
-<p> -6, &#8211;ipv6</p>
+<p> -6, --ipv6</p>
 <dl>
 <dd> Use IPv6 addresses only, ignoring IPv4 addresses.</dd></dl>
 <p> &lt;repository&gt;</p>
@@ -275,7 +275,7 @@ A-- - B-- - C origin / master / D-- - E-- - F-- - G-- - H master
 <dd> &bull; /path/to/repo.git/</dd></dl>
 <dl>
 <dd> &bull; file:///path/to/repo.git/</dd></dl>
-<p> These two syntaxes are mostly equivalent, except when cloning, when the former implies &#8211;local option. See <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1) for details. </p>
+<p> These two syntaxes are mostly equivalent, except when cloning, when the former implies --local option. See <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1) for details. </p>
 <p> <i>git clone</i>, <i>git fetch</i> and <i>git pull</i>, but not <i>git push</i>, will also accept a suitable bundle file. See <code><a href="/docs/linux/man/1-git-bundle/">git-bundle</a></code>(1). </p>
 <p> When Git doesn&#8217;t know how to handle a certain transport protocol, it attempts to use the <i>remote-&lt;transport&gt;</i> remote helper, if one exists. To explicitly request a remote helper, the following syntax may be used: </p>
 <dl>
@@ -496,7 +496,7 @@ $ git merge origin/next
 <dl>
 <dd> 2. As in #1, the attacker chooses an object ID X to steal. The victim sends an object Y that the attacker already has, and the attacker falsely claims to have X and not Y, so the victim sends Y as a delta against X. The delta reveals regions of X that are similar to Y to the attacker.</dd></dl>
 <h2>BUGS</h2>
-<p> Using &#8211;recurse-submodules can only fetch new commits in already checked out submodules right now. When e.g. upstream added a new submodule in the just fetched commits of the superproject the submodule itself cannot be fetched, making it impossible to check out that submodule later without having to do a fetch again. This is expected to be fixed in a future Git version.</p>
+<p> Using --recurse-submodules can only fetch new commits in already checked out submodules right now. When e.g. upstream added a new submodule in the just fetched commits of the superproject the submodule itself cannot be fetched, making it impossible to check out that submodule later without having to do a fetch again. This is expected to be fixed in a future Git version.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></code>(1), <code><a href="/docs/linux/man/1-git-merge/">git-merge</a></code>(1), <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)</p>
 <h2>GIT</h2>

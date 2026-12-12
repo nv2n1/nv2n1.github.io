@@ -55,7 +55,7 @@ description: "pptpd – PPTP VPN daemon"
  /var/run/pptpd.pid</p>
 <h2>Debugging</h2>
 <p>To turn on debugging, add &#8216;debug&#8217; to /etc/pptpd.conf and your PPP options file, and restart pptpd. </p>
-<p> Typically the PPP options file is options.pptpd in /etc/ppp, though on some distributions it may be pptpd-options. Use your package manager to find it, e.g. &#8216;rpm -ql pptpd | grep options&#8217; or &#8216;dpkg &#8211;listfiles pptpd | grep options&#8217;. </p>
+<p> Typically the PPP options file is options.pptpd in /etc/ppp, though on some distributions it may be pptpd-options. Use your package manager to find it, e.g. &#8216;rpm -ql pptpd | grep options&#8217; or &#8216;dpkg --listfiles pptpd | grep options&#8217;. </p>
 <p> You may need to configure syslogd to catch debug messages. e.g. edit /etc/syslog.conf and add something similar to the example below, then restart syslogd. </p>
 <p> # debug logging<br/>
  *.debug;mail.none /var/log/debug </p>

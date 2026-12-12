@@ -354,7 +354,7 @@ description: "lvconvert – Change logical volume layout"
 <dt> <code>-b</code>|<code>--background</code></dt>
 <dd>If the operation requires polling, this option causes the command to return before the operation is complete, and polling is done in the background.</dd>
 <dt> <code>-H</code>|<code>--cache</code></dt>
-<dd>Specifies the command is handling a cache LV or cache pool. See &#8211;type cache and &#8211;type cache-pool. See <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7) for more information about LVM caching.</dd>
+<dd>Specifies the command is handling a cache LV or cache pool. See --type cache and --type cache-pool. See <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7) for more information about LVM caching.</dd>
 <dt> <code>--cachemetadataformat</code> <code>auto</code>|<code>1</code>|<code>2</code></dt>
 <dd>Specifies the cache metadata format used by cache target.</dd>
 <dt> <code>--cachemode</code> <code>writethrough</code>|<code>writeback</code>|<code>passthrough</code></dt>
@@ -394,9 +394,9 @@ description: "lvconvert – Change logical volume layout"
 <dt> <code>--longhelp</code></dt>
 <dd>Display long help text.</dd>
 <dt> <code>--merge</code></dt>
-<dd>An alias for &#8211;mergethin, &#8211;mergemirrors, or &#8211;mergesnapshot, depending on the type of LV.</dd>
+<dd>An alias for --mergethin, --mergemirrors, or --mergesnapshot, depending on the type of LV.</dd>
 <dt> <code>--mergemirrors</code></dt>
-<dd>Merge LV images that were split from a raid1 LV. See &#8211;splitmirrors with &#8211;trackchanges.</dd>
+<dd>Merge LV images that were split from a raid1 LV. See --splitmirrors with --trackchanges.</dd>
 <dt> <code>--mergesnapshot</code></dt>
 <dd>Merge COW snapshot LV into its origin. When merging a snapshot, if both the origin and snapshot LVs are not open, the merge will start immediately. Otherwise, the merge will start the first time either the origin or snapshot LV are activated and both are closed. Merging a snapshot into an origin that cannot be closed, for example a root filesystem, is deferred until the next time the origin volume is activated. When merging starts, the resulting LV will have the origin&#8217;s name, minor number and UUID. While the merge is in progress, reads or writes to the origin appear as being directed to the snapshot being merged. When the merge finishes, the merged snapshot is removed. Multiple snapshots may be specified on the command line or a @tag may be used to specify multiple snapshots be merged to their respective origin.</dd>
 <dt> <code>--mergethin</code></dt>
@@ -406,7 +406,7 @@ description: "lvconvert – Change logical volume layout"
 <dt> <code>--mirrorlog</code> <code>core</code>|<code>disk</code></dt>
 <dd>Specifies the type of mirror log for LVs with the &quot;mirror&quot; type (does not apply to the &quot;raid1&quot; type.) <code>disk</code> is a persistent log and requires a small amount of storage space, usually on a separate device from the data being mirrored. <code>core</code> is not persistent; the log is kept only in memory. In this case, the mirror must be synchronized (by copying LV data from the first device to others) each time the LV is activated, e.g. after reboot. <code>mirrored</code> is a persistent log that is itself mirrored, but should be avoided. Instead, use the raid1 type for log redundancy.</dd>
 <dt> <code>-m</code>|<code>--mirrors</code> [<code>+</code>|<code>--</code>]<i>Number</i></dt>
-<dd>Specifies the number of mirror images in addition to the original LV image, e.g. &#8211;mirrors 1 means there are two images of the data, the original and one mirror image. Optional positional PV args on the command line can specify the devices the images should be placed on. There are two mirroring implementations: &quot;raid1&quot; and &quot;mirror&quot;. These are the names of the corresponding LV types, or &quot;segment types&quot;. Use the &#8211;type option to specify which to use (raid1 is default, and mirror is legacy) Use lvm.conf global/mirror_segtype_default and global/raid10_segtype_default to configure the default types. The plus prefix <code>+</code> can be used, in which case the number is added to the current number of images, or the minus prefix <code>--</code> can be used, in which case the number is subtracted from the current number of images. See <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7) for more information.</dd>
+<dd>Specifies the number of mirror images in addition to the original LV image, e.g. --mirrors 1 means there are two images of the data, the original and one mirror image. Optional positional PV args on the command line can specify the devices the images should be placed on. There are two mirroring implementations: &quot;raid1&quot; and &quot;mirror&quot;. These are the names of the corresponding LV types, or &quot;segment types&quot;. Use the --type option to specify which to use (raid1 is default, and mirror is legacy) Use lvm.conf global/mirror_segtype_default and global/raid10_segtype_default to configure the default types. The plus prefix <code>+</code> can be used, in which case the number is added to the current number of images, or the minus prefix <code>--</code> can be used, in which case the number is subtracted from the current number of images. See <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7) for more information.</dd>
 <dt> <code>-n</code>|<code>--name</code> <i>String</i></dt>
 <dd>Specifies the name of a new LV. When unspecified, a default name of &quot;lvol#&quot; is generated, where # is a number generated by LVM.</dd>
 <dt> <code>--nolocking</code></dt>
@@ -422,9 +422,9 @@ description: "lvconvert – Change logical volume layout"
 <dt> <code>--poolmetadataspare</code> <code>y</code>|<code>n</code></dt>
 <dd>Enable or disable the automatic creation and management of a spare pool metadata LV in the VG. A spare metadata LV is reserved space that can be used when repairing a pool.</dd>
 <dt> <code>--profile</code> <i>String</i></dt>
-<dd>An alias for &#8211;commandprofile or &#8211;metadataprofile, depending on the command.</dd>
+<dd>An alias for --commandprofile or --metadataprofile, depending on the command.</dd>
 <dt> <code>-q</code>|<code>--quiet</code> &#8230;</dt>
-<dd>Suppress output and log messages. Overrides &#8211;debug and &#8211;verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
+<dd>Suppress output and log messages. Overrides --debug and --verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
 <dt> <code>-r</code>|<code>--readahead</code> <code>auto</code>|<code>none</code>|<i>Number</i></dt>
 <dd>Sets read ahead sector count of an LV. <code>auto</code> is the default which allows the kernel to choose a suitable value automatically. <code>none</code> is equivalent to zero.</dd>
 <dt> <code>-R</code>|<code>--regionsize</code> <i>Size</i>[m|UNIT]</dt>
@@ -434,17 +434,17 @@ description: "lvconvert – Change logical volume layout"
 <dt> <code>--replace</code> <i>PV</i></dt>
 <dd>Replace a specific PV in a raid LV with another PV. The new PV to use can be optionally specified after the LV. Multiple PVs can be replaced by repeating this option. See <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7) for more information.</dd>
 <dt> <code>-s</code>|<code>--snapshot</code></dt>
-<dd>Combine a former COW snapshot LV with a former origin LV to reverse a previous &#8211;splitsnapshot command.</dd>
+<dd>Combine a former COW snapshot LV with a former origin LV to reverse a previous --splitsnapshot command.</dd>
 <dt> <code>--splitcache</code></dt>
-<dd>Separates a cache pool from a cache LV, and keeps the unused cache pool LV. Before the separation, the cache is flushed. Also see &#8211;uncache.</dd>
+<dd>Separates a cache pool from a cache LV, and keeps the unused cache pool LV. Before the separation, the cache is flushed. Also see --uncache.</dd>
 <dt> <code>--splitmirrors</code> <i>Number</i></dt>
-<dd>Splits the specified number of images from a raid1 or mirror LV and uses them to create a new LV. If &#8211;trackchanges is also specified, changes to the raid1 LV are tracked while the split LV remains detached. If &#8211;name is specified, then the images are permanently split from the original LV and changes are not tracked.</dd>
+<dd>Splits the specified number of images from a raid1 or mirror LV and uses them to create a new LV. If --trackchanges is also specified, changes to the raid1 LV are tracked while the split LV remains detached. If --name is specified, then the images are permanently split from the original LV and changes are not tracked.</dd>
 <dt> <code>--splitsnapshot</code></dt>
 <dd>Separates a COW snapshot from its origin LV. The LV that is split off contains the chunks that differ from the origin LV along with metadata describing them. This LV can be wiped and then destroyed with lvremove.</dd>
 <dt> <code>--startpoll</code></dt>
 <dd>Start polling an LV to continue processing a conversion.</dd>
 <dt> <code>--stripes</code> <i>Number</i></dt>
-<dd>Specifies the number of stripes in a striped LV. This is the number of PVs (devices) that a striped LV is spread across. Data that appears sequential in the LV is spread across multiple devices in units of the stripe size (see &#8211;stripesize). This does not apply to existing allocated space, only newly allocated space can be striped.</dd>
+<dd>Specifies the number of stripes in a striped LV. This is the number of PVs (devices) that a striped LV is spread across. Data that appears sequential in the LV is spread across multiple devices in units of the stripe size (see --stripesize). This does not apply to existing allocated space, only newly allocated space can be striped.</dd>
 <dt> <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT]</dt>
 <dd>The amount of data that is written to one device before moving to the next in a striped LV.</dd>
 <dt> <code>--swapmetadata</code></dt>
@@ -452,15 +452,15 @@ description: "lvconvert – Change logical volume layout"
 <dt> <code>-t</code>|<code>--test</code></dt>
 <dd>Run in test mode. Commands will not update metadata. This is implemented by disabling all metadata writing but nevertheless returning success to the calling function. This may lead to unusual error messages in multi-stage operations if a tool relies on reading back metadata it believes has changed but hasn&#8217;t.</dd>
 <dt> <code>-T</code>|<code>--thin</code></dt>
-<dd>Specifies the command is handling a thin LV or thin pool. See &#8211;type thin, &#8211;type thin-pool, and &#8211;virtualsize. See <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7) for more information about LVM thin provisioning.</dd>
+<dd>Specifies the command is handling a thin LV or thin pool. See --type thin, --type thin-pool, and --virtualsize. See <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7) for more information about LVM thin provisioning.</dd>
 <dt> <code>--thinpool</code> <i>LV</i></dt>
 <dd>The name of a thin pool LV.</dd>
 <dt> <code>--trackchanges</code></dt>
-<dd>Can be used with &#8211;splitmirrors on a raid1 LV. This causes changes to the original raid1 LV to be tracked while the split images remain detached. This is a temporary state that allows the read-only detached image to be merged efficiently back into the raid1 LV later. Only the regions with changed data are resynchronized during merge. While a raid1 LV is tracking changes, operations on it are limited to merging the split image (see &#8211;mergemirrors) or permanently splitting the image (see &#8211;splitmirrors with &#8211;name.</dd>
+<dd>Can be used with --splitmirrors on a raid1 LV. This causes changes to the original raid1 LV to be tracked while the split images remain detached. This is a temporary state that allows the read-only detached image to be merged efficiently back into the raid1 LV later. Only the regions with changed data are resynchronized during merge. While a raid1 LV is tracking changes, operations on it are limited to merging the split image (see --mergemirrors) or permanently splitting the image (see --splitmirrors with --name.</dd>
 <dt> <code>--type</code> <code>linear</code>|<code>striped</code>|<code>snapshot</code>|<code>mirror</code>|<code>raid</code>|<code>thin</code>|<code>cache</code>|<code>vdo</code>|<code>thin-pool</code>|<code>cache-pool</code>|<code>vdo-pool</code></dt>
-<dd>The LV type, also known as &quot;segment type&quot; or &quot;segtype&quot;. See usage descriptions for the specific ways to use these types. For more information about redundancy and performance (<code>raid</code>&lt;N&gt;, <code>mirror</code>, <code>striped</code>, <code>linear</code>) see <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7). For thin provisioning (<code>thin</code>, <code>thin-pool</code>) see <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7). For performance caching (<code>cache</code>, <code>cache-pool</code>) see <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7). For copy-on-write snapshots (<code>snapshot</code>) see usage definitions. For VDO (<code>vdo</code>) see <code><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></code>(7). Several commands omit an explicit type option because the type is inferred from other options or shortcuts (e.g. &#8211;stripes, &#8211;mirrors, &#8211;snapshot, &#8211;virtualsize, &#8211;thin, &#8211;cache, &#8211;vdo). Use inferred types with care because it can lead to unexpected results.</dd>
+<dd>The LV type, also known as &quot;segment type&quot; or &quot;segtype&quot;. See usage descriptions for the specific ways to use these types. For more information about redundancy and performance (<code>raid</code>&lt;N&gt;, <code>mirror</code>, <code>striped</code>, <code>linear</code>) see <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7). For thin provisioning (<code>thin</code>, <code>thin-pool</code>) see <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7). For performance caching (<code>cache</code>, <code>cache-pool</code>) see <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7). For copy-on-write snapshots (<code>snapshot</code>) see usage definitions. For VDO (<code>vdo</code>) see <code><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></code>(7). Several commands omit an explicit type option because the type is inferred from other options or shortcuts (e.g. --stripes, --mirrors, --snapshot, --virtualsize, --thin, --cache, --vdo). Use inferred types with care because it can lead to unexpected results.</dd>
 <dt> <code>--uncache</code></dt>
-<dd>Separates a cache pool from a cache LV, and deletes the unused cache pool LV. Before the separation, the cache is flushed. Also see &#8211;splitcache.</dd>
+<dd>Separates a cache pool from a cache LV, and deletes the unused cache pool LV. Before the separation, the cache is flushed. Also see --splitcache.</dd>
 <dt> <code>--usepolicies</code></dt>
 <dd>Perform an operation according to the policy configured in lvm.conf or a profile.</dd>
 <dt> <code>--vdopool</code> <i>LV</i></dt>
@@ -488,7 +488,7 @@ description: "lvconvert – Change logical volume layout"
 <dt> <i>String</i></dt>
 <dd>See the option description for information about the string content.</dd>
 <dt> <i>Size</i>[UNIT]</dt>
-<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control &#8211;units, where capital letters mean multiple of 1000.)</dd></dl>
+<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control --units, where capital letters mean multiple of 1000.)</dd></dl>
 <h2>Environment Variables</h2>
 <p>See <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) for information about environment variables used by lvm. For example, LVM_VG_NAME can generally be substituted for a required VG parameter.</p>
 <h2>Advanced Usage</h2>
@@ -506,7 +506,7 @@ description: "lvconvert – Change logical volume layout"
 <dd>[ <i>PV</i> &#8230; ]</dd></dl>
 <p> &#8211; </p>
 <p> Convert LV to a thin LV, using the original LV as an external origin<br/>
- (infers &#8211;type thin). </p>
+ (infers --type thin). </p>
 <p> <code>lvconvert</code> <code>-T</code>|<code>--thin</code> <code>--thinpool</code> <i>LV</i> <i>LV</i><i>_linear_striped_thin_cache_raid</i> </p>
 <dl>
 <dd>[ <code>-r</code>|<code>--readahead</code> <code>auto</code>|<code>none</code>|<i>Number</i> ]<br/>
@@ -520,7 +520,7 @@ description: "lvconvert – Change logical volume layout"
  [ <code>--metadataprofile</code> <i>String</i> ]<br/>
  [ COMMON_OPTIONS ]</dd></dl>
 <p> &#8211; </p>
-<p> Attach a cache pool to an LV (infers &#8211;type cache). </p>
+<p> Attach a cache pool to an LV (infers --type cache). </p>
 <p> <code>lvconvert</code> <code>-H</code>|<code>--cache</code> <code>--cachepool</code> <i>LV</i> <i>LV</i><i>_linear_striped_thinpool_vdo_vdopool_vdopooldata_raid</i> </p>
 <dl>
 <dd>[ <code>-Z</code>|<code>--zero</code> <code>y</code>|<code>n</code> ]<br/>
@@ -570,9 +570,9 @@ description: "lvconvert – Change logical volume layout"
 <dd>[ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
  [ COMMON_OPTIONS ]</dd></dl>
 <p> &#8211; </p>
-<p> Merge LV that was split from a mirror (variant, use &#8211;mergemirrors).<br/>
- Merge thin LV into its origin LV (variant, use &#8211;mergethin).<br/>
- Merge COW snapshot LV into its origin (variant, use &#8211;mergesnapshot). </p>
+<p> Merge LV that was split from a mirror (variant, use --mergemirrors).<br/>
+ Merge thin LV into its origin LV (variant, use --mergethin).<br/>
+ Merge COW snapshot LV into its origin (variant, use --mergesnapshot). </p>
 <p> <code>lvconvert</code> <code>--merge</code> <i>VG</i>|<i>LV</i><i>_linear_striped_snapshot_thin_raid</i>|<i>Tag</i> &#8230; </p>
 <dl>
 <dd>[ <code>-i</code>|<code>--interval</code> <i>Number</i> ]<br/>
@@ -592,7 +592,7 @@ description: "lvconvert – Change logical volume layout"
  [ <code>--type</code> <code>snapshot</code> ]<br/>
  [ COMMON_OPTIONS ]</dd></dl>
 <p> &#8211; </p>
-<p> Poll LV to continue conversion (also see &#8211;startpoll)<br/>
+<p> Poll LV to continue conversion (also see --startpoll)<br/>
  or waits till conversion/mirror syncing is finished </p>
 <p> <code>lvconvert</code> <i>LV</i><i>_mirror_raid</i> </p>
 <dl>
@@ -626,7 +626,7 @@ description: "lvconvert – Change logical volume layout"
  <code>lvconvert --splitmirrors 1 --name lv_split vg/lvol1</code> </p>
 <p> Split one image from a raid1 LV, and track changes made to the raid1 LV while the split image remains detached.<br/>
  <code>lvconvert --splitmirrors 1 --trackchanges vg/lvol1</code> </p>
-<p> Merge an image (that was previously created with &#8211;splitmirrors and &#8211;trackchanges) back into the original raid1 LV.<br/>
+<p> Merge an image (that was previously created with --splitmirrors and --trackchanges) back into the original raid1 LV.<br/>
  <code>lvconvert --mergemirrors vg/lvol1_rimage_1</code> </p>
 <p> Replace PV /dev/sdb1 with PV /dev/sdf1 in a raid1/4/5/6/10 LV.<br/>
  <code>lvconvert --replace /dev/sdb1 vg/lvol1 /dev/sdf1</code> </p>

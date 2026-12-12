@@ -39,25 +39,25 @@ Write the container ID to the file </p>
 CPUs in which to allow execution&nbsp;(0-3, 0,1) </p>
 <p> <code>--cpuset-mems</code>=&quot;&quot;<br/>
 Memory nodes&nbsp;(MEMs)&nbsp;in which to allow execution&nbsp;(0-3, 0,1). Only effective on NUMA systems. </p>
-<p> If you have four memory nodes on your system (0-3), use &#8211;cpuset-mems=0,1 then processes in your Docker container will only use memory from the first two memory nodes. </p>
+<p> If you have four memory nodes on your system (0-3), use --cpuset-mems=0,1 then processes in your Docker container will only use memory from the first two memory nodes. </p>
 <p> <code>--cpu-quota</code>=<i>0</i><br/>
 Limit the CPU CFS&nbsp;(Completely Fair Scheduler)&nbsp;quota </p>
 <p> <code>--device</code>=[]<br/>
-Add a host device to the container&nbsp;(e.g. &#8211;device=/dev/sdc:/dev/xvdc:rwm) </p>
+Add a host device to the container&nbsp;(e.g. --device=/dev/sdc:/dev/xvdc:rwm) </p>
 <p> <code>--device-read-bps</code>=[]<br/>
-&nbsp;Limit read rate&nbsp;(bytes per second)&nbsp;from a device&nbsp;(e.g. &#8211;device-read-bps=/dev/sda:1mb) </p>
+&nbsp;Limit read rate&nbsp;(bytes per second)&nbsp;from a device&nbsp;(e.g. --device-read-bps=/dev/sda:1mb) </p>
 <p> <code>--device-read-iops</code>=[]<br/>
-&nbsp;Limit read rate&nbsp;(IO per second)&nbsp;from a device&nbsp;(e.g. &#8211;device-read-iops=/dev/sda:1000) </p>
+&nbsp;Limit read rate&nbsp;(IO per second)&nbsp;from a device&nbsp;(e.g. --device-read-iops=/dev/sda:1000) </p>
 <p> <code>--device-write-bps</code>=[]<br/>
-&nbsp;Limit write rate&nbsp;(bytes per second)&nbsp;to a device&nbsp;(e.g. &#8211;device-write-bps=/dev/sda:1mb) </p>
+&nbsp;Limit write rate&nbsp;(bytes per second)&nbsp;to a device&nbsp;(e.g. --device-write-bps=/dev/sda:1mb) </p>
 <p> <code>--device-write-iops</code>=[]<br/>
-&nbsp;Limit write rate&nbsp;(IO per second)&nbsp;to a device&nbsp;(e.g. &#8211;device-write-iops=/dev/sda:1000) </p>
+&nbsp;Limit write rate&nbsp;(IO per second)&nbsp;to a device&nbsp;(e.g. --device-write-iops=/dev/sda:1000) </p>
 <p> <code>--dns</code>=[]<br/>
 Set custom DNS servers </p>
 <p> <code>--dns-opt</code>=[]<br/>
 Set custom DNS options </p>
 <p> <code>--dns-search</code>=[]<br/>
-Set custom DNS search domains&nbsp;(Use &#8211;dns-search=. if you don&#8217;t wish to set the search domain) </p>
+Set custom DNS search domains&nbsp;(Use --dns-search=. if you don&#8217;t wish to set the search domain) </p>
 <p> <code>-e</code>, <code>--env</code>=[]<br/>
 Set environment variables </p>
 <p> <code>--entrypoint</code>=&quot;&quot;<br/>
@@ -65,7 +65,7 @@ Overwrite the default ENTRYPOINT of the image </p>
 <p> <code>--env-file</code>=[]<br/>
 Read in a line-delimited file of environment variables </p>
 <p> <code>--expose</code>=[]<br/>
-Expose a port or a range of ports&nbsp;(e.g. &#8211;expose=3300-3310)&nbsp;from the container without publishing it to your host </p>
+Expose a port or a range of ports&nbsp;(e.g. --expose=3300-3310)&nbsp;from the container without publishing it to your host </p>
 <p> <code>--group-add</code>=[]<br/>
 Add additional groups to run as </p>
 <p> <code>-h</code>, <code>--hostname</code>=&quot;&quot;<br/>
@@ -88,9 +88,9 @@ Default is to create a private IPC namespace&nbsp;(POSIX SysV IPC)&nbsp;for the 
 Isolation specifies the type of isolation technology used by containers. Note that the default on Windows server is process, and the default on Windows client is hyperv. Linux only supports default. </p>
 <p> <code>--kernel-memory</code>=&quot;&quot;<br/>
 Kernel memory limit&nbsp;(format:&nbsp;&lt;number&gt;[&lt;unit&gt;], where unit&nbsp;=&nbsp;b, k, m or g) </p>
-<p> Constrains the kernel memory available to a container. If a limit of 0 is specified (not using &#8211;kernel-memory), the container&#8217;s kernel memory is not limited. If you specify a limit, it may be rounded up to a multiple of the operating system&#8217;s page size and the value can be very large, millions of trillions. </p>
+<p> Constrains the kernel memory available to a container. If a limit of 0 is specified (not using --kernel-memory), the container&#8217;s kernel memory is not limited. If you specify a limit, it may be rounded up to a multiple of the operating system&#8217;s page size and the value can be very large, millions of trillions. </p>
 <p> <code>-l</code>, <code>--label</code>=[]<br/>
-Adds metadata to a container&nbsp;(e.g., &#8211;label=com.example.key=value) </p>
+Adds metadata to a container&nbsp;(e.g., --label=com.example.key=value) </p>
 <p> <code>--label-file</code>=[]<br/>
 Read labels from a file. Delimit each label with an EOL. </p>
 <p> <code>--link</code>=[]<br/>
@@ -99,7 +99,7 @@ Add link to another container in the form of&nbsp;&lt;name or id&gt;:alias or ju
 <p> <code>--link-local-ip</code>=[]<br/>
 Add one or more link-local IPv4/IPv6 addresses to the container&#8217;s interface </p>
 <p> <code>--log-driver</code>=&quot;<i>json-file</i>|<i>syslog</i>|<i>journald</i>|<i>gelf</i>|<i>fluentd</i>|<i>awslogs</i>|<i>splunk</i>|<i>etwlogs</i>|<i>gcplogs</i>|<i>none</i>&quot;<br/>
-&nbsp;&nbsp;Logging driver for the container. Default is defined by daemon &#8211;log-driver flag.<br/>
+&nbsp;&nbsp;Logging driver for the container. Default is defined by daemon --log-driver flag.<br/>
 &nbsp;&nbsp;<code>Warning</code>: the docker logs command works only for the json-file and<br/>
 &nbsp;&nbsp;journald logging drivers. </p>
 <p> <code>--log-opt</code>=[]<br/>
@@ -147,7 +147,7 @@ Default is to create a private PID namespace for the container<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8216;host&#8217;: use the host&#8217;s PID namespace for the container. Note: the host mode gives the container full access to local PID and is therefore considered insecure. </p>
 <p> <code>--userns</code>=&quot;&quot;<br/>
 Set the usernamespace mode for the container when userns-remap option is enabled.<br/>
-&nbsp;&nbsp;<code>host</code>: use the host usernamespace and enable all privileged options&nbsp;(e.g., pid=host or &#8211;privileged). </p>
+&nbsp;&nbsp;<code>host</code>: use the host usernamespace and enable all privileged options&nbsp;(e.g., pid=host or --privileged). </p>
 <p> <code>--pids-limit</code>=&quot;&quot;<br/>
 Tune the container&#8217;s pids limit. Set -1 to have unlimited pids for the container. </p>
 <p> <code>--privileged</code>=<i>true</i>|<i>false</i><br/>
@@ -172,7 +172,7 @@ Security Options </p>
 &nbsp;&quot;seccomp:profile.json :&nbsp;&nbsp;White listed syscalls seccomp Json file to be used as a seccomp filter </p>
 <p> <code>--storage-opt</code>=[]<br/>
 Storage driver options per container </p>
-<p> $ docker create -it &#8211;storage-opt size=120G fedora /bin/bash </p>
+<p> $ docker create -it --storage-opt size=120G fedora /bin/bash </p>
 <p> This (size) will allow to set the container rootfs size to 120G at creation time. User cannot pass a size less than the Default BaseFS Size.<br/>
 This option is only available for the devicemapper, btrfs, and zfs graph drivers. </p>
 <p> <code>--stop-signal</code>=<i>SIGTERM</i><br/>
@@ -182,15 +182,15 @@ This option is only available for the devicemapper, btrfs, and zfs graph drivers
 <p> IPC Namespace &#8211; current sysctls allowed: </p>
 <p> kernel.msgmax, kernel.msgmnb, kernel.msgmni, kernel.sem, kernel.shmall, kernel.shmmax, kernel.shmmni, kernel.shm_rmid_forced<br/>
 &nbsp;&nbsp;Sysctls beginning with fs.mqueue.* </p>
-<p> Note: if you use &#8211;ipc=host using these sysctls will not be allowed. </p>
+<p> Note: if you use --ipc=host using these sysctls will not be allowed. </p>
 <p> Network Namespace &#8211; current sysctls allowed:<br/>
 Sysctls beginning with net.* </p>
-<p> Note: if you use &#8211;net=host using these sysctls will not be allowed. </p>
+<p> Note: if you use --net=host using these sysctls will not be allowed. </p>
 <p> <code>-t</code>, <code>--tty</code>=<i>true</i>|<i>false</i><br/>
 Allocate a pseudo-TTY. The default is&nbsp;<i>false</i>. </p>
 <p> <code>--tmpfs</code>=[] Create a tmpfs mount </p>
 <p> Mount a temporary filesystem (tmpfs) mount into a container, for example: </p>
-<p> $ docker run -d &#8211;tmpfs /tmp:rw,size=787448k,mode=1777 my_image </p>
+<p> $ docker run -d --tmpfs /tmp:rw,size=787448k,mode=1777 my_image </p>
 <p> This command mounts a tmpfs at /tmp within the container. The supported mount options are the same as the Linux default mount flags. If you do not specify any options, the systems uses the following options: rw,noexec,nosuid,nodev,size=65536k. </p>
 <p> <code>-u</code>, <code>--user</code>=&quot;&quot;<br/>
 Username or UID </p>
@@ -218,7 +218,7 @@ volume on the host.&nbsp;&nbsp;The OPTIONS are a comma delimited list and can be
 <p> By default bind mounted volumes are private. That means any mounts done inside container will not be visible on host and vice-a-versa. One can change this behavior by specifying a volume mount propagation property. Making a volume shared mounts done under that volume inside container will be visible on host and vice-a-versa. Making a volume slave enables only one way mount propagation and that is mounts done on host under that volume will be visible inside container but not the other way around. </p>
 <p> To control mount propagation property of volume one can use :[r]shared, :[r]slave or :[r]private propagation flag. Propagation property can be specified only for bind mounted volumes and not for internal volumes or named volumes. For mount propagation to work source mount point (mount point where source dir is mounted on) has to have right propagation properties. For shared volumes, source mount point has to be shared. And for slave volumes, source mount has to be either shared or slave. </p>
 <p> Use df &lt;source-dir&gt; to figure out the source mount and then use findmnt -o TARGET,PROPAGATION &lt;source-mount-dir&gt; to figure out propagation properties of source mount. If findmnt utility is not available, then one can look at mount entry for source mount point in /proc/self/mountinfo. Look at optional fields and see if any propagaion properties are specified. shared:X means mount is shared, master:X means mount is slave and if nothing is there that means mount is private. </p>
-<p> To change propagation properties of a mount point use mount command. For example, if one wants to bind mount source directory /foo one can do mount &#8211;bind /foo /foo and mount &#8211;make-private &#8211;make-shared /foo. This will convert /foo into a shared mount point. Alternatively one can directly change propagation properties of source mount. Say / is source mount for /foo, then use mount &#8211;make-shared / to convert / into a shared mount. </p>
+<p> To change propagation properties of a mount point use mount command. For example, if one wants to bind mount source directory /foo one can do mount --bind /foo /foo and mount --make-private --make-shared /foo. This will convert /foo into a shared mount point. Alternatively one can directly change propagation properties of source mount. Say / is source mount for /foo, then use mount --make-shared / to convert / into a shared mount. </p>
 <dl>
 <dd>
 <p> <code>Note</code>: When using systemd to manage the Docker daemon&#8217;s start and stop, in the systemd unit file there is an option to control mount propagation for the Docker daemon itself, called MountFlags. The value of this setting may cause Docker to not see mount propagation changes made on the mount point. For example, if this value is slave, you may not be able to use the shared or rshared propagation on a volume.</dd></dl>
@@ -232,12 +232,12 @@ Mount volumes from the specified container(s) </p>
 <p> <code>-w</code>, <code>--workdir</code>=&quot;&quot;<br/>
 Working directory inside the container </p>
 <h2>EXAMPLES</h2>
-<h2>Specify isolation technology for container (&#8211;isolation)</h2>
-<p> This option is useful in situations where you are running Docker containers on Windows. The &#8211;isolation=&lt;value&gt; option sets a container&#8217;s isolation technology. On Linux, the only supported is the default option which uses Linux namespaces. On Microsoft Windows, you can specify these values:</p>
+<h2>Specify isolation technology for container (--isolation)</h2>
+<p> This option is useful in situations where you are running Docker containers on Windows. The --isolation=&lt;value&gt; option sets a container&#8217;s isolation technology. On Linux, the only supported is the default option which uses Linux namespaces. On Microsoft Windows, you can specify these values:</p>
 <dl>
 <dt>step]</dt>
 <dd>
-<p> item default: Use the value specified by the Docker daemon&#8217;s &#8211;exec-opt . If the daemon does not specify an isolation technology, Microsoft Windows uses process as its default value. item process: Namespace isolation only. item hyperv: Hyper-V hypervisor partition-based isolation.</dd></dl>
-<p> Specifying the &#8211;isolation flag without a value is the same as setting &#8211;isolation=&quot;default&quot;. </p>
+<p> item default: Use the value specified by the Docker daemon&#8217;s --exec-opt . If the daemon does not specify an isolation technology, Microsoft Windows uses process as its default value. item process: Namespace isolation only. item hyperv: Hyper-V hypervisor partition-based isolation.</dd></dl>
+<p> Specifying the --isolation flag without a value is the same as setting --isolation=&quot;default&quot;. </p>
 <h2>HISTORY</h2>
 <p> August 2014, updated by Sven Dowideit &lt;SvenDowideit [at] home.org.au&gt; September 2014, updated by Sven Dowideit &lt;SvenDowideit [at] home.org.au&gt; November 2014, updated by Sven Dowideit &lt;SvenDowideit [at] home.org.au&gt; </p>

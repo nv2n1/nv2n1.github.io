@@ -18,7 +18,7 @@ git update - ref[-m&lt;reason&gt;][--no - deref](-d&lt;ref&gt;[&lt;oldvalue&gt;]
 <p> Given three arguments, stores the &lt;newvalue&gt; in the &lt;ref&gt;, possibly dereferencing the symbolic refs, after verifying that the current value of the &lt;ref&gt; matches &lt;oldvalue&gt;. E.g. <code>git update-ref refs/heads/master &lt;newvalue&gt; &lt;oldvalue&gt;</code> updates the master branch head to &lt;newvalue&gt; only if its current value is &lt;oldvalue&gt;. You can specify 40 &quot;0&quot; or an empty string as &lt;oldvalue&gt; to make sure that the ref you are creating does not exist. </p>
 <p> It also allows a &quot;ref&quot; file to be a symbolic pointer to another ref file by starting with the four-byte header sequence of &quot;ref:&quot;. </p>
 <p> More importantly, it allows the update of a ref file to follow these symbolic pointers, whether they are symlinks or these &quot;regular file symbolic refs&quot;. It follows <code>real</code> symlinks only if they start with &quot;refs/&quot;: otherwise it will just try to read them and update them as a regular file (i.e. it will allow the filesystem to follow them, but will overwrite such a symlink to somewhere else with a regular filename). </p>
-<p> If &#8211;no-deref is given, &lt;ref&gt; itself is overwritten, rather than the result of following the symbolic pointers. </p>
+<p> If --no-deref is given, &lt;ref&gt; itself is overwritten, rather than the result of following the symbolic pointers. </p>
 <p> In general, using </p>
 <dl>
 <dd>

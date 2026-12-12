@@ -94,9 +94,9 @@ description: "gkeytool – Manage private keys and public certificates"
 <dd> Use this option to specify the password protecting the key store. If this option is omitted from the command line, you will be prompted to provide a password.</dd>
 <dt><code>-keystore</code> <i></i><i>URL</i><i></i></dt>
 <dd> Use this option to specify the location of the key store to use. The default value is a file URL referencing the file named <i>.keystore</i> located in the path returned by the call to <tt>&quot;java.lang.System#getProperty(String)&quot;</tt> using <tt>&quot;user.home&quot;</tt> as argument. </dd>
-<p> If a URL was specified, but was found to be malformed &#8211;e.g. missing protocol element&#8212; the tool will attempt to use the URL value as a file-name (with absolute or relative path-name) of a key store &#8211;as if the protocol was <tt>&quot;file:&quot;</tt>.</p>
+<p> If a URL was specified, but was found to be malformed --e.g. missing protocol element&#8212; the tool will attempt to use the URL value as a file-name (with absolute or relative path-name) of a key store --as if the protocol was <tt>&quot;file:&quot;</tt>.</p>
 <dt><code>-provider</code> <i></i><i>PROVIDER_CLASS_NAME</i><i></i></dt>
-<dd> A fully qualified class name of a <i>Security Provider</i> to add to the current list of <i>Security Providers</i> already installed in the JVM in-use. If a provider class is specified with this option, and was successfully added to the runtime &#8211;i.e. it was not already installed&#8212; then the tool will attempt to removed this <i>Security Provider</i> before exiting.</dd>
+<dd> A fully qualified class name of a <i>Security Provider</i> to add to the current list of <i>Security Providers</i> already installed in the JVM in-use. If a provider class is specified with this option, and was successfully added to the runtime --i.e. it was not already installed&#8212; then the tool will attempt to removed this <i>Security Provider</i> before exiting.</dd>
 <dt><code>-file</code> <i></i><i>FILE</i><i></i></dt>
 <dd> Use this option to designate a file to use with a command. When specified with this option, the value is expected to be the fully qualified path of a file accessible by the File System. Depending on the command, the file may be used as input or as output. When this option is omitted from the command line, <tt>&quot;STDIN&quot;</tt> will be used instead, as the source of input, and <tt>&quot;STDOUT&quot;</tt> will be used instead as the output destination.</dd>
 <dt><code>-v</code></dt>
@@ -115,7 +115,7 @@ description: "gkeytool – Manage private keys and public certificates"
 <dt><code>-sigalg</code> <i></i><i>ALGORITHM</i><i></i></dt>
 <dd> The canonical name of the digital signature algorithm to use for signing certificates. If this option is omitted, a default value will be chosen based on the type of the key-pair; i.e., the algorithm that ends up being used by the -keyalg option. If the key-pair generation algorithm is <tt>&quot;DSA&quot;</tt>, the value for the signature algorithm will be <tt>&quot;SHA1withDSA&quot;</tt>. If on the other hand the key-pair generation algorithm is <tt>&quot;RSA&quot;</tt>, then the tool will use <tt>&quot;MD5withRSA&quot;</tt> as the signature algorithm.</dd>
 <dt><code>-dname</code> <i></i><i>NAME</i><i></i></dt>
-<dd> This a mandatory value for the command. If no value is specified &#8211;i.e. the <code>-dname</code> option is omitted&#8212; the tool will prompt you to enter a <i>Distinguished Name</i> to use as both the <i>Owner</i> and <i>Issuer</i> of the generated self-signed certificate. </dd>
+<dd> This a mandatory value for the command. If no value is specified --i.e. the <code>-dname</code> option is omitted&#8212; the tool will prompt you to enter a <i>Distinguished Name</i> to use as both the <i>Owner</i> and <i>Issuer</i> of the generated self-signed certificate. </dd>
 <p> See <i>Common Options</i> for more details.</p>
 <dt><code>-keypass</code> <i></i><i>PASSWORD</i><i></i></dt>
 <dd> Use this option to specify the password which the tool will use to protect the newly created <i>Key Entry</i>. </dd>

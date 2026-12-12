@@ -10,7 +10,7 @@ description: "amadmin – administrative interface to control Amanda backups"
 <p>amadmin &#8211; administrative interface to control Amanda backups</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amadmin</code> [&#8211;version] [&#8211;no-default] [&#8211;print-source] [&#8211;exact-match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> <i>command</i> [<i>command_options</i>&#8230;]</dt></dl>
+<dt> <code>amadmin</code> [--version] [--no-default] [--print-source] [--exact-match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> <i>command</i> [<i>command_options</i>&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>Amadmin</code></p>
 <dd>performs various administrative tasks on the <i>config</i> Amanda configuration. </dd>

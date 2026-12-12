@@ -14,7 +14,7 @@ description: "dbmerge2 – merge exactly two inputs in sorted order based on the
 dbmerge2-- input A.fsdb-- input B.fsdb[-T TemporaryDirectory][-nNrR] column[column...]
 </code></pre>
 <p> or<br/>
-&nbsp;cat A.fsdb | dbmerge2 &#8211;input B.fsdb&nbsp;[-T TemporaryDirectory]&nbsp;[-nNrR]&nbsp;column&nbsp;[column&#8230;]</p>
+&nbsp;cat A.fsdb | dbmerge2 --input B.fsdb&nbsp;[-T TemporaryDirectory]&nbsp;[-nNrR]&nbsp;column&nbsp;[column&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Merge exactly two sorted input files, producing one sorted result. Inputs can both be specified with <tt>&quot;--input&quot;</tt>, or one can come from standard input and the other from <tt>&quot;--input&quot;</tt>. </p>
 <p> Inputs must have identical schemas (columns, column order, and field separators). </p>

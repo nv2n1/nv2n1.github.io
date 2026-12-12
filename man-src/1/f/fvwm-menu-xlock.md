@@ -36,7 +36,7 @@ description: "fvwm-menu-xlock – builds xlock menu definition for fvwm"
 <dt><code>--icon-item</code> icon</dt>
 <dd> define menu icon for title and regular item accordingly. Default is no menu icons (equivalent to an empty icon argument).</dd>
 <dt><code>--wm-icons</code></dt>
-<dd> define icon names suitable for use with wm-icons package. Currently this is equivalent to: &#8211;icon-title &#8221; &#8211;icon-item menu/lock.xpm.</dd>
+<dd> define icon names suitable for use with wm-icons package. Currently this is equivalent to: --icon-title &#8221; --icon-item menu/lock.xpm.</dd>
 <dt><code>--special-first</code></dt>
 <dd> instructs to include special modes (usually black, bomb and random) first.</dd></dl>
 <p> Option parameters can be specified either using &#8216;=&#8217; or in the next argument. Short options are ok if not ambiguous: -h, -t; but be careful with short options, what is now unambiguous, can became ambiguous in the next versions. </p>

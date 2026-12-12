@@ -227,7 +227,7 @@ description: "gcov – coverage testing tool"
 <dd> Print verbose informations related to basic blocks and arcs.</dd>
 <dt><code>-x</code></dt>
 <dt><code>--hash-filenames</code></dt>
-<dd> When using <i>&#8211;preserve-paths</i>, gcov uses the full pathname of the source files to create an output filename. This can lead to long filenames that can overflow filesystem limits. This option creates names of the form <i>source-file##md5.gcov</i>, where the <i>source-file</i> component is the final filename part and the <i>md5</i> component is calculated from the full mangled name that would have been used otherwise. The option is an alternative to the <i>&#8211;preserve-paths</i> on systems which have a filesystem limit.</dd></dl>
+<dd> When using <i>--preserve-paths</i>, gcov uses the full pathname of the source files to create an output filename. This can lead to long filenames that can overflow filesystem limits. This option creates names of the form <i>source-file##md5.gcov</i>, where the <i>source-file</i> component is the final filename part and the <i>md5</i> component is calculated from the full mangled name that would have been used otherwise. The option is an alternative to the <i>--preserve-paths</i> on systems which have a filesystem limit.</dd></dl>
 <p> <code>gcov</code> should be run with the current directory the same as that when you invoked the compiler. Otherwise it will not be able to locate the source files. <code>gcov</code> produces files called <i>mangledname.gcov</i> in the current directory. These contain the coverage information of the source file they correspond to. One <i>.gcov</i> file is produced for each source (or header) file containing code, which was compiled to produce the data files. The <i>mangledname</i> part of the output file name is usually simply the source file name, but can be something more complicated if the <code>-l</code> or <code>-p</code> options are given. Refer to those options for details. </p>
 <p> If you invoke <code>gcov</code> with multiple input files, the contributions from each input file are summed. Typically you would invoke it with the same list of files as the final link of your executable. </p>
 <p> The <i>.gcov</i> files contain the <code>:</code> separated fields along with program source code. The format is </p>
@@ -250,7 +250,7 @@ description: "gcov – coverage testing tool"
 <p> When using <code>gcov</code>, you must first compile your program with a special GCC option <code>--coverage</code>. This tells the compiler to generate additional information needed by gcov (basically a flow graph of the program) and also includes additional code in the object files for generating the extra profiling information needed by gcov. These additional files are placed in the directory where the object file is located. </p>
 <p> Running the program will cause profile output to be generated. For each source file compiled with <code>-fprofile-arcs</code>, an accompanying <i>.gcda</i> file will be placed in the object file directory. </p>
 <p> Running <code>gcov</code> with your program&#8217;s source file names as arguments will now produce a listing of the code along with frequency of execution for each line. For example, if your program is called <i>tmp.cpp</i>, this is what you see when you use the basic <code>gcov</code> facility: </p>
-<p>$ g++ &#8211;coverage tmp.cpp &#8211; c $ g++ &#8211;coverage tmp.o $ a.out $ gcov tmp.cpp &#8211; m File &#8216;tmp.cpp&#8217; Lines executed : 92.86 % of 14 Creating &#8216;tmp.cpp.gcov&#8217;</p>
+<p>$ g++ --coverage tmp.cpp &#8211; c $ g++ --coverage tmp.o $ a.out $ gcov tmp.cpp &#8211; m File &#8216;tmp.cpp&#8217; Lines executed : 92.86 % of 14 Creating &#8216;tmp.cpp.gcov&#8217;</p>
 <p> The file <i>tmp.cpp.gcov</i> contains output from <code>gcov</code>. Here is a sample: </p>
 <p>-:0 : Source : tmp.cpp &#8211; : 0 : Working directory : / home / gcc / testcase &#8211; : 0 : Graph : tmp.gcno &#8211; : 0 : Data : tmp.gcda &#8211; : 0 : Runs : 1 &#8211; : 0 : Programs : 1 &#8211; : 1 : #include&lt;stdio.h&gt; &#8211; : 2 : &#8211; : 3 : template &lt;class T&gt;<br/>
                                                                                                                                                                                                             &#8211; : 4 : class Foo &#8211; : 5:<br/>
@@ -259,12 +259,12 @@ description: "gcov – coverage testing tool"
         : b(1000)<br/>
     {<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;char&gt;::Foo()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;char&gt;::Foo()<br/>
         :#### # : 7 : Foo()<br/>
         : b(1000)<br/>
     {<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;int&gt;::Foo() : 1 : 7 : Foo()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;int&gt;::Foo() : 1 : 7 : Foo()<br/>
         : b(1000)<br/>
     {<br/>
     }<br/>
@@ -272,12 +272,12 @@ description: "gcov – coverage testing tool"
     {<br/>
         b++;<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;char&gt;::inc()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;char&gt;::inc()<br/>
         :#### # : 8 : void inc()<br/>
     {<br/>
         b++;<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;int&gt;::inc() : 2 : 8 : void inc()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;int&gt;::inc() : 2 : 8 : void inc()<br/>
     {<br/>
         b++;<br/>
     }<br/>
@@ -311,12 +311,12 @@ description: "gcov – coverage testing tool"
         : b(1000)<br/>
     {<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;char&gt;::Foo()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;char&gt;::Foo()<br/>
         :#### # : 7 : Foo()<br/>
         : b(1000)<br/>
     {<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;int&gt;::Foo() : 1 : 7 : Foo()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;int&gt;::Foo() : 1 : 7 : Foo()<br/>
         : b(1000)<br/>
     {<br/>
     }<br/>
@@ -324,12 +324,12 @@ description: "gcov – coverage testing tool"
     {<br/>
         b++;<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;char&gt;::inc()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;char&gt;::inc()<br/>
         :#### # : 8 : void inc()<br/>
     {<br/>
         b++;<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;int&gt;::inc() : 2 : 8 : void inc()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;int&gt;::inc() : 2 : 8 : void inc()<br/>
     {<br/>
         b++;<br/>
     }<br/>
@@ -364,14 +364,14 @@ description: "gcov – coverage testing tool"
         : b(1000)<br/>
     {<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;char&gt;::Foo()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;char&gt;::Foo()<br/>
         : function Foo&lt;char&gt;::Foo() called 0 returned 0 %<br/>
         blocks executed 0 %<br/>
         #### # : 7 : Foo()<br/>
         : b(1000)<br/>
     {<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;int&gt;::Foo()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;int&gt;::Foo()<br/>
         : function Foo&lt;int&gt;::Foo() called 1 returned 100 %<br/>
         blocks executed 100 %<br/>
         1 : 7 : Foo()<br/>
@@ -382,14 +382,14 @@ description: "gcov – coverage testing tool"
     {<br/>
         b++;<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;char&gt;::inc()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;char&gt;::inc()<br/>
         : function Foo&lt;char&gt;::inc() called 0 returned 0 %<br/>
         blocks executed 0 %<br/>
         #### # : 8 : void inc()<br/>
     {<br/>
         b++;<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;int&gt;::inc()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;int&gt;::inc()<br/>
         : function Foo&lt;int&gt;::inc() called 2 returned 100 %<br/>
         blocks executed 100 %<br/>
         2 : 8 : void inc()<br/>

@@ -58,7 +58,7 @@ shell&gt; <code>innochecksum --version</code>
 </dl>
 <dl>
 <dd> &bull; <code>--verbose</code>, <code>-v</code> </dd>
-<p> Verbose mode; prints a progress indicator to the log file every five seconds. In order for the progress indicator to be printed, the log file must be specified using the &#8211;log option. To turn on verbose mode, run: </p>
+<p> Verbose mode; prints a progress indicator to the log file every five seconds. In order for the progress indicator to be printed, the log file must be specified using the --log option. To turn on verbose mode, run: </p>
 <dl>
 <dd>
 <pre>
@@ -72,7 +72,7 @@ shell&gt; <code>innochecksum --verbose</code>
 shell&gt; <code>innochecksum --verbose=FALSE</code>
 </pre>
 </dd></dl>
-<p> The &#8211;verbose option and &#8211;log option can be specified at the same time. For example: </p>
+<p> The --verbose option and --log option can be specified at the same time. For example: </p>
 <dl>
 <dd>
 <pre>
@@ -199,15 +199,15 @@ shell&gt; <code>innochecksum --no-check --write innodb ../data/test/tab1.ibd</co
 </dl>
 <dl>
 <dd> &bull; <code>--allow-mismatches</code>, <code>-a</code> </dd>
-<p> The maximum number of checksum mismatches allowed before <code>innochecksum</code> terminates. The default setting is 0. If &#8211;allow-mismatches=<i>N</i>, where <i>N</i>&gt;=0, <i>N</i> mismatches are permitted and <code>innochecksum</code> terminates at <i>N</i>+1. When &#8211;allow-mismatches is set to 0, <code>innochecksum</code> terminates on the first checksum mismatch. </p>
-<p> In this example, an existing innodb checksum is rewritten to set &#8211;allow-mismatches to 1. </p>
+<p> The maximum number of checksum mismatches allowed before <code>innochecksum</code> terminates. The default setting is 0. If --allow-mismatches=<i>N</i>, where <i>N</i>&gt;=0, <i>N</i> mismatches are permitted and <code>innochecksum</code> terminates at <i>N</i>+1. When --allow-mismatches is set to 0, <code>innochecksum</code> terminates on the first checksum mismatch. </p>
+<p> In this example, an existing innodb checksum is rewritten to set --allow-mismatches to 1. </p>
 <dl>
 <dd>
 <pre>
 shell&gt; <code>innochecksum --allow-mismatches=1 --write innodb ../data/test/tab1.ibd</code>
 </pre>
 </dd></dl>
-<p> With &#8211;allow-mismatches set to 1, if there is a mismatch at page 600 and another at page 700 on a file with 1000 pages, the checksum is updated for pages 0-599 and 601-699. Because &#8211;allow-mismatches is set to 1, the checksum tolerates the first mismatch and terminates on the second mismatch, leaving page 600 and pages 700-999 unchanged.</dl>
+<p> With --allow-mismatches set to 1, if there is a mismatch at page 600 and another at page 700 on a file with 1000 pages, the checksum is updated for pages 0-599 and 601-699. Because --allow-mismatches is set to 1, the checksum tolerates the first mismatch and terminates on the second mismatch, leaving page 600 and pages 700-999 unchanged.</dl>
 <dl>
 <dd> &bull; <code>--write=</code><i>name</i>, <code>-w </code><i>num</i> </dd>
 <p> Rewrite a checksum. When rewriting an invalid checksum, the <code>--no-check</code> option must be used together with the <code>--write</code> option. The <code>--no-check</code> option tells <code>innochecksum</code> to ignore verification of the invalid checksum. You do not have to specify the <code>--no-check</code> option if the current checksum is valid. </p>
@@ -244,7 +244,7 @@ shell&gt; <code>innochecksum --no-check --write crc32 ../data/test/tab1.ibd</cod
 shell&gt; <code>innochecksum --page-type-summary ../data/test/tab1.ibd</code>
 </pre>
 </dd></dl>
-<p> Sample output for &#8211;page-type-summary: </p>
+<p> Sample output for --page-type-summary: </p>
 <dl>
 <dd>
 <pre><code>
@@ -270,7 +270,7 @@ shell&gt; <code>innochecksum --page-type-dump=/tmp/a.txt ../data/test/tab1.ibd</
 </dl>
 <dl>
 <dd> &bull; <code>--log</code>, <code>-l</code> </dd>
-<p> Log output for the <code>innochecksum</code> tool. A log file name must be provided. Log output contains checksum values for each tablespace page. For uncompressed tables, LSN values are also provided. The <code>--log</code> replaces the &#8211;debug option, which was available in earlier releases. Example usage: </p>
+<p> Log output for the <code>innochecksum</code> tool. A log file name must be provided. Log output contains checksum values for each tablespace page. For uncompressed tables, LSN values are also provided. The <code>--log</code> replaces the --debug option, which was available in earlier releases. Example usage: </p>
 <dl>
 <dd>
 <pre>

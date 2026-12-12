@@ -155,7 +155,7 @@ description: "pki-python-client – Dogtag Python Client API"
 <dt><code>pki.implementation_version()</code></dt>
 <dd> Return implementation version.</dd>
 <dt><code>Returns</code></dt>
-<dd> str &#8211;implementation version</dd>
+<dd> str --implementation version</dd>
 <dt><code>pki.read_text(message, options=None, default=None, delimiter=&#8217;:&#8217;, allow_empty=True, case_sensitive=True)</code></dt>
 <dd> Get an input from the user. This is used, for example, in pkispawn and pkidestroy to obtain user input.</dd>
 <dt><code>Parameters</code></dt>

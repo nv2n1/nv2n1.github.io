@@ -81,7 +81,7 @@ description: "vectorintro(1) Linux manual page"
 <dd>
 &nbsp;Iso-distances&nbsp;(from centers): v.net.iso</dd></dl>
 </dl>
-<p> &#8211;b). Both directions are supported, network modules provide parameters to assign attribute columns to the forward and backward direction.</p>
+<p> --b). Both directions are supported, network modules provide parameters to assign attribute columns to the forward and backward direction.</p>
 <h3>Vector networks: Linear referencing system (LRS)</h3>
 <p> LRS uses linear features and distance measured along those features to positionate objects. There are the commands v.lrs.create to create a linear reference system, v.lrs.label to create stationing on the LRS, v.lrs.segment to create points/segments on LRS, and v.lrs.where to find line id and real km+offset for given points in vector map using linear reference system. </p>
 <p> The LRS tutorial explains further details.</p>

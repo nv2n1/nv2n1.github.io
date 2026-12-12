@@ -10,9 +10,9 @@ description: "sbattach – UEFI secure boot detached signature tool"
 
 <p> sbattach &#8211; UEFI secure boot detached signature tool </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sbattach</code> <i>&#8211;attach &lt;sigfile&gt; &lt;efi-boot-image&gt;</i><br/>
- <code>sbattach</code> <i>&#8211;detach &lt;sigfile&gt; </i>[<i>&#8211;remove</i>] <i>&lt;efi-boot-image&gt;</i><br/>
- <code>sbattach</code> <i>&#8211;remove &lt;efi-boot-image&gt;</i></p>
+<p> <code>sbattach</code> <i>--attach &lt;sigfile&gt; &lt;efi-boot-image&gt;</i><br/>
+ <code>sbattach</code> <i>--detach &lt;sigfile&gt; </i>[<i>--remove</i>] <i>&lt;efi-boot-image&gt;</i><br/>
+ <code>sbattach</code> <i>--remove &lt;efi-boot-image&gt;</i></p>
 <h2>DESCRIPTION</h2>
 <p> Attach or detach a signature file to/from a boot image</p>
 <h2>OPTIONS</h2>

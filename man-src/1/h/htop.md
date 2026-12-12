@@ -29,7 +29,7 @@ description: "htop – interactive process viewer"
 <dt>-p --pid=PID,PID&#8230;</code></dt>
 <dd> Show only the given PIDs</dd>
 <dt><code>-s --sort-key COLUMN</code></dt>
-<dd> Sort by this column (use &#8211;sort-key help for a column list). This will force a list view unless you specify -t at the same time.</dd>
+<dd> Sort by this column (use --sort-key help for a column list). This will force a list view unless you specify -t at the same time.</dd>
 <dt><code>-u --user=USERNAME</code></dt>
 <dd> Show only the processes of a given user</dd>
 <dt><code>-U --no-unicode</code></dt>

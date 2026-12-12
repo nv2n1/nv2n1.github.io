@@ -12,7 +12,7 @@ description: "guilt-top – Output name of topmost applied patch"
 <h2>SYNOPSIS</h2>
 <p> <i>guilt-top</i> [-p|&#8211;path]</p>
 <h2>OPTIONS</h2>
-<p> -p, &#8211;path</p>
+<p> -p, --path</p>
 <dl>
 <dd> Output full path instead of just patch name.</dd></dl>
 <h2>AUTHOR</h2>

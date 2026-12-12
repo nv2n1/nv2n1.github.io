@@ -17,23 +17,23 @@ description: "veritysetup – manage dm-verity (block level verification) volume
 <p> Veritysetup supports these operations: </p>
 <p> <i>format</i> &lt;data_device&gt; &lt;hash_device&gt;</p>
 <dl>
-<dd>Calculates and permanently stores hash verification data for data_device. Hash area can be located on the same device after data if specified by &#8211;hash-offset option. </dd>
+<dd>Calculates and permanently stores hash verification data for data_device. Hash area can be located on the same device after data if specified by --hash-offset option. </dd>
 <p> Note you need to provide root hash string for device verification or activation. Root hash must be trusted. </p>
 <p> The data or hash device argument can be block device or file image. If hash device path doesn&#8217;t exist, it will be created as file. </p>
-<p> <code>&lt;options&gt;</code> can be [&#8211;hash, &#8211;no-superblock, &#8211;format, &#8211;data-block-size, &#8211;hash-block-size, &#8211;data-blocks, &#8211;hash-offset, &#8211;salt, &#8211;uuid]</dl>
+<p> <code>&lt;options&gt;</code> can be [--hash, --no-superblock, --format, --data-block-size, --hash-block-size, --data-blocks, --hash-offset, --salt, --uuid]</dl>
 <p> <i>open</i> &lt;data_device&gt; &lt;name&gt; &lt;hash_device&gt; &lt;root_hash&gt; <i>create</i> &lt;name&gt; &lt;data_device&gt; &lt;hash_device&gt; &lt;root_hash&gt;</p>
 <dl>
 <dd>Creates a mapping with &lt;name&gt; backed by device &lt;data_device&gt; and using &lt;hash_device&gt; for in-kernel verification. </dd>
 <p> The &lt;root_hash&gt; is a hexadecimal string. </p>
-<p> <code>&lt;options&gt;</code> can be [&#8211;hash-offset, &#8211;no-superblock, &#8211;ignore-corruption or &#8211;restart-on-corruption, &#8211;ignore-zero-blocks] </p>
-<p> If option &#8211;no-superblock is used, you have to use as the same options as in initial format operation.</dl>
+<p> <code>&lt;options&gt;</code> can be [--hash-offset, --no-superblock, --ignore-corruption or --restart-on-corruption, --ignore-zero-blocks] </p>
+<p> If option --no-superblock is used, you have to use as the same options as in initial format operation.</dl>
 <p> <i>verify</i> &lt;data_device&gt; &lt;hash_device&gt; &lt;root_hash&gt;</p>
 <dl>
 <dd>Verifies data on data_device with use of hash blocks stored on hash_device. </dd>
 <p> This command performs userspace verification, no kernel device is created. </p>
 <p> The &lt;root_hash&gt; is a hexadecimal string. </p>
-<p> <code>&lt;options&gt;</code> can be [&#8211;hash-offset, &#8211;no-superblock] </p>
-<p> If option &#8211;no-superblock is used, you have to use as the same options as in initial format operation.</dl>
+<p> <code>&lt;options&gt;</code> can be [--hash-offset, --no-superblock] </p>
+<p> If option --no-superblock is used, you have to use as the same options as in initial format operation.</dl>
 <p> <i>close</i> &lt;name&gt;</p>
 <dl>
 <dd>Removes existing mapping &lt;name&gt;. </dd>
@@ -44,7 +44,7 @@ description: "veritysetup – manage dm-verity (block level verification) volume
 <p> <i>dump</i> &lt;hash_device&gt;</p>
 <dl>
 <dd>Reports parameters of verity device from on-disk stored superblock. </dd>
-<p> <code>&lt;options&gt;</code> can be [&#8211;no-superblock]</dl>
+<p> <code>&lt;options&gt;</code> can be [--no-superblock]</dl>
 <h2>Options</h2>
 <dl>
 <dt><code>--verbose, -v</code></dt>
@@ -70,13 +70,13 @@ description: "veritysetup – manage dm-verity (block level verification) volume
 <p> The UUID must be provided in standard UUID format, e.g. 12345678-1234-1234-1234-123456789abc.</p>
 <dt><code>--ignore-corruption, --restart-on-corruption</code></dt>
 <dd>Defines what to do if data integrity problem is detected (data corruption). </dd>
-<p> Without these options kernel fails the IO operation with I/O error. With &#8211;ignore-corruption option the corruption is only logged. With &#8211;restart-on-corruption the kernel is restarted immediately. (You have to provide way how to avoid restart loops.) </p>
+<p> Without these options kernel fails the IO operation with I/O error. With --ignore-corruption option the corruption is only logged. With --restart-on-corruption the kernel is restarted immediately. (You have to provide way how to avoid restart loops.) </p>
 <p> <code>WARNING:</code> Use these options only for very specific cases. These options are available since Linux kernel version 4.1.</p>
 <dt><code>--ignore-zero-blocks</code></dt>
 <dd>Instruct kernel to not verify blocks that are expected to contain zeroes and always directly return zeroes instead. </dd>
 <p> <code>WARNING:</code> Use this option only in very specific cases. This option is available since Linux kernel version 4.5.</p>
 <dt><code>--hash=hash</code></dt>
-<dd>Hash algorithm for dm-verity. For default see &#8211;help option.</dd>
+<dd>Hash algorithm for dm-verity. For default see --help option.</dd>
 <dt><code>--version</code></dt>
 <dd>Show the program version.</dd>
 <dt><code>--fec-device=fec_device</code></dt>
@@ -97,9 +97,9 @@ description: "veritysetup – manage dm-verity (block level verification) volume
 &nbsp;&nbsp;&nbsp;&nbsp;4 wrong device specified<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;5 device already exists or device is busy.</p>
 <h2>Examples</h2>
-<p><code>veritysetup --data-blocks=256 format &lt;data_device&gt; &lt;hash_device&gt;</code> Calculates and stores verification data on hash_device for the first 256 blocks (of block-size). If hash_device does not exist, it is created (as file image). <code>veritysetup format &lt;data_device&gt; &lt;hash_device&gt;</code> Calculates and stores verification data on hash_device for the whole data_device. <code>veritysetup --data-blocks=256 --hash-offset=1052672 format &lt;device&gt; &lt;device&gt;</code> Verification data (hashes) is stored on the same device as data (starting at hash-offset). Hash-offset must be greater than number of blocks in data-area. <code>veritysetup --data-blocks=256 --hash-offset=1052672 create test-device &lt;device&gt; &lt;device&gt; &lt;root_hash&gt;</code> Activates the verity device named test-device. Options &#8211;data-blocks and &#8211;hash-offset are the same as in the format command. The &lt;root_hash&gt; was calculated in format command. <code>veritysetup --data-blocks=256 --hash-offset=1052672 verify &lt;data_device&gt; &lt;hash_device&gt; &lt;root_hash&gt;</code> Verifies device without activation (in userspace). <code>veritysetup --fec-device=&lt;fec_device&gt; --fec-roots=10 format &lt;data_device&gt; &lt;hash_device&gt;</code> Calculates and stores verification and encoding data for data_device. </p>
+<p><code>veritysetup --data-blocks=256 format &lt;data_device&gt; &lt;hash_device&gt;</code> Calculates and stores verification data on hash_device for the first 256 blocks (of block-size). If hash_device does not exist, it is created (as file image). <code>veritysetup format &lt;data_device&gt; &lt;hash_device&gt;</code> Calculates and stores verification data on hash_device for the whole data_device. <code>veritysetup --data-blocks=256 --hash-offset=1052672 format &lt;device&gt; &lt;device&gt;</code> Verification data (hashes) is stored on the same device as data (starting at hash-offset). Hash-offset must be greater than number of blocks in data-area. <code>veritysetup --data-blocks=256 --hash-offset=1052672 create test-device &lt;device&gt; &lt;device&gt; &lt;root_hash&gt;</code> Activates the verity device named test-device. Options --data-blocks and --hash-offset are the same as in the format command. The &lt;root_hash&gt; was calculated in format command. <code>veritysetup --data-blocks=256 --hash-offset=1052672 verify &lt;data_device&gt; &lt;hash_device&gt; &lt;root_hash&gt;</code> Verifies device without activation (in userspace). <code>veritysetup --fec-device=&lt;fec_device&gt; --fec-roots=10 format &lt;data_device&gt; &lt;hash_device&gt;</code> Calculates and stores verification and encoding data for data_device. </p>
 <h2>Reporting Bugs</h2>
-<p>Report bugs, including ones in the documentation, on the cryptsetup mailing list at &lt;dm-crypt [at] saout.de&gt; or in the &#8216;Issues&#8217; section on LUKS website. Please attach the output of the failed command with the &#8211;debug option added.</p>
+<p>Report bugs, including ones in the documentation, on the cryptsetup mailing list at &lt;dm-crypt [at] saout.de&gt; or in the &#8216;Issues&#8217; section on LUKS website. Please attach the output of the failed command with the --debug option added.</p>
 <h2>Authors</h2>
 <p>The first implementation of veritysetup was written by Chrome OS authors. </p>
 <p> This version is based on verification code written by Mikulas Patocka &lt;mpatocka [at] redhat.com&gt; and rewritten for libcryptsetup by Milan Broz &lt;gmazyland [at] gmail.com&gt;.</p>

@@ -43,22 +43,22 @@ description: "yum filter data plugin"
 <h2>EXAMPLES</h2>
 <p> To list all updates that are 1 MB or less use:</p>
 <dl>
-<dd> yum &#8211;filter-package-sizes=-1m check-update</dd></dl>
+<dd> yum --filter-package-sizes=-1m check-update</dd></dl>
 <p> To apply updates that Dan Walsh has committed use:</p>
 <dl>
-<dd> yum &#8211;filter-committers=&#8217;Dan Walsh *&#8217; update</dd></dl>
+<dd> yum --filter-committers=&#8217;Dan Walsh *&#8217; update</dd></dl>
 <p> To list updates for a specific group use:</p>
 <dl>
-<dd> yum &#8211;filter-rpm-groups=&#8217;App*/Sys*&#8217; list updates</dd></dl>
+<dd> yum --filter-rpm-groups=&#8217;App*/Sys*&#8217; list updates</dd></dl>
 <p> To apply updates to a specific set of groups use:</p>
 <dl>
-<dd> yum &#8211;filter-rpm-groups=&#8217;App*/System,Devel*/Lib*,System Environment/Base&#8217; update</dd></dl>
+<dd> yum --filter-rpm-groups=&#8217;App*/System,Devel*/Lib*,System Environment/Base&#8217; update</dd></dl>
 <p> To list updates for a set of yum groups use:</p>
 <dl>
-<dd> yum &#8211;filter-groups=&#8217;PostgreSQL Database,Web Server&#8217; list updates</dd></dl>
+<dd> yum --filter-groups=&#8217;PostgreSQL Database,Web Server&#8217; list updates</dd></dl>
 <p> To apply updates to a specific set of yum groups use:</p>
 <dl>
-<dd> yum &#8211;filter-groups=&#8217;KDE,Core,Printing Support&#8217; update </dd>
+<dd> yum --filter-groups=&#8217;KDE,Core,Printing Support&#8217; update </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <pre>

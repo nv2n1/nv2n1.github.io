@@ -113,8 +113,8 @@ description: "srcpd.conf – The configuration file for the srcpd deamon"
 <h3>ddl</h3>
 <p>Digital Direct for Linux (DDL) via serial line (RS232). With this module the PC is enabled to generate a digital control voltage for Maerklin/Motorola (MM) and/or NMRA/DCC using the serial interface (RS232) hardware. Output lines TxD and GND are used by this feature and must be connected to booster inputs properly. </p>
 <p> This module exposes optimal signal performance if special user rights for the <i>srcpd</i> are applied. It is recommended especially for Maerklin/Motorola users to configure a system user <i>srcpd</i> and a group <i>srcpd</i> with these command lines: </p>
-<p>$&nbsp;addgroup &#8211;system srcpd<br/>
-$&nbsp;adduser &#8211;system &#8211;no-create-home &#8211;ingroup srcpd srcpd </p>
+<p>$&nbsp;addgroup --system srcpd<br/>
+$&nbsp;adduser --system --no-create-home --ingroup srcpd srcpd </p>
 <p> In order to increase the realtime priority for this user the system file <i>/etc/security/limits.conf</i> must be edited to add following line: </p>
 <p>&nbsp;srcpd&nbsp;&nbsp;&#8211;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rtprio&nbsp;&nbsp;99 </p>
 <p> According to these measures the configuration file must be adapted as follows: </p>

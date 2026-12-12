@@ -9,7 +9,7 @@ description: "smp_rep_phy_event_list – invoke REPORT PHY EVENT LIST SMP functi
 
 <p>smp_rep_phy_event_list &#8211; invoke REPORT PHY EVENT LIST SMP function</p>
 <h2>Synopsis</h2>
-<p><code>smp_rep_phy_event_list</code> [<i>&#8211;desc</i>] [<i>&#8211;enumerate</i>] [<i>&#8211;force</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;index=IN</i>] [<i>&#8211;interface=PARAMS</i>] [<i>&#8211;long</i>] [<i>&#8211;nonz</i>] [<i>&#8211;raw</i>] [<i>&#8211;sa=SAS_ADDR</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] [<i>&#8211;zero</i>] <i>SMP_DEVICE[,N]</i></p>
+<p><code>smp_rep_phy_event_list</code> [<i>--desc</i>] [<i>--enumerate</i>] [<i>--force</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--index=IN</i>] [<i>--interface=PARAMS</i>] [<i>--long</i>] [<i>--nonz</i>] [<i>--raw</i>] [<i>--sa=SAS_ADDR</i>] [<i>--verbose</i>] [<i>--version</i>] [<i>--zero</i>] <i>SMP_DEVICE[,N]</i></p>
 <h2>Description</h2>
 <p>Sends a SAS Serial Management Protocol (SMP) REPORT PHY EVENT LIST function request to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present. </p>
 <p> Reports zero or more phy event list descriptors. Each descriptor contains a phy identifier, a phy event source, a phy event (i.e. a count) and a peak value detector theshold. At least one phy event should be maintained for each phy.</p>

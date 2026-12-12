@@ -228,7 +228,7 @@ int VOMS_LoadCredentials (X509 *cert, EVP_PKEY *pkey, STACK_OF(X509)*chain, stru
 <dd>failure (0) or success (&lt;&gt;0)</dd></dl>
 <h3>int VOMS_Contact (char *hostname, intport, char *servsubject, char *command, struct <code>vomsdata</code> *vd, int *error)</h3>
 <p>Contacts a VOMS server to get a certificate </p>
-<p> It is the equivalent of the voms_proxy_init command, but without the &#8211;include functionality. </p>
+<p> It is the equivalent of the voms_proxy_init command, but without the --include functionality. </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>hostname</i> FQDN of the VOMS server<br/>

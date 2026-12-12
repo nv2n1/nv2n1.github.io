@@ -9,16 +9,16 @@ description: "smp_phy_control – invoke PHY CONTROL SMP function"
 
 <p>smp_phy_control &#8211; invoke PHY CONTROL SMP function</p>
 <h2>Synopsis</h2>
-<p><code>smp_phy_control</code> [<i>&#8211;attached=ADN</i>] [<i>&#8211;expected=EX</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;interface=PARAMS</i>] [<i>&#8211;max=MA</i>] [<i>&#8211;min=MI</i>] [<i>&#8211;op=OP</i>] [<i>&#8211;phy=ID</i>] [<i>&#8211;pptv=TI</i>] [<i>&#8211;pwrdis=PDC</i>] [<i>&#8211;raw</i>] [<i>&#8211;sa=SAS_ADDR</i>] [<i>&#8211;sas_pa=CO</i>] [<i>&#8211;sas_sl=CO</i>] [<i>&#8211;sata_pa=CO</i>] [<i>&#8211;sata_sl=CO</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>SMP_DEVICE[,N]</i></p>
+<p><code>smp_phy_control</code> [<i>--attached=ADN</i>] [<i>--expected=EX</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--interface=PARAMS</i>] [<i>--max=MA</i>] [<i>--min=MI</i>] [<i>--op=OP</i>] [<i>--phy=ID</i>] [<i>--pptv=TI</i>] [<i>--pwrdis=PDC</i>] [<i>--raw</i>] [<i>--sa=SAS_ADDR</i>] [<i>--sas_pa=CO</i>] [<i>--sas_sl=CO</i>] [<i>--sata_pa=CO</i>] [<i>--sata_sl=CO</i>] [<i>--verbose</i>] [<i>--version</i>] <i>SMP_DEVICE[,N]</i></p>
 <h2>Description</h2>
 <p>Sends a SAS Serial Management Protocol (SMP) PHY CONTROL function request to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present. </p>
 <p> The PHY CONTROL function is used to change the state of a phy within an SMP target. SMP targets are typically SAS expanders which have multiple phys. Certain operation values (e.g. &#8216;lr&#8217; (link reset) and &#8216;hr&#8217; (hard reset)) change the state of the attached phy. Sending such operation values to the phy in the SMP target that is attached to the originator (i.e. the SMP initiator) may lead to a bad response. </p>
-<p> Invoking this utility with no arguments (other than <i>SMP_DEVICE</i> which might be in an environment variable and <i>&#8211;sa=SAS_ADDR</i> which might be in an environment variable or not needed) is harmless. In other words a phy&#8217;s state is only changed when either <i>&#8211;max=MA</i>, <i>&#8211;min=MI</i>, <i>&#8211;op=OP</i> or <i>&#8211;pptv=TI</i> is given with a non default value.</p>
+<p> Invoking this utility with no arguments (other than <i>SMP_DEVICE</i> which might be in an environment variable and <i>--sa=SAS_ADDR</i> which might be in an environment variable or not needed) is harmless. In other words a phy&#8217;s state is only changed when either <i>--max=MA</i>, <i>--min=MI</i>, <i>--op=OP</i> or <i>--pptv=TI</i> is given with a non default value.</p>
 <h2>Options</h2>
 <p>Mandatory arguments to long options are mandatory for short options as well.</p>
 <dl>
 <dt><code>-a</code>, <code>--attached</code>=<i>ADN</i></dt>
-<dd>specifies the attached device name (<i>ADN</i>). The default value is 0 . The <i>ADN</i> is in decimal but is likely to be a SAS address which is typically shown in hexadecimal. To specify a number in hexadecimal either prefix it with &#8216;0x&#8217; or put a trailing &#8216;h&#8217; on it. This option is ignored by the expander unless the &#8216;&#8211;op=sadn&#8217; option is also given.</dd>
+<dd>specifies the attached device name (<i>ADN</i>). The default value is 0 . The <i>ADN</i> is in decimal but is likely to be a SAS address which is typically shown in hexadecimal. To specify a number in hexadecimal either prefix it with &#8216;0x&#8217; or put a trailing &#8216;h&#8217; on it. This option is ignored by the expander unless the &#8216;--op=sadn&#8217; option is also given.</dd>
 <dt><code>-E</code>, <code>--expected</code>=<i>EX</i></dt>
 <dd>set the &#8216;expected expander change count&#8217; field in the SMP request. The value <i>EX</i> is from 0 to 65535 inclusive with 0 being the default value. When <i>EX</i> is greater than zero then if the value doesn&#8217;t match the expander change count of the SMP target (i.e. the expander) when the request arrives then the target ignores the request and sets a function result of &quot;invalid expander change count&quot; in the response.</dd>
 <dt><code>-h</code>, <code>--help</code></dt>
@@ -78,7 +78,7 @@ description: "smp_phy_control – invoke PHY CONTROL SMP function"
 <dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd></dl>
 <h2>Notes</h2>
-<p>Once an expander phy has been disabled with <i>&#8211;op=dis</i> then it can be later re-enabled with a link reset or hard reset (e.g. <i>&#8211;op=lr</i>).</p>
+<p>Once an expander phy has been disabled with <i>--op=dis</i> then it can be later re-enabled with a link reset or hard reset (e.g. <i>--op=lr</i>).</p>
 <h2>Examples</h2>
 <p>See &quot;Examples&quot; section in <a rel="nofollow" href="http://sg.danny.cz/sg/smp_utils.html">http://sg.danny.cz/sg/smp_utils.html</a></p>
 <h2>Conforming To</h2>

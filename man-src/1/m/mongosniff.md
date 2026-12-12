@@ -32,7 +32,7 @@ ln -s /usr/lib/libpcap.so.1.1.1 /usr/lib/libpcap.so.0.9
 </pre>
 <dt><code>--source &lt;NET [interface]&gt;</code></dt>
 <dd> Specifies source material to inspect. Use <code>--source NET [interface]</code> to inspect traffic from a network interface (e.g. <code>eth0</code> or <code>lo</code>.) Use <code>--source FILE [filename]</code> to read captured packets in <i>pcap</i> format. </dd>
-<p> You may use the <code>--source DIAGLOG [filename]</code> option to read the output files produced by the <i>&#8211;diaglog</i> option.</p>
+<p> You may use the <code>--source DIAGLOG [filename]</code> option to read the output files produced by the <i>--diaglog</i> option.</p>
 <dt><code>--objcheck</code></dt>
 <dd> Displays invalid BSON objects only and nothing else. Use this option for troubleshooting driver development. This option has some performance impact on the performance of <code>mongosniff</code>.</dd>
 <dt><code>&lt;port&gt;</code></dt>

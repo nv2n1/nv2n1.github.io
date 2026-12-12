@@ -18,12 +18,12 @@ description: "fish_indent — indenter and prettifier"
 <p> The following options are available: </p>
 <dl>
 <dt>&bull;</dt>
-<dd> -d or &#8211;dump dumps information about the parsed fish commands to stderr</dd>
+<dd> -d or --dump dumps information about the parsed fish commands to stderr</dd>
 <dt>&bull;</dt>
-<dd> -i or &#8211;no-indent do not indent commands; only reformat to one job per line</dd>
+<dd> -i or --no-indent do not indent commands; only reformat to one job per line</dd>
 <dt>&bull;</dt>
-<dd> -v or &#8211;version displays the current fish version and then exits</dd>
+<dd> -v or --version displays the current fish version and then exits</dd>
 <dt>&bull;</dt>
-<dd> &#8211;ansi colorizes the output using ANSI escape sequences, appropriate for the current $TERM, using the colors defined in the environment (such as $fish_color_command).</dd>
+<dd> --ansi colorizes the output using ANSI escape sequences, appropriate for the current $TERM, using the colors defined in the environment (such as $fish_color_command).</dd>
 <dt>&bull;</dt>
-<dd> &#8211;html outputs HTML, which supports syntax highlighting if the appropriate CSS is defined. The CSS class names are the same as the variable names, such as fish_color_command</dd></dl>
+<dd> --html outputs HTML, which supports syntax highlighting if the appropriate CSS is defined. The CSS class names are the same as the variable names, such as fish_color_command</dd></dl>

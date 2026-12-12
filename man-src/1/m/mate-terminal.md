@@ -35,7 +35,7 @@ description: "mate-terminal – manual page for MATE Terminal Emulator"
 <dd> Open a new window containing a tab with the default profile</dd>
 <dt><code>--tab</code></dt>
 <dd> Open a new tab in the last-opened window with the default profile</dd></dl>
-<h3>Window options; if used before the first &#8211;window or &#8211;tab argument, sets the default for all windows:</h3>
+<h3>Window options; if used before the first --window or --tab argument, sets the default for all windows:</h3>
 <dl>
 <dt><code>--show-menubar</code></dt>
 <dd> Turn on the menubar</dd>
@@ -51,7 +51,7 @@ description: "mate-terminal – manual page for MATE Terminal Emulator"
 <dd> Set the window role</dd>
 <dt><code>--active</code></dt>
 <dd> Set the last specified tab as the active one in its window</dd></dl>
-<h3>Terminal options; if used before the first &#8211;window or &#8211;tab argument, sets the default for all terminals:</h3>
+<h3>Terminal options; if used before the first --window or --tab argument, sets the default for all terminals:</h3>
 <dl>
 <dt><code>-e</code>, <code>--command</code></dt>
 <dd> Execute the argument to this option inside the terminal</dd>

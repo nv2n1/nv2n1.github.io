@@ -14,7 +14,7 @@ description: "tinyca2 – Very simple Certification Authority"
 <h2>DESCRIPTION</h2>
 <p> This manual page documents briefly the <code>tinyca2</code> command. This manual page was written for the Debian distribution because the original program does not have a manual page and was modified for Foobar Linux. </p>
 <p> <code>tinyca2</code> is a very simple Certification Authority. It features a graphical interface to create Certificate Requests, sign them with the key of the Certificate Authority and export the signed certificate and the corresponding keys in various formats. </p>
-<p> On first time, run with &#8211;ManageCA to create information for a new Certificate Authority.</p>
+<p> On first time, run with --ManageCA to create information for a new Certificate Authority.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--version</code></dt>

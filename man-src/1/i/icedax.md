@@ -27,7 +27,7 @@ description: "icedax – a sampling utility that dumps CD audio data into wav so
 <dt><code>-interface</code><i> interface</i></dt>
 <dd> specifies the interface for CDROM access: <code>generic_scsi</code> or (on Linux, and FreeBSD systems) <code>cooked_ioctl</code>. </dd>
 <p> Using the <code>cooked_ioctl</code> is not recommended as this makes <code>icedax</code> mainly depend on the audio extraction quality of the operating system which is usually extremely bad.</p>
-<dt><code>-c</code><i> channels &#8211;channels</i></dt>
+<dt><code>-c</code><i> channels --channels</i></dt>
 <dd> uses <code>1</code> for mono, or <code>2</code> for stereo recording, or <code>s</code> for stereo recording with both channels swapped.</dd>
 <dt><code>-s --stereo</code></dt>
 <dd> sets to stereo recording.</dd>
@@ -35,33 +35,33 @@ description: "icedax – a sampling utility that dumps CD audio data into wav so
 <dd> sets to mono recording.</dd>
 <dt><code>-x --max</code></dt>
 <dd> sets maximum (CD) quality.</dd>
-<dt><code>-b</code><i> bits &#8211;bits-per-sample</i></dt>
+<dt><code>-b</code><i> bits --bits-per-sample</i></dt>
 <dd> sets bits per sample per channel: <code>8</code>, <code>12</code> or <code>16</code>.</dd>
-<dt><code>-r</code><i> rate &#8211;rate</i></dt>
+<dt><code>-r</code><i> rate --rate</i></dt>
 <dd> sets rate in samples per second. Possible values are listed with the <code>-R</code> option.</dd>
-<dt><code>-a</code><i> divider &#8211;divider</i></dt>
+<dt><code>-a</code><i> divider --divider</i></dt>
 <dd> sets rate to 44100Hz / divider. Possible values are listed with the <code>-R</code> option.</dd>
 <dt><code>-R --dump-rates</code></dt>
 <dd> shows a list of all sample rates and their dividers.</dd>
 <dt><code>-P sectors --set-overlap</code></dt>
 <dd> sets the initial number of overlap <i>sectors</i> for jitter correction.</dd>
-<dt><code>-n</code><i> sectors &#8211;sectors-per-request</i></dt>
+<dt><code>-n</code><i> sectors --sectors-per-request</i></dt>
 <dd> reads <i>sectors</i> per request.</dd>
-<dt><code>-l</code><i> buffers &#8211;buffers-in-ring</i></dt>
+<dt><code>-l</code><i> buffers --buffers-in-ring</i></dt>
 <dd> uses a ring buffer with <i>buffers</i> total.</dd>
-<dt><code>-t</code><i> track+endtrack &#8211;track</i></dt>
+<dt><code>-t</code><i> track+endtrack --track</i></dt>
 <dd> selects the start track and optionally the end track.</dd>
-<dt><code>-i</code><i> index &#8211;index</i></dt>
+<dt><code>-i</code><i> index --index</i></dt>
 <dd> selects the start index.</dd>
-<dt><code>-o</code><i> offset &#8211;offset</i></dt>
+<dt><code>-o</code><i> offset --offset</i></dt>
 <dd> starts <i>offset</i> sectors behind start track (one sector equivalents 1/75 seconds).</dd>
 <dt><code>-O audiotype --output-format</code></dt>
 <dd> can be <i>wav</i> (for wav files) or <i>aiff</i> (for apple/sgi aiff files) or <i>aifc</i> (for apple/sgi aifc files) or <i>au</i> or <i>sun</i> (for sun .au PCM files) or <i>cdr</i> or <i>raw</i> (for headerless files to be used for cd writers).</dd>
-<dt><code>-C</code><i> endianess &#8211;cdrom-endianess</i></dt>
+<dt><code>-C</code><i> endianess --cdrom-endianess</i></dt>
 <dd> sets endianess of the input samples to &#8216;little&#8217;, &#8216;big&#8217; or &#8216;guess&#8217; to override defaults.</dd>
-<dt><code>-E</code><i> endianess &#8211;output-endianess</i></dt>
+<dt><code>-E</code><i> endianess --output-endianess</i></dt>
 <dd> sets endianess of the output samples to &#8216;little&#8217; or &#8216;big&#8217; to override defaults.</dd>
-<dt><code>-d</code><i> duration &#8211;duration</i></dt>
+<dt><code>-d</code><i> duration --duration</i></dt>
 <dd> sets recording time in seconds or frames. Frames (sectors) are indicated by a &#8216;f&#8217; suffix (like 75f for 75 sectors). <code>0</code> sets the time for whole track.</dd>
 <dt><code>-B --bulk --alltracks</code></dt>
 <dd> copies each track into a separate file.</dd>
@@ -403,9 +403,9 @@ description: "icedax – a sampling utility that dumps CD audio data into wav so
 <p> 1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>take the first entry without asking.</p>
 <dl>
 <dt>Set server for title lookups</dt>
-<dd> <code>cddbp-server servername</code> When using -L or &#8211;cddb, the server being contacted can be set with this option.</dd>
+<dd> <code>cddbp-server servername</code> When using -L or --cddb, the server being contacted can be set with this option.</dd>
 <dt>Set portnumber for title lookups</dt>
-<dd> <code>cddbp-port portnumber</code> When using -L or &#8211;cddb, the server port being contacted can be set with this option.</dd></dl>
+<dd> <code>cddbp-port portnumber</code> When using -L or --cddb, the server port being contacted can be set with this option.</dd></dl>
 <h2>HINTS ON USAGE</h2>
 <p> Don&#8217;t create samples you cannot read. First check your sample player software and sound card hardware. I experienced problems with very low sample rates (stereo &lt;= 1575 Hz, mono &lt;= 3675 Hz) when trying to play them with standard WAV players for sound blaster (maybe they are not legal in <code>WAV</code> format). Most CD-Writers insist on audio samples in a bigendian format. Now icedax supports the <code>-E endianess</code> option to control the endianess of the written samples. </p>
 <p> If your hardware is fast enough to run icedax uninterrupted and your CD drive is one of the &#8216;perfect&#8217; ones, you will gain speed when switching all overlap sampling off with the <code>-P 0</code> option. Further fine tuning can be done with the <code>-n sectors</code> option. You can specify how much sectors should be requested in one go. </p>

@@ -17,7 +17,7 @@ description: "mate-about – Learn more about MATE"
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><i>&#8211;mate-version</i></dt>
+<dt><i>--mate-version</i></dt>
 <dd> Output the MATE version instead of running a graphical interface.</dd></dl>
 <h2>BUGS</h2>
 <p> If you find bugs in the <i>mate-about</i> program, please report these on <a rel="nofollow" href="http://bugzilla.gnome.org.">http://bugzilla.gnome.org.</a> </p>

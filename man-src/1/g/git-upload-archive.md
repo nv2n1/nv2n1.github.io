@@ -14,7 +14,7 @@ description: "git-upload-archive – Send archive back to git-archive"
 <i>git upload-archive</i> &lt;directory&gt;
 </pre>
 <h2>DESCRIPTION</h2>
-<p> Invoked by <i>git archive &#8211;remote</i> and sends a generated archive to the other end over the Git protocol. </p>
+<p> Invoked by <i>git archive --remote</i> and sends a generated archive to the other end over the Git protocol. </p>
 <p> This command is usually not invoked directly by the end user. The UI for the protocol is on the <i>git archive</i> side, and the program pair is meant to be used to get an archive from a remote repository.</p>
 <h2>SECURITY</h2>
 <p> In order to protect the privacy of objects that have been removed from history but may not yet have been pruned, <code>git-upload-archive</code> avoids serving archives for commits and trees that are not reachable from the repository&#8217;s refs. However, because calculating object reachability is computationally expensive, <code>git-upload-archive</code> implements a stricter but easier-to-check set of rules: </p>

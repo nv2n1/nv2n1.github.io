@@ -386,7 +386,7 @@ description: "gpg – OpenPGP encryption and signing tool"
 <dd> Raise the trust in a signature to full if the signature passes PKA validation. This option is only meaningful if pka-lookups is set.</dd></dl>
 </dl>
 <dt><code>--enable-large-rsa</code></dt>
-<dd> <code>--disable-large-rsa</code> With &#8211;generate-key and &#8211;batch, enable the creation of RSA secret keys as large as 8192 bit. Note: 8192 bit is more than is generally recommended. These large keys don&#8217;t significantly improve security, but they are more expensive to use, and their signatures and certifications are larger. This option is only available if the binary was build with large-secmem support. </dd>
+<dd> <code>--disable-large-rsa</code> With --generate-key and --batch, enable the creation of RSA secret keys as large as 8192 bit. Note: 8192 bit is more than is generally recommended. These large keys don&#8217;t significantly improve security, but they are more expensive to use, and their signatures and certifications are larger. This option is only available if the binary was build with large-secmem support. </dd>
 <dt><code>--enable-dsa2</code></dt>
 <dd> <code>--disable-dsa2</code> Enable hash truncation for all DSA keys even for old DSA Keys up to 1024 bit. This is also the default with <code>--openpgp</code>. Note that older versions of GnuPG also required this flag to allow the generation of DSA larger than 1024 bit. </dd>
 <dt><code>--photo-viewer </code><i>string</i></dt>
@@ -495,7 +495,7 @@ description: "gpg – OpenPGP encryption and signing tool"
 <dt><code>keyserver-URL</code></dt>
 <dd> In addition, a keyserver URL as used in the <code>dirmngr</code> configuration may be used here to query that particular keyserver. </dd>
 <dt><code>local</code></dt>
-<dd> Locate the key using the local keyrings. This mechanism allows the user to select the order a local key lookup is done. Thus using &#8216;&#8211;auto-key-locate local&#8217; is identical to <code>--no-auto-key-locate</code>. </dd>
+<dd> Locate the key using the local keyrings. This mechanism allows the user to select the order a local key lookup is done. Thus using &#8216;--auto-key-locate local&#8217; is identical to <code>--no-auto-key-locate</code>. </dd>
 <dt><code>nodefault</code></dt>
 <dd> This flag disables the standard local key lookup, done before any of the mechanisms defined by the <code>--auto-key-locate</code> are tried. The position of this mechanism in the list does not matter. It is not required if <code>local</code> is also used. </dd>
 <dt><code>clear</code></dt>
@@ -678,9 +678,9 @@ description: "gpg – OpenPGP encryption and signing tool"
 <dt><code>keep-uid</code></dt>
 <dd> This filter will keep a user id packet and its dependent packets in the keyblock if the expression evaluates to true. </dd>
 <dt><code>drop-subkey</code></dt>
-<dd> This filter drops the selected subkeys. Currently only implemented for &#8211;export-filter. </dd>
+<dd> This filter drops the selected subkeys. Currently only implemented for --export-filter. </dd>
 <dt><code>drop-sig</code></dt>
-<dd> This filter drops the selected key signatures on user ids. Self-signatures are not considered. Currently only implemented for &#8211;import-filter. </dd>
+<dd> This filter drops the selected key signatures on user ids. Self-signatures are not considered. Currently only implemented for --import-filter. </dd>
 </dl>
 </dl>
 <p> For the syntax of the expression see the chapter &quot;FILTER EXPRESSIONS&quot;. The property names for the expressions depend on the actual filter type and are indicated in the following table. </p>
@@ -1211,14 +1211,14 @@ Heine
 <dl>
 <dl>
 <dd>
-&#8211;import &#8211; filter keep &#8211; uid = &#8220;uid =~ Alfa&#8221; &#8211;import &#8211; filter keep &#8211; uid = &#8220;&amp;&amp; uid !~ Test&#8221; &#8211;import &#8211; filter keep &#8211; uid = &#8220;|| uid =~ Alpha&#8221; &#8211;import &#8211; filter keep &#8211; uid = &#8220;uid !~ Test&#8221;
+--import &#8211; filter keep &#8211; uid = &#8220;uid =~ Alfa&#8221; --import &#8211; filter keep &#8211; uid = &#8220;&amp;&amp; uid !~ Test&#8221; --import &#8211; filter keep &#8211; uid = &#8220;|| uid =~ Alpha&#8221; --import &#8211; filter keep &#8211; uid = &#8220;uid !~ Test&#8221;
 </dd></dl>
 </dl>
 <p> which is equivalent to </p>
 <dl>
 <dl>
 <dd>
-&#8211;import &#8211; filter keep &#8211; uid = &#8220;uid =~ Alfa&#8221; &amp;&amp; uid !~Test &#8221; || uid =~ Alpha&#8221; &amp;&amp; &#8220;uid !~ Test&#8221;
+--import &#8211; filter keep &#8211; uid = &#8220;uid =~ Alfa&#8221; &amp;&amp; uid !~Test &#8221; || uid =~ Alpha&#8221; &amp;&amp; &#8220;uid !~ Test&#8221;
 </dd></dl>
 </dl>
 <p> imports only the user ids of a key containing the strings &quot;Alfa&quot; or &quot;Alpha&quot; but not the string &quot;test&quot;. </p>
@@ -1246,13 +1246,13 @@ Heine
 <dd> <code>err</code> The program encountered an unknown trust value. </dd>
 </dl>
 <h2>FILES</h2>
-<p> There are a few configuration files to control certain aspects of <code>gpg</code>&#8216;s operation. Unless noted, they are expected in the current home directory (see: [option &#8211;homedir]). </p>
+<p> There are a few configuration files to control certain aspects of <code>gpg</code>&#8216;s operation. Unless noted, they are expected in the current home directory (see: [option --homedir]). </p>
 <dl>
 <dt><code>gpg.conf</code></dt>
-<dd> This is the standard configuration file read by <code>gpg</code> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This default name may be changed on the command line (see: [gpg-option &#8211;options]). You should backup this file. </dd>
+<dd> This is the standard configuration file read by <code>gpg</code> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This default name may be changed on the command line (see: [gpg-option --options]). You should backup this file. </dd>
 </dl>
 <p> Note that on larger installations, it is useful to put predefined files into the directory &#8216;<i>/etc/skel/.gnupg</i>&#8216; so that newly created users start up with a working configuration. For existing users a small helper script is provided to create these files (see: [addgnupghome]). </p>
-<p> For internal purposes <code>gpg</code> creates and maintains a few other files; They all live in the current home directory (see: [option &#8211;homedir]). Only the <code>gpg</code> program may modify these files. </p>
+<p> For internal purposes <code>gpg</code> creates and maintains a few other files; They all live in the current home directory (see: [option --homedir]). Only the <code>gpg</code> program may modify these files. </p>
 <dl>
 <dt><code>~/.gnupg</code></dt>
 <dd> This is the default home directory which is used if neither the environment variable <code>GNUPGHOME</code> nor the option <code>--homedir</code> is given. </dd>
@@ -1288,7 +1288,7 @@ $ cd ~ /.gnupg
 <dt><code>~/.gnupg/.gpg-v21-migrated</code></dt>
 <dd> File indicating that a migration to GnuPG 2.1 has been done. </dd>
 <dt><code>~/.gnupg/trustdb.gpg</code></dt>
-<dd> The trust database. There is no need to backup this file; it is better to backup the ownertrust values (see: [option &#8211;export-ownertrust]). </dd>
+<dd> The trust database. There is no need to backup this file; it is better to backup the ownertrust values (see: [option --export-ownertrust]). </dd>
 <dt><code>~/.gnupg/trustdb.gpg.lock</code></dt>
 <dd> The lock file for the trust database. </dd>
 <dt><code>~/.gnupg/random_seed</code></dt>

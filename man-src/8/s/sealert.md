@@ -21,7 +21,7 @@ description: "sealert – setroubleshoot client tool"
 <dt><code>-b --browser </code></dt>
 <dd>Launch the browser</dd>
 <dt><code>-f --fix</code></dt>
-<dd>Execute the fix command for the avc with the given uuid and plugin, requires &#8211;plugin option.</dd>
+<dd>Execute the fix command for the avc with the given uuid and plugin, requires --plugin option.</dd>
 <dt><code>-h --help </code></dt>
 <dd>Show this message</dd>
 <dt><code>-s --service </code></dt>
@@ -37,7 +37,7 @@ description: "sealert – setroubleshoot client tool"
 <dt><code>-p --password </code></dt>
 <dd>set user password</dd>
 <dt><code>-P --plugin</code></dt>
-<dd>Set plugin name associated with the &#8211;fix option </dd>
+<dd>Set plugin name associated with the --fix option </dd>
 </dl>
 <h2>Author</h2>
 <p>This man page was written by John Dennis &lt;jdennis [at] redhat.com&gt; and Dan Walsh &lt;dwalsh [at] redhat.com&gt;.</p>

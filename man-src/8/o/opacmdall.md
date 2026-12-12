@@ -12,7 +12,7 @@ description: "opacmdall (Linux and Switch) Executes a command on all hosts or In
 <p>opacmdall [-Cpq] [-f <i>hostfile</i>] [-F <i>chassisfile</i>] [-h <i>hosts</i>] [-H <i>chassis</i>] [-u <i>user</i>] [-S] [-m <i>marker</i>] [-T <i>timelimit</i>] [-P] <i>cmd</i></p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-C</dt>
 <dd>Performs command against chassis. Default is hosts. </dd>

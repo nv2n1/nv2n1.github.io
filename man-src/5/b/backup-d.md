@@ -44,7 +44,7 @@ description: "BACKUP.D – Action configuration files for backupninja(1)."
 <dt>Example templates for the action configuration files can be found in /usr/share/doc/backupninja/examples. You can also use <code><a href="/docs/linux/man/1-ninjahelper/">ninjahelper</a>(1)</code>, a console based &quot;wizard&quot; for creating backup actions.</dt>
 <dd>
 <h2>Scheduling</h2>
-<p>By default, each configuration file is processed everyday at 01:00 (1 AM). This can be changed by specifying the &#8216;when&#8217; option in a backup action&#8217;s config file or in the global configuration file. Special value &#8216;manual&#8217; will disable scheduling for the backup action. It is possible to run the backup action manually by invoking <code><a href="/docs/linux/man/1-ninjahelper/">ninjahelper</a>(1)</code> with &#8211;run command line argument. </p>
+<p>By default, each configuration file is processed everyday at 01:00 (1 AM). This can be changed by specifying the &#8216;when&#8217; option in a backup action&#8217;s config file or in the global configuration file. Special value &#8216;manual&#8217; will disable scheduling for the backup action. It is possible to run the backup action manually by invoking <code><a href="/docs/linux/man/1-ninjahelper/">ninjahelper</a>(1)</code> with --run command line argument. </p>
 <p> For example:<br/>
 &nbsp;&nbsp;when&nbsp;=&nbsp;sundays at 02:00<br/>
 &nbsp;&nbsp;when&nbsp;=&nbsp;30th at 22<br/>

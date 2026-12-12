@@ -92,7 +92,7 @@ set blame-view = \
 <p>The following variables can be set: </p>
 <p> <i>diff-options</i> (string)</p>
 <dl>
-<dd>A space-separated string of diff options to use in the diff view. <a href="/docs/linux/man/1-git-show/">git-show</a>(1) is used for formatting and always passes &#8211;patch-with-stat. Can control display of commit header metadata, passing option &#8211;format. This option overrides any options specified in the TIG_DIFF_OPTS environment variable (described in <code><a href="/docs/linux/man/1-tig/">tig</a></code>(1)), but is itself overridden by diff flags given on the command line invocation.</dd></dl>
+<dd>A space-separated string of diff options to use in the diff view. <a href="/docs/linux/man/1-git-show/">git-show</a>(1) is used for formatting and always passes --patch-with-stat. Can control display of commit header metadata, passing option --format. This option overrides any options specified in the TIG_DIFF_OPTS environment variable (described in <code><a href="/docs/linux/man/1-tig/">tig</a></code>(1)), but is itself overridden by diff flags given on the command line invocation.</dd></dl>
 <p> <i>blame-options</i> (string)</p>
 <dl>
 <dd>A space-separated string of default blame options. Can be used for telling <a href="/docs/linux/man/1-git-blame/">git-blame</a>(1) how to detect the origin of lines. The options are ignored when Tig is started in blame mode and given blame options on the command line.</dd></dl>
@@ -134,7 +134,7 @@ set blame-view = \
 <dd>A space-separated list of &quot;key=value&quot; pairs where the key is a Git color name and the value is a Tig color name, e.g. &quot;branch.current=main-head&quot; and &quot;grep.filename=grep.file&quot;. Set to &quot;no&quot; to disable.</dd></dl>
 <p> <i>show-notes</i> (mixed) [&lt;reference&gt;|&lt;bool&gt;]</p>
 <dl>
-<dd>Whether to show notes for a commit. When set to a note reference the reference is passed to git show &#8211;notes=. Notes are enabled by default.</dd></dl>
+<dd>Whether to show notes for a commit. When set to a note reference the reference is passed to git show --notes=. Notes are enabled by default.</dd></dl>
 <p> <i>show-changes</i> (bool)</p>
 <dl>
 <dd>Whether to show staged and unstaged changes in the main view.</dd></dl>
@@ -152,7 +152,7 @@ set blame-view = \
 <dd>Width of the right-most view in a vertically split display. Can be specified either as the number of column, e.g. <i>5</i>, or as a percentage of the view width, e.g. <i>80%</i>, where the maximum is 100%. It is always ensured that the smaller of the views is at least four columns wide. The default is <i>50%</i>.</dd></dl>
 <p> <i>status-show-untracked-dirs</i> (bool)</p>
 <dl>
-<dd>Show untracked directories contents in the status view (analog to git ls-files &#8211;directory option). On by default.</dd></dl>
+<dd>Show untracked directories contents in the status view (analog to git ls-files --directory option). On by default.</dd></dl>
 <p> <i>status-show-untracked-files</i> (bool)</p>
 <dl>
 <dd>Show untracked files in the status view (mirrors Git&#8217;s status.showUntrackedFiles option). On by default.</dd></dl>
@@ -1495,11 +1495,11 @@ color tree.date black cyan bold</pre>
 <p> <code>diff-oldmode</code>, <code>diff-newmode</code>, <code>diff-copy-from</code>, <code>diff-copy-to</code>, <code>diff-similarity</code>, <code>diff-index</code> </p>
 <p> Pretty print commit headers</p>
 <dl>
-<dd>Commit diffs and the revision logs are usually formatted using pretty printed headers , unless &#8211;pretty=raw was given. This includes lines, such as merge info, commit ID, and author and committer date.</dd></dl>
+<dd>Commit diffs and the revision logs are usually formatted using pretty printed headers , unless --pretty=raw was given. This includes lines, such as merge info, commit ID, and author and committer date.</dd></dl>
 <p> <code>pp-refs</code>, <code>pp-reflog</code>, <code>pp-reflogmsg</code>, <code>pp-merge</code> </p>
 <p> Raw commit header</p>
 <dl>
-<dd>Usually shown when &#8211;pretty=raw is given, however <i>commit</i> is pretty much omnipresent.</dd></dl>
+<dd>Usually shown when --pretty=raw is given, however <i>commit</i> is pretty much omnipresent.</dd></dl>
 <p> <code>commit</code>, <code>parent</code>, <code>tree</code>, <code>author</code>, <code>committer</code> </p>
 <p> Commit message</p>
 <dl>

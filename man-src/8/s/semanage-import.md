@@ -14,13 +14,13 @@ description: "semanage-import – SELinux Policy Management import tool"
 <p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. semanage import and export can be used to extract the SELinux modifications from one machine and apply them to another. You can put a whole group of semanage commands within a file and apply them to a machine in a single transaction. </p>
 <h2>Options</h2>
 <dl>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd>show this help message and exit</dd>
-<dt><i>-N, &#8211;noreload</i></dt>
+<dt><i>-N, --noreload</i></dt>
 <dd>Do not reload policy after commit</dd>
-<dt><i>-S STORE, &#8211;store STORE</i></dt>
+<dt><i>-S STORE, --store STORE</i></dt>
 <dd>Select an alternate SELinux Policy Store to manage</dd>
-<dt><i>-f INPUT_FILE, &#8211;input_file INPUT_FILE</i></dt>
+<dt><i>-f INPUT_FILE, --input_file INPUT_FILE</i></dt>
 <dd>Input file</dd></dl>
 <h2>Example</h2>
 <pre>Import semanage modifications from another machine

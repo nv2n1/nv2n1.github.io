@@ -37,7 +37,7 @@ Ftrace buffers.
 <dd> Extract from the snapshot buffer (if the kernel supports it).</dd></dl>
 <p> <code>--date</code></p>
 <dl>
-<dd> This is the same as the <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1) &#8211;date option, but it does cause the extract routine to disable all tracing. That is, the end of the extract will perform something similar to <a href="/docs/linux/man/1-trace-cmd-reset/">trace-cmd-reset</a>(1).</dd></dl>
+<dd> This is the same as the <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1) --date option, but it does cause the extract routine to disable all tracing. That is, the end of the extract will perform something similar to <a href="/docs/linux/man/1-trace-cmd-reset/">trace-cmd-reset</a>(1).</dd></dl>
 <p> <code>-B</code> <i>buffer-name</i></p>
 <dl>
 <dd> If the kernel supports multiple buffers, this will extract the trace for only the given buffer. It does not affect any other buffer. This may be used multiple times to specify different buffers. When this option is used, the top level instance will not be extracted unless <code>-t</code> is given.</dd></dl>

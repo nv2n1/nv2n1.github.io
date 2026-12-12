@@ -40,12 +40,12 @@ description: "fido is a realish-time log watchdog and alert daemon."
 <dd> This options tells fido to run in the background as a daemon. This is a default option so select this to override the config file. </dd>
 <p> Sets the network protocol to ICMP. During a netscan, <tt>fido</tt> can use either ICMP echo (default) or TCP/IP connect for discovery. This option sets the protocol to ICMP. This option is like pinging hosts on a network with the ping utility. ICMP requires raw sockets. Therefore, <tt>fido</tt> must either be run as root or setuid root. (see ERRORS below).</p>
 <dt><code>-p /path/file</code>, <code>--pid=/path/file</code></dt>
-<dd> By default, <tt>fido</tt> writes a pid file to /var/run/fido.pid You may override that location with this option, <tt>fido</tt> &#8211;pid=/var/lib/run/fido.pid</dd>
+<dd> By default, <tt>fido</tt> writes a pid file to /var/run/fido.pid You may override that location with this option, <tt>fido</tt> --pid=/var/lib/run/fido.pid</dd>
 <dt><code>-l </code><code>VAL</code>, <code>--log=VAL</code></dt>
 <dd> Use this option to specify a logging method. The values can be &#8220;/path/to/file&#8221; or &#8220;syslog&#8221; <tt>fido</tt> can either log its messages to syslog or it can use its own internal logging mechanism to write to a specified file.</dd></dl>
 <h2>CONFIG FILE</h2>
 <dl>
-<dd> fido&#8217;s configurable options can be set and stored in config files. All stored settings can be overridden with command line arguments. If a logging mechanism is set in config file, it can be overridden with &#8211;log. <tt>fido</tt> reads config files in a priortized fashion. The ENV variable FIDORC is the highest. That is followed by &#8216;-f /path/file&#8217; and by the system defaults: </dd>
+<dd> fido&#8217;s configurable options can be set and stored in config files. All stored settings can be overridden with command line arguments. If a logging mechanism is set in config file, it can be overridden with --log. <tt>fido</tt> reads config files in a priortized fashion. The ENV variable FIDORC is the highest. That is followed by &#8216;-f /path/file&#8217; and by the system defaults: </dd>
 <pre>
   /etc/fido/fido.conf
   /etc/fido.conf

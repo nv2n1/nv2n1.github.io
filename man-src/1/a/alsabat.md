@@ -20,7 +20,7 @@ description: "alsabat – command-line sound tester for ALSA sound card driver"
 <p> If tinyalsa is installed in system, user can choose tinyalsa as backend lib of alsabat, with configure option &quot;&#8211;enable-alsabat-backend-tiny&quot;. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd> Help: show syntax.</dd>
 <dt><i>-D</i></dt>
 <dd> Select sound card to be tested by name.</dd>
@@ -57,21 +57,21 @@ description: "alsabat – command-line sound tester for ALSA sound card driver"
 <dd> Target frequency for signal generation and analysis, in Hertz. The default is 997.0 Hertz. Valid range is (DC_THRESHOLD, 40% * Sampling rate).</dd>
 <dt><i>-p</i></dt>
 <dd> Total number of periods to play or capture.</dd>
-<dt><i>&#8211;log=#</i></dt>
+<dt><i>--log=#</i></dt>
 <dd> Write stderr and stdout output to this log file.</dd>
-<dt><i>&#8211;file=#</i></dt>
+<dt><i>--file=#</i></dt>
 <dd> Input WAV file for playback.</dd>
-<dt><i>&#8211;saveplay=#</i></dt>
+<dt><i>--saveplay=#</i></dt>
 <dd> Target WAV file to save capture test content.</dd>
-<dt><i>&#8211;local</i></dt>
+<dt><i>--local</i></dt>
 <dd> Internal loopback mode. Playback, capture and analysis internal to ALSABAT only. This is intended for developers to test new ALSABAT features as no audio is routed outside of ALSABAT.</dd>
-<dt><i>&#8211;standalone</i></dt>
+<dt><i>--standalone</i></dt>
 <dd> Add support for standalone mode where ALSABAT will run on a different machine to the one being tested. In standalone mode, the sound data can be generated, playback and captured just like in normal mode, but will not be analyzed. The ALSABAT being built without libfftw3 support is always in standalone mode. The ALSABAT in normal mode can also bypass data analysis using option &quot;&#8211;standalone&quot;.</dd>
-<dt><i>&#8211;roundtriplatency</i></dt>
+<dt><i>--roundtriplatency</i></dt>
 <dd> Round trip latency test. Audio latency is the time delay as an audio signal passes through a system. There are many kinds of audio latency metrics. One useful metric is the round trip latency, which is the sum of output latency and input latency.</dd>
-<dt><i>&#8211;snr-db=#</i></dt>
+<dt><i>--snr-db=#</i></dt>
 <dd> Noise detection threshold in SNR (dB). 26dB indicates 5% noise in amplitude. ALSABAT will return error if signal SNR is smaller than the threshold.</dd>
-<dt><i>&#8211;snr-pc=#</i></dt>
+<dt><i>--snr-pc=#</i></dt>
 <dd> Noise detection threshold in percentage of noise amplitude (%). ALSABAT will return error if the noise amplitude is larger than the threshold. </dd>
 </dl>
 <h2>EXAMPLES</h2>

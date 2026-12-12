@@ -16,13 +16,13 @@ description: "hal-find-by-capability – find device objects by capability match
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><i>&#8211;capability</i></dt>
+<dt><i>--capability</i></dt>
 <dd> The name of the capability.</dd>
-<dt><i>&#8211;verbose</i></dt>
+<dt><i>--verbose</i></dt>
 <dd> Verbose output.</dd>
-<dt><i>&#8211;help</i></dt>
+<dt><i>--help</i></dt>
 <dd> Print out usage.</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd> Print the version. </dd>
 </dl>
 <h2>RETURN VALUE</h2>

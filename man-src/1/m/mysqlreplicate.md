@@ -33,43 +33,43 @@ description: "mysqlreplicate – Set Up and Start Replication Between Two Server
 <p>OPTIONS </p>
 <p> <code>mysqlreplicate</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;master=&lt;master&gt; </dd>
+<dd> &bull; --master=&lt;master&gt; </dd>
 <p> Connection information for the master server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;master-log-file=&lt;master_log_file&gt; </dd>
+<dd> &bull; --master-log-file=&lt;master_log_file&gt; </dd>
 <p> Begin replication from the beginning of this master log file.</dl>
 <dl>
-<dd> &bull; &#8211;master-log-pos=&lt;master_log_pos&gt; </dd>
+<dd> &bull; --master-log-pos=&lt;master_log_pos&gt; </dd>
 <p> Begin replication from this position in the master log file. This option is not valid unless <code>--master-log-file</code> is given.</dl>
 <dl>
-<dd> &bull; &#8211;pedantic, -p </dd>
+<dd> &bull; --pedantic, -p </dd>
 <p> Fail if both servers do not have the same set of storage engines, the same default storage engine, and the same InnoDB storage engine.</dl>
 <dl>
-<dd> &bull; &#8211;rpl-user=&lt;replication_user&gt; </dd>
+<dd> &bull; --rpl-user=&lt;replication_user&gt; </dd>
 <p> The user and password for the replication user, in the format: &lt;<i>user</i>&gt;[:&lt;<i>password</i>&gt;] or &lt;<i>login-path</i>&gt;. The default is rpl:rpl.</dl>
 <dl>
-<dd> &bull; &#8211;slave=&lt;slave&gt; </dd>
+<dd> &bull; --slave=&lt;slave&gt; </dd>
 <p> Connection information for the slave server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;start-from-beginning, -b </dd>
+<dd> &bull; --start-from-beginning, -b </dd>
 <p> Start replication at the beginning of events logged in the master binary log. This option is not valid unless both <code>--master-log-file</code> and <code>--master-log-pos</code> are given.</dl>
 <dl>
-<dd> &bull; &#8211;test-db=&lt;test_database&gt; </dd>
+<dd> &bull; --test-db=&lt;test_database&gt; </dd>
 <p> The database name to use for testing the replication setup. If this option is not given, no testing is done, only error checking.</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> The login user for the master server must have the appropriate permissions to grant access to all databases and the ability to create a user account. For example, the user account used to connect to the master must have the <code>WITH GRANT OPTION</code> privilege. </p>
 <p> The server IDs on the master and slave must be nonzero and unique. The utility reports an error if the server ID is 0 on either server or the same on the master and slave. Set these values before starting this utility. </p>
 <p> Mixing IP and hostnames is not recommended. The replication-specific utilities will attempt to compare hostnames and IP addresses as aliases for checking slave connectivity to the master. However, if your installation does not support reverse name lookup, the comparison could fail. Without the ability to do a reverse name lookup, the replication utilities could report a false negative that the slave is (not) connected to the master. </p>
-<p> For example, if you setup replication using MASTER_HOST=ubuntu.net on the slave and later connect to the slave with mysqlrplcheck and have the master specified as &#8211;master=192.168.0.6 using the valid IP address for ubuntu.net, you must have the ability to do a reverse name lookup to compare the IP (192.168.0.6) and the hostname (ubuntu.net) to determine if they are the same machine. </p>
+<p> For example, if you setup replication using MASTER_HOST=ubuntu.net on the slave and later connect to the slave with mysqlrplcheck and have the master specified as --master=192.168.0.6 using the valid IP address for ubuntu.net, you must have the ability to do a reverse name lookup to compare the IP (192.168.0.6) and the hostname (ubuntu.net) to determine if they are the same machine. </p>
 <p> The path to the MySQL client tools should be included in the PATH environment variable in order to use the authentication mechanism with login-paths. This will allow the utility to use the my_print_defaults tools which is required to read the login-path values from the login configuration file (.mylogin.cnf).<br/>
 EXAMPLES </p>
 <p> To set up replication between two MySQL instances running on different ports of the same host using the default settings, use this command: </p>
@@ -87,7 +87,7 @@ $ mysqlreplicate-- master = root[at] localhost : 3306 --slave = root[at] localho
 <p> The following command uses <code>--pedantic</code> to ensure that replication between the master and slave is successful if and only if both servers have the same storage engines available, the same default storage engine, and the same InnoDB storage engine: </p>
 <dl>
 <dd>
-$ mysqlreplicate&#8211; master = root[at] localhost : 3306 &#8211;slave = root[at] localhost : 3307 &#8211;rpl &#8211; user = rpl : rpl &#8211; vv&#8211; pedantic<br/>
+$ mysqlreplicate&#8211; master = root[at] localhost : 3306 --slave = root[at] localhost : 3307 --rpl &#8211; user = rpl : rpl &#8211; vv&#8211; pedantic<br/>
 #master on localhost : &#8230; connected.<br/>
 #slave on localhost : &#8230; connected.<br/>
 #master id = 2<br/>
@@ -108,7 +108,7 @@ $ mysqlreplicate&#8211; master = root[at] localhost : 3306 &#8211;slave = root[a
 <p> The following command starts replication from the current position of the master (which is the default): </p>
 <dl>
 <dd>
-$ mysqlreplicate&#8211; master = root[at] localhost : 3306 &#8211;slave = root[at] localhost : 3307 &#8211;rpl &#8211; user = rpl : rpl<br/>
+$ mysqlreplicate&#8211; master = root[at] localhost : 3306 --slave = root[at] localhost : 3307 --rpl &#8211; user = rpl : rpl<br/>
 #master on localhost : &#8230; connected.<br/>
 #slave on localhost : &#8230; connected.<br/>
 #Checking for binary logging on master&#8230;<br/>
@@ -118,7 +118,7 @@ $ mysqlreplicate&#8211; master = root[at] localhost : 3306 &#8211;slave = root[a
 <p> The following command starts replication from the beginning of recorded events on the master: </p>
 <dl>
 <dd>
-$ mysqlreplicate&#8211; master = root[at] localhost : 3306 &#8211;slave = root[at] localhost : 3307 &#8211;rpl &#8211; user = rpl : rpl&#8211; start &#8211; from &#8211; beginning<br/>
+$ mysqlreplicate&#8211; master = root[at] localhost : 3306 --slave = root[at] localhost : 3307 --rpl &#8211; user = rpl : rpl&#8211; start &#8211; from &#8211; beginning<br/>
 #master on localhost : &#8230; connected.<br/>
 #slave on localhost : &#8230; connected.<br/>
 #Checking for binary logging on master&#8230;<br/>
@@ -128,7 +128,7 @@ $ mysqlreplicate&#8211; master = root[at] localhost : 3306 &#8211;slave = root[a
 <p> The following command starts replication from the beginning of a specific master binary log file: </p>
 <dl>
 <dd>
-$ mysqlreplicate&#8211; master = root[at] localhost : 3306 &#8211;slave = root[at] localhost : 3307 &#8211;rpl &#8211; user = rpl : rpl&#8211; master &#8211; log &#8211; file = my_log .000003<br/>
+$ mysqlreplicate&#8211; master = root[at] localhost : 3306 --slave = root[at] localhost : 3307 --rpl &#8211; user = rpl : rpl&#8211; master &#8211; log &#8211; file = my_log .000003<br/>
 #master on localhost : &#8230; connected.<br/>
 #slave on localhost : &#8230; connected.<br/>
 #Checking for binary logging on master&#8230;<br/>

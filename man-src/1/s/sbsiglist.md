@@ -10,7 +10,7 @@ description: "sbsiglist – Create EFI_SIGNATURE_LIST signature databases"
 
 <p> sbsiglist &#8211; Create EFI_SIGNATURE_LIST signature databases </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sbsiglist</code> [<i>options</i>] <i>&#8211;owner &lt;guid&gt; &#8211;type &lt;type&gt; &lt;sig-file&gt;</i></p>
+<p> <code>sbsiglist</code> [<i>options</i>] <i>--owner &lt;guid&gt; --type &lt;type&gt; &lt;sig-file&gt;</i></p>
 <h2>DESCRIPTION</h2>
 <p> Create an EFI_SIGNATURE_LIST from a signature file Options:</p>
 <dl>

@@ -17,7 +17,7 @@ description: "eurephia-auth – The eurephia OpenVPN authentication plug-in"
 <dl>
 <dt><code>--log-destination</code> | <code>-l</code></dt>
 <dd>This defines how eurephia will do its logging. It can take a filename to log to a file. If the string is <code>openvpn:</code> it will pass the log data over to OpenVPN, which will combine the OpenVPN and eurephia logs. You can also log via syslog, by indicating <code>syslog:</code>. The last possible special value is <code>none:</code> which will disable logging completely.</dd>
-<dd>With syslog: you can also define which syslog facility the logging will go to. The default is to log to the user facility. Other supported facilities are authpriv, daemon and local0 to local7. To send log data to the daemon the &#8211;log-destination argument need to be</dd>
+<dd>With syslog: you can also define which syslog facility the logging will go to. The default is to log to the user facility. Other supported facilities are authpriv, daemon and local0 to local7. To send log data to the daemon the --log-destination argument need to be</dd>
 <dd>&nbsp;&#8211;log-destination syslog:daemon</dd>
 <dt><code>--log-level</code> | <code>-L</code></dt>
 <dd>This defines how verbose the eurephia logging will be. The required argument to this option must be a numeric value, where 0 indicates as little logging as possible &#8211; only giving informative messages, or a high value like 50 to give really verbose logging. In general a log level less than 4 should be more than enough under normal circumstances.</dd>

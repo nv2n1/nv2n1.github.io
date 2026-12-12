@@ -31,7 +31,7 @@ description: "pack200 – Packages a JAR file into a compressed pack200 file for
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-r, &#8211;repack</dt>
+<dt>-r, --repack</dt>
 <dd>
  Produces a JAR file by packing and unpacking a JAR file. The resulting file can be used as an input to the <code><a href="/docs/linux/man/1-jarsigner/">jarsigner</a></code>(1) tool. The following example packs and unpacks the myarchive.jar file: </dd>
 <pre>
@@ -43,7 +43,7 @@ description: "pack200 – Packages a JAR file into a compressed pack200 file for
 <pre>
 </pre>
 <p> The following example preserves the order of files in the input file.</p>
-<dt>-g, &#8211;no-gzip</dt>
+<dt>-g, --no-gzip</dt>
 <dd>
  Produces a <code>pack200</code> file. With this option, a suitable compressor must be used, and the target system must use a corresponding decompresser. </dd>
 <pre>
@@ -51,39 +51,39 @@ description: "pack200 – Packages a JAR file into a compressed pack200 file for
 </pre>
 <pre>
 </pre>
-<dt>-G, &#8211;strip-debug</dt>
+<dt>-G, --strip-debug</dt>
 <dd>
  Strips debugging attributes from the output. These include <code>SourceFile</code>, <code>LineNumberTable</code>, <code>LocalVariableTable</code> and <code>LocalVariableTypeTable</code>. Removing these attributes reduces the size of both downloads and installations, but reduces the usefulness of debuggers.</dd>
-<dt>&#8211;keep-file-order</dt>
+<dt>--keep-file-order</dt>
 <dd>
  Preserve the order of files in the input file. This is the default behavior.</dd>
-<dt>-O, &#8211;no-keep-file-order</dt>
+<dt>-O, --no-keep-file-order</dt>
 <dd>
  The packer reorders and transmits all elements. The packer can also remove JAR directory names to reduce the download size. However, certain JAR file optimizations, such as indexing, might not work correctly.</dd>
-<dt>-S<i>value</i> , &#8211;segment-limit=<i>value</i></dt>
+<dt>-S<i>value</i> , --segment-limit=<i>value</i></dt>
 <dd>
  The value is the estimated target size <i>N</i> (in bytes) of each archive segment. If a single input file requires more than <i>N</i> bytes, then its own archive segment is provided. As a special case, a value of <code>-1</code> produces a single large segment with all input files, while a value of 0 produces one segment for each class. Larger archive segments result in less fragmentation and better compression, but processing them requires more memory. </dd>
 <p> The size of each segment is estimated by counting the size of each input file to be transmitted in the segment with the size of its name and other transmitted properties. </p>
 <p> The default is -1, which means that the packer creates a single segment output file. In cases where extremely large output files are generated, users are strongly encouraged to use segmenting or break up the input file into smaller JARs. </p>
 <p> A 10 MB JAR packed without this limit typically packs about 10 percent smaller, but the packer might require a larger Java heap (about 10 times the segment limit).</p>
-<dt>-E<i>value</i> , &#8211;effort=<i>value</i></dt>
+<dt>-E<i>value</i> , --effort=<i>value</i></dt>
 <dd>
  If the value is set to a single decimal digit, then the packer uses the indicated amount of effort in compressing the archive. Level 1 might produce somewhat larger size and faster compression speed, while level 9 takes much longer, but can produce better compression. The special value 0 instructs the <code>pack200</code> command to copy through the original JAR file directly with no compression. The JSR 200 standard requires any unpacker to understand this special case as a pass-through of the entire archive. </dd>
 <p> The default is 5, to invest a modest amount of time to produce reasonable compression.</p>
-<dt>-H<i>value</i> , &#8211;deflate-hint=<i>value</i></dt>
+<dt>-H<i>value</i> , --deflate-hint=<i>value</i></dt>
 <dd>
  Overrides the default, which preserves the input information, but can cause the transmitted archive to be larger. The possible values are: <code>true</code>, <code>false</code>, or <code>keep</code>. </dd>
 <p> If the <code>value</code> is <code>true</code> or false, then the <code>packer200</code> command sets the deflation hint accordingly in the output archive and does not transmit the individual deflation hints of archive elements. </p>
 <p> The <code>keep</code> value preserves deflation hints observed in the input JAR. This is the default.</p>
-<dt>-m<i>value</i> , &#8211;modification-time=<i>value</i></dt>
+<dt>-m<i>value</i> , --modification-time=<i>value</i></dt>
 <dd>
  The possible values are <code>latest</code> and <code>keep</code>. </dd>
 <p> If the value is latest, then the packer attempts to determine the latest modification time, among all the available entries in the original archive, or the latest modification time of all the available entries in that segment. This single value is transmitted as part of the segment and applied to all the entries in each segment. This can marginally decrease the transmitted size of the archive at the expense of setting all installed files to a single date. </p>
 <p> If the value is <code>keep</code>, then modification times observed in the input JAR are preserved. This is the default.</p>
-<dt>-P<i>file</i> , &#8211;pass-file=<i>file</i></dt>
+<dt>-P<i>file</i> , --pass-file=<i>file</i></dt>
 <dd>
  Indicates that a file should be passed through bytewise with no compression. By repeating the option, multiple files can be specified. There is no pathname transformation, except that the system file separator is replaced by the JAR file separator forward slash (/). The resulting file names must match exactly as strings with their occurrences in the JAR file. If <code>file</code> is a directory name, then all files under that directory are passed.</dd>
-<dt>-U<i>action</i> , &#8211;unknown-attribute=<i>action</i></dt>
+<dt>-U<i>action</i> , --unknown-attribute=<i>action</i></dt>
 <dd>
  Overrides the default behavior, which means that the class file that contains the unknown attribute is passed through with the specified <code>action</code>. The possible values for actions are <code>error</code>, <code>strip</code>, or <code>pass</code>. </dd>
 <p> If the value is <code>error</code>, then the entire <code>pack200</code> command operation fails with a suitable explanation. </p>
@@ -117,7 +117,7 @@ description: "pack200 – Packages a JAR file into a compressed pack200 file for
 <p> If the value is <code>error</code>, then the <code>pack200</code> operation fails with an explanation. </p>
 <p> If the value is <code>strip</code>, then the attribute is removed from the output. Removing JVM-required attributes can cause class loader failures. For example, <code>--class-attribute=CompilationID=pass</code> causes the class file that contains this attribute to be passed through without further action by the packer. </p>
 <p> If the value is <code>pass</code>, then the entire class is transmitted as though it is a resource.</p>
-</dd><dt>-f <i>pack.properties</i> , &#8211;config-file=<i>pack.properties</i></dt>
+</dd><dt>-f <i>pack.properties</i> , --config-file=<i>pack.properties</i></dt>
 <dd>
  A configuration file, containing Java properties to initialize the packer, can be specified on the command line. </dd>
 <pre>
@@ -155,19 +155,19 @@ description: "pack200 – Packages a JAR file into a compressed pack200 file for
 </pre>
 <pre>
 </pre>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd>
  Outputs minimal messages. Multiple specification of this option will create more verbose messages.</dd>
-<dt>-q, &#8211;quiet</dt>
+<dt>-q, --quiet</dt>
 <dd>
  Specifies quiet operation with no messages.</dd>
-<dt>-l<i>filename</i> , &#8211;log-file=<i>filename</i></dt>
+<dt>-l<i>filename</i> , --log-file=<i>filename</i></dt>
 <dd>
  Specifies a log file to output messages.</dd>
-<dt>-?, -h, &#8211;help</dt>
+<dt>-?, -h, --help</dt>
 <dd>
  Prints help information about this command.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd>
  Prints version information about this command.</dd>
 <dt>-J<i>option</i></dt>

@@ -15,31 +15,31 @@ description: "aide – Advanced Intrusion Detection Environment"
 <p> <code>aide</code> is an intrusion detection system for checking the integrity of files. </p>
 <h2>COMMANDS</h2>
 <dl>
-<dt>&#8211;check, -C</dt>
+<dt>--check, -C</dt>
 <dd> Checks the database for inconsistencies. You must have an initialized database to do this. This is also the default command. Without any command <code>aide</code> does a check.</dd>
-<dt>&#8211;init, -i</dt>
-<dd> Initialize the database. You must initialize a database and move it to the appropriate place before you can use the &#8211;check command.</dd>
-<dt>&#8211;update, -u</dt>
+<dt>--init, -i</dt>
+<dd> Initialize the database. You must initialize a database and move it to the appropriate place before you can use the --check command.</dd>
+<dt>--update, -u</dt>
 <dd> Checks the database and updates the database non-interactively. The input and output databases must be different.</dd>
-<dt>&#8211;compare</dt>
+<dt>--compare</dt>
 <dd> Compares two databases. They must be defined in configfile with database=&lt;url&gt; and database_new=&lt;url&gt;.</dd>
-<dt>&#8211;config-check, -D</dt>
+<dt>--config-check, -D</dt>
 <dd> Stops after reading in the configuration file. Any errors will be reported. If <code>aide</code> was compiled with the &quot;<code>--with-dbhmackey</code>&quot; option, a hash for the config file will be calculated. See the aide manual for more information.</dd></dl>
 <h2>PARAMETERS</h2>
 <dl>
-<dt>&#8211;config=<code>configfile</code> , -c <code>configfile</code></dt>
+<dt>--config=<code>configfile</code> , -c <code>configfile</code></dt>
 <dd> Configuration is read from file <code>configfile</code> instead of &quot;./aide.conf&quot;. Use &#8216;-&#8216; for stdin.</dd>
-<dt>&#8211;before=&quot;<code>configparameters</code>&quot; , -B &quot;<code>configparameters</code>&quot;</dt>
+<dt>--before=&quot;<code>configparameters</code>&quot; , -B &quot;<code>configparameters</code>&quot;</dt>
 <dd> These <code>configparameters</code> are handled before the reading of the configuration file. See aide.conf (5) for more details on what to put here.</dd>
-<dt>&#8211;after=&quot;<code>configparameters</code>&quot; , -A &quot;<code>configparameters</code>&quot;</dt>
+<dt>--after=&quot;<code>configparameters</code>&quot; , -A &quot;<code>configparameters</code>&quot;</dt>
 <dd> These <code>configparameters</code> are handled after the reading of the configuration file. See aide.conf (5) for more details on what to put here.</dd>
-<dt>&#8211;verbose=<code>verbosity_level</code>,-V<code>verbosity_level</code></dt>
+<dt>--verbose=<code>verbosity_level</code>,-V<code>verbosity_level</code></dt>
 <dd> Controls how verbose <code>aide</code> is. Value must [0-255]. The default is 5. With no argument Value is set to 20. This parameter overrides the value set in a configuration file.</dd>
-<dt>&#8211;report=<code>reporter</code>,-r <code>reporter</code></dt>
+<dt>--report=<code>reporter</code>,-r <code>reporter</code></dt>
 <dd> <code>reporter</code> is a URL which tells <code>aide</code> where to send it&#8217;s output. See aide.conf (5) section URLS for available values.</dd>
-<dt>&#8211;version,-v</dt>
+<dt>--version,-v</dt>
 <dd> <code>aide</code> prints out its version number</dd>
-<dt>&#8211;help,-h</dt>
+<dt>--help,-h</dt>
 <dd> Prints out the standard help message.</dd></dl>
 <h2>DIAGNOSTICS</h2>
 <p> Normally, the exit status is 0 if no errors occurred. Except when the <code>--check</code> command was requested, in which case the exit status is defined as:</p>

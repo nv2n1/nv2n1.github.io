@@ -10,9 +10,9 @@ description: "pm-action – Suspend or Hibernate your computer"
 <p>pm-action &#8211; Suspend or Hibernate your computer</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>pm-hibernate</code> [&#8211;help]</dt>
-<dt> <code>pm-suspend</code> [&#8211;quirk-*] [&#8211;help]</dt>
-<dt> <code>pm-suspend-hybrid</code> [&#8211;quirk-*] [&#8211;help]</dt></dl>
+<dt> <code>pm-hibernate</code> [--help]</dt>
+<dt> <code>pm-suspend</code> [--quirk-*] [--help]</dt>
+<dt> <code>pm-suspend-hybrid</code> [--quirk-*] [--help]</dt></dl>
 <h2>Description</h2>
 <dd>This manual page documents briefly the <code>pm-action</code>, <code>pm-hibernate</code>, <code>pm-suspend</code> and <code>pm-suspend-hybrid</code> commands. This manual page was originally written for the Debian(TM) distribution and has been adopted by the pm-utils project. </dd>
 <p> These commands can be used to put the machine in a sleep state. The precise way how this is done can be influenced by installing executables and configuration snippets. For some options external programs are needed. </p>
@@ -27,7 +27,7 @@ description: "pm-action – Suspend or Hibernate your computer"
 <dl>
 <dd>Hybrid-suspend is the process where the system does everything it needs to hibernate, but suspends instead of shutting down. This means that your computer can wake up quicker than for normal hibernation if you do not run out of power, and you can resume even if you run out of power. s2both(8) is an hybrid-suspend implementation.</dd></dl>
 <h2>Options</h2>
-<p>On some hardware putting the video card in the suspend state and recovering from it needs some special quirk handling. With the &#8211;quirk-* options of the <code>pm-suspend</code> and <code>pm-suspend-hybrid</code> commands you can select which quirks should be used. </p>
+<p>On some hardware putting the video card in the suspend state and recovering from it needs some special quirk handling. With the --quirk-* options of the <code>pm-suspend</code> and <code>pm-suspend-hybrid</code> commands you can select which quirks should be used. </p>
 <p> If <code>pm-suspend</code>, <code>pm-hibernate</code>, or <code>pm-suspend-hybrid</code> are invoked without any commandline parameters, they will try to grab the correct quirks from the internal quirk database. </p>
 <p> <code>--quirk-dpms-on</code></p>
 <dl>

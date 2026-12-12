@@ -30,7 +30,7 @@ description: "maildirmake – create maildirs and maildir folders"
 <p> -s <i>mode</i></p>
 <dl>
 <dd> create a publicly accessible folder in an existing sharable maildir. First, use the <code>-S</code> option to create a sharable maildir. Then, run <code>maildirmake</code> again with the <code>-s</code> option to create publicly accessible folders. <i>mode</i> is a comma-separated list of the following keywords: read &#8211; readonly folder, only you can write messages to this folder; write &#8211; anyone can read and write messages to this folder; group &#8211; only allow members of your own system group to access messages in this folder (instead of everyone).</dd></dl>
-<p> &#8211;add <i>name</i>=<i>pathname</i>, &#8211;del <i>name</i></p>
+<p> --add <i>name</i>=<i>pathname</i>, --del <i>name</i></p>
 <dl>
 <dd> create or delete the directories and links needed to access shared folders. See below for more information.</dd></dl>
 <h3>FOLDERS</h3>

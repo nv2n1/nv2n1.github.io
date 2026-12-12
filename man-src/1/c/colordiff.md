@@ -33,7 +33,7 @@ $ diff -u file1 file2 | colordiff
 $ diff -u file1 file2 | colordiff | less -R
 </pre>
 </dd></dl>
-<p> If you want to force disable colour escape sequences (for example pipe the output to <code>patch</code>), you can use option &#8216;&#8211;color=no&#8217; to do so: </p>
+<p> If you want to force disable colour escape sequences (for example pipe the output to <code>patch</code>), you can use option &#8216;--color=no&#8217; to do so: </p>
 <dl>
 <dd>
 <pre>
@@ -77,7 +77,7 @@ function cvsdiff () { cvs diff $@ | colordiff |less -R; }
 </pre>
 </dd></dl>
 <p> Note that the function name, cvsdiff, can be customized. </p>
-<p> By default colordiff returns the exit code of the underlying diff invocation (if there is one), but there are some circumstances where it is useful to force colordiff&#8217;s exit code to be zero: to do this use the option &#8216;&#8211;fakeexitcode&#8217;: </p>
+<p> By default colordiff returns the exit code of the underlying diff invocation (if there is one), but there are some circumstances where it is useful to force colordiff&#8217;s exit code to be zero: to do this use the option &#8216;--fakeexitcode&#8217;: </p>
 <dl>
 <dd>
 <pre>

@@ -64,7 +64,7 @@ usage: git describe [&lt;options&gt;] &lt;commit-ish&gt;*
  --abbrev[=&lt;n&gt;] use &lt;n&gt; digits to display SHA-1s</pre>
 </dd></dl>
 <p> Note that some subcommand (e.g. <code>git grep</code>) may behave differently when there are things on the command line other than <code>-h</code>, but <code>git subcmd -h</code> without anything else on the command line is meant to consistently give the usage.</dl>
-<p> &#8211;help-all</p>
+<p> --help-all</p>
 <dl>
 <dd>Some Git commands take options that are only used for plumbing or that are deprecated, and such options are hidden from the default usage. This option gives the full list of options.</dd></dl>
 <h3>Negating options</h3>

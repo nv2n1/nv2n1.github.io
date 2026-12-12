@@ -9,12 +9,12 @@ description: "httppower – communicate with HTTP based power distribution units
 
 <p>httppower &#8211; communicate with HTTP based power distribution units</p>
 <h2>Synopsis</h2>
-<p><code>httppower</code> <i>[&#8211;url URL]</i> </p>
+<p><code>httppower</code> <i>[--url URL]</i> </p>
 <h2>Description</h2>
 <p><code>httppower</code> is a helper program for <code>powerman</code> which enables it to communicate with HTTP based power distribution units. It is run interactively by the powerman daemon.</p>
 <h2>Options</h2>
 <dl>
-<dt><i>-u, &#8211;url URL</i></dt>
+<dt><i>-u, --url URL</i></dt>
 <dd>Set the base URL.</dd></dl>
 <h2>Interactive Commands</h2>
 <p>The following commands are accepted at the httppower&gt; prompt:</p>

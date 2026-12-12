@@ -227,15 +227,15 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <dl>
 <dt>to-source</dt>
 <dd>Defines a Source NAT (created in NAT/POSTROUTING). </dd>
-<p> The <i>target</i> in this case is the source address to be set in packets matching the optional rule parameters (if no optional rule parameters, all forwarded traffic will be matched). <i>target</i> accepts all &#8211;to-source values iptables accepts (see iptables -j SNAT &#8211;help). Multiple &#8211;to-source values can be given, if separated by space and quoted as a single argument. </p>
+<p> The <i>target</i> in this case is the source address to be set in packets matching the optional rule parameters (if no optional rule parameters, all forwarded traffic will be matched). <i>target</i> accepts all --to-source values iptables accepts (see iptables -j SNAT --help). Multiple --to-source values can be given, if separated by space and quoted as a single argument. </p>
 <p> inface should not be used in SNAT, because iptables does provide this information at this point.</p>
 <dt>to-destination</dt>
 <dd>Defines a Destination NAT (created in NAT/PREROUTING). </dd>
-<p> The <i>target</i> in this case is the destination address to be set in packets matching the optional rule parameters (if no optional rule parameters, all forwarded traffic will be matched). <i>target</i> accepts all &#8211;to-destination values iptables accepts (see iptables -j DNAT &#8211;help). Multiple &#8211;to-destination values can be given, if separated by space and quoted as a single argument. </p>
+<p> The <i>target</i> in this case is the destination address to be set in packets matching the optional rule parameters (if no optional rule parameters, all forwarded traffic will be matched). <i>target</i> accepts all --to-destination values iptables accepts (see iptables -j DNAT --help). Multiple --to-destination values can be given, if separated by space and quoted as a single argument. </p>
 <p> outface should not be used in DNAT, because iptables does provide this information at this point.</p>
 <dt>redirect-to</dt>
 <dd>Catches traffic comming in and send it to the local machine (created in NAT/PREROUTING). </dd>
-<p> The <i>target</i> in this case is a port or a range of ports (XXX-YYY) that packets matching the rule will be redirected to (if no optional rule parameters are given, all incomming traffic will be matched). <i>target</i> accepts all &#8211;to-ports values iptables accepts (see iptables -j REDIRECT &#8211;help). </p>
+<p> The <i>target</i> in this case is a port or a range of ports (XXX-YYY) that packets matching the rule will be redirected to (if no optional rule parameters are given, all incomming traffic will be matched). <i>target</i> accepts all --to-ports values iptables accepts (see iptables -j REDIRECT --help). </p>
 <p> outface should not be used in REDIRECT, because iptables does provide this information at this point.</dl>
 </dl>
 <dl>
@@ -307,7 +307,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 <h2>reject [with message]</h2>
 <dl>
 <dd>reject discards the matching traffic but sends a rejecting message back to the sender. </dd>
-<p> with is used to offer control on the message to be returned to the sender. with accepts all the arguments the &#8211;reject-with iptables expression accepts. For an updated list of these messages type iptables -j REJECT &#8211;help. </p>
+<p> with is used to offer control on the message to be returned to the sender. with accepts all the arguments the --reject-with iptables expression accepts. For an updated list of these messages type iptables -j REJECT --help. </p>
 <p> Examples: </p>
 <dl>
 <dd>policy reject with host-unreach </dd>
@@ -409,7 +409,7 @@ description: "firehol.conf – Configuration file for firehol(1)"
 </dl>
 </dl>
 <dl>
-<dd>Actually klogd&#8217;s -c option and iptables&#8217; &#8211;log-level option are the same thing (iptables accepts also the numeric values klogd accepts). If iptables logs at a higher priority than klogd is configured to use, then your packets will appear in the console too.</dd></dl>
+<dd>Actually klogd&#8217;s -c option and iptables&#8217; --log-level option are the same thing (iptables accepts also the numeric values klogd accepts). If iptables logs at a higher priority than klogd is configured to use, then your packets will appear in the console too.</dd></dl>
 <h2>loglimit &lt;some text&gt;</h2>
 <dl>
 <dd><i>loglimit</i> is the same with log but limits the frequency of logging according to the setting of FIREHOL_LOG_FREQUENCY and FIREHOL_LOG_BURST.</dd></dl>

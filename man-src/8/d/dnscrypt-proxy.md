@@ -49,7 +49,7 @@ description: "dnscrypt-proxy – A DNSCrypt forwarder"
 <dt>&bull;</dt>
 <dd><code>-r</code>, <code>--resolver-address=&lt;ip&gt;[:port]</code>: a DNSCrypt-capable resolver IP address with an optional port. The default port is 443.</dd>
 <dt>&bull;</dt>
-<dd>-S, &#8211;syslog: if a log file hasn&#8217;t been set, log diagnostic messages to syslog instead of printing them. &#8211;daemonize implies &#8211;syslog.</dd>
+<dd>-S, --syslog: if a log file hasn&#8217;t been set, log diagnostic messages to syslog instead of printing them. --daemonize implies --syslog.</dd>
 <dt>&bull;</dt>
 <dd><code>-t</code>, <code>--test=&lt;margin&gt;</code>: don&#8217;t actually start the proxy, but check that a valid certificate can be retrieved from the server and that it will remain valid for the next <i>margin</i> minutes. The exit code is 0 if a valid certificate can be used, 2 if no valid certificates can be used, 3 if a timeout occurred, and 4 if a currently valid certificate is going to expire before <i>margin</i>. The margin is always specificied in minutes.</dd>
 <dt>&bull;</dt>

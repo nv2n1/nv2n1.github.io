@@ -10,7 +10,7 @@ description: "redis-server, redis-sentinel – Redis server"
 
 <p> redis-server, redis-sentinel &#8211; Redis server </p>
 <h2>SYNOPSIS</h2>
-<p> <code>redis-server</code> [ <i>configuration_file</i> ] [ options ] [ &#8211;sentinel ] </p>
+<p> <code>redis-server</code> [ <i>configuration_file</i> ] [ options ] [ --sentinel ] </p>
 <p> <code>redis-sentinel</code> [ <i>configuration_file</i> ] [ options ] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>Redis</code> is an open source (BSD licensed), in-memory data structure store, used as database, cache and message broker, found at <code><a rel="nofollow" href="http://redis.io/">http://redis.io/</a></code> </p>
@@ -36,11 +36,11 @@ description: "redis-server, redis-sentinel – Redis server"
 <dt>Run the server with a configuration file</dt>
 <dd> redis-server /etc/redis/6379.conf</dd>
 <dt>Run the server changing some default options</dt>
-<dd> redis-server &#8211;port 7777 &#8211;slaveof 127.0.0.1 8888</dd>
+<dd> redis-server --port 7777 --slaveof 127.0.0.1 8888</dd>
 <dt>Run the server with a configuration file and changing some options</dt>
-<dd> redis-server /etc/myredis.conf &#8211;loglevel verbose</dd>
+<dd> redis-server /etc/myredis.conf --loglevel verbose</dd>
 <dt>Run in sentinel mode</dt>
-<dd> redis-server /etc/sentinel.conf &#8211;sentinel </dd>
+<dd> redis-server /etc/sentinel.conf --sentinel </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/5-redis-conf/">redis.conf</a></code>(5) </p>

@@ -83,7 +83,7 @@ $ docker exec -it registry bin/registry garbage-collect /etc/docker/registry/con
 <p> Compute a manifest digest of <i>manifest-file</i> and write it to standard output. </p>
 <h2>skopeo standalone-sign</h2>
 <p> <code>skopeo standalone-sign</code> <i>manifest docker-reference key-fingerprint</i> <code>--output</code>|<code>-o</code> <i>signature</i> </p>
-<p> This is primarily a debugging tool, or useful for special cases, and usually should not be a part of your normal operational workflow; use skopeo copy &#8211;sign-by instead to publish and sign an image in one step. </p>
+<p> This is primarily a debugging tool, or useful for special cases, and usually should not be a part of your normal operational workflow; use skopeo copy --sign-by instead to publish and sign an image in one step. </p>
 <p> <i>manifest</i> Path to a file containing the image manifest </p>
 <p> <i>docker-reference</i> A docker reference to identify the image with </p>
 <p> <i>key-fingerprint</i> Key identity to use for signing </p>

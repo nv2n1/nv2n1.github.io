@@ -23,7 +23,7 @@ description: "pam_winbind.conf – Configuration file of PAM module for Winbind"
 <dd>Gives detailed PAM state debugging output to syslog. Defaults to &quot;no&quot;.</dd></dl>
 <p> require_membership_of = [SID or NAME]</p>
 <dl>
-<dd>If this option is set, pam_winbind will only succeed if the user is a member of the given SID or NAME. A SID can be either a group-SID, an alias-SID or even an user-SID. It is also possible to give a NAME instead of the SID. That name must have the form: <i>MYDOMAIN\mygroup</i> or <i>MYDOMAIN\myuser</i>. pam_winbind will, in that case, lookup the SID internally. Note that NAME may not contain any spaces. It is thus recommended to only use SIDs. You can verify the list of SIDs a user is a member of with wbinfo &#8211;user-sids=SID. This setting is empty by default. </dd>
+<dd>If this option is set, pam_winbind will only succeed if the user is a member of the given SID or NAME. A SID can be either a group-SID, an alias-SID or even an user-SID. It is also possible to give a NAME instead of the SID. That name must have the form: <i>MYDOMAIN\mygroup</i> or <i>MYDOMAIN\myuser</i>. pam_winbind will, in that case, lookup the SID internally. Note that NAME may not contain any spaces. It is thus recommended to only use SIDs. You can verify the list of SIDs a user is a member of with wbinfo --user-sids=SID. This setting is empty by default. </dd>
 <p> This option only operates during password authentication, and will not restrict access if a password is not required for any reason (such as SSH key-based login).</dl>
 <p> try_first_pass = yes|no</p>
 <dl>

@@ -31,10 +31,10 @@ git cherry - pick[--edit][-n][-m parent - number][-s][-x][--ff][-S[&lt;keyid&gt;
 <p> &lt;commit&gt;&#8230;</p>
 <dl>
 <dd> Commits to cherry-pick. For a more complete list of ways to spell commits, see <code><a href="/docs/linux/man/7-gitrevisions/">gitrevisions</a></code>(7). Sets of commits can be passed but no traversal is done by default, as if the <code>--no-walk</code> option was specified, see <code><a href="/docs/linux/man/1-git-rev-list/">git-rev-list</a></code>(1). Note that specifying a range will feed all &lt;commit&gt;&#8230; arguments to a single revision walk (see a later example that uses <i>maint master..next</i>).</dd></dl>
-<p> -e, &#8211;edit</p>
+<p> -e, --edit</p>
 <dl>
 <dd> With this option, <i>git cherry-pick</i> will let you edit the commit message prior to committing.</dd></dl>
-<p> &#8211;cleanup=&lt;mode&gt;</p>
+<p> --cleanup=&lt;mode&gt;</p>
 <dl>
 <dd> This option determines how the commit message will be cleaned up before being passed on to the commit machinery. See <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1) for more details. In particular, if the <i>&lt;mode&gt;</i> is given a value of <code>scissors</code>, scissors will be appended to <code>MERGE_MSG</code> before being passed on in the case of a conflict.</dd></dl>
 <p> -x</p>
@@ -43,51 +43,51 @@ git cherry - pick[--edit][-n][-m parent - number][-s][-x][--ff][-S[&lt;keyid&gt;
 <p> -r</p>
 <dl>
 <dd> It used to be that the command defaulted to do <code>-x</code> described above, and <code>-r</code> was to disable it. Now the default is not to do <code>-x</code> so this option is a no-op.</dd></dl>
-<p> -m parent-number, &#8211;mainline parent-number</p>
+<p> -m parent-number, --mainline parent-number</p>
 <dl>
 <dd> Usually you cannot cherry-pick a merge because you do not know which side of the merge should be considered the mainline. This option specifies the parent number (starting from 1) of the mainline and allows cherry-pick to replay the change relative to the specified parent.</dd></dl>
-<p> -n, &#8211;no-commit</p>
+<p> -n, --no-commit</p>
 <dl>
 <dd> Usually the command automatically creates a sequence of commits. This flag applies the changes necessary to cherry-pick each named commit to your working tree and the index, without making any commit. In addition, when this option is used, your index does not have to match the HEAD commit. The cherry-pick is done against the beginning state of your index. </dd>
 <p> This is useful when cherry-picking more than one commits&#8217; effect to your index in a row.</dl>
-<p> -s, &#8211;signoff</p>
+<p> -s, --signoff</p>
 <dl>
 <dd> Add a <code>Signed-off-by</code> trailer at the end of the commit message. See the signoff option in <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1) for more information.</dd></dl>
-<p> -S[&lt;keyid&gt;], &#8211;gpg-sign[=&lt;keyid&gt;], &#8211;no-gpg-sign</p>
+<p> -S[&lt;keyid&gt;], --gpg-sign[=&lt;keyid&gt;], --no-gpg-sign</p>
 <dl>
 <dd> GPG-sign commits. The <code>keyid</code> argument is optional and defaults to the committer identity; if specified, it must be stuck to the option without a space. <code>--no-gpg-sign</code> is useful to countermand both <code>commit.gpgSign</code> configuration variable, and earlier <code>--gpg-sign</code>.</dd></dl>
-<p> &#8211;ff</p>
+<p> --ff</p>
 <dl>
 <dd> If the current HEAD is the same as the parent of the cherry-pick&#8217;ed commit, then a fast forward to this commit will be performed.</dd></dl>
-<p> &#8211;allow-empty</p>
+<p> --allow-empty</p>
 <dl>
 <dd> By default, cherry-picking an empty commit will fail, indicating that an explicit invocation of <code>git commit --allow-empty</code> is required. This option overrides that behavior, allowing empty commits to be preserved automatically in a cherry-pick. Note that when &quot;&#8211;ff&quot; is in effect, empty commits that meet the &quot;fast-forward&quot; requirement will be kept even without this option. Note also, that use of this option only keeps commits that were initially empty (i.e. the commit recorded the same tree as its parent). Commits which are made empty due to a previous commit are dropped. To force the inclusion of those commits use <code>--keep-redundant-commits</code>.</dd></dl>
-<p> &#8211;allow-empty-message</p>
+<p> --allow-empty-message</p>
 <dl>
 <dd> By default, cherry-picking a commit with an empty message will fail. This option overrides that behavior, allowing commits with empty messages to be cherry picked.</dd></dl>
-<p> &#8211;keep-redundant-commits</p>
+<p> --keep-redundant-commits</p>
 <dl>
 <dd> If a commit being cherry picked duplicates a commit already in the current history, it will become empty. By default these redundant commits cause <code>cherry-pick</code> to stop so the user can examine the commit. This option overrides that behavior and creates an empty commit object. Implies <code>--allow-empty</code>.</dd></dl>
-<p> &#8211;strategy=&lt;strategy&gt;</p>
+<p> --strategy=&lt;strategy&gt;</p>
 <dl>
 <dd> Use the given merge strategy. Should only be used once. See the MERGE STRATEGIES section in <code><a href="/docs/linux/man/1-git-merge/">git-merge</a></code>(1) for details.</dd></dl>
-<p> -X&lt;option&gt;, &#8211;strategy-option=&lt;option&gt;</p>
+<p> -X&lt;option&gt;, --strategy-option=&lt;option&gt;</p>
 <dl>
 <dd> Pass the merge strategy-specific option through to the merge strategy. See <code><a href="/docs/linux/man/1-git-merge/">git-merge</a></code>(1) for details.</dd></dl>
-<p> &#8211;rerere-autoupdate, &#8211;no-rerere-autoupdate</p>
+<p> --rerere-autoupdate, --no-rerere-autoupdate</p>
 <dl>
 <dd> Allow the rerere mechanism to update the index with the result of auto-conflict resolution if possible.</dd></dl>
 <h2>SEQUENCER SUBCOMMANDS</h2>
-<p> &#8211;continue</p>
+<p> --continue</p>
 <dl>
 <dd> Continue the operation in progress using the information in <code>.git/sequencer</code>. Can be used to continue after resolving conflicts in a failed cherry-pick or revert.</dd></dl>
-<p> &#8211;skip</p>
+<p> --skip</p>
 <dl>
 <dd> Skip the current commit and continue with the rest of the sequence.</dd></dl>
-<p> &#8211;quit</p>
+<p> --quit</p>
 <dl>
 <dd> Forget about the current operation in progress. Can be used to clear the sequencer state after a failed cherry-pick or revert.</dd></dl>
-<p> &#8211;abort</p>
+<p> --abort</p>
 <dl>
 <dd> Cancel the operation and return to the pre-sequence state.</dd></dl>
 <h2>EXAMPLES</h2>

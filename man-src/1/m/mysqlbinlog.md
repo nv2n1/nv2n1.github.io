@@ -83,7 +83,7 @@ shell&gt; <code>mysqlbinlog binlog.0000003</code>
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td> &#8211;binlog-row-event-max-size=#
+<td> --binlog-row-event-max-size=#
 </td>
 </tr>
 <tr VALIGN=top>
@@ -291,7 +291,7 @@ INSERT INTO t2(j) VALUES(203);
 <p> To employ multiple rewrite rules, specify the option multiple times, as shown here: </p>
 <dl>
 <dd>
-shell &gt; mysqlbinlog&#8211; rewrite &#8211; db = &#8216;dbcurrent-&gt;dbold&#8217; &#8211;rewrite &#8211; db = &#8216;dbtest-&gt;dbcurrent&#8217; binlog .00001 &gt; / tmp / statements.sql
+shell &gt; mysqlbinlog&#8211; rewrite &#8211; db = &#8216;dbcurrent-&gt;dbold&#8217; --rewrite &#8211; db = &#8216;dbtest-&gt;dbcurrent&#8217; binlog .00001 &gt; / tmp / statements.sql
 </dd></dl>
 <p> When used together with the <code>--database</code> option, the <code>--rewrite-db</code> option is applied first; then <code>--database</code> option is applied, using the rewritten database name. The order in which the options are provided makes no difference in this regard. </p>
 <p> This means that, for example, if <code>mysqlbinlog</code> is started with <code>--rewrite-db=&#8217;mydb-&gt;yourdb&#8217; --database=yourdb</code>, then all updates to any tables in databases mydb and yourdb are included in the output. On the other hand, if it is started with <code>--rewrite-db=&#8217;mydb-&gt;yourdb&#8217; --database=mydb</code>, then <code>mysqlbinlog</code> outputs no statements at all: since all updates to mydb are first rewritten as updates to yourdb before applying the <code>--database</code> option, there remain no updates that match <code>--database=mydb</code>.</dl>
@@ -397,7 +397,7 @@ shell&gt; <code>mysqlbinlog --start-datetime=&quot;2005-12-25 11:25:56&quot; bin
 <p> The user name of the MySQL account to use when connecting to a remote server.</dl>
 <dl>
 <dd> &bull; <code>--verbose</code>, <code>-v</code> </dd>
-<p> Reconstruct row events and display them as commented SQL statements, with table partition information where applicable. If this option is given twice (by passing in either &quot;-vv&quot; or &quot;&#8211;verbose &#8211;verbose&quot;), the output includes comments to indicate column data types and some metadata, and informational log events such as row query log events if the binlog_rows_query_log_events system variable is set to TRUE. </p>
+<p> Reconstruct row events and display them as commented SQL statements, with table partition information where applicable. If this option is given twice (by passing in either &quot;-vv&quot; or &quot;&#8211;verbose --verbose&quot;), the output includes comments to indicate column data types and some metadata, and informational log events such as row query log events if the binlog_rows_query_log_events system variable is set to TRUE. </p>
 <p> For examples that show the effect of <code>--base64-output</code> and <code>--verbose</code> on row event output, see the section called &#8220;MYSQLBINLOG ROW EVENT DISPLAY&#8221;.</dl>
 <dl>
 <dd> &bull; <code>--verify-binlog-checksum</code>, <code>-c</code> </dd>
@@ -474,7 +474,7 @@ shell&gt; <code>gzip -cd binlog-files_1.gz | ./mysqlbinlog - | ./mysql -uroot&nb
 shell&gt; <code>gzip -cd binlog-files_1.gz binlog-files_2.gz | ./mysqlbinlog - | ./mysql -uroot&nbsp; -p</code>
 </pre>
 </dd></dl>
-<p> For streamed input, do not use &#8211;stop-position, because <code>mysqlbinlog</code> cannot identify the last log file to apply this option. </p>
+<p> For streamed input, do not use --stop-position, because <code>mysqlbinlog</code> cannot identify the last log file to apply this option. </p>
 <p> <code>LOAD DATA operations</code>. <code>mysqlbinlog</code> can produce output that reproduces a LOAD DATA operation without the original data file. <code>mysqlbinlog</code> copies the data to a temporary file and writes a LOAD DATA LOCAL statement that refers to the file. The default location of the directory where these files are written is system-specific. To specify a directory explicitly, use the <code>--local-load</code> option. </p>
 <p> Because <code>mysqlbinlog</code> converts LOAD DATA statements to LOAD DATA LOCAL statements (that is, it adds LOCAL), both the client and the server that you use to process the statements must be configured with the LOCAL capability enabled. See Section 6.1.6, &#8220;Security Issues with LOAD DATA LOCAL&#8221;. </p>
 <dl>

@@ -237,7 +237,7 @@ description: "shorewall-lite – Administration tool for Shoreline Firewall Lite
 <p> <code>connections [</code><i>filter_parameter</i><code> &#8230;]</code></p>
 <dl>
 <dd>Displays the IP connections currently being tracked by the firewall. </dd>
-<p> If the <code>conntrack</code> utility is installed, beginning with Shorewall 4.6.11 the set of connections displayed can be limited by including conntrack filter parameters (-p , -s, &#8211;dport, etc). See <a href="/docs/linux/man/8-conntrack/">conntrack</a>(8) for details.</dl>
+<p> If the <code>conntrack</code> utility is installed, beginning with Shorewall 4.6.11 the set of connections displayed can be limited by including conntrack filter parameters (-p , -s, --dport, etc). See <a href="/docs/linux/man/8-conntrack/">conntrack</a>(8) for details.</dl>
 <p> <code>event</code><i> event</i></p>
 <dl>
 <dd>Added in Shorewall 4.5.19. Displays the named event.</dd></dl>
@@ -312,7 +312,7 @@ description: "shorewall-lite – Administration tool for Shoreline Firewall Lite
 <dd>When set to 1, causes Std out to be redirected to the file specified in the STARTUP_LOG option in m[blue]<code><a href="/docs/linux/man/5-shorewall-conf/">shorewall.conf</a>(5)</code>m[][2].</dd></dl>
 <p> SW_LOGGERTAG</p>
 <dl>
-<dd>Added in Shorewall 5.0.8. When set to a non-empty value, that value is passed to the logger utility in its -t (&#8211;tag) option.</dd></dl>
+<dd>Added in Shorewall 5.0.8. When set to a non-empty value, that value is passed to the logger utility in its -t (--tag) option.</dd></dl>
 <h2>Files</h2>
 <p>/etc/shorewall-lite/</p>
 <h2>See Also</h2>

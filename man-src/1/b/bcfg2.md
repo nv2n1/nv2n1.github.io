@@ -56,7 +56,7 @@ description: "bcfg2 – reconfigure machine based on settings in BCFG2"
 <dt><code>-i</code></dt>
 <dd> Daemonize the agent.</dd>
 <dt><code>-k</code></dt>
-<dd> Run in bulletproof mode. This currently only effect behavior in the debian toolset; it calls apt-get update and clean and dpkg &#8211;configure &#8211;pending.</dd>
+<dd> Run in bulletproof mode. This currently only effect behavior in the debian toolset; it calls apt-get update and clean and dpkg --configure --pending.</dd>
 <dt><code>-l &lt;whitelist|blacklist&gt;</code></dt>
 <dd> Run the client in the server decision list mode. This approach is needed when particular changes are deemed &quot;high risk&quot;. It gives the ability to centrally specify these changes, but only install them on clients when administrator supervision is available. Because collaborative configuration is one of the remaining hard issues in configuration management, these issues typically crop up in environments with several administrators and much configuration variety.</dd>
 <dt><code>-n</code></dt>

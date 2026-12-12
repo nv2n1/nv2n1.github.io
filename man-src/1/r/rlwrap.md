@@ -43,7 +43,7 @@ description: "rlwrap – readline wrapper"
 <dt> <code>-h, --help </code></dt>
 <dd> Print a short help message.</dd>
 <dt> <code>-H, --history-filename <i>file</i></code></dt>
-<dd> Read command history from <i>file</i> (and write it back there if &#8211;histsize &gt;= 0)</dd>
+<dd> Read command history from <i>file</i> (and write it back there if --histsize &gt;= 0)</dd>
 <dt> <code>-i, --case-insensitive </code></dt>
 <dd> Ignore case when completing (filename completion remains case-sensitive). This option has to come before any -f options.</dd>
 <dt> <code>-I, --pass-sigint-as-sigterm </code></dt>
@@ -53,7 +53,7 @@ description: "rlwrap – readline wrapper"
 <dt> <code>-n, --no-warnings </code></dt>
 <dd> Don&#8217;t print warnings.</dd>
 <dt> <code>-N, --no-children </code></dt>
-<dd> Don&#8217;t rlwrap <i>command</i>&#8216;s children: whenever <code>rlwrap</code> notices that <i>command</i> is waiting for one of its children, it switches to direct mode, handing down all keypresses immediately. With this option commands that need &#8211;always-readline can call editors and pagers and still be usable. </dd>
+<dd> Don&#8217;t rlwrap <i>command</i>&#8216;s children: whenever <code>rlwrap</code> notices that <i>command</i> is waiting for one of its children, it switches to direct mode, handing down all keypresses immediately. With this option commands that need --always-readline can call editors and pagers and still be usable. </dd>
 <p> This option needs /proc/<i>command</i>_pid/wchan, so it only works with linux kernels configured with CONFIG_KALLSYMS.</p>
 <dt> <code>-m, --multi-line [<i>newline_substitute</i>]</code></dt>
 <dd> Enable multi-line input using a &quot;newline substitute&quot; character sequence (&quot; \ &quot;, [space-backslash-space] by default). Newline substitutes are translated to newlines before sending the input to <i>command</i>. With this option, you can call an external editor $RLWRAP_EDITOR on the (expanded) current input with the <i>rlwrap_call_editor</i> key (CTRL-^ by default) The argument is optional; if given, it has to directly follow the option without an intervening space.</dd>
@@ -64,9 +64,9 @@ description: "rlwrap – readline wrapper"
 <dt> <code>-O, --only-cook <i>regexp</i></code></dt>
 <dd> Only ever &quot;cook&quot; prompts that match <i>regexp</i></dd>
 <dt> <code>-p, --prompt-colour [<i>colour_name|Colour_name|colour_spec</i>]</code></dt>
-<dd> Use one of the colour names <i>black, red, green, yellow, blue, cyan, purple (=magenta)</i> or <i>white</i>, or an ANSI-conformant &lt;colour_spec&gt; to colour any prompt displayed by <i>command</i>. An uppercase colour name (<i>Yellow</i> or <i>YELLOW</i> ) gives a bold prompt. Prompts that already contain (colour) escape sequences or one of the readline &quot;ignore markers&quot; (ASCII 0x01 and 0x02) are not coloured. This option implies &#8211;ansi-colour-aware. <i>colour spec</i> has the form &lt;attr&gt;;&lt;fg&gt;[;&lt;bg&gt;] Example: -p&#8217;1;31&#8242; will give a bold red prompt on the current background (this is the default when no argument is given). Google for &#8216;ANSI color&#8217; to learn more about colour codes. The argument is optional; if given, it has to directly follow the option without an intervening space.</dd>
+<dd> Use one of the colour names <i>black, red, green, yellow, blue, cyan, purple (=magenta)</i> or <i>white</i>, or an ANSI-conformant &lt;colour_spec&gt; to colour any prompt displayed by <i>command</i>. An uppercase colour name (<i>Yellow</i> or <i>YELLOW</i> ) gives a bold prompt. Prompts that already contain (colour) escape sequences or one of the readline &quot;ignore markers&quot; (ASCII 0x01 and 0x02) are not coloured. This option implies --ansi-colour-aware. <i>colour spec</i> has the form &lt;attr&gt;;&lt;fg&gt;[;&lt;bg&gt;] Example: -p&#8217;1;31&#8242; will give a bold red prompt on the current background (this is the default when no argument is given). Google for &#8216;ANSI color&#8217; to learn more about colour codes. The argument is optional; if given, it has to directly follow the option without an intervening space.</dd>
 <dt> <code>-P, --pre-given <i>text</i></code></dt>
-<dd> Start <code>rlwrap</code> with <i>text</i> in its edit buffer (this will automatically set the &#8211;always-readline option).</dd>
+<dd> Start <code>rlwrap</code> with <i>text</i> in its edit buffer (this will automatically set the --always-readline option).</dd>
 <dt> <code>-q, --quote-characters <i>list_of_characters</i></code></dt>
 <dd> Assume that the given characters act as quotes, e.g. when matching parentheses. Take care to escape the list properly for your shell (example: -q &quot;\&quot;&#8217;&quot;, which happens to be the default, or -q &quot;\&quot;&quot; which will be better for Lisp users)</dd>
 <dt> <code>-r, --remember </code></dt>
@@ -86,7 +86,7 @@ description: "rlwrap – readline wrapper"
 <dt> <code>-w, --wait-before-prompt <i>timeout</i></code></dt>
 <dd> In order to determine if <i>command</i>&#8216;s last output is a prompt, <code>rlwrap</code> waits <i>timeout</i> millisecs after receiving it. Only when no more output has arrived, it is cooked (coloured, filtered and/or replaced by a substitute prompt) and displayed as a prompt. Before this the prompt is displayed &quot;uncooked&quot;. Most users won&#8217;t notice, but heavy cookers can prepend the timeout with a minus sign, making rlwrap hold back the prompt until it has been cooked (&quot;patient mode&quot;). This will prevent flashing of the prompt, but it will also interfere with long output lines and make switches from direct to readline mode less reliable. Default timeout: 40 ms</dd>
 <dt> <code>-W, --polling </code></dt>
-<dd> EXPERIMENTAL: Wake up every <i>timeout</i> millisecs, where <i>timeout</i> is the same as for the -w (&#8211;wait-before-prompt) option, 40 ms by default. This is used to sense the slave&#8217;s interrupt character and ISIG flag and to adjust stdin&#8217;s terminal settings accordingly, even before you press a key. Try this option e.g. when CTRL-C acts differently on <i>command</i> with, and without, rlwrap.</dd>
+<dd> EXPERIMENTAL: Wake up every <i>timeout</i> millisecs, where <i>timeout</i> is the same as for the -w (--wait-before-prompt) option, 40 ms by default. This is used to sense the slave&#8217;s interrupt character and ISIG flag and to adjust stdin&#8217;s terminal settings accordingly, even before you press a key. Try this option e.g. when CTRL-C acts differently on <i>command</i> with, and without, rlwrap.</dd>
 <dt> <code>-z, --filter <i>filter</i></code></dt>
 <dd> Use a filter to change <code>rlwrap</code>&#8216;s behaviour. A filter can be used to keep certain input out of the history, to change the prompt, to implement simple macros or programmable completion.. <code>rlwrap</code> comes with a special <code>perl</code> module (cf. <code>RlwrapFilter(3pm)</code>) for easy filter writing. A number of example filters are installed in the directory /usr/share/rlwrap/filters. &quot;rlwrap -z <i>filter</i>&quot; displays information about a filter, &quot;rlwrap -z listing&quot; lists all currently installed filters. If <i>filter</i> needs arguments, you should quote the whole filter command line: </dd>
 <pre>

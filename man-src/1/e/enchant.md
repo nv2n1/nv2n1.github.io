@@ -37,7 +37,7 @@ description: "Enchant – a spellchecker"
 <h2>DIRECTORIES IMPORTANT TO ENCHANT</h2>
 <p> Unless configured otherwise, Enchant&#8217;s Myspell, Ispell, and Uspell backends will look for dictionaries in directories specific to Enchant, and will not use your system-wide installed dictionaries. This is for pragmatic reasons since many distributions install these dictionaries into different locations. </p>
 <p> Like the <i>enchant.ordering</i> file described above, Enchant looks in the global directory for these dictionaries and a per-user directory. The per-user directory takes precedence if it is found. Enchant looks for Myspell dictionaries in <i>$(datadir)/enchant/myspell</i> and <i>~/.enchant/myspell</i>. Enchant looks for Ispell dictionaries in <i>$(datadir)/enchant/ispell</i> and <i>~/.enchant/ispell</i>. Enchant looks for Uspell dictionaries in <i>$(datadir)/enchant/uspell</i> and <i>~/.enchant/uspell</i>. </p>
-<p> Packagers and users may wish to make symbolic links to the system-wide dictionary directories. Or, preferably, use the &#8211;with-myspell-dir, &#8211;with-ispell-dir, and &#8211;with-uspell-dir &#8216;configure&#8217; arguments.</p>
+<p> Packagers and users may wish to make symbolic links to the system-wide dictionary directories. Or, preferably, use the --with-myspell-dir, --with-ispell-dir, and --with-uspell-dir &#8216;configure&#8217; arguments.</p>
 <h2>MORE INFORMATION</h2>
 <p> <a rel="nofollow" href="http://www.abisource.com/enchant/">http://www.abisource.com/enchant/</a></p>
 <h2>SEE ALSO</h2>

@@ -13,7 +13,7 @@ description: "bakefile_gen – batch bakefile generation"
 <dl>
 <dt> <code>bakefile_gen</code> [<code>-d</code><i>DESCFILE</i>&#8230;] [<code>-F</code><i>FORMATS</i>&#8230;] [<code>-D</code><i>VAR</i>=<i>VALUE</i>&#8230;] [<code>-I</code><i>PATH</i>&#8230;] [<code>-c</code>] [<code>--list-files</code>] [<code>-j</code>] [<code>-p</code>] [<code>--dry-run</code>] [<code>-k</code>] [<code>-n</code>] [<code>-v</code>] [<code>-V</code>]</dt></dl>
 <h2>DESCRIPTION</h2>
-<dd>Calls <code>bakefile</code> with flags listed in description file (Bakefiles.bkgen or file specified using the &#8211;desc option).</dd>
+<dd>Calls <code>bakefile</code> with flags listed in description file (Bakefiles.bkgen or file specified using the --desc option).</dd>
 <h2>COMMAND LINE OPTIONS</h2>
 <p> <code>--desc</code>=<i>DESCFILE</i></p>
 <dl>

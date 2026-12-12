@@ -9,7 +9,7 @@ description: "sg_rmsn – send SCSI READ MEDIA SERIAL NUMBER command"
 
 <p>sg_rmsn &#8211; send SCSI READ MEDIA SERIAL NUMBER command</p>
 <h2>Synopsis</h2>
-<p><code>sg_rmsn</code> [<i>&#8211;help</i>] [<i>&#8211;raw</i>] [<i>&#8211;readonly</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i></p>
+<p><code>sg_rmsn</code> [<i>--help</i>] [<i>--raw</i>] [<i>--readonly</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>Send a SCSI READ MEDIA SERIAL NUMBER command to <i>DEVICE</i> and outputs the response. </p>
 <p> This command is described in SPC-3 found at <a rel="nofollow" href="http://www.t10.org">www.t10.org</a> . It was originally added to SPC-3 in revision 11 (2003/2/12). It is not an mandatory command and the author has not seen any SCSI devices that support it.</p>

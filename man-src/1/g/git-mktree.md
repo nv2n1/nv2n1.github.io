@@ -19,10 +19,10 @@ git mktree[-z][--missing][--batch]
 <p> -z</p>
 <dl>
 <dd> Read the NUL-terminated <code>ls-tree -z</code> output instead.</dd></dl>
-<p> &#8211;missing</p>
+<p> --missing</p>
 <dl>
 <dd> Allow missing objects. The default behaviour (without this option) is to verify that each tree entry&#8217;s sha1 identifies an existing object. This option has no effect on the treatment of gitlink entries (aka &quot;submodules&quot;) which are always allowed to be missing.</dd></dl>
-<p> &#8211;batch</p>
+<p> --batch</p>
 <dl>
 <dd> Allow building of more than one tree object before exiting. Each tree is separated by as single blank line. The final new-line is optional. Note &#8211; if the <code>-z</code> option is used, lines are terminated with NUL.</dd></dl>
 <h2>GIT</h2>

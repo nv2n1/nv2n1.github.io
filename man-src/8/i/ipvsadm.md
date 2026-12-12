@@ -21,7 +21,7 @@ description: "ipvsadm – Linux Virtual Server administration"
  <code>ipvsadm -L|l [options]</code><br/>
  <code>ipvsadm -Z [-t|u|f </code><i>service-address</i>]<br/>
  <code>ipvsadm --set </code><i>tcp</i> <i>tcpfin</i> <i>udp</i><br/>
- <code>ipvsadm --start-daemon </code><i>state</i> [&#8211;mcast-interface <i>interface</i>]<br/>
+ <code>ipvsadm --start-daemon </code><i>state</i> [--mcast-interface <i>interface</i>]<br/>
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>[--syncid </code><i>syncid</i>]<br/>
  <code>ipvsadm --stop-daemon </code><i>state</i><br/>
  <code>ipvsadm -h</code></p>
@@ -130,7 +130,7 @@ description: "ipvsadm – Linux Virtual Server administration"
 <dd>Output of thresholds information. The <i>list</i> command with this option will display the upper/lower connection threshold information of each server in service listing.</dd>
 <dt><code>--persistent-conn</code></dt>
 <dd>Output of persistent connection information. The <i>list</i> command with this option will display the persistent connection counter information of each server in service listing. The persistent connection is used to forward the actual connections from the same client/network to the same server. </dd>
-<p> The <i>list</i> command with the -c, &#8211;connection option and this option will include persistence engine data, if any is present, when listing connections.</p>
+<p> The <i>list</i> command with the -c, --connection option and this option will include persistence engine data, if any is present, when listing connections.</p>
 <dt><code>--sort</code></dt>
 <dd>Sort the list of virtual services and real servers. The virtual service entries are sorted in ascending order by &lt;protocol, address, port&gt;. The real server entries are sorted in ascending order by &lt;address, port&gt;. (default)</dd>
 <dt><code>--nosort</code></dt>

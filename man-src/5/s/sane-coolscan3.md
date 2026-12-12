@@ -26,7 +26,7 @@ LS-8000 ED IEEE 1394</pre>
 <p>The options the backend supports can either be selected through command line options to programs like <code><a href="/docs/linux/man/1-scanimage/">scanimage</a></code>(1) or through GUI elements in <code>xscanimage</code>(1) or <code><a href="/docs/linux/man/1-xsane/">xsane</a></code>(1). </p>
 <p> Valid command line options and their syntax can be listed by using: </p>
 <dl>
-<dd>scanimage &#8211;help -d coolscan3:&lt;interface&gt;:&lt;device&gt;</dd></dl>
+<dd>scanimage --help -d coolscan3:&lt;interface&gt;:&lt;device&gt;</dd></dl>
 <p> where &lt;interface&gt; and &lt;device&gt; specify the device in question, as in the configuration file (see next section). The <code>-d</code> parameter and its argument can be omitted to obtain information on the first scanner identified. Use the command: </p>
 <dl>
 <dd>scanimage -L</dd></dl>

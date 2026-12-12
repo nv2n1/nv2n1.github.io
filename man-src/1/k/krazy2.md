@@ -139,7 +139,7 @@ i18ncheckarg: Check validity of i18n calls<br/>
 </dd><dt>Run the captruefalse checker programs on the *.cpp, *.cc, and *.h found in the current working directory tree, printing explanations if any issues are encountered:</dt>
 <dd>
  % find . -name &#8220;*.cpp&#8221; -o -name &#8220;*.cc&#8221; -o -name &#8220;*.h&#8221; | \<br/>
- xargs krazy2 &#8211;check captruefalse &#8211;explain<br/>
+ xargs krazy2 --check captruefalse --explain<br/>
  =&gt;c++/captruefalse test in-progress&#8230;&#8230;..done<br/>
  Total Issues = 10<br/>
  1. Check for FALSE macro&#8230; OOPS! 232 issues found!<br/>
@@ -195,7 +195,7 @@ i18ncheckarg: Check validity of i18n calls<br/>
 <dt>5. if issues are encountered, the final line printed should be ISSUES=N, where N is the total number of issues found. Krazy2 assumes this is the last line of output, even if the plugin prints more information after the ISSUES=N line.</dt>
 <dt>6. must print a string to standard output showing line number(s) that fail the test.</dt>
 <dt>7. the plugin should be a quick test of a source code file.</dt>
-<dt>8. the &#8211;explain option must print an explanation of why the offending code is a problem, along with instructions on how to fix the code.</dt>
+<dt>8. the --explain option must print an explanation of why the offending code is a problem, along with instructions on how to fix the code.</dt>
 <dt>9. <i>finally, and importantly, the plugin must eliminate false positives as much as possible.</i></dt>
 </dl>
 <h2>ENVIRONMENT</h2>

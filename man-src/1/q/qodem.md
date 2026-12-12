@@ -10,12 +10,12 @@ description: "qodem – Qodem Terminal Emulator"
 
 <p> qodem &#8211; Qodem Terminal Emulator</p>
 <h2>SYNOPSIS</h2>
-<p> <code>qodem</code> [ &#8211;enable-capture FILENAME ]<br/>
- [ [ &#8211;connect HOST [ &#8211;connect-method method ]<br/>
- [ &#8211;username name ] ] |<br/>
+<p> <code>qodem</code> [ --enable-capture FILENAME ]<br/>
+ [ [ --connect HOST [ --connect-method method ]<br/>
+ [ --username name ] ] |<br/>
  args&#8230; ] </p>
 <dl>
-<dt><code>qodem</code> [ &#8211;help | -h | -? ]</dt>
+<dt><code>qodem</code> [ --help | -h | -? ]</dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <i>Qodem</i> is an open-source clone implementation of the popular DOS-based Qmodem serial communications program. Qodem incorporates many features that are useful on all kinds of text-based consoles such as scrollback buffer, session capture, screen dump, dialing directory, and also includes serial port handling and modem dialing. </p>

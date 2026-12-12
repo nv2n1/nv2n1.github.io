@@ -12,15 +12,15 @@ description: "storagectl – The storaged command line tool"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>storagectl</code> status</dt>
-<dt> <code>storagectl</code> info {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>}</dt>
-<dt> <code>storagectl</code> mount {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;filesystem-type&nbsp;<i>TYPE</i>] [&#8211;options&nbsp;<i>OPTIONS</i>&#8230;] [&#8211;no-user-interaction]</dt>
-<dt> <code>storagectl</code> unmount {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;force] [&#8211;no-user-interaction]</dt>
-<dt> <code>storagectl</code> unlock {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;no-user-interaction]</dt>
-<dt> <code>storagectl</code> lock {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;no-user-interaction]</dt>
-<dt> <code>storagectl</code> loop-setup &#8211;file&nbsp;<i>PATH</i> [&#8211;read-only] [&#8211;offset&nbsp;<i>OFFSET</i>] [&#8211;size&nbsp;<i>SIZE</i>] [&#8211;no-user-interaction]</dt>
-<dt> <code>storagectl</code> loop-delete {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;no-user-interaction]</dt>
-<dt> <code>storagectl</code> power-off {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;no-user-interaction]</dt>
-<dt> <code>storagectl</code> smart-simulate &#8211;file&nbsp;<i>PATH</i> {&#8211;object-path&nbsp;<i>OBJECT</i> | &#8211;block-device&nbsp;<i>DEVICE</i>} [&#8211;no-user-interaction]</dt>
+<dt> <code>storagectl</code> info {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>}</dt>
+<dt> <code>storagectl</code> mount {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--filesystem-type&nbsp;<i>TYPE</i>] [--options&nbsp;<i>OPTIONS</i>&#8230;] [--no-user-interaction]</dt>
+<dt> <code>storagectl</code> unmount {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--force] [--no-user-interaction]</dt>
+<dt> <code>storagectl</code> unlock {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--no-user-interaction]</dt>
+<dt> <code>storagectl</code> lock {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--no-user-interaction]</dt>
+<dt> <code>storagectl</code> loop-setup --file&nbsp;<i>PATH</i> [--read-only] [--offset&nbsp;<i>OFFSET</i>] [--size&nbsp;<i>SIZE</i>] [--no-user-interaction]</dt>
+<dt> <code>storagectl</code> loop-delete {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--no-user-interaction]</dt>
+<dt> <code>storagectl</code> power-off {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--no-user-interaction]</dt>
+<dt> <code>storagectl</code> smart-simulate --file&nbsp;<i>PATH</i> {&#8211;object-path&nbsp;<i>OBJECT</i> | --block-device&nbsp;<i>DEVICE</i>} [--no-user-interaction]</dt>
 <dt> <code>storagectl</code> monitor</dt>
 <dt> <code>storagectl</code> dump</dt>
 <dt> <code>storagectl</code> help</dt></dl>

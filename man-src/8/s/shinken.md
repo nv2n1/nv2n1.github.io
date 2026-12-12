@@ -19,7 +19,7 @@ description: "shinken – Shinken packs and modules manager"
 <dd>Show version number and exit</dd>
 <dl>
 </dl>
-<dt><code>-A </code>API_KEY, &#8211;api-keys API_KEY</dt>
+<dt><code>-A </code>API_KEY, --api-keys API_KEY</dt>
 <dd>Your API key for uploading the package to the Shinken.io website. If you don&#8217;t have one, please go to your account page</dd>
 <dl>
 </dl>
@@ -35,7 +35,7 @@ description: "shinken – Shinken packs and modules manager"
 <dd>Enable the debug mode</dd>
 <dl>
 </dl>
-<dt><code>-c </code>INICONFIG, &#8211;config INICONFIG</dt>
+<dt><code>-c </code>INICONFIG, --config INICONFIG</dt>
 <dd>Path to your shinken.ini file.</dd>
 <dl>
 </dl>

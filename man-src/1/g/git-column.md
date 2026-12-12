@@ -17,25 +17,25 @@ git column[--command = &lt;name&gt;][--[raw - ] mode = &lt;mode&gt;][--width = &
 <h2>DESCRIPTION</h2>
 <p> This command formats the lines of its standard input into a table with multiple columns. Each input line occupies one cell of the table. It is used internally by other git commands to format output into columns.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;command=&lt;name&gt;</p>
+<p> --command=&lt;name&gt;</p>
 <dl>
 <dd> Look up layout mode using configuration variable column.&lt;name&gt; and column.ui.</dd></dl>
-<p> &#8211;mode=&lt;mode&gt;</p>
+<p> --mode=&lt;mode&gt;</p>
 <dl>
 <dd> Specify layout mode. See configuration variable column.ui for option syntax in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;raw-mode=&lt;n&gt;</p>
+<p> --raw-mode=&lt;n&gt;</p>
 <dl>
-<dd> Same as &#8211;mode but take mode encoded as a number. This is mainly used by other commands that have already parsed layout mode.</dd></dl>
-<p> &#8211;width=&lt;width&gt;</p>
+<dd> Same as --mode but take mode encoded as a number. This is mainly used by other commands that have already parsed layout mode.</dd></dl>
+<p> --width=&lt;width&gt;</p>
 <dl>
 <dd> Specify the terminal width. By default <i>git column</i> will detect the terminal width, or fall back to 80 if it is unable to do so.</dd></dl>
-<p> &#8211;indent=&lt;string&gt;</p>
+<p> --indent=&lt;string&gt;</p>
 <dl>
 <dd> String to be printed at the beginning of each line.</dd></dl>
-<p> &#8211;nl=&lt;string&gt;</p>
+<p> --nl=&lt;string&gt;</p>
 <dl>
 <dd> String to be printed at the end of each line, including newline character.</dd></dl>
-<p> &#8211;padding=&lt;N&gt;</p>
+<p> --padding=&lt;N&gt;</p>
 <dl>
 <dd> The number of spaces between columns. One space by default.</dd></dl>
 <h2>EXAMPLES</h2>

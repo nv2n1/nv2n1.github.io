@@ -12,7 +12,7 @@ description: "jiv – Image display utility"
 <h2>SYNOPSIS</h2>
 <p> <code>jiv</code> [<i>options</i>] [<i>file</i>&#8230;<i>]</i> </p>
 <h2>DESCRIPTION</h2>
-<p> The <code>jiv</code> command displays a JPEG-2000 image on an X display. Use the arrow keys for scrolling and &lt; and &gt; for zooming. Please use the &#8211;help command line switch and the JasPer Software Reference Manual for more information. </p>
+<p> The <code>jiv</code> command displays a JPEG-2000 image on an X display. Use the arrow keys for scrolling and &lt; and &gt; for zooming. Please use the --help command line switch and the JasPer Software Reference Manual for more information. </p>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-jasper/">jasper</a></i>(1) </p>
 <h2>AUTHOR</h2>

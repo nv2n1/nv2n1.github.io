@@ -55,8 +55,8 @@ description: "guestunmount – Unmount a guestmounted filesystem"
 <dt><code>--no-retry</code></dt>
 <dt><code>--retry=N</code></dt>
 <dd> By default, guestunmount will retry the fusermount operation up to 5 times (that is, it will run it up to 6 times = 1 try + 5 retries). </dd>
-<p> Use <i>&#8211;no-retry</i> to make guestunmount run fusermount only once. </p>
-<p> Use <i>&#8211;retry=N</i> to make guestunmount retry <tt>&quot;N&quot;</tt> times instead of 5. </p>
+<p> Use <i>--no-retry</i> to make guestunmount run fusermount only once. </p>
+<p> Use <i>--retry=N</i> to make guestunmount retry <tt>&quot;N&quot;</tt> times instead of 5. </p>
 <p> guestunmount performs an exponential back-off between retries, waiting 1 second, 2 seconds, 4 seconds, etc before each retry.</p>
 <dt><code>-V</code></dt>
 <dt><code>--version</code></dt>

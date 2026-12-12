@@ -23,7 +23,7 @@ description: "avahi-browse – Browse for mDNS/DNS-SD services using the Avahi d
 <dt><code>-a | --all</code></dt>
 <dd> Browse for all service types registered on the LAN, not just the one specified on the command line.</dd>
 <dt><code>-D | --browse-domains</code></dt>
-<dd> Browse for browsing domains instead for services. avahi-browse-domains is equivalent to avahi-browse &#8211;browse-domains</dd>
+<dd> Browse for browsing domains instead for services. avahi-browse-domains is equivalent to avahi-browse --browse-domains</dd>
 <dt><code>-d | --domain=</code> <i>DOMAIN</i></dt>
 <dd> Browse in the specified domain. If omitted avahi-browse will browse in the default browsing domain (usually: local)</dd>
 <dt><code>-v | --verbose</code></dt>

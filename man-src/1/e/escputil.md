@@ -25,7 +25,7 @@ description: "escputil – maintain Epson Stylus inkjet printers"
 <dt><code>-u, --new</code></dt>
 <dd> The printer is a new printer (Stylus Color 740 or newer).</dd>
 <dt><code>-S, --short-name</code></dt>
-<dd> Print the short name of the printer with &#8211;identify.</dd>
+<dd> Print the short name of the printer with --identify.</dd>
 <dt><code>-C, --choices</code></dt>
 <dd> Specify the number of pattern choices for alignment.</dd>
 <dt><code>-p, --patterns</code></dt>

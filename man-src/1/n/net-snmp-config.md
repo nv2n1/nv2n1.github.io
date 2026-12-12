@@ -44,8 +44,8 @@ description: "net-snmp-config – returns information about installed net-snmp l
 <dt> <code>--external-agent-libs</code> lists libraries needed by netsnmp libs</dt></dl>
 <dd>Automated subagent building (produces an OUTPUTNAME binary file): [This feature has not been extensively tested, use at your own risk.]</dd>
 <dl>
-<dt><code>--compile-subagent</code> OUTPUTNAME [&#8211;norm] [&#8211;cflags flags]</dt>
-<dd> [&#8211;ldflags flags] mibmodule1.c [&#8230;]]</dd>
+<dt><code>--compile-subagent</code> OUTPUTNAME [--norm] [--cflags flags]</dt>
+<dd> [--ldflags flags] mibmodule1.c [&#8230;]]</dd>
 <dt><code>--norm</code></dt>
 <dd> leave the generated .c file around to read.</dd>
 <dt><code>--cflags</code> flags</dt>

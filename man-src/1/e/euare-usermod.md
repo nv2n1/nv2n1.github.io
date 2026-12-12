@@ -10,10 +10,10 @@ description: "euare-usermod – Change the name and/or path of a user"
 
 <p> euare-usermod &#8211; Change the name and/or path of a user</p>
 <h2>SYNOPSIS</h2>
-<p> euare-usermod [-n USER] [-p PATH] [&#8211;enabled {true,false}]</p>
+<p> euare-usermod [-n USER] [-p PATH] [--enabled {true,false}]</p>
 <dl>
-<dt>[&#8211;pwd-expires YYYY-MM-DDThh:mm:ssZ]</dt>
-<dd> [&#8211;reg-status {REGISTERED,APPROVED,CONFIRMED}] [&#8211;as-account ACCOUNT] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] USER</dd></dl>
+<dt>[--pwd-expires YYYY-MM-DDThh:mm:ssZ]</dt>
+<dd> [--reg-status {REGISTERED,APPROVED,CONFIRMED}] [--as-account ACCOUNT] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] USER</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Change the name and/or path of a user</p>
 <h3>positional arguments:</h3>

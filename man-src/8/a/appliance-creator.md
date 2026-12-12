@@ -14,52 +14,52 @@ description: "appliance-creator, creates pre-installed appliance images and meta
 <p><code>appliance-creator</code> creates pre-installed appliance images from kickstart files. Kickstart files contain the information about packages and configurations that are built into the image.</p>
 <h2>Options</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd>Shows a help message and exits.</dd></dl>
 <h2>Image Options</h2>
 <p>These options define the created appliance image.</p>
 <dl>
-<dt>-c KSCFG, &#8211;config=KSCFG</dt>
+<dt>-c KSCFG, --config=KSCFG</dt>
 <dd>Path to kickstart config file</dd>
-<dt>-n NAME, &#8211;name=NAME</dt>
+<dt>-n NAME, --name=NAME</dt>
 <dd>Name of appliance image to be created (default based on config name)</dd>
-<dt>-f FORMAT, &#8211;format=FORMAT</dt>
+<dt>-f FORMAT, --format=FORMAT</dt>
 <dd>Disk format, this will take any input that qemu-img convert will take (raw, qcow2, vmdk, &#8230;) Note: not all disk formats with work with all virt technologies.</dd>
-<dt>&#8211;vmem=VMEM</dt>
+<dt>--vmem=VMEM</dt>
 <dd>Amount of virtual memory for appliance in MB (default: 512)</dd>
-<dt>&#8211;vcpu=VCPU</dt>
+<dt>--vcpu=VCPU</dt>
 <dd>Number of virtual cpus for appliance (default: 1)</dd>
-<dt>&#8211;checksum</dt>
+<dt>--checksum</dt>
 <dd>Generate a checksum for the created appliance</dd></dl>
 <h2>System Directory Options</h2>
 <p>These options define the way the created Appliance is packaged</p>
 <dl>
-<dt>-p PACKAGE, &#8211;package=PACKAGE</dt>
+<dt>-p PACKAGE, --package=PACKAGE</dt>
 <dd>Package format, will package up output, disk images and meta into a package. Currently only &#8220;zip&#8221;, &#8220;zip.64&#8221;, &#8220;tar&#8221;, &#8220;tar.gz&#8221;, &#8220;tar.bz2&#8221; are supported. (default is &#8220;none&#8221;)</dd>
-<dt>-i INCLUDE, &#8211;include=INCLUDE</dt>
+<dt>-i INCLUDE, --include=INCLUDE</dt>
 <dd>path to a file or dir to include in the appliance package</dd>
-<dt>-o OUTDIR, &#8211;outdir=OUTDIR</dt>
+<dt>-o OUTDIR, --outdir=OUTDIR</dt>
 <dd>output directory</dd></dl>
 <h2>System Directory Options</h2>
 <p>These options define directories used on your system for creating the appliance image</p>
 <dl>
-<dt>-t TMPDIR, &#8211;tmpdir=TMPDIR</dt>
+<dt>-t TMPDIR, --tmpdir=TMPDIR</dt>
 <dd>Temporary directory to use (default: /var/tmp)</dd>
-<dt>&#8211;cache=CACHEDIR</dt>
+<dt>--cache=CACHEDIR</dt>
 <dd>Cache directory to use (default: private cache)</dd></dl>
 <h2>Debugging options</h2>
 <p>These options define extra options for debugging</p>
 <dl>
-<dt>-d, &#8211;debug</dt>
+<dt>-d, --debug</dt>
 <dd>Output debugging information</dd>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd>Output verbose progress information</dd>
-<dt>&#8211;logfile=FILE</dt>
+<dt>--logfile=FILE</dt>
 <dd>Save debug information to FILE</dd></dl>
 <h2>Examples</h2>
 <p>Appliance Example </p>
 <p> appliance-creator \<br/>
-&nbsp;-n ThinCrust &#8211;config /usr/share/doc/appliance-tools-%{version}/aos-rawhide.ks \ &#8211;cache=/var/tmp/act</p>
+&nbsp;-n ThinCrust --config /usr/share/doc/appliance-tools-%{version}/aos-rawhide.ks \ --cache=/var/tmp/act</p>
 <h2>Contributors</h2>
 <p>David Huff, Joey Boggs, Bryan kearney, Daniel P. Berrange, and a team of other contributors.</p>
 <h2>Bugs</h2>

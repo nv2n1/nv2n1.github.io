@@ -9,17 +9,17 @@ description: "sg_map26 – map SCSI generic (sg) device to corresponding device 
 
 <p>sg_map26 &#8211; map SCSI generic (sg) device to corresponding device names</p>
 <h2>Synopsis</h2>
-<p><code>sg_map26</code> [<i>&#8211;dev_dir=DIR</i>] [<i>&#8211;given_is=</i>0|1] [<i>&#8211;help</i>] [<i>&#8211;result=</i>0|1|2|3] [<i>&#8211;symlink</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i></p>
+<p><code>sg_map26</code> [<i>--dev_dir=DIR</i>] [<i>--given_is=</i>0|1] [<i>--help</i>] [<i>--result=</i>0|1|2|3] [<i>--symlink</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>Maps a special file (block or char) associated with a SCSI device to the corresponding SCSI generic (sg) device, or vice versa. Can also be given a sysfs file, for example &#8216;/sys/block/sda&#8217; or &#8216;/sys/block/sda/dev&#8217;. </p>
-<p> Rather than map to or from a sg device, the sysfs file name matching a given device special file (or vice versa) can be requested. This is done with &#8216;&#8211;result=2&#8217; and &#8216;&#8211;result=3&#8217;. This feature works on ATA devices (e.g. &#8216;dev/hdc&#8217;) as well as SCSI devices. </p>
+<p> Rather than map to or from a sg device, the sysfs file name matching a given device special file (or vice versa) can be requested. This is done with &#8216;--result=2&#8217; and &#8216;--result=3&#8217;. This feature works on ATA devices (e.g. &#8216;dev/hdc&#8217;) as well as SCSI devices. </p>
 <p> In this utility, &quot;mapped&quot; refers to finding the relationship between a SCSI generic (sg) node and the higher level SCSI device name; or vice versa. For example &#8216;/dev/sg0&#8217; may &quot;map&quot; to &#8216;/dev/sda&#8217;. Mappings may not exist, if a relevant module is not loaded, for example. Also there are SCSI devices that can only be accessed via a sg node (e.g. SAF-TE and some SES devices). </p>
 <p> In this utility, &quot;matching&quot; refers to different representations of the same device accessed via the same driver. For example, &#8216;/dev/hdc&#8217; and &#8216;/sys/block/hdc&#8217; usually refer to the same device and thus would be considered matching. A related example is that &#8216;/dev/cdrom&#8217; and &#8216;/dev/hdc&#8217; are also considered matching if &#8216;/dev/cdrom&#8217; is a symlink to &#8216;/dev/hdc&#8217;.</p>
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
 <dt><code>-d</code>, <code>--dev_dir</code>=<i>DIR</i></dt>
-<dd>where <i>DIR</i> is the directory to search for resultant device special files in (or symlinks to same). Only active when &#8216;&#8211;result=0&#8217; (the default) or &#8216;&#8211;result=2&#8217;. If this option is not given and <i>DEVICE</i> is a device special file then the directory part of <i>DEVICE</i> is assumed. If this option is not given and <i>DEVICE</i> is a sysfs name, then if necessary &#8216;/dev&#8217; is assumed as the directory.</dd>
+<dd>where <i>DIR</i> is the directory to search for resultant device special files in (or symlinks to same). Only active when &#8216;--result=0&#8217; (the default) or &#8216;--result=2&#8217;. If this option is not given and <i>DEVICE</i> is a device special file then the directory part of <i>DEVICE</i> is assumed. If this option is not given and <i>DEVICE</i> is a sysfs name, then if necessary &#8216;/dev&#8217; is assumed as the directory.</dd>
 <dt><code>-g</code>, <code>--given_is</code>=0 | 1</dt>
 <dd>specifies the <i>DEVICE</i> is either a device special file (when the argument is 0), or a sysfs &#8216;dev&#8217; file (when the argument is 1). The parent directory of a sysfs &#8216;dev&#8217; file is also accepted (e.g. either &#8216;/sys/block/sda/dev&#8217; or &#8216;/sys/block/sda&#8217; are accepted). Usually there is no need to give this option since this utility first checks for special files (or symlinks to special files) and if not, assumes it has been given a sysfs &#8216;dev&#8217; file (or its parent). Generates an error if given and disagrees with variety of <i>DEVICE</i>.</dd>
 <dt><code>-h</code>, <code>--help</code></dt>
@@ -27,7 +27,7 @@ description: "sg_map26 – map SCSI generic (sg) device to corresponding device 
 <dt><code>-r</code>, <code>--result</code>=0 | 1 | 2 | 3</dt>
 <dd>specifies what variety of file (or files) that this utility tries to find. The default is a &quot;mapped&quot; device special file, when the argument is 0. When the argument is 1, this utility tries to find the &quot;mapped&quot; sysfs node name. When the argument is 2, this utility tries to find the &quot;matching&quot; device special file. When the argument is 3, this utility tries to find the &quot;matching&quot; sysfs node name.</dd>
 <dt><code>-s</code>, <code>--symlink</code></dt>
-<dd>when a device special file is being sought (i.e. when &#8216;&#8211;result=0&#8217; (the default) or &#8216;&#8211;result=2&#8217;) then also look for symlinks to that device special file in the same directory.</dd>
+<dd>when a device special file is being sought (i.e. when &#8216;--result=0&#8217; (the default) or &#8216;--result=2&#8217;) then also look for symlinks to that device special file in the same directory.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the level of verbosity, (i.e. debug output).</dd>
 <dt><code>-V</code>, <code>--version</code></dt>

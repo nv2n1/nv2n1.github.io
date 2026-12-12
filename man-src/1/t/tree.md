@@ -217,10 +217,10 @@ description: "tree – list contents of directories in a tree-like format."
  HTML output hacked by Francesc Rocher (rocher [at] econ.udg.es)<br/>
  Charsets and OS/2 support by Kyosuke Tokoro (NBG01720 [at] nifty.ne.jp) </p>
 <h2>BUGS AND NOTES</h2>
-<p> Tree does not prune &quot;empty&quot; directories when the -P and -I options are used by default. Use the &#8211;prune option. </p>
-<p> The -h and &#8211;si options round to the nearest whole number unlike the ls implementations which rounds up always. </p>
-<p> Pruning files and directories with the -I, -P and &#8211;filelimit options will lead to incorrect file/directory count reports. </p>
-<p> The &#8211;prune and &#8211;du options cause tree to accumulate the entire tree in memory before emitting it. For large directory trees this can cause a significant delay in output and the use of large amounts of memory. </p>
+<p> Tree does not prune &quot;empty&quot; directories when the -P and -I options are used by default. Use the --prune option. </p>
+<p> The -h and --si options round to the nearest whole number unlike the ls implementations which rounds up always. </p>
+<p> Pruning files and directories with the -I, -P and --filelimit options will lead to incorrect file/directory count reports. </p>
+<p> The --prune and --du options cause tree to accumulate the entire tree in memory before emitting it. For large directory trees this can cause a significant delay in output and the use of large amounts of memory. </p>
 <p> The timefmt expansion buffer is limited to a ridiculously large 255 characters. Output of time strings longer than this will be undefined, but are guaranteed to not exceed 255 characters. </p>
 <p> XML/JSON trees are not colored, which is a bit of a shame. </p>
 <p> Probably more. </p>

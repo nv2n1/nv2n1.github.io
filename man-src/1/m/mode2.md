@@ -32,7 +32,7 @@ description: "mode2, xmode2 – shows the pulse/space length of infrared signals
 <p> Drivers are loaded dynamically. The search path used for this is determined by (falling priority):</p>
 <dl>
 <dt>&#8211;</dt>
-<dd> The &#8211;plugindir option if available.</dd>
+<dd> The --plugindir option if available.</dd>
 <dt>&#8211;</dt>
 <dd> The &#8216;plugindir&#8217; entry in the [lircd] section of the lirc_options.conf file.</dd>
 <dt>&#8211;</dt>

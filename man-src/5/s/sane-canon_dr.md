@@ -37,7 +37,7 @@ description: "sane-canon_dr – SANE backend for Canon DR-series scanners"
 <dd>Requests the driver to detect the rotation of the paper within the larger image, and counter the rotation. </dd>
 <dt><code>--swdespeck X</code></dt>
 <dd>Requests the driver to find and remove dots of X diameter or smaller from the image, and fill the space with the average surrounding color. </dd>
-<p> Use &#8216;scanimage &#8211;help&#8217; to get a list, but be aware that some options may be settable only when another option has been set, and that advanced options may be hidden by some frontend programs. </p>
+<p> Use &#8216;scanimage --help&#8217; to get a list, but be aware that some options may be settable only when another option has been set, and that advanced options may be hidden by some frontend programs. </p>
 </dl>
 <h2>Configuration File</h2>
 <p>The configuration file <i>canon_dr.conf</i> is used to tell the backend how to look for scanners, and provide options controlling the operation of the backend. This file is read each time the frontend asks the backend for a list of scanners, generally only when the frontend starts. If the configuration file is missing, the backend will fail to run. </p>

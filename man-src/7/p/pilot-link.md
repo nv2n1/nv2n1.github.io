@@ -18,7 +18,7 @@ description: "pilot-link – A suite of tools for communicating with Palm handhe
 <p>A complete list of conduits available from within the <i>pilot-link</i> package as of the date of this manpage. If you invoke any of the conduits from <i>pilot-link</i> with no command-line arguments at all, the usage summary will be printed. </p>
 <p> Note that there are widespread changes in this release &#8211; some conduits have been merged, a lot have had new options added and some options have been renamed or removed.</p>
 <h3>addresses</h3>
-<p>DEPRECATED: Use pilot-addresses &#8211;write|&#8211;human-readable instead.</p>
+<p>DEPRECATED: Use pilot-addresses --write|&#8211;human-readable instead.</p>
 <h3>pilot-hinotes</h3>
 <p>Syncronize your Hi-Notes database with your desktop machine.</p>
 <h3>install-datebook</h3>
@@ -43,7 +43,7 @@ description: "pilot-link – A suite of tools for communicating with Palm handhe
 <p>Read and write address book databases to and from a Palm handheld. </p>
 <p> Changes in 0.12: Incorporates functionality from the now deprecated <i>addresses</i> conduit.</p>
 <h3>pilot-archive</h3>
-<p>DEPRECATED: Use pilot-read-todos -w &#8211;archived instead.</p>
+<p>DEPRECATED: Use pilot-read-todos -w --archived instead.</p>
 <h3>pilot-clip</h3>
 <p>Get or Set the Palm Clipboard contents from STDOUT/STDIN.</p>
 <h3>pilot-dedupe</h3>

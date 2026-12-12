@@ -14,11 +14,11 @@ description: "growpart – extend a partition in a partition table to fill avail
 <p> growpart partition<br/>
 rewrite partition table so that partition takes up all the space it can<br/>
 options:<br/>
-&nbsp;-h | &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print Usage an exit<br/>
+&nbsp;-h | --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print Usage an exit<br/>
 &nbsp;&nbsp;&nbsp;&#8211;fudge F&nbsp;&nbsp;&nbsp;if part could be resized, but change would be<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;less than&nbsp;&#8216;F&#8217;, do not resize&nbsp;(default: 20480)<br/>
-&nbsp;-N | &#8211;dry-run&nbsp;&nbsp;&nbsp;only report what would be done, show new&nbsp;&#8216;sfdisk -d&#8217;<br/>
-&nbsp;-v | &#8211;verbose&nbsp;&nbsp;&nbsp;increase verbosity&nbsp;/&nbsp;debug </p>
+&nbsp;-N | --dry-run&nbsp;&nbsp;&nbsp;only report what would be done, show new&nbsp;&#8216;sfdisk -d&#8217;<br/>
+&nbsp;-v | --verbose&nbsp;&nbsp;&nbsp;increase verbosity&nbsp;/&nbsp;debug </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h | --help</code></dt>
@@ -49,7 +49,7 @@ growpart&nbsp;/dev/sda 1</dd>
 growpart my.image 2 </dd>
 </dl>
 <h2>EXIT STATUS</h2>
-<p> The exit status is 0 if the partition was sucessfully grown or if &#8211;dry-run was specified and it could be grown. The exit status is 1 if the partition could not be grown due to lack of available space. The exit status is 2 if an error occured. </p>
+<p> The exit status is 0 if the partition was sucessfully grown or if --dry-run was specified and it could be grown. The exit status is 1 if the partition could not be grown due to lack of available space. The exit status is 2 if an error occured. </p>
 <h2>AUTHOR</h2>
 <p> This manpage was written by Scott Moser &lt;smoser [at] canonical.com&gt; for Ubuntu systems (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 3 published by the Free Software Foundation. </p>
 <p> On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL. </p>

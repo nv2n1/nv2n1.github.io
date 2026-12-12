@@ -10,7 +10,7 @@ description: "laptop-detect – attempt to detect a laptop"
 
 <p> laptop-detect &#8211; attempt to detect a laptop </p>
 <h2>SYNOPSIS</h2>
-<p> laptop-detect [<i>-h</i>|<i>&#8211;help</i>|<i>-v</i>|<i>&#8211;verbose</i>|<i>-V</i>|<i>&#8211;version</i>|<i>-D</i>|<i>&#8211;debug</i>]</p>
+<p> laptop-detect [<i>-h</i>|<i>--help</i>|<i>-v</i>|<i>--verbose</i>|<i>-V</i>|<i>--version</i>|<i>-D</i>|<i>--debug</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Laptop-detect attempts to determine whether it is being run on a laptop or a desktop and appraises its caller of this.</p>
 <h2>OPTIONS</h2>

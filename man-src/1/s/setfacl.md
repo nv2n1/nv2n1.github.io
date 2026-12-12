@@ -11,42 +11,42 @@ description: "setfacl – set file access control lists"
 <p> setfacl &#8211; set file access control lists </p>
 <h2>SYNOPSIS</h2>
 <p> <code>setfacl</code> [-bkndRLPvh] [{-m|-x} acl_spec] [{-M|-X} acl_file] file &#8230; </p>
-<p> <code>setfacl</code> &#8211;restore={file|-} </p>
+<p> <code>setfacl</code> --restore={file|-} </p>
 <h2>DESCRIPTION</h2>
 <p> This utility sets Access Control Lists (ACLs) of files and directories. On the command line, a sequence of commands is followed by a sequence of files (which in turn can be followed by another sequence of commands, &#8230;). </p>
 <p> The <i>-m</i> and <i>-x</i> options expect an ACL on the command line. Multiple ACL entries are separated by comma characters (`,&#8217;). The <i>-M</i> and <i>-X</i> options read an ACL from a file or from standard input. The ACL entry format is described in Section ACL ENTRIES. </p>
-<p> The <i>&#8211;set</i> and <i>&#8211;set-file</i> options set the ACL of a file or a directory. The previous ACL is replaced. ACL entries for this operation must include permissions. </p>
-<p> The <i>-m (&#8211;modify)</i> and <i>-M (&#8211;modify-file)</i> options modify the ACL of a file or directory. ACL entries for this operation must include permissions. </p>
-<p> The <i>-x (&#8211;remove)</i> and <i>-X (&#8211;remove-file)</i> options remove ACL entries. It is not an error to remove an entry which does not exist. Only ACL entries without the <i>perms</i> field are accepted as parameters, unless POSIXLY_CORRECT is defined. </p>
+<p> The <i>--set</i> and <i>--set-file</i> options set the ACL of a file or a directory. The previous ACL is replaced. ACL entries for this operation must include permissions. </p>
+<p> The <i>-m (--modify)</i> and <i>-M (--modify-file)</i> options modify the ACL of a file or directory. ACL entries for this operation must include permissions. </p>
+<p> The <i>-x (--remove)</i> and <i>-X (--remove-file)</i> options remove ACL entries. It is not an error to remove an entry which does not exist. Only ACL entries without the <i>perms</i> field are accepted as parameters, unless POSIXLY_CORRECT is defined. </p>
 <p> When reading from files using the <i>-M</i> and <i>-X</i> options, setfacl accepts the output getfacl produces. There is at most one ACL entry per line. After a Pound sign (`#&#8217;), everything up to the end of the line is treated as a comment. </p>
 <p> If setfacl is used on a file system which does not support ACLs, setfacl operates on the file mode permission bits. If the ACL does not fit completely in the permission bits, setfacl modifies the file mode permission bits to reflect the ACL as closely as possible, writes an error message to standard error, and returns with an exit status greater than 0. </p>
 <h3>PERMISSIONS</h3>
 <p> The file owner and processes capable of CAP_FOWNER are granted the right to modify ACLs of a file. This is analogous to the permissions required for accessing the file mode. (On current Linux systems, root is the only user with the CAP_FOWNER capability.) </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-b, &#8211;remove-all</i></dt>
+<dt><i>-b, --remove-all</i></dt>
 <dd> Remove all extended ACL entries. The base ACL entries of the owner, group and others are retained.</dd>
-<dt><i>-k, &#8211;remove-default</i></dt>
+<dt><i>-k, --remove-default</i></dt>
 <dd> Remove the Default ACL. If no Default ACL exists, no warnings are issued.</dd>
-<dt><i>-n, &#8211;no-mask</i></dt>
+<dt><i>-n, --no-mask</i></dt>
 <dd> Do not recalculate the effective rights mask. The default behavior of setfacl is to recalculate the ACL mask entry, unless a mask entry was explicitly given. The mask entry is set to the union of all permissions of the owning group, and all named user and group entries. (These are exactly the entries affected by the mask entry).</dd>
-<dt><i>&#8211;mask</i></dt>
+<dt><i>--mask</i></dt>
 <dd> Do recalculate the effective rights mask, even if an ACL mask entry was explicitly given. (See the <i>-n </i>option.)</dd>
-<dt><i>-d, &#8211;default</i></dt>
+<dt><i>-d, --default</i></dt>
 <dd> All operations apply to the Default ACL. Regular ACL entries in the input set are promoted to Default ACL entries. Default ACL entries in the input set are discarded. (A warning is issued if that happens).</dd>
-<dt><i>&#8211;restore={file|-}</i></dt>
+<dt><i>--restore={file|-}</i></dt>
 <dd> Restore a permission backup created by `getfacl -R&#8217; or similar. All permissions of a complete directory subtree are restored using this mechanism. If the input contains owner comments or group comments, setfacl attempts to restore the owner and owning group. If the input contains flags comments (which define the setuid, setgid, and sticky bits), setfacl sets those three bits accordingly; otherwise, it clears them. This option cannot be mixed with other options except `&#8211;test&#8217;. If the file specified is &#8216;<code>--</code>&#8216;, then it will be read from standard input.</dd>
-<dt><i>&#8211;test</i></dt>
+<dt><i>--test</i></dt>
 <dd> Test mode. Instead of changing the ACLs of any files, the resulting ACLs are listed.</dd>
-<dt><i>-R, &#8211;recursive</i></dt>
+<dt><i>-R, --recursive</i></dt>
 <dd> Apply operations to all files and directories recursively. This option cannot be mixed with `&#8211;restore&#8217;.</dd>
-<dt><i>-L, &#8211;logical</i></dt>
+<dt><i>-L, --logical</i></dt>
 <dd> Logical walk, follow symbolic links to directories. The default behavior is to follow symbolic link arguments, and skip symbolic links encountered in subdirectories. Only effective in combination with -R. This option cannot be mixed with `&#8211;restore&#8217;.</dd>
-<dt><i>-P, &#8211;physical</i></dt>
+<dt><i>-P, --physical</i></dt>
 <dd> Physical walk, do not follow symbolic links to directories. This also skips symbolic link arguments. Only effective in combination with -R. This option cannot be mixed with `&#8211;restore&#8217;.</dd>
-<dt><i>-v, &#8211;version</i></dt>
+<dt><i>-v, --version</i></dt>
 <dd> Print the version of setfacl and exit.</dd>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd> Print help explaining the command line options.</dd>
 <dt><i>&#8212;</i></dt>
 <dd> End of command line options. All remaining parameters are interpreted as file names, even if they start with a dash.</dd>
@@ -65,7 +65,7 @@ description: "setfacl – set file access control lists"
 <dt>[d[efault]:] o[ther][:] [:<i>perms</i>]</dt>
 <dd> Permissions of others.</dd></dl>
 <p> Whitespace between delimiter characters and non-delimiter characters is ignored. </p>
-<p> Proper ACL entries including permissions are used in modify and set operations. (options <i>-m</i>, <i>-M</i>, <i>&#8211;set</i> and <i>&#8211;set-file</i>). Entries without the <i>perms</i> field are used for <i>deletion</i> of entries (options <i>-x</i> and <i>-X</i>). </p>
+<p> Proper ACL entries including permissions are used in modify and set operations. (options <i>-m</i>, <i>-M</i>, <i>--set</i> and <i>--set-file</i>). Entries without the <i>perms</i> field are used for <i>deletion</i> of entries (options <i>-x</i> and <i>-X</i>). </p>
 <p> For <i>uid</i> and <i>gid</i> you can specify either a name or a number. Character literals may be specified with a backslash followed by the 3-digit octal digits corresponding to the ASCII code for the character (e.g., <i>\101</i> for &#8216;A&#8217;). If the name contains a literal backslash followed by 3 digits, the backslash must be escaped (i.e., <i>\</i>). </p>
 <p> The <i>perms</i> field is a combination of characters that indicate the read <i>(r)</i>, write <i>(w)</i>, execute <i>(x)</i> permissions. Dash characters in the <i>perms</i> field <i>(-)</i> are ignored. The character <i>X</i> stands for the execute permission if the file is a directory or already has execute permission for some user. Alternatively, the <i>perms</i> field can define the permissions numerically, as a bit-wise combination of read <i>(4)</i>, write <i>(2)</i>, and execute <i>(1)</i>. Zero <i>perms</i> fields or <i>perms</i> fields that only consist of dashes indicate no permissions. </p>
 <h3>AUTOMATICALLY CREATED ENTRIES</h3>
@@ -99,10 +99,10 @@ description: "setfacl – set file access control lists"
 <dd> setfacl -x g:staff file</dd></dl>
 <p> Copying the ACL of one file to another</p>
 <dl>
-<dd> getfacl file1 | setfacl &#8211;set-file=- file2</dd></dl>
+<dd> getfacl file1 | setfacl --set-file=- file2</dd></dl>
 <p> Copying the access ACL into the Default ACL</p>
 <dl>
-<dd> getfacl &#8211;access dir | setfacl -d -M- dir</dd></dl>
+<dd> getfacl --access dir | setfacl -d -M- dir</dd></dl>
 <h2>CONFORMANCE TO POSIX 1003.1e DRAFT STANDARD 17</h2>
 <p> If the environment variable POSIXLY_CORRECT is defined, the default behavior of setfacl changes as follows: All non-standard options are disabled. The &#8220;default:&#8221; prefix is disabled. The <i>-x</i> and <i>-X</i> options also accept permission fields (and ignore them).</p>
 <h2>AUTHOR</h2>

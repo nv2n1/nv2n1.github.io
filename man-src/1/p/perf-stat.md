@@ -20,25 +20,25 @@ perf stat[-e&lt;EVENT&gt; | --event = EVENT][-a]&lt;command&gt;
 <p> &lt;command&gt;&#8230;</p>
 <dl>
 <dd> Any command you can specify in a shell.</dd></dl>
-<p> -e, &#8211;event=</p>
+<p> -e, --event=</p>
 <dl>
 <dd> Select the PMU event. Selection can be a symbolic event name (use <i>perf list</i> to list all events) or a raw PMU event (eventsel+umask) in the form of rNNN where NNN is a hexadecimal event descriptor.</dd></dl>
-<p> -i, &#8211;no-inherit</p>
+<p> -i, --no-inherit</p>
 <dl>
 <dd> child tasks do not inherit counters</dd></dl>
-<p> -p, &#8211;pid=&lt;pid&gt;</p>
+<p> -p, --pid=&lt;pid&gt;</p>
 <dl>
 <dd> stat events on existing process id (comma separated list)</dd></dl>
-<p> -t, &#8211;tid=&lt;tid&gt;</p>
+<p> -t, --tid=&lt;tid&gt;</p>
 <dl>
 <dd> stat events on existing thread id (comma separated list)</dd></dl>
-<p> -a, &#8211;all-cpus</p>
+<p> -a, --all-cpus</p>
 <dl>
 <dd> system-wide collection from all CPUs</dd></dl>
-<p> -c, &#8211;scale</p>
+<p> -c, --scale</p>
 <dl>
 <dd> scale/normalize counter values</dd></dl>
-<p> -d, &#8211;detailed</p>
+<p> -d, --detailed</p>
 <dl>
 <dd> print more detailed statistics, can be specified up to 3 times </dd>
 <dl>
@@ -50,56 +50,56 @@ perf stat[-e&lt;EVENT&gt; | --event = EVENT][-a]&lt;command&gt;
 </pre>
 </dd></dl>
 </dl>
-<p> -r, &#8211;repeat=&lt;n&gt;</p>
+<p> -r, --repeat=&lt;n&gt;</p>
 <dl>
 <dd> repeat command and print average + stddev (max: 100). 0 means forever.</dd></dl>
-<p> -B, &#8211;big-num</p>
+<p> -B, --big-num</p>
 <dl>
 <dd> print large numbers with thousands&#8217; separators according to locale</dd></dl>
-<p> -C, &#8211;cpu=</p>
+<p> -C, --cpu=</p>
 <dl>
 <dd> Count only on the list of CPUs provided. Multiple CPUs can be provided as a comma-separated list with no space: 0,1. Ranges of CPUs are specified with -: 0-2. In per-thread mode, this option is ignored. The -a option is still necessary to activate system-wide monitoring. Default is to count on all CPUs.</dd></dl>
-<p> -A, &#8211;no-aggr</p>
+<p> -A, --no-aggr</p>
 <dl>
 <dd> Do not aggregate counts across all monitored CPUs in system-wide mode (-a). This option is only valid in system-wide mode.</dd></dl>
-<p> -n, &#8211;null</p>
+<p> -n, --null</p>
 <dl>
 <dd> null run &#8211; don&#8217;t start any counters</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> be more verbose (show counter open errors, etc)</dd></dl>
-<p> -x SEP, &#8211;field-separator SEP</p>
+<p> -x SEP, --field-separator SEP</p>
 <dl>
 <dd> print counts using a CSV-style output to make it easy to import directly into spreadsheets. Columns are separated by the string specified in SEP.</dd></dl>
-<p> -G name, &#8211;cgroup name</p>
+<p> -G name, --cgroup name</p>
 <dl>
 <dd> monitor only in the container (cgroup) called &quot;name&quot;. This option is available only in per-cpu mode. The cgroup filesystem must be mounted. All threads belonging to container &quot;name&quot; are monitored when they run on the monitored CPUs. Multiple cgroups can be provided. Each cgroup is applied to the corresponding event, i.e., first cgroup to first event, second cgroup to second event and so on. It is possible to provide an empty cgroup (monitor all the time) using, e.g., -G foo,,bar. Cgroups must have corresponding events, i.e., they always refer to events defined earlier on the command line.</dd></dl>
-<p> -o file, &#8211;output file</p>
+<p> -o file, --output file</p>
 <dl>
 <dd> Print the output into the designated file.</dd></dl>
-<p> &#8211;append</p>
+<p> --append</p>
 <dl>
 <dd> Append to the output file designated with the -o option. Ignored if -o is not specified.</dd></dl>
-<p> &#8211;log-fd</p>
+<p> --log-fd</p>
 <dl>
-<dd> Log output to fd, instead of stderr. Complementary to &#8211;output, and mutually exclusive with it. &#8211;append may be used here. Examples: 3&gt;results perf stat &#8211;log-fd 3 &#8212; $cmd 3&gt;&gt;results perf stat &#8211;log-fd 3 &#8211;append &#8212; $cmd</dd></dl>
-<p> &#8211;pre, &#8211;post</p>
+<dd> Log output to fd, instead of stderr. Complementary to --output, and mutually exclusive with it. --append may be used here. Examples: 3&gt;results perf stat --log-fd 3 &#8212; $cmd 3&gt;&gt;results perf stat --log-fd 3 --append &#8212; $cmd</dd></dl>
+<p> --pre, --post</p>
 <dl>
 <dd> Pre and post measurement hooks, e.g.:</dd></dl>
-<p> perf stat &#8211;repeat 10 &#8211;null &#8211;sync &#8211;pre <i>make -s O=defconfig-build/clean</i> &#8212; make -s -j64 O=defconfig-build/ bzImage </p>
-<p> -I msecs, &#8211;interval-print msecs</p>
+<p> perf stat --repeat 10 --null --sync --pre <i>make -s O=defconfig-build/clean</i> &#8212; make -s -j64 O=defconfig-build/ bzImage </p>
+<p> -I msecs, --interval-print msecs</p>
 <dl>
 <dd> Print count deltas every N milliseconds (minimum: 100ms) example: perf stat -I 1000 -e cycles -a sleep 5</dd></dl>
-<p> &#8211;per-socket</p>
+<p> --per-socket</p>
 <dl>
-<dd> Aggregate counts per processor socket for system-wide mode measurements. This is a useful mode to detect imbalance between sockets. To enable this mode, use &#8211;per-socket in addition to -a. (system-wide). The output includes the socket number and the number of online processors on that socket. This is useful to gauge the amount of aggregation.</dd></dl>
-<p> &#8211;per-core</p>
+<dd> Aggregate counts per processor socket for system-wide mode measurements. This is a useful mode to detect imbalance between sockets. To enable this mode, use --per-socket in addition to -a. (system-wide). The output includes the socket number and the number of online processors on that socket. This is useful to gauge the amount of aggregation.</dd></dl>
+<p> --per-core</p>
 <dl>
-<dd> Aggregate counts per physical processor for system-wide mode measurements. This is a useful mode to detect imbalance between physical cores. To enable this mode, use &#8211;per-core in addition to -a. (system-wide). The output includes the core number and the number of online logical processors on that physical processor.</dd></dl>
-<p> -D msecs, &#8211;delay msecs</p>
+<dd> Aggregate counts per physical processor for system-wide mode measurements. This is a useful mode to detect imbalance between physical cores. To enable this mode, use --per-core in addition to -a. (system-wide). The output includes the core number and the number of online logical processors on that physical processor.</dd></dl>
+<p> -D msecs, --delay msecs</p>
 <dl>
 <dd> After starting the program, wait msecs before measuring. This is useful to filter out the startup phase of the program, which is often very different.</dd></dl>
-<p> -T, &#8211;transaction</p>
+<p> -T, --transaction</p>
 <dl>
 <dd> Print statistics of transactional execution if supported.</dd></dl>
 <h2>EXAMPLES</h2>

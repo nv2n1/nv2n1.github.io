@@ -92,7 +92,7 @@ description: "GlusterFS – clustered file system"
 <h2>Files</h2>
 <p>/var/lib/glusterd/vols/*/*.vol</p>
 <h2>Examples</h2>
-<p>mount a volume named foo on server bar with log level DEBUG on mount point /mnt/foo # glusterfs &#8211;log-level=DEBUG &#8211;volfile-id=foo &#8211;volfile-server=bar /mnt/foo </p>
+<p>mount a volume named foo on server bar with log level DEBUG on mount point /mnt/foo # glusterfs --log-level=DEBUG --volfile-id=foo --volfile-server=bar /mnt/foo </p>
 <h2>See Also</h2>
 <pre><code><a href="//www.systutorials.com/docs/linux/man/1-fusermount/">fusermount</a></code>(1), <code>mount.glusterfs</code>(8), <code><a href="//www.systutorials.com/docs/linux/man/8-gluster/">gluster</a></code>(8)</pre>
 <h2>Copyright</h2>

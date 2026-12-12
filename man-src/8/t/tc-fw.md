@@ -24,6 +24,6 @@ description: "fw – fwmark traffic control filter"
 <dd>tc filter add &#8230; handle 6 fw classid 1:1</dd></dl>
 <p> will match if the packet&#8217;s <code>fwmark</code> value is <code>6</code>. This is a sample <code>iptables</code> statement marking packets coming in on eth0: </p>
 <dl>
-<dd>iptables -t mangle -A PREROUTING -i eth0 -j MARK &#8211;set-mark 6</dd></dl>
+<dd>iptables -t mangle -A PREROUTING -i eth0 -j MARK --set-mark 6</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-tc/">tc</a></code>(8), <code><a href="/docs/linux/man/8-iptables/">iptables</a></code>(8), <code><a href="/docs/linux/man/8-iptables-extensions/">iptables-extensions</a></code>(8) </p>

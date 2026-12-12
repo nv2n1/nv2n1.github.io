@@ -12,7 +12,7 @@ description: "csmock – run static analysis of the given SRPM using mock"
 <h2>DESCRIPTION</h2>
 <p> usage: csmock [-h] [-r MOCK_PROFILE] [-t TOOLS] [-a] [-l]</p>
 <dl>
-<dd> [&#8211;install LIST_OF_PKGS] [-o OUTPUT] [-f] [-j JOBS] [&#8211;cswrap-timeout CSWRAP_TIMEOUT] [-U EMBED_CONTEXT] [-k] [&#8211;no-clean] [&#8211;no-scan] [&#8211;print-defects] [&#8211;no-print-defects] [&#8211;base-srpm BASE_SRPM] [&#8211;base-root BASE_MOCK_PROFILE] [&#8211;skip-patches | <code>--diff-patches</code> | <code>-c</code> SHELL_CMD] [&#8211;version] [SRPM]</dd></dl>
+<dd> [--install LIST_OF_PKGS] [-o OUTPUT] [-f] [-j JOBS] [--cswrap-timeout CSWRAP_TIMEOUT] [-U EMBED_CONTEXT] [-k] [--no-clean] [--no-scan] [--print-defects] [--no-print-defects] [--base-srpm BASE_SRPM] [--base-root BASE_MOCK_PROFILE] [--skip-patches | <code>--diff-patches</code> | <code>-c</code> SHELL_CMD] [--version] [SRPM]</dd></dl>
 <h3>positional arguments:</h3>
 <dl>
 <dt>SRPM</dt>
@@ -64,7 +64,7 @@ description: "csmock – run static analysis of the given SRPM using mock"
 <dt><code>--version</code></dt>
 <dd> print the version of csmock and exit</dd></dl>
 <h2>OUTPUT FORMAT</h2>
-<p> If not overridden by the &#8211;output option, csmock creates an archive <code>NVR.tar.xz</code> in the current directory for an SRPM named NVR.src.rpm (or NVR.tar.* if the &#8211;shell-cmd option is used). The archive contains a directory named NVR as the only top-level directory, containing the following items: </p>
+<p> If not overridden by the --output option, csmock creates an archive <code>NVR.tar.xz</code> in the current directory for an SRPM named NVR.src.rpm (or NVR.tar.* if the --shell-cmd option is used). The archive contains a directory named NVR as the only top-level directory, containing the following items: </p>
 <p> <code>scan-results.err</code> &#8211; scan results encoded as plain-text (for source code editors) </p>
 <p> <code>scan-results.html</code> &#8211; scan results encoded as HTML (suitable for web browsers) </p>
 <p> <code>scan-results.js</code> &#8211; scan results, including scan metadata, encoded using JSON </p>

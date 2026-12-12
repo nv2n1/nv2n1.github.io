@@ -52,7 +52,7 @@ description: "pkcs15-tool – utility for manipulating PKCS #15 data structures 
 <dd> Disables token data caching.</dd></dl>
 <p> <code>--pin-id</code> <i>pin</i>, <code>-a</code> <i>pin</i></p>
 <dl>
-<dd> Specifies the auth id of the PIN to use for the operation. This is useful with the &#8211;change-pin operation.</dd></dl>
+<dd> Specifies the auth id of the PIN to use for the operation. This is useful with the --change-pin operation.</dd></dl>
 <p> <code>--reader</code> <i>num</i></p>
 <dl>
 <dd> Forces <code>pkcs15-tool</code> to use reader number <i>num</i> for operations. The default is to use reader number 0, the first reader in the system.</dd></dl>

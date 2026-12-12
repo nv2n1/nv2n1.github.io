@@ -106,7 +106,7 @@ shell &gt; mysqltest[options][db_name] &lt; test_file
 <p> The TCP/IP port number to use for the connection or 0 for default to, in order of preference, my.cnf, $MYSQL_TCP_PORT, /etc/services, built-in default (3306).</dl>
 <dl>
 <dd> &bull; <code>--prologue=</code><i>name</i> </dd>
-<p> Include the contents of the given file before processing the contents of the test file. The included file should have the same format as other <code>mysqltest</code> test files. This option has the same effect as putting a &#8211;source <i>file_name</i> command as the first line of the test file.</dl>
+<p> Include the contents of the given file before processing the contents of the test file. The included file should have the same format as other <code>mysqltest</code> test files. This option has the same effect as putting a --source <i>file_name</i> command as the first line of the test file.</dl>
 <dl>
 <dd> &bull; <code>--protocol={TCP|SOCKET|PIPE|MEMORY}</code> </dd>
 <p> The connection protocol to use for connecting to the server. It is useful when the other connection parameters normally would cause a protocol to be used other than the one you want.</dl>

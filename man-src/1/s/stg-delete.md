@@ -16,13 +16,13 @@ stg delete[options][--]&lt;patch1&gt;[&lt;patch2&gt;][&lt;patch3&gt;..&lt;patch4
 <h2>DESCRIPTION</h2>
 <p> Delete the patches passed as arguments.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;spill</p>
+<p> --spill</p>
 <dl>
 <dd> Delete the patches, but do not touch the index and worktree. This only works with applied patches at the top of the stack. The effect is to &quot;spill&quot; the patch contents into the index and worktree. This can be useful e.g. if you want to split a patch into several smaller pieces.</dd></dl>
-<p> -b BRANCH, &#8211;branch BRANCH</p>
+<p> -b BRANCH, --branch BRANCH</p>
 <dl>
 <dd> Use BRANCH instead of the default branch.</dd></dl>
-<p> -t, &#8211;top</p>
+<p> -t, --top</p>
 <dl>
 <dd> Delete top patch.</dd></dl>
 <h2>STGIT</h2>

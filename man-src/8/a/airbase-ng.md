@@ -25,7 +25,7 @@ description: "airbase-ng – multi-purpose tool aimed at attacking clients as op
 <p> As real clients will most probably send probe requests for common/configured networks, these frames are important for binding a client to our softAP. In this case, the AP will respond to any probe request with a proper probe response, which tells the client to authenticate to the airbase-ng BSSID. That being said, this mode could possibly disrupt the correct functionality of many APs on the same channel.</p>
 <h2>Options</h2>
 <dl>
-<dt><i>-H, &#8211;help</i></dt>
+<dt><i>-H, --help</i></dt>
 <dd>Shows the help screen.</dd>
 <dt><i>-a &lt;bssid&gt;</i></dt>
 <dd>If the BSSID is not explicitly specified by using &quot;-a &lt;BSSID&gt;&quot;, then the current MAC of the specified interface is used.</dd>
@@ -49,7 +49,7 @@ description: "airbase-ng – multi-purpose tool aimed at attacking clients as op
 <dd>This prints additional messages and details to assist in debugging.</dd>
 <dt><i>-M</i></dt>
 <dd>This option is not implemented yet. It is a man-in-the-middle attack between specified clients and BSSIDs.</dd>
-<dt><i>-A, &#8211;ad-hoc</i></dt>
+<dt><i>-A, --ad-hoc</i></dt>
 <dd>This causes airbase-ng to act as an ad-hoc client instead of a normal Access Point. </dd>
 <p> In ad-hoc mode airbase-ng also sends beacons, but doesn&#8217;t need any authentication/association. It can be activated by using &quot;-A&quot;. The soft AP will adjust all flags needed to simulate a station in ad-hoc mode automatically and generate a random MAC, which is used as CELL MAC instead of the BSSID. This can be overwritten by the &quot;-a &lt;BSSID&gt;&quot; tag. The interface MAC will then be used as source mac, which can be changed with &quot;-h &lt;sourceMAC&gt;&quot;.</p>
 <dt><i>-Y &lt;in|out|both&gt;</i></dt>
@@ -60,17 +60,17 @@ description: "airbase-ng – multi-purpose tool aimed at attacking clients as op
 <p> This can be compared to ettercap filters, but is more powerful, as a real programming language can be used to build complex logic for filtering and packet customization. The downside on using python is, that it adds a delay of around 100ms and the cpu utilizations is rather large on a high speed network, but its perfect for a demonstration with only a few lines of code.</p>
 <dt><i>-c &lt;channel&gt;</i></dt>
 <dd>This is used to specify the channel on which to run the Access Point.</dd>
-<dt><i>-X, &#8211;hidden</i></dt>
+<dt><i>-X, --hidden</i></dt>
 <dd>This causes the Access Point to hide the SSID and to not broadcast the value.</dd>
 <dt><i>-s</i></dt>
 <dd>When specfiied, this forces shared key authentication for all clients. </dd>
 <p> The soft AP will send an &quot;authentication method unsupported&quot; rejection to any open system authentication request if &quot;-s&quot; is specified.</p>
 <dt><i>-S</i></dt>
 <dd>It sets the shared key challenge length, which can be anything from 16 to 1480. The default is 128 bytes. It is the number of bytes used in the random challenge. Since one tag can contain a maximum size of 255 bytes, any value above 255 creates several challenge tags until all specified bytes are written. Many clients ignore values different than 128 bytes so this option may not always work.</dd>
-<dt><i>-L, &#8211;caffe-latte</i></dt>
+<dt><i>-L, --caffe-latte</i></dt>
 <dd>Airbase-ng also contains the new caffe-latte attack, which is also implemented in aireplay-ng as attack &quot;-6&quot;. It can be used with &quot;-L&quot; or &quot;caffe-latte&quot;. This attack specifically works against clients, as it waits for a broadcast arp request, which happens to be a gratuitous arp. See this for an explaination of what a gratuitous arp is. It then flips a few bits in the sender MAC and IP, corrects the ICV (crc32) value and sends it back to the client, where it came from. The point why this attack works in practice is, that at least windows sends gratuitous arps after a connection on layer 2 is established and a static ip is set, or dhcp fails and windows assigned an IP out of 169.254.X.X. </dd>
 <p> &quot;-x &lt;pps&gt;&quot; sets the number of packets per second to send when performing the caffe-latte attack. At the moment, this attack doesn&#8217;t stop, it continuously sends arp requests. Airodump-ng is needed to capture the replies.</p>
-<dt><i>-N, &#8211;cfrag</i></dt>
+<dt><i>-N, --cfrag</i></dt>
 <dd>This attack listens for an ARP request or IP packet from the client. Once one is received, a small amount of PRGA is extracted and then used to create an ARP request packet targeted to the client. This ARP request is actually made of up of multiple packet fragments such that when received, the client will respond. </dd>
 <p> This attack works especially well against ad-hoc networks. As well it can be used against softAP clients and normal AP clients.</p>
 <dt><i>-x &lt;nbpps&gt;</i></dt>
@@ -95,17 +95,17 @@ description: "airbase-ng – multi-purpose tool aimed at attacking clients as op
 <dd>The wildcard ESSIDs will also be beaconed this number of seconds. A good typical value to use is &quot;-C 60&quot; (require -P).</dd></dl>
 <dl>
 <dt><code>Filter options:</code></dt>
-<dt><i>&#8211;bssid &lt;MAC&gt;, -b &lt;MAC&gt;</i></dt>
+<dt><i>--bssid &lt;MAC&gt;, -b &lt;MAC&gt;</i></dt>
 <dd>BSSID to filter/use.</dd>
-<dt><i>&#8211;bssids &lt;file&gt;, -B &lt;file&gt;</i></dt>
+<dt><i>--bssids &lt;file&gt;, -B &lt;file&gt;</i></dt>
 <dd>Read a list of BSSIDs out of that file.</dd>
-<dt><i>&#8211;client &lt;MAC&gt;, -d &lt;MAC&gt;</i></dt>
+<dt><i>--client &lt;MAC&gt;, -d &lt;MAC&gt;</i></dt>
 <dd>MAC of client to accept.</dd>
-<dt><i>&#8211;clients &lt;file&gt;, -D &lt;file&gt;</i></dt>
+<dt><i>--clients &lt;file&gt;, -D &lt;file&gt;</i></dt>
 <dd>Read a list of client&#8217;s MACs out of that file</dd>
-<dt><i>&#8211;essid &lt;ESSID&gt;, -e &lt;ESSID&gt;</i></dt>
+<dt><i>--essid &lt;ESSID&gt;, -e &lt;ESSID&gt;</i></dt>
 <dd>Specify a single ESSID. For SSID containing special characters, see <a rel="nofollow" href="http://www.aircrack-ng.org/doku.php?id=faq#how_to_use_spaces_double_quote_and_single_quote_etc._in_ap_names">http://www.aircrack-ng.org/doku.php?id=faq#how_to_use_spaces_double_quote_and_single_quote_etc._in_ap_names</a></dd>
-<dt><i>&#8211;essids &lt;file&gt;, -E &lt;file&gt;</i></dt>
+<dt><i>--essids &lt;file&gt;, -E &lt;file&gt;</i></dt>
 <dd>read a list of ESSIDs out of that file.</dd></dl>
 <h2>Author</h2>
 <p>This manual page was written by Thomas d&#8217;Otreppe. Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 or any later version published by the Free Software Foundation On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.</p>

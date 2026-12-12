@@ -143,7 +143,7 @@ description: "gitglossary – A Git Glossary"
 <dd>The default upstream repository. Most projects have at least one upstream project which they track. By default <i>origin</i> is used for that purpose. New upstream updates will be fetched into remote-tracking branches named origin/name-of-upstream-branch, which you can see using <code>git branch -r</code>.</dd></dl>
 <p> overlay</p>
 <dl>
-<dd>Only update and add files to the working directory, but don&#8217;t delete them, similar to how <i>cp -R</i> would update the contents in the destination directory. This is the default mode in a checkout when checking out files from the index or a tree-ish. In contrast, no-overlay mode also deletes tracked files not present in the source, similar to <i>rsync &#8211;delete</i>.</dd></dl>
+<dd>Only update and add files to the working directory, but don&#8217;t delete them, similar to how <i>cp -R</i> would update the contents in the destination directory. This is the default mode in a checkout when checking out files from the index or a tree-ish. In contrast, no-overlay mode also deletes tracked files not present in the source, similar to <i>rsync --delete</i>.</dd></dl>
 <p> pack</p>
 <dl>
 <dd>A set of objects which have been compressed into one file (to save space or to transmit them efficiently).</dd></dl>

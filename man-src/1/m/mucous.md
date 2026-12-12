@@ -10,16 +10,16 @@ description: "Mucous – Python / Curses client for museek"
 
 <p> <code>Mucous</code> &#8211; Python / Curses client for museek</p>
 <h2>SYNOPSIS</h2>
-<p> <code>mucous </code> [-c &lt;<i>filename</i>&gt;] [&#8211;config &lt;<i>filename</i>&gt;] [-l &lt;<i>directory</i>&gt;] [&#8211;log &lt;<i>directory</i>&gt;] [-v] [&#8211;version] [-h] [&#8211;help]</p>
+<p> <code>mucous </code> [-c &lt;<i>filename</i>&gt;] [--config &lt;<i>filename</i>&gt;] [-l &lt;<i>directory</i>&gt;] [--log &lt;<i>directory</i>&gt;] [-v] [--version] [-h] [--help]</p>
 <h2>DESCRIPTION</h2>
 <p> Mucous provides a interface for the Museek Daemon for chatting, transferring files, managing users and browsing shares on the Soulseek P2P network and Soulfind Servers. </p>
 <p> You will need a configured <i><a href="/docs/linux/man/1-museekd/">museekd</a></i>(1).</p>
 <h2>OPTIONS</h2>
 <p> Mucous accepts the following options:</p>
 <dl>
-<dt><code>-c &lt;</code><i>filename</i>&gt;, &#8211;config &lt;<i>filename</i>&gt;</dt>
+<dt><code>-c &lt;</code><i>filename</i>&gt;, --config &lt;<i>filename</i>&gt;</dt>
 <dd> Use a different config file.</dd>
-<dt><code>-l &lt;</code><i>directory</i>&gt;, &#8211;log &lt;<i>directory</i>&gt;</dt>
+<dt><code>-l &lt;</code><i>directory</i>&gt;, --log &lt;<i>directory</i>&gt;</dt>
 <dd> Use a different chat log directory.</dd>
 <dt><code>-v, --version</code></dt>
 <dd> Display Version and exit.</dd>
@@ -30,9 +30,9 @@ description: "Mucous – Python / Curses client for museek"
 <p> To run this program the standard way type: </p>
 <p> mucous </p>
 <p> Alternativly you use a different config file with: </p>
-<p> mucous &#8211;config config </p>
+<p> mucous --config config </p>
 <p> Or a different chat logging directory with: </p>
-<p> mucous &#8211;log logdir</p>
+<p> mucous --log logdir</p>
 <h2>ENVIRONMENTAL VARIABLES</h2>
 <dl>
 <dt><code>TERM</code></dt>

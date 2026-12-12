@@ -21,7 +21,7 @@ description: "kexec – directly boot into a new kernel"
 <dd>(2) actually rebooting to the pre-loaded kernel.</dd></dl>
 <p> To load a kernel, the syntax is as follows: </p>
 <dl>
-<dd><code>kexec</code> -l&nbsp;<i>kernel-image</i> &#8211;append=<i>command-line-options</i> &#8211;initrd=<i>initrd-image</i></dd></dl>
+<dd><code>kexec</code> -l&nbsp;<i>kernel-image</i> --append=<i>command-line-options</i> --initrd=<i>initrd-image</i></dd></dl>
 <p> where <i>kernel-image</i> is the kernel file that you intend to reboot to. </p>
 <p> Insert the command-line parameters that must be passed to the new kernel into <i>command-line-options</i>. Passing the exact contents of /proc/cmdline into <i>command-line-options</i> is the safest way to ensure that correct values are passed to the rebooting kernel. </p>
 <p> The optional <i>initrd-image</i> is the initrd image to be used during boot. </p>
@@ -29,7 +29,7 @@ description: "kexec – directly boot into a new kernel"
 <h2>Example</h2>
 <p>For example, if the kernel image you want to reboot to is <code>/boot/vmlinux</code>, the contents of /proc/cmdline is <code>root=/dev/hda1</code>, and the path to the initrd is <code>/boot/initrd</code>, then you would use the following command to load the kernel:</p>
 <dl>
-<dd><code>kexec</code> -l&nbsp;<code>/boot/vmlinux</code> &#8211;append=<code>root=/dev/hda1</code>&nbsp;&#8211;initrd=<code>/boot/initrd</code></dd></dl>
+<dd><code>kexec</code> -l&nbsp;<code>/boot/vmlinux</code> --append=<code>root=/dev/hda1</code>&nbsp;&#8211;initrd=<code>/boot/initrd</code></dd></dl>
 <p> After this kernel is loaded, it can be booted to at any time using the command:</p>
 <dl>
 <dd><code>kexec</code>&nbsp;-e</dd></dl>

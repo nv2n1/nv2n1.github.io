@@ -9,7 +9,7 @@ description: "gluster – Gluster Console Manager (command line utility)"
 
 <p>gluster &#8211; Gluster Console Manager (command line utility)</p>
 <h2>Synopsis</h2>
-<p><code>gluster</code> To run the program and display gluster prompt: <code>gluster [--xml]</code> (or) To specify a command directly: <code>gluster</code> <i>[commands] [options] [&#8211;xml]</i> </p>
+<p><code>gluster</code> To run the program and display gluster prompt: <code>gluster [--xml]</code> (or) To specify a command directly: <code>gluster</code> <i>[commands] [options] [--xml]</i> </p>
 <h2>Description</h2>
 <p>The Gluster Console Manager is a command line utility for elastic volume management. You can run the gluster command on any export server. The command enables administrators to perform cloud operations, such as creating, expanding, shrinking, rebalancing, and migrating volumes without needing to schedule server downtime.</p>
 <h2>Commands</h2>

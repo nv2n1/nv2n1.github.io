@@ -10,20 +10,20 @@ description: "tv_grab_uk_rt – Grab TV listings for United Kingdom/Republic of 
 
 <p> tv_grab_uk_rt &#8211; Grab TV listings for United Kingdom/Republic of Ireland </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_uk_rt &#8211;help </p>
-<p> tv_grab_uk_rt &#8211;version </p>
-<p> tv_grab_uk_rt &#8211;capabilities </p>
-<p> tv_grab_uk_rt &#8211;description </p>
-<p> tv_grab_uk_rt [&#8211;config-file FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
-<p> tv_grab_uk_rt &#8211;configure [&#8211;config-file FILE] </p>
-<p> tv_grab_uk_rt &#8211;configure-api [&#8211;stage NAME]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;config-file&nbsp;FILE]&nbsp;[&#8211;output&nbsp;FILE] </p>
-<p> tv_grab_uk_rt &#8211;list-channels [&#8211;config-file FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
-<p> tv_grab_uk_rt &#8211;list-lineups </p>
-<p> tv_grab_uk_rt &#8211;get-lineup [&#8211;config-file FILE]</p>
+<p> tv_grab_uk_rt --help </p>
+<p> tv_grab_uk_rt --version </p>
+<p> tv_grab_uk_rt --capabilities </p>
+<p> tv_grab_uk_rt --description </p>
+<p> tv_grab_uk_rt [--config-file FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days N]&nbsp;[--offset N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug] </p>
+<p> tv_grab_uk_rt --configure [--config-file FILE] </p>
+<p> tv_grab_uk_rt --configure-api [--stage NAME]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--config-file&nbsp;FILE]&nbsp;[--output&nbsp;FILE] </p>
+<p> tv_grab_uk_rt --list-channels [--config-file FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug] </p>
+<p> tv_grab_uk_rt --list-lineups </p>
+<p> tv_grab_uk_rt --get-lineup [--config-file FILE]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV listings in XMLTV format for many channels available in the United Kingdom and Republic of Ireland. Source data comes from machine-readable files made available from the Radio Times website.</p>
 <h2>USAGE</h2>
@@ -37,7 +37,7 @@ description: "tv_grab_uk_rt – Grab TV listings for United Kingdom/Republic of 
 <p> <code>--output </code><code>FILE</code> When grabbing, write output to FILE rather than to standard output. </p>
 <p> <code>--days N</code> When grabbing, grab N days of data instead of all available. Supported values are 1-15. </p>
 <p> <code>--offset N</code> Start grabbing at today + N days. Supported values are 0-14. </p>
-<p> Note that due to the format of the source data, tv_grab_uk_rt always downloads data for all available days and then filters for days specified with &#8211;days and &#8211;offset. Specifying &#8211;days and/or &#8211;offset in order to speed up downloads or reduce data transfer will therefore have no effect. </p>
+<p> Note that due to the format of the source data, tv_grab_uk_rt always downloads data for all available days and then filters for days specified with --days and --offset. Specifying --days and/or --offset in order to speed up downloads or reduce data transfer will therefore have no effect. </p>
 <p> <code>--quiet</code> Suppress all progress messages normally written to standard error. </p>
 <p> <code>--debug</code> Provide detailed progress messages to standard error. Due to the volume of debug information produced, it is not advised to use this option during normal grabber use. </p>
 <p> <code>--gui </code><code>OPTION</code> Use this option to enable a graphical interface to be used. OPTION may be &#8216;Tk&#8217;, or left blank for the best available choice. Additional allowed values of OPTION are &#8216;Term&#8217; for normal terminal output (default) and &#8216;TermNoProgressBar&#8217; to disable the use of Term::ProgressBar. </p>

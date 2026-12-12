@@ -11,7 +11,7 @@ description: "stapdyn – systemtap dyninst runtime"
 <h2>Synopsis</h2>
 <p><code>stapdyn</code> [ <i>OPTIONS</i> ] <i>MODULE</i> [ <i>MODULE-OPTIONS</i> ] </p>
 <h2>Description</h2>
-<p>The <i>stapdyn</i> program is the dyninst back-end of the Systemtap tool. It expects a shared library produced by the front-end <i>stap</i> tool, when run with <i>&#8211;dyninst</i>. Splitting the systemtap tool into a front-end and a back-end allows a user to compile a systemtap script on a development machine that has the debugging information (need to compile the script) and then transfer the resulting shared objevct to a production machine that doesn&#8217;t have any development tools or debugging information installed. Please refer to stappaths (7) for the version number, or run rpm -q systemtap (fedora/red hat) apt-get -v systemtap (ubuntu) </p>
+<p>The <i>stapdyn</i> program is the dyninst back-end of the Systemtap tool. It expects a shared library produced by the front-end <i>stap</i> tool, when run with <i>--dyninst</i>. Splitting the systemtap tool into a front-end and a back-end allows a user to compile a systemtap script on a development machine that has the debugging information (need to compile the script) and then transfer the resulting shared objevct to a production machine that doesn&#8217;t have any development tools or debugging information installed. Please refer to stappaths (7) for the version number, or run rpm -q systemtap (fedora/red hat) apt-get -v systemtap (ubuntu) </p>
 <h2>Options</h2>
 <p>The <i>stapdyn</i> program supports the following options. Any other option prints a list of supported options.</p>
 <dl>
@@ -36,14 +36,14 @@ description: "stapdyn – systemtap dyninst runtime"
 <p><code>MODULE</code> is either a module path or a module name. If it is a module name, the module will be looked for in the following directory (where &#8216;VERSION&#8217; is the output of &quot;uname -r&quot;):</p>
 <dl>
 <dd>/lib/modules/VERSION/systemtap</dd></dl>
-<p> $ stap &#8211;dyninst -p4 -m mod1 -e&nbsp;&#8216;global var1=&quot;foo&quot;; probe begin{printf(&quot;%s
+<p> $ stap --dyninst -p4 -m mod1 -e&nbsp;&#8216;global var1=&quot;foo&quot;; probe begin{printf(&quot;%s
 &quot;, var1); exit()}&#8217; </p>
 <p> Running this with an additional module argument: </p>
 <p> $ stapdyn mod1.so var1=&quot;HelloWorld&quot;<br/>
  HelloWorld </p>
 <p> Spaces and exclamation marks currently cannot be passed into global variables this way.</p>
 <h2>Examples</h2>
-<p>See the <i>stapex</i>(3stap) manual page for a collection of sample scripts. Here is a very basic example of how to use <i>stapdyn.</i> First, use <i>stap</i> to compile a script. The <i>stap</i> program will report the pathname to the resulting module. $ stap &#8211;dyninst -p4 -e &#8216;probe begin { printf(&quot;Hello World!
+<p>See the <i>stapex</i>(3stap) manual page for a collection of sample scripts. Here is a very basic example of how to use <i>stapdyn.</i> First, use <i>stap</i> to compile a script. The <i>stap</i> program will report the pathname to the resulting module. $ stap --dyninst -p4 -e &#8216;probe begin { printf(&quot;Hello World!
 &quot;); exit() }&#8217;<br/>
  /home/user/.systemtap/cache/85/stap_8553d83f78c_265.so Run <i>stapdyn</i> with the pathname to the module as an argument. $ stapdyn /home/user/.systemtap/cache/85/stap_8553d83f78c_265.so<br/>
  Hello World! </p>

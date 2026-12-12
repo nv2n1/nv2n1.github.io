@@ -14,9 +14,9 @@ description: "encfsctl – administrative tool for working with EncFS filesystem
 <p> <code>encfsctl</code> [info] <i>rootdir</i> </p>
 <p> <code>encfsctl</code> passwd <i>rootdir</i> </p>
 <p> <code>encfsctl</code> showcruft <i>rootdir</i> </p>
-<p> <code>encfsctl</code> decode [&#8211;extpass=prog] <i>rootdir</i> [encoded name &#8230;] </p>
-<p> <code>encfsctl</code> encode [&#8211;extpass=prog] <i>rootdir</i> [plaintext name &#8230;] </p>
-<p> <code>encfsctl</code> cat [&#8211;extpass=prog] [&#8211;reverse] <i>rootdir</i> &lt;(cipher|plain) filename&gt;</p>
+<p> <code>encfsctl</code> decode [--extpass=prog] <i>rootdir</i> [encoded name &#8230;] </p>
+<p> <code>encfsctl</code> encode [--extpass=prog] <i>rootdir</i> [plaintext name &#8230;] </p>
+<p> <code>encfsctl</code> cat [--extpass=prog] [--reverse] <i>rootdir</i> &lt;(cipher|plain) filename&gt;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>encfsctl</code> is an administrative tool for working with EncFS filesystems. It is capable of changing the user supplied password, displaying basic information about an encrypted volume, and other related operations.</p>
 <h2>COMMANDS</h2>

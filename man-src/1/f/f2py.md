@@ -33,25 +33,25 @@ description: "f2py – Fortran to Python interface generator"
 <dt><code>-m &lt;modulename&gt;</code></dt>
 <dd> Name of the module; f2py generates a Python/C API file &lt;modulename&gt;module.c or extension module &lt;modulename&gt;. Default is &#8216;untitled&#8217;.</dd>
 <dt><code>--[no-]lower</code></dt>
-<dd> Do [not] lower the cases in &lt;fortran files&gt;. By default, &#8211;lower is assumed with -h key, and &#8211;no-lower without -h key.</dd>
+<dd> Do [not] lower the cases in &lt;fortran files&gt;. By default, --lower is assumed with -h key, and --no-lower without -h key.</dd>
 <dt><code>--build-dir &lt;dirname&gt;</code></dt>
 <dd> All f2py generated files are created in &lt;dirname&gt;. Default is tempfile.mkdtemp().</dd>
 <dt><code>--overwrite-signature</code></dt>
 <dd> Overwrite existing signature file.</dd>
 <dt><code>--[no-]latex-doc</code></dt>
-<dd> Create (or not) &lt;modulename&gt;module.tex. Default is &#8211;no-latex-doc.</dd>
+<dd> Create (or not) &lt;modulename&gt;module.tex. Default is --no-latex-doc.</dd>
 <dt><code>--short-latex</code></dt>
 <dd> Create &#8216;incomplete&#8217; LaTeX document (without commands \documentclass, 	ableofcontents, and egin{document}, nd{document}).</dd>
 <dt><code>--[no-]rest-doc</code></dt>
-<dd> Create (or not) &lt;modulename&gt;module.rst. Default is &#8211;no-rest-doc.</dd>
+<dd> Create (or not) &lt;modulename&gt;module.rst. Default is --no-rest-doc.</dd>
 <dt><code>--debug-capi</code></dt>
 <dd> Create C/API code that reports the state of the wrappers during runtime. Useful for debugging.</dd>
 <dt><code>-include'&lt;includefile&gt;&#8217;</code></dt>
 <dd> Add CPP #include statement to the C/API code. &lt;includefile&gt; should be in the format of either `&quot;filename.ext&quot;&#8217; or `&lt;filename.ext&gt;&#8217;. As a result &lt;includefile&gt; will be included just before wrapper functions part in the C/API code. The option is depreciated, use `usercode` statement in signature files instead.</dd>
 <dt><code>--[no-]wrap-functions</code></dt>
-<dd> Create Fortran subroutine wrappers to Fortran 77 functions. &#8211;wrap-functions is default because it ensures maximum portability/compiler independence.</dd>
+<dd> Create Fortran subroutine wrappers to Fortran 77 functions. --wrap-functions is default because it ensures maximum portability/compiler independence.</dd>
 <dt><code>--help-link [..]</code></dt>
-<dd> List system resources found by system_info.py. [..] may contain a list of resources names. See also &#8211;link-&lt;resource&gt; switch below.</dd>
+<dd> List system resources found by system_info.py. [..] may contain a list of resources names. See also --link-&lt;resource&gt; switch below.</dd>
 <dt><code>--quiet</code></dt>
 <dd> Run quietly.</dd>
 <dt><code>--verbose</code></dt>
@@ -97,7 +97,7 @@ description: "f2py – Fortran to Python interface generator"
 <p> The following options are effective only when -c switch is used.</p>
 <dl>
 <dt><code>--link-&lt;resource&gt; </code></dt>
-<dd> Link extension module with &lt;resource&gt; as defined by numpy_distutils/system_info.py. E.g. to link with optimized LAPACK libraries (vecLib on MacOSX, ATLAS elsewhere), use &#8211;link-lapack_opt. See also &#8211;help-link switch. </dd>
+<dd> Link extension module with &lt;resource&gt; as defined by numpy_distutils/system_info.py. E.g. to link with optimized LAPACK libraries (vecLib on MacOSX, ATLAS elsewhere), use --link-lapack_opt. See also --help-link switch. </dd>
 <dt><code>-L/path/to/lib/ -l&lt;libname&gt;</code></dt>
 <dt><code>-D&lt;define&gt; -U&lt;name&gt; -I/path/to/include/ </code></dt>
 <dt><code>&lt;filename&gt;.o &lt;filename&gt;.so &lt;filename&gt;.a</code></dt>

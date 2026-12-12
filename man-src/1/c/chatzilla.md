@@ -15,9 +15,9 @@ description: "chatzilla – standalone Mozilla IRC client, no browsers attached"
 <p> ChatZilla is normally used as part of SeaMonkey, or an extension to other browsers. However, it can also run under XULRunner, allowing ChatZilla to be used standalone, independent of a web browser.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> display a short help text</dd>
-<dt>-chat, &#8211;chat</dt>
+<dt>-chat, --chat</dt>
 <dd> open the specified irc url</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

@@ -35,7 +35,7 @@ description: "Makefile.fpc – Configuration file for fpcmake."
 <dl>
 <dl>
 <dt><i>dirprefix</i></dt>
-<dd>the directory below wchich all installs are done. This corresponds to the <i>&#8211;prefix</i> argument to GNU <i>configure</i> It is used for the installation of programs and units. By default, this is on linux, and on all other platforms.</dd>
+<dd>the directory below wchich all installs are done. This corresponds to the <i>--prefix</i> argument to GNU <i>configure</i> It is used for the installation of programs and units. By default, this is on linux, and on all other platforms.</dd>
 <dt><i>dirbase </i></dt>
 <dd>The directory that is used as the base directory for the installation of units. Default this is <i>dirprefix </i> appended with <i>/lib/fpc/FPC_VERSION</i> for linux or simply the dirprefix on other platforms.</dd></dl>
 </dl>

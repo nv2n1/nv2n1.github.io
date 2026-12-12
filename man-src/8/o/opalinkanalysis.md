@@ -14,7 +14,7 @@ description: "opalinkanalysis"
 <p>opalinkanalysis [-U] [-t <i>portsfile</i>] [-p <i>ports</i>] [-T <i>topology_input</i>] [-X <i>snapshot_input</i>] [-x <i>snapshot_suffix</i>] [-c <i>file</i>] reports &#8230;</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-U</dt>
 <dd>Omits unexpected devices and links in punchlist file from verify reports. </dd>

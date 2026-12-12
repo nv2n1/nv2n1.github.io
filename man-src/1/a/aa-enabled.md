@@ -16,11 +16,11 @@ description: "aa-enabled – test whether AppArmor is enabled"
 <h2>OPTIONS</h2>
 <p> <code>aa-enabled</code> accepts the following arguments:</p>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display a brief usage guide.</dd>
-<dt>-q, &#8211;quiet</dt>
+<dt>-q, --quiet</dt>
 <dd> Do not output anything to stdout. This option is intended to be used by scripts that simply want to use the exit code to determine if AppArmor is enabled.</dd>
-<dt>-x, &#8211;exclusive</dt>
+<dt>-x, --exclusive</dt>
 <dd> Require AppArmor to have exclusive access to shared LSM interfaces to be considered enabled.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> Upon exiting, <code>aa-enabled</code> will set its exit status to the following values:</p>

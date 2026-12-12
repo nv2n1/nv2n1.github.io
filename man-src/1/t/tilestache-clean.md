@@ -34,11 +34,11 @@ description: "tilestache-clean – clean tiles from a TileStache cache"
 <dt><code>-f</code>, <code>--progress-file</code> <i>file</i></dt>
 <dd> Optional JSON progress file that gets written on each iteration, so you don&#8217;t have to pay close attention.</dd>
 <dt><code>-q</code></dt>
-<dd> Suppress chatty output, &#8211;progress-file works well with this.</dd>
+<dd> Suppress chatty output, --progress-file works well with this.</dd>
 <dt><code>-i</code>, <code>--include-path</code> <i>path</i></dt>
 <dd> Add the following colon-separated list of paths to Python&#8217;s include path (aka sys.path)</dd>
 <dt><code>--tile-list</code> <i>file</i></dt>
-<dd> Optional file of tile coordinates, a simple text list of Z/X/Y coordinates. Overrides &#8211;bbox and &#8211;padding.</dd></dl>
+<dd> Optional file of tile coordinates, a simple text list of Z/X/Y coordinates. Overrides --bbox and --padding.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-tilestache-seed/">tilestache-seed</a></code>(1)</p>
 <h2>AUTHOR</h2>

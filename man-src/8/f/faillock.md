@@ -10,7 +10,7 @@ description: "faillock – Tool for displaying and modifying the authentication 
 <p>faillock &#8211; Tool for displaying and modifying the authentication failure record files</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>faillock</code> [&#8211;dir&nbsp;<i>/path/to/tally-directory</i>] [&#8211;user&nbsp;<i>username</i>] [&#8211;reset]</dt></dl>
+<dt> <code>faillock</code> [--dir&nbsp;<i>/path/to/tally-directory</i>] [--user&nbsp;<i>username</i>] [--reset]</dt></dl>
 <h2>Description</h2>
 <dd>The <i>pam_faillock.so</i> module maintains a list of failed authentication attempts per user during a specified interval and locks the account in case there were more than <i>deny</i> consecutive failed authentications. It stores the failure records into per-user files in the tally directory. </dd>
 <p> The <code>faillock</code> command is an application which can be used to examine and modify the contents of the tally files. It can display the recent failed authentication attempts of the <i>username</i> or clear the tally files of all or individual <i>usernames</i>.</p>

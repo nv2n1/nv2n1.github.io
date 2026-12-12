@@ -15,15 +15,15 @@ description: "alsamixer – soundcard mixer for ALSA soundcard driver, with ncur
 <p> <code>alsamixer</code> is an ncurses mixer program for use with the ALSA soundcard drivers. It supports multiple soundcards with multiple devices. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd> Help: show available flags. </dd>
-<dt><i>-c, &#8211;card</i> &lt;card number or identification&gt;</dt>
+<dt><i>-c, --card</i> &lt;card number or identification&gt;</dt>
 <dd> Select the soundcard to use, if you have more than one. Cards are numbered from 0 (the default). </dd>
-<dt><i>-D, &#8211;device</i> &lt;device identification&gt;</dt>
+<dt><i>-D, --device</i> &lt;device identification&gt;</dt>
 <dd> Select the mixer device to control. </dd>
-<dt><i>-V, &#8211;view</i> &lt;mode&gt;</dt>
+<dt><i>-V, --view</i> &lt;mode&gt;</dt>
 <dd> Select the starting view mode, either <i>playback</i>, <i>capture</i> or <i>all</i>. </dd>
-<dt><i>-g, &#8211;no-color</i></dt>
+<dt><i>-g, --no-color</i></dt>
 <dd> Toggle the using of colors. </dd>
 </dl>
 <h2>MIXER VIEWS</h2>

@@ -16,38 +16,38 @@ description: "flumotion-manager – streaming media server central management"
 <p> <code>flumotion-manager</code> can load other configuration files as well, if more than one is specified. These additional configuration files define <i>flows</i> that the manager will run on the workers. This allows you to define your manager configuration in the first configuration file, and your streaming configuration or configurations in one or more additional configurations files. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Show a brief help message, then exit.</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Show the version number.</dd>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd> Be verbose in console output. This is equivalent to setting the debug level to 3, and will override any debug specifiers.</dd>
-<dt>-dDEBUG, &#8211;debug=DEBUG</dt>
+<dt>-dDEBUG, --debug=DEBUG</dt>
 <dd> Set the debug configuration to the specified <code>debug</code> string. See the <i>Debugging</i> section for details of this.</dd>
-<dt>-L LOGDIR, &#8211;logdir=LOGDIR</dt>
+<dt>-L LOGDIR, --logdir=LOGDIR</dt>
 <dd> Specify the directory for logging output from the manager.</dd>
-<dt>-R RUNDIR, &#8211;rundir=RUNDIR</dt>
+<dt>-R RUNDIR, --rundir=RUNDIR</dt>
 <dd> Specify the directory for runtime files created by the manager.</dd>
-<dt>-HHOST, &#8211;hostname=HOST</dt>
+<dt>-HHOST, --hostname=HOST</dt>
 <dd> Specify the interface to bind to, either as a hostname or a numeric address. Usually, unless you have multiple network connections, you won&#8217;t want to set this at all. Defaults to binding to all interfaces.</dd>
-<dt>-PPORT, &#8211;port=PORT</dt>
+<dt>-PPORT, --port=PORT</dt>
 <dd> Set the port the manager should listen on. Default is 7531 if SSL is being used, or 8642 otherwise.</dd>
-<dt>-TTRANSPORT, &#8211;transport=TRANSPORT</dt>
+<dt>-TTRANSPORT, --transport=TRANSPORT</dt>
 <dd> Set the transport protocol to use, either &#8216;tcp&#8217; or &#8216;ssl&#8217;. Default is &#8216;ssl&#8217;.</dd>
-<dt>-CCERTIFICATE, &#8211;certificate=CERTIFICATE</dt>
+<dt>-CCERTIFICATE, --certificate=CERTIFICATE</dt>
 <dd> Specify the PEM certificate file to use. This is required if you use SSL.</dd>
-<dt>-nNAME, &#8211;name=NAME</dt>
+<dt>-nNAME, --name=NAME</dt>
 <dd> Set the manager name.</dd>
-<dt>-sSERVICENAME, &#8211;service-name=SERVICENAME</dt>
+<dt>-sSERVICENAME, --service-name=SERVICENAME</dt>
 <dd> Set the name used for naming log and pid files when running as a daemon.</dd>
-<dt>-D, &#8211;daemonize</dt>
+<dt>-D, --daemonize</dt>
 <dd> Run in the background as a daemon.</dd>
-<dt>&#8211;daemonize-to=DAEMONIZETO</dt>
+<dt>--daemonize-to=DAEMONIZETO</dt>
 <dd> Specify what directory to run from when daemonizing. </dd>
 </dl>
 <h2>DEBUGGING</h2>
 <p> In the unlikely event of something in flumotion not working, you might want to debug it. The flumotion tools ( <code>flumotion-worker</code> , <code>flumotion-admin</code> , and <code>flumotion-manager</code> ) all alow you to turn on debugging output in two different ways. </p>
-<p> Firstly, you can use an environment variable, FLU_DEBUG. Secondly, you can launch the program with a -d or &#8211;debug switch. Either approach allows you to specify a debug configuration string with the following syntax: </p>
+<p> Firstly, you can use an environment variable, FLU_DEBUG. Secondly, you can launch the program with a -d or --debug switch. Either approach allows you to specify a debug configuration string with the following syntax: </p>
 <dl>
 <dd> <code>name1:n1,name2:n2,name3:n3</code></dd></dl>
 <p> In this syntax, the &#8216;name&#8217; variables can be replaced with the name of a particular module within flumotion (such as &#8216;admin&#8217;, &#8216;twisted&#8217;, etc.). You can also use &#8216;*&#8217; to specify all modules. The &#8216;n&#8217; variables are numbers from 1 to 5, larger numbers corresponding to more verbose output (ERROR, WARN, INFO, DEBUG, and LOG). At level 4, full debugging information is emitted. </p>

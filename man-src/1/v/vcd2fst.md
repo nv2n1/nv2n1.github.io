@@ -35,7 +35,7 @@ description: "vcd2fst – Converts VCD files to FST files"
 <h2>EXAMPLES</h2>
 <p> Note that you should specify dumpfile.vcd directly or use &quot;-&quot; for stdin.</p>
 <dl>
-<dt>vcd2fst dumpfile.vcd dumpfile.fst &#8211;compress</dt>
+<dt>vcd2fst dumpfile.vcd dumpfile.fst --compress</dt>
 <dd> This indicates that the FST file should be post-compressed on close.</dd></dl>
 <h2>AUTHORS</h2>
 <p> Anthony Bybell &lt;bybell [at] rocketmail.com&gt;</p>

@@ -11,9 +11,9 @@ description: "dbus-run-session – start a process as a new D-Bus session"
 <p> dbus-run-session &#8211; start a process as a new D-Bus session </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>dbus-run-session</code> [&#8211;config-file&nbsp;<i>FILENAME</i>] [&#8211;dbus-daemon&nbsp;<i>BINARY</i>] [&#8211;] <i>PROGRAM</i> [<i>ARGUMENTS</i>&#8230;]</dt>
-<dt> <code>dbus-run-session</code> &#8211;help</dt>
-<dt> <code>dbus-run-session</code> &#8211;version</dt></dl>
+<dt> <code>dbus-run-session</code> [--config-file&nbsp;<i>FILENAME</i>] [--dbus-daemon&nbsp;<i>BINARY</i>] [&#8211;] <i>PROGRAM</i> [<i>ARGUMENTS</i>&#8230;]</dt>
+<dt> <code>dbus-run-session</code> --help</dt>
+<dt> <code>dbus-run-session</code> --version</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>dbus-run-session</code></p>
 <dd>is used to start a session bus instance of <code>dbus-daemon</code> from a shell script, and start a specified program in that session. The <code>dbus-daemon</code> will run for as long as the program does, after which it will terminate. </dd>
@@ -48,7 +48,7 @@ description: "dbus-run-session – start a process as a new D-Bus session"
 <h2>EXIT STATUS</h2>
 <p> <code>dbus-run-session</code> exits with the exit status of <i>PROGRAM</i>, 0 if the <code>--help</code> or <code>--version</code> options were used, 127 on an error within <code>dbus-run-session</code> itself, or 128+<i>n</i> if the <i>PROGRAM</i> was killed by signal <i>n</i>.</p>
 <h2>ENVIRONMENT</h2>
-<p> <code>PATH</code> is searched to find <i>PROGRAM</i>, and (if the &#8211;dbus-daemon option is not used or its argument does not contain a <code>/</code> character) to find <code>dbus-daemon</code>. </p>
+<p> <code>PATH</code> is searched to find <i>PROGRAM</i>, and (if the --dbus-daemon option is not used or its argument does not contain a <code>/</code> character) to find <code>dbus-daemon</code>. </p>
 <p> The session bus&#8217; address is made available to <i>PROGRAM</i> in the environment variable <code>DBUS_SESSION_BUS_ADDRESS</code>. </p>
 <p> The variables <code>DBUS_SESSION_BUS_PID</code>, <code>DBUS_SESSION_BUS_WINDOWID</code>, <code>DBUS_STARTER_BUS_TYPE</code> and <code>DBUS_STARTER_ADDRESS</code> are removed from the environment, if present.</p>
 <h2>BUGS</h2>

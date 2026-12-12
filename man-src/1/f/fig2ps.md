@@ -16,9 +16,9 @@ description: "fig2ps, fig2eps,fig2pdf – Convert xfig files in ps|pdf, processi
 <h2>DESCRIPTION</h2>
 <p> <code>fig2ps </code> converts figures produced by XFig into postscript or PDF, processing the text with LaTeX. It takes advantage of the <i>pstex</i> and <i>pstext_t</i> export formats of <code>fig2dev</code>. </p>
 <p> <code>fig2ps</code> converts successively all the files given as arguments. It&#8217;s behaviour is governed by quite a few options. In all the options, the <code>=</code> sign is optional, so that </p>
-<p> <i>fig2ps &#8211;bbox=dvips file.fig</i> </p>
+<p> <i>fig2ps --bbox=dvips file.fig</i> </p>
 <p> and </p>
-<p> <i>fig2ps &#8211;bbox dvips file.fig</i> </p>
+<p> <i>fig2ps --bbox dvips file.fig</i> </p>
 <p> are equivalent. </p>
 <h2>EXAMPLES</h2>
 <p> To convert <i>file.fig</i> to PS: </p>
@@ -26,9 +26,9 @@ description: "fig2ps, fig2eps,fig2pdf – Convert xfig files in ps|pdf, processi
 <p> To convert it to PDF: </p>
 <p> <i>fig2pdf file.fig</i> </p>
 <p> or </p>
-<p> <i>fig2ps &#8211;pdf file.fig</i> </p>
+<p> <i>fig2ps --pdf file.fig</i> </p>
 <p> If the XFig file you want to convert to PDF contains included images, you might want to try: </p>
-<p> <i>fig2pdf &#8211;manual-ps2pdf file.fig</i> </p>
+<p> <i>fig2pdf --manual-ps2pdf file.fig</i> </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--gv, --nogv</code></dt>
@@ -46,7 +46,7 @@ description: "fig2ps, fig2eps,fig2pdf – Convert xfig files in ps|pdf, processi
 <dt><code>--bbox</code><i>=dvips|gs|a,b,c,d</i></dt>
 <dd> Chooses the method to determine the bounding box of the files. See the section <code>BOUNDING BOX</code> below for more information. </dd>
 <dt><code>--input</code><i>=file</i></dt>
-<dd> Uses file as a template for the LaTeX file. More information about that can be found in the section <code>PREAMBLE</code> below. This option was written for a private use, though you can of course profit from it. However, most of the times, what you really want is <i>&#8211;add=file</i>. <i>file</i> will be looked for using <code>kpsewhich</code>. </dd>
+<dd> Uses file as a template for the LaTeX file. More information about that can be found in the section <code>PREAMBLE</code> below. This option was written for a private use, though you can of course profit from it. However, most of the times, what you really want is <i>--add=file</i>. <i>file</i> will be looked for using <code>kpsewhich</code>. </dd>
 <dt><code>--pdf, --nopdf</code></dt>
 <dd> Whether the final output of <code>fig2ps </code> will be PDF or postscript. This option is automatically when called as <code>fig2pdf</code>. Note that in any case, <code>fig2ps</code> has to go through Postscript output to produce a PDF file. </dd>
 <dt><code>--eps</code></dt>
@@ -54,7 +54,7 @@ description: "fig2ps, fig2eps,fig2pdf – Convert xfig files in ps|pdf, processi
 <dt><code>--manual-ps2pdf</code></dt>
 <dd> When producing PDF files, <code>fig2ps</code> uses <code>epstopdf</code> to perform the conversion. This may lead to bad quality output with embedded pictures. The use of this option disables PDF production by <code>epstopdf</code> and lets <code>ps2pdf</code> produce the final output PDF (but after tweaking the PS file using <code>epstopdf</code>). In general, this produces much better results. </dd>
 <dt><code>--ps2pdf-options</code></dt>
-<dd> When <i>&#8211;manual-ps2pdf</i> does not produce output of decent quality, you can use this option to manually feed options to <code>ps2pdf</code>. The use of this option implies <i>&#8211;manual-ps2pdf</i>. </dd>
+<dd> When <i>--manual-ps2pdf</i> does not produce output of decent quality, you can use this option to manually feed options to <code>ps2pdf</code>. The use of this option implies <i>--manual-ps2pdf</i>. </dd>
 <dt><code>--keepps</code></dt>
 <dd> When producing a PDF file, asks <code>fig2ps</code> to keep the intermediary Postscript file. </dd>
 <dt><code>--forcespecial, --noforcespecial</code></dt>

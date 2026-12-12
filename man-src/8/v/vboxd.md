@@ -24,7 +24,7 @@ description: "vboxd – isdn voice box daemon"
 <dt><code>-v, --version</code></dt>
 <dd>Show version of program.</dd></dl>
 <h2>Note</h2>
-<p>After the start the timeout is set to 30 seconds. It will change after the first command to the value set with &#8211;timeout.</p>
+<p>After the start the timeout is set to 30 seconds. It will change after the first command to the value set with --timeout.</p>
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/isdn/vboxd.conf</code></dt>

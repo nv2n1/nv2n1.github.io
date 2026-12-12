@@ -41,7 +41,7 @@ description: "makeself – An utility to generate self-extractable archives."
 <dt><code>--append</code></dt>
 <dd> Append more files to an existing makeself archive. The label and startup scripts will then be ignored.</dd>
 <dt><code>--current</code></dt>
-<dd> Files will be extracted to the current directory. Both &#8211;current and &#8211;target dir imply &#8211;notemp.</dd>
+<dd> Files will be extracted to the current directory. Both --current and --target dir imply --notemp.</dd>
 <dt><code>--target dir</code></dt>
 <dd> Extract directly to a target directory. Directory path can be either absolute or relative.</dd>
 <dt><code>--header file</code></dt>

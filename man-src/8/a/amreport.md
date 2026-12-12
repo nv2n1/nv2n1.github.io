@@ -11,8 +11,8 @@ description: "amreport – generate a formatted output of statistics for an Aman
 <h2>Synopsis</h2>
 <dl>
 <dt> <code>amreport</code> [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [(1)&nbsp;<i>command-line options</i> | (2)&nbsp;<i>script options</i>] [<i>config</i>]</dt>
-<dt> (1)&nbsp;[&#8211;log=<i>logfile</i>] [&#8211;ps=<i>filename</i>] [&#8211;text=<i>filename</i>] [&#8211;xml=<i>filename</i>] [&#8211;print=<i>printer</i>] [&#8211;mail-text=<i>recipient</i>]</dt>
-<dt> (2)&nbsp;[-i] [-M&nbsp;<i>address</i>] [-l&nbsp;<i>logfile</i>] [-f&nbsp;<i>outputfile</i>] [-p&nbsp;<i>postscriptfile</i>] [&#8211;from-amdump]</dt></dl>
+<dt> (1)&nbsp;[--log=<i>logfile</i>] [--ps=<i>filename</i>] [--text=<i>filename</i>] [--xml=<i>filename</i>] [--print=<i>printer</i>] [--mail-text=<i>recipient</i>]</dt>
+<dt> (2)&nbsp;[-i] [-M&nbsp;<i>address</i>] [-l&nbsp;<i>logfile</i>] [-f&nbsp;<i>outputfile</i>] [-p&nbsp;<i>postscriptfile</i>] [--from-amdump]</dt></dl>
 <h2>Description</h2>
 <p><code>Amreport</code></p>
 <dd>generates a summary report of an Amanda backup run. </dd>

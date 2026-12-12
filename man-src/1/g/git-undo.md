@@ -10,13 +10,13 @@ description: "git-undo – Remove latest commits"
 
 <p> <code>git-undo</code> &#8211; Remove latest commits</p>
 <h2>SYNOPSIS</h2>
-<p> <code>git-undo</code> [&lt;commitcount&gt;] [-s, &#8211;soft, -h, &#8211;hard]</p>
+<p> <code>git-undo</code> [&lt;commitcount&gt;] [-s, --soft, -h, --hard]</p>
 <h2>DESCRIPTION</h2>
 <p> Removes the latest commits.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;soft or -s </p>
+<p> --soft or -s </p>
 <p> This is the default, only rolls back the commit but changes remain un-staged. </p>
-<p> &#8211;hard or -h </p>
+<p> --hard or -h </p>
 <p> This option wipes your commit(s), so that your changes cannot be recovered. Use with care. </p>
 <p> &lt;commitcount&gt; </p>
 <p> Number of commits to remove. Defaults to <i>1</i>, thus remove the latest commit.</p>

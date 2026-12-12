@@ -17,15 +17,15 @@ description: "extresso – wrapper for wrestool and icotool"
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;).</p>
 <dl>
-<dt><code>-o,</code>&#8211;output=DIR</dt>
+<dt><code>-o,</code>--output=DIR</dt>
 <dd> Where to place extracted files (default `.&#8217;).</dd>
 <dt><code>--format=FORMAT</code></dt>
 <dd> Extraction format of icon resources, passed to icotool.</dd>
-<dt><code>-b,</code>&#8211;base=DIR</dt>
+<dt><code>-b,</code>--base=DIR</dt>
 <dd> Base directory of local files in scripts. (This will be appended to &#8220;file&#8221; lines in the scripts.)</dd>
-<dt><code>-i,</code>&#8211;interactive</dt>
+<dt><code>-i,</code>--interactive</dt>
 <dd> Prompt before extraction.</dd>
-<dt><code>-v,</code>&#8211;verbose</dt>
+<dt><code>-v,</code>--verbose</dt>
 <dd> Explain what is being done.</dd>
 <dt><code>--help</code></dt>
 <dd> Display a help message and exit.</dd>
@@ -33,7 +33,7 @@ description: "extresso – wrapper for wrestool and icotool"
 <dd> Output version information and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Extract all resources from shell32.dll using the resource script &#8220;win98_shell32&#8221;, assuming it is available in &#8220;/windows/windows/system/shell32.dll&#8221;, and placing output in &#8220;out/&#8221;: </p>
-<p>&nbsp;&nbsp;$&nbsp;extresso ../data/resscripts/win98_shell32 &#8211;base=/windows/windows &#8211;output=out/<br/>
+<p>&nbsp;&nbsp;$&nbsp;extresso ../data/resscripts/win98_shell32 --base=/windows/windows --output=out/<br/>
 &nbsp;&nbsp;$&nbsp;find out/&nbsp;-type f | wc -l<br/>
 &nbsp;&nbsp;339<br/>
 &nbsp;&nbsp;$</p>

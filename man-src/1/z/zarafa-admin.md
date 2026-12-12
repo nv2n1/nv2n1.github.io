@@ -26,12 +26,12 @@ description: "zarafa-admin – Manages Zarafa users and stores."
 <dd> Create a new user, <i>-p</i>, <i>-f</i> and <i>-e</i> options are required, <i>-a</i> and <i>-n</i> parameters are optional. To set a password using a password prompt, use the <i>-P</i> option in stead of <i>-p</i>.</dd></dl>
 <p> <code>-d</code> <i>username</i></p>
 <dl>
-<dd> Delete a user. No other options are needed. The deleted store of the user will be marked as orphan store and can be restored with <i>&#8211;hook-store</i></dd></dl>
+<dd> Delete a user. No other options are needed. The deleted store of the user will be marked as orphan store and can be restored with <i>--hook-store</i></dd></dl>
 <p> <code>-u</code> <i>username</i></p>
 <dl>
-<dd> Update user information. Valid parameters are: <i>[-p|-P]</i>, <i>-f</i>, <i>-e</i>, <i>-a</i>, <i>-n</i> and <i>-U</i> to update user information. Use: <i>&#8211;qo</i>, <i>&#8211;qw</i>, <i>&#8211;qs</i> or <i>&#8211;qh</i> to set quota levels. Use 0 with quota options to set as &#8216;unlimited&#8217;. </dd>
-<p> <i>&#8211;enable-feature</i> and <i>&#8211;disable-feature</i> to enable or disable specific features for users. </p>
-<p> This action is also required for all options to control the autoaccept of meeting requests. See the <i>&#8211;mr-accept</i>, <i>&#8211;mr-decline-conflict</i> and <i>&#8211;mr-decline-recurring</i> options.</dl>
+<dd> Update user information. Valid parameters are: <i>[-p|-P]</i>, <i>-f</i>, <i>-e</i>, <i>-a</i>, <i>-n</i> and <i>-U</i> to update user information. Use: <i>--qo</i>, <i>--qw</i>, <i>--qs</i> or <i>--qh</i> to set quota levels. Use 0 with quota options to set as &#8216;unlimited&#8217;. </dd>
+<p> <i>--enable-feature</i> and <i>--disable-feature</i> to enable or disable specific features for users. </p>
+<p> This action is also required for all options to control the autoaccept of meeting requests. See the <i>--mr-accept</i>, <i>--mr-decline-conflict</i> and <i>--mr-decline-recurring</i> options.</dl>
 <p> <code>-g</code> <i>groupname</i></p>
 <dl>
 <dd> Create a new group. Valid parameters are: <i>-e</i></dd></dl>
@@ -59,22 +59,22 @@ description: "zarafa-admin – Manages Zarafa users and stores."
 <p> This option is only available in multi-tenancy Zarafa</dl>
 <p> <code>--details</code> <i>name</i></p>
 <dl>
-<dd> Show all the details of a user, showing the fullname, e-mailaddress, active state, administator state, group memberships and quota settings. Optionally use <i>&#8211;type</i> to indicate for what kind of object the details are being requested. </dd>
+<dd> Show all the details of a user, showing the fullname, e-mailaddress, active state, administator state, group memberships and quota settings. Optionally use <i>--type</i> to indicate for what kind of object the details are being requested. </dd>
 <p> Note: This function does not synchronize with the external user plugin. Thus changes from e.g. LDAP will not be set during this function.</dl>
 <p> <code>--type</code> <i>type</i></p>
 <dl>
-<dd> Additional argument for <i>&#8211;details</i>. The argument with this option indicates for what type of object the details are being requested. Allowed values are <i>&#8216;user&#8217;</i>, <i>&#8216;group&#8217;</i> or <i>&#8216;company&#8217;</i> When this option is not used, it defaults to <i>&#8216;user&#8217;</i></dd></dl>
+<dd> Additional argument for <i>--details</i>. The argument with this option indicates for what type of object the details are being requested. Allowed values are <i>&#8216;user&#8217;</i>, <i>&#8216;group&#8217;</i> or <i>&#8216;company&#8217;</i> When this option is not used, it defaults to <i>&#8216;user&#8217;</i></dd></dl>
 <p> <code>--create-company</code> <i>companyname</i></p>
 <dl>
 <dd> Create a new tenant space. </dd>
-<p> Use: <i>&#8211;qo</i>, <i>&#8211;qw</i>, <i>&#8211;qs</i>, <i>&#8211;qh</i> to set quota levels for the tenant. </p>
-<p> Use: <i>&#8211;udqo</i>, <i>&#8211;udqw</i>, <i>&#8211;udqs</i>, <i>&#8211;udqh</i> to set the default quota levels for the users inside the tenant. </p>
+<p> Use: <i>--qo</i>, <i>--qw</i>, <i>--qs</i>, <i>--qh</i> to set quota levels for the tenant. </p>
+<p> Use: <i>--udqo</i>, <i>--udqw</i>, <i>--udqs</i>, <i>--udqh</i> to set the default quota levels for the users inside the tenant. </p>
 <p> This option is only available in multi-tenancy Zarafa.</dl>
 <p> <code>--update-company</code> <i>companyname</i></p>
 <dl>
 <dd> Update an existing tenant space. </dd>
-<p> Use: <i>&#8211;qo</i>, <i>&#8211;qw</i>, <i>&#8211;qs</i>, <i>&#8211;qh</i> to set quota levels for the tenant. </p>
-<p> Use: <i>&#8211;udqo</i>, <i>&#8211;udqw</i>, <i>&#8211;udqs</i>, <i>&#8211;udqh</i> to set the default quota levels for the users inside the . </p>
+<p> Use: <i>--qo</i>, <i>--qw</i>, <i>--qs</i>, <i>--qh</i> to set quota levels for the tenant. </p>
+<p> Use: <i>--udqo</i>, <i>--udqw</i>, <i>--udqs</i>, <i>--udqh</i> to set the default quota levels for the users inside the . </p>
 <p> This option is only available in multi-tenancy Zarafa.</dl>
 <p> <code>--delete-company</code> <i>companyname</i></p>
 <dl>
@@ -131,11 +131,11 @@ description: "zarafa-admin – Manages Zarafa users and stores."
 <dd> List all additional recipients for a tenant quota warning email. Use <i>-I</i> to request the recipient list for a particular tenant space</dd></dl>
 <p> <code>--list-sendas</code> <i>user</i></p>
 <dl>
-<dd> List all users who are able to directly send an email as <i>user</i>. This has been set in the LDAP server, or with the <code>--add-sendas</code> command for Unix and DB plugins. Optionally use <i>&#8211;type</i> to indicate for what kind of object the sendas details are being requested.</dd></dl>
+<dd> List all users who are able to directly send an email as <i>user</i>. This has been set in the LDAP server, or with the <code>--add-sendas</code> command for Unix and DB plugins. Optionally use <i>--type</i> to indicate for what kind of object the sendas details are being requested.</dd></dl>
 <p> <code>--clear-cache</code></p>
 <dl>
 <dd> Clears the server&#8217;s caches. All data cached inside the zarafa-server is cleared. Although this can never cause any data loss, it can affect the performance of your server, since any data requested after the cache is cleared needs to be re-requested from the database or LDAP server. Normally this option is never needed; it is mostly used as a diagnostics tool. </dd>
-<p> Optionally use <i>&#8211;clear-cache=</i> to specify a set of purge options. The following options can be used:</p>
+<p> Optionally use <i>--clear-cache=</i> to specify a set of purge options. The following options can be used:</p>
 <dl>
 <dd> 0x0000 Release no longer used memory back to the kernel</dd></dl>
 <dl>
@@ -259,19 +259,19 @@ description: "zarafa-admin – Manages Zarafa users and stores."
 <dd> Specified that meeting requests should automatically be accepted for a user. This means that when a meeting request is sent to this user when specified as being a &#8216;resource&#8217;, the request will directly be honoured and written to the calendar. This is a client-side action and this setting therefore does not affect actual meeting requests being delivered via zarafa-dagent. The user on which to operate is select using the <i>-u</i> switch.</dd></dl>
 <p> <code>--mr-decline-conflict</code> <i>[yes|y|1 / no|n|0]</i></p>
 <dl>
-<dd> This option only has effect when &#8211;mr-accept=yes is in effect. When specifying &#8211;mr-decline-conflict, meeting requests that conflict with an existing meeting will be declined. The user on which to operate is select using the <i>-u</i> switch.</dd></dl>
+<dd> This option only has effect when --mr-accept=yes is in effect. When specifying --mr-decline-conflict, meeting requests that conflict with an existing meeting will be declined. The user on which to operate is select using the <i>-u</i> switch.</dd></dl>
 <p> <code>--mr-decline-recurring</code> <i>[yes|y|1 / no|n|0]</i></p>
 <dl>
-<dd> This option only has effect when &#8211;mr-accept=yes is in effect. When specifying &#8211;mr-decline-recurring, meeting requests that are recurring will be declined. The user on which to operate is select using the <i>-u</i> switch.</dd></dl>
+<dd> This option only has effect when --mr-accept=yes is in effect. When specifying --mr-decline-recurring, meeting requests that are recurring will be declined. The user on which to operate is select using the <i>-u</i> switch.</dd></dl>
 <p> <code>--add-sendas</code> <i>sender</i></p>
 <dl>
-<dd> Add user <i>sender</i> to the list of the senders you&#8217;re updating as a &#8216;send as&#8217; user. The <i>sender</i> can now send mails under the updated user&#8217;s name, unless the updated user sets the <i>sender</i> as a delegate. When the <i>sender</i> is a delegate, the mail will be sent with &#8216;On behalf of&#8217; markings in the email. This option is only valid with the <i>-u</i> and <i>&#8211;update-group </i> update action.</dd></dl>
+<dd> Add user <i>sender</i> to the list of the senders you&#8217;re updating as a &#8216;send as&#8217; user. The <i>sender</i> can now send mails under the updated user&#8217;s name, unless the updated user sets the <i>sender</i> as a delegate. When the <i>sender</i> is a delegate, the mail will be sent with &#8216;On behalf of&#8217; markings in the email. This option is only valid with the <i>-u</i> and <i>--update-group </i> update action.</dd></dl>
 <p> <code>--del-sendas</code> <i>sender</i></p>
 <dl>
-<dd> Remove user <i>sender</i> from the list of the senders you&#8217;re updating as a &#8216;send as&#8217; user. This option is only valid with the <i>-u</i> and <i>&#8211;update-group </i>update action.</dd></dl>
+<dd> Remove user <i>sender</i> from the list of the senders you&#8217;re updating as a &#8216;send as&#8217; user. This option is only valid with the <i>-u</i> and <i>--update-group </i>update action.</dd></dl>
 <p> <code>--lang</code> <i>language</i></p>
 <dl>
-<dd> Use <i>language</i> to create new stores; this means that folders in the new store will be in the language specified. Only valid in combination with &#8211;create-store. When this options in not specified, the system default will be selected according the LC_* and LANG environment variables, depending on your OS.</dd></dl>
+<dd> Use <i>language</i> to create new stores; this means that folders in the new store will be in the language specified. Only valid in combination with --create-store. When this options in not specified, the system default will be selected according the LC_* and LANG environment variables, depending on your OS.</dd></dl>
 <p> Other options to control the connection to the zarafa-server are: </p>
 <p> <code>--host</code>, <code>-h</code> <i>path</i></p>
 <dl>

@@ -26,7 +26,7 @@ description: "tpm_nvread"
 <dd>Use a secret of all zeros (20 bytes of zeros) as either the NVRAM area or owner secret.</dd>
 <dt><code>-p, --password</code></dt>
 <dd>Depending on what type of authentication is required for the NVRAM area, this must either be the NVRAM area or owner password. </dd>
-<p> A password may be directly provided for example by using &#8216;&#8211;password=password&#8217; or &#8216;-ppassword&#8217;. If no password is provided then the program will prompt the user for the password.</p>
+<p> A password may be directly provided for example by using &#8216;--password=password&#8217; or &#8216;-ppassword&#8217;. If no password is provided then the program will prompt the user for the password.</p>
 <dt><code>-i, --index</code></dt>
 <dd>The index of the NVRAM area. The parameter may either be a decimal number or a hexadecimal number starting with &#8216;0x&#8217;.</dd>
 <dt><code>-s, --size</code></dt>

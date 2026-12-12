@@ -39,7 +39,7 @@ description: "pam_winbind – PAM module for Winbind"
 <dd>Gives detailed PAM state debugging output to syslog.</dd></dl>
 <p> require_membership_of=[SID or NAME]</p>
 <dl>
-<dd>If this option is set, pam_winbind will only succeed if the user is a member of the given SID or NAME. A SID can be either a group-SID, an alias-SID or even an user-SID. It is also possible to give a NAME instead of the SID. That name must have the form: <i>MYDOMAIN\mygroup</i> or <i>MYDOMAIN\myuser</i>. pam_winbind will, in that case, lookup the SID internally. Note that NAME may not contain any spaces. It is thus recommended to only use SIDs. You can verify the list of SIDs a user is a member of with wbinfo &#8211;user-sids=SID. </dd>
+<dd>If this option is set, pam_winbind will only succeed if the user is a member of the given SID or NAME. A SID can be either a group-SID, an alias-SID or even an user-SID. It is also possible to give a NAME instead of the SID. That name must have the form: <i>MYDOMAIN\mygroup</i> or <i>MYDOMAIN\myuser</i>. pam_winbind will, in that case, lookup the SID internally. Note that NAME may not contain any spaces. It is thus recommended to only use SIDs. You can verify the list of SIDs a user is a member of with wbinfo --user-sids=SID. </dd>
 <p> This option must only be specified on a auth module declaration, as it only operates in conjunction with password authentication.</dl>
 <p> use_first_pass</p>
 <dl>

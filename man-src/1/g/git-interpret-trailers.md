@@ -33,37 +33,37 @@ token: value
 <p> When reading trailers, there can be whitespaces after the token, the separator and the value. There can also be whitespaces inside the token and the value. The value may be split over multiple lines with each subsequent line starting with whitespace, like the &quot;folding&quot; in RFC 822. </p>
 <p> Note that <i>trailers</i> do not follow and are not intended to follow many rules for RFC 822 headers. For example they do not follow the encoding rules and probably many other rules.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;in-place</p>
+<p> --in-place</p>
 <dl>
 <dd> Edit the files in place.</dd></dl>
-<p> &#8211;trim-empty</p>
+<p> --trim-empty</p>
 <dl>
 <dd> If the &lt;value&gt; part of any trailer contains only whitespace, the whole trailer will be removed from the resulting message. This applies to existing trailers as well as new trailers.</dd></dl>
-<p> &#8211;trailer &lt;token&gt;[(=|:)&lt;value&gt;]</p>
+<p> --trailer &lt;token&gt;[(=|:)&lt;value&gt;]</p>
 <dl>
 <dd> Specify a (&lt;token&gt;, &lt;value&gt;) pair that should be applied as a trailer to the input messages. See the description of this command.</dd></dl>
-<p> &#8211;where &lt;placement&gt;, &#8211;no-where</p>
+<p> --where &lt;placement&gt;, --no-where</p>
 <dl>
-<dd> Specify where all new trailers will be added. A setting provided with <i>&#8211;where</i> overrides all configuration variables and applies to all <i>&#8211;trailer</i> options until the next occurrence of <i>&#8211;where</i> or <i>&#8211;no-where</i>. Possible values are <code>after</code>, <code>before</code>, <code>end</code> or <code>start</code>.</dd></dl>
-<p> &#8211;if-exists &lt;action&gt;, &#8211;no-if-exists</p>
+<dd> Specify where all new trailers will be added. A setting provided with <i>--where</i> overrides all configuration variables and applies to all <i>--trailer</i> options until the next occurrence of <i>--where</i> or <i>--no-where</i>. Possible values are <code>after</code>, <code>before</code>, <code>end</code> or <code>start</code>.</dd></dl>
+<p> --if-exists &lt;action&gt;, --no-if-exists</p>
 <dl>
-<dd> Specify what action will be performed when there is already at least one trailer with the same &lt;token&gt; in the message. A setting provided with <i>&#8211;if-exists</i> overrides all configuration variables and applies to all <i>&#8211;trailer</i> options until the next occurrence of <i>&#8211;if-exists</i> or <i>&#8211;no-if-exists</i>. Possible actions are <code>addIfDifferent</code>, <code>addIfDifferentNeighbor</code>, <code>add</code>, <code>replace</code> and <code>doNothing</code>.</dd></dl>
-<p> &#8211;if-missing &lt;action&gt;, &#8211;no-if-missing</p>
+<dd> Specify what action will be performed when there is already at least one trailer with the same &lt;token&gt; in the message. A setting provided with <i>--if-exists</i> overrides all configuration variables and applies to all <i>--trailer</i> options until the next occurrence of <i>--if-exists</i> or <i>--no-if-exists</i>. Possible actions are <code>addIfDifferent</code>, <code>addIfDifferentNeighbor</code>, <code>add</code>, <code>replace</code> and <code>doNothing</code>.</dd></dl>
+<p> --if-missing &lt;action&gt;, --no-if-missing</p>
 <dl>
-<dd> Specify what action will be performed when there is no other trailer with the same &lt;token&gt; in the message. A setting provided with <i>&#8211;if-missing</i> overrides all configuration variables and applies to all <i>&#8211;trailer</i> options until the next occurrence of <i>&#8211;if-missing</i> or <i>&#8211;no-if-missing</i>. Possible actions are <code>doNothing</code> or <code>add</code>.</dd></dl>
-<p> &#8211;only-trailers</p>
+<dd> Specify what action will be performed when there is no other trailer with the same &lt;token&gt; in the message. A setting provided with <i>--if-missing</i> overrides all configuration variables and applies to all <i>--trailer</i> options until the next occurrence of <i>--if-missing</i> or <i>--no-if-missing</i>. Possible actions are <code>doNothing</code> or <code>add</code>.</dd></dl>
+<p> --only-trailers</p>
 <dl>
 <dd> Output only the trailers, not any other parts of the input.</dd></dl>
-<p> &#8211;only-input</p>
+<p> --only-input</p>
 <dl>
 <dd> Output only trailers that exist in the input; do not add any from the command-line or by following configured <code>trailer.*</code> rules.</dd></dl>
-<p> &#8211;unfold</p>
+<p> --unfold</p>
 <dl>
 <dd> Remove any whitespace-continuation in trailers, so that each trailer appears on a line by itself with its full content.</dd></dl>
-<p> &#8211;parse</p>
+<p> --parse</p>
 <dl>
 <dd> A convenience alias for <code>--only-trailers --only-input --unfold</code>.</dd></dl>
-<p> &#8211;no-divider</p>
+<p> --no-divider</p>
 <dl>
 <dd> Do not treat <code>&#8212;</code> as the end of the commit message. Use this when you know your input contains just the commit message itself (and not an email or the output of <code>git format-patch</code>).</dd></dl>
 <h2>CONFIGURATION VARIABLES</h2>
@@ -115,9 +115,9 @@ token: value
 <p> When both <i>trailer.&lt;token&gt;.cmd</i> and <i>trailer.&lt;token&gt;.command</i> are given for the same &lt;token&gt;, <i>trailer.&lt;token&gt;.cmd</i> is used and <i>trailer.&lt;token&gt;.command</i> is ignored.</dl>
 <p> trailer.&lt;token&gt;.cmd</p>
 <dl>
-<dd> This option can be used to specify a shell command that will be called: once to automatically add a trailer with the specified &lt;token&gt;, and then each time a <i>&#8211;trailer &lt;token&gt;=&lt;value&gt;</i> argument to modify the &lt;value&gt; of the trailer that this option would produce. </dd>
-<p> When the specified command is first called to add a trailer with the specified &lt;token&gt;, the behavior is as if a special <i>&#8211;trailer &lt;token&gt;=&lt;value&gt;</i> argument was added at the beginning of the &quot;git interpret-trailers&quot; command, where &lt;value&gt; is taken to be the standard output of the command with any leading and trailing whitespace trimmed off. </p>
-<p> If some <i>&#8211;trailer &lt;token&gt;=&lt;value&gt;</i> arguments are also passed on the command line, the command is called again once for each of these arguments with the same &lt;token&gt;. And the &lt;value&gt; part of these arguments, if any, will be passed to the command as its first argument. This way the command can produce a &lt;value&gt; computed from the &lt;value&gt; passed in the <i>&#8211;trailer &lt;token&gt;=&lt;value&gt;</i> argument.</dl>
+<dd> This option can be used to specify a shell command that will be called: once to automatically add a trailer with the specified &lt;token&gt;, and then each time a <i>--trailer &lt;token&gt;=&lt;value&gt;</i> argument to modify the &lt;value&gt; of the trailer that this option would produce. </dd>
+<p> When the specified command is first called to add a trailer with the specified &lt;token&gt;, the behavior is as if a special <i>--trailer &lt;token&gt;=&lt;value&gt;</i> argument was added at the beginning of the &quot;git interpret-trailers&quot; command, where &lt;value&gt; is taken to be the standard output of the command with any leading and trailing whitespace trimmed off. </p>
+<p> If some <i>--trailer &lt;token&gt;=&lt;value&gt;</i> arguments are also passed on the command line, the command is called again once for each of these arguments with the same &lt;token&gt;. And the &lt;value&gt; part of these arguments, if any, will be passed to the command as its first argument. This way the command can produce a &lt;value&gt; computed from the &lt;value&gt; passed in the <i>--trailer &lt;token&gt;=&lt;value&gt;</i> argument.</dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dd> &bull; Configure a <i>sign</i> trailer with a <i>Signed-off-by</i> key, and then add two of these trailers to a message: </dd>
@@ -127,7 +127,7 @@ $ git config trailer.sign.key &#8220;Signed-off-by&#8221; $ cat msg.txt<br/>
         subject<br/>
             message<br/>
                 $ cat msg.txt |<br/>
-    git interpret &#8211; trailers&#8211; trailer &#8216;sign: Alice &lt;alice [at] example.com&gt;&#8217; &#8211;trailer &#8216;sign: Bob &lt;bob [at] example.com&gt;&#8217; subject message Signed &#8211; off &#8211; by : Alice&lt;alice[at] example.com&gt; Signed &#8211; off &#8211; by : Bob&lt;bob[at] example.com&gt;
+    git interpret &#8211; trailers&#8211; trailer &#8216;sign: Alice &lt;alice [at] example.com&gt;&#8217; --trailer &#8216;sign: Bob &lt;bob [at] example.com&gt;&#8217; subject message Signed &#8211; off &#8211; by : Alice&lt;alice[at] example.com&gt; Signed &#8211; off &#8211; by : Bob&lt;bob[at] example.com&gt;
 </dd></dl>
 </dl>
 <dl>
@@ -138,14 +138,14 @@ $ cat msg.txt<br/>
         subject<br/>
             message<br/>
                 Signed &#8211;<br/>
-    off &#8211; by : Bob&lt;bob[at] example.com&gt; $ git interpret &#8211; trailers&#8211; trailer &#8216;Acked-by: Alice &lt;alice [at] example.com&gt;&#8217; &#8211;in &#8211; place msg.txt $ cat msg.txt subject message Signed &#8211; off &#8211; by : Bob&lt;bob[at] example.com&gt; Acked &#8211; by : Alice&lt;alice[at] example.com&gt;
+    off &#8211; by : Bob&lt;bob[at] example.com&gt; $ git interpret &#8211; trailers&#8211; trailer &#8216;Acked-by: Alice &lt;alice [at] example.com&gt;&#8217; --in &#8211; place msg.txt $ cat msg.txt subject message Signed &#8211; off &#8211; by : Bob&lt;bob[at] example.com&gt; Acked &#8211; by : Alice&lt;alice[at] example.com&gt;
 </dd></dl>
 </dl>
 <dl>
 <dd> &bull; Extract the last commit as a patch, and add a <i>Cc</i> and a <i>Reviewed-by</i> trailer to it: </dd>
 <dl>
 <dd>
-$ git format &#8211; patch &#8211; 1 0001 &#8211; foo.patch $ git interpret &#8211; trailers&#8211; trailer &#8216;Cc: Alice &lt;alice [at] example.com&gt;&#8217; &#8211;trailer &#8216;Reviewed-by: Bob &lt;bob [at] example.com&gt;&#8217; 0001 &#8211; foo.patch &gt; 0001 &#8211; bar.patch
+$ git format &#8211; patch &#8211; 1 0001 &#8211; foo.patch $ git interpret &#8211; trailers&#8211; trailer &#8216;Cc: Alice &lt;alice [at] example.com&gt;&#8217; --trailer &#8216;Reviewed-by: Bob &lt;bob [at] example.com&gt;&#8217; 0001 &#8211; foo.patch &gt; 0001 &#8211; bar.patch
 </dd></dl>
 </dl>
 <dl>
@@ -186,7 +186,7 @@ Fix #42
 $ cat ~ / bin / glog &#8211; find &#8211; author<br/>
 #!/ bin / sh<br/>
                                   test &#8211;<br/>
-    n &#8220;$1&#8221; &amp;&amp;git log&#8211; author = &#8220;$1&#8221; &#8211;pretty = &#8220;%an &lt;%ae&gt;&#8221; &#8211; 1 || true $ git config trailer.help.key &#8220;Helped-by: &#8221; $ git config trailer.help.ifExists &#8220;addIfDifferentNeighbor&#8221; $ git config trailer.help.cmd &#8220;~/bin/glog-find-author&#8221; $ git interpret &#8211; trailers&#8211; trailer = &#8220;help:Junio&#8221; &#8211;trailer = &#8220;help:Couder&#8221; &lt;&lt; EOF &gt; subject &gt;&gt; message &gt;&gt; EOF<br/>
+    n &#8220;$1&#8221; &amp;&amp;git log&#8211; author = &#8220;$1&#8221; --pretty = &#8220;%an &lt;%ae&gt;&#8221; &#8211; 1 || true $ git config trailer.help.key &#8220;Helped-by: &#8221; $ git config trailer.help.ifExists &#8220;addIfDifferentNeighbor&#8221; $ git config trailer.help.cmd &#8220;~/bin/glog-find-author&#8221; $ git interpret &#8211; trailers&#8211; trailer = &#8220;help:Junio&#8221; --trailer = &#8220;help:Couder&#8221; &lt;&lt; EOF &gt; subject &gt;&gt; message &gt;&gt; EOF<br/>
                                                                                                                                                                                                                                                                                                                                                             subject<br/>
                                                                                                                                                                                                                                                                                                                                                                 message<br/>
                                                                                                                                                                                                                                                                                                                                                                     Helped &#8211;<br/>
@@ -202,7 +202,7 @@ $ cat ~ / bin / glog &#8211; find &#8211; author<br/>
 $ cat ~ / bin / glog &#8211; grep<br/>
 #!/ bin / sh<br/>
                            test &#8211;<br/>
-    n &#8220;$1&#8221; &amp;&amp;git log&#8211; grep &#8220;$1&#8221; &#8211;pretty = reference &#8211; 1 || true $ git config trailer.ref.key &#8220;Reference-to: &#8221; $ git config trailer.ref.ifExists &#8220;replace&#8221; $ git config trailer.ref.cmd &#8220;~/bin/glog-grep&#8221; $ git interpret &#8211; trailers&#8211; trailer = &#8220;ref:Add copyright notices.&#8221; &lt;&lt; EOF &gt; subject &gt;&gt; message &gt;&gt; EOF<br/>
+    n &#8220;$1&#8221; &amp;&amp;git log&#8211; grep &#8220;$1&#8221; --pretty = reference &#8211; 1 || true $ git config trailer.ref.key &#8220;Reference-to: &#8221; $ git config trailer.ref.ifExists &#8220;replace&#8221; $ git config trailer.ref.cmd &#8220;~/bin/glog-grep&#8221; $ git interpret &#8211; trailers&#8211; trailer = &#8220;ref:Add copyright notices.&#8221; &lt;&lt; EOF &gt; subject &gt;&gt; message &gt;&gt; EOF<br/>
                                                                                                                                                                                                                                                                                                                       subject<br/>
                                                                                                                                                                                                                                                                                                                           message<br/>
                                                                                                                                                                                                                                                                                                                               Reference &#8211;<br/>

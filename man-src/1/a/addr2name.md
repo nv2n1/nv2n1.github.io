@@ -27,7 +27,7 @@ description: "addr2name, name2addr – perform DNS lookups from scripts"
 <dt><code>-m</code> or <code>--multiple</code></dt>
 <dd> Normally, if a name yields multiple results, only the first one is printed. With this optional parameter, all results will be printed on a single line, separated by spaces. </dd>
 <dt><code>-n</code> or <code>--numeric</code></dt>
-<dd> Prevent forward hostname lookup. This ensures that the input names are numeric addresses, which do not need to be looked up. Typically used along with the &#8211;reverse option to convert numerical addresses to canonical hostnames. </dd>
+<dd> Prevent forward hostname lookup. This ensures that the input names are numeric addresses, which do not need to be looked up. Typically used along with the --reverse option to convert numerical addresses to canonical hostnames. </dd>
 <dt><code>-r</code> or <code>--reverse</code></dt>
 <dd> Perform a reverse DNS lookup (enabled implicitly with <code>addr2name</code>). <code>addr2name</code> prints numerical resolved addresses by default instead. </dd>
 <dt><code>--version</code></dt>

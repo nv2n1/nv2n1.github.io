@@ -13,7 +13,7 @@ description: "euca-describe-image-attribute – Show information about an attrib
 <p> euca-describe-image-attribute</p>
 <dl>
 <dt>(<code>-l</code> | <code>-p</code> | <code>-B</code> | <code>--kernel</code> | <code>--ramdisk</code> | <code>--description</code>)</dt>
-<dd> [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] IMAGE</dd></dl>
+<dd> [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] IMAGE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Show information about an attribute of an image</p>
 <h3>positional arguments:</h3>

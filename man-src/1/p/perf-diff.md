@@ -18,54 +18,54 @@ perf diff[baseline file][data file1][[data file2]...]
 <p> If no parameters are passed it will assume perf.data.old and perf.data. </p>
 <p> The differential profile is displayed only for events matching both specified perf.data files.</p>
 <h2>OPTIONS</h2>
-<p> -D, &#8211;dump-raw-trace</p>
+<p> -D, --dump-raw-trace</p>
 <dl>
 <dd> Dump raw trace in ASCII.</dd></dl>
-<p> -m, &#8211;modules</p>
+<p> -m, --modules</p>
 <dl>
 <dd> Load module symbols. WARNING: use only with -k and LIVE kernel</dd></dl>
-<p> -d, &#8211;dsos=</p>
+<p> -d, --dsos=</p>
 <dl>
-<dd> Only consider symbols in these dsos. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the Baseline/Delta column. See &#8211;percentage for more info.</dd></dl>
-<p> -C, &#8211;comms=</p>
+<dd> Only consider symbols in these dsos. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the Baseline/Delta column. See --percentage for more info.</dd></dl>
+<p> -C, --comms=</p>
 <dl>
-<dd> Only consider symbols in these comms. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the Baseline/Delta column. See &#8211;percentage for more info.</dd></dl>
-<p> -S, &#8211;symbols=</p>
+<dd> Only consider symbols in these comms. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the Baseline/Delta column. See --percentage for more info.</dd></dl>
+<p> -S, --symbols=</p>
 <dl>
-<dd> Only consider these symbols. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the Baseline/Delta column. See &#8211;percentage for more info.</dd></dl>
-<p> -s, &#8211;sort=</p>
+<dd> Only consider these symbols. CSV that understands m[blue]<code>file://filename</code>m[] entries. This option will affect the percentage of the Baseline/Delta column. See --percentage for more info.</dd></dl>
+<p> -s, --sort=</p>
 <dl>
-<dd> Sort by key(s): pid, comm, dso, symbol, cpu, parent, srcline. Please see description of &#8211;sort in the perf-report man page.</dd></dl>
-<p> -t, &#8211;field-separator=</p>
+<dd> Sort by key(s): pid, comm, dso, symbol, cpu, parent, srcline. Please see description of --sort in the perf-report man page.</dd></dl>
+<p> -t, --field-separator=</p>
 <dl>
 <dd> Use a special separator character and don&#8217;t pad with spaces, replacing all occurrences of this separator in symbol names (and other output) with a <i>.</i> character, that thus it&#8217;s the only non valid separator.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be verbose, for instance, show the raw counts in addition to the diff.</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> Don&#8217;t complain, do it.</dd></dl>
-<p> &#8211;symfs=&lt;directory&gt;</p>
+<p> --symfs=&lt;directory&gt;</p>
 <dl>
 <dd> Look for files with symbols relative to this directory.</dd></dl>
-<p> -b, &#8211;baseline-only</p>
+<p> -b, --baseline-only</p>
 <dl>
 <dd> Show only items with match in baseline.</dd></dl>
-<p> -c, &#8211;compute</p>
+<p> -c, --compute</p>
 <dl>
 <dd> Differential computation selection &#8211; delta,ratio,wdiff (default is delta). See COMPARISON METHODS section for more info.</dd></dl>
-<p> -p, &#8211;period</p>
+<p> -p, --period</p>
 <dl>
 <dd> Show period values for both compared hist entries.</dd></dl>
-<p> -F, &#8211;formula</p>
+<p> -F, --formula</p>
 <dl>
 <dd> Show formula for given computation.</dd></dl>
-<p> -o, &#8211;order</p>
+<p> -o, --order</p>
 <dl>
 <dd> Specify compute sorting column number.</dd></dl>
-<p> &#8211;percentage</p>
+<p> --percentage</p>
 <dl>
-<dd> Determine how to display the overhead percentage of filtered entries. Filters can be applied by &#8211;comms, &#8211;dsos and/or &#8211;symbols options. </dd>
+<dd> Determine how to display the overhead percentage of filtered entries. Filters can be applied by --comms, --dsos and/or --symbols options. </dd>
 <dl>
 <dd>
 <pre>
@@ -116,7 +116,7 @@ d = A-&gt;period_percent - B-&gt;period_percent
 <dl>
 <dd> &bull; period_percent being the % of the hist entry period value within single data file</dd></dl>
 <dl>
-<dd> &bull; with filtering by -C, -d and/or -S, period_percent might be changed relative to how entries are filtered. Use &#8211;percentage=absolute to prevent such fluctuation.</dd></dl>
+<dd> &bull; with filtering by -C, -d and/or -S, period_percent might be changed relative to how entries are filtered. Use --percentage=absolute to prevent such fluctuation.</dd></dl>
 <h3>ratio</h3>
 <p> If specified the <i>Ratio</i> column is displayed with value <i>r</i> computed as: </p>
 <dl>

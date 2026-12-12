@@ -40,7 +40,7 @@ description: "bcmxcp_usb – Experimental driver for UPSes supporting the BCM/XC
 <h2>Experimental Driver</h2>
 <p>This driver has been tagged experimental, even if it has been reported to be stable. Thus it is not suitable for production systems and it is not built by default. This is mainly due to the fact that it is a new driver.</p>
 <h2>Installation</h2>
-<p>This driver is not built by default. You can build it by using &quot;configure &#8211;with-usb=yes&quot;. Note that it will also install other USB drivers. </p>
+<p>This driver is not built by default. You can build it by using &quot;configure --with-usb=yes&quot;. Note that it will also install other USB drivers. </p>
 <p> You also need to install manually the hotplug files (libhidups and libhid.usermap), generally in etc/hotplug/usb/, to address the permission settings problem. Lastly note that the libhidups file must have execution flag set (ie using chmod +x &#8230;).</p>
 <h2>Implementation</h2>
 <p>bcmxcp_usb only supports 1 UPS at this time. You can put the &quot;auto&quot; value for port in ups.conf, i.e.: </p>

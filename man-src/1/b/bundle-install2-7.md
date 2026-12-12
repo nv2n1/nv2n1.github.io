@@ -9,7 +9,7 @@ description: "bundle-install – Install the dependencies specified in your Gemf
 
 <p><code>bundle-install</code> &#8211; Install the dependencies specified in your Gemfile </p>
 <h2>Synopsis</h2>
-<p><code>bundle install</code> [&#8211;binstubs[=DIRECTORY]] [&#8211;clean] [&#8211;deployment] [&#8211;frozen] [&#8211;full-index] [&#8211;gemfile=GEMFILE] [&#8211;jobs=NUMBER] [&#8211;local] [&#8211;no-cache] [&#8211;no-prune] [&#8211;path PATH] [&#8211;quiet] [&#8211;redownload] [&#8211;retry=NUMBER] [&#8211;shebang] [&#8211;standalone[=GROUP[ GROUP&#8230;]]] [&#8211;system] [&#8211;trust-policy=POLICY] [&#8211;with=GROUP[ GROUP&#8230;]] [&#8211;without=GROUP[ GROUP&#8230;]]</p>
+<p><code>bundle install</code> [--binstubs[=DIRECTORY]] [--clean] [--deployment] [--frozen] [--full-index] [--gemfile=GEMFILE] [--jobs=NUMBER] [--local] [--no-cache] [--no-prune] [--path PATH] [--quiet] [--redownload] [--retry=NUMBER] [--shebang] [--standalone[=GROUP[ GROUP&#8230;]]] [--system] [--trust-policy=POLICY] [--with=GROUP[ GROUP&#8230;]] [--without=GROUP[ GROUP&#8230;]]</p>
 <h2>Description</h2>
 <p>Install the gems specified in your Gemfile(5). If this is the first time you run bundle install (and a <code>Gemfile.lock</code> does not exist), Bundler will fetch all remote sources, resolve dependencies and install all needed gems. </p>
 <p> If a <code>Gemfile.lock</code> does exist, and you have not updated your Gemfile(5), Bundler will fetch all remote sources, but use the dependencies specified in the <code>Gemfile.lock</code> instead of resolving dependencies. </p>
@@ -55,9 +55,9 @@ description: "bundle-install – Install the dependencies specified in your Gemf
 <dt><code>--trust-policy=[&lt;policy&gt;]</code></dt>
 <dd>Apply the Rubygems security policy <i>policy</i>, where policy is one of <code>HighSecurity</code>, <code>MediumSecurity</code>, <code>LowSecurity</code>, <code>AlmostNoSecurity</code>, or <code>NoSecurity</code>. For more details, please see the Rubygems signing documentation linked below in <i>SEE ALSO</i>.</dd>
 <dt><code>--with=&lt;list&gt;</code></dt>
-<dd>A space-separated list of groups referencing gems to install. If an optional group is given it is installed. If a group is given that is in the remembered list of groups given to &#8211;without, it is removed from that list.</dd>
+<dd>A space-separated list of groups referencing gems to install. If an optional group is given it is installed. If a group is given that is in the remembered list of groups given to --without, it is removed from that list.</dd>
 <dt><code>--without=&lt;list&gt;</code></dt>
-<dd>A space-separated list of groups referencing gems to skip during installation. If a group is given that is in the remembered list of groups given to &#8211;with, it is removed from that list.</dd></dl>
+<dd>A space-separated list of groups referencing gems to skip during installation. If a group is given that is in the remembered list of groups given to --with, it is removed from that list.</dd></dl>
 <h2>Deployment Mode</h2>
 <p>Bundler&#8217;s defaults are optimized for development. To switch to defaults optimized for deployment and for CI, use the <code>--deployment</code> flag. Do not activate deployment mode on development machines, as it will cause an error when the Gemfile(5) is modified.</p>
 <dl>

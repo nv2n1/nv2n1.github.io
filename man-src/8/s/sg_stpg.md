@@ -9,9 +9,9 @@ description: "sg_stpg – send SCSI SET TARGET PORT GROUPS command"
 
 <p>sg_stpg &#8211; send SCSI SET TARGET PORT GROUPS command</p>
 <h2>Synopsis</h2>
-<p><code>sg_stpg</code> [<i>&#8211;active</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;offline</i>] [<i>&#8211;optimized</i>] [<i>&#8211;raw</i>] [<i>&#8211;standby</i>] [<i>&#8211;state=S,S&#8230;</i>] [<i>&#8211;tp=P,P&#8230;</i>] [<i>&#8211;unavailable</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i></p>
+<p><code>sg_stpg</code> [<i>--active</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--offline</i>] [<i>--optimized</i>] [<i>--raw</i>] [<i>--standby</i>] [<i>--state=S,S&#8230;</i>] [<i>--tp=P,P&#8230;</i>] [<i>--unavailable</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
-<p>Send a SCSI SET TARGET PORT GROUPS command to <i>DEVICE</i>. This utility has different modes depending on whether the <i>&#8211;tp=</i> option is given. If <i>&#8211;tp=</i> is given then the SET TARGET PORT GROUPS command parameter block is built with a descriptor for each element in the list given to <i>&#8211;tp=</i>. The corresponding asymmetric access state value is either taken from the <i>&#8211;state=</i> list or, if that is not given, from one of the explicit state options (e.g. <i>&#8211;unavailable</i>), used repeatedly if required. If <i>&#8211;tp=</i> is not given then a sequence of SCSI commands are sent to the <i>DEVICE</i> leading up to the SET TARGET PORT GROUPS command. First an INQUIRY is sent to fetch the device identification VPD page to find the (primary) target port group associated with <i>DEVICE</i>. Then a REPORT TARGET PORT GROUPS command is issued to find the current state and whether a transition to the requested state is supported. If so the SET TARGET PORT GROUPS command is sent. Target port group access is described in SPC-4 found at <a rel="nofollow" href="http://www.t10.org">www.t10.org</a> in sections 5.8 and 5.16 (in rev 36e dated 2012/8/24). The SET TARGET PORT GROUPS command is also described in section 6.45 of that document. </p>
+<p>Send a SCSI SET TARGET PORT GROUPS command to <i>DEVICE</i>. This utility has different modes depending on whether the <i>--tp=</i> option is given. If <i>--tp=</i> is given then the SET TARGET PORT GROUPS command parameter block is built with a descriptor for each element in the list given to <i>--tp=</i>. The corresponding asymmetric access state value is either taken from the <i>--state=</i> list or, if that is not given, from one of the explicit state options (e.g. <i>--unavailable</i>), used repeatedly if required. If <i>--tp=</i> is not given then a sequence of SCSI commands are sent to the <i>DEVICE</i> leading up to the SET TARGET PORT GROUPS command. First an INQUIRY is sent to fetch the device identification VPD page to find the (primary) target port group associated with <i>DEVICE</i>. Then a REPORT TARGET PORT GROUPS command is issued to find the current state and whether a transition to the requested state is supported. If so the SET TARGET PORT GROUPS command is sent. Target port group access is described in SPC-4 found at <a rel="nofollow" href="http://www.t10.org">www.t10.org</a> in sections 5.8 and 5.16 (in rev 36e dated 2012/8/24). The SET TARGET PORT GROUPS command is also described in section 6.45 of that document. </p>
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well. The options are arranged in alphabetical order based on the long option name.</p>
 <dl>
@@ -24,7 +24,7 @@ description: "sg_stpg – send SCSI SET TARGET PORT GROUPS command"
 <dt><code>-O</code>, <code>-l</code>, <code>--offline</code></dt>
 <dd>set offline state. This is the appropriate state to set a target port to prior to removing the device. Note that a relative target port identifier should be given with this state (rather than a target port group identifier that all other states take).</dd>
 <dt><code>-o</code>, <code>--optimized</code></dt>
-<dd>set active/optimized state. If no other state options or <i>&#8211;tp=</i> option are given then active/optimized is the default state.</dd>
+<dd>set active/optimized state. If no other state options or <i>--tp=</i> option are given then active/optimized is the default state.</dd>
 <dt><code>-r</code>, <code>--raw</code></dt>
 <dd>output response to the REPORT TARGET PORT GROUPS command in binary to stdout then exit.</dd>
 <dt><code>-s</code>, <code>--standby</code></dt>
@@ -42,7 +42,7 @@ description: "sg_stpg – send SCSI SET TARGET PORT GROUPS command"
 <h2>Notes</h2>
 <p>The SET TARGET PORT GROUPS command should be supported whenever the TPGS value in a standard INQUIRY response is 2 or 3. [View with sg_inq utility.] </p>
 <p> Notice that the offline state is termed as a &quot;secondary target port asymmetric access state&quot; and takes a relative target port identifier (i.e. acts on a single target port). All the other states are termed as &quot;primary target port asymmetric access states&quot; and each takes a target port group identifier (i.e. acts on one or more target ports). </p>
-<p> When <i>&#8211;tp=</i> is given then the same number of elements should be given to the <i>&#8211;state=</i> option. If more than one list element is given to <i>&#8211;tp=</i> and an equal number of elements is _not_ given to the <i>&#8211;state=</i> option, then if only one state is specified then it is repeated.</p>
+<p> When <i>--tp=</i> is given then the same number of elements should be given to the <i>--state=</i> option. If more than one list element is given to <i>--tp=</i> and an equal number of elements is _not_ given to the <i>--state=</i> option, then if only one state is specified then it is repeated.</p>
 <h2>Exit Status</h2>
 <p>The exit status of sg_stpg is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
 <h2>Authors</h2>

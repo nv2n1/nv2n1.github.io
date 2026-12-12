@@ -78,7 +78,7 @@ description: "lsmcli – libStorageMgmt command line interface"
 <dt><code>-H</code>, <code>--human</code></dt>
 <dd> Print sizes in human readable format (e.g., KiB, MiB, GiB, TiB, PiB, EiB)</dd>
 <dt><code>-t</code> <i>&lt;SEP&gt;</i>, <code>--terse</code> <i>&lt;SEP&gt;</i></dt>
-<dd> Print output in terse form with &quot;SEP&quot; as a record separator without header unless &#8216;&#8211;header&#8217; defined.</dd>
+<dd> Print output in terse form with &quot;SEP&quot; as a record separator without header unless &#8216;--header&#8217; defined.</dd>
 <dt><code>--header</code></dt>
 <dd> Include the header with terse</dd>
 <dt><code>-e</code>, <code>--enum</code></dt>
@@ -88,7 +88,7 @@ description: "lsmcli – libStorageMgmt command line interface"
 <dt><code>-w</code> <i>&lt;WAIT&gt;</i>, <code>--wait</code>=<i>&lt;WAIT&gt;</i></dt>
 <dd> Command timeout value in ms (default = 30s)</dd>
 <dt><code>-b</code></dt>
-<dd> Run the command asynchronously instead of waiting for completion. The lsmcli command will exit with exit code(7) and job id will be written to STDOUT when a command is still executing on the storage array. Use &#8216;job-status &#8211;id <i>&lt;job id&gt;</i>&#8216; to inquire on the progress of the command. Some arrays or plugins might not support asynchronous operations, in those circumstances, -b will be ineffective. Command will wait until finished.</dd>
+<dd> Run the command asynchronously instead of waiting for completion. The lsmcli command will exit with exit code(7) and job id will be written to STDOUT when a command is still executing on the storage array. Use &#8216;job-status --id <i>&lt;job id&gt;</i>&#8216; to inquire on the progress of the command. Some arrays or plugins might not support asynchronous operations, in those circumstances, -b will be ineffective. Command will wait until finished.</dd>
 <dt><code>-s</code>, <code>--script</code></dt>
 <dd> Displaying data in script friendly way.<br/>
  Without this option, data is displayed in this manner (default): </dd>
@@ -127,13 +127,13 @@ description: "lsmcli – libStorageMgmt command line interface"
 <dt><code>--vol</code> <i>&lt;VOL_ID&gt;</i></dt>
 <dd> Search resources from volume with VOL_ID. Only supported by these types of resources: <code>VOLUMES</code>, <code>ACCESS_GROUPS</code>.<br/>
  To query volume masking status, please use this command:<br/>
-lsmcli list &#8211;type ACCESS_GROUPS &#8211;vol&nbsp;&lt;VOL_ID&gt;</dd>
+lsmcli list --type ACCESS_GROUPS --vol&nbsp;&lt;VOL_ID&gt;</dd>
 <dt><code>--disk</code> <i>&lt;DISK_ID&gt;</i></dt>
 <dd> Search resources from disk with DISK_ID. Only supported by these types of resources: <code>DISK</code>.</dd>
 <dt><code>--ag</code> <i>&lt;AG_ID&gt;</i></dt>
 <dd> Search resources from access group with AG_ID. Only supported by these types of resources: <code>ACCESS_GROUPS</code>, <code>VOLUMES</code>.<br/>
  To query volume masking status, please use this command:<br/>
-lsmcli list &#8211;type VOLUMES &#8211;ag&nbsp;&lt;AG_ID&gt;</dd>
+lsmcli list --type VOLUMES --ag&nbsp;&lt;AG_ID&gt;</dd>
 <dt><code>--fs</code> <i>&lt;FS_ID&gt;</i></dt>
 <dd> Search resources from file system with FS_ID. Only supported by these types of resources: <code>FS</code>.</dd>
 <dt><code>--nfs-export</code> <i>&lt;NFS_EXPORT_ID&gt;</i></dt>
@@ -450,7 +450,7 @@ lsmcli list &#8211;type VOLUMES &#8211;ag&nbsp;&lt;AG_ID&gt;</dd>
 <dd> Optional. Repeatable. Only remove dependencies on specific file(s), eg. &#8216;<code>--file fileA --file pathB</code>&#8216;. </dd>
 </dl>
 <h3>file-clone</h3>
-<p> Creates a clone of a file (thin provisioned). Note: &#8211;src and &#8211;dst need to be paired<br/>
+<p> Creates a clone of a file (thin provisioned). Note: --src and --dst need to be paired<br/>
 &nbsp;eg.&nbsp;&#8216;<code>--src fileA --src fileB --dst fileA_clone --dst fileB_clone</code>&#8216;.</p>
 <dl>
 <dt><code>--src</code> <i>&lt;SRC_FILE_PATH&gt;</i></dt>
@@ -524,21 +524,21 @@ lsmcli list &#8211;type VOLUMES &#8211;ag&nbsp;&lt;AG_ID&gt;</dd>
 </dl>
 <h2>ALIAS</h2>
 <h3>ls</h3>
-<p> Alias of &#8216;list &#8211;type systems&#8217;</p>
+<p> Alias of &#8216;list --type systems&#8217;</p>
 <h3>lp</h3>
-<p> Alias of &#8216;list &#8211;type pools&#8217;</p>
+<p> Alias of &#8216;list --type pools&#8217;</p>
 <h3>lv</h3>
-<p> Alias of &#8216;list &#8211;type volumes&#8217;</p>
+<p> Alias of &#8216;list --type volumes&#8217;</p>
 <h3>ld</h3>
-<p> Alias of &#8216;list &#8211;type disks&#8217;</p>
+<p> Alias of &#8216;list --type disks&#8217;</p>
 <h3>la</h3>
-<p> Alias of &#8216;list &#8211;type access_groups&#8217;</p>
+<p> Alias of &#8216;list --type access_groups&#8217;</p>
 <h3>lf</h3>
-<p> Alias of &#8216;list &#8211;type fs&#8217;</p>
+<p> Alias of &#8216;list --type fs&#8217;</p>
 <h3>lt</h3>
-<p> Alias of &#8216;list &#8211;type target_ports&#8217;</p>
+<p> Alias of &#8216;list --type target_ports&#8217;</p>
 <h3>lb</h3>
-<p> Alias of &#8216;list &#8211;type batteries&#8217;</p>
+<p> Alias of &#8216;list --type batteries&#8217;</p>
 <h3>c</h3>
 <p>&nbsp;Alias of&nbsp;&#8216;capabilities&#8217;</p>
 <h3>p</h3>

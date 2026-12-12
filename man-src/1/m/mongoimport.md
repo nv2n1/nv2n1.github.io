@@ -55,12 +55,12 @@ description: "mongoimport – MongoDB Import Utility"
 <dt><code>--sslPEMKeyFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the <code>.pem</code> file that contains both the SSL certificate and key. Specify the file name of the <code>.pem</code> file using relative or absolute paths. </p>
-<p> This option is required when using the <i>&#8211;ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
+<p> This option is required when using the <i>--ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslPEMKeyPassword &lt;value&gt;</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>&#8211;sslPEMKeyFile</i>). Use <i>&#8211;sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongoimport</code> will redact the password from all logging and reporting output. </p>
-<p> If the private key in the PEM file is encrypted and you do not specify <i>&#8211;sslPEMKeyPassword</i>, <code>mongoimport</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
+<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>--sslPEMKeyFile</i>). Use <i>--sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongoimport</code> will redact the password from all logging and reporting output. </p>
+<p> If the private key in the PEM file is encrypted and you do not specify <i>--sslPEMKeyPassword</i>, <code>mongoimport</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslCRLFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
@@ -72,7 +72,7 @@ description: "mongoimport – MongoDB Import Utility"
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslFIPSMode</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Directs <code>mongoimport</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>&#8211;sslFIPSMode</i>. </p>
+<p> Directs <code>mongoimport</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>--sslFIPSMode</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--username &lt;username&gt;, -u</code></dt>
 <dd> Specifies a username with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--password</code> and <code>--authenticationDatabase</code> options.</dd>
@@ -80,25 +80,25 @@ description: "mongoimport – MongoDB Import Utility"
 <dd> Specifies a password with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--username</code> and <code>--authenticationDatabase</code> options.</dd>
 <dt><code>--authenticationDatabase &lt;dbname&gt;</code></dt>
 <dd> New in version 2.4. </dd>
-<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongoimport</code> assumes that the database specified as the argument to the <i>&#8211;db</i> option holds the user&#8217;s credentials.</p>
+<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongoimport</code> assumes that the database specified as the argument to the <i>--db</i> option holds the user&#8217;s credentials.</p>
 <dt><code>--authenticationMechanism &lt;name&gt;</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Specifies the authentication mechanism. By default, the authentication mechanism is <code>MONGODB-CR</code>, which is the MongoDB challenge/response authentication mechanism. In MongoDB Enterprise, <code>mongoimport</code> also includes support for <code>GSSAPI</code> to handle Kerberos authentication. See <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication">http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication</a> for more information about Kerberos authentication.</p>
 <dt><code>--dbpath &lt;path&gt;</code></dt>
-<dd> Specifies the directory of the MongoDB data files. If used, the <i>&#8211;dbpath</i> option enables <code>mongoimport</code> to attach directly to local data files without a running <code>mongod</code>. When run with <i>&#8211;dbpath</i>, <code>mongoimport</code> locks access to the data directory. No <code>mongod</code> can access the same path while the process runs.</dd>
+<dd> Specifies the directory of the MongoDB data files. If used, the <i>--dbpath</i> option enables <code>mongoimport</code> to attach directly to local data files without a running <code>mongod</code>. When run with <i>--dbpath</i>, <code>mongoimport</code> locks access to the data directory. No <code>mongod</code> can access the same path while the process runs.</dd>
 <dt><code>--directoryperdb</code></dt>
-<dd> When used in conjunction with the corresponding option in <code>mongod</code>, allows <code>mongoimport</code> to access data from MongoDB instances that use an on-disk format where every database has a distinct directory. This option is only relevant when specifying the <i>&#8211;dbpath</i> option.</dd>
+<dd> When used in conjunction with the corresponding option in <code>mongod</code>, allows <code>mongoimport</code> to access data from MongoDB instances that use an on-disk format where every database has a distinct directory. This option is only relevant when specifying the <i>--dbpath</i> option.</dd>
 <dt><code>--journal</code></dt>
-<dd> Allows <code>mongoimport</code> operations to use the durability <i>journal</i> to ensure data files remain valid and recoverable. This option is only relevant when specifying the <i>&#8211;dbpath</i> option.</dd>
+<dd> Allows <code>mongoimport</code> operations to use the durability <i>journal</i> to ensure data files remain valid and recoverable. This option is only relevant when specifying the <i>--dbpath</i> option.</dd>
 <dt><code>--db &lt;database&gt;, -d</code></dt>
 <dd> Specifies the name of the database on which to run <code>mongoimport</code>.</dd>
 <dt><code>--collection &lt;collection&gt;, -c</code></dt>
 <dd> Specifies the collection to import. </dd>
-<p> New in version 2.6: If you do not specify <i>&#8211;collection</i>, <code>mongoimport</code> takes the collection name from the input filename. MongoDB omits the extension of the file from the collection name, if the input file has an extension. </p>
+<p> New in version 2.6: If you do not specify <i>--collection</i>, <code>mongoimport</code> takes the collection name from the input filename. MongoDB omits the extension of the file from the collection name, if the input file has an extension. </p>
 <dt><code>--fields &lt;field1[,field2]&gt;, -f</code></dt>
 <dd> Specify a comma separated list of field names when importing <i>csv</i> or <i>tsv</i> files that do not have field names in the first (i.e. header) line of the file.</dd>
 <dt><code>--fieldFile &lt;filename&gt;</code></dt>
-<dd> As an alternative to <i>&#8211;fields</i>, the <i>&#8211;fieldFile</i> option allows you to specify a file that holds a list of field names if your <i>csv</i> or <i>tsv</i> file does not include field names in the first line of the file (i.e. header). Place one field per line.</dd>
+<dd> As an alternative to <i>--fields</i>, the <i>--fieldFile</i> option allows you to specify a file that holds a list of field names if your <i>csv</i> or <i>tsv</i> file does not include field names in the first line of the file (i.e. header). Place one field per line.</dd>
 <dt><code>--ignoreBlanks</code></dt>
 <dd> Ignores empty fields in <i>csv</i> and <i>tsv</i> exports. If not specified, <code>mongoimport</code> creates fields without values in imported documents.</dd>
 <dt><code>--type &lt;json|csv|tsv&gt;</code></dt>
@@ -108,10 +108,10 @@ description: "mongoimport – MongoDB Import Utility"
 <dt><code>--drop</code></dt>
 <dd> Modifies the import process so that the target instance drops every collection before importing the collection from the input.</dd>
 <dt><code>--headerline</code></dt>
-<dd> If using <i>&#8211;type csv</i> or <i>&#8211;type tsv</i>, uses the first line as field names. Otherwise, <code>mongoimport</code> will import the first line as a distinct document.</dd>
+<dd> If using <i>--type csv</i> or <i>--type tsv</i>, uses the first line as field names. Otherwise, <code>mongoimport</code> will import the first line as a distinct document.</dd>
 <dt><code>--upsert</code></dt>
 <dd> Modifies the import process to update existing objects in the database if they match an imported object, while inserting all other objects. </dd>
-<p> If you do not specify a field or fields using the <i>&#8211;upsertFields</i> <code>mongoimport</code> will upsert on the basis of the <code>_id</code> field.</p>
+<p> If you do not specify a field or fields using the <i>--upsertFields</i> <code>mongoimport</code> will upsert on the basis of the <code>_id</code> field.</p>
 <dt><code>--upsertFields &lt;field1[,field2]&gt;</code></dt>
 <dd> Specifies a list of fields for the query portion of the <i>upsert</i>. Use this option if the <code>_id</code> fields in the existing documents don&#8217;t match the field in the document, but another field or field combination can uniquely identify documents as a basis for performing upsert operations. </dd>
 <p> To ensure adequate performance, indexes should exist for this field or fields.</p>
@@ -120,7 +120,7 @@ description: "mongoimport – MongoDB Import Utility"
 <p> Forces <code>mongoimport</code> to halt the import operation at the first error rather than continuing the operation despite errors.</p>
 <dt><code>--jsonArray</code></dt>
 <dd> Accepts the import of data expressed with multiple MongoDB documents within a single <i>JSON</i> array. </dd>
-<p> Used in conjunction with <i>mongoexport &#8211;jsonArray</i> to import data written as a single <i>JSON</i> array. Limited to imports of 16 MB or smaller.</dl>
+<p> Used in conjunction with <i>mongoexport --jsonArray</i> to import data written as a single <i>JSON</i> array. Limited to imports of 16 MB or smaller.</dl>
 <h2>USE</h2>
 <p> In this example, <code>mongoimport</code> imports the <i>csv</i> formatted data in the <code>/opt/backups/contacts.csv</code> into the collection <code>contacts</code> in the <code>users</code> database on the MongoDB instance running on the localhost port numbered <code>27017</code>. </p>
 <pre><code>
@@ -134,10 +134,10 @@ mongoimport --db users --type csv --file /opt/backups/contacts.csv
 <pre>
 mongoimport --collection contacts --file contacts.json
 </pre>
-<p> In the next example, <code>mongoimport</code> takes data passed to it on standard input (i.e. with a <code>|</code> pipe.) and imports it into the MongoDB datafiles located at <code>/srv/mongodb/</code>. if the import process encounters an error, the <code>mongoimport</code> will halt because of the <i>&#8211;stopOnError</i> option. </p>
+<p> In the next example, <code>mongoimport</code> takes data passed to it on standard input (i.e. with a <code>|</code> pipe.) and imports it into the MongoDB datafiles located at <code>/srv/mongodb/</code>. if the import process encounters an error, the <code>mongoimport</code> will halt because of the <i>--stopOnError</i> option. </p>
 <p>mongoimport&#8211; db sales&#8211; collection contacts&#8211; stopOnError&#8211; dbpath / srv / mongodb /</p>
 <p> In the final example, <code>mongoimport</code> imports data from the file <code>/opt/backups/mdb1-examplenet.json</code> into the collection <code>contacts</code> within the database <code>marketing</code> on a remote MongoDB database. This <code>mongoimport</code> accesses the <code>mongod</code> instance running on the host <code>mongodb1.example.net</code> over port <code>37017</code>, which requires the username <code>user</code> and the password <code>pass</code>. </p>
-<p>mongoimport&#8211; host mongodb1.example.net&#8211; port 37017 &#8211;username user&#8211; password pass&#8211; collection contacts&#8211; db marketing&#8211; file / opt / backups / mdb1 &#8211; examplenet.json</p>
+<p>mongoimport&#8211; host mongodb1.example.net&#8211; port 37017 --username user&#8211; password pass&#8211; collection contacts&#8211; db marketing&#8211; file / opt / backups / mdb1 &#8211; examplenet.json</p>
 <h2>TYPE FIDELITY</h2>
 <p> <code>WARNING:</code> <code>mongoimport</code> and <code>mongoexport</code> do not reliably preserve all rich <i>BSON</i> data types because <i>JSON</i> can only represent a subset of the types supported by BSON. As a result, data exported or imported with these tools may lose some measure of fidelity. See <a rel="nofollow" href="http://docs.mongodb.org/manual/reference/mongodb-extended-json">http://docs.mongodb.org/manual/reference/mongodb-extended-json</a> for more information. </p>
 <p> JSON can only represent a subset of the types supported by BSON. To preserve type information, <code>mongoimport</code> accepts <code>strict mode representation</code> for certain types. </p>

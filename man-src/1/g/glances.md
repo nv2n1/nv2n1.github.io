@@ -10,7 +10,7 @@ description: "glances – A cross-platform curses-based monitoring tool"
 
 <p> glances &#8211; A cross-platform curses-based monitoring tool</p>
 <h2>SYNOPSIS</h2>
-<p> <code>glances</code> [-bdehmnrsvyz1] [-B bind] [-c server] [-C conffile] [-p port] [-P password] [&#8211;password] [-t refresh] [-f file] [-o output]</p>
+<p> <code>glances</code> [-bdehmnrsvyz1] [-B bind] [-c server] [-C conffile] [-p port] [-P password] [--password] [-t refresh] [-f file] [-o output]</p>
 <h2>DESCRIPTION</h2>
 <p> Glances is a free (LGPL) cross-platform curses-based monitoring tool which aims to present a maximum of information in a minimum of space, ideally to fit in a classical 80&#215;24 terminal or higher to have additionnal information. </p>
 <p> Glances can adapt dynamically the displayed information depending on the terminal size. It can also work in a client/server mode for remote monitoring. </p>

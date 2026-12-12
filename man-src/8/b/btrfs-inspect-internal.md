@@ -20,7 +20,7 @@ description: "btrfs-inspect-internal – query various internal information"
 <p> Besides verification of the filesystem signature, there are no other sanity checks. The superblock checksum status is reported, the device item and filesystem UUIDs are checked and reported. </p>
 <dl>
 <dd> <code>Note</code> <br/>
- the meaning of option <i>-s</i> has changed in version 4.8 to be consistent with other tools to specify superblock copy rather the offset. The old way still works, but prints a warning. Please update your scripts to use <i>&#8211;bytenr</i> instead. The option <i>-i</i> has been deprecated. </dd>
+ the meaning of option <i>-s</i> has changed in version 4.8 to be consistent with other tools to specify superblock copy rather the offset. The old way still works, but prints a warning. Please update your scripts to use <i>--bytenr</i> instead. The option <i>-i</i> has been deprecated. </dd>
 </dl>
 <p> <code>Options</code> </p>
 <p> -f|&#8211;full</p>
@@ -31,8 +31,8 @@ description: "btrfs-inspect-internal – query various internal information"
 <dd>print information about all present superblock copies (cannot be used together with <i>-s</i> option)</dd></dl>
 <p> -i <i>&lt;super&gt;</i></p>
 <dl>
-<dd>(deprecated since 4.8, same behaviour as <i>&#8211;super</i>)</dd></dl>
-<p> &#8211;bytenr <i>&lt;bytenr&gt;</i></p>
+<dd>(deprecated since 4.8, same behaviour as <i>--super</i>)</dd></dl>
+<p> --bytenr <i>&lt;bytenr&gt;</i></p>
 <dl>
 <dd>specify offset to a superblock in a non-standard location at <i>bytenr</i>, useful for debugging (disables the <i>-f</i> option) </dd>
 <p> If there are multiple options specified, only the last one applies.</dl>
@@ -42,7 +42,7 @@ description: "btrfs-inspect-internal – query various internal information"
 <p> -s|&#8211;super <i>&lt;bytenr&gt;</i></p>
 <dl>
 <dd>(see compatibility note above) </dd>
-<p> specify which mirror to print, valid values are 0, 1 and 2 and the superblock must be present on the device with a valid signature, can be used together with <i>&#8211;force</i></dl>
+<p> specify which mirror to print, valid values are 0, 1 and 2 and the superblock must be present on the device with a valid signature, can be used together with <i>--force</i></dl>
 </dl>
 <p> <code>dump-tree</code> [options] <i>&lt;device&gt;</i> [device&#8230;]</p>
 <dl>
@@ -64,21 +64,21 @@ description: "btrfs-inspect-internal – query various internal information"
 <dd>print only short root node information, ie. the root tree keys</dd></dl>
 <p> -R|&#8211;backups</p>
 <dl>
-<dd>same as &#8211;roots plus print backup root info, ie. the backup root keys and the respective tree root block offset</dd></dl>
+<dd>same as --roots plus print backup root info, ie. the backup root keys and the respective tree root block offset</dd></dl>
 <p> -u|&#8211;uuid</p>
 <dl>
 <dd>print only the uuid tree information, empty output if the tree does not exist</dd></dl>
 <p> -b <i>&lt;block_num&gt;</i></p>
 <dl>
 <dd>print info of the specified block only, can be specified multiple times</dd></dl>
-<p> &#8211;follow</p>
+<p> --follow</p>
 <dl>
 <dd>use with <i>-b</i>, print all children tree blocks of <i>&lt;block_num&gt;</i></dd></dl>
-<p> &#8211;dfs</p>
+<p> --dfs</p>
 <dl>
 <dd>(default up to 5.2) </dd>
-<p> use depth-first search to print trees, the nodes and leaves are intermixed in the output &#8211;bfs:::: (default since 5.3) </p>
-<p> use breadth-first search to print trees, the nodes are printed before all leaves &#8211;noscan:::: do not automatically scan the system for other devices from the same filesystem, only use the devices provided as the arguments -t <i>&lt;tree_id&gt;</i>:::: print only the tree with the specified ID, where the ID can be numerical or common name in a flexible human readable form </p>
+<p> use depth-first search to print trees, the nodes and leaves are intermixed in the output --bfs:::: (default since 5.3) </p>
+<p> use breadth-first search to print trees, the nodes are printed before all leaves --noscan:::: do not automatically scan the system for other devices from the same filesystem, only use the devices provided as the arguments -t <i>&lt;tree_id&gt;</i>:::: print only the tree with the specified ID, where the ID can be numerical or common name in a flexible human readable form </p>
 <p> The tree id name recognition rules: </p>
 <dl>
 <dd>&bull; case does not matter</dd></dl>
@@ -121,7 +121,7 @@ description: "btrfs-inspect-internal – query various internal information"
 <dd>(needs root privileges) </dd>
 <p> return the minimum size the device can be shrunk to, without performing any resize operation, this may be useful before executing the actual resize operation </p>
 <p> <code>Options</code> </p>
-<p> &#8211;id <i>&lt;id&gt;</i></p>
+<p> --id <i>&lt;id&gt;</i></p>
 <dl>
 <dd>specify the device <i>id</i> to query, default is 1 if this option is not used</dd></dl>
 </dl>

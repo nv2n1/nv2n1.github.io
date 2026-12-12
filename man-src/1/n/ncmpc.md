@@ -13,9 +13,9 @@ description: "ncmpc – curses Music Player Daemon (MPD) client."
 <p> <code>ncmpc</code> [options]</p>
 <h2>DESCRIPTION</h2>
 <p> ncmpc is a client for MPD, the Music Player Daemon. ncmpc connects to a MPD running on a machine on the local network. </p>
-<p> By default, ncmpc connects to localhost:6600. This can be changed either at compile-time, or by exporting the MPD_HOST and MPD_PORT environment variables, or by the command line options &#8211;host and &#8211;port. </p>
-<p> $ ncmpc &#8211;host=musicserver &#8211;port=44000 </p>
-<p> To use a password with mpd, set MPD_HOST to password [at] host or use the command line option &#8211;password. Values from the command line overrides values from the environment. </p>
+<p> By default, ncmpc connects to localhost:6600. This can be changed either at compile-time, or by exporting the MPD_HOST and MPD_PORT environment variables, or by the command line options --host and --port. </p>
+<p> $ ncmpc --host=musicserver --port=44000 </p>
+<p> To use a password with mpd, set MPD_HOST to password [at] host or use the command line option --password. Values from the command line overrides values from the environment. </p>
 <p> Read more about MPD on <a rel="nofollow" href="http://www.musicpd.org">http://www.musicpd.org</a> </p>
 <h2>OPTIONS</h2>
 <dl>

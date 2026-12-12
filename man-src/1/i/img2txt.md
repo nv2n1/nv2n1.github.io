@@ -63,9 +63,9 @@ description: "img2txt – convert images to various text-based coloured files"
 </dl>
 <h2>EXAMPLES</h2>
 <p> img2txt hello.jpg &gt; hello.ans </p>
-<p> img2txt &#8211;width=40 &#8211;format=svg hello.jpg &gt; tinyhello.svg </p>
+<p> img2txt --width=40 --format=svg hello.jpg &gt; tinyhello.svg </p>
 <h2>NOTES</h2>
-<p> Setting both column and line count (using &#8211;width and &#8211;height) will let you choose the exact output size without taking aspect ratio in account. </p>
+<p> Setting both column and line count (using --width and --height) will let you choose the exact output size without taking aspect ratio in account. </p>
 <p> You must compile libcaca package with support of <i>Imlib2</i> to be able to load a wide variety of image formats. Otherwise you will only be able to load regular BMP files. </p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-cacaview/">cacaview</a>(1)</p>

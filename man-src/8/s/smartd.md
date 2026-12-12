@@ -54,7 +54,7 @@ description: "smartd – SMART Disk Monitoring Daemon"
 <dt><code>-n, --no-fork</code></dt>
 <dd>Do not fork into background; this is useful when executed from modern init methods like initng, minit, supervise or systemd.</dd>
 <dt><code>-p NAME, --pidfile=NAME</code></dt>
-<dd>Writes pidfile <i>NAME</i> containing the <code>smartd</code> Process ID number (PID). To avoid symlink attacks make sure the directory to which pidfile is written is only writable for root. Without this option, or if the &#8211;debug option is given, no PID file is written on startup. If <code>smartd</code> is killed with a maskable signal then the pidfile is removed.</dd>
+<dd>Writes pidfile <i>NAME</i> containing the <code>smartd</code> Process ID number (PID). To avoid symlink attacks make sure the directory to which pidfile is written is only writable for root. Without this option, or if the --debug option is given, no PID file is written on startup. If <code>smartd</code> is killed with a maskable signal then the pidfile is removed.</dd>
 <dt><code>-q WHEN, --quit=WHEN</code></dt>
 <dd>Specifies when, if ever, <code>smartd</code> should exit. The valid arguments are to this option are: </dd>
 <p> <i>nodev</i> &#8211; Exit if there are no devices to monitor, or if any errors are found at startup in the configuration file. This is the default. </p>

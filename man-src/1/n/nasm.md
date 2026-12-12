@@ -111,7 +111,7 @@ description: "nasm – the Netwide Assembler, a portable 80×86 assembler"
 <p> <code>-Z</code> <i>filename</i></p>
 <dl>
 <dd> Causes <code>nasm</code> to redirect error messages to <i>filename</i>. This option exists to support operating systems on which stderr is not easily redirected.</dd></dl>
-<p> &#8211;prefix, &#8211;postfix</p>
+<p> --prefix, --postfix</p>
 <dl>
 <dd> Prepend or append (respectively) the given argument to all global or extern variables.</dd></dl>
 <h2>SYNTAX</h2>

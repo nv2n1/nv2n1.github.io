@@ -19,7 +19,7 @@ description: "virt-index-validate – Validate virt-builder index file"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--compat-1.24.0</code></dt>
-<dd> Check for compatibility with virt-builder 1.24.0. (Using this option implies <i>&#8211;compat-1.24.1</i>, so you don&#8217;t need to use both.) </dd>
+<dd> Check for compatibility with virt-builder 1.24.0. (Using this option implies <i>--compat-1.24.1</i>, so you don&#8217;t need to use both.) </dd>
 <p> In particular:</p>
 <dl>
 <dl>

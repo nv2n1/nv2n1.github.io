@@ -9,7 +9,7 @@ description: "mkelfImage – make an elf network bootable image for linux"
 
 <p>mkelfImage &#8211; make an elf network bootable image for linux</p>
 <h2>Synopsis</h2>
-<p><code>mkelfImage</code> [&#8211;command-line=<i>command line</i>] [&#8211;kernel=<i>path to vmlinux</i>] [&#8211;ramdisk=<i>path to ramdisk</i>] [&#8211;output=<i>file</i>] [&#8211;ramdisk-base=&lt;start addr&gt;]</p>
+<p><code>mkelfImage</code> [--command-line=<i>command line</i>] [--kernel=<i>path to vmlinux</i>] [--ramdisk=<i>path to ramdisk</i>] [--output=<i>file</i>] [--ramdisk-base=&lt;start addr&gt;]</p>
 <h2>Description</h2>
 <p><code>mkelfImage</code> is a program that makes a elf boot image for linux kernel images. The image should work with any i386 multiboot compliant boot loader, an ELF bootloader that passes no options, a loader compliant with the linuxBIOS elf booting spec or with the linux kexec kernel patch. A key feature here is that nothing relies upon BIOS calls, but they are made when necessary. This is useful for systems running linuxbios.</p>
 <h2>Bugs</h2>

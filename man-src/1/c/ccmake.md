@@ -639,7 +639,7 @@ description: "ccmake - Curses Interface for CMake. USAGE ccmake <path-to-source>
    *.vt?      - match all files with extension vta,...,vtz
    f[3-5].txt - match files f3.txt, f4.txt, f5.txt
 </pre>
-<p> GLOB_RECURSE will generate a list similar to the regular GLOB, except it will traverse all the subdirectories of the matched directory and match the files. Subdirectories that are symlinks are only traversed if FOLLOW_SYMLINKS is given or cmake policy CMP0009 is not set to NEW. See cmake &#8211;help-policy CMP0009 for more information. </p>
+<p> GLOB_RECURSE will generate a list similar to the regular GLOB, except it will traverse all the subdirectories of the matched directory and match the files. Subdirectories that are symlinks are only traversed if FOLLOW_SYMLINKS is given or cmake policy CMP0009 is not set to NEW. See cmake --help-policy CMP0009 for more information. </p>
 <p> Examples of recursive globbing include: </p>
 <pre>
    /dir/*.py  - match all python files in /dir and subdirectories
@@ -1248,7 +1248,7 @@ description: "ccmake - Curses Interface for CMake. USAGE ccmake <path-to-source>
 <pre>
   get_test_property(test property VAR)
 </pre>
-<p> Get a property from the Test. The value of the property is stored in the variable VAR. If the property is not found, VAR will be set to &quot;NOTFOUND&quot;. For a list of standard properties you can type cmake &#8211;help-property-list </p>
+<p> Get a property from the Test. The value of the property is stored in the variable VAR. If the property is not found, VAR will be set to &quot;NOTFOUND&quot;. For a list of standard properties you can type cmake --help-property-list </p>
 <p> See also the more general get_property() command. </p>
 <dt><code>if</code></dt>
 <dd> Conditionally execute a group of commands. </dd>
@@ -2112,7 +2112,7 @@ inside the brackets<br/>
                                                             [OUTPUT_VARIABLE&lt;var&gt;]<br/>
                                                             [COPY_FILE&lt;fileName&gt;[COPY_FILE_ERROR&lt;var&gt;]])</p>
 <p> Try building an executable from one or more source files. In this form the user need only supply one or more source files that include a definition for &#8216;main&#8217;. CMake will create a CMakeLists.txt file to build the source(s) as an executable. Specify COPY_FILE to get a copy of the linked executable at the given fileName and optionally COPY_FILE_ERROR to capture any error. </p>
-<p> In this version all files in bindir/CMakeFiles/CMakeTmp will be cleaned automatically. For debugging, &#8211;debug-trycompile can be passed to cmake to avoid this clean. However, multiple sequential try_compile operations reuse this single output directory. If you use &#8211;debug-trycompile, you can only debug one try_compile call at a time. The recommended procedure is to configure with cmake all the way through once, then delete the cache entry associated with the try_compile call of interest, and then re-run cmake again with &#8211;debug-trycompile. </p>
+<p> In this version all files in bindir/CMakeFiles/CMakeTmp will be cleaned automatically. For debugging, --debug-trycompile can be passed to cmake to avoid this clean. However, multiple sequential try_compile operations reuse this single output directory. If you use --debug-trycompile, you can only debug one try_compile call at a time. The recommended procedure is to configure with cmake all the way through once, then delete the cache entry associated with the try_compile call of interest, and then re-run cmake again with --debug-trycompile. </p>
 <p> Some extra flags that can be included are, INCLUDE_DIRECTORIES, LINK_DIRECTORIES, and LINK_LIBRARIES. COMPILE_DEFINITIONS are -Ddefinition that will be passed to the compile line. </p>
 <p> The srcfile signature also accepts a LINK_LIBRARIES argument which may contain a list of libraries or IMPORTED targets which will be linked to in the generated project. If LINK_LIBRARIES is specified as a parameter to try_compile, then any LINK_LIBRARIES passed as CMAKE_FLAGS will be ignored. </p>
 <p> try_compile creates a CMakeList.txt file on the fly that looks like this: </p>

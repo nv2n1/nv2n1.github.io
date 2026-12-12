@@ -90,99 +90,99 @@ description: "bibutils – bibliography conversion utilities"
 </tr>
 <tr VALIGN=top>
 <td> -h </td>
-<td> &#8211;help </td>
+<td> --help </td>
 <td> display help
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -v </td>
-<td> &#8211;version </td>
+<td> --version </td>
 <td> display version
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -a </td>
-<td> &#8211;add-refcount </td>
+<td> --add-refcount </td>
 <td> add &quot;_#&quot;, where # is reference count to reference id
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -s </td>
-<td> &#8211;single-refperfile </td>
+<td> --single-refperfile </td>
 <td> put one reference per file name by the reference number
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -i </td>
-<td> &#8211;input-encoding </td>
+<td> --input-encoding </td>
 <td> interpret the input file as using the requested character set (use w/o argument for current list derived from character sets at m[blue]<code><a rel="nofollow" href="http://www.kostis.net">www.kostis.net</a></code>m[][4]) unicode is now a character set option
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -u </td>
-<td> &#8211;unicode-characters </td>
+<td> --unicode-characters </td>
 <td> encode unicode characters directly in the file rather than as XML entities
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -un </td>
-<td> &#8211;unicode-no-bom </td>
+<td> --unicode-no-bom </td>
 <td> as -u, but don&#8217;t include a byte order mark
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -x </td>
-<td> &#8211;xml-entities </td>
+<td> --xml-entities </td>
 <td> encode unicode characters as XML entities (opposite of -u)
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -nl </td>
-<td> &#8211;no-latex </td>
+<td> --no-latex </td>
 <td> do not convert latex-style character combinations
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -s </td>
-<td> &#8211;single-refperfile </td>
+<td> --single-refperfile </td>
 <td> one reference per output file
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -d </td>
-<td> &#8211;drop-key </td>
+<td> --drop-key </td>
 <td> don&#8217;t put citation key in the mods id field
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -c </td>
-<td> &#8211;corporation-file </td>
+<td> --corporation-file </td>
 <td> with argument specifying a file containing a list of corporation names to be placed in &lt;name type=&quot;corporate&quot;&gt;&lt;/name&gt; instead of type=&quot;personal&quot; and eliminate name mangling
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -a </td>
-<td> &#8211;asis </td>
+<td> --asis </td>
 <td> with argument specifying a file containing a list of names to be treated verbatim
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -nt </td>
-<td> &#8211;nosplit-title </td>
+<td> --nosplit-title </td>
 <td> don&#8217;t split titles into TITLE/SUBTITLE pairs
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
 </td>
-<td> &#8211;verbose </td>
+<td> --verbose </td>
 <td> verbose output
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
 </td>
-<td> &#8211;debug </td>
+<td> --debug </td>
 <td> very verbose output (mostly for debugging)
 </td>
 </tr>
@@ -277,7 +277,7 @@ ris2xml ris_file.ris &gt;  output_file.xml
 </tr>
 </table>
 <h3>Common Options Converting from MODS</h3>
-<p> Note that <i>&#8211;output-encoding</i> refers to the input file </p>
+<p> Note that <i>--output-encoding</i> refers to the input file </p>
 <table>
 <tr VALIGN=top>
 <td></td>
@@ -287,31 +287,31 @@ ris2xml ris_file.ris &gt;  output_file.xml
 </tr>
 <tr VALIGN=top>
 <td> -h </td>
-<td> &#8211;help </td>
+<td> --help </td>
 <td> display help
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -v </td>
-<td> &#8211;version </td>
+<td> --version </td>
 <td> display version
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -o </td>
-<td> &#8211;output-encoding </td>
+<td> --output-encoding </td>
 <td> interpret the input file as using the requested character set (use w/o argument for current list derived from character sets at m[blue]<code><a rel="nofollow" href="http://www.kostis.net">www.kostis.net</a></code>m[][4]) unicode is now a character set option
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -s </td>
-<td> &#8211;single-refperfile </td>
+<td> --single-refperfile </td>
 <td> put one reference per file name by the reference number
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -nb </td>
-<td> &#8211;no-bom </td>
+<td> --no-bom </td>
 <td> do not write Byte Order Mark if writing UTF8
 </td>
 </tr>
@@ -338,37 +338,37 @@ xml2bib xml_file.xml &gt; output_file.bib
 </tr>
 <tr VALIGN=top>
 <td> -fc </td>
-<td> &#8211;finalcomma </td>
+<td> --finalcomma </td>
 <td> add final comma in the bibtex output for those that want it
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -sd </td>
-<td> &#8211;singledash </td>
+<td> --singledash </td>
 <td> use one dash instead of two (longer dash in latex) between numbers in page output
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -b </td>
-<td> &#8211;brackets </td>
+<td> --brackets </td>
 <td> use brackets instead of quotation marks around field data
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -w </td>
-<td> &#8211;whitespace </td>
+<td> --whitespace </td>
 <td> add beautifying whitespace to output
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -U </td>
-<td> &#8211;uppercase </td>
+<td> --uppercase </td>
 <td> use all uppercase for tags (field names) and reference types (pre-3.24 behavior)
 </td>
 </tr>
 <tr VALIGN=top>
 <td> -sk </td>
-<td> &#8211;strictkey </td>
+<td> --strictkey </td>
 <td> only use alphanumeric characters for bibtex citation keys
 </td>
 </tr>

@@ -56,7 +56,7 @@ recorded using the -a (system-wide) 'perf record' option.
 &#8216;perf script &lt;script&gt; &lt;required-script-args&gt; &lt;command&gt;&#8217; to both<br/>
 record the events required for &lt;script&gt; and to run the &lt;script&gt;<br/>
 using &#8216;live-mode&#8217; i.e. without writing anything to disk.  &lt;script&gt;<br/>
-is the name displayed in the output of &#8216;perf script &#8211;list&#8217; i.e. the<br/>
+is the name displayed in the output of &#8216;perf script --list&#8217; i.e. the<br/>
 actual script name minus any language extension.  If &lt;command&gt; is<br/>
 not specified, the events are recorded using the -a (system-wide)<br/>
 &#8216;perf record&#8217; option.  If &lt;script&gt; has any required args, they<br/>
@@ -97,31 +97,31 @@ information on how to write and run your own trace scripts.
 <p> &lt;command&gt;&#8230;</p>
 <dl>
 <dd> Any command you can specify in a shell.</dd></dl>
-<p> -D, &#8211;dump-raw-script=</p>
+<p> -D, --dump-raw-script=</p>
 <dl>
 <dd> Display verbose dump of the trace data.</dd></dl>
-<p> -L, &#8211;Latency=</p>
+<p> -L, --Latency=</p>
 <dl>
 <dd> Show latency attributes (irqs/preemption disabled, etc).</dd></dl>
-<p> -l, &#8211;list=</p>
+<p> -l, --list=</p>
 <dl>
 <dd> Display a list of available trace scripts.</dd></dl>
-<p> -s [<i>lang</i>], &#8211;script=</p>
+<p> -s [<i>lang</i>], --script=</p>
 <dl>
 <dd> Process trace data with the given script ([lang]:script[.ext]). If the string <i>lang</i> is specified in place of a script name, a list of supported languages will be displayed instead.</dd></dl>
-<p> -g, &#8211;gen-script=</p>
+<p> -g, --gen-script=</p>
 <dl>
 <dd> Generate perf-script.[ext] starter script for given language, using current perf.data.</dd></dl>
 <p> -a</p>
 <dl>
 <dd> Force system-wide collection. Scripts run without a &lt;command&gt; normally use -a by default, while scripts run with a &lt;command&gt; normally don&#8217;t &#8211; this option allows the latter to be run in system-wide mode.</dd></dl>
-<p> -i, &#8211;input=</p>
+<p> -i, --input=</p>
 <dl>
 <dd> Input file name. (default: perf.data unless stdin is a fifo)</dd></dl>
-<p> -d, &#8211;debug-mode</p>
+<p> -d, --debug-mode</p>
 <dl>
 <dd> Do various checks like samples ordering and lost events.</dd></dl>
-<p> -f, &#8211;fields</p>
+<p> -f, --fields</p>
 <dl>
 <dd> Comma separated list of fields to print. Options are: comm, tid, pid, time, cpu, event, trace, ip, sym, dso, addr, symoff, srcline, period. Field list can be prepended with the type, trace, sw or hw, to indicate to which event type the field list applies. e.g., -f sw:comm,tid,time,ip,sym and -f trace:time,cpu,trace </dd>
 <dl>
@@ -241,33 +241,33 @@ i.e., -f &quot;&quot; is not allowed.
 </pre>
 </dd></dl>
 </dl>
-<p> -k, &#8211;vmlinux=&lt;file&gt;</p>
+<p> -k, --vmlinux=&lt;file&gt;</p>
 <dl>
 <dd> vmlinux pathname</dd></dl>
-<p> &#8211;kallsyms=&lt;file&gt;</p>
+<p> --kallsyms=&lt;file&gt;</p>
 <dl>
 <dd> kallsyms pathname</dd></dl>
-<p> &#8211;symfs=&lt;directory&gt;</p>
+<p> --symfs=&lt;directory&gt;</p>
 <dl>
 <dd> Look for files with symbols relative to this directory.</dd></dl>
-<p> -G, &#8211;hide-call-graph</p>
+<p> -G, --hide-call-graph</p>
 <dl>
 <dd> When printing symbols do not display call chain.</dd></dl>
-<p> -C, &#8211;cpu</p>
+<p> -C, --cpu</p>
 <dl>
 <dd> Only report samples for the list of CPUs provided. Multiple CPUs can be provided as a comma-separated list with no space: 0,1. Ranges of CPUs are specified with -: 0-2. Default is to report samples on all CPUs.</dd></dl>
-<p> -c, &#8211;comms=</p>
+<p> -c, --comms=</p>
 <dl>
 <dd> Only display events for these comms. CSV that understands m[blue]<code>file://filename</code>m[] entries.</dd></dl>
-<p> -I, &#8211;show-info</p>
+<p> -I, --show-info</p>
 <dl>
 <dd> Display extended information about the perf.data file. This adds information which may be very large and thus may clutter the display. It currently includes: cpu and numa topology of the host system. It can only be used with the perf script report mode.</dd></dl>
-<p> &#8211;show-kernel-path</p>
+<p> --show-kernel-path</p>
 <dl>
 <dd> Try to resolve the path of [kernel.kallsyms]</dd></dl>
-<p> &#8211;show-task-events Display task related events (e.g. FORK, COMM, EXIT). </p>
-<p> &#8211;show-mmap-events Display mmap related events (e.g. MMAP, MMAP2). </p>
-<p> &#8211;header Show perf.data header. </p>
-<p> &#8211;header-only Show only perf.data header.</p>
+<p> --show-task-events Display task related events (e.g. FORK, COMM, EXIT). </p>
+<p> --show-mmap-events Display mmap related events (e.g. MMAP, MMAP2). </p>
+<p> --header Show perf.data header. </p>
+<p> --header-only Show only perf.data header.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-perf-record/">perf-record</a></code>(1), <code><a href="/docs/linux/man/1-perf-script-perl/">perf-script-perl</a></code>(1), <code><a href="/docs/linux/man/1-perf-script-python/">perf-script-python</a></code>(1) </p>

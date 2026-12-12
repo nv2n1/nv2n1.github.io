@@ -69,10 +69,10 @@ use_lvmlockd = 1</pre>
  Follow external clustering documentation when applicable, otherwise:<br/>
  systemctl start corosync dlm</p>
 <h3>5. create VG on shared devices</h3>
-<p>vgcreate &#8211;shared &lt;vgname&gt; &lt;devices&gt; </p>
+<p>vgcreate --shared &lt;vgname&gt; &lt;devices&gt; </p>
 <p> The shared option sets the VG lock type to sanlock or dlm depending on which lock manager is running. LVM commands will perform locking for the VG using lvmlockd. lvmlockd will use the chosen lock manager.</p>
 <h3>6. start VG on all hosts</h3>
-<p>vgchange &#8211;lock-start </p>
+<p>vgchange --lock-start </p>
 <p> lvmlockd requires shared VGs to be started before they are used. This is a lock manager operation to start (join) the VG lockspace, and it may take some time. Until the start completes, locks for the VG are not available. LVM commands are allowed to read the VG while start is in progress. (An init/unit file can also be used to start VGs.)</p>
 <h3>7. create and activate LVs</h3>
 <p>Standard lvcreate and lvchange commands are used to create and activate LVs in a shared VG. </p>
@@ -82,11 +82,11 @@ use_lvmlockd = 1</pre>
 <p> &bull; start lvmetad<br/>
  &bull; start lvmlockd<br/>
  &bull; start lock manager<br/>
- &bull; vgchange &#8211;lock-start<br/>
+ &bull; vgchange --lock-start<br/>
  &bull; activate LVs in shared VGs </p>
 <p> The shut down sequence is the reverse: </p>
 <p> &bull; deactivate LVs in shared VGs<br/>
- &bull; vgchange &#8211;lock-stop<br/>
+ &bull; vgchange --lock-stop<br/>
  &bull; stop lock manager<br/>
  &bull; stop lvmlockd<br/>
  &bull; stop lvmetad</p>
@@ -103,7 +103,7 @@ use_lvmlockd = 1</pre>
 <p> A &quot;clvm VG&quot; is a VG on shared storage (like a lockd VG) that requires clvmd for clustering. See below for converting a clvm VG to a lockd VG.</p>
 <h3>lockd VGs from hosts not using lvmlockd</h3>
 <p>Only hosts that use lockd VGs should be configured to run lvmlockd. However, shared devices used by lockd VGs may be visible from hosts not using lvmlockd. From a host not using lvmlockd, visible lockd VGs are ignored in the same way as foreign VGs (see <code><a href="/docs/linux/man/7-lvmsystemid/">lvmsystemid</a></code>(7).) </p>
-<p> The &#8211;shared option for reporting and display commands causes lockd VGs to be displayed on a host not using lvmlockd, like the &#8211;foreign option does for foreign VGs.</p>
+<p> The --shared option for reporting and display commands causes lockd VGs to be displayed on a host not using lvmlockd, like the --foreign option does for foreign VGs.</p>
 <h3>vgcreate comparison</h3>
 <p>The type of VG access control is specified in the vgcreate command. See <code><a href="/docs/linux/man/8-vgcreate/">vgcreate</a></code>(8) for all vgcreate options. </p>
 <p> <code>vgcreate &lt;vgname&gt; &lt;devices&gt;</code> </p>
@@ -151,13 +151,13 @@ use_lvmlockd = 1</pre>
 <h3>using lockd VGs</h3>
 <p>There are some special considerations when using lockd VGs. </p>
 <p> When use_lvmlockd is first enabled in lvm.conf, and before the first lockd VG is created, no global lock will exist. In this initial state, LVM commands try and fail to acquire the global lock, producing a warning, and some commands are disallowed. Once the first lockd VG is created, the global lock will be available, and LVM will be fully operational. </p>
-<p> When a new lockd VG is created, its lockspace is automatically started on the host that creates it. Other hosts need to run &#8216;vgchange &#8211;lock-start&#8217; to start the new VG before they can use it. </p>
+<p> When a new lockd VG is created, its lockspace is automatically started on the host that creates it. Other hosts need to run &#8216;vgchange --lock-start&#8217; to start the new VG before they can use it. </p>
 <p> From the &#8216;vgs&#8217; command, lockd VGs are indicated by &quot;s&quot; (for shared) in the sixth attr field. The specific lock type and lock args for a lockd VG can be displayed with &#8216;vgs -o+locktype,lockargs&#8217;. </p>
 <p> lockd VGs need to be &quot;started&quot; and &quot;stopped&quot;, unlike other types of VGs. See the following section for a full description of starting and stopping. </p>
-<p> vgremove of a lockd VG will fail if other hosts have the VG started. Run vgchange &#8211;lock-stop &lt;vgname&gt; on all other hosts before vgremove. (It may take several seconds before vgremove recognizes that all hosts have stopped a sanlock VG.)</p>
+<p> vgremove of a lockd VG will fail if other hosts have the VG started. Run vgchange --lock-stop &lt;vgname&gt; on all other hosts before vgremove. (It may take several seconds before vgremove recognizes that all hosts have stopped a sanlock VG.)</p>
 <h3>starting and stopping VGs</h3>
-<p>Starting a lockd VG (vgchange &#8211;lock-start) causes the lock manager to start (join) the lockspace for the VG on the host where it is run. This makes locks for the VG available to LVM commands on the host. Before a VG is started, only LVM commands that read/display the VG are allowed to continue without locks (and with a warning). </p>
-<p> Stopping a lockd VG (vgchange &#8211;lock-stop) causes the lock manager to stop (leave) the lockspace for the VG on the host where it is run. This makes locks for the VG inaccessible to the host. A VG cannot be stopped while it has active LVs. </p>
+<p>Starting a lockd VG (vgchange --lock-start) causes the lock manager to start (join) the lockspace for the VG on the host where it is run. This makes locks for the VG available to LVM commands on the host. Before a VG is started, only LVM commands that read/display the VG are allowed to continue without locks (and with a warning). </p>
+<p> Stopping a lockd VG (vgchange --lock-stop) causes the lock manager to stop (leave) the lockspace for the VG on the host where it is run. This makes locks for the VG inaccessible to the host. A VG cannot be stopped while it has active LVs. </p>
 <p> When using the lock type sanlock, starting a VG can take a long time (potentially minutes if the host was previously shut down without cleanly stopping the VG.) </p>
 <p> A lockd VG can be started after all the following are true:<br/>
  &bull; lvmlockd is running<br/>
@@ -165,15 +165,15 @@ use_lvmlockd = 1</pre>
  &bull; the VG is visible to the system </p>
 <p> A lockd VG can be stopped if all LVs are deactivated. </p>
 <p> All lockd VGs can be started/stopped using:<br/>
- vgchange &#8211;lock-start<br/>
- vgchange &#8211;lock-stop </p>
+ vgchange --lock-start<br/>
+ vgchange --lock-stop </p>
 <p> Individual VGs can be started/stopped using:<br/>
- vgchange &#8211;lock-start &lt;vgname&gt; &#8230;<br/>
- vgchange &#8211;lock-stop &lt;vgname&gt; &#8230; </p>
+ vgchange --lock-start &lt;vgname&gt; &#8230;<br/>
+ vgchange --lock-stop &lt;vgname&gt; &#8230; </p>
 <p> To make vgchange not wait for start to complete:<br/>
- vgchange &#8211;lock-start &#8211;lock-opt nowait &#8230; </p>
+ vgchange --lock-start --lock-opt nowait &#8230; </p>
 <p> lvmlockd can be asked directly to stop all lockspaces:<br/>
- lvmlockctl &#8211;stop-lockspaces </p>
+ lvmlockctl --stop-lockspaces </p>
 <p> To start only selected lockd VGs, use the lvm.conf activation/lock_start_list. When defined, only VG names in this list are started by vgchange. If the list is not defined (the default), all visible lockd VGs are started. To start only &quot;vg1&quot;, use the following lvm.conf configuration: </p>
 <pre>activation {
  lock_start_list = [ &quot;vg1&quot; ]
@@ -181,7 +181,7 @@ use_lvmlockd = 1</pre>
 }</pre>
 <h3>automatic starting and automatic activation</h3>
 <p>Scripts or programs on a host that automatically start VGs will use the &quot;auto&quot; option to indicate that the command is being run automatically by the system: </p>
-<p> vgchange &#8211;lock-start &#8211;lock-opt auto [&lt;vgname&gt; &#8230;] </p>
+<p> vgchange --lock-start --lock-opt auto [&lt;vgname&gt; &#8230;] </p>
 <p> Without any additional configuration, including the &quot;auto&quot; option has no effect; all VGs are started unless restricted by lock_start_list. </p>
 <p> However, when the lvm.conf activation/auto_lock_start_list is defined, the auto start command performs an additional filtering phase to all VGs being started, testing each VG name against the auto_lock_start_list. The auto_lock_start_list defines lockd VGs that will be started by the auto start command. Visible lockd VGs not included in the list are ignored by the auto start command. If the list is undefined, all VG names pass this filter. (The lock_start_list is also still used to filter all VGs.) </p>
 <p> The auto_lock_start_list allows a user to select certain lockd VGs that should be automatically started by the system (or indirectly, those that should not). </p>
@@ -211,10 +211,10 @@ use_lvmlockd = 1</pre>
 <p> The vgcreate command typically acquires the global lock, but in the case of the first sanlock VG, there will be no global lock to acquire until the first vgcreate is complete. So, creating the first sanlock VG is a special case that skips the global lock. </p>
 <p> vgcreate for a sanlock VG determines it is the first one to exist if no other sanlock VGs are visible. It is possible that other sanlock VGs do exist but are not visible on the host running vgcreate. In this case, vgcreate would create a new sanlock VG with the global lock enabled. When the other VG containing a global lock appears, lvmlockd will see more than one VG with a global lock enabled, and LVM commands will report that there are duplicate global locks. </p>
 <p> If the situation arises where more than one sanlock VG contains a global lock, the global lock should be manually disabled in all but one of them with the command: </p>
-<p> lvmlockctl &#8211;gl-disable &lt;vgname&gt; </p>
+<p> lvmlockctl --gl-disable &lt;vgname&gt; </p>
 <p> (The one VG with the global lock enabled must be visible to all hosts.) </p>
 <p> An opposite problem can occur if the VG holding the global lock is removed. In this case, no global lock will exist following the vgremove, and subsequent LVM commands will fail to acquire it. In this case, the global lock needs to be manually enabled in one of the remaining sanlock VGs with the command: </p>
-<p> lvmlockctl &#8211;gl-enable &lt;vgname&gt; </p>
+<p> lvmlockctl --gl-enable &lt;vgname&gt; </p>
 <p> A small sanlock VG dedicated to holding the global lock can avoid the case where the GL lock must be manually enabled after a vgremove.</p>
 <h3>internal lvmlock LV</h3>
 <p>A sanlock VG contains a hidden LV called &quot;lvmlock&quot; that holds the sanlock locks. vgreduce cannot yet remove the PV holding the lvmlock LV. To remove this PV, change the VG lock type to &quot;none&quot;, run vgreduce, then change the VG lock type back to &quot;sanlock&quot;. Similarly, pvmove cannot be used on a PV used by the lvmlock LV. </p>
@@ -235,9 +235,9 @@ use_lvmlockd = 1</pre>
 <p> LVM commands on other hosts will be blocked from acquiring any locks until the dlm/corosync recovery process is complete. </p>
 <p> <code>sanlock lease storage failure</code> </p>
 <p> If the PV under a sanlock VG&#8217;s lvmlock LV is disconnected, unresponsive or too slow, sanlock cannot renew the lease for the VG&#8217;s locks. After some time, the lease will expire, and locks that the host owns in the VG can be acquired by other hosts. The VG must be forcibly deactivated on the host with the expiring lease before other hosts can acquire its locks. </p>
-<p> When the sanlock daemon detects that the lease storage is lost, it runs the command lvmlockctl &#8211;kill &lt;vgname&gt;. This command emits a syslog message stating that lease storage is lost for the VG and LVs must be immediately deactivated. </p>
-<p> If no LVs are active in the VG, then the lockspace with an expiring lease will be removed, and errors will be reported when trying to use the VG. Use the lvmlockctl &#8211;drop command to clear the stale lockspace from lvmlockd. </p>
-<p> If the VG has active LVs when the lock storage is lost, the LVs must be quickly deactivated before the lockspace lease expires. After all LVs are deactivated, run lvmlockctl &#8211;drop &lt;vgname&gt; to clear the expiring lockspace from lvmlockd. If all LVs in the VG are not deactivated within about 40 seconds, sanlock will reset the host using the local watchdog. The machine reset is effectively a severe form of &quot;deactivating&quot; LVs before they can be activated on other hosts. The reset is considered a better alternative than having LVs used by multiple hosts at once, which could easily damage or destroy their content. </p>
+<p> When the sanlock daemon detects that the lease storage is lost, it runs the command lvmlockctl --kill &lt;vgname&gt;. This command emits a syslog message stating that lease storage is lost for the VG and LVs must be immediately deactivated. </p>
+<p> If no LVs are active in the VG, then the lockspace with an expiring lease will be removed, and errors will be reported when trying to use the VG. Use the lvmlockctl --drop command to clear the stale lockspace from lvmlockd. </p>
+<p> If the VG has active LVs when the lock storage is lost, the LVs must be quickly deactivated before the lockspace lease expires. After all LVs are deactivated, run lvmlockctl --drop &lt;vgname&gt; to clear the expiring lockspace from lvmlockd. If all LVs in the VG are not deactivated within about 40 seconds, sanlock will reset the host using the local watchdog. The machine reset is effectively a severe form of &quot;deactivating&quot; LVs before they can be activated on other hosts. The reset is considered a better alternative than having LVs used by multiple hosts at once, which could easily damage or destroy their content. </p>
 <p> In the future, the lvmlockctl kill command may automatically attempt to forcibly deactivate LVs before the sanlock lease expires. Until then, the user must notice the syslog message and manually deactivate the VG before sanlock resets the machine. </p>
 <p> <code>sanlock daemon failure</code> </p>
 <p> If the sanlock daemon fails or exits while a lockspace is started, the local watchdog will reset the host. This is necessary to protect any application resources that depend on sanlock leases which will be lost without sanlock running.</p>
@@ -249,19 +249,19 @@ use_lvmlockd = 1</pre>
 <dl>
 <dt>&bull;</dt>
 <dd>Stop the VG on all hosts:<br/>
- vgchange &#8211;lock-stop &lt;vgname&gt; </dd>
+ vgchange --lock-stop &lt;vgname&gt; </dd>
 <dt>&bull;</dt>
 <dd>Change the VG lock type to none:<br/>
- vgchange &#8211;lock-type none &lt;vgname&gt; </dd>
+ vgchange --lock-type none &lt;vgname&gt; </dd>
 <dt>&bull;</dt>
 <dd>Change the dlm cluster name on the host or move the VG to the new cluster. The new dlm cluster must now be active on the host. Verify the new name by:<br/>
  cat /sys/kernel/config/dlm/cluster/cluster_name </dd>
 <dt>&bull;</dt>
 <dd>Change the VG lock type back to dlm which sets the new cluster name:<br/>
- vgchange &#8211;lock-type dlm &lt;vgname&gt; </dd>
+ vgchange --lock-type dlm &lt;vgname&gt; </dd>
 <dt>&bull;</dt>
 <dd>Start the VG on hosts to use it:<br/>
- vgchange &#8211;lock-start &lt;vgname&gt; </dd>
+ vgchange --lock-start &lt;vgname&gt; </dd>
 </dl>
 <p> To change the dlm cluster name in the VG when the dlm cluster name has already changed, or the VG has already moved to a different cluster: </p>
 <dl>
@@ -272,31 +272,31 @@ use_lvmlockd = 1</pre>
  cat /sys/kernel/config/dlm/cluster/cluster_name </dd>
 <dt>&bull;</dt>
 <dd>Change the VG lock type to none:<br/>
- vgchange &#8211;lock-type none &#8211;force &lt;vgname&gt; </dd>
+ vgchange --lock-type none --force &lt;vgname&gt; </dd>
 <dt>&bull;</dt>
 <dd>Change the VG lock type back to dlm which sets the new cluster name:<br/>
- vgchange &#8211;lock-type dlm &lt;vgname&gt; </dd>
+ vgchange --lock-type dlm &lt;vgname&gt; </dd>
 <dt>&bull;</dt>
 <dd>Start the VG on hosts to use it:<br/>
- vgchange &#8211;lock-start &lt;vgname&gt; </dd>
+ vgchange --lock-start &lt;vgname&gt; </dd>
 </dl>
 <h3>changing a local VG to a lockd VG</h3>
 <p>All LVs must be inactive to change the lock type. </p>
 <p> lvmlockd must be configured and running as described in USAGE. </p>
 <p> Change a local VG to a lockd VG with the command:<br/>
- vgchange &#8211;lock-type sanlock|dlm &lt;vgname&gt; </p>
+ vgchange --lock-type sanlock|dlm &lt;vgname&gt; </p>
 <p> Start the VG on hosts to use it:<br/>
- vgchange &#8211;lock-start &lt;vgname&gt;</p>
+ vgchange --lock-start &lt;vgname&gt;</p>
 <h3>changing a lockd VG to a local VG</h3>
 <p>Stop the lockd VG on all hosts, then run:<br/>
- vgchange &#8211;lock-type none &lt;vgname&gt; </p>
+ vgchange --lock-type none &lt;vgname&gt; </p>
 <p> To change a VG from one lockd type to another (i.e. between sanlock and dlm), first change it to a local VG, then to the new type.</p>
 <h3>changing a clvm VG to a lockd VG</h3>
 <p>All LVs must be inactive to change the lock type. </p>
 <p> First change the clvm VG to a local VG. Within a running clvm cluster, change a clvm VG to a local VG with the command: </p>
 <p> vgchange -cn &lt;vgname&gt; </p>
 <p> If the clvm cluster is no longer running on any nodes, then extra options can be used to forcibly make the VG local. Caution: this is only safe if all nodes have stopped using the VG: </p>
-<p> vgchange &#8211;config &#8216;global/locking_type=0 global/use_lvmlockd=0&#8217;</p>
+<p> vgchange --config &#8216;global/locking_type=0 global/use_lvmlockd=0&#8217;</p>
 <dl>
 <dd>-cn &lt;vgname&gt;</dd></dl>
 <p> After the VG is local, follow the steps described in &quot;changing a local VG to a lockd VG&quot;.</p>
@@ -317,7 +317,7 @@ use_lvmlockd = 1</pre>
 <dt>&bull;</dt>
 <dd>lvm.conf must be configured to use either lvmlockd (use_lvmlockd=1) or clvmd (locking_type=3), but not both. </dd>
 <dt>&bull;</dt>
-<dd>vgcreate &#8211;shared creates a lockd VG, and vgcreate &#8211;clustered y creates a clvm VG. </dd>
+<dd>vgcreate --shared creates a lockd VG, and vgcreate --clustered y creates a clvm VG. </dd>
 <dt>&bull;</dt>
 <dd>lvmlockd adds the option of using sanlock for locking, avoiding the need for network clustering. </dd>
 <dt>&bull;</dt>
@@ -331,9 +331,9 @@ use_lvmlockd = 1</pre>
 <dt>&bull;</dt>
 <dd>lvmlockd saves the cluster name for a lockd VG using dlm. Only hosts in the matching cluster can use the VG. </dd>
 <dt>&bull;</dt>
-<dd>lvmlockd requires starting/stopping lockd VGs with vgchange &#8211;lock-start and &#8211;lock-stop. </dd>
+<dd>lvmlockd requires starting/stopping lockd VGs with vgchange --lock-start and --lock-stop. </dd>
 <dt>&bull;</dt>
-<dd>vgremove of a sanlock VG may fail indicating that all hosts have not stopped the VG lockspace. Stop the VG on all hosts using vgchange &#8211;lock-stop. </dd>
+<dd>vgremove of a sanlock VG may fail indicating that all hosts have not stopped the VG lockspace. Stop the VG on all hosts using vgchange --lock-stop. </dd>
 <dt>&bull;</dt>
 <dd>vgreduce or pvmove of a PV in a sanlock VG will fail if it holds the internal &quot;lvmlock&quot; LV that holds the sanlock locks. </dd>
 <dt>&bull;</dt>

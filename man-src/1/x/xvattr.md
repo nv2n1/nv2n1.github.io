@@ -18,7 +18,7 @@ description: "xvattr – Query/Set X11 XVideo Setting(s)"
 <p> With no options, all parameters are displayed. </p>
 <p> Long options are handled by GNU getopts and follow those rules. In particular, options that are specified with a double dash (&#8211;) rather than a single dash (-), can be abbreviated as long as they are unique. Long parameters that need a value specified may have the parameter and the value separated with blank space or an optional equals sign (and no intervening space). </p>
 <p> For example the following are all equivalent: </p>
-<p> xvattr -a XV_BRIGHTNESS xvattr &#8211;attribute XV_BRIGHTNESS xvattr &#8211;att XV_BRIGHTNESS xvattr &#8211;att=XV_BRIGHTNESS </p>
+<p> xvattr -a XV_BRIGHTNESS xvattr --attribute XV_BRIGHTNESS xvattr --att XV_BRIGHTNESS xvattr --att=XV_BRIGHTNESS </p>
 <p> Example: </p>
 <pre>
   &gt; xvattr
@@ -32,21 +32,21 @@ description: "xvattr – Query/Set X11 XVideo Setting(s)"
      Current value: 66046
 </pre>
 <dl>
-<dt>{-a | &#8211;attribute} <i>attribute name</i></dt>
+<dt>{-a | --attribute} <i>attribute name</i></dt>
 <dd> Show value of attribute <i>attribute name</i> </dd>
 <p> Example: </p>
 <pre>
   &gt; xvattr -a XV_BRIGHTNESS
   XV_BRIGHTNESS = 24
 </pre>
-<dt>{-a | &#8211;attribute} <i>attribute name</i> [-v | &#8211;value] <i>value</i></dt>
+<dt>{-a | --attribute} <i>attribute name</i> [-v | --value] <i>value</i></dt>
 <dd> Set attribute <i>attribute name</i> to value <i>value</i>. </dd>
 <p> Example: </p>
 <pre>
   &gt; xvattr -a XV_COLORKEY -v 10
   XV_COLORKEY set to 10
 </pre>
-<dt>{-p | &#8211;port} <i>port number</i></dt>
+<dt>{-p | --port} <i>port number</i></dt>
 <dd> Get the attribute on the specified port. If -p is not set, the first available port is used. </dd>
 <p> Example: </p>
 <pre>

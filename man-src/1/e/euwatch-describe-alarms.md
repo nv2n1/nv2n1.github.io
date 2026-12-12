@@ -10,10 +10,10 @@ description: "euwatch-describe-alarms – Describe alarms"
 
 <p> euwatch-describe-alarms &#8211; Describe alarms</p>
 <h2>SYNOPSIS</h2>
-<p> euwatch-describe-alarms [&#8211;action-prefix PREFIX]</p>
+<p> euwatch-describe-alarms [--action-prefix PREFIX]</p>
 <dl>
-<dt>[&#8211;alarm-name-prefix PREFIX] [&#8211;show-long]</dt>
-<dd> [&#8211;state-value {OK,ALARM,INSUFFICIENT_DATA}] [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] [ALARM [ALARM &#8230;]]</dd></dl>
+<dt>[--alarm-name-prefix PREFIX] [--show-long]</dt>
+<dd> [--state-value {OK,ALARM,INSUFFICIENT_DATA}] [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] [ALARM [ALARM &#8230;]]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Describe alarms</p>
 <h3>positional arguments:</h3>

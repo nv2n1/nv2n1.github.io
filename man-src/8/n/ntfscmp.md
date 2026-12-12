@@ -12,7 +12,7 @@ description: "ntfscmp – compare two NTFS filesystems and tell the differences"
 <p><code>ntfscmp</code> [<i>OPTIONS</i>] <i>DEVICE1</i> <i>DEVICE2</i></p>
 <h2>Description</h2>
 <p>The <code>ntfscmp</code> program makes a comparison between two NTFS filesystems from all aspects and reports all variances it finds. The filesystems can be on block devices or images files. Ntfscmp can be used for volume verification however its primary purpose was to be an efficient development tool, used to quickly locate, identify and check the correctness of the metadata changes made to NTFS. </p>
-<p> If one is interested only in the NTFS metadata changes then it could be useful to compare the metadata images created by using the &#8211;metadata option of <code><a href="/docs/linux/man/8-ntfsclone/">ntfsclone</a></code>(8) to eliminate the usually uninteresting timestamp changes. </p>
+<p> If one is interested only in the NTFS metadata changes then it could be useful to compare the metadata images created by using the --metadata option of <code><a href="/docs/linux/man/8-ntfsclone/">ntfsclone</a></code>(8) to eliminate the usually uninteresting timestamp changes. </p>
 <p> The terse output of <code>ntfscmp</code> is intentional because the provided information is enough in each case to determine the exact differences. This can be achieved, for instance, if one compares the verbose outputs of <code><a href="/docs/linux/man/8-ntfsinfo/">ntfsinfo</a></code>(8) for each reported inodes by the <code><a href="/docs/linux/man/1-diff/">diff</a></code>(1) utility.</p>
 <h2>Options</h2>
 <p>Below is a summary of the options that <code>ntfscmp</code> accepts.</p>

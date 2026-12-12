@@ -24,7 +24,7 @@ description: "docker-network-ls – List networks"
     78b03ee04fc4        multi-host          overlay         swarm
 </pre>
 </dd></dl>
-<p> Use the &#8211;no-trunc option to display the full network id: </p>
+<p> Use the --no-trunc option to display the full network id: </p>
 <dl>
 <dd>
 <pre>
@@ -38,7 +38,7 @@ c288470c46f6c8949c5f7e5099b5b7947b07eabe8d9a27d79a9cbf111adcbf47   host         
 </pre>
 </dd></dl>
 <h2>Filtering</h2>
-<p> The filtering flag (-f or &#8211;filter) format is a key=value pair. If there is more than one filter, then pass multiple flags (e.g. &#8211;filter &quot;foo=bar&quot; &#8211;filter &quot;bif=baz&quot;). Multiple filter flags are combined as an OR filter. For example, -f type=custom -f type=builtin returns both custom and builtin networks. </p>
+<p> The filtering flag (-f or --filter) format is a key=value pair. If there is more than one filter, then pass multiple flags (e.g. --filter &quot;foo=bar&quot; --filter &quot;bif=baz&quot;). Multiple filter flags are combined as an OR filter. For example, -f type=custom -f type=builtin returns both custom and builtin networks. </p>
 <p> The currently supported filters are: </p>
 <dl>
 <dl>

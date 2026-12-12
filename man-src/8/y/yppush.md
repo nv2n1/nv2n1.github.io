@@ -10,7 +10,7 @@ description: "yppush – force propagation of changed NIS databases"
 <p>yppush &#8211; force propagation of changed NIS databases</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>/usr/sbin/yppush</code> [-d&nbsp;<i>domain</i>] [-t&nbsp;<i>timeout</i>] [&#8211;parallel&nbsp;<i>#</i> | &#8211;port&nbsp;<i>port</i>] [-h&nbsp;<i>host</i>] [-v] <i>mapname</i>&#8230;</dt></dl>
+<dt> <code>/usr/sbin/yppush</code> [-d&nbsp;<i>domain</i>] [-t&nbsp;<i>timeout</i>] [--parallel&nbsp;<i>#</i> | --port&nbsp;<i>port</i>] [-h&nbsp;<i>host</i>] [-v] <i>mapname</i>&#8230;</dt></dl>
 <h2>Description</h2>
 <p><code>yppush</code></p>
 <dd>copies updated NIS databases (or maps) from the master NIS server to the slave servers within a NIS domain. It is normally run only on the NIS master by <i>/var/yp/Makefile</i> after the master databases are changed. <i>/var/yp/Makefile</i> does not invoke <code>yppush</code> by default, the <code>NOPUSH=true</code> line must be commented out. <code>yppush</code> first constructs a list of NIS slave servers by reading the NIS map <code>ypservers</code> within the <i>domain.</i> A destination host (or a list of hosts with multiple -h commands) can also be specified on the command line. A &quot;transfer map&quot; request is sent to the NIS serger at each slave, along with the information needed by the transfer agent <a href="/docs/linux/man/8-ypxfr/">ypxfr</a>(8) to callback to yppush, which may be printed the result to stderr. Messages are also printed when a transfer is not possible; for instance when the request message is undeliverable. </dd>

@@ -14,8 +14,8 @@ description: "PCRE – Perl-compatible regular expressions"
 <p>The rest of this document describes the optional features of PCRE that can be selected when the library is compiled. It assumes use of the <code>configure</code> script, where the optional features are selected or deselected by providing options to <code>configure</code> before running the <code>make</code> command. However, the same options can be selected in both Unix-like and non-Unix-like environments using the GUI facility of <code>cmake-gui</code> if you are using <code>CMake</code> instead of <code>configure</code> to build PCRE. </p>
 <p> If you are not using Autotools or <code>CMake</code>, option selection can be done by editing the <code>config.h</code> file, or by passing parameter settings to the compiler, as described in <code>NON-AUTOTOOLS-BUILD</code>. </p>
 <p> The complete list of options for <code>configure</code> (which includes the standard ones such as the selection of the installation directory) can be obtained by running </p>
-<p>&nbsp;&nbsp;./configure &#8211;help </p>
-<p> The following sections include descriptions of options whose names begin with &#8211;enable or &#8211;disable. These settings specify changes to the defaults for the <code>configure</code> command. Because of the way that <code>configure</code> works, &#8211;enable and &#8211;disable always come in pairs, so the complementary option always exists as well, but as it specifies the default, it is not described.</p>
+<p>&nbsp;&nbsp;./configure --help </p>
+<p> The following sections include descriptions of options whose names begin with --enable or --disable. These settings specify changes to the defaults for the <code>configure</code> command. Because of the way that <code>configure</code> works, --enable and --disable always come in pairs, so the complementary option always exists as well, but as it specifies the default, it is not described.</p>
 <h2>Building 8-Bit, 16-Bit And 32-Bit Libraries</h2>
 <p>By default, a library called <code>libpcre</code> is built, containing functions that take string arguments contained in vectors of bytes, either as single-byte characters, or interpreted as UTF-8 strings. You can also build a separate library, called <code>libpcre16</code>, in which strings are contained in vectors of 16-bit data units and interpreted either as single-unit characters or UTF-16 strings, by adding </p>
 <p>&nbsp;&nbsp;&#8211;enable-pcre16 </p>
@@ -36,9 +36,9 @@ description: "PCRE – Perl-compatible regular expressions"
 <h2>Utf-8, Utf-16 And Utf-32 Support</h2>
 <p>To build PCRE with support for UTF Unicode character strings, add </p>
 <p>&nbsp;&nbsp;&#8211;enable-utf </p>
-<p> to the <code>configure</code> command. This setting applies to all three libraries, adding support for UTF-8 to the 8-bit library, support for UTF-16 to the 16-bit library, and support for UTF-32 to the to the 32-bit library. There are no separate options for enabling UTF-8, UTF-16 and UTF-32 independently because that would allow ridiculous settings such as requesting UTF-16 support while building only the 8-bit library. It is not possible to build one library with UTF support and another without in the same configuration. (For backwards compatibility, &#8211;enable-utf8 is a synonym of &#8211;enable-utf.) </p>
+<p> to the <code>configure</code> command. This setting applies to all three libraries, adding support for UTF-8 to the 8-bit library, support for UTF-16 to the 16-bit library, and support for UTF-32 to the to the 32-bit library. There are no separate options for enabling UTF-8, UTF-16 and UTF-32 independently because that would allow ridiculous settings such as requesting UTF-16 support while building only the 8-bit library. It is not possible to build one library with UTF support and another without in the same configuration. (For backwards compatibility, --enable-utf8 is a synonym of --enable-utf.) </p>
 <p> Of itself, this setting does not make PCRE treat strings as UTF-8, UTF-16 or UTF-32. As well as compiling PCRE with this option, you also have have to set the PCRE_UTF8, PCRE_UTF16 or PCRE_UTF32 option (as appropriate) when you call one of the pattern compiling functions. </p>
-<p> If you set &#8211;enable-utf when compiling in an EBCDIC environment, PCRE expects its input to be either ASCII or UTF-8 (depending on the run-time option). It is not possible to support both EBCDIC and UTF-8 codes in the same version of the library. Consequently, &#8211;enable-utf and &#8211;enable-ebcdic are mutually exclusive.</p>
+<p> If you set --enable-utf when compiling in an EBCDIC environment, PCRE expects its input to be either ASCII or UTF-8 (depending on the run-time option). It is not possible to support both EBCDIC and UTF-8 codes in the same version of the library. Consequently, --enable-utf and --enable-ebcdic are mutually exclusive.</p>
 <h2>Unicode Character Property Support</h2>
 <p>UTF support allows the libraries to process character codepoints up to 0x10ffff in the strings that they handle. On its own, however, it does not provide any facilities for accessing the properties of such characters. If you want to be able to use the pattern escapes \P, \p, and \X, which refer to Unicode character properties, you must add </p>
 <p>&nbsp;&nbsp;&#8211;enable-unicode-properties </p>
@@ -53,7 +53,7 @@ description: "PCRE – Perl-compatible regular expressions"
 <h2>Code Value Of Newline</h2>
 <p>By default, PCRE interprets the linefeed (LF) character as indicating the end of a line. This is the normal newline character on Unix-like systems. You can compile PCRE to use carriage return (CR) instead, by adding </p>
 <p>&nbsp;&nbsp;&#8211;enable-newline-is-cr </p>
-<p> to the <code>configure</code> command. There is also a &#8211;enable-newline-is-lf option, which explicitly specifies linefeed as the newline character. </p>
+<p> to the <code>configure</code> command. There is also a --enable-newline-is-lf option, which explicitly specifies linefeed as the newline character. </p>
 <p> Alternatively, you can specify that line endings are to be indicated by the two character sequence CRLF. If you want this, add </p>
 <p>&nbsp;&nbsp;&#8211;enable-newline-is-crlf </p>
 <p> to the <code>configure</code> command. There is a fourth option, specified by </p>
@@ -73,7 +73,7 @@ description: "PCRE – Perl-compatible regular expressions"
 <h2>Handling Very Large Patterns</h2>
 <p>Within a compiled pattern, offset values are used to point from one part to another (for example, from an opening parenthesis to an alternation metacharacter). By default, in the 8-bit and 16-bit libraries, two-byte values are used for these offsets, leading to a maximum size for a compiled pattern of around 64K. This is sufficient to handle all but the most gigantic patterns. Nevertheless, some people do want to process truly enormous patterns, so it is possible to compile PCRE to use three-byte or four-byte offsets by adding a setting such as </p>
 <p>&nbsp;&nbsp;&#8211;with-link-size=3 </p>
-<p> to the <code>configure</code> command. The value given must be 2, 3, or 4. For the 16-bit library, a value of 3 is rounded up to 4. In these libraries, using longer offsets slows down the operation of PCRE because it has to load additional data when handling them. For the 32-bit library the value is always 4 and cannot be overridden; the value of &#8211;with-link-size is ignored.</p>
+<p> to the <code>configure</code> command. The value given must be 2, 3, or 4. For the 16-bit library, a value of 3 is rounded up to 4. In these libraries, using longer offsets slows down the operation of PCRE because it has to load additional data when handling them. For the 32-bit library the value is always 4 and cannot be overridden; the value of --with-link-size is ignored.</p>
 <h2>Avoiding Excessive Stack Usage</h2>
 <p>When matching with the <code>pcre_exec()</code> function, PCRE implements backtracking by making recursive calls to an internal function called <code>match()</code>. In environments where the size of the stack is limited, this can severely limit PCRE&#8217;s operation. (The Unix environment does not usually suffer from this problem, but it may sometimes be necessary to increase the maximum stack size. There is a discussion in the <code>pcrestack</code> documentation.) An alternative approach to recursion that uses memory from the heap to remember data, instead of using recursive function calls, has been implemented to work round the problem of limited stack size. If you want to build a version of PCRE that works this way, add </p>
 <p>&nbsp;&nbsp;&#8211;disable-stack-for-recursion </p>
@@ -83,7 +83,7 @@ description: "PCRE – Perl-compatible regular expressions"
 <p>Internally, PCRE has a function called <code>match()</code>, which it calls repeatedly (sometimes recursively) when matching a pattern with the <code>pcre_exec()</code> function. By controlling the maximum number of times this function may be called during a single matching operation, a limit can be placed on the resources used by a single call to <code>pcre_exec()</code>. The limit can be changed at run time, as described in the <code>pcreapi</code> documentation. The default is 10 million, but this can be changed by adding a setting such as </p>
 <p>&nbsp;&nbsp;&#8211;with-match-limit=500000 </p>
 <p> to the <code>configure</code> command. This setting has no effect on the <code>pcre_dfa_exec()</code> matching function. </p>
-<p> In some environments it is desirable to limit the depth of recursive calls of <code>match()</code> more strictly than the total number of calls, in order to restrict the maximum amount of stack (or heap, if &#8211;disable-stack-for-recursion is specified) that is used. A second limit controls this; it defaults to the value that is set for &#8211;with-match-limit, which imposes no additional constraints. However, you can set a lower limit by adding, for example, </p>
+<p> In some environments it is desirable to limit the depth of recursive calls of <code>match()</code> more strictly than the total number of calls, in order to restrict the maximum amount of stack (or heap, if --disable-stack-for-recursion is specified) that is used. A second limit controls this; it defaults to the value that is set for --with-match-limit, which imposes no additional constraints. However, you can set a lower limit by adding, for example, </p>
 <p>&nbsp;&nbsp;&#8211;with-match-limit-recursion=10000 </p>
 <p> to the <code>configure</code> command. This value can also be overridden at run time.</p>
 <h2>Creating Character Tables At Build Time</h2>
@@ -93,11 +93,11 @@ description: "PCRE – Perl-compatible regular expressions"
 <h2>Using Ebcdic Code</h2>
 <p>PCRE assumes by default that it will run in an environment where the character code is ASCII (or Unicode, which is a superset of ASCII). This is the case for most computer operating systems. PCRE can, however, be compiled to run in an EBCDIC environment by adding </p>
 <p>&nbsp;&nbsp;&#8211;enable-ebcdic </p>
-<p> to the <code>configure</code> command. This setting implies &#8211;enable-rebuild-chartables. You should only use it if you know that you are in an EBCDIC environment (for example, an IBM mainframe operating system). The &#8211;enable-ebcdic option is incompatible with &#8211;enable-utf. </p>
+<p> to the <code>configure</code> command. This setting implies --enable-rebuild-chartables. You should only use it if you know that you are in an EBCDIC environment (for example, an IBM mainframe operating system). The --enable-ebcdic option is incompatible with --enable-utf. </p>
 <p> The EBCDIC character that corresponds to an ASCII LF is assumed to have the value 0x15 by default. However, in some EBCDIC environments, 0x25 is used. In such an environment you should use </p>
 <p>&nbsp;&nbsp;&#8211;enable-ebcdic-nl25 </p>
-<p> as well as, or instead of, &#8211;enable-ebcdic. The EBCDIC character for CR has the same value as in ASCII, namely, 0x0d. Whichever of 0x15 and 0x25 is <i>not</i> chosen as LF is made to correspond to the Unicode NEL character (which, in Unicode, is 0x85). </p>
-<p> The options that select newline behaviour, such as &#8211;enable-newline-is-cr, and equivalent run-time options, refer to these character values in an EBCDIC environment.</p>
+<p> as well as, or instead of, --enable-ebcdic. The EBCDIC character for CR has the same value as in ASCII, namely, 0x0d. Whichever of 0x15 and 0x25 is <i>not</i> chosen as LF is made to correspond to the Unicode NEL character (which, in Unicode, is 0x85). </p>
+<p> The options that select newline behaviour, such as --enable-newline-is-cr, and equivalent run-time options, refer to these character values in an EBCDIC environment.</p>
 <h2>Pcregrep Options For Compressed File Support</h2>
 <p>By default, <code>pcregrep</code> reads all files as plain text. You can build it so that it recognizes files whose names end in <code>.gz</code> or <code>.bz2</code>, and reads them with <code>libz</code> or <code>libbz2</code>, respectively, by adding one or both of </p>
 <p>&nbsp;&nbsp;&#8211;enable-pcregrep-libz<br/>
@@ -129,7 +129,7 @@ description: "PCRE – Perl-compatible regular expressions"
 <p> Note that using <code>ccache</code> (a caching C compiler) is incompatible with code coverage reporting. If you have configured <code>ccache</code> to run automatically on your system, you must set the environment variable </p>
 <p>&nbsp;&nbsp;CCACHE_DISABLE=1 </p>
 <p> before running <code>make</code> to build PCRE, so that <code>ccache</code> is not used. </p>
-<p> When &#8211;enable-coverage is used, the following addition targets are added to the <i>Makefile</i>: </p>
+<p> When --enable-coverage is used, the following addition targets are added to the <i>Makefile</i>: </p>
 <p>&nbsp;&nbsp;make coverage </p>
 <p> This creates a fresh coverage report for the PCRE test suite. It is equivalent to running &quot;make coverage-reset&quot;, &quot;make coverage-baseline&quot;, &quot;make check&quot;, and then &quot;make coverage-report&quot;. </p>
 <p>&nbsp;&nbsp;make coverage-reset </p>

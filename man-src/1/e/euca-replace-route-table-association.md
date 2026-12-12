@@ -10,10 +10,10 @@ description: "euca-replace-route-table-association – Change the route table as
 
 <p> euca-replace-route-table-association &#8211; Change the route table associated with a VPC subnet</p>
 <h2>SYNOPSIS</h2>
-<p> euca-replace-route-table-association <code>-r</code> RTABLE [&#8211;show-empty-fields]</p>
+<p> euca-replace-route-table-association <code>-r</code> RTABLE [--show-empty-fields]</p>
 <dl>
-<dt>[-U URL] [&#8211;region USER [at] REGION]</dt>
-<dd> [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] RTBASSOC</dd></dl>
+<dt>[-U URL] [--region USER [at] REGION]</dt>
+<dd> [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] RTBASSOC</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Change the route table associated with a VPC subnet</p>
 <h3>positional arguments:</h3>

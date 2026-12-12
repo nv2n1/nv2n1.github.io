@@ -47,7 +47,7 @@ description: "latexdiff-vc – wrapper script that calls latexdiff for different
 <p> The generic usage of this function is : <tt>&quot;latexdiff-vc --flatten -r rev1 [-r rev2] master.tex&quot;</tt> where master.tex is the project file containing the highest level of includes etc. </p>
 <p> With <tt>&quot;--flatten=keep-intermediate&quot;</tt>, the intermediate revision snapshots are kept in the current directory (Default is to store them in a temporary directory and delete them after generating the diff file.)</p>
 <dt><code>--only-changes</code></dt>
-<dd> Post-process the output such that only pages with changes on them are displayed. This requires the use of subtype ZLABEL in latexdiff, which will be set automatically, but any manually set -s option will be overruled (also requires zref package to be installed). (note that this option must be combined with &#8211;ps or &#8211;pdf to make sense)</dd>
+<dd> Post-process the output such that only pages with changes on them are displayed. This requires the use of subtype ZLABEL in latexdiff, which will be set automatically, but any manually set -s option will be overruled (also requires zref package to be installed). (note that this option must be combined with --ps or --pdf to make sense)</dd>
 <dt><code>--force</code></dt>
 <dd> Overwrite existing diff files without asking for confirmation. Default behaviour is to ask for confirmation before overwriting an existing difference file.</dd>
 <dt><code>--run</code></dt>

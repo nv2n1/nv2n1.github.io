@@ -68,7 +68,7 @@ description: "paperkey – extract secret information out of OpenPGP secret keys
 <p> <code>$ paperkey --secret-key my-secret-key.gpg --output to-be-printed.txt</code> </p>
 <p> Take the secret key data in my-key-text-file.txt and combine it with my-public-key.gpg to reconstruct my-secret-key.gpg: </p>
 <p> <code>$ paperkey --pubring my-public-key.gpg --secrets my-key-text-file.txt --output my-secret-key.gpg</code> </p>
-<p> If &#8211;output is not specified, the output goes to stdout. If &#8211;secret-key is not specified, the data is read from stdin so you can do things like: </p>
+<p> If --output is not specified, the output goes to stdout. If --secret-key is not specified, the data is read from stdin so you can do things like: </p>
 <p> <code>$ gpg --export-secret-key my-key | paperkey | lpr</code></p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gpg/">gpg</a></code>(1), <code><a rel="nofollow" href="http://www.jabberwocky.com/software/paperkey/">http://www.jabberwocky.com/software/paperkey/</a></code></p>

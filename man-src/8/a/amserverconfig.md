@@ -10,17 +10,17 @@ description: "amserverconfig – program to setup initial Amanda configuration"
 <p>amserverconfig &#8211; program to setup initial Amanda configuration</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amserverconfig</code> <i>config</i> [&#8211;template&nbsp;<i>template</i>] [&#8211;no-vtape] [&#8211;tapetype&nbsp;<i>tapetype</i>] [&#8211;tpchanger&nbsp;<i>tpchanger</i>] [&#8211;tapedev&nbsp;<i>tapedev</i>] [&#8211;changerfile&nbsp;<i>changerfile</i>] [&#8211;changerdev&nbsp;<i>changerdev</i>] [&#8211;labelstr&nbsp;<i>labelstr</i>] [&#8211;mailto&nbsp;<i>mailto</i>] [&#8211;dumpcycle&nbsp;<i>dumpcycle</i>] [&#8211;runspercycle&nbsp;<i>runspercycle</i>] [&#8211;runtapes&nbsp;<i>runtapes</i>] [&#8211;tapecycle&nbsp;<i>tapecycle</i>] [&#8211;help]</dt></dl>
+<dt> <code>amserverconfig</code> <i>config</i> [--template&nbsp;<i>template</i>] [--no-vtape] [--tapetype&nbsp;<i>tapetype</i>] [--tpchanger&nbsp;<i>tpchanger</i>] [--tapedev&nbsp;<i>tapedev</i>] [--changerfile&nbsp;<i>changerfile</i>] [--changerdev&nbsp;<i>changerdev</i>] [--labelstr&nbsp;<i>labelstr</i>] [--mailto&nbsp;<i>mailto</i>] [--dumpcycle&nbsp;<i>dumpcycle</i>] [--runspercycle&nbsp;<i>runspercycle</i>] [--runtapes&nbsp;<i>runtapes</i>] [--tapecycle&nbsp;<i>tapecycle</i>] [--help]</dt></dl>
 <h2>Description</h2>
 <dd>After Amanda rpms are successfully installed, <code>amserverconfig</code> will setup initial Amanda configuration files. It will create /var/lib/amanda/guntar-lists directory if one does not exist. <code>amserverconfig</code> does not change existing Amanda configurations. <code>amserverconfig</code> must be run by user amandabackup.</dd>
 <h2>Options</h2>
-<p>Options may be abbreviated, as long as the abbreviation is not ambiguous. Option argument can either separated by &#8216;=&#8217; or a space. Example: &#8211;templ=harddisk &#8211;tapedev /dev/nst0 </p>
+<p>Options may be abbreviated, as long as the abbreviation is not ambiguous. Option argument can either separated by &#8216;=&#8217; or a space. Example: --templ=harddisk --tapedev /dev/nst0 </p>
 <p> <code>amserverconfig</code> builds a new &quot;config&quot; Amanda configuration. Customize the configuration with the options below. </p>
 <p> <code>--template template</code></p>
 <dl>
 <dd>build Amanda configuration with pre-configured template files. Currently, <code>harddisk</code>, <code>single-tape</code>, <code>tape-changer</code> and <code>S3</code> are the valid inputs for this option. Pre-configured template files can be found in /var/lib/amanda/template.d. This option may be combined with other options. </dd>
 <p> If tape-changer is chosen for this option, program mtx is required. <code>amserverconfig</code> will search for mtx in the following directory: &quot;/usr/sbin&quot;, &quot;/usr/local/sbin&quot;, &quot;/usr/local/bin&quot;, &quot;/usr/bin&quot;, &quot;/bin&quot; and amandabackup&#8217;s PATH. </p>
-<p> If harddisk is chosen and &#8211;no-vtape is not specified, <code>amserverconfig</code> will create and label virtual tape file://var/lib/amanda/vtapes/$config.</dl>
+<p> If harddisk is chosen and --no-vtape is not specified, <code>amserverconfig</code> will create and label virtual tape file://var/lib/amanda/vtapes/$config.</dl>
 <p> <code>--no-vtape</code></p>
 <dl>
 <dd>Do not create virtual tapes in the harddisk template case.</dd></dl>
@@ -39,7 +39,7 @@ description: "amserverconfig – program to setup initial Amanda configuration"
 <p> <code>--labelstr labelstr</code></p>
 <dl>
 <dd>The tape label constraint regular expression. default [^$config-[0-9][0-9]*$] </dd>
-<p> If this option is used with &#8211;template=harddisk, only alphanumeric string is supported.</dl>
+<p> If this option is used with --template=harddisk, only alphanumeric string is supported.</dl>
 <p> <code>--tapetype tapetype</code></p>
 <dl>
 <dd>The type of tape drive associated with tapedev or tpchanger. default [HARDDISK]</dd></dl>

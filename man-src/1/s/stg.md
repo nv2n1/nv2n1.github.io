@@ -46,10 +46,10 @@ stg[--version | --help] stg[--help&lt;command&gt; | &lt;command&gt; --help] stg&
 <p> If you need to pass a given StGit reference to a Git command, <code><a href="/docs/linux/man/1-stg-id/">stg-id</a></code>(1) will convert it to a Git commit id for you.</p>
 <h2>OPTIONS</h2>
 <p> The following generic option flags are available. Additional options are available for (and documented with) the different subcommands. </p>
-<p> &#8211;version</p>
+<p> --version</p>
 <dl>
 <dd> Prints the StGit version, as well as version of other components used, such as Git and Python.</dd></dl>
-<p> &#8211;help</p>
+<p> --help</p>
 <dl>
 <dd> Prints the synopsis and a list of all subcommands. If an StGit subcommand is given, prints the synposis for that subcommand.</dd></dl>
 <h2>STGIT COMMANDS</h2>

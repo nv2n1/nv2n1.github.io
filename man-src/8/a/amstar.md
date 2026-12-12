@@ -41,7 +41,7 @@ description: "amstar – Amanda Application to interface with star"
 <dd>If &quot;YES&quot;, amstar will use a different tardump file for each DLE. The default is &quot;NO&quot;. This property is needed with older versions of star doing many dumps in parallel, because of a race condition in updating the tardump file.</dd></dl>
 <p> STAR-PATH</p>
 <dl>
-<dd>The path to the star binary. The default is set when Amanda is built by the &#8211;with-star configure option.</dd></dl>
+<dd>The path to the star binary. The default is set when Amanda is built by the --with-star configure option.</dd></dl>
 <p> STAR-TARDUMP</p>
 <dl>
 <dd>The directory where star stores the database it uses to generate incremental dumps. The default is /etc/tardumps.</dd></dl>

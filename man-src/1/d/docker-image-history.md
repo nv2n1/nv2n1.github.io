@@ -38,7 +38,7 @@ c69cab00d6ef        5 months ago        /bin/sh -c #(nop) MAINTAINER Lokesh Mand
 </pre>
 </dd></dl>
 <h3>Format the output</h3>
-<p> The formatting option (&#8211;format) will pretty-prints history output using a Go template. </p>
+<p> The formatting option (--format) will pretty-prints history output using a Go template. </p>
 <p> Valid placeholders for the Go template are listed below: </p>
 <table BORDER>
 <tr VALIGN=top>
@@ -53,7 +53,7 @@ c69cab00d6ef        5 months ago        /bin/sh -c #(nop) MAINTAINER Lokesh Mand
 </tr>
 <tr VALIGN=top>
 <td>.CreatedSince</td>
-<td> Elapsed time since the image was created if &#8211;human=true, otherwise timestamp of when image was created
+<td> Elapsed time since the image was created if --human=true, otherwise timestamp of when image was created
 </td>
 </tr>
 <tr VALIGN=top>
@@ -77,7 +77,7 @@ c69cab00d6ef        5 months ago        /bin/sh -c #(nop) MAINTAINER Lokesh Mand
 </td>
 </tr>
 </table>
-<p> When using the &#8211;format option, the history command will either output the data exactly as the template declares or, when using the table directive, will include column headers as well. </p>
+<p> When using the --format option, the history command will either output the data exactly as the template declares or, when using the table directive, will include column headers as well. </p>
 <p> The following example uses a template without headers and outputs the ID and CreatedSince entries separated by a colon for all images: </p>
 <dl>
 <dd>

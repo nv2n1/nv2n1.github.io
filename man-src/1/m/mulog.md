@@ -14,13 +14,13 @@ description: "Mulog – Chat Logging Script for Museekd"
 <p> Setting the interface and password on the command-line is a security risk. Since interface and password settings are saved to the config file when set, you should set them, exit mulog, and restart mulog without the options on the commandline..LP </p>
 <p> Before running, you will need a working <i><a href="/docs/linux/man/1-museekd/">museekd</a></i>(1) and need to know your museekd interface and interface password. Configure those with <i><a href="/docs/linux/man/1-musetup/">musetup</a></i>(1).</p>
 <h2>SYNOPSIS</h2>
-<p> <code>mulog</code> [-c &lt;<i>config-filename</i>&gt; ] [&#8211;config &lt;<i>config-filename</i>&gt;] [-i &lt;host:port | /socket.path&gt;] [&#8211;interface &lt;host:port | /socket.path&gt; [-p &lt;interface-password&gt;] [&#8211;password &lt;inteface-password&gt;] [-l &lt;<i>directory</i>&gt;] [&#8211;log &lt;<i>directory</i>&gt;] [-v] [&#8211;version] [-h] [&#8211;help]</p>
+<p> <code>mulog</code> [-c &lt;<i>config-filename</i>&gt; ] [--config &lt;<i>config-filename</i>&gt;] [-i &lt;host:port | /socket.path&gt;] [--interface &lt;host:port | /socket.path&gt; [-p &lt;interface-password&gt;] [--password &lt;inteface-password&gt;] [-l &lt;<i>directory</i>&gt;] [--log &lt;<i>directory</i>&gt;] [-v] [--version] [-h] [--help]</p>
 <h2>OPTIONS</h2>
 <p> Mulog accepts the following options:</p>
 <dl>
-<dt><code>-c &lt;</code><i>filename</i>&gt;, &#8211;config &lt;<i>filename</i>&gt;</dt>
+<dt><code>-c &lt;</code><i>filename</i>&gt;, --config &lt;<i>filename</i>&gt;</dt>
 <dd> Use a different config file.</dd>
-<dt><code>-l &lt;</code><i>directory</i>&gt;, &#8211;log &lt;<i>directory</i>&gt;</dt>
+<dt><code>-l &lt;</code><i>directory</i>&gt;, --log &lt;<i>directory</i>&gt;</dt>
 <dd> Use a different chat log directory.</dd>
 <dt><code>-i, --interface &lt;</code><i>host:port | /socket.path</i>&gt;</dt>
 <dd> Choose a different interface (saved to config file)</dd>
@@ -35,9 +35,9 @@ description: "Mulog – Chat Logging Script for Museekd"
 <p> To run this program the standard way type: </p>
 <p> mulog </p>
 <p> Alternativly you use a different config file with: </p>
-<p> mulog &#8211;config mulog.config </p>
+<p> mulog --config mulog.config </p>
 <p> To set the interface password: </p>
-<p> mulog &#8211;password 1234567890</p>
+<p> mulog --password 1234567890</p>
 <h2>FILES</h2>
 <dl>
 <dt>

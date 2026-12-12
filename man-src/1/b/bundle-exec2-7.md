@@ -9,7 +9,7 @@ description: "bundle-exec – Execute a command in the context of the bundle"
 
 <p><code>bundle-exec</code> &#8211; Execute a command in the context of the bundle </p>
 <h2>Synopsis</h2>
-<p><code>bundle exec</code> [&#8211;keep-file-descriptors] <i>command</i></p>
+<p><code>bundle exec</code> [--keep-file-descriptors] <i>command</i></p>
 <h2>Description</h2>
 <p>This command executes the command, making all gems specified in the [<code>Gemfile(5)</code>][Gemfile(5)] available to <code>require</code> in Ruby programs. </p>
 <p> Essentially, if you would normally have run something like <code>rspec spec/my_spec.rb</code>, and you want to use the gems specified in the [<code>Gemfile(5)</code>][Gemfile(5)] and installed via bundle <a href="/docs/linux/man/1-install/">install</a>(1) <i>bundle-install.1.html</i>, you should run <code>bundle exec rspec spec/my_spec.rb</code>. </p>
@@ -18,7 +18,7 @@ description: "bundle-exec – Execute a command in the context of the bundle"
 <dl>
 <dt><code>--keep-file-descriptors</code></dt>
 <dd>Exec in Ruby 2.0 began discarding non-standard file descriptors. When this flag is passed, exec will revert to the 1.9 behaviour of passing all file descriptors to the new process.</dd></dl>
-<h2>Bundle Install &#8211;Binstubs</h2>
+<h2>Bundle Install --Binstubs</h2>
 <p>If you use the <code>--binstubs</code> flag in bundle <a href="/docs/linux/man/1-install/">install</a>(1) <i>bundle-install.1.html</i>, Bundler will automatically create a directory (which defaults to <code>app_root/bin</code>) containing all of the executables available from gems in the bundle. </p>
 <p> After using <code>--binstubs</code>, <code>bin/rspec spec/my_spec.rb</code> is identical to <code>bundle exec rspec spec/my_spec.rb</code>.</p>
 <h2>Environment Modifications</h2>

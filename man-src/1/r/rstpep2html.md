@@ -31,7 +31,7 @@ description: "rstpep2html – convert reST Python Enhancement Proposals to HTML"
 <dt><code>--source-link</code>,<code> -s</code></dt>
 <dd> Include a &quot;View document source&quot; link.</dd>
 <dt><code>--source-url=</code><i>&lt;URL&gt;</i></dt>
-<dd> Use &lt;URL&gt; for a source link; implies &#8211;source-link.</dd>
+<dd> Use &lt;URL&gt; for a source link; implies --source-link.</dd>
 <dt><code>--no-source-link</code></dt>
 <dd> Do not include a &quot;View document source&quot; link.</dd>
 <dt><code>--toc-entry-backlinks</code></dt>
@@ -63,7 +63,7 @@ description: "rstpep2html – convert reST Python Enhancement Proposals to HTML"
 <dt><code>--quiet</code>,<code> -q</code></dt>
 <dd> Report no system messages. (Same as &quot;&#8211;report=5&quot;.)</dd>
 <dt><code>--halt=</code><i>&lt;level&gt;</i></dt>
-<dd> Halt execution at system messages at or above &lt;level&gt;. Levels as in &#8211;report. Default: 4 (severe).</dd>
+<dd> Halt execution at system messages at or above &lt;level&gt;. Levels as in --report. Default: 4 (severe).</dd>
 <dt><code>--strict</code></dt>
 <dd> Halt at the slightest problem. Same as &quot;&#8211;halt=info&quot;.</dd>
 <dt><code>--exit-status=</code><i>&lt;level&gt;</i></dt>
@@ -137,23 +137,23 @@ description: "rstpep2html – convert reST Python Enhancement Proposals to HTML"
 <dt><code>--character-level-inline-markup</code></dt>
 <dd> Inline markup recognized anywhere, regardless of surrounding characters. Backslash-escapes must be used to avoid unwanted markup recognition. Useful for East Asian languages. Experimental.</dd></dl>
 <h3>PEP Reader Option Defaults</h3>
-<p> The &#8211;pep-references and &#8211;rfc-references options (for the reStructuredText parser) are on by default.</p>
+<p> The --pep-references and --rfc-references options (for the reStructuredText parser) are on by default.</p>
 <h3>HTML-Specific Options</h3>
 <dl>
 <dt><code>--template=</code><i>&lt;file&gt;</i></dt>
 <dd> Specify the template file (UTF-8 encoded). Default is &quot;/usr/share/docutils/writers/html4css1/template.txt&quot;.</dd>
 <dt><code>--stylesheet=</code><i>&lt;URL[,URL,&#8230;]&gt;</i></dt>
-<dd> Comma separated list of stylesheet URLs. Overrides previous &#8211;stylesheet and &#8211;stylesheet-path settings.</dd>
+<dd> Comma separated list of stylesheet URLs. Overrides previous --stylesheet and --stylesheet-path settings.</dd>
 <dt><code>--stylesheet-path=</code><i>&lt;file[,file,&#8230;]&gt;</i></dt>
-<dd> Comma separated list of stylesheet paths. Relative paths are expanded if a matching file is found in the &#8211;stylesheet-dirs. With &#8211;link-stylesheet, the path is rewritten relative to the output HTML file. Default: &quot;html4css1.css&quot;</dd>
+<dd> Comma separated list of stylesheet paths. Relative paths are expanded if a matching file is found in the --stylesheet-dirs. With --link-stylesheet, the path is rewritten relative to the output HTML file. Default: &quot;html4css1.css&quot;</dd>
 <dt><code>--embed-stylesheet</code></dt>
 <dd> Embed the stylesheet(s) in the output HTML file. The stylesheet files must be accessible during processing. This is the default.</dd>
 <dt><code>--link-stylesheet</code></dt>
 <dd> Link to the stylesheet(s) in the output HTML file. Default: embed stylesheets.</dd>
 <dt><code>--stylesheet-dirs=</code><i>&lt;dir[,dir,&#8230;]&gt;</i></dt>
-<dd> Comma-separated list of directories where stylesheets are found. Used by &#8211;stylesheet-path when expanding relative path arguments. Default: &quot;[&#8216;.&#8217;, &#8216;/usr/share/docutils/writers/html4css1&#8217;, &#8216;/usr/share/docutils/writers/html5_polyglot&#8217;]&quot;</dd>
+<dd> Comma-separated list of directories where stylesheets are found. Used by --stylesheet-path when expanding relative path arguments. Default: &quot;[&#8216;.&#8217;, &#8216;/usr/share/docutils/writers/html4css1&#8217;, &#8216;/usr/share/docutils/writers/html5_polyglot&#8217;]&quot;</dd>
 <dt><code>--initial-header-level=</code><i>&lt;level&gt;</i></dt>
-<dd> Specify the initial header level. Default is 1 for &quot;&lt;h1&gt;&quot;. Does not affect document title &amp; subtitle (see &#8211;no-doc-title).</dd>
+<dd> Specify the initial header level. Default is 1 for &quot;&lt;h1&gt;&quot;. Does not affect document title &amp; subtitle (see --no-doc-title).</dd>
 <dt><code>--field-name-limit=</code><i>&lt;level&gt;</i></dt>
 <dd> Specify the maximum width (in characters) for one- column field names. Longer field names will span an entire row of the table used to render the field list. Default is 14 characters. Use 0 for &quot;no limit&quot;.</dd>
 <dt><code>--option-limit=</code><i>&lt;level&gt;</i></dt>
@@ -179,7 +179,7 @@ description: "rstpep2html – convert reST Python Enhancement Proposals to HTML"
 <dt><code>--cloak-email-addresses</code></dt>
 <dd> Obfuscate email addresses to confuse harvesters while still keeping email links usable with standards- compliant browsers.</dd></dl>
 <h3>PEP/HTML-Specific Options</h3>
-<p> For the PEP/HTML writer, the default value for the &#8211;stylesheet-path option is &quot;/usr/share/docutils/writers/pep_html/pep.css&quot;, and the default value for &#8211;template is &quot;/usr/share/docutils/writers/pep_html/template.txt&quot;. See HTML- Specific Options above.</p>
+<p> For the PEP/HTML writer, the default value for the --stylesheet-path option is &quot;/usr/share/docutils/writers/pep_html/pep.css&quot;, and the default value for --template is &quot;/usr/share/docutils/writers/pep_html/template.txt&quot;. See HTML- Specific Options above.</p>
 <dl>
 <dt><code>--python-home=</code><i>&lt;URL&gt;</i></dt>
 <dd> Python&#8217;s home URL. Default is &quot;<i><a rel="nofollow" href="http://www.python.org">http://www.python.org</a></i>&quot;.</dd>

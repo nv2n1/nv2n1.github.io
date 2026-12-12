@@ -49,7 +49,7 @@ description: "rustc – The Rust compiler"
 <dt><code>-O</code></dt>
 <dd> Equivalent to <i>-C opt-level=2</i>.</dd>
 <dt><code>-o</code> <i>FILENAME</i></dt>
-<dd> Write output to <i>FILENAME</i>. Ignored if multiple <i>&#8211;emit</i> outputs are specified which don&#8217;t have an explicit path otherwise.</dd>
+<dd> Write output to <i>FILENAME</i>. Ignored if multiple <i>--emit</i> outputs are specified which don&#8217;t have an explicit path otherwise.</dd>
 <dt><code>--out-dir</code> <i>DIR</i></dt>
 <dd> Write output to compiler-chosen filename in <i>DIR</i>. Ignored if <i>-o</i> is specified. Defaults to the current directory.</dd>
 <dt><code>--explain</code> <i>OPT</i></dt>
@@ -173,9 +173,9 @@ description: "rustc – The Rust compiler"
 <p> Some of these affect the output of the compiler, while others affect programs which link to the standard library. </p>
 <dl>
 <dt><code>RUST_TEST_THREADS</code></dt>
-<dd> The test framework Rust provides executes tests in parallel. This variable sets the maximum number of threads used for this purpose. This setting is overridden by the &#8211;test-threads option. </dd>
+<dd> The test framework Rust provides executes tests in parallel. This variable sets the maximum number of threads used for this purpose. This setting is overridden by the --test-threads option. </dd>
 <dt><code>RUST_TEST_NOCAPTURE</code></dt>
-<dd> If set to a value other than &quot;0&quot;, a synonym for the &#8211;nocapture flag. </dd>
+<dd> If set to a value other than &quot;0&quot;, a synonym for the --nocapture flag. </dd>
 <dt><code>RUST_MIN_STACK</code></dt>
 <dd> Sets the minimum stack size for new threads. </dd>
 <dt><code>RUST_BACKTRACE</code></dt>
@@ -185,7 +185,7 @@ description: "rustc – The Rust compiler"
 <p> To build an executable from a source file with a main function:<br/>
 &nbsp;$&nbsp;rustc -o hello hello.rs </p>
 <p> To build a library from a source file:<br/>
-&nbsp;$&nbsp;rustc &#8211;crate-type=lib hello-lib.rs </p>
+&nbsp;$&nbsp;rustc --crate-type=lib hello-lib.rs </p>
 <p> To build either with a crate (.rs) file:<br/>
 &nbsp;$&nbsp;rustc hello.rs </p>
 <p> To build an executable with debug info:<br/>
@@ -195,6 +195,6 @@ description: "rustc – The Rust compiler"
 <h2>BUGS</h2>
 <p> See <a rel="nofollow" href="https://github.com/rust-lang/rust/issues">https://github.com/rust-lang/rust/issues</a> for issues. </p>
 <h2>AUTHOR</h2>
-<p> See <a rel="nofollow" href="https://github.com/rust-lang/rust/graphs/contributors">https://github.com/rust-lang/rust/graphs/contributors</a> or use `git log &#8211;all &#8211;format=&#8217;%cN &lt;%cE&gt;&#8217; | sort -u` in the rust source distribution. </p>
+<p> See <a rel="nofollow" href="https://github.com/rust-lang/rust/graphs/contributors">https://github.com/rust-lang/rust/graphs/contributors</a> or use `git log --all --format=&#8217;%cN &lt;%cE&gt;&#8217; | sort -u` in the rust source distribution. </p>
 <h2>COPYRIGHT</h2>
 <p> This work is dual-licensed under Apache 2.0 and MIT terms. See <i>COPYRIGHT</i> file in the rust source distribution. </p>

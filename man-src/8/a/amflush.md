@@ -10,7 +10,7 @@ description: "amflush – flush Amanda backup files from holding disk to tape"
 <p>amflush &#8211; flush Amanda backup files from holding disk to tape</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amflush</code> [-b] [-f] [&#8211;exact-match] [-s] [-D&nbsp;<i>datestamp</i>] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> [<i>host</i>&nbsp;[<i>disk</i>&#8230;]&#8230;]</dt></dl>
+<dt> <code>amflush</code> [-b] [-f] [--exact-match] [-s] [-D&nbsp;<i>datestamp</i>] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> [<i>host</i>&nbsp;[<i>disk</i>&#8230;]&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>Amflush</code></p>
 <dd>writes Amanda backups from the holding disks to tape, and updates the Amanda info database and <code><a href="/docs/linux/man/5-tapelist/">tapelist</a></code>(5) accordingly. It is similar to amdump, but does not perform any backup operations on Amanda clients. Backups may stay in a holding disk when something is wrong with the tape at the time <code>amdump</code> is run. When this happens, the problem must be corrected and <code>amflush</code> run by hand. </dd>

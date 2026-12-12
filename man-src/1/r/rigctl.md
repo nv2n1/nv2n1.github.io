@@ -63,7 +63,7 @@ description: "rigctl – control radio transceivers and receivers"
 <dd> Show summary of these options and exit.</dd>
 <dt><code>-V, --version</code></dt>
 <dd> Show version of <code>rigctl</code> and exit.</dd></dl>
-<p> <code>N.B.</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>&#8211;set-conf</i> and <i>&#8211;show-conf</i> options. </p>
+<p> <code>N.B.</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>--set-conf</i> and <i>--show-conf</i> options. </p>
 <p> Please note that the backend for the radio to be controlled, or the radio itself may not support some commands. In that case, the operation will fail with a <code>Hamlib</code> error code.</p>
 <h2>COMMANDS</h2>
 <p> Commands can be entered either as a single char, or as a long command name. Basically, the commands do not take a dash in front of them on the command line, as the options do. They may be typed in when in interactive mode or provided as argument(s) in command line interface mode. </p>

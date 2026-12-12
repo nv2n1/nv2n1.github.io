@@ -10,14 +10,14 @@ description: "ipsec_eroute – manipulate IPSEC extended routing tables"
 <p>ipsec_eroute &#8211; manipulate IPSEC extended routing tables</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec eroute</code> <i>&#8211;add</i>&nbsp;<code>--eraf</code>&nbsp;<i>(inet | inet6)</i>&nbsp;<code>--src</code>&nbsp;<i>src/srcmaskbits|srcmask</i>&nbsp;<code>--dst</code>&nbsp;<i>dst/dstmaskbits|dstmask</i>&nbsp;[[<code>--transport-proto</code>&nbsp;<i>transport-protocol</i>]]&nbsp;[<code>--src-port&nbsp;</code><i>source-port</i>]&nbsp;[<code>--dst-port&nbsp;</code><i>dest-port</i>]&nbsp;[&lt;SAID&gt;]</dt>
-<dt> <code>ipsec eroute</code> <i>&#8211;replace</i>&nbsp;<code>--eraf</code>&nbsp;<i>(inet | inet6)</i>&nbsp;<code>--src</code>&nbsp;<i>src/srcmaskbits|srcmask</i>&nbsp;<code>--dst</code>&nbsp;<i>dst/dstmaskbits|dstmask</i>&nbsp;[[<code>--transport-proto</code>&nbsp;<i>transport-protocol</i>]]&nbsp;[<code>--src-port&nbsp;</code><i>source-port</i>]&nbsp;[<code>--dst-port&nbsp;</code><i>dest-port</i>]&nbsp;[&lt;SAID&gt;]</dt>
-<dt> <code>ipsec eroute</code> <i>&#8211;del</i>&#8211;del<code>--eraf</code>&nbsp;<i>(inet | inet6)</i>&nbsp;<code>--src</code><i>src/srcmaskbits|srcmask</i><code>--dst</code><i>dst/dstmaskbits|dstmask</i>&nbsp;[[<code>--transport-proto</code>&nbsp;<i>transport-protocol</i>]]&nbsp;[<code>--src-port&nbsp;</code><i>source-port</i>]&nbsp;[<code>--dst-port&nbsp;</code><i>dest-port</i>]&nbsp;[&lt;SAID&gt;]</dt>
-<dt> <code>ipsec eroute</code> &#8211;clear</dt>
-<dt> <code>ipsec eroute</code> &#8211;help</dt>
-<dt> <code>ipsec eroute</code> &#8211;version</dt></dl>
+<dt> <code>ipsec eroute</code> <i>--add</i>&nbsp;<code>--eraf</code>&nbsp;<i>(inet | inet6)</i>&nbsp;<code>--src</code>&nbsp;<i>src/srcmaskbits|srcmask</i>&nbsp;<code>--dst</code>&nbsp;<i>dst/dstmaskbits|dstmask</i>&nbsp;[[<code>--transport-proto</code>&nbsp;<i>transport-protocol</i>]]&nbsp;[<code>--src-port&nbsp;</code><i>source-port</i>]&nbsp;[<code>--dst-port&nbsp;</code><i>dest-port</i>]&nbsp;[&lt;SAID&gt;]</dt>
+<dt> <code>ipsec eroute</code> <i>--replace</i>&nbsp;<code>--eraf</code>&nbsp;<i>(inet | inet6)</i>&nbsp;<code>--src</code>&nbsp;<i>src/srcmaskbits|srcmask</i>&nbsp;<code>--dst</code>&nbsp;<i>dst/dstmaskbits|dstmask</i>&nbsp;[[<code>--transport-proto</code>&nbsp;<i>transport-protocol</i>]]&nbsp;[<code>--src-port&nbsp;</code><i>source-port</i>]&nbsp;[<code>--dst-port&nbsp;</code><i>dest-port</i>]&nbsp;[&lt;SAID&gt;]</dt>
+<dt> <code>ipsec eroute</code> <i>--del</i>--del<code>--eraf</code>&nbsp;<i>(inet | inet6)</i>&nbsp;<code>--src</code><i>src/srcmaskbits|srcmask</i><code>--dst</code><i>dst/dstmaskbits|dstmask</i>&nbsp;[[<code>--transport-proto</code>&nbsp;<i>transport-protocol</i>]]&nbsp;[<code>--src-port&nbsp;</code><i>source-port</i>]&nbsp;[<code>--dst-port&nbsp;</code><i>dest-port</i>]&nbsp;[&lt;SAID&gt;]</dt>
+<dt> <code>ipsec eroute</code> --clear</dt>
+<dt> <code>ipsec eroute</code> --help</dt>
+<dt> <code>ipsec eroute</code> --version</dt></dl>
 <h2>Said Description</h2>
-<dd>Where &lt;SAID&gt; is &#8211;af (inet | inet6) &#8211;edst edst &#8211;spi spi &#8211;proto proto OR &#8211;said said OR &#8211;said (%passthrough | %passthrough4 | %passthrough6 | %drop | %reject | %trap | %hold | %pass )</dd>
+<dd>Where &lt;SAID&gt; is --af (inet | inet6) --edst edst --spi spi --proto proto OR --said said OR --said (%passthrough | %passthrough4 | %passthrough6 | %drop | %reject | %trap | %hold | %pass )</dd>
 <h2>Description</h2>
 <p><i>Eroute</i> manages the IPSEC extended routing tables, which control what (if any) processing is applied to non-encrypted packets arriving for IPSEC processing and forwarding. The form with no additional arguments lists the contents of /proc/net/ipsec_eroute. The <code>--add</code> form adds a table entry, the <code>--replace</code> form replaces a table entry, while the <code>--del</code> form deletes one. The <code>--clear</code> form deletes the entire table. </p>
 <p> A table entry consists of: </p>

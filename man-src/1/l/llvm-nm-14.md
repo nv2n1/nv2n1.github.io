@@ -55,7 +55,7 @@ description: "llvm-nm – list LLVM bitcode and object file's symbol table"
 <dt><code>--help, -h</code></dt>
 <dd> Print a summary of command-line options and their meanings.</dd>
 <dt><code>-j</code></dt>
-<dd> Print just the symbol names. Alias for <i>–format=just-symbols`</i>.</dd>
+<dd> Print just the symbol names. Alias for <i>--format=just-symbols`</i>.</dd>
 <dt><code>-m</code></dt>
 <dd> Use Darwin format. Alias for <code>--format=darwin</code>.</dd>
 <dt><code>--no-demangle</code></dt>

@@ -81,7 +81,7 @@ description: "staprun – systemtap runtime"
 <p> outputs trace logs to <i>foo</i> and if it receives <code>SIGUSR2</code> signal, it switches output to <i>foo.1</i> file. And receiving <code>SIGUSR2</code> again, it switches to <i>foo.2</i> file.</p>
 <h2>Safety And Security</h2>
 <p>Systemtap, in the default kernel-module runtime mode, is an administrative tool. It exposes kernel internal data structures and potentially private user information. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for additional information on safety and security. </p>
-<p> To increase system security, users of systemtap must be root, or in the <i>staprun</i> group in order to execute this setuid <i>staprun</i> program. A user may select a particular privilege level with the stap <i>&#8211;privilege=</i> option, which <i>staprun</i> will later enforce.</p>
+<p> To increase system security, users of systemtap must be root, or in the <i>staprun</i> group in order to execute this setuid <i>staprun</i> program. A user may select a particular privilege level with the stap <i>--privilege=</i> option, which <i>staprun</i> will later enforce.</p>
 <dl>
 <dt>stapdev</dt>
 <dd>Members of the <i>stapdev</i> group can write and load script modules with root-equivalent privileges, without particular security constraints. (Many safety constraints remain.)</dd>

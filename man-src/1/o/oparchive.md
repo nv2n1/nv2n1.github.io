@@ -22,7 +22,7 @@ description: "oparchive – produce archive of oprofile data for offline analysi
 <dt><code>--verbose / -V [options]</code></dt>
 <dd> Give verbose debugging output. </dd>
 <dt><code>--session-dir=dir_path</code></dt>
-<dd> Use sample database from the specified directory <i>dir_path</i> instead of the default locations. If <i>&#8211;session-dir</i> is not specified, then <code>oparchive</code> will search for samples in <i>&lt;current_dir&gt;/oprofile_data</i> first. If that directory does not exist, the standard session-dir of /var/lib/oprofile is used. </dd>
+<dd> Use sample database from the specified directory <i>dir_path</i> instead of the default locations. If <i>--session-dir</i> is not specified, then <code>oparchive</code> will search for samples in <i>&lt;current_dir&gt;/oprofile_data</i> first. If that directory does not exist, the standard session-dir of /var/lib/oprofile is used. </dd>
 <dt><code>--image-path / -p [paths]</code></dt>
 <dd> Comma-separated list of additional paths to search for binaries. This is needed to find modules in kernels 2.6 and upwards. </dd>
 <dt><code>--root / -R [path]</code></dt>
@@ -30,7 +30,7 @@ description: "oparchive – produce archive of oprofile data for offline analysi
 <dt><code>--output-directory / -o [directory]</code></dt>
 <dd> Output to the given directory. There is no default. This must be specified. </dd>
 <dt><code>--exclude-dependent / -x</code></dt>
-<dd> Do not include application-specific images for libraries, kernel modules and the kernel. This option only makes sense if the profile session used &#8211;separate. </dd>
+<dd> Do not include application-specific images for libraries, kernel modules and the kernel. This option only makes sense if the profile session used --separate. </dd>
 <dt><code>--list-files / -l</code></dt>
 <dd> Only list the files that would be archived, don&#8217;t copy them. </dd>
 </dl>

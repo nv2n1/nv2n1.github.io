@@ -43,43 +43,43 @@ description: "acheck – Check common localization mistakes"
 <h2>OPTIONS</h2>
 <p> Verbosity level:</p>
 <dl>
-<dt><i>-q</i>, <i>&#8211;quiet</i></dt>
+<dt><i>-q</i>, <i>--quiet</i></dt>
 <dd> quiet mode.</dd>
 <dt><i>-v</i></dt>
 <dd> verbose, start at level <i></i>$Debug<i> + 1</i>, add more for more verbosity (see below).</dd>
-<dt><i>&#8211;verbose n</i></dt>
+<dt><i>--verbose n</i></dt>
 <dd> set verbosity level to <i>n</i> (see below).</dd></dl>
 <p> Files:</p>
 <dl>
-<dt><i>-i</i>, <i>&#8211;input</i></dt>
+<dt><i>-i</i>, <i>--input</i></dt>
 <dd> input filename, can be &#8216;<i>&#8211;</i>&#8216; to read data from standard input.</dd>
-<dt><i>-o</i>, <i>&#8211;output</i></dt>
+<dt><i>-o</i>, <i>--output</i></dt>
 <dd> output filename, can be &#8216;<i>&#8211;</i>&#8216; to write data to standard ouput. If no output filename is provided, input file is backed up with `<i>bak_ext</i>&#8216; extension and input filename is used.</dd></dl>
 <p> Spell check:</p>
 <dl>
-<dt><i>-s</i>, <i>&#8211;spell</i></dt>
+<dt><i>-s</i>, <i>--spell</i></dt>
 <dd> check spelling with Aspell.</dd>
-<dt><i>-d language</i>, <i>&#8211;dict language</i></dt>
+<dt><i>-d language</i>, <i>--dict language</i></dt>
 <dd> use <i>language</i> dictionary for Aspell.</dd>
-<dt><i>-n</i>, <i>&#8211;nospell</i></dt>
+<dt><i>-n</i>, <i>--nospell</i></dt>
 <dd> don&#8217;t check spelling.</dd></dl>
 <p> Mode:</p>
 <dl>
-<dt><i>-r</i>, <i>&#8211;review</i></dt>
+<dt><i>-r</i>, <i>--review</i></dt>
 <dd> review mode, add comments on lines beginning with <i></i>$Comment<i></i> after parsed line.</dd>
-<dt><i>-t</i>, <i>&#8211;trans</i></dt>
+<dt><i>-t</i>, <i>--trans</i></dt>
 <dd> translator mode, don&#8217;t add comments, just fix errors.</dd></dl>
 <p> others:</p>
 <dl>
-<dt><i>&#8211;rules ruleset</i></dt>
+<dt><i>--rules ruleset</i></dt>
 <dd> use <i>ruleset</i> rules set.</dd>
-<dt><i>&#8211;type filetype</i></dt>
+<dt><i>--type filetype</i></dt>
 <dd> use <i>filetype</i> whatever the file type is.</dd>
-<dt><i>&#8211;dump</i></dt>
+<dt><i>--dump</i></dt>
 <dd> Dump the rules to check and exit, use this for debugging purposes.</dd>
-<dt><i>-V</i>, <i>&#8211;version</i></dt>
+<dt><i>-V</i>, <i>--version</i></dt>
 <dd> print version and exit.</dd>
-<dt><i>-h</i>, <i>&#8211;help</i></dt>
+<dt><i>-h</i>, <i>--help</i></dt>
 <dd> print a short usage message and exit.</dd></dl>
 <h2>Verbosity Level</h2>
 <dl>

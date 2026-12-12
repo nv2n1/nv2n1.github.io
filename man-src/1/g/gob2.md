@@ -30,7 +30,7 @@ description: "GOB2 – The GObject Builder"
 <dt><code>--no-gnu</code></dt>
 <dd> Never generate any code with GNU C extensions. However all the GNU C extensions are always wrapped in #ifdef __GNUC__, so code using them compiles correctly even on non-GNU compilers. This option is for purists only. (using GNU extensions some warnings are eliminated, some ugly hacks and there is better argument type safety, so it&#8217;s good to use them)</dd>
 <dt><code>--no-touch</code></dt>
-<dd> Don&#8217;t touch output files unless they really changed (implies &#8211;no-touch-headers). Be careful with automake, see section PREVENTING SPURIOUS BUILDS.</dd>
+<dd> Don&#8217;t touch output files unless they really changed (implies --no-touch-headers). Be careful with automake, see section PREVENTING SPURIOUS BUILDS.</dd>
 <dt><code>--no-touch-headers</code></dt>
 <dd> Don&#8217;t touch the generated header file unless it really changed, this avoids spurious rebuilds, but can confuse some make systems (automake in particular), so it is not enabled by default. Private header is still touched even if unchanged however.</dd>
 <dt><code>--always-private-header</code></dt>
@@ -362,7 +362,7 @@ GObject *new (void)<br/>
 <p> <code>Self alias casts:</code> </p>
 <p> There are some standard casts defined for you. Instead of using the full macros inside the .c file, you can use SELF, IS_SELF and SELF_CLASS. Using these makes it easier to for example change class names around. </p>
 <p> <code>Self alias types:</code> </p>
-<p> There are also the Self and SelfClass types inside your .c file. These serve the same function as the above, they make it easier to type and easier to change typenames around which can help a lot during prototyping stage. However you should note that the Self type should not be used in function prototypes as one of the arguments or as a return value type. This is because this is a simple C typedef which is only available inside your .c file and not in the header files. You can disable both the self casting macros and the self type aliases by passing &#8211;no-self-alias to gob. </p>
+<p> There are also the Self and SelfClass types inside your .c file. These serve the same function as the above, they make it easier to type and easier to change typenames around which can help a lot during prototyping stage. However you should note that the Self type should not be used in function prototypes as one of the arguments or as a return value type. This is because this is a simple C typedef which is only available inside your .c file and not in the header files. You can disable both the self casting macros and the self type aliases by passing --no-self-alias to gob. </p>
 <h2>DEALING WITH DIFFERENT GOB VERSIONS</h2>
 <p> <code>Defines:</code> </p>
 <p> In your generated C file, you can use the defines GOB_VERSION_MAJOR GOB_VERSION_MINOR and GOB_VERSION_PATCHLEVEL if you wish to for example use a feature that is only available in some newer gob version. Note however that you can only use these defines in the C code portions of your .gob file, and #ifdef&#8217;s cannot span multiple functions. Check the BUGS section for more on using the C preprocessor and gob. </p>
@@ -394,7 +394,7 @@ typedef enum {<br/>
     LAME_CLIENT_LAST<br/>
 } TestEnum;</p>
 <h2>C++ MODE</h2>
-<p> There is a C++ mode so that gob creates C++ compiler friendly files. You need to use the &#8211;for-cpp argument to gob. This will make the generated file have a .cc instead of a .c extension, and several things will be adjusted to make it all work for a C++ compiler. One thing that will be missing is an alias to the new method, as that clashes with C++, so instead you&#8217;ll have to use the full name of the method inside your code. Also note that gob does not use any C++ features, this option will just make the generated code compile with a C++ compiler. </p>
+<p> There is a C++ mode so that gob creates C++ compiler friendly files. You need to use the --for-cpp argument to gob. This will make the generated file have a .cc instead of a .c extension, and several things will be adjusted to make it all work for a C++ compiler. One thing that will be missing is an alias to the new method, as that clashes with C++, so instead you&#8217;ll have to use the full name of the method inside your code. Also note that gob does not use any C++ features, this option will just make the generated code compile with a C++ compiler. </p>
 <h2>OVERRIDING THE GET_TYPE METHOD</h2>
 <p> The get_type is not really a method, but a function which initializes your object. Recently objects appeared which require you to make a custom get_type function. So it is possible to override this function. To do so, just define a new public method called get_type, with no arguments. Example:<br/>
 public<br/>
@@ -522,7 +522,7 @@ typedef struct _MyObjectA MyObjectA;<br/>
 </pre>
 <p> For Makefile.am you have to set up a couple more things. First you have to include the generated .c and .h files into BUILT_SOURCES variable. You have to include both the .gob and the .c and .h files in the SOURCES for your program. </p>
 <h2>PREVENTING SPURIOUS BUILDS</h2>
-<p> When nothing has changed you might not really want to rebuild everything and gob provides options &#8211;no-touch (since 2.0.13) and &#8211;no-touch-headers to avoid this. When working with build systems such as automake you have to be more careful as just using those options can cause automake to get confused and you will need to use something like the following: </p>
+<p> When nothing has changed you might not really want to rebuild everything and gob provides options --no-touch (since 2.0.13) and --no-touch-headers to avoid this. When working with build systems such as automake you have to be more careful as just using those options can cause automake to get confused and you will need to use something like the following: </p>
 <pre>
   foo_SOURCES = foo.gob foo.gob.stamp foo.c foo.h foo-private.h
   BUILT_SOURCES = foo.gob.stamp
@@ -532,11 +532,11 @@ typedef struct _MyObjectA MyObjectA;<br/>
           @touch $@
 </pre>
 <h2>DEBUGGING</h2>
-<p> GOB does several things to make debugging the code easier. First it adds preprocessor commands into the output c file that point to the correct places in your .gob input file. However sometimes there might be some bigger confusion and this is just not helpful. In this case you will probably want to have gcc point you directly at the generated files. For this use the &#8211;no-lines command line option. You should also note that these commands are not generated for the public header file at all. If there is an error which points you to the public header file, make sure you fix this error in the .gob file, otherwise your changes will not have any effect after gob recompiles the sources again. </p>
+<p> GOB does several things to make debugging the code easier. First it adds preprocessor commands into the output c file that point to the correct places in your .gob input file. However sometimes there might be some bigger confusion and this is just not helpful. In this case you will probably want to have gcc point you directly at the generated files. For this use the --no-lines command line option. You should also note that these commands are not generated for the public header file at all. If there is an error which points you to the public header file, make sure you fix this error in the .gob file, otherwise your changes will not have any effect after gob recompiles the sources again. </p>
 <p> Sometimes you might want to know which method you are in for some debugging output. GOB will define __GOB_FUNCTION__ macro, which is just a string constant with a pretty name of the method. </p>
 <h2>M4 SUPPORT</h2>
-<p> It is possible to have your .gob file also preprocessed by m4. This is useful if you have a lot of files and you&#8217;d like to have some preprocessor put in some common features. All you have to do is add &#8211;m4 to the command line of gob2 and gob2 will first run your file through m4. You can print the directory that is searched for m4 files by running &quot;gob2 &#8211;m4-dir&quot; </p>
-<p> All the arguments after &#8211;m4 will be passed to m4 itself, so it has to be the last gob2 argument on the command line. This way you can specify arbitrary options to pass to m4. </p>
+<p> It is possible to have your .gob file also preprocessed by m4. This is useful if you have a lot of files and you&#8217;d like to have some preprocessor put in some common features. All you have to do is add --m4 to the command line of gob2 and gob2 will first run your file through m4. You can print the directory that is searched for m4 files by running &quot;gob2 --m4-dir&quot; </p>
+<p> All the arguments after --m4 will be passed to m4 itself, so it has to be the last gob2 argument on the command line. This way you can specify arbitrary options to pass to m4. </p>
 <h2>BUGS</h2>
 <p> The lexer does not actually parse the C code, so I&#8217;m sure that some corner cases or maybe even some not so corner cases of C syntax might confuse gob completely. If you find any, send me the source that makes it go gaga and I&#8217;ll try to make the lexer try to handle it properly, but no promises. </p>
 <p> Another thing is that gob ignores preprocessor macros. Since gob counts braces, the following code won&#8217;t work:<br/>

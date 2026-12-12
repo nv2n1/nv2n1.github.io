@@ -19,11 +19,11 @@ description: "pto_template – Apply a template file"
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-o</code> | &#8211;output=file.pto</dt>
+<dt><code>-o</code> | --output=file.pto</dt>
 <dd> Output Hugin PTO file. Default: &lt;filename&gt;_template.pto</dd>
 <dt><code>--template=template.pto</code></dt>
 <dd> Apply the given template file.</dd>
-<dt><code>-h</code> | &#8211;help</dt>
+<dt><code>-h</code> | --help</dt>
 <dd> Shows this help</dd></dl>
 <h2>AUTHORS</h2>
 <p> Thomas Modes </p>

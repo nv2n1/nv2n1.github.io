@@ -10,20 +10,20 @@ description: "samba-tool – Main Samba administration tool."
 <p>samba-tool &#8211; Main Samba administration tool.</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>samba-tool [-h] [-W myworkgroup] [-U user] [-d debuglevel] [&#8211;v]</dd></dl>
+<dd>samba-tool [-h] [-W myworkgroup] [-U user] [-d debuglevel] [--v]</dd></dl>
 <h2>Description</h2>
 <p>This tool is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite.</p>
 <h2>Options</h2>
 <p>-h|&#8211;help</p>
 <dl>
 <dd>Show this help message and exit</dd></dl>
-<p> &#8211;realm=REALM</p>
+<p> --realm=REALM</p>
 <dl>
 <dd>Set the realm name</dd></dl>
-<p> &#8211;simple-bind-dn=DN</p>
+<p> --simple-bind-dn=DN</p>
 <dl>
 <dd>DN to use for a simple bind</dd></dl>
-<p> &#8211;password=PASSWORD</p>
+<p> --password=PASSWORD</p>
 <dl>
 <dd>Password</dd></dl>
 <p> -U USERNAME|&#8211;username=USERNAME</p>
@@ -38,7 +38,7 @@ description: "samba-tool – Main Samba administration tool."
 <p> -k KERBEROS|&#8211;kerberos=KERBEROS</p>
 <dl>
 <dd>Use Kerberos</dd></dl>
-<p> &#8211;ipaddress=IPADDRESS</p>
+<p> --ipaddress=IPADDRESS</p>
 <dl>
 <dd>IP address of the server</dd></dl>
 <p> -d|&#8211;debuglevel=level</p>
@@ -56,7 +56,7 @@ description: "samba-tool – Main Samba administration tool."
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd>Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd>Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <h2>Commands</h2>
@@ -250,7 +250,7 @@ description: "samba-tool – Main Samba administration tool."
 <p>Sets or resets the password of an user account.</p>
 <h3>user getpassword username [options]</h3>
 <p>Gets the password of an user account.</p>
-<h3>user syncpasswords &#8211;cache-ldb-initialize [options]</h3>
+<h3>user syncpasswords --cache-ldb-initialize [options]</h3>
 <p>Syncs the passwords of all user accounts, using an optional script. </p>
 <p> Note that this command should run on a single domain controller only (typically the PDC-emulator).</p>
 <h3>vampire [options] <i>domain</i></h3>

@@ -10,7 +10,7 @@ description: "cscppc – a compiler wrapper that runs cppcheck in background"
 
 <p> cscppc &#8211; a compiler wrapper that runs cppcheck in background </p>
 <h2>SYNOPSIS</h2>
-<p> <code>cscppc</code> [<i>&#8211;help</i> | <i>&#8211;print-path-to-wrap</i>]</p>
+<p> <code>cscppc</code> [<i>--help</i> | <i>--print-path-to-wrap</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> cscppc is a compiler wrapper that runs cppcheck in background. Create a symbolic link to cscppc named as your compiler (gcc, g++, &#8230;) and put it to your $PATH. </p>
 <p> The following parameters are given to cppcheck by default: </p>
@@ -27,13 +27,13 @@ description: "cscppc – a compiler wrapper that runs cppcheck in background"
 <dl>
 <dd> &bull; -D__WORDSIZE=64&nbsp; [64bit architecture only]</dd></dl>
 <dl>
-<dd> &bull; &#8211;inline-suppr</dd></dl>
+<dd> &bull; --inline-suppr</dd></dl>
 <dl>
-<dd> &bull; &#8211;quiet</dd></dl>
+<dd> &bull; --quiet</dd></dl>
 <dl>
-<dd> &bull; &#8211;template=&quot;{file}:{line}: {severity}: {id}: {message}&quot;</dd></dl>
+<dd> &bull; --template=&quot;{file}:{line}: {severity}: {id}: {message}&quot;</dd></dl>
 <dl>
-<dd> &bull; &#8211;suppressions-list=/usr/share/cscppc/default.supp</dd></dl>
+<dd> &bull; --suppressions-list=/usr/share/cscppc/default.supp</dd></dl>
 <p> The following parameters are passed to cppcheck from compiler&#8217;s command line: </p>
 <dl>
 <dd> &bull; -D&#8230;</dd></dl>

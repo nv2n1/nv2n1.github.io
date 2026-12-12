@@ -13,22 +13,22 @@ description: "drobom – CLI for managing data robotics (drobo) storage units"
 <h2>Description</h2>
 <h3>options is one of:</h3>
 <dl>
-<dt>-c, &#8211;command</dt>
+<dt>-c, --command</dt>
 <dd>the command to execute.</dd>
-<dt>-d, &#8211;device</dt>
+<dt>-d, --device</dt>
 <dd>the device to operate on (default searches all devices and picks first one found.)</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd>print a usage message</dd>
-<dt>-n, &#8211;no</dt>
+<dt>-n, --no</dt>
 <dd>answer all questions no (generally does not do any damage)</dd>
-<dt>-s, &#8211;string &lt;string&gt;</dt>
+<dt>-s, --string &lt;string&gt;</dt>
 <dd>sometimes new models are not recognized by drobom. See documentation.</dd>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd>verbosity, a bit-field to trigger increased output as needed, mostly for debugging. 1 &#8211; General, 2 &#8211; Hardware Dialog, 4 &#8211; Initiation, 8 &#8211; Raw returns, 16- Detection 64 will print everything&#8230; (default: 0, as terse as possible.) 128 enables simulation mode (for testing when no Drobo is available. Dangerous!)</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd>print the version id.</dd>
 <dt>
-&nbsp;-y, &#8211;yes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt>
+&nbsp;-y, --yes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd>answer all questions yes (generally overwrites stuff)</dd></dl>
 <h3>command is one of:</h3>
 <dl>

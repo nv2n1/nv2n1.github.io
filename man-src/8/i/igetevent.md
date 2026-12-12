@@ -17,7 +17,7 @@ description: "ipmiutil_getevt – wait for IPMI events"
  This uses an IPMI Message Buffer in the BMC firmware to read each new event. This receives any event, but if two events occur nearly simultaneously, only the most recent of the two will be returned with this method. An example of simultaneous events might be, if a fan stops/fails, both the non-critical and critical fan threshold events would occur at that time. This is the default method for getevent. The OpenIPMI custom method:<br/>
  Different IPMI drivers may have varying behavior. For instance, the OpenIPMI driver uses the IPMI GetMessage commands internally and does not allow client programs to use those commands. It has its own custom mechanism, see getevent_mv(). This method is used if the OpenIPMI driver is detected, and no other method is specified. The Async Event method:<br/>
  This only gets certain Asynchronous requests from the BMC to an SMS OS service, like a remote OS shutdown, and get_software_id. This method is disabled by default and only turned on if the getevent -a option is specified. This method is only supported via the Intel IMB and OpenIPMI driver interfaces. There is an init script provided with ipmiutil to automate the task of starting this async event daemon.<br/>
- # chkconfig &#8211;add ipmiutil_asy (skip this if no chkconfig)<br/>
+ # chkconfig --add ipmiutil_asy (skip this if no chkconfig)<br/>
  # /etc/init.d/ipmiutil_asy start<br/>
  This listens for IPMI LAN requests for soft-shutdown, and logs the output to /var/log/ipmiutil_asy.log </p>
 <h2>Options</h2>

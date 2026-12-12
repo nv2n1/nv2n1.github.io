@@ -13,7 +13,7 @@ description: "opacabletest"
 <p>opacabletest [-C|-A] [-c <i>file</i>] [-f <i>hostfile</i>] [-h <i>&#8216;hosts&#8217;</i>] [-n <i>numprocs</i>] [-t#8217#160; <i>portsfile</i>] [-p <i>ports</i>] [start|start_fi|start_isl|stop|stop_fi| stop_isl] &#8230;</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-C</dt>
 <dd>Clears error counters. </dd>

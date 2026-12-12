@@ -9,7 +9,7 @@ description: "gpt-query – Queries an installation for packages"
 
 <p><code>gpt-query</code> &#8211; Queries an installation for packages</p>
 <h2>Synopsis</h2>
-<p>gpt-query [-name=Name -flavor=Flavor -pkgtype=Type &#8211;help -file=name -man -deps=run|sdk] [pkgname-flavor-pkgtype+]</p>
+<p>gpt-query [-name=Name -flavor=Flavor -pkgtype=Type --help -file=name -man -deps=run|sdk] [pkgname-flavor-pkgtype+]</p>
 <h2>Description</h2>
 <p><code>gpt-query</code> searches installed packages for matches to the query. <i>Name</i> is the name of the package. <i>Flavor</i> is the information about linking and compile options used on package. <i>Type</i> is the type of the package. <i>?</i> will alow the use to access system help. </p>
 <p> The user may enter a value for any of the options. These options can be used in combination or not at all. The script will take the options being used and try to find all matching items. </p>

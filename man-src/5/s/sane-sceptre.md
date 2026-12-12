@@ -22,7 +22,7 @@ Sceptre VividScan S1200 SCSI</pre>
 <p>The options the backend supports can either be selected through command line options to programs like <code><a href="/docs/linux/man/1-scanimage/">scanimage</a></code>(1) or through GUI elements in <code>xscanimage</code>(1) or <code><a href="/docs/linux/man/1-xsane/">xsane</a></code>(1). </p>
 <p> Valid command line options and their syntax can be listed by using </p>
 <dl>
-<dd>scanimage &#8211;help -d sceptre</dd></dl>
+<dd>scanimage --help -d sceptre</dd></dl>
 <dl>
 <dt><code>Scan Mode</code></dt>
 <dt><code>--mode Lineart|Halftone|Gray|Color</code></dt>

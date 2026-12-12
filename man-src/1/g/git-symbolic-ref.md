@@ -19,13 +19,13 @@ git symbolic - ref[-m&lt;reason&gt;]&lt;name&gt;&lt;ref&gt; git symbolic - ref[-
 <p> Given <code>--delete</code> and an additional argument, deletes the given symbolic ref. </p>
 <p> A symbolic ref is a regular file that stores a string that begins with <code>ref: refs/</code>. For example, your <code>.git/HEAD</code> is a regular file whose contents is <code>ref: refs/heads/master</code>.</p>
 <h2>OPTIONS</h2>
-<p> -d, &#8211;delete</p>
+<p> -d, --delete</p>
 <dl>
 <dd> Delete the symbolic ref &lt;name&gt;.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Do not issue an error message if the &lt;name&gt; is not a symbolic ref but a detached HEAD; instead exit with non-zero status silently.</dd></dl>
-<p> &#8211;short</p>
+<p> --short</p>
 <dl>
 <dd> When showing the value of &lt;name&gt; as a symbolic ref, try to shorten the value, e.g. from <code>refs/heads/master</code> to <code>master</code>.</dd></dl>
 <p> -m</p>

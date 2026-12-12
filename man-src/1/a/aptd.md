@@ -15,17 +15,17 @@ description: "aptd – package managing daemon proving a D-Bus interface"
 <p> <code>aptd</code> allows to perform package management tasks, e.g. installing or removing software, using a D-Bus interface. The privileges are handled by PolicyKit so the client application doesn&#8217;t need to run as root. Furthermore aptd is started by D-Bus activation only when an user calls a method.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-d, &#8211;debug</dt>
+<dt>-d, --debug</dt>
 <dd> Show additional information on the command line.</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Show information about the usage of the command.</dd>
-<dt>-r, &#8211;replace</dt>
+<dt>-r, --replace</dt>
 <dd> Replace another aptd instance if it is running.</dd>
 <dt>-p PROFILE_FILE</dt>
 <dd> Write profiling data to <i>PROFILE_FILE</i> using Python&#8217;s profiler. This is only of use to developers.</dd>
-<dt>-t, &#8211;disable-timeout</dt>
+<dt>-t, --disable-timeout</dt>
 <dd> Do not shutdown the daemon after an idle time.</dd>
-<dt>&#8211;dummy</dt>
+<dt>--dummy</dt>
 <dd> Instead of applying the changes to the system only show a progress. This option is only usable for developers to locate problems in client applications.</dd></dl>
 <h2>FILES</h2>
 <dl>

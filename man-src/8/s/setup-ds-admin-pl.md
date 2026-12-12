@@ -9,7 +9,7 @@ description: "setup-ds-admin.pl – Set up an instance of Directory Server and A
 
 <p>setup-ds-admin.pl &#8211; Set up an instance of Directory Server and Admin Server</p>
 <h2>Synopsis</h2>
-<p><code>setup-ds-admin.pl</code> [<i>&#8211;options</i>] <i>&#8212; </i>[<i>args</i>]</p>
+<p><code>setup-ds-admin.pl</code> [<i>--options</i>] <i>&#8212; </i>[<i>args</i>]</p>
 <h2>Description</h2>
 <p>Set up a Directory Server and Admin Server. Creates the configuration files for an instance of Directory Server based on a few parameters like the hostname, port number, and directory manager information. Creates the configuration files for the Admin Server. Starts up the servers. This command does the set up necessary for the use of the Console and the Admin Express web interface. If the Admin Server has already been set up, this command will create a new instance of Directory Server and register it with the Admin Server so that it can be managed with the Console. Use this command with the <code>--update</code> option after an upgrade to refresh the server information (version, build number, etc.) in the Console. Can be run in interactive mode with different levels of verbosity, or in silent mode with parameters supplied in a .inf format file or on the command line. </p>
 <h2>Options</h2>

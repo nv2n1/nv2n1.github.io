@@ -12,7 +12,7 @@ description: "trace-cmd-profile – profile tasks running live"
 <h2>SYNOPSIS</h2>
 <p> <code>trace-cmd profile [</code><i>OPTIONS</i><code>]</code> [<i>command</i>]</p>
 <h2>DESCRIPTION</h2>
-<p> The <a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1) profile will start tracing just like <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1), with the <code>--profile</code> option, except that it does not write to a file, but instead, it will read the events as they happen and will update the accounting of the events. When the trace is finished, it will report the results just like <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1) would do with its <code>--profile</code> option. In other words, the profile command does the work of trace-cmd record &#8211;profile, and trace-cmd report &#8211;profile without having to record the data to disk, in between. </p>
+<p> The <a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1) profile will start tracing just like <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1), with the <code>--profile</code> option, except that it does not write to a file, but instead, it will read the events as they happen and will update the accounting of the events. When the trace is finished, it will report the results just like <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1) would do with its <code>--profile</code> option. In other words, the profile command does the work of trace-cmd record --profile, and trace-cmd report --profile without having to record the data to disk, in between. </p>
 <p> The advantage of using the profile command is that the profiling can be done over a long period of time where recording all events would take up too much disk space. </p>
 <p> This will enable several events as well as the function graph tracer with a depth of one (if the kernel supports it). This is to show where tasks enter and exit the kernel and how long they were in the kernel. </p>
 <p> To disable calling function graph, use the <code>-p</code> option to enable another tracer. To not enable any tracer, use <code>-p nop</code>. </p>
@@ -646,8 +646,8 @@ Event: softirq_raise:SCHED (2) Total: 241249 Avg: 120624 Max: 239076 Min:2173
                                                                               [..]-- -
 </code></pre>
 </dd></dl>
-<p> To watch the command run but save the output of the profile to a file use &#8211;stderr, and redirect stderr to a file </p>
-<p> # trace-cmd profile &#8211;stderr cyclictest -p 80 -n -t1 2&gt; profile.out </p>
+<p> To watch the command run but save the output of the profile to a file use --stderr, and redirect stderr to a file </p>
+<p> # trace-cmd profile --stderr cyclictest -p 80 -n -t1 2&gt; profile.out </p>
 <p> Or simple use <code>-o</code> </p>
 <p> # trace-cmd profile -o profile.out cyclictest -p 80 -n -t1</p>
 <h2>SEE ALSO</h2>

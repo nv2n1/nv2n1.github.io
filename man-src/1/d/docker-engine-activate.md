@@ -17,7 +17,7 @@ description: "docker-engine-activate – Activate Enterprise Edition"
 <p> For more information about different Docker Enterprise license types visit </p>
 <p> &lt;<a rel="nofollow" href="https://www.docker.com/licenses">https://www.docker.com/licenses</a>&gt; </p>
 <p> For non-interactive scriptable deployments, download your license from </p>
-<p> &lt;<a rel="nofollow" href="https://hub.docker.com/">https://hub.docker.com/</a>&gt; then specify the file with the &#8216;&#8211;license&#8217; flag. </p>
+<p> &lt;<a rel="nofollow" href="https://hub.docker.com/">https://hub.docker.com/</a>&gt; then specify the file with the &#8216;--license&#8217; flag. </p>
 <h2>OPTIONS</h2>
 <p> <code>--containerd</code>=&quot;&quot;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;override default location of containerd endpoint </p>

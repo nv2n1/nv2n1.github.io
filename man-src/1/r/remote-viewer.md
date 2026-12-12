@@ -18,35 +18,35 @@ description: "remote-viewer – a simple remote desktop client"
 <h2>OPTIONS</h2>
 <p> The following options are accepted when running <tt>&quot;remote-viewer&quot;</tt>:</p>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display command line help summary</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Display program version number</dd>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd> Display information about the connection</dd>
-<dt>-z PCT, &#8211;zoom=PCT</dt>
+<dt>-z PCT, --zoom=PCT</dt>
 <dd> Zoom level of the display window in percentage. Range 10-400.</dd>
-<dt>-f, &#8211;full-screen</dt>
+<dt>-f, --full-screen</dt>
 <dd> Start with the windows maximized to fullscreen. </dd>
 <p> If supported, the remote display will be reconfigured to match the physical client monitor configuration, by enabling or disabling extra monitors as necessary. This is currently implemented by the Spice backend only. </p>
 <p> To specify which client monitors are used in fullscreen mode, see the CONFIGURATION section below.</p>
-<dt>-t TITLE, &#8211;title TITLE</dt>
+<dt>-t TITLE, --title TITLE</dt>
 <dd> Set the window title to <code>TITLE</code></dd>
-<dt>&#8211;spice-controller</dt>
+<dt>--spice-controller</dt>
 <dd> Use the SPICE controller to initialize the connection with the SPICE server. This option is used by the SPICE browser addons to allow web page to start a client.</dd>
-<dt>&#8211;debug</dt>
+<dt>--debug</dt>
 <dd> Print debugging information</dd>
-<dt>-H HOTKEYS, &#8211;hotkeys HOTKEYS</dt>
+<dt>-H HOTKEYS, --hotkeys HOTKEYS</dt>
 <dd> Set global hotkey bindings. By default, keyboard shortcuts only work when the guest display widget does not have focus. Any actions specified in <code>HOTKEYS</code> will be effective even when the guest display widget has input focus. The format for <code>HOTKEYS</code> is &lt;action1&gt;=&lt;key1&gt;[+&lt;key2&gt;][,&lt;action2&gt;=&lt;key3&gt;[+&lt;key4&gt;]]. Key-names are case-insensitive. Valid actions are: toggle-fullscreen, release-cursor, secure-attention, smartcard-insert and smartcard-remove. The <tt>&quot;secure-attention&quot;</tt> action sends a secure attention sequence (Ctrl+Alt+Del) to the guest. Examples: </dd>
 <pre>
   --hotkeys=toggle-fullscreen=shift+f11,release-cursor=shift+f12
   --hotkeys=release-cursor=ctrl+alt
 </pre>
 <p> Note that hotkeys for which no binding is given are disabled. Although the hotkeys specified here are handled by the client, it is still possible to send these key combinations to the guest via a menu item.</p>
-<dt>-k, &#8211;kiosk</dt>
+<dt>-k, --kiosk</dt>
 <dd> Start in kiosk mode. In this mode, the application will start in fullscreen with minimal UI. It will prevent the user from quitting or performing any interaction outside of usage of the remote desktop session. </dd>
 <p> Note that it can&#8217;t offer a complete secure solution by itself. Your kiosk system must have additional configuration and security settings to lock down the OS. In particular, you must configure or disable the window manager, limit the session capabilities, use some restart/watchdog mechanism, disable VT switching etc.</p>
-<dt>&#8211;kiosk-quit &lt;never|on-disconnect&gt;</dt>
+<dt>--kiosk-quit &lt;never|on-disconnect&gt;</dt>
 <dd> By default, when kiosk mode is enabled, virt-viewer will remain open when the connection to the remote server is terminated. By setting kiosk-quit option to &#8220;on-disconnect&#8221; value, virt-viewer will quit instead.</dd></dl>
 <h2>HOTKEY</h2>
 <p> A key binding combination is described by a series of key strings separated by &#8216;+&#8217; that must be pressed together in order to activate the associated action. </p>

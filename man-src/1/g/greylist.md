@@ -47,9 +47,9 @@ description: "greylist – command line interface to greylistd(8)"
 <p> Use with caution!</dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>greylist add &#8211;white 1.2.3.4 mailinglist [at] somewhere subscriber [at] yourhost</dt>
+<dt>greylist add --white 1.2.3.4 mailinglist [at] somewhere subscriber [at] yourhost</dt>
 <dd> Whitelists messages received from the IP address 1.2.3.4 on behalf of &lt;mailinglist [at] somewhere&gt; to &lt;subscriber [at] yourhost&gt;.</dd>
-<dt>greylist check &#8211;grey 1.2.3.4 mailinglist [at] somewhere subscriber [at] yourhost</dt>
+<dt>greylist check --grey 1.2.3.4 mailinglist [at] somewhere subscriber [at] yourhost</dt>
 <dd> Prints &quot;true&quot; or &quot;false&quot; on standard output, depending on whether mail received from the IP address 1.2.3.4 on behalf of &lt;mailinglist [at] somewhere&gt; to &lt;subscriber [at] yourhost&gt; should be deferred or not, respectively. The data is neither recorded nor changed to a &quot;white&quot; state.</dd></dl>
 <h2>FILES</h2>
 <h3>/var/run/greylistd/socket</h3>

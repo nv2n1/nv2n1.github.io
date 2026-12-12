@@ -14,12 +14,12 @@ description: "stg-patches – Show the applied patches modifying a file"
 stg patches[options][--][ &lt; files or dirs &gt; ]
 </code></pre>
 <h2>DESCRIPTION</h2>
-<p> Show the applied patches modifying the given files. Without arguments, it shows the patches affected by the local tree modifications. The <i>&#8211;diff</i> option also lists the patch log and the diff for the given files.</p>
+<p> Show the applied patches modifying the given files. Without arguments, it shows the patches affected by the local tree modifications. The <i>--diff</i> option also lists the patch log and the diff for the given files.</p>
 <h2>OPTIONS</h2>
-<p> -d, &#8211;diff</p>
+<p> -d, --diff</p>
 <dl>
 <dd> Show the diff for the given files.</dd></dl>
-<p> -b BRANCH, &#8211;branch BRANCH</p>
+<p> -b BRANCH, --branch BRANCH</p>
 <dl>
 <dd> Use BRANCH instead of the default branch.</dd></dl>
 <h2>STGIT</h2>

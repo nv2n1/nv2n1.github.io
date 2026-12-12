@@ -133,7 +133,7 @@ description: "squeak, inisqueak – Unix Squeak virtual machine and installer"
 <dd> Use the given framebuffer <i>device</i> instead of the default &#8216;/dev/fb0&#8217;.</dd>
 <dt><code>-kbmap </code><i>mapfile</i></dt>
 <dd> Load the keyboard map from the given <i>mapfile</i> instead of reading it from the running kernel. Note that <code>squeak</code> cannot (currently) read compressed or &#8216;shorthand&#8217; map files (as found in /usr/share/keymaps or /lib/kbd/keymaps). To generate a keymap file usable by <code>squeak</code>, execute the following program from the console: </dd>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;dumpkeys -f -n &#8211;keys-only &gt; key.map </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;dumpkeys -f -n --keys-only &gt; key.map </p>
 <p> If <code>squeak</code> encounters a problem while trying to load <i>mapfile</i>, it will print an error message and exit. See <code><a href="/docs/linux/man/5-keymaps/">keymaps</a></code>(5) for more information about the keymap file format. The programs <code><a href="/docs/linux/man/1-dumpkeys/">dumpkeys</a></code>(1), <code><a href="/docs/linux/man/1-loadkeys/">loadkeys</a></code>(1), and <code><a href="/docs/linux/man/1-showkey/">showkey</a></code>(1) can be used to modify the keyboard map before creating a keymap file for <code>squeak</code>.</p>
 <dt><code>-msdev </code><i>device</i></dt>
 <dd> Use the given mouse <i>device</i> instead of the default. The default is to try &#8216;/dev/psaux&#8217;, &#8216;/dev/input/mice&#8217; and &#8216;/dev/adbmouse&#8217;, in that order, and to use the first one that has a physical device attached.</dd>

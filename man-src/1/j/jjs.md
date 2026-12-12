@@ -47,11 +47,11 @@ jjs[options][script - files][--arguments]
 </dd></dl>
 <p> This option can be repeated to set multiple properties.</dl>
 <p> -doe<br/>
- &#8211;dump-on-error</p>
+ --dump-on-error</p>
 <dl>
 <dd> Provides a full stack trace when an error occurs. By default, only a brief error message is printed.</dd></dl>
 <p> -fv<br/>
- &#8211;fullversion</p>
+ --fullversion</p>
 <dl>
 <dd> Prints the full Nashorn version string.</dd></dl>
 <p> -fx</p>
@@ -61,11 +61,11 @@ jjs[options][script - files][--arguments]
  -help</p>
 <dl>
 <dd> Prints the list of options and their descriptions.</dd></dl>
-<p> &#8211;language=[es5]</p>
+<p> --language=[es5]</p>
 <dl>
 <dd> Specifies the ECMAScript language version. The default version is ES5.</dd></dl>
 <p> -ot<br/>
- &#8211;optimistic-types=[true|false]</p>
+ --optimistic-types=[true|false]</p>
 <dl>
 <dd> Enables or disables optimistic type assumptions with deoptimizing recompilation. Running with optimistic types will yield higher final speed, but may increase warmup time.</dd></dl>
 <p> -scripting</p>

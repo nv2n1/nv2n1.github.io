@@ -883,7 +883,7 @@ TOS xor -tos 4;</p>
 <dd> The following match modules are supported: 802.3, arp, ip, mark_m, pkttype, stp, vlan, log.</dd>
 <dt><code>Target extensions</code></dt>
 <dd> The following target extensions are supported: arpreply, dnat, mark, redirect, snat. </dd>
-<p> Please note that there is a conflict between <i>&#8211;mark</i> from the <i>mark_m</i> match module and <i>-j mark</i>. Since both would be implemented with the ferm keyword <code>mark</code>, we decided to solve this by writing the target&#8217;s name in uppercase, like in the other domains. The following example rewrites mark 1 to 2: </p>
+<p> Please note that there is a conflict between <i>--mark</i> from the <i>mark_m</i> match module and <i>-j mark</i>. Since both would be implemented with the ferm keyword <code>mark</code>, we decided to solve this by writing the target&#8217;s name in uppercase, like in the other domains. The following example rewrites mark 1 to 2: </p>
 <pre>
     mark 1 MARK 2;
 </pre>
@@ -1035,7 +1035,7 @@ chain INPUT proto tcp saddr $DNSSERVERS ACCEPT;</p>
     @hook post &quot;echo 1 &gt;/proc/sys/net/ipv4/conf/eth0/forwarding&quot;;
     @hook flush &quot;echo 0 &gt;/proc/sys/net/ipv4/conf/eth0/forwarding&quot;;
 </pre>
-<p> The specified command is executed using the shell. &#8220;pre&#8221; means run the command before applying the firewall rules, and &#8220;post&#8221; means run the command afterwards. &#8220;flush&#8221; hooks are run after ferm has flushed the firewall rules (option &#8211;flush). You may install any number of hooks.</p>
+<p> The specified command is executed using the shell. &#8220;pre&#8221; means run the command before applying the firewall rules, and &#8220;post&#8221; means run the command afterwards. &#8220;flush&#8221; hooks are run after ferm has flushed the firewall rules (option --flush). You may install any number of hooks.</p>
 <h2>BUILT-IN FUNCTIONS</h2>
 <p> There are several built-in functions which you might find useful.</p>
 <h3>@eq(a,b)</h3>
@@ -1118,7 +1118,7 @@ table nat chain PREROUTING interface $DEV_WORLD daddr $HOST_STATIC proto $proto 
 <dt><code>--slow</code></dt>
 <dd> Disable fast mode, i.e. run <i><a href="/docs/linux/man/8-iptables/">iptables</a></i>(8) for every rule, and don&#8217;t use <i><a href="/docs/linux/man/8-iptables-restore/">iptables-restore</a></i>(8).</dd>
 <dt><code>--shell</code></dt>
-<dd> Generate a shell script which calls <i><a href="/docs/linux/man/8-iptables-restore/">iptables-restore</a></i>(8) and prints it. Implies &#8211;fast &#8211;lines.</dd>
+<dd> Generate a shell script which calls <i><a href="/docs/linux/man/8-iptables-restore/">iptables-restore</a></i>(8) and prints it. Implies --fast --lines.</dd>
 <dt><code>--remote</code></dt>
 <dd> Generate rules for a remote machine. Implies <code>--noexec</code> and <code>--lines</code>. Can be combined with <code>--shell</code>.</dd>
 <dt><code>--domain {ip|ip6}</code></dt>

@@ -10,7 +10,7 @@ description: "ipsec_initnss – Initialise the IPsec NSS database"
 <p>ipsec_initnss &#8211; Initialise the IPsec NSS database</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec initnss</code> [&#8211;nssdir&nbsp;<i>/etc/ipsec.d</i>]</dt>
+<dt> <code>ipsec initnss</code> [--nssdir&nbsp;<i>/etc/ipsec.d</i>]</dt>
 <dd>
 <h2>Description</h2>
 <p><i>Initnss</i></p>

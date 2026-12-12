@@ -270,15 +270,15 @@ description: "debhelper – the debhelper tool suite"
 <dl>
 <dl>
 <dt>&#8211;</dt>
-<dd>Multiarch support. In particular, <code>dh_auto_configure</code> passes multiarch directories to autoconf in &#8211;libdir and &#8211;libexecdir.</dd>
+<dd>Multiarch support. In particular, <code>dh_auto_configure</code> passes multiarch directories to autoconf in --libdir and --libexecdir.</dd>
 <dt>&#8211;</dt>
 <dd>dh is aware of the usual dependencies between targets in debian/rules. So, &#8220;dh binary&#8221; will run any build, build-arch, build-indep, install, etc targets that exist in the rules file. There&#8217;s no need to define an explicit binary target with explicit dependencies on the other targets.</dd>
 <dt>&#8211;</dt>
 <dd><code>dh_strip</code> compresses debugging symbol files to reduce the installed size of -dbg packages.</dd>
 <dt>&#8211;</dt>
-<dd><code>dh_auto_configure</code> does not include the source package name in &#8211;libexecdir when using autoconf.</dd>
+<dd><code>dh_auto_configure</code> does not include the source package name in --libexecdir when using autoconf.</dd>
 <dt>&#8211;</dt>
-<dd><code>dh</code> does not default to enabling &#8211;with=python-support </dd>
+<dd><code>dh</code> does not default to enabling --with=python-support </dd>
 <p> (Obsolete: As the <code>dh_pysupport</code> tool was removed from Debian stretch. Since debhelper/10.3, <code>dh</code> no longer enables this sequence add-on regardless of compat level)</p>
 <dt>&#8211;</dt>
 <dd>All of the <code>dh_auto_</code><i>*</i> debhelper programs and <code>dh</code> set environment variables listed by <code>dpkg-buildflags</code>, unless they are already set.</dd>
@@ -298,7 +298,7 @@ description: "debhelper – the debhelper tool suite"
 <dt>&#8211;</dt>
 <dd><code>dh_installinit</code> will no longer install a file named debian/<i>package</i> as an init script.</dd>
 <dt>&#8211;</dt>
-<dd><code>dh_installdocs</code> will error out if it detects links created with &#8211;link-doc between packages of architecture &#8220;all&#8221; and non-&#8220;all&#8221; as it breaks binNMUs.</dd>
+<dd><code>dh_installdocs</code> will error out if it detects links created with --link-doc between packages of architecture &#8220;all&#8221; and non-&#8220;all&#8221; as it breaks binNMUs.</dd>
 <dt>&#8211;</dt>
 <dd><code>dh</code> no longer creates the package build directory when skipping running debhelper commands. This will not affect packages that only build with debhelper commands, but it may expose bugs in commands not included in debhelper.</dd>
 <dt>&#8211;</dt>
@@ -419,9 +419,9 @@ description: "debhelper – the debhelper tool suite"
 <dl>
 <dt>-a/&#8211;arch, -i/&#8211;indep OR no selection options (a raw &quot;dh_X&quot; call)</dt>
 <dd>The package disabled by Build-Profiles is silently excluded from the selection. Note you will receive a warning if <i>all</i> packages related to these selections are disabled. In that case, it generally does not make sense to do the build in the first place.</dd>
-<dt>-N <i>package</i> / &#8211;no-package <i>package</i></dt>
+<dt>-N <i>package</i> / --no-package <i>package</i></dt>
 <dd>The option is accepted and effectively does nothing.</dd>
-<dt>-p <i>package</i> / &#8211;package <i>package</i></dt>
+<dt>-p <i>package</i> / --package <i>package</i></dt>
 <dd>The option is accepted, but debhelper will not act on the package.</dd></dl>
 <p> Note that it does not matter whether a package is enabled or disabled by default.</p>
 <h3>Automatic generation of Debian install scripts</h3>
@@ -468,8 +468,8 @@ Automatic generation of miscellaneous dependencies.
 <p> This can be useful if you are doing a build from a CVS source tree, in which case setting <code>DH_ALWAYS_EXCLUDE=CVS</code> will prevent any CVS directories from sneaking into the package you build. Or, if a package has a source tarball that (unwisely) includes CVS directories, you might want to export <code>DH_ALWAYS_EXCLUDE=CVS</code> in <i>debian/rules</i>, to make it take effect wherever your package is built. </p>
 <p> Multiple things to exclude can be separated with colons, as in <code>DH_ALWAYS_EXCLUDE=CVS:.svn</code></p>
 <dt><code>DH_EXTRA_ADDONS</code></dt>
-<dd>If set, this adds the specified dh addons to be run in the appropriate places in the sequence of commands. This is equivalent to specifying the addon to run with the &#8211;with flag in the debian/rules file. Any &#8211;without calls specifying an addon in this environment variable will not be run. </dd>
-<p> This is intended to be used by downstreams or specific local configurations that require a debhelper addon to be run during multiple builds without having to patch a large number of rules file. If at all possible, this should be avoided in favor of a &#8211;with flag in the rules file.</dl>
+<dd>If set, this adds the specified dh addons to be run in the appropriate places in the sequence of commands. This is equivalent to specifying the addon to run with the --with flag in the debian/rules file. Any --without calls specifying an addon in this environment variable will not be run. </dd>
+<p> This is intended to be used by downstreams or specific local configurations that require a debhelper addon to be run during multiple builds without having to patch a large number of rules file. If at all possible, this should be avoided in favor of a --with flag in the rules file.</dl>
 <h2>See Also</h2>
 <dl>
 <dt><i>/usr/share/doc/debhelper/examples/</i></dt>

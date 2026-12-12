@@ -10,7 +10,7 @@ description: "sbsign – UEFI secure boot signing tool"
 
 <p> sbsign &#8211; UEFI secure boot signing tool </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sbsign</code> [<i>options</i>] <i>&#8211;key &lt;keyfile&gt; &#8211;cert &lt;certfile&gt; &lt;efi-boot-image&gt;</i></p>
+<p> <code>sbsign</code> [<i>options</i>] <i>--key &lt;keyfile&gt; --cert &lt;certfile&gt; &lt;efi-boot-image&gt;</i></p>
 <h2>DESCRIPTION</h2>
 <p> Sign an EFI boot image for use with secure boot.</p>
 <h2>OPTIONS</h2>

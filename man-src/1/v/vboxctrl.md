@@ -16,23 +16,23 @@ description: "vboxctrl – control vbox functions"
 <p> <code>vboxctrl</code> controls a number of vbox functions. The user&#8217;s password is asked before performing the requested action.</p>
 <h3>OPTIONS</h3>
 <dl>
-<dt><i>-c, &#8211;create</i></dt>
+<dt><i>-c, --create</i></dt>
 <dd> Creates a control file.</dd>
-<dt><i>-r, &#8211;remove</i></dt>
+<dt><i>-r, --remove</i></dt>
 <dd> Removes a control file (default).</dd>
-<dt><i>-n, &#8211;answernow</i></dt>
+<dt><i>-n, --answernow</i></dt>
 <dd> Control file &quot;vboxctrl-answernow&quot;.</dd>
-<dt><i>-a, &#8211;answerall</i></dt>
+<dt><i>-a, --answerall</i></dt>
 <dd> Control file &quot;vboxctrl-answerall&quot;.</dd>
-<dt><i>-p, &#8211;stop</i></dt>
+<dt><i>-p, --stop</i></dt>
 <dd> Control file &quot;vboxctrl-stop&quot;.</dd>
-<dt><i>-j, &#8211;reject</i></dt>
+<dt><i>-j, --reject</i></dt>
 <dd> Control file &quot;vboxctrl-reject&quot;.</dd>
-<dt><i>-s, &#8211;spooldir</i></dt>
+<dt><i>-s, --spooldir</i></dt>
 <dd> Spooldirectory in which to create/remove control files.</dd>
-<dt><i>-v, &#8211;version</i></dt>
+<dt><i>-v, --version</i></dt>
 <dd> Displays package version.</dd>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd> Displays a usage message.</dd></dl>
 <p> The spool directory is taken from one of the following:</p>
 <dl>

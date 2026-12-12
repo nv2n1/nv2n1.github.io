@@ -14,7 +14,7 @@ description: "releasers.conf – Config file defining release targets where buil
 <p>Tito allows projects to define their own release targets, which can specify the exact releaser implementation to use (potentially a custom one), and any arguments it may need for a specific type of build.</p>
 <h2>Releasers</h2>
 <p>Tito includes several releaser implementations that can be used in releasers.conf. Additionally you may define a lib_dir in your tito.props globalconfig section, and place your own custom implementation of a releaser there. </p>
-<p> Specify &quot;builder.test = 1&quot; in your releasers.conf target to enable &#8211;test builds. (uses the latest git HEAD rather than the latest tagged package) This can be useful for automating the publishing of a nightly build, which you would not want to continually have to tag. </p>
+<p> Specify &quot;builder.test = 1&quot; in your releasers.conf target to enable --test builds. (uses the latest git HEAD rather than the latest tagged package) This can be useful for automating the publishing of a nightly build, which you would not want to continually have to tag. </p>
 <p> tito.release.YumRepoReleaser</p>
 <dl>
 <dd>Releaser which will build your packages, rsync down an existing yum repository, place your packages in it, regenerate the yum repodata, and rsync the yum repository back up. </dd>
@@ -72,8 +72,8 @@ releaser = tito.release.KojiReleaser
 autobuild_tags = my-koji-tag-rhel6 my-koji-tag-fedora18</pre>
 </dd></dl>
 <p> In this example, releaser will create src.rpm according the definition of [my-koji-tag-rhel6] in tito.props. You usually want to set up there at least disttag. See KOJI section in <a href="/docs/linux/man/5-tito-props/">tito.props</a>(5). </p>
-<p> If &#8211;scratch option or SCRATCH environment variable is set, package is build as scratch in Koji. </p>
-<p> You can specify KOJI_OPTIONS in <a href="/docs/linux/man/5-titorc/">titorc</a>(5) and it is passed to koji command as option. Usually you want to specify at least &#8211;config option. </p>
+<p> If --scratch option or SCRATCH environment variable is set, package is build as scratch in Koji. </p>
+<p> You can specify KOJI_OPTIONS in <a href="/docs/linux/man/5-titorc/">titorc</a>(5) and it is passed to koji command as option. Usually you want to specify at least --config option. </p>
 <p> Variable autobuild_tags is required for KojiReleaser.</dl>
 <p> tito.release.KojiGitReleaser</p>
 <dl>
@@ -107,7 +107,7 @@ copr_options = --timeout 600</pre>
 <dl>
 <dd>&bull; remote_location &#8211; how can be accessed the location above over www. (optional)</dd></dl>
 <dl>
-<dd>&bull; copr_options &#8211; space separated options to pass directly to copr-cli build. Defaults to &#8211;nowait. (optional)</dd></dl>
+<dd>&bull; copr_options &#8211; space separated options to pass directly to copr-cli build. Defaults to --nowait. (optional)</dd></dl>
 <p> The releaser will publish your src.rpm to remote server and then submit it into Copr via URL. If you rather want to submit the package directly from your computer, just omit &quot;upload_command&quot; and &quot;remote_location&quot; variables. </p>
 <p> Project_name behave exactly as &quot;autobuild_tags&quot; in KojiReleaser, and you can define various options for each project name in tito.props (e.g. disttag, whitelist, blacklist, scl). For more information see man page of tito.props. </p>
 <p> Note: this releaser assume you have copr-cli correctly configured. See API KEY section in copr-cli man page.</p>

@@ -25,16 +25,16 @@ description: "atomic-containers – operations on containers"
 <p> rollback a system container. </p>
 <h2>DESCRIPTION</h2>
 <p> <code>atomic containers delete</code>, delete specified container image from the system. </p>
-<p> Using &#8211;all will delete all the installed containers. </p>
+<p> Using --all will delete all the installed containers. </p>
 <p> <code>atomic containers list</code>, by default, will list all running containers on your system. </p>
-<p> Using &#8211;all will list all the installed containers. </p>
+<p> Using --all will list all the installed containers. </p>
 <p> <code>atomic containers trim</code>, Discard unused blocks (fstrim) on rootfs of running containers. </p>
 <p> e.g. If you have 2 running containers on your system with container IDs (496b8679b6cf, 9bb990da1203). </p>
 <dl>
 <dd>
 <p> atomic containers trim Trimming container id 496b8679b6cf Trimming container id 9bb990da1203</dd></dl>
 <p> <code>atomic containers update</code>, update a system container to use a newer version of an image. </p>
-<p> Can use &#8211;set to update environment variables. </p>
+<p> Can use --set to update environment variables. </p>
 <p> <code>atomic containers rollback</code>, rollback a system container to the other deployment if one exists. </p>
 <h2>OPTIONS:</h2>
 <p> <code>-h</code> <code>--help</code><br/>
@@ -48,7 +48,7 @@ description: "atomic-containers – operations on containers"
 <p> <code>-a</code> <code>--all</code><br/>
 &nbsp;&nbsp;Print all the installed containers </p>
 <p> <code>-f</code> <code>--filter</code><br/>
-&nbsp;&nbsp;Filter output based on given filters, example usage: &#8211;filter id=foo will list all containers that has&nbsp;&quot;foo&quot;&nbsp;as part of their ID. </p>
+&nbsp;&nbsp;Filter output based on given filters, example usage: --filter id=foo will list all containers that has&nbsp;&quot;foo&quot;&nbsp;as part of their ID. </p>
 <p> Filterables: container (id), image, command, created, status, runtime </p>
 <p> <code>--json</code><br/>
 &nbsp;&nbsp;Print in a machine parsable format </p>

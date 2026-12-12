@@ -15,7 +15,7 @@ description: "mussh – MUltihost SSH"
 <p> <code>mussh</code> is a shell script that allows you to execute a command or script over <code><a href="/docs/linux/man/1-ssh/">ssh</a></code>(1) on multiple hosts with one command. When possible mussh will use <code><a href="/docs/linux/man/1-ssh-agent/">ssh-agent</a></code>(1) and RSA/DSA keys to minimize the need to enter your password more than once.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Prints full help text.</dd>
 <dt>-d</dt>
 <dd> Same as -d 1</dd>

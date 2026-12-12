@@ -10,7 +10,7 @@ description: "Musetup-GTK – PyGTK2 Configuration app for Museekd"
 
 <p> <code>Musetup-GTK</code> &#8211; PyGTK2 Configuration app for Museekd</p>
 <h2>SYNOPSIS</h2>
-<p> <code>musetup-gtk </code> [-c | &#8211;config &lt;<i>config-filename</i>&gt;] [-h | &#8211;help]</p>
+<p> <code>musetup-gtk </code> [-c | --config &lt;<i>config-filename</i>&gt;] [-h | --help]</p>
 <h2>DESCRIPTION</h2>
 <p> Musetup-GTK is PyGTK2 GUI that configures <i><a href="/docs/linux/man/1-museekd/">museekd</a></i>(1). There are two configuration modes: </p>
 <p> Dialogs &#8211; under General Settings &#8211; that provide the most commonly configured options, including the adding of shared directories, via a muscan frontend (add/removing &amp; rescanning take effect immediately). </p>
@@ -19,7 +19,7 @@ description: "Musetup-GTK – PyGTK2 Configuration app for Museekd"
 <h2>OPTIONS</h2>
 <p> Musetup-GTK accepts the following options:</p>
 <dl>
-<dt>-c, &#8211;config &lt;<i>config-filename</i>&gt;</dt>
+<dt>-c, --config &lt;<i>config-filename</i>&gt;</dt>
 <dd> Selected Config&#8217;s path and filename.</dd>
 <dt><code>-h, --help</code></dt>
 <dd> Display Help and exit.</dd></dl>

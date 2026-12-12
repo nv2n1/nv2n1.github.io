@@ -34,7 +34,7 @@ description: "wvdial – PPP dialer with built-in intelligence."
 <dt><code>--remotename</code></dt>
 <dd> Override the Remote Name setting in the dialer configuration section of the configuration file. This is mainly useful when you dial to multiple systems with the same user name and password, and you don&#8217;t want to use inheritance to override this setting (which is the recommended way to do it).</dd>
 <dt><code>-n, --no-syslog</code></dt>
-<dd> Don&#8217;t output debug information to the syslog daemon (only useful together with &#8211;chat).</dd></dl>
+<dd> Don&#8217;t output debug information to the syslog daemon (only useful together with --chat).</dd></dl>
 <p> <code>wvdial</code> is normally run without command line options, in which case it reads its configuration from the <i>[Dialer Defaults]</i> section of <i>/etc/wvdial.conf</i>. (The configuration file is described in more detail in <code><a href="/docs/linux/man/5-wvdial-conf/">wvdial.conf</a></code>(5) manual page.) </p>
 <p> One or more <i>SECTION</i>s of <i>/etc/wvdial.conf</i> may be specified on the command line. Settings in these sections will override settings in <i>[Dialer Defaults]</i>. </p>
 <p> For example, the command:</p>

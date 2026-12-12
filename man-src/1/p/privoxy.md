@@ -15,7 +15,7 @@ description: "privoxy – Privacy Enhancing Proxy"
 <p> <code>Privoxy</code> may be invoked with the following command line options:</p>
 <dl>
 <dt><code>--chroot</code></dt>
-<dd> Before changing to the user ID given in the &#8211;user option, chroot to that user&#8217;s home directory, i.e. make the kernel pretend to the <code>Privoxy</code> process that the directory tree starts there. If set up carefully, this can limit the impact of possible vulnerabilities in <code>Privoxy</code> to the files contained in that hierarchy.</dd>
+<dd> Before changing to the user ID given in the --user option, chroot to that user&#8217;s home directory, i.e. make the kernel pretend to the <code>Privoxy</code> process that the directory tree starts there. If set up carefully, this can limit the impact of possible vulnerabilities in <code>Privoxy</code> to the files contained in that hierarchy.</dd>
 <dt><code>--config-test</code></dt>
 <dd> Exit after loading the configuration files before binding to the listen address. The exit code signals whether or not the configuration files have been successfully loaded. </dd>
 <p> If the exit code is 1, at least one of the configuration files is invalid, if it is 0, all the configuration files have been successfully loaded (but may still contain errors that can currently only be detected at run time). </p>

@@ -13,7 +13,7 @@ description: "euscale-create-or-update-tags – Create or update one or more res
 <p> euscale-create-or-update-tags <code>--tag</code> &quot;k=VALUE, id=VALUE, t=VALUE,</p>
 <dl>
 <dt>v=VALUE, p={true,false}&quot; [-U URL]</dt>
-<dd> [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dd> [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Create or update one or more resource tags</p>
 <h3>optional arguments:</h3>

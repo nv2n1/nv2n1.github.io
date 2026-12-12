@@ -57,9 +57,9 @@ description: "info – read Info documents"
 <dd> start at Files node within emacs manual</dd>
 <dt>info &#8216;(emacs)Files&#8217;</dt>
 <dd> alternative way to start at Files node</dd>
-<dt>info &#8211;show-options emacs</dt>
+<dt>info --show-options emacs</dt>
 <dd> start at node with emacs&#8217; command line options</dd>
-<dt>info &#8211;subnodes -o out.txt emacs</dt>
+<dt>info --subnodes -o out.txt emacs</dt>
 <dd> dump entire emacs manual to out.txt</dd>
 <dt>info -f ./foo.info</dt>
 <dd> show file ./foo.info, not searching dir</dd></dl>

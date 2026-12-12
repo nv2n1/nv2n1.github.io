@@ -50,7 +50,7 @@ description: "gnue-schema – gnue-schema"
 <dt><code>--silent</code></dt>
 <dd> Displays no output at all.</dd>
 <dt><code>--username &lt;user&gt;, -u</code></dt>
-<dd> Set the username to connect to the database. If the database is to be created and no owner (&#8211;owner) is specified, this username will be it&#8217;s owner.</dd>
+<dd> Set the username to connect to the database. If the database is to be created and no owner (--owner) is specified, this username will be it&#8217;s owner.</dd>
 <dt><code>--version</code></dt>
 <dd> Displays the version information for this program.</dd>
 <dt><code>--yes, -y</code></dt>

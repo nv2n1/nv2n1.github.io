@@ -10,9 +10,9 @@ description: "csbuild – tool for plugging static analyzers into the build proc
 
 <p> csbuild &#8211; tool for plugging static analyzers into the build process</p>
 <h2>DESCRIPTION</h2>
-<p> usage: csbuild [-h] <code>-c</code> BUILD_CMD [-g GIT_COMMIT_RANGE] [&#8211;git-bisect]</p>
+<p> usage: csbuild [-h] <code>-c</code> BUILD_CMD [-g GIT_COMMIT_RANGE] [--git-bisect]</p>
 <dl>
-<dd> [&#8211;added-exit-code ADDED_EXIT_CODE] [&#8211;base-fail-exit-code BASE_FAIL_EXIT_CODE] [&#8211;print-current] [&#8211;no-print-current] [&#8211;print-added] [&#8211;no-print-added] [&#8211;print-fixed] [&#8211;no-print-fixed] [&#8211;clean] [&#8211;no-clean] [&#8211;cswrap-timeout CSWRAP_TIMEOUT] [&#8211;color] [&#8211;no-color] [&#8211;gen-travis-yml] [&#8211;install INSTALL] [&#8211;prep-cmd PREP_CMD] [-w GCC_WARNING_LEVEL] [-U EMBED_CONTEXT] [&#8211;version]</dd></dl>
+<dd> [--added-exit-code ADDED_EXIT_CODE] [--base-fail-exit-code BASE_FAIL_EXIT_CODE] [--print-current] [--no-print-current] [--print-added] [--no-print-added] [--print-fixed] [--no-print-fixed] [--clean] [--no-clean] [--cswrap-timeout CSWRAP_TIMEOUT] [--color] [--no-color] [--gen-travis-yml] [--install INSTALL] [--prep-cmd PREP_CMD] [-w GCC_WARNING_LEVEL] [-U EMBED_CONTEXT] [--version]</dd></dl>
 <h3>optional arguments:</h3>
 <dl>
 <dt><code>-h</code>, <code>--help</code></dt>

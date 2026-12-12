@@ -15,12 +15,12 @@ stg float[--]&lt;patches&gt;
         stg float - s&lt;series&gt;
 </code></pre>
 <h2>DESCRIPTION</h2>
-<p> Push a patch or a range of patches to the top even if applied. The necessary pop and push operations will be performed to accomplish this. The <i>&#8211;series</i> option can be used to rearrange the (top) patches as specified by the given series file (or the standard input).</p>
+<p> Push a patch or a range of patches to the top even if applied. The necessary pop and push operations will be performed to accomplish this. The <i>--series</i> option can be used to rearrange the (top) patches as specified by the given series file (or the standard input).</p>
 <h2>OPTIONS</h2>
-<p> -s FILE, &#8211;series FILE</p>
+<p> -s FILE, --series FILE</p>
 <dl>
 <dd> Rearrange according to the series FILE.</dd></dl>
-<p> -k, &#8211;keep</p>
+<p> -k, --keep</p>
 <dl>
 <dd> Keep the local changes.</dd></dl>
 <h2>STGIT</h2>

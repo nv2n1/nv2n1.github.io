@@ -9,15 +9,15 @@ description: "bundle-add – Add gem to the Gemfile and run bundle install"
 
 <p><code>bundle-add</code> &#8211; Add gem to the Gemfile and run bundle install </p>
 <h2>Synopsis</h2>
-<p><code>bundle add</code> <i>GEM_NAME</i> [&#8211;group=GROUP] [&#8211;version=VERSION] [&#8211;source=SOURCE] [&#8211;git=GIT] [&#8211;branch=BRANCH] [&#8211;skip-install] [&#8211;strict] [&#8211;optimistic]</p>
+<p><code>bundle add</code> <i>GEM_NAME</i> [--group=GROUP] [--version=VERSION] [--source=SOURCE] [--git=GIT] [--branch=BRANCH] [--skip-install] [--strict] [--optimistic]</p>
 <h2>Description</h2>
 <p>Adds the named gem to the Gemfile and run <code>bundle install</code>. <code>bundle install</code> can be avoided by using the flag <code>--skip-install</code>. </p>
 <p> Example: </p>
 <p> bundle add rails </p>
-<p> bundle add rails &#8211;version &quot;&lt; 3.0, &gt; 1.1&quot; </p>
-<p> bundle add rails &#8211;version &quot;~&gt; 5.0.0&quot; &#8211;source &quot;<a rel="nofollow" href="https://gems.example.com">https://gems.example.com</a>&quot; &#8211;group &quot;development&quot; </p>
-<p> bundle add rails &#8211;skip-install </p>
-<p> bundle add rails &#8211;group &quot;development, test&quot;</p>
+<p> bundle add rails --version &quot;&lt; 3.0, &gt; 1.1&quot; </p>
+<p> bundle add rails --version &quot;~&gt; 5.0.0&quot; --source &quot;<a rel="nofollow" href="https://gems.example.com">https://gems.example.com</a>&quot; --group &quot;development&quot; </p>
+<p> bundle add rails --skip-install </p>
+<p> bundle add rails --group &quot;development, test&quot;</p>
 <h2>Options</h2>
 <dl>
 <dt><code>--version</code>, <code>-v</code></dt>

@@ -27,7 +27,7 @@ description: "fixfiles – fix file SELinux security contexts."
 <dt><code>-C PREVIOUS_FILECONTEXT</code></dt>
 <dd>Run a diff on the PREVIOUS_FILECONTEXT file to the currently installed one, and restore the context of all affected files. </dd>
 <dt><code>-N time</code></dt>
-<dd>Only act on files created after the specified date. Date must be specified in &quot;YYYY-MM-DD HH:MM&quot; format. Date field will be passed to find &#8211;newermt command. </dd>
+<dd>Only act on files created after the specified date. Date must be specified in &quot;YYYY-MM-DD HH:MM&quot; format. Date field will be passed to find --newermt command. </dd>
 <dt><code>-v</code></dt>
 <dd>Modify verbosity from progress to verbose. (Run restorecon with -v instead of -p) </dd>
 </dl>

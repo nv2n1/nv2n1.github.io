@@ -28,9 +28,9 @@ description: "mtx-context – ConTeXt Process Management"
 <dt><code>--autopdf</code></dt>
 <dd> close pdf file in viewer and start pdf viewer afterwards</dd>
 <dt><code>--purge</code></dt>
-<dd> purge files either or not after a run (&#8211;pattern=&#8230;)</dd>
+<dd> purge files either or not after a run (--pattern=&#8230;)</dd>
 <dt><code>--purgeall</code></dt>
-<dd> purge all files either or not after a run (&#8211;pattern=&#8230;)</dd>
+<dd> purge all files either or not after a run (--pattern=&#8230;)</dd>
 <dt><code>--usemodule=list</code></dt>
 <dd> load the given module or style, normally part of the distribution</dd>
 <dt><code>--environment=list</code></dt>
@@ -46,15 +46,15 @@ description: "mtx-context – ConTeXt Process Management"
 <dt><code>--result=name</code></dt>
 <dd> rename the resulting output to the given name</dd>
 <dt><code>--trackers=list</code></dt>
-<dd> set tracker variables (show list with &#8211;showtrackers)</dd>
+<dd> set tracker variables (show list with --showtrackers)</dd>
 <dt><code>--directives=list</code></dt>
-<dd> set directive variables (show list with &#8211;showdirectives)</dd>
+<dd> set directive variables (show list with --showdirectives)</dd>
 <dt><code>--silent=list</code></dt>
-<dd> disable logcatgories (show list with &#8211;showlogcategories)</dd>
+<dd> disable logcatgories (show list with --showlogcategories)</dd>
 <dt><code>--strip</code></dt>
 <dd> strip Lua code (only meant for production where no errors are expected)</dd>
 <dt><code>--errors=list</code></dt>
-<dd> show errors at the end of a run, quit when in list (also when &#8211;silent)</dd>
+<dd> show errors at the end of a run, quit when in list (also when --silent)</dd>
 <dt><code>--htmlerrorpage</code></dt>
 <dd> generate html error page instead (optional: =scite)</dd>
 <dt><code>--noconsole</code></dt>
@@ -76,7 +76,7 @@ description: "mtx-context – ConTeXt Process Management"
 <dt><code>--noarrange</code></dt>
 <dd> ignore imposition specifications in the style</dd>
 <dt><code>--pages</code></dt>
-<dd> report pagenumbers of names pages and list references (&#8211;page=&#8230; or &#8211;page=&#8230;)</dd>
+<dd> report pagenumbers of names pages and list references (--page=&#8230; or --page=&#8230;)</dd>
 <dt><code>--jit</code></dt>
 <dd> use luajittex with jit turned off (only use the faster virtual machine)</dd>
 <dt><code>--jiton</code></dt>
@@ -114,11 +114,11 @@ description: "mtx-context – ConTeXt Process Management"
 <h2>OPTIONS: EXPERT</h2>
 <dl>
 <dt><code>--touch</code></dt>
-<dd> update context version number (also provide &#8211;expert, optionally provide &#8211;basepath)</dd>
+<dd> update context version number (also provide --expert, optionally provide --basepath)</dd>
 <dt><code>--nostatistics</code></dt>
 <dd> omit runtime statistics at the end of the run</dd>
 <dt><code>--profile</code></dt>
-<dd> profile job (use: mtxrun &#8211;script profile &#8211;analyze)</dd>
+<dd> profile job (use: mtxrun --script profile --analyze)</dd>
 <dt><code>--timing</code></dt>
 <dd> generate timing and statistics overview</dd>
 <dt><code>--keeptuc</code></dt>
@@ -142,7 +142,7 @@ description: "mtx-context – ConTeXt Process Management"
 <dt><code>--mkii</code></dt>
 <dd> process file with texexec</dd>
 <dt><code>--pipe</code></dt>
-<dd> do not check for file and enter scroll mode (&#8211;dummyfile=whatever.tmp)</dd>
+<dd> do not check for file and enter scroll mode (--dummyfile=whatever.tmp)</dd>
 <dt><code>--sandbox</code></dt>
 <dd> process file in a limited environment</dd>
 <dt><code>--addbinarypath</code></dt>

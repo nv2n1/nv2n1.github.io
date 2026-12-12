@@ -27,13 +27,13 @@ description: "munin-update – A program to gather data from machines running mu
 <dt><code>--config_file=&lt;file&gt;</code></dt>
 <dd>Use &lt;file&gt; as the configuration file. [/etc/munin/munin.conf]</dd>
 <dt><code>--[no]debug</code></dt>
-<dd>If set, log debug messages. [&#8211;nodebug]</dd>
+<dd>If set, log debug messages. [--nodebug]</dd>
 <dt><code>--[no]fork</code></dt>
-<dd>If set, will fork off one process for each host. [&#8211;fork]</dd>
+<dd>If set, will fork off one process for each host. [--fork]</dd>
 <dt><code>--host &lt;host&gt;</code></dt>
-<dd>Limit fetched data to those from &lt;host&lt;gt&gt;. Multiple &#8211;host options may be supplied. [unset]</dd>
+<dd>Limit fetched data to those from &lt;host&lt;gt&gt;. Multiple --host options may be supplied. [unset]</dd>
 <dt><code>--service &lt;service&gt;</code></dt>
-<dd>Limit fetched data to those of &lt;service&gt;. Multiple &#8211;service options may be supplied. [unset]</dd>
+<dd>Limit fetched data to those of &lt;service&gt;. Multiple --service options may be supplied. [unset]</dd>
 <dt><code>--timeout &lt;seconds&gt;</code></dt>
 <dd>Set the network timeout to &lt;seconds&gt;. [180]</dd>
 <dt><code>--help</code></dt>

@@ -34,9 +34,9 @@ description: "Hitch – high performance TLS proxy"
 <dt><code>--client</code></dt>
 <dd>Enable client proxy mode</dd>
 <dt><code>-b</code></dt>
-<dd>&#8211;backend=[HOST]:PORT Backend [connect] (default is &quot;[127.0.0.1]:8000&quot;)</dd>
+<dd>--backend=[HOST]:PORT Backend [connect] (default is &quot;[127.0.0.1]:8000&quot;)</dd>
 <dt><code>-f</code></dt>
-<dd>&#8211;frontend=[HOST]:PORT[+CERT] Frontend [bind] (default is &quot;[*]:8443&quot;) (Note: brackets are mandatory in endpoint specifiers.)</dd>
+<dd>--frontend=[HOST]:PORT[+CERT] Frontend [bind] (default is &quot;[*]:8443&quot;) (Note: brackets are mandatory in endpoint specifiers.)</dd>
 <dt><code>-n</code></dt>
 <dt><code>--workers=</code><i>NUM</i></dt>
 <dd>Number of worker processes (Default: 1)</dd>
@@ -64,7 +64,7 @@ description: "Hitch – high performance TLS proxy"
 <dt><code>--syslog-facility=</code><i>FACILITY</i></dt>
 <dd>Syslog facility to use (Default: &quot;daemon&quot;)</dd>
 <dt><code>--daemon</code></dt>
-<dd>Fork into background and become a daemon; this also sets the &#8211;quiet option (Default: off)</dd>
+<dd>Fork into background and become a daemon; this also sets the --quiet option (Default: off)</dd>
 <dt><code>--write-ip</code></dt>
 <dd>Write 1 octet with the IP family followed by the IP address in 4 (IPv4) or 16 (IPv6) octets little-endian to backend before the actual data (Default: off)</dd>
 <dt><code>--write-proxy-v1</code></dt>
@@ -72,7 +72,7 @@ description: "Hitch – high performance TLS proxy"
 <dt><code>--write-proxy-v2</code></dt>
 <dd>Write HaProxy&#8217;s PROXY v2 binary (IPv4 or IPv6) protocol line before actual data (Default: off)</dd>
 <dt><code>--write-proxy</code></dt>
-<dd>Equivalent to &#8211;write-proxy-v2. For PROXY version 1 use &#8211;write-proxy-v1 explicitly</dd>
+<dd>Equivalent to --write-proxy-v2. For PROXY version 1 use --write-proxy-v1 explicitly</dd>
 <dt><code>--proxy-proxy</code></dt>
 <dd>Proxy HaProxy&#8217;s PROXY (IPv4 or IPv6) protocol line before actual data (PROXY v1 only) (Default: off)</dd>
 <dt><code>--alpn-protos=</code><i>LIST</i></dt>

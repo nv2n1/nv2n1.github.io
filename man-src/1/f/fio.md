@@ -16,7 +16,7 @@ description: "fio – flexible I/O tester"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--debug</code><i></i>=type</dt>
-<dd> Enable verbose tracing of various fio actions. May be `all&#8217; for all types or individual types separated by a comma (eg &#8211;debug=io,file). `help&#8217; will list all available tracing options.</dd>
+<dd> Enable verbose tracing of various fio actions. May be `all&#8217; for all types or individual types separated by a comma (eg --debug=io,file). `help&#8217; will list all available tracing options.</dd>
 <dt><code>--output</code><i></i>=filename</dt>
 <dd> Write output to <i>filename</i>.</dd>
 <dt><code>--output-format</code><i></i>=format</dt>
@@ -742,7 +742,7 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <dt><code>clat_percentiles</code><i></i>=bool</dt>
 <dd> Enable the reporting of percentiles of completion latencies.</dd>
 <dt><code>percentile_list</code><i></i>=float_list</dt>
-<dd> Overwrite the default list of percentiles for completion latencies and the block error histogram. Each number is a floating number in the range (0,100], and the maximum length of the list is 20. Use &#8216;:&#8217; to separate the numbers. For example, &#8211;percentile_list=99.5:99.9 will cause fio to report the values of completion latency below which 99.5% and 99.9% of the observed latencies fell, respectively.</dd></dl>
+<dd> Overwrite the default list of percentiles for completion latencies and the block error histogram. Each number is a floating number in the range (0,100], and the maximum length of the list is 20. Use &#8216;:&#8217; to separate the numbers. For example, --percentile_list=99.5:99.9 will cause fio to report the values of completion latency below which 99.5% and 99.9% of the observed latencies fell, respectively.</dd></dl>
 <h3>Ioengine Parameters List</h3>
 <p> Some parameters are only valid when a specific ioengine is in use. These are used identically to normal parameters, with the caveat that when used on the command line, they must come after the ioengine.</p>
 <dl>
@@ -968,32 +968,32 @@ IO engine that does regular linux native fallocate call to simulate data transfe
 <p> To start the server, you would do: </p>
 <p> <code>fio --server=args</code> </p>
 <p> on that machine, where args defines what fio listens to. The arguments are of the form &#8216;type:hostname or IP:port&#8217;. &#8216;type&#8217; is either &#8216;ip&#8217; (or ip4) for TCP/IP v4, &#8216;ip6&#8217; for TCP/IP v6, or &#8216;sock&#8217; for a local unix domain socket. &#8216;hostname&#8217; is either a hostname or IP address, and &#8216;port&#8217; is the port to listen to (only valid for TCP/IP, not a local socket). Some examples: </p>
-<p> 1) fio &#8211;server </p>
+<p> 1) fio --server </p>
 <p>Start a fio server, listening on all interfaces on the default port&nbsp;(8765). </p>
-<p> 2) fio &#8211;server=ip:hostname,4444 </p>
+<p> 2) fio --server=ip:hostname,4444 </p>
 <p>Start a fio server, listening on IP belonging to hostname and on port 4444. </p>
-<p> 3) fio &#8211;server=ip6:::1,4444 </p>
+<p> 3) fio --server=ip6:::1,4444 </p>
 <p>Start a fio server, listening on IPv6 localhost ::1 and on port 4444. </p>
-<p> 4) fio &#8211;server=,4444 </p>
+<p> 4) fio --server=,4444 </p>
 <p>Start a fio server, listening on all interfaces on port 4444. </p>
-<p> 5) fio &#8211;server=1.2.3.4 </p>
+<p> 5) fio --server=1.2.3.4 </p>
 <p>Start a fio server, listening on IP 1.2.3.4 on the default port. </p>
-<p> 6) fio &#8211;server=sock:/tmp/fio.sock </p>
+<p> 6) fio --server=sock:/tmp/fio.sock </p>
 <p>Start a fio server, listening on the local socket&nbsp;/tmp/fio.sock. </p>
 <p> When a server is running, you can connect to it from a client. The client is run with: </p>
-<p> fio &#8211;local-args &#8211;client=server &#8211;remote-args &lt;job file(s)&gt; </p>
-<p> where &#8211;local-args are arguments that are local to the client where it is running, &#8216;server&#8217; is the connect string, and &#8211;remote-args and &lt;job file(s)&gt; are sent to the server. The &#8216;server&#8217; string follows the same format as it does on the server side, to allow IP/hostname/socket and port strings. You can connect to multiple clients as well, to do that you could run: </p>
-<p> fio &#8211;client=server2 &#8211;client=server2 &lt;job file(s)&gt; </p>
-<p> If the job file is located on the fio server, then you can tell the server to load a local file as well. This is done by using &#8211;remote-config: </p>
-<p> fio &#8211;client=server &#8211;remote-config /path/to/file.fio </p>
+<p> fio --local-args --client=server --remote-args &lt;job file(s)&gt; </p>
+<p> where --local-args are arguments that are local to the client where it is running, &#8216;server&#8217; is the connect string, and --remote-args and &lt;job file(s)&gt; are sent to the server. The &#8216;server&#8217; string follows the same format as it does on the server side, to allow IP/hostname/socket and port strings. You can connect to multiple clients as well, to do that you could run: </p>
+<p> fio --client=server2 --client=server2 &lt;job file(s)&gt; </p>
+<p> If the job file is located on the fio server, then you can tell the server to load a local file as well. This is done by using --remote-config: </p>
+<p> fio --client=server --remote-config /path/to/file.fio </p>
 <p> Then fio will open this local (to the server) job file instead of being passed one from the client. </p>
-<p> If you have many servers (example: 100 VMs/containers), you can input a pathname of a file containing host IPs/names as the parameter value for the &#8211;client option. For example, here is an example &quot;host.list&quot; file containing 2 hostnames: </p>
+<p> If you have many servers (example: 100 VMs/containers), you can input a pathname of a file containing host IPs/names as the parameter value for the --client option. For example, here is an example &quot;host.list&quot; file containing 2 hostnames: </p>
 <p> host1.your.dns.domain<br/>
  host2.your.dns.domain </p>
 <p> The fio command would then be: </p>
-<p> fio &#8211;client=host.list &lt;job file&gt; </p>
+<p> fio --client=host.list &lt;job file&gt; </p>
 <p> In this mode, you cannot input server-specific parameters or job files, and all servers receive the same job file. </p>
-<p> In order to enable fio &#8211;client runs utilizing a shared filesystem from multiple hosts, fio &#8211;client now prepends the IP address of the server to the filename. For example, if fio is using directory /mnt/nfs/fio and is writing filename fileio.tmp, with a &#8211;client hostfile containing two hostnames h1 and h2 with IP addresses 192.168.10.120 and 192.168.10.121, then fio will create two files: </p>
+<p> In order to enable fio --client runs utilizing a shared filesystem from multiple hosts, fio --client now prepends the IP address of the server to the filename. For example, if fio is using directory /mnt/nfs/fio and is writing filename fileio.tmp, with a --client hostfile containing two hostnames h1 and h2 with IP addresses 192.168.10.120 and 192.168.10.121, then fio will create two files: </p>
 <p> /mnt/nfs/fio/192.168.10.120.fileio.tmp<br/>
  /mnt/nfs/fio/192.168.10.121.fileio.tmp </p>
 <h2>AUTHORS</h2>

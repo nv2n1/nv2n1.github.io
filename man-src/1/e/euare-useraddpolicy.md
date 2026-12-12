@@ -12,8 +12,8 @@ description: "euare-useraddpolicy – Add a new policy to a user. To add more co
 <h2>SYNOPSIS</h2>
 <p> euare-useraddpolicy <code>-p</code> POLICY <code>-e</code> {Allow,Deny} <code>-a</code> ACTIONS <code>-r</code> RESOURCES</p>
 <dl>
-<dt>[-o] [&#8211;as-account ACCOUNT] [-U URL]</dt>
-<dd> [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] USER</dd></dl>
+<dt>[-o] [--as-account ACCOUNT] [-U URL]</dt>
+<dd> [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] USER</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Add a new policy to a user. To add more complex policies than this tool supports, see <a href="/docs/linux/man/1-euare-useruploadpolicy/">euare-useruploadpolicy</a>(1).</p>
 <h3>positional arguments:</h3>

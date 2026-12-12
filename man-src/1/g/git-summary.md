@@ -10,14 +10,14 @@ description: "git-summary – Show repository summary"
 
 <p> <code>git-summary</code> &#8211; Show repository summary</p>
 <h2>SYNOPSIS</h2>
-<p> <code>git-summary</code> [&#8211;line] [&lt;commitish&gt;]</p>
+<p> <code>git-summary</code> [--line] [&lt;commitish&gt;]</p>
 <h2>DESCRIPTION</h2>
 <p> Shows a summary of the repository.</p>
 <h2>OPTIONS</h2>
 <p> &lt;commitish&gt; </p>
 <p> Summarize only the range of commits included in the &lt;commitish&gt;. </p>
-<p> &#8211;line </p>
-<p> Summarize with lines other than commits. This actually just results in a call to <code><a href="/docs/linux/man/1-git-line-summary/">git-line-summary</a></code>(1). Any &lt;commitish&gt; is ignored when &#8211;line is specified. See <code><a href="/docs/linux/man/1-git-line-summary/">git-line-summary</a></code>(1) for more info.</p>
+<p> --line </p>
+<p> Summarize with lines other than commits. This actually just results in a call to <code><a href="/docs/linux/man/1-git-line-summary/">git-line-summary</a></code>(1). Any &lt;commitish&gt; is ignored when --line is specified. See <code><a href="/docs/linux/man/1-git-line-summary/">git-line-summary</a></code>(1) for more info.</p>
 <h2>EXAMPLES</h2>
 <p> Outputs a repo summary:</p>
 <dl>

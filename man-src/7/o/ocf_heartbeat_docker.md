@@ -29,7 +29,7 @@ description: "ocf_heartbeat_docker – Docker container resource agent."
 <p> <code>run_opts</code></p>
 <dl>
 <dd>Add options to be appended to the &#8216;docker run&#8217; command which is used when creating the container during the start action. This option allows users to do things such as setting a custom entry point and injecting environment variables into the newly created container. Note the &#8216;-d&#8217; option is supplied regardless of this value to force containers to run in the background. </dd>
-<p> NOTE: Do not explicitly specify the &#8211;name argument in the run_opts. This agent will set &#8211;name using either the resource&#8217;s instance or the name provided in the &#8216;name&#8217; argument of this agent. </p>
+<p> NOTE: Do not explicitly specify the --name argument in the run_opts. This agent will set --name using either the resource&#8217;s instance or the name provided in the &#8216;name&#8217; argument of this agent. </p>
 <p> (optional, string, no default)</dl>
 <p> <code>run_cmd</code></p>
 <dl>

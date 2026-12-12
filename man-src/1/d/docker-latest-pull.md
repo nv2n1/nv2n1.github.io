@@ -121,7 +121,7 @@ $ docker pull myregistry.local:5000/testing/test-image
 <p> Docker uses the https:// protocol to communicate with a registry, unless the registry is allowed to be accessed over an insecure connection. Refer to the </p>
 <p> &lt;<a rel="nofollow" href="https://docs.docker.com/engine/reference/commandline/daemon/#insecure-registries">https://docs.docker.com/engine/reference/commandline/daemon/#insecure-registries</a>&gt; section in the online documentation for more information. </p>
 <h2>Pull a repository with multiple images</h2>
-<p> By default, docker pull pulls a <i>single</i> image from the registry. A repository can contain multiple images. To pull all images from a repository, provide the -a (or &#8211;all-tags) option when using docker pull. </p>
+<p> By default, docker pull pulls a <i>single</i> image from the registry. A repository can contain multiple images. To pull all images from a repository, provide the -a (or --all-tags) option when using docker pull. </p>
 <p> This command pulls all images from the fedora repository: </p>
 <dl>
 <dd>

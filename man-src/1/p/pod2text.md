@@ -67,7 +67,7 @@ description: "pod2text – Convert POD data to formatted ASCII text"
 <h2>DIAGNOSTICS</h2>
 <p> If <code>pod2text</code> fails with errors, see Pod::Text and Pod::Simple for information about what those errors might mean. Internally, it can also produce the following diagnostics:</p>
 <dl>
-<dt>-c (&#8211;color) requires Term::ANSIColor be installed</dt>
+<dt>-c (--color) requires Term::ANSIColor be installed</dt>
 <dd> (F) <code>-c</code> or <code>--color</code> were given, but Term::ANSIColor could not be loaded.</dd>
 <dt>Unknown option: %s</dt>
 <dd> (F) An unknown command line option was given.</dd></dl>

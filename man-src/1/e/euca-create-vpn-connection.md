@@ -13,7 +13,7 @@ description: "euca-create-vpn-connection – Create a VPN connection between a v
 <p> euca-create-vpn-connection <code>-t</code> ipsec.1 <code>--customer-gateway</code> CGATEWAY</p>
 <dl>
 <dt><code>--vpn-gateway</code> VGATEWAY</dt>
-<dd> [&#8211;static-routes-only] [&#8211;format FORMAT] [&#8211;stylesheet STYLESHEET] [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dd> [--static-routes-only] [--format FORMAT] [--stylesheet STYLESHEET] [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Create a VPN connection between a virtual private gateway and a customer gateway</p>
 <h2>DESCRIPTION</h2>

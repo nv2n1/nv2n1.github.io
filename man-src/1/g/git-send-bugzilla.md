@@ -32,10 +32,10 @@ git - send - bugzilla[OPTIONS](--dry - run | &lt;bugid&gt;)&lt;since&gt;[..&lt;u
 <p> -n|&#8211;numbered</p>
 <dl>
 <dd> Prefix attachment names with [n/m].</dd></dl>
-<p> &#8211;start-number &lt;n&gt;</p>
+<p> --start-number &lt;n&gt;</p>
 <dl>
 <dd> Start numbering the patches at &lt;n&gt; instead of 1.</dd></dl>
-<p> &#8211;dry-run</p>
+<p> --dry-run</p>
 <dl>
 <dd> Doncqt do anything for real. If you use this option you shouldncqt specify a bug id.</dd></dl>
 <h2>CONFIGURATION</h2>

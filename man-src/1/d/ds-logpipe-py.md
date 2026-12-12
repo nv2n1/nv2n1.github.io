@@ -10,7 +10,7 @@ description: "ds-logpipe.py – Create and read from a named pipe instead of a l
 <p>ds-logpipe.py &#8211; Create and read from a named pipe instead of a log file </p>
 <h2>Synopsis</h2>
 <p><code>ds-logpipe.py</code> /full/path/to/namedpipe<br/>
-&nbsp;[<i>-m maxlinestobuffer</i>]&nbsp;[<i>-u userid</i>]&nbsp;[<i>-s serverpidfile</i>]&nbsp;[<i>-t servertimeout</i>]&nbsp;[<i>&#8211;plugin=/path/to/pluginfile.py</i>]&nbsp;[<i>pluginfile.arg=value</i>] </p>
+&nbsp;[<i>-m maxlinestobuffer</i>]&nbsp;[<i>-u userid</i>]&nbsp;[<i>-s serverpidfile</i>]&nbsp;[<i>-t servertimeout</i>]&nbsp;[<i>--plugin=/path/to/pluginfile.py</i>]&nbsp;[<i>pluginfile.arg=value</i>] </p>
 <h2>Description</h2>
 <p>The Named Pipe Log Script allows you to replace a log file with a named pipe attached to a script. The server can then send the log output to a script instead of to a log file. This allows you to do many different things such as: </p>
 <p>&nbsp;*&nbsp;log only certain events e.g. failed binds, connections from certain ip addresses, etc.<br/>
@@ -30,13 +30,13 @@ description: "ds-logpipe.py – Create and read from a named pipe instead of a l
 <dt><code>-s|--serverpidfile=/path/to/servername.pid</code></dt>
 <dd>If you want the script to exit when a particular directory server exists, specify the full path to the file containing the server pid. The default is usually something like /var/run/dirsrv/slapd-&lt;instancename&gt;.pid where &lt;instancename&gt; is usually the hostname</dd>
 <dt><code>-t|--servertimeout=N</code></dt>
-<dd>Since the serverpidfile may not exist yet when the script is run, the script will wait by default 60 seconds for the pid file to exist and the server to be started. Use this option to specify a different timeout. The -t option only applies when using -s or &#8211;serverpid &#8211; otherwise it does nothing.</dd>
+<dd>Since the serverpidfile may not exist yet when the script is run, the script will wait by default 60 seconds for the pid file to exist and the server to be started. Use this option to specify a different timeout. The -t option only applies when using -s or --serverpid &#8211; otherwise it does nothing.</dd>
 <dt><code>--serverpid=P</code></dt>
 <dd>IF the server you want to track is already running, you can specify it using this argument. If the specified pid is not valid, the script will abort.</dd>
 <dt><code>-p|--plugin=/full/path/to/pluginname.py</code></dt>
 <dd>Specify a plugin to use. The plugin must be a python file and must end in <i>.py</i>. It must specify a function called <i>plugin</i> and may specify functions called <i>pre</i> and <i>post</i>.</dd>
 <dt><code>pluginname.arg1=value &#8230; pluginname.argN=value</code></dt>
-<dd>You can specify arguments to plugins on the command line. If there is a plugin specified as &#8211;plugin=/full/path/to/pluginname.py, the arguments for that plugin are specified as <i>pluginname.argname=value</i>. The script parses these arguments and passes them to the plugin <i>pre</i> function as a python dict. IF there is more than one argument named <i>pluginname.argname</i> the values are passed as a python list.</dd></dl>
+<dd>You can specify arguments to plugins on the command line. If there is a plugin specified as --plugin=/full/path/to/pluginname.py, the arguments for that plugin are specified as <i>pluginname.argname=value</i>. The script parses these arguments and passes them to the plugin <i>pre</i> function as a python dict. IF there is more than one argument named <i>pluginname.argname</i> the values are passed as a python list.</dd></dl>
 <h2>Directory Server Notes</h2>
 <p>The directory server will usually need to be configured to log to the named pipe instead of the usual log file. For example, use the following LDIF to tell the server to use the file <i>access.pipe</i> for the access log:<br/>
 &nbsp;dn: cn=config<br/>

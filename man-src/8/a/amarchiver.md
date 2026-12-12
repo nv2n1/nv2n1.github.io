@@ -10,7 +10,7 @@ description: "amarchiver – Create, extract or list amanda archive"
 <p>amarchiver &#8211; Create, extract or list amanda archive</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amarchiver</code> &#8211;version|&#8211;create|&#8211;extract|&#8211;list [&#8211;verbose] [&#8211;file&nbsp;<i>file</i>] [<i>filename</i>]&#8230;</dt></dl>
+<dt> <code>amarchiver</code> --version|&#8211;create|&#8211;extract|&#8211;list [--verbose] [--file&nbsp;<i>file</i>] [<i>filename</i>]&#8230;</dt></dl>
 <h2>Description</h2>
 <p><code>Amarchiver</code></p>
 <dd>manipulates amanda archive file. On creation, amarchiver doesn&#8217;t recurse into directories. If a filename specifies a directory, it will be ignored. If it specifies a character device, amarchiver reads the device and archives the data. If a filename specifies a named pipe, amarchiver reads the named pipe and archives the data. </dd>

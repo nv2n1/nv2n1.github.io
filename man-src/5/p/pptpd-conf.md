@@ -58,7 +58,7 @@ description: "pptpd.conf – PPTP VPN daemon configuration"
 <p> The server will translate the packets between the clients and the LAN. The clients will appear to the LAN as having the address corresponding to the server. The LAN need not have an explicit route to the clients. <code><a href="/docs/linux/man/8-bcrelay/">bcrelay</a></code>(8) will be required to support broadcast protocols such as NETBIOS.</p>
 <h2>Firewall Rules</h2>
 <p><code><a href="/docs/linux/man/8-pptpd/">pptpd</a></code>(8) accepts control connections on TCP port 1723, and then uses GRE (protocol 47) to exchange data packets. Add these rules to your <code><a href="/docs/linux/man/8-iptables/">iptables</a></code>(8) configuration, or use them as the basis for your own rules: </p>
-<p> iptables &#8211;append INPUT &#8211;protocol 47 &#8211;jump ACCEPT </p>
+<p> iptables --append INPUT --protocol 47 --jump ACCEPT </p>
 <pre>iptables --append INPUT --protocol tcp --match tcp \
 <br/>
  --destination-port 1723 --jump ACCEPT </pre>

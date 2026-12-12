@@ -13,7 +13,7 @@ description: "eulb-configure-healthcheck – Configure health checking for insta
 <p> eulb-configure-healthcheck <code>--healthy-threshold</code> COUNT <code>--interval</code> SECONDS</p>
 <dl>
 <dt><code>-t</code> PROTOCOL:PORT[/PATH] <code>--timeout</code> SECONDS</dt>
-<dd> <code>--unhealthy-threshold</code> COUNT [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ELB</dd></dl>
+<dd> <code>--unhealthy-threshold</code> COUNT [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ELB</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Configure health checking for instance registerd with a load balancer</p>
 <h3>positional arguments:</h3>

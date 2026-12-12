@@ -35,9 +35,9 @@ description: "glite-lb-bkindex – dump or rebuild bookkeeping server indices"
  ] </dd>
 <h2>Options</h2>
 <dl>
-<dt><code>-d</code>, &#8211;dump</dt>
+<dt><code>-d</code>, --dump</dt>
 <dd>Print current setup on <i>stdout</i>. </dd>
-<dt><code>-m</code><i> STRING</i>, &#8211;mysql <i>STRING</i></dt>
+<dt><code>-m</code><i> STRING</i>, --mysql <i>STRING</i></dt>
 <dd><i>STRING</i> is the database connect string in the form </dd>
 <p> USER_NAME/PASSWORD [at] DB_HOSTNAME:DB_NAME </p>
 <p> It defaults to lbserver/@localhost:lbserver20 (common with <code>glite-lb-bkserverd</code>). </p>

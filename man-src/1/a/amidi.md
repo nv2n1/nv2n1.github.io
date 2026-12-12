@@ -17,34 +17,34 @@ description: "amidi – read from and write to ALSA RawMIDI ports"
 <h2>OPTIONS</h2>
 <p> Use the <i>-h,</i> <i>-V,</i> <i>-l,</i> or <i>-L</i> options to display information; or use at least one of the <i>-s,</i> <i>-r,</i> <i>-S,</i> or <i>-d</i> options to specify what data to send or receive. </p>
 <dl>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd> Help: prints a list of options. </dd>
-<dt><i>-V, &#8211;version</i></dt>
+<dt><i>-V, --version</i></dt>
 <dd> Prints the current version. </dd>
-<dt><i>-l, &#8211;list-devices</i></dt>
+<dt><i>-l, --list-devices</i></dt>
 <dd> Prints a list of all hardware MIDI ports. </dd>
-<dt><i>-L, &#8211;list-rawmidis</i></dt>
+<dt><i>-L, --list-rawmidis</i></dt>
 <dd> Prints all RawMIDI definitions. (used when debugging configuration files) </dd>
-<dt><i>-p, &#8211;port=name</i></dt>
+<dt><i>-p, --port=name</i></dt>
 <dd> Sets the name of the ALSA RawMIDI port to use. If this is not specified, <code>amidi</code> uses the default port defined in the configuration file (the default for this is port 0 on card 0, which may not exist). </dd>
-<dt><i>-s, &#8211;send=filename</i></dt>
+<dt><i>-s, --send=filename</i></dt>
 <dd> Sends the contents of the specified file to the MIDI port. The file must contain raw MIDI commands (e.g. a .syx file); for Standard MIDI (.mid) files, use <code><a href="/docs/linux/man/1-aplaymidi/">aplaymidi</a>(1).</code> </dd>
-<dt><i>-r, &#8211;receive=filename</i></dt>
+<dt><i>-r, --receive=filename</i></dt>
 <dd> Writes data received from the MIDI port into the specified file. The file will contain raw MIDI commands (such as in a .syx file); to record a Standard MIDI (.mid) file, use <code><a href="/docs/linux/man/1-arecordmidi/">arecordmidi</a>(1).</code> </dd>
 <p> <code>amidi</code> will filter out any Active Sensing and Clock bytes (FEh, F8h), unless the <i>-a</i> or <i>-c</i> options have been given. </p>
-<dt><i>-S, &#8211;send-hex=&#8230;</i></dt>
+<dt><i>-S, --send-hex=&#8230;</i></dt>
 <dd> Sends the bytes specified as hexadecimal numbers to the MIDI port. </dd>
-<dt><i>-d, &#8211;dump</i></dt>
+<dt><i>-d, --dump</i></dt>
 <dd> Prints data received from the MIDI port as hexadecimal bytes. Active Sensing and Clock bytes (FEh, F8h) will not be shown, unless the <i>-a</i> or <i>-c</i> options have been given. </dd>
 <p> This option is useful for debugging. </p>
-<dt><i>-t, &#8211;timeout=seconds</i></dt>
+<dt><i>-t, --timeout=seconds</i></dt>
 <dd> Stops receiving data when no data has been received for the specified amount of time. </dd>
 <p> If this option has not been given, you must press Ctrl+C (or kill <code>amidi</code>) to stop receiving data. </p>
-<dt><i>-a, &#8211;active-sensing</i></dt>
+<dt><i>-a, --active-sensing</i></dt>
 <dd> Does not ignore Active Sensing bytes (FEh) when saving or printing received MIDI commands. </dd>
-<dt><i>-c, &#8211;clock</i></dt>
+<dt><i>-c, --clock</i></dt>
 <dd> Does not ignore Clock bytes (F8h) when saving or printing received MIDI commands. </dd>
-<dt><i>-i, &#8211;sysex-interval=mseconds</i></dt>
+<dt><i>-i, --sysex-interval=mseconds</i></dt>
 <dd> Adds a delay in between each SysEx message sent to a device. It is useful when sending firmware updates via SysEx messages to a remote device. </dd>
 </dl>
 <h2>EXAMPLES</h2>

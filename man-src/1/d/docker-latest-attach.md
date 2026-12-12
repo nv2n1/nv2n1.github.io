@@ -26,7 +26,7 @@ Do not attach STDIN. The default is&nbsp;<i>false</i>. </p>
 Proxy all received signals to the process&nbsp;(non-TTY mode only). SIGCHLD, SIGKILL, and SIGSTOP are not proxied. The default is&nbsp;<i>true</i>. </p>
 <h2>Override the detach sequence</h2>
 <p> If you want, you can configure an override the Docker key sequence for detach. This is useful if the Docker default sequence conflicts with key sequence you use for other applications. There are two ways to define your own detach key sequence, as a per-container override or as a configuration property on your entire configuration. </p>
-<p> To override the sequence for an individual container, use the &#8211;detach-keys=&quot;&lt;sequence&gt;&quot; flag with the docker attach command. The format of the &lt;sequence&gt; is either a letter [a-Z], or the ctrl- combined with any of the following:</p>
+<p> To override the sequence for an individual container, use the --detach-keys=&quot;&lt;sequence&gt;&quot; flag with the docker attach command. The format of the &lt;sequence&gt; is either a letter [a-Z], or the ctrl- combined with any of the following:</p>
 <dl>
 <dt>step]</dt>
 <dd>

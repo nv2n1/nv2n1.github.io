@@ -14,7 +14,7 @@ description: "dbmerge – merge all inputs in sorted order based on the the spec
 dbmerge-- input A.fsdb-- input B.fsdb[-T TemporaryDirectory][-nNrR] column[column...]
 </code></pre>
 <p> or<br/>
-&nbsp;cat A.fsdb | dbmerge &#8211;input &#8211; &#8211;input B.fsdb&nbsp;[-T TemporaryDirectory]&nbsp;[-nNrR]&nbsp;column&nbsp;[column&#8230;] </p>
+&nbsp;cat A.fsdb | dbmerge --input &#8211; --input B.fsdb&nbsp;[-T TemporaryDirectory]&nbsp;[-nNrR]&nbsp;column&nbsp;[column&#8230;] </p>
 <p> or<br/>
 &nbsp;dbmerge&nbsp;[-T TemporaryDirectory]&nbsp;[-nNrR]&nbsp;column&nbsp;[column&#8230;]&nbsp;&#8211;inputs A.fsdb&nbsp;[B.fsdb &#8230;]</p>
 <h2>DESCRIPTION</h2>

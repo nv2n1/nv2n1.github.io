@@ -34,7 +34,7 @@ description: "recordMyDesktop – record desktop sessions to an Ogg-Theora-Vorbi
  <code>~$ recordmydesktop foo.ogv</code><br/>
  will write output to foo.ogv </p>
 <p> Since version 0.3, encoding will happen right after the recording finishes.<br/>
- While this behavior saves a lot of CPU, you can revert to the old one by entering the &#8211;on-the-fly-encoding switch. </p>
+ While this behavior saves a lot of CPU, you can revert to the old one by entering the --on-the-fly-encoding switch. </p>
 <p> To specify a region for recording you can type this:<br/>
  <code>~$ recordmydesktop -x X_pos -y Y_pos --width WIDTH --height HEIGHT -o foo.ogv</code><br/>
  where X_pos and Y_pos specify the offset in pixels from the upper left<br/>
@@ -131,7 +131,7 @@ description: "recordMyDesktop – record desktop sessions to an Ogg-Theora-Vorbi
 <dd>
 &nbsp;When this option is enabled, the capture area follows the mouse cursor. This<br/>
 &nbsp;is meaningfull only when the selected area is a subset of the full screen.<br/>
-&nbsp;This option auto-enables &#8211;full-shots. </dd>
+&nbsp;This option auto-enables --full-shots. </dd>
 <dt><code><br/>
 &nbsp;&nbsp;&nbsp;&nbsp;--quick-subsampling</code></dt>
 <dd>
@@ -170,7 +170,7 @@ description: "recordMyDesktop – record desktop sessions to an Ogg-Theora-Vorbi
 &nbsp;&nbsp;&nbsp;&nbsp;--use-jack port1 port2&#8230; portn</code></dt>
 <dd>
 &nbsp;Record audio from the specified list of <code>space-separated</code> jack ports.<br/>
-&nbsp;When using this option, all the rest audio related ones(except &#8211;no-sound)&nbsp;are not taken into account. </dd>
+&nbsp;When using this option, all the rest audio related ones(except --no-sound)&nbsp;are not taken into account. </dd>
 <dt><code><br/>
 &nbsp;&nbsp;&nbsp;&nbsp;--no-sound</code></dt>
 <dd>
@@ -225,7 +225,7 @@ description: "recordMyDesktop – record desktop sessions to an Ogg-Theora-Vorbi
 <dd>
 &nbsp;Normally, around the recording area, there is drawn a frame to assist<br/>
 &nbsp;the user in identifying what does and what doesn&#8217;t get captured.<br/>
-&nbsp;This frame will also follow around the mouse, when &#8211;follow-mouse<br/>
+&nbsp;This frame will also follow around the mouse, when --follow-mouse<br/>
 &nbsp;is used. The frame might cause problems for drag and drop. If you do<br/>
 &nbsp;not wish this frame to appear, use this option. </dd>
 <dt><code><br/>
@@ -283,8 +283,8 @@ description: "recordMyDesktop – record desktop sessions to an Ogg-Theora-Vorbi
  Display environment variable, specifying X server to connect to.
 </dd></dl>
 <h2>NOTES</h2>
-<p>&nbsp;Recording a window using the &#8211;windowid option, doesn&#8217;t track the window itself, but the region that it covers.<br/>
- Also when using that option the -x,-y,&#8211;width and &#8211;height options are relative to the specified window area.<br/>
+<p>&nbsp;Recording a window using the --windowid option, doesn&#8217;t track the window itself, but the region that it covers.<br/>
+ Also when using that option the -x,-y,&#8211;width and --height options are relative to the specified window area.<br/>
  An easy way to find out the id of a window, is by using the <code>xwininfo</code> program.<br/>
  Running a command like :<br/>
  <code>xwininfo | awk &#8216;/Window id:/ {print $4}&#8217;</code><br/>
@@ -307,7 +307,7 @@ description: "recordMyDesktop – record desktop sessions to an Ogg-Theora-Vorbi
  <code>ffmpeg2theora infile.ogv -v 3 -a 4 -o outfile.ogv</code><br/>
  It can even perform resizing on the size of the recording, or change the overall duration. </p>
 <h2>BUGS</h2>
-<p> Does not record 3d windows, if &#8211;full-shots isn&#8217;t specified.<br/>
+<p> Does not record 3d windows, if --full-shots isn&#8217;t specified.<br/>
  Saving 65536 files with the same name, will result in upredictable behavior,<br/>
  which might manifest as an endless loop, or a segmentation fault. </p>
 <h2>AUTHORS</h2>

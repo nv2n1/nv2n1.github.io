@@ -487,7 +487,7 @@ In libguestfs, indent with spaces everywhere(not TABs).;
 <pre>
  make -C p2v run-virt-p2v-directly
 </pre>
-<p> This is a wrapper around the <code><a href="/docs/linux/man/1-virt-p2v/">virt-p2v</a></code>(1) <i>&#8211;test-disk</i> option. You can control the &#8220;physical machine&#8221; disk by setting <tt>&quot;PHYSICAL_MACHINE&quot;</tt> to point to a disk image. </p>
+<p> This is a wrapper around the <code><a href="/docs/linux/man/1-virt-p2v/">virt-p2v</a></code>(1) <i>--test-disk</i> option. You can control the &#8220;physical machine&#8221; disk by setting <tt>&quot;PHYSICAL_MACHINE&quot;</tt> to point to a disk image. </p>
 <p> A more realistic test is to run virt-p2v inside a VM on the local machine. To do that, do: </p>
 <pre>
  make -C p2v run-virt-p2v-in-a-vm
@@ -672,7 +672,7 @@ guestfs_int_appliance_command_line(guestfs_h *g, const char *appliance_dev,<br/>
   $TMPDIR/.guestfs-$UID/appliance.d/initrd - the supermin initrd
   $TMPDIR/.guestfs-$UID/appliance.d/root   - the appliance
 </pre>
-<p> Multiple instances of libguestfs with the same UID may be racing to create an appliance. However (since supermin ≥ 5) supermin provides a <i>&#8211;lock</i> flag and atomic update of the <i>appliance.d</i> subdirectory. </p>
+<p> Multiple instances of libguestfs with the same UID may be racing to create an appliance. However (since supermin ≥ 5) supermin provides a <i>--lock</i> flag and atomic update of the <i>appliance.d</i> subdirectory. </p>
 <p> Function <tt>&quot;lib/appliance.c:locate_or_build_appliance&quot;</tt> </p>
 <p>static int<br/>
 locate_or_build_appliance(guestfs_h *g,<br/>

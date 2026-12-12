@@ -10,11 +10,11 @@ description: "TiLP2 – a communication program for TI calculators ('Tilp Is a L
 
 <p> TiLP2 &#8211; a communication program for TI calculators (&#8216;Tilp Is a Linking Program&#8217;)</p>
 <h2>SYNOPSYS</h2>
-<p> <code>tilp</code> [-h / &#8211;help] [-v / &#8211;version] [&#8211;calc=] [&#8211;cable=] [&#8211;port=] [&#8211;timeout=] [&#8211;delay=] [&#8211;silent] [&#8211;no-gui] [filename] </p>
+<p> <code>tilp</code> [-h / --help] [-v / --version] [--calc=] [--cable=] [--port=] [--timeout=] [--delay=] [--silent] [--no-gui] [filename] </p>
 <h2>DESCRIPTION</h2>
 <p> The <code>TiLP</code> program allows you to backup, restore and archive variables and/or applications for your Texas Instruments calculator on your computer. It has also additional features such as screen dump, remote control, ROM dump, FLASHing. TiLP is a very complete program. Moreover, you have the same program for all calculator models. </p>
 <h2>OPTIONS</h2>
-<p> The command line of tilp can be used for sending files like variables, backup, FLASH apps, OS, TiGroup, etc. You cannot do any other operations. If you want more operations, you have to use the GUI. For sending one or more files, simply pass the filename(s) on the command line. If you want to use TiLP from console, use the &#8211;no-gui switch. </p>
+<p> The command line of tilp can be used for sending files like variables, backup, FLASH apps, OS, TiGroup, etc. You cannot do any other operations. If you want more operations, you have to use the GUI. For sending one or more files, simply pass the filename(s) on the command line. If you want to use TiLP from console, use the --no-gui switch. </p>
 <p> Take care: options must be passed before the filename! </p>
 <p> <code>tilp</code> accepts the following options: </p>
 <dl>
@@ -25,7 +25,7 @@ description: "TiLP2 – a communication program for TI calculators ('Tilp Is a L
 <dt><code>--no-gui</code>, <code>-n</code></dt>
 <dd> Send file(s) without launching any Graphical User Interface. All information is displayed in the console. Beware: using this switch disables any overwrite check. Use it with care! </dd>
 <dt><code>--silent</code>, <code>-s</code></dt>
-<dd> Skip questions in no GUI mode. Should be used with &#8211;no-gui switch. </dd>
+<dd> Skip questions in no GUI mode. Should be used with --no-gui switch. </dd>
 <dt><code>--calc=</code><i>CALC</i>, <i>CALC</i></dt>
 <dd> Select a calculator type: v200, ti92+, ti92, ti89t, ti89, ti86, ti85, ti84+, ti83+, ti83, ti82, ti73 or nspire. </dd>
 <dt><code>--cable=</code><i>CABLE</i>, <i>CABLE</i></dt>
@@ -40,7 +40,7 @@ description: "TiLP2 – a communication program for TI calculators ('Tilp Is a L
 <h2>EXAMPLE</h2>
 <p> Quickly send (no GUI) a file to a TI-89 through a BlackLink cable on the second serial port (/dev/ttyS1 or COM2), setting the timeout to 2s: </p>
 <dl>
-<dt>tilp &#8211;calc=ti89 &#8211;cable=BlackLink &#8211;port=2 &#8211;timeout=20 &#8211;no-gui group.89g</dt>
+<dt>tilp --calc=ti89 --cable=BlackLink --port=2 --timeout=20 --no-gui group.89g</dt>
 <dt>Starting at version 1.13, a new and shorter syntax can be used:</dt>
 <dt>tilp ti89 blacklink -p2 -t20 -n group.89g</dt>
 </dl>

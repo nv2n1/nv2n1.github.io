@@ -10,12 +10,12 @@ description: "tv_grab_is – Grab TV listings for Iceland."
 
 <p> tv_grab_is &#8211; Grab TV listings for Iceland. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_is &#8211;help </p>
-<p> tv_grab_is [&#8211;config-file FILE] &#8211;configure [&#8211;gui OPTION] </p>
-<p> tv_grab_is [&#8211;config-file FILE] [&#8211;output FILE] [&#8211;days N]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;offset N]&nbsp;[&#8211;quiet] </p>
-<p> tv_grab_is &#8211;capabilities </p>
-<p> tv_grab_is &#8211;version</p>
+<p> tv_grab_is --help </p>
+<p> tv_grab_is [--config-file FILE] --configure [--gui OPTION] </p>
+<p> tv_grab_is [--config-file FILE] [--output FILE] [--days N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--offset N]&nbsp;[--quiet] </p>
+<p> tv_grab_is --capabilities </p>
+<p> tv_grab_is --version</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV listings for several channels available in Iceland. </p>
 <p> First run <code>tv_grab_is --configure</code> to choose, which channels you want to download. Then running <code>tv_grab_is</code> with no arguments will output listings in XML format to standard output. </p>

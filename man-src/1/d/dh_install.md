@@ -19,7 +19,7 @@ description: "dh_install – install files into package build directories"
 <dl>
 <dt>debian/<i>package</i>.install</dt>
 <dd> List the files to install into each package and the directory they should be installed to. The format is a set of lines, where each line lists a file or files to install, and at the end of the line tells the directory it should be installed in. The name of the files (or directories) to install should be given relative to the current directory, while the installation directory is given relative to the package build directory. You may use wildcards in the names of the files to install. </dd>
-<p> Note that if you list exactly one filename or wildcard-pattern on a line by itself, with no explicit destination, then <code>dh_install</code> will automatically guess the destination to use, the same as if the &#8211;autodest option were used.</p>
+<p> Note that if you list exactly one filename or wildcard-pattern on a line by itself, with no explicit destination, then <code>dh_install</code> will automatically guess the destination to use, the same as if the --autodest option were used.</p>
 <dt>debian/not-installed</dt>
 <dd> Used with the deprecated <code>--list-missing</code> and <code>--fail-missing</code> options. Please refer to <i><a href="/docs/linux/man/1-dh_missing/">dh_missing</a></i>(1) for the documentation of this file.</dd></dl>
 <h2>OPTIONS</h2>

@@ -14,7 +14,7 @@ description: "dchroot – enter a chroot environment"
 <h2>DESCRIPTION</h2>
 <p> <code>dchroot</code> allows the user to run a command or a login shell in a chroot environment. If no command is specified, a login shell will be started in the user&#8217;s home directory inside the chroot. </p>
 <p> The command is one or more arguments which will be run in the user&#8217;s default shell using its <i>-c</i> option. As a result, shell code may be embedded in this argument. If multiple command options are used, they are concatenated together, separated by spaces. Users should be aware of the shell quoting issues this presents, and should use <code>schroot</code> if necessary, which does not have any quoting issues. </p>
-<p> The directory the command or login shell is run in depends upon the context. See <i>&#8211;directory</i> option below for a complete description. </p>
+<p> The directory the command or login shell is run in depends upon the context. See <i>--directory</i> option below for a complete description. </p>
 <p> This version of dchroot is a compatibility wrapper around the <code>schroot</code>(1) program. It is provided for backward compatibility with the dchroot command-line options, but schroot is recommended for future use. See the section &#8220;<i>Incompatibilities</i>&#8221; below for known incompatibilities with older versions of dchroot. </p>
 <p> If no chroot is specified, the chroot name or alias &#8216;default&#8217; will be used as a fallback.</p>
 <h2>OPTIONS</h2>
@@ -26,7 +26,7 @@ description: "dchroot – enter a chroot environment"
 <dt><code>-a</code>, <code>--all</code></dt>
 <dd> Select all chroots.</dd>
 <dt><code>-c</code>, <code>--chroot=</code><i>chroot</i></dt>
-<dd> Specify a chroot to use. This option may be used multiple times to specify more than one chroot, in which case its effect is similar to <i>&#8211;all</i>.</dd>
+<dd> Specify a chroot to use. This option may be used multiple times to specify more than one chroot, in which case its effect is similar to <i>--all</i>.</dd>
 <dt><code>-l</code>, <code>--list</code></dt>
 <dd> List all available chroots.</dd>
 <dt><code>-i</code>, <code>--info</code></dt>
@@ -37,7 +37,7 @@ description: "dchroot – enter a chroot environment"
 <dd> Print configuration of the specified chroots. This is useful for testing that the configuration in use is the same as the configuration file. Any comments in the original file will be missing. Note that earlier versions of dchroot did not include this option.</dd>
 <dt><code>--directory=</code><i>directory</i></dt>
 <dd> Change to <i>directory</i> inside the chroot before running the command or login shell. If <i>directory</i> is not available, dchroot will exit with an error status.</dd>
-<dd> The default behaviour is as follows (all directory paths are inside the chroot). Unless the <i>&#8211;preserve-environment</i> option is used to preserve the environment, the login shell or command will run in the user&#8217;s home directory, or <i>/</i> if the home directory is not available. When the <i>&#8211;preserve-environment</i> option is used, it will attempt to use the current working directory, again falling back to <i>/</i> if it is not accessible. If none of the directories are available, dchroot will exit with an error status.</dd>
+<dd> The default behaviour is as follows (all directory paths are inside the chroot). Unless the <i>--preserve-environment</i> option is used to preserve the environment, the login shell or command will run in the user&#8217;s home directory, or <i>/</i> if the home directory is not available. When the <i>--preserve-environment</i> option is used, it will attempt to use the current working directory, again falling back to <i>/</i> if it is not accessible. If none of the directories are available, dchroot will exit with an error status.</dd>
 <dt><code>-d</code>, <code>--preserve-environment</code></dt>
 <dd> Preserve the user&#8217;s environment inside the chroot environment. The default is to use a clean environment; this option copies the entire user environment and sets it in the session.</dd>
 <dt><code>-q</code>, <code>--quiet</code></dt>
@@ -59,7 +59,7 @@ description: "dchroot – enter a chroot environment"
 <h3>Debian dchroot prior to version 1.5.1</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> This version of dchroot uses <i>schroot.conf</i> to store the configuration for available chroots, rather than the <i>dchroot.conf</i> file used historically. dchroot supported automatic migration of <i>dchroot.conf</i> to the <i>schroot.conf</i> keyfile format with its <i>&#8211;config</i> option from versions 0.2.2 to 1.5.0; support for the old format is now no longer available.</dd></dl>
+<dd> This version of dchroot uses <i>schroot.conf</i> to store the configuration for available chroots, rather than the <i>dchroot.conf</i> file used historically. dchroot supported automatic migration of <i>dchroot.conf</i> to the <i>schroot.conf</i> keyfile format with its <i>--config</i> option from versions 0.2.2 to 1.5.0; support for the old format is now no longer available.</dd></dl>
 <h3>DSA dchroot</h3>
 <p> Machines run by the Debian System Administrators for the Debian Project have a <code>dchroot-dsa</code> package which provides an alternate dchroot implementation.</p>
 <dl>
@@ -68,7 +68,7 @@ description: "dchroot – enter a chroot environment"
 <dt>&bull;</dt>
 <dd> This version of dchroot has incompatible command-line options, and while some of those options are supported or have equivalent options by a different name, the <i>-c</i> option is not required to specify a chroot, and this version of dchroot cannot implement this behaviour in a backward-compatible manner (because if <i>-c</i> is omitted, the default chroot is used). DSA dchroot uses the first non-option as the chroot to use, only allowing one chroot to be used at once.</dd></dl>
 <h2>DIRECTORY FALLBACKS</h2>
-<p> dchroot will select an appropriate directory to use within the chroot based upon whether the <i>&#8211;directory</i> or <i>&#8211;preserve-environment</i> options are used. When explicitly specifying a directory, only one directory will be used for safety and consistency, while for a login shell or command several possibilities may be tried. Note that due to multiple fallbacks being considered for commands, it is dangerous to run commands using dchroot; use schroot instead. The following subsections list the fallback sequence for each case. CWD is the current working directory, DIR is the directory specified with <i>&#8211;directory</i>.</p>
+<p> dchroot will select an appropriate directory to use within the chroot based upon whether the <i>--directory</i> or <i>--preserve-environment</i> options are used. When explicitly specifying a directory, only one directory will be used for safety and consistency, while for a login shell or command several possibilities may be tried. Note that due to multiple fallbacks being considered for commands, it is dangerous to run commands using dchroot; use schroot instead. The following subsections list the fallback sequence for each case. CWD is the current working directory, DIR is the directory specified with <i>--directory</i>.</p>
 <h3>Login shell or command</h3>
 <table BORDER>
 <tr>
@@ -91,7 +91,7 @@ description: "dchroot – enter a chroot environment"
 </tr>
 <tr VALIGN=top>
 <td>CWD &rarr; passwd pw_dir</td>
-<td> Normal behaviour (if &#8211;directory and <i>&#8211;preserve-environment</i> are not used)
+<td> Normal behaviour (if --directory and <i>--preserve-environment</i> are not used)
 </td>
 </tr>
 <tr VALIGN=top>
@@ -106,7 +106,7 @@ description: "dchroot – enter a chroot environment"
 </tr>
 </table>
 </table>
-<h3>&#8211;preserve-environment used</h3>
+<h3>--preserve-environment used</h3>
 <table BORDER>
 <tr>
 <td>
@@ -128,7 +128,7 @@ description: "dchroot – enter a chroot environment"
 </tr>
 <tr VALIGN=top>
 <td>CWD &rarr; CWD</td>
-<td> Normal behaviour (if <i>&#8211;preserve-environment</i> used)
+<td> Normal behaviour (if <i>--preserve-environment</i> used)
 </td>
 </tr>
 <tr VALIGN=top>
@@ -143,7 +143,7 @@ description: "dchroot – enter a chroot environment"
 </tr>
 </table>
 </table>
-<h3>&#8211;directory used</h3>
+<h3>--directory used</h3>
 <table BORDER>
 <tr>
 <td>
@@ -177,7 +177,7 @@ description: "dchroot – enter a chroot environment"
 </table>
 <p> No fallbacks should exist under any circumstances.</p>
 <h3>Debugging</h3>
-<p> Note that <i>&#8211;debug=notice</i> will show the internal fallback list computed for the session.</p>
+<p> Note that <i>--debug=notice</i> will show the internal fallback list computed for the session.</p>
 <h2>EXAMPLES</h2>
 <p> $ dchroot -l&#x240d; Available chroots: sarge [default], sid </p>
 <p> $ dchroot -p sid&#x240d; /srv/chroot/sid </p>

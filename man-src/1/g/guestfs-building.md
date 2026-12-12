@@ -323,7 +323,7 @@ description: "guestfs-building – How to build libguestfs from source"
 <dt><code>--disable-ruby</code></dt>
 <dd> Disable specific language bindings, even if <tt>&quot;./configure&quot;</tt> finds all the necessary libraries are installed so that they could be compiled. </dd>
 <p> Note that disabling OCaml (bindings) or Perl will have the knock-on effect of disabling parts of the test suite and some tools. </p>
-<p> OCaml is required to build libguestfs and this requirement cannot be removed. Using <i>&#8211;disable-ocaml</i> only disables the bindings and OCaml tools.</p>
+<p> OCaml is required to build libguestfs and this requirement cannot be removed. Using <i>--disable-ocaml</i> only disables the bindings and OCaml tools.</p>
 <dt><code>--disable-fuse</code></dt>
 <dd> Disable FUSE support in the API and the <code><a href="/docs/linux/man/1-guestmount/">guestmount</a></code>(1) tool.</dd>
 <dt><code>--disable-gnulib-tests</code></dt>
@@ -340,11 +340,11 @@ description: "guestfs-building – How to build libguestfs from source"
 <p> Note that despite this setting, all backends are built into libguestfs, and you can override the backend at runtime by setting the <tt>$LIBGUESTFS_BACKEND</tt> environment variable (or using API methods).</p>
 <dt><code>--with-distro=REDHAT|DEBIAN|&#8230;</code></dt>
 <dd> Libguestfs needs to know which Linux distro is in use so it can choose package names for the appliance correctly (see for example <i>appliance/packagelist.in</i>). It normally does this automatically. </dd>
-<p> However if you can building or packaging libguestfs on a new distro then you can use <i>&#8211;with-distro</i> to specify that the distro is similar to an existing one (eg. <i>&#8211;with-distro=REDHAT</i> if the distro is a new Red Hat or CentOS derivative). </p>
+<p> However if you can building or packaging libguestfs on a new distro then you can use <i>--with-distro</i> to specify that the distro is similar to an existing one (eg. <i>--with-distro=REDHAT</i> if the distro is a new Red Hat or CentOS derivative). </p>
 <p> Note that if your distro is completely new then it may still require upstream modifications.</p>
 <dt><code>--with-extra=&quot;</code><i>distroname</i>=<i>version</i>,libvirt,&#8230;<code>&quot;</code></dt>
 <dt><code>--with-extra=&quot;local&quot;</code></dt>
-<dd> This option controls the &#8220;extra&#8221; field returned by &#8220;guestfs_version&#8221; in <code>guestfs</code>(3) and also printed by virt tools&#8217; <i>&#8211;version</i> option. It is a free text field, but a good idea is to encode a comma-separated list of facts such as the distro name and version, whether libvirt is the default backend, and anything else that may help with debugging problems raised by users. </dd>
+<dd> This option controls the &#8220;extra&#8221; field returned by &#8220;guestfs_version&#8221; in <code>guestfs</code>(3) and also printed by virt tools&#8217; <i>--version</i> option. It is a free text field, but a good idea is to encode a comma-separated list of facts such as the distro name and version, whether libvirt is the default backend, and anything else that may help with debugging problems raised by users. </dd>
 <p> For custom and/or local builds, this can be set to <tt>&quot;local&quot;</tt> to indicate this is <i>not</i> a distro build.</p>
 <dt><code>--without-libvirt</code></dt>
 <dd> Compile libguestfs without libvirt support, even if libvirt development libraries are installed.</dd>
@@ -353,9 +353,9 @@ description: "guestfs-building – How to build libguestfs from source"
 <dt><code>--with-qemu=&quot;</code>bin1 bin2 &#8230;<code>&quot;</code></dt>
 <dd> Provide an alternate qemu binary (or list of binaries). This can be overridden at runtime by setting the <tt>&quot;LIBGUESTFS_HV&quot;</tt> environment variable.</dd>
 <dt><code>--with-supermin-packager-config=</code><i>yum.conf</i></dt>
-<dd> This passes the <i>&#8211;packager-config</i> option to <code><a href="/docs/linux/man/1-supermin/">supermin</a></code>(1). </dd>
+<dd> This passes the <i>--packager-config</i> option to <code><a href="/docs/linux/man/1-supermin/">supermin</a></code>(1). </dd>
 <p> The most common use for this is to build the appliance using an alternate repository (instead of using the installed yum/dnf/apt/etc configuration to find and download packages). You might need to use this if you want to build libguestfs without having a network connection. Examples of using this can be found in the Fedora <tt>&quot;libguestfs.spec&quot;</tt> file (see &#8220;BUILDING A PACKAGE FOR FEDORA&#8221; below for resources).</p>
-<dt><code>--with-supermin-extra-options=&quot;</code>&#8211;opt1 &#8211;opt2 &#8230;<code>&quot;</code></dt>
+<dt><code>--with-supermin-extra-options=&quot;</code>--opt1 --opt2 &#8230;<code>&quot;</code></dt>
 <dd> Pass additional options to <code><a href="/docs/linux/man/1-supermin/">supermin</a></code>(1). See <i>appliance/make.sh.in</i> to understand precisely what this does.</dd>
 <dt><code>PYTHON</code></dt>
 <dd> This environment variable may be set to point to a python binary (eg. <tt>&quot;python3&quot;</tt>). When <tt>&quot;./configure&quot;</tt> runs, it inspects this python binary to find the version of Python, the location of Python libraries and so on. See &#8220;BUILDING PYTHON 2 AND PYTHON 3 BINDINGS&#8221; below.</dd>
@@ -419,7 +419,7 @@ description: "guestfs-building – How to build libguestfs from source"
  fedpkg mockbuild --root fedora-23-i386
 </pre>
 <p> This will result in a <i>virt-v2v-*.i686.rpm</i> file which can be unpacked to extract the 32 bit virt-p2v binary. </p>
-<p> The binary may be compressed to either <i>p2v/virt-p2v.i686.xz</i>, or <i></i>$libdir<i>/virt-p2v/virt-p2v.i686.xz</i> or <i></i>$VIRT_P2V_DATA_DIR<i>/virt-p2v.i686.xz</i> as appropriate. This enables the <code><a href="/docs/linux/man/1-virt-p2v-make-disk/">virt-p2v-make-disk</a></code>(1) <i>&#8211;arch</i> option.</p>
+<p> The binary may be compressed to either <i>p2v/virt-p2v.i686.xz</i>, or <i></i>$libdir<i>/virt-p2v/virt-p2v.i686.xz</i> or <i></i>$VIRT_P2V_DATA_DIR<i>/virt-p2v.i686.xz</i> as appropriate. This enables the <code><a href="/docs/linux/man/1-virt-p2v-make-disk/">virt-p2v-make-disk</a></code>(1) <i>--arch</i> option.</p>
 <h2>SEE ALSO</h2>
 <p> <code>guestfs</code>(3), <code>guestfs-examples</code>(3), <code><a href="/docs/linux/man/1-guestfs-hacking/">guestfs-hacking</a></code>(1), <code><a href="/docs/linux/man/1-guestfs-internals/">guestfs-internals</a></code>(1), <code><a href="/docs/linux/man/1-guestfs-performance/">guestfs-performance</a></code>(1), <code><a href="/docs/linux/man/1-guestfs-release-notes/">guestfs-release-notes</a></code>(1), <code><a href="/docs/linux/man/1-guestfs-testing/">guestfs-testing</a></code>(1), <code><a href="/docs/linux/man/1-libguestfs-test-tool/">libguestfs-test-tool</a></code>(1), <code>libguestfs-make-fixed-appliance</code>(1), <a rel="nofollow" href="http://libguestfs.org/.">http://libguestfs.org/.</a></p>
 <h2>AUTHORS</h2>

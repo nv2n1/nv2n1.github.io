@@ -14,11 +14,11 @@ description: "sepolicy-booleans – Query SELinux Policy to see description of b
 <p>sepolicy booleans will show all booleans and their descriptions, or you can choose individual booleans to display </p>
 <h2>Options</h2>
 <dl>
-<dt><i>-h, &#8211;help </i></dt>
+<dt><i>-h, --help </i></dt>
 <dd>Display help message</dd>
-<dt><i>-a, &#8211;all</i></dt>
+<dt><i>-a, --all</i></dt>
 <dd>Display all boolean descriptions</dd>
-<dt><i>-b, &#8211;boolean</i></dt>
+<dt><i>-b, --boolean</i></dt>
 <dd>boolean to get description </dd>
 </dl>
 <h2>Author</h2>

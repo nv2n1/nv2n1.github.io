@@ -30,9 +30,9 @@ description: "nl-qdisc-{add|list|delete} – Manage queueing disciplines"
 <h3>nl-qdisc-add Options</h3>
 <dl>
 <dt><code>--update</code></dt>
-<dd>Update qdisc if it already exists, otherwise attempting to add a qdisc which already exists will result in an error. This does not include changing the type of the qdisc, use &#8211;replace if you wish to do so.</dd>
+<dd>Update qdisc if it already exists, otherwise attempting to add a qdisc which already exists will result in an error. This does not include changing the type of the qdisc, use --replace if you wish to do so.</dd>
 <dt><code>--replace</code></dt>
-<dd>Replace or update qdisc if it already exists. Same behaviour as &#8211;update but will completely replace the qdisc if it exists already.</dd>
+<dd>Replace or update qdisc if it already exists. Same behaviour as --update but will completely replace the qdisc if it exists already.</dd>
 <dt><code>--update-only</code></dt>
 <dd>Update an existing qdisc but do not create it if it does not exist.</dd>
 <dt><code>--replace-only</code></dt>
@@ -61,13 +61,13 @@ description: "nl-qdisc-{add|list|delete} – Manage queueing disciplines"
 <h2>Usage</h2>
 <p>Add a HTB root qdisc with id &quot;5:&quot;: </p>
 <dl>
-<dd>nl-qdisc-add &#8211;dev eth0 &#8211;parent root &#8211;id 5: htb</dd></dl>
+<dd>nl-qdisc-add --dev eth0 --parent root --id 5: htb</dd></dl>
 <p> List all qdiscs on eth0 and print statistical data: </p>
 <dl>
-<dd>nl-qdisc-list &#8211;stats &#8211;dev eth0</dd></dl>
+<dd>nl-qdisc-list --stats --dev eth0</dd></dl>
 <p> Delete the qdisc &quot;5:&quot;:</p>
 <dl>
-<dd>nl-qdisc-delete &#8211;id 5:</dd></dl>
+<dd>nl-qdisc-delete --id 5:</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-nl-classid-lookup/">nl-classid-lookup</a>(8)</code> </p>
 <h2>Author</h2>

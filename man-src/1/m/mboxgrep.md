@@ -27,43 +27,43 @@ description: "mboxgrep – displays email messages matching a pattern"
 <dd> qmail-style maildir folder</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display a help screen and exit.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Display version and copyright information and exit.</dd>
-<dt>-r, &#8211;recursive</dt>
+<dt>-r, --recursive</dt>
 <dd> Descend into directories recursively.</dd>
-<dt>-E, &#8211;extended-regexp</dt>
+<dt>-E, --extended-regexp</dt>
 <dd> PATTERN is an extended regular expression. This is default.</dd>
-<dt>-G, &#8211;basic-regexp</dt>
+<dt>-G, --basic-regexp</dt>
 <dd> PATTERN is a basic regular expression.</dd>
-<dt>-P, &#8211;perl-regexp</dt>
+<dt>-P, --perl-regexp</dt>
 <dd> PATTERN is a Perl regular expression. Works only if enabled at compile time.</dd>
-<dt>-e, &#8211;regexp=PATTERN</dt>
+<dt>-e, --regexp=PATTERN</dt>
 <dd> Use PATTERN as a regular expression.</dd>
-<dt>-i, &#8211;ignore-case</dt>
+<dt>-i, --ignore-case</dt>
 <dd> Ignore case distinctions.</dd>
-<dt>-v, &#8211;invert-match</dt>
+<dt>-v, --invert-match</dt>
 <dd> Select messages which don&#8217;t match PATTERN.</dd>
-<dt>-H, &#8211;headers</dt>
+<dt>-H, --headers</dt>
 <dd> Match PATTERN against message headers.</dd>
-<dt>-B, &#8211;body</dt>
+<dt>-B, --body</dt>
 <dd> Match PATTERN against message body.</dd>
-<dt>-l, &#8211;file-lock=METHOD</dt>
+<dt>-l, --file-lock=METHOD</dt>
 <dd> Select file locking METHOD. METHOD is `fcntl&#8217;, `flock&#8217;, or `none&#8217;.</dd>
-<dt>-nl, &#8211;no-file-lock</dt>
+<dt>-nl, --no-file-lock</dt>
 <dd> Do not lock files. This option is meaningful only if a mbox folder (see below) is scanned.</dd>
-<dt>-c, &#8211;count</dt>
+<dt>-c, --count</dt>
 <dd> Suppress normal output and print a count of matching messages.</dd>
-<dt>-o, &#8211;output=FOLDER</dt>
+<dt>-o, --output=FOLDER</dt>
 <dd> Suppress normal output and write messages to destination folder FOLDER instead.</dd>
-<dt>-p, &#8211;pipe=COMMAND</dt>
+<dt>-p, --pipe=COMMAND</dt>
 <dd> Pipe each found message to COMMAND</dd>
-<dt>-d, &#8211;delete</dt>
+<dt>-d, --delete</dt>
 <dd> Suppress normal output and delete selected messages instead. Use with caution.</dd>
-<dt>-nd, &#8211;no-duplicates</dt>
+<dt>-nd, --no-duplicates</dt>
 <dd> Ignore duplicate messages.</dd>
-<dt>-m, &#8211;mailbox-format=TYPE</dt>
+<dt>-m, --mailbox-format=TYPE</dt>
 <dd> Select input and output mailbox TYPE. TYPE can be either `mbox&#8217; (default), `zmbox&#8217; (meaning `gzip compressed mbox&#8217;), `bz2mbox&#8217; (meaning `bzip2 compressed mbox&#8217;), `mh&#8217;, `nnml&#8217;, `nnmh&#8217; or `maildir&#8217;.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

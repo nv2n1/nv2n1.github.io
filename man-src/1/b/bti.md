@@ -34,7 +34,7 @@ description: "bti – send a tweet to twitter.com from the command line"
 <p> <code>--proxy PROXY:PORT</code></p>
 <dl>
 <dd> Specify a http proxy value. This is not a required option, and only needed by systems that are behind a http proxy. </dd>
-<p> If &#8211;proxy is not specified but the environment variable &#8216;http_proxy&#8217; is set the latter will be used.</dl>
+<p> If --proxy is not specified but the environment variable &#8216;http_proxy&#8217; is set the latter will be used.</dl>
 <p> <code>--logfile LOGFILE</code></p>
 <dl>
 <dd> Specify a logfile for bti to write status messages to. LOGFILE is in relation to the user&#8217;s home directory, not an absolute path to a file.</dd></dl>
@@ -83,7 +83,7 @@ description: "bti – send a tweet to twitter.com from the command line"
 <p> bti provides an easy way to send tweet messages direct from the command line or any script. It reads the message on standard input and uses the account and password settings either from the command line options, or from a config file, to send the message out. </p>
 <p> Its primary focus is to allow you to log everything that you type into a bash shell, in a crazy, &quot;this is what I&#8217;m doing right now!&quot; type of way, letting the world follow along with you constant moving between directories and refreshing your email queue to see if there&#8217;s anything interesting going on. </p>
 <p> To hook bti up to your bash shell, export the following variable: </p>
-<p> PROMPT_COMMAND=&#8217;history 1 | sed -e &quot;s/^\s*[0-9]*\s*//&quot; | bti &#8211;bash&#8217; </p>
+<p> PROMPT_COMMAND=&#8217;history 1 | sed -e &quot;s/^\s*[0-9]*\s*//&quot; | bti --bash&#8217; </p>
 <p> This example assumes that you have the ~/.bti set up with your account and password information already in it, otherwise you can specify them as an option.</p>
 <h2>CONFIGURATION</h2>
 <p> The account and password can be stored in a configuration file in the users home directory in a file named .bti. The structure of this file is as follows: </p>
@@ -114,7 +114,7 @@ description: "bti – send a tweet to twitter.com from the command line"
 <p> There is no sane reason for a need to have this set in a config file. One such reason is to have all your messages as children to a particular status.</dl>
 <p> <code>shrink-urls</code></p>
 <dl>
-<dd> Setting this variable to &#8216;true&#8217; or &#8216;yes&#8217; will enable the URL shrinking feature. This is equivalent to using the &#8211;shrink-urls option.</dd></dl>
+<dd> Setting this variable to &#8216;true&#8217; or &#8216;yes&#8217; will enable the URL shrinking feature. This is equivalent to using the --shrink-urls option.</dd></dl>
 <p> <code>verbose</code></p>
 <dl>
 <dd> Setting this variable to &#8216;true&#8217; or &#8216;yes&#8217; will enable the verbose mode.</dd></dl>

@@ -24,55 +24,55 @@ git show - branch[-a | --all][-r | --remotes][--topo - order | --date - order][-
 <p> &lt;glob&gt;</p>
 <dl>
 <dd> A glob pattern that matches branch or tag names under refs/. For example, if you have many topic branches under refs/heads/topic, giving <code>topic/*</code> would show all of them.</dd></dl>
-<p> -r, &#8211;remotes</p>
+<p> -r, --remotes</p>
 <dl>
 <dd> Show the remote-tracking branches.</dd></dl>
-<p> -a, &#8211;all</p>
+<p> -a, --all</p>
 <dl>
 <dd> Show both remote-tracking branches and local branches.</dd></dl>
-<p> &#8211;current</p>
+<p> --current</p>
 <dl>
 <dd> With this option, the command includes the current branch to the list of revs to be shown when it is not given on the command line.</dd></dl>
-<p> &#8211;topo-order</p>
+<p> --topo-order</p>
 <dl>
 <dd> By default, the branches and their commits are shown in reverse chronological order. This option makes them appear in topological order (i.e., descendant commits are shown before their parents).</dd></dl>
-<p> &#8211;date-order</p>
+<p> --date-order</p>
 <dl>
 <dd> This option is similar to <code>--topo-order</code> in the sense that no parent comes before all of its children, but otherwise commits are ordered according to their commit date.</dd></dl>
-<p> &#8211;sparse</p>
+<p> --sparse</p>
 <dl>
 <dd> By default, the output omits merges that are reachable from only one tip being shown. This option makes them visible.</dd></dl>
-<p> &#8211;more=&lt;n&gt;</p>
+<p> --more=&lt;n&gt;</p>
 <dl>
 <dd> Usually the command stops output upon showing the commit that is the common ancestor of all the branches. This flag tells the command to go &lt;n&gt; more common commits beyond that. When &lt;n&gt; is negative, display only the &lt;reference&gt;s given, without showing the commit ancestry tree.</dd></dl>
-<p> &#8211;list</p>
+<p> --list</p>
 <dl>
 <dd> Synonym to <code>--more=-1</code></dd></dl>
-<p> &#8211;merge-base</p>
+<p> --merge-base</p>
 <dl>
 <dd> Instead of showing the commit list, determine possible merge bases for the specified commits. All merge bases will be contained in all specified commits. This is different from how <code><a href="/docs/linux/man/1-git-merge-base/">git-merge-base</a></code>(1) handles the case of three or more commits.</dd></dl>
-<p> &#8211;independent</p>
+<p> --independent</p>
 <dl>
 <dd> Among the &lt;reference&gt;s given, display only the ones that cannot be reached from any other &lt;reference&gt;.</dd></dl>
-<p> &#8211;no-name</p>
+<p> --no-name</p>
 <dl>
 <dd> Do not show naming strings for each commit.</dd></dl>
-<p> &#8211;sha1-name</p>
+<p> --sha1-name</p>
 <dl>
 <dd> Instead of naming the commits using the path to reach them from heads (e.g. &quot;master~2&quot; to mean the grandparent of &quot;master&quot;), name them with the unique prefix of their object names.</dd></dl>
-<p> &#8211;topics</p>
+<p> --topics</p>
 <dl>
-<dd> Shows only commits that are NOT on the first branch given. This helps track topic branches by hiding any commit that is already in the main line of development. When given &quot;git show-branch &#8211;topics master topic1 topic2&quot;, this will show the revisions given by &quot;git rev-list ^master topic1 topic2&quot;</dd></dl>
-<p> -g, &#8211;reflog[=&lt;n&gt;[,&lt;base&gt;]] [&lt;ref&gt;]</p>
+<dd> Shows only commits that are NOT on the first branch given. This helps track topic branches by hiding any commit that is already in the main line of development. When given &quot;git show-branch --topics master topic1 topic2&quot;, this will show the revisions given by &quot;git rev-list ^master topic1 topic2&quot;</dd></dl>
+<p> -g, --reflog[=&lt;n&gt;[,&lt;base&gt;]] [&lt;ref&gt;]</p>
 <dl>
 <dd> Shows &lt;n&gt; most recent ref-log entries for the given ref. If &lt;base&gt; is given, &lt;n&gt; entries going back from that entry. &lt;base&gt; can be specified as count or date. When no explicit &lt;ref&gt; parameter is given, it defaults to the current branch (or <code>HEAD</code> if it is detached).</dd></dl>
-<p> &#8211;color[=&lt;when&gt;]</p>
+<p> --color[=&lt;when&gt;]</p>
 <dl>
 <dd> Color the status sign (one of these: <code>*</code> <code>!</code> <code>+</code> <code>--</code>) of each commit corresponding to the branch it&#8217;s in. The value must be always (the default), never, or auto.</dd></dl>
-<p> &#8211;no-color</p>
+<p> --no-color</p>
 <dl>
 <dd> Turn off colored output, even when the configuration file gives the default to color output. Same as <code>--color=never</code>.</dd></dl>
-<p> Note that &#8211;more, &#8211;list, &#8211;independent and &#8211;merge-base options are mutually exclusive.</p>
+<p> Note that --more, --list, --independent and --merge-base options are mutually exclusive.</p>
 <h2>OUTPUT</h2>
 <p> Given N &lt;references&gt;, the first N lines are the one-line description from their commit message. The branch head that is pointed at by $GIT_DIR/HEAD is prefixed with an asterisk <code>*</code> character while other heads are prefixed with a <code>!</code> character. </p>
 <p> Following these N lines, one-line log for each commit is displayed, indented N places. If a commit is on the I-th branch, the I-th indentation character shows a <code>+</code> sign; otherwise it shows a space. Merge commits are denoted by a <code>--</code> sign. Each commit shows a short name that can be used as an extended SHA-1 to name that commit. </p>

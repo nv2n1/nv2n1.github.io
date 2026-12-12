@@ -47,15 +47,15 @@ description: "llvm-cov – emit coverage information"
 <dt><code>-f, --function-summaries</code></dt>
 <dd> Show a summary of coverage for each function instead of just one summary for an entire source file.</dd>
 <dt><code>--help</code></dt>
-<dd> Display available options (–help-hidden for more).</dd>
+<dd> Display available options (--help-hidden for more).</dd>
 <dt><code>-l, --long-file-names</code></dt>
-<dd> For coverage output of files included from the main source file, add the main file name followed by <code>##</code> as a prefix to the output file names. This can be combined with the –preserve-paths option to use complete paths for both the main file and the included file.</dd>
+<dd> For coverage output of files included from the main source file, add the main file name followed by <code>##</code> as a prefix to the output file names. This can be combined with the --preserve-paths option to use complete paths for both the main file and the included file.</dd>
 <dt><code>-n, --no-output</code></dt>
 <dd> Do not output any <code>.gcov</code> files. Summary information is still displayed.</dd>
 <dt><code>-o=&lt;DIR|FILE&gt;, --object-directory=&lt;DIR&gt;, --object-file=&lt;FILE&gt;</code></dt>
 <dd> Find objects in DIR or based on FILE's path. If you specify a particular object file, the coverage data files are expected to have the same base name with <code>.gcno</code> and <code>.gcda</code> extensions. If you specify a directory, the files are expected in that directory with the same base name as the source file.</dd>
 <dt><code>-p, --preserve-paths</code></dt>
-<dd> Preserve path components when naming the coverage output files. In addition to the source file name, include the directories from the path to that file. The directories are separate by <code>#</code> characters, with <code>.</code> directories removed and <code>..</code> directories replaced by <code>^</code> characters. When used with the –long-file-names option, this applies to both the main file name and the included file name.</dd>
+<dd> Preserve path components when naming the coverage output files. In addition to the source file name, include the directories from the path to that file. The directories are separate by <code>#</code> characters, with <code>.</code> directories removed and <code>..</code> directories replaced by <code>^</code> characters. When used with the --long-file-names option, this applies to both the main file name and the included file name.</dd>
 <dt><code>-r</code></dt>
 <dd> Only dump files with relative paths or absolute paths with the prefix specified by <code>-s</code>.</dd>
 <dt><code>-s=&lt;string&gt;</code></dt>
@@ -63,7 +63,7 @@ description: "llvm-cov – emit coverage information"
 <dt><code>-t, --stdout</code></dt>
 <dd> Print to stdout instead of producing <code>.gcov</code> files.</dd>
 <dt><code>-u, --unconditional-branches</code></dt>
-<dd> Include unconditional branches in the output for the –branch-probabilities option.</dd>
+<dd> Include unconditional branches in the output for the --branch-probabilities option.</dd>
 <dt><code>-version</code></dt>
 <dd> Display the version of llvm-cov.</dd>
 <dt><code>-x, --hash-filenames</code></dt>

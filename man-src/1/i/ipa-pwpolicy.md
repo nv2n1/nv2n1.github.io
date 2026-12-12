@@ -10,9 +10,9 @@ description: "ipa-pwpolicy – Display or modify the IPA password policy"
 
 <p> ipa-pwpolicy &#8211; Display or modify the IPA password policy </p>
 <h2>SYNOPSIS</h2>
-<p> ipa-pwpolicy [&#8211;maxlife days] [&#8211;minlife hours] [&#8211;history number] [&#8211;minclasses number] [&#8211;minlength number]</p>
+<p> ipa-pwpolicy [--maxlife days] [--minlife hours] [--history number] [--minclasses number] [--minlength number]</p>
 <dl>
-<dt>ipa-pwpolicy &#8211;show</dt>
+<dt>ipa-pwpolicy --show</dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> Displays or updates the IPA password policy. </p>

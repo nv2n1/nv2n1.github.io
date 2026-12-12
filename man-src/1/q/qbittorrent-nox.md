@@ -10,9 +10,9 @@ description: "qBittorrent-nox – a command line Bittorrent client written in C+
 
 <p> qBittorrent-nox &#8211; a command line Bittorrent client written in C++ / Qt</p>
 <h2>SYNOPSIS</h2>
-<p> <code>qbittorrent-nox</code> [&#8211;d|&#8211;daemon] [&#8211;webui-port=x] [TORRENT_FILE | URL]&#8230; </p>
-<p> <code>qbittorrent-nox</code> &#8211;help </p>
-<p> <code>qbittorrent-nox</code> &#8211;version </p>
+<p> <code>qbittorrent-nox</code> [--d|&#8211;daemon] [--webui-port=x] [TORRENT_FILE | URL]&#8230; </p>
+<p> <code>qbittorrent-nox</code> --help </p>
+<p> <code>qbittorrent-nox</code> --version </p>
 <h2>DESCRIPTION</h2>
 <p> <code>qBittorrent-nox</code> is an advanced command-line Bittorrent client written in C++ / Qt using the <code>libtorrent-rasterbar</code> library by Arvid Norberg. qBittorrent-nox aims to be a good alternative to other command line bittorrent clients and provides features similar to popular graphical clients. </p>
 <p> qBittorrent-nox is fast, stable, light and it supports unicode. It also comes with UPnP port forwarding / NAT-PMP, encryption (Vuze compatible), FAST extension (mainline) and PeX support (utorrent compatible). </p>

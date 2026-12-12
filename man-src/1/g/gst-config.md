@@ -13,7 +13,7 @@ description: "gst-config – configuration for libgst"
 <p> <code>gst-config</code> [<i>OPTIONS</i>] [<i>LIBRARIES</i>]</p>
 <h2>OPTIONS</h2>
 <dl>
-<dd> [&#8211;prefix[=DIR]] [&#8211;exec-prefix[=DIR]] [&#8211;version] [&#8211;libdir] [&#8211;datadir] [&#8211;libs] [&#8211;cflags]</dd></dl>
+<dd> [--prefix[=DIR]] [--exec-prefix[=DIR]] [--version] [--libdir] [--datadir] [--libs] [--cflags]</dd></dl>
 <h3>Libraries:</h3>
 <dl>
 <dd> gst</dd></dl>

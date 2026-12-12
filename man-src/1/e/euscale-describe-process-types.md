@@ -10,10 +10,10 @@ description: "euscale-describe-process-types – List all types of scaling proce
 
 <p> euscale-describe-process-types &#8211; List all types of scaling processes</p>
 <h2>SYNOPSIS</h2>
-<p> euscale-describe-process-types [&#8211;show-empty-fields] [-U URL]</p>
+<p> euscale-describe-process-types [--show-empty-fields] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID]</dt>
-<dd> [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID]</dt>
+<dd> [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> List all types of scaling processes</p>
 <h3>optional arguments:</h3>

@@ -16,11 +16,11 @@ description: "nm-connection-editor – network connection editor for NetworkMana
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-t, --type=&lt;type&gt;</code></dt>
-<dd> Type of connection to create or show. Values are NetworkManager setting names, eg &quot;802-3-ethernet&quot;, &quot;802-11-wireless&quot;, &quot;bridge&quot;, &quot;bond&quot;, &quot;infiniband&quot;, &quot;vlan&quot;, etc. Does nothing if &#8211;create or &#8211;show is not given.</dd>
+<dd> Type of connection to create or show. Values are NetworkManager setting names, eg &quot;802-3-ethernet&quot;, &quot;802-11-wireless&quot;, &quot;bridge&quot;, &quot;bond&quot;, &quot;infiniband&quot;, &quot;vlan&quot;, etc. Does nothing if --create or --show is not given.</dd>
 <dt><code>-s, --show</code></dt>
-<dd> Expand or collapse the network list to highlight the network connection type given by &#8211;type.</dd>
+<dd> Expand or collapse the network list to highlight the network connection type given by --type.</dd>
 <dt><code>-c, --create</code></dt>
-<dd> Create a new connection of the type given by &#8211;type and allow the user to modify connection details.</dd>
+<dd> Create a new connection of the type given by --type and allow the user to modify connection details.</dd>
 <dt><code>-e, --edit=&lt;uuid&gt;</code></dt>
 <dd> Show the network connection edit window for the connection of the given UUID. </dd>
 </dl>

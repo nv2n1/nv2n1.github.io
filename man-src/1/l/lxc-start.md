@@ -10,7 +10,7 @@ description: "lxc-start – run an application inside a container."
 
 <p> lxc-start &#8211; run an application inside a container.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>lxc-start</code> {-n <i>name</i>} [-f <i>config_file</i>] [-c <i>console_device</i>] [-L <i>console_logfile</i>] [-d] [-F] [-p <i>pid_file</i>] [-s KEY=VAL] [-C] [&#8211;share-[net|ipc|uts] <i>name|pid</i>] [command]</p>
+<p> <code>lxc-start</code> {-n <i>name</i>} [-f <i>config_file</i>] [-c <i>console_device</i>] [-L <i>console_logfile</i>] [-d] [-F] [-p <i>pid_file</i>] [-s KEY=VAL] [-C] [--share-[net|ipc|uts] <i>name|pid</i>] [command]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>lxc-start</code> runs the specified <i>command</i> inside the container specified by <i>name</i>. </p>
 <p> It will setup the container according to the configuration previously defined with the lxc-create command or with the configuration file parameter. If no configuration is defined, the default isolation is used. </p>
@@ -33,7 +33,7 @@ description: "lxc-start – run an application inside a container."
 <dt><code>-s, --define </code><i>KEY=VAL</i></dt>
 <dd> Assign value <i>VAL</i> to configuration variable <i>KEY</i>. This overrides any assignment done in <i>config_file</i>.</dd>
 <dt><code>-C, --close-all-fds</code></dt>
-<dd> If any file descriptors are inherited, close them. If this option is not specified, then <code>lxc-start</code> will exit with failure instead. Note: <i>&#8211;daemon</i> implies <i>&#8211;close-all-fds</i>.</dd>
+<dd> If any file descriptors are inherited, close them. If this option is not specified, then <code>lxc-start</code> will exit with failure instead. Note: <i>--daemon</i> implies <i>--close-all-fds</i>.</dd>
 <dt><code>--share-net </code><i>name|pid</i></dt>
 <dd> Inherit a network namespace from a <i>name</i> container or a <i>pid</i>. The network namespace will continue to be managed by the original owner. The network configuration of the starting container is ignored and the up/down scripts won&#8217;t be executed.</dd>
 <dt><code>--share-ipc </code><i>name|pid</i></dt>

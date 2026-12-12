@@ -17,7 +17,7 @@ description: "git-version – Display version information about Git"
 <p> With no options given, the version of <i>git</i> is printed on the standard output. </p>
 <p> Note that <code>git --version</code> is identical to <code>git version</code> because the former is internally converted into the latter.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;build-options</p>
+<p> --build-options</p>
 <dl>
 <dd> Include additional information about how git was built for diagnostic purposes.</dd></dl>
 <h2>GIT</h2>

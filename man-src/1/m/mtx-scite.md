@@ -18,9 +18,9 @@ description: "mtx-scite – Scite Helper Script"
 <dt><code>--words</code></dt>
 <dd> convert spell-*.txt into spell-*.lua</dd>
 <dt><code>--tree</code></dt>
-<dd> converts a tree into an html tree (&#8211;source &#8211;target &#8211;numbers)</dd>
+<dd> converts a tree into an html tree (--source --target --numbers)</dd>
 <dt><code>--file</code></dt>
-<dd> converts a file into an html file (&#8211;source &#8211;target &#8211;numbers &#8211;lexer)</dd></dl>
+<dd> converts a file into an html file (--source --target --numbers --lexer)</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>
 <p> <code>maillist:</code> ntg-context [at] ntg.nl / <a rel="nofollow" href="http://www.ntg.nl/mailman/listinfo/ntg-context">http://www.ntg.nl/mailman/listinfo/ntg-context</a> </p>

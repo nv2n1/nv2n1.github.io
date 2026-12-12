@@ -14,39 +14,39 @@ description: "blkiomon – monitor block device I/O based o blktrace data"
 <p>blkiomon is a block device I/O monitor. It periodically generates per-device request size and request latency statistics from blktrace data. It provides histograms as well as data that can be used to calculate min, max, average and variance. For this purpose, it consumes D and C traces read from stdin. Note, that this doesn&#8217;t work for logical volumes, as high-level drivers don&#8217;t see the completion of the events (C). There are options for binary output and human-readable output to files and stdout. Output to a message queue is supported as well. There is no need to use blkparse with blkiomon. blkiomon is capable of consuming binary output written to stdout by blktrace. </p>
 <h2>Options</h2>
 <p>-I <i>interval</i><br/>
- &#8211;interval=<i>interval</i></p>
+ --interval=<i>interval</i></p>
 <dl>
 <dd>Set sample interval</dd></dl>
 <p> -h <i>file</i><br/>
- &#8211;human-readable=<i>file</i></p>
+ --human-readable=<i>file</i></p>
 <dl>
 <dd>Human-readable output file. Use &#8216;-&#8216; for stdout.</dd></dl>
 <p> -b <i>file</i><br/>
- &#8211;binary=<i>file</i></p>
+ --binary=<i>file</i></p>
 <dl>
 <dd>Binary output file. Use &#8216;-&#8216; for stdout.</dd></dl>
 <p> -d <i>file</i><br/>
- &#8211;dump-lldd=<i>file</i></p>
+ --dump-lldd=<i>file</i></p>
 <dl>
 <dd>Output file for data emitted by low level device driver.</dd></dl>
 <p> -D <i>file</i><br/>
- &#8211;debug=<i>file</i></p>
+ --debug=<i>file</i></p>
 <dl>
 <dd>Output file for debugging data. Use &#8216;-&#8216; for stdout.</dd></dl>
 <p> -Q <i>path_name</i><br/>
- &#8211;msg-queue=<i>path_name</i></p>
+ --msg-queue=<i>path_name</i></p>
 <dl>
 <dd>Sets <i>path_name</i> as path name for existing message queue to be used for binary output.</dd></dl>
 <p> -q <i>msg_queue_id</i><br/>
- &#8211;msg-queue-id=<i>msg_queue_id</i></p>
+ --msg-queue-id=<i>msg_queue_id</i></p>
 <dl>
 <dd>Sets <i>msg_queue_id</i> as ID for an existing message queue to be used for binary output.</dd></dl>
 <p> -m <i>msg_id</i><br/>
- &#8211;msg-id=<i>msg_id</i></p>
+ --msg-id=<i>msg_id</i></p>
 <dl>
 <dd>Sets <i>msg_id</i> as message identifier to be used for binary output messages written to an existing message queue.</dd></dl>
 <p> -V<br/>
- &#8211;version</p>
+ --version</p>
 <dl>
 <dd>Print program version.</dd></dl>
 <h2>Examples</h2>

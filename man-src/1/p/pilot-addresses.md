@@ -18,12 +18,12 @@ description: "pilot-addresses – Read and write address book databases to and f
 <h2>DESCRIPTION</h2>
 <p>&nbsp;<i>pilot-addresses</i>&nbsp;allows the user to read all entries from a Palm handheld such as those made by&nbsp;<i>Palm</i>,&nbsp;<i>Handspring</i>,&nbsp;<i>Handera</i>,&nbsp;<i>TRGPro</i>,&nbsp;<i>Sony</i>&nbsp;or other Palm handheld in the Palm Address Book application, write new entries into the database, and delete a category or delete all entries in the database. </p>
 <h2>COMMANDS</h2>
-<p> Provide exactly one of &#8211;read or &#8211;write. </p>
+<p> Provide exactly one of --read or --write. </p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>-r</code>,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>--read</code>=&lt;<i>file</i>&gt;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </p>
 <p> Reads records from &lt;<i>file</i>&gt; and install them to the Palm Address Book application. (Use the <code>-w</code> &lt;<i>file</i>&gt; option to get a sample &quot;template file&quot; for input records to see how the fields are laid out). </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>-w</code>, &#8211;write=<i>file</i><br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>-w</code>, --write=<i>file</i><br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </p>
 <p> Reads all address book records from the Palm Address Book application and writes them into <i> file </i> </p>
 <h2>OPTIONS</h2>

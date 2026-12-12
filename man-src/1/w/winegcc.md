@@ -23,13 +23,13 @@ description: "winegcc – Wine C and C++ MinGW Compatible Compiler"
 <dt><code>-fno-short-wchar</code></dt>
 <dd> Override the underlying type for wchar_t to be the default for the target, instead of using short unsigned int, which is the default for Win32.</dd>
 <dt><code>-mconsole</code></dt>
-<dd> This option passes &#8216;&#8211;subsystem console&#8217; to winebuild, to build console applications. It is the default.</dd>
+<dd> This option passes &#8216;--subsystem console&#8217; to winebuild, to build console applications. It is the default.</dd>
 <dt><code>-mno-cygwin</code></dt>
 <dd> Use Wine implementation of MSVCRT, instead of linking against the host system libc. This is necessary for the vast majority of Win32 applications, as they typically depend on various features of MSVCRT. This switch is also used by the MinGW compiler to link against MSVCRT on Windows, instead of linking against Cygwin libc. Sharing the syntax with MinGW makes it very easy to write Makefiles that work under Wine, MinGW+MSYS, or MinGW+Cygwin.</dd>
 <dt><code>-municode</code></dt>
 <dd> Set the default entry point of the application to be the Unicode <code>wmain()</code> instead of the standard <code>main()</code>.</dd>
 <dt><code>-mwindows</code></dt>
-<dd> This option adds -lgdi32, -lcomdlg32, and -lshell32 to the list of default libraries, and passes &#8216;&#8211;subsystem windows&#8217; to winebuild to build graphical applications.</dd>
+<dd> This option adds -lgdi32, -lcomdlg32, and -lshell32 to the list of default libraries, and passes &#8216;--subsystem windows&#8217; to winebuild to build graphical applications.</dd>
 <dt><code>-nodefaultlibs</code></dt>
 <dd> Do not use the standard system libraries when linking. These include at a minimum -lkernel32, -luser32, -ladvapi32, and any default libraries used by the backend compiler. The -mwindows option augments the list of default libraries as described above.</dd>
 <dt><code>-nostartfiles</code></dt>
@@ -44,7 +44,7 @@ description: "winegcc – Wine C and C++ MinGW Compatible Compiler"
 <p> winegcc defines __WINE__, for code that needs to know when it is being compiled under Wine. It also defines WIN32, _WIN32, __WIN32, __WIN32__, __WINNT, and __WINNT__ for compatibility with MinGW.</p>
 <h2>BUGS</h2>
 <p> The dllimport/dllexport attributes are not supported at the moment, due to lack of support for these features in the ELF version of gcc. </p>
-<p> Static linking is not currently supported against Wine DLLs. As a result, the -static, &#8211;static, and -Wl,-static options will generate an error. </p>
+<p> Static linking is not currently supported against Wine DLLs. As a result, the -static, --static, and -Wl,-static options will generate an error. </p>
 <p> Bugs can be reported on the <code>Wine bug tracker</code></p>
 <h2>AUTHORS</h2>
 <p> <code>winegcc</code> was written by Dimitrie O. Paun.</p>

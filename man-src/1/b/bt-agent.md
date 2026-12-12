@@ -12,11 +12,11 @@ description: "bt-adapter – a bluetooth agent"
 <h2>SYNOPSIS</h2>
 <p> bt-agent [OPTION&#8230;] </p>
 <p> Help Options:<br/>
-&nbsp;&nbsp;-h, &#8211;help </p>
+&nbsp;&nbsp;-h, --help </p>
 <p> Application Options:<br/>
-&nbsp;&nbsp;-c, &#8211;capability=&lt;capability&gt;<br/>
-&nbsp;&nbsp;-p, &#8211;pin<br/>
-&nbsp;&nbsp;-d, &#8211;daemon</p>
+&nbsp;&nbsp;-c, --capability=&lt;capability&gt;<br/>
+&nbsp;&nbsp;-p, --pin<br/>
+&nbsp;&nbsp;-d, --daemon</p>
 <h2>DESCRIPTION</h2>
 <p> This interactive utility is used to manage incoming Bluetooth requests (eg. request of pincode, request of authorize a connection/service request, etc).</p>
 <h2>OPTIONS</h2>

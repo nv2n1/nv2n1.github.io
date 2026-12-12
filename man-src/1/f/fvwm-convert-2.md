@@ -10,7 +10,7 @@ description: "fvwm-convert-2.6 – convert fvwm 2.4.x configuration file to fvwm
 
 <p> fvwm-convert-2.6 &#8211; convert fvwm 2.4.x configuration file to fvwm 2.6 style</p>
 <h2>SYNOPSIS</h2>
-<p> <code>fvwm-convert-2.6</code> [<i>&#8211;follow-read</i>|<i>-f</i>] [<i>&#8211;help</i>|<i>-h</i>] source [<i>dest</i>]</p>
+<p> <code>fvwm-convert-2.6</code> [<i>--follow-read</i>|<i>-f</i>] [<i>--help</i>|<i>-h</i>] source [<i>dest</i>]</p>
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>

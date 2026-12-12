@@ -27,24 +27,24 @@ description: "distccd – distributed C/C++ compiler server"
 <p> To start distccd as a standalone service, run a command like this either as root or an ordinary user:</p>
 <dl>
 <dd>
-<p> # distccd &#8211;daemon</dd></dl>
+<p> # distccd --daemon</dd></dl>
 <h2>RUNNING FROM INIT</h2>
 <p> distccd may be run as a standalone daemon under the control of another program like <a href="/docs/linux/man/8-init/">init</a>(8) or daemontools. The super-server starts distccd when the system boots, and whenever it exits. </p>
 <p> distccd should be started just as for a standalone server, except that the <code>--no-detach</code> option should be used so that the super-server can monitor it. </p>
 <p> For example, to add distccd as a process to Linux sysvinit, add this line to <i>/etc/inittab</i></p>
 <dl>
 <dd>
-<p> dscc:2345:respawn:/usr/local/bin/distccd &#8211;verbose &#8211;no-detach &#8211;daemon</dd></dl>
+<p> dscc:2345:respawn:/usr/local/bin/distccd --verbose --no-detach --daemon</dd></dl>
 <h2>RUNNING FROM INETD</h2>
 <p> distccd may be started from a network super-server such as inetd or xinetd. In this case inetd listens for network connections and invokes distccd when one arrives. </p>
 <p> This is slightly less efficient than running a standalone distccd daemon. distccd is not able to regulate the number of concurrent jobs accepted, but there may be an option in your inetd configuration to do so. </p>
 <p> For traditional Unix inetd, a line like this can be added to /etc/inetd.conf:</p>
 <dl>
 <dd>
-<p> distcc stream tcp nowait.6000 root /usr/local/bin/distccd distccd &#8211;inetd</dd></dl>
+<p> distcc stream tcp nowait.6000 root /usr/local/bin/distccd distccd --inetd</dd></dl>
 <p> inetd imposes a limit on the rate of connections to a service to protect against accidental or intentional overuse. The default in Linux NetKit inetd is 40 per minute, which is far too low for distccd. The .6000 option raises the limit to 6000 per minute.</p>
 <h2>TERMINATING DISTCCD</h2>
-<p> To shut down a standalone server, send a SIGTERM signal to the parent process. The most reliable way to do this from a script is to use the <i>&#8211;pid-file</i> option to record its process ID. Shutting down the server in this way should allow any jobs currently in progress to complete.</p>
+<p> To shut down a standalone server, send a SIGTERM signal to the parent process. The most reliable way to do this from a script is to use the <i>--pid-file</i> option to record its process ID. Shutting down the server in this way should allow any jobs currently in progress to complete.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--help</code></dt>
@@ -64,7 +64,7 @@ description: "distccd – distributed C/C++ compiler server"
 <dt><code>--user USER</code></dt>
 <dd> If distccd gets executed as root, change to user USER.</dd>
 <dt><code>-a, --allow IPADDR[/MASK]</code></dt>
-<dd> Instructs distccd to accept connections from the IP address IPADDR. A CIDR mask length can be supplied optionally after a trailing slash, e.g. 192.168.0.0/24, in which case addresses that match in the most significant MASK bits will be allowed. If no &#8211;allow options are specified, distccd will exit immediately! Unauthorized connections are rejected by closing the TCP connection immediately. A warning is logged on the server but nothing is sent to the client.</dd>
+<dd> Instructs distccd to accept connections from the IP address IPADDR. A CIDR mask length can be supplied optionally after a trailing slash, e.g. 192.168.0.0/24, in which case addresses that match in the most significant MASK bits will be allowed. If no --allow options are specified, distccd will exit immediately! Unauthorized connections are rejected by closing the TCP connection immediately. A warning is logged on the server but nothing is sent to the client.</dd>
 <dt><code>--job-lifetime SECONDS</code></dt>
 <dd> Kills a distccd job if it runs for more than SECONDS seconds. This prevents denial of service from clients that don&#8217;t properly disconnect and compilers that fail to terminate. By default this is turned off.</dd>
 <dt><code>--no-detach</code></dt>
@@ -88,7 +88,7 @@ description: "distccd – distributed C/C++ compiler server"
 <dt><code>--inetd</code></dt>
 <dd> Serve a client connected to stdin/stdout. As the name suggests, this option should be used when distccd is run from within a super-server like inetd. distccd assumes inetd mode when stdin is a socket.</dd>
 <dt><code>--daemon</code></dt>
-<dd> Bind and listen on a socket, rather than running from inetd. This is used for standalone mode. distccd assumes daemon mode at startup if stdin is a tty, so &#8211;daemon should be explicitly specified when starting distccd from a script or in a non-interactive ssh connection.</dd>
+<dd> Bind and listen on a socket, rather than running from inetd. This is used for standalone mode. distccd assumes daemon mode at startup if stdin is a tty, so --daemon should be explicitly specified when starting distccd from a script or in a non-interactive ssh connection.</dd>
 <dt><code>--zeroconf</code></dt>
 <dd> Register the availability of this distccd server using Avahi Zeroconf DNS Service Discovery (DNS-SD). This allows distcc clients on the local network to access this distccd server without explicitly listing its host name or IP address in their distcc host list: the distcc clients can just use &quot;+zeroconf&quot; in their distcc host lists. <code>This option is only available if distccd was compiled with</code> <code>Avahi support enabled.</code></dd>
 <dt><code>--auth</code></dt>
@@ -102,7 +102,7 @@ description: "distccd – distributed C/C++ compiler server"
 <h2>SEARCH PATHS</h2>
 <p> distcc can pass either a relative or an absolute name for the compiler to distccd. If distcc is given an explicit absolute compiler filename, that name is used verbatim on both the client and server. If the compiler name is not an absolute path, or if the client is used in masquerade mode, then the server&#8217;s PATH is searched. </p>
 <p> distccd inherits its search path from its parent process. By default distccd tries to remove directories that seem to contain distccd masquerade links, to guard against inadvertent recursion. The <code>DISTCCD_PATH</code> environment variable may be used to set the path. </p>
-<p> The search path is logged when &#8211;verbose is given. In case of confusion, check the logs. </p>
+<p> The search path is logged when --verbose is given. In case of confusion, check the logs. </p>
 <p> When distccd is run over ssh, the <i>$HOME/.ssh/environment </i> file may be useful in setting the path. See <code><a href="/docs/linux/man/1-ssh/">ssh</a>(1).</code></p>
 <h2>DIAGNOSTICS</h2>
 <p> distccd logs messages to syslog&#8217;s <i>daemon</i> facility by default, which normally writes to <i>/var/log/daemon </i> or <i>/var/log/messages. </i> Log messages can be sent to a different file using the <code>--log-file option.</code></p>

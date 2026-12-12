@@ -17,19 +17,19 @@ description: "pxz – Parallel LZMA compressor compatible with XZ."
 <dl>
 <dt><i>-v</i></dt>
 <dd> Be verbose.</dd>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd> Display help.</dd>
-<dt><i>-f, &#8211;force</i></dt>
+<dt><i>-f, --force</i></dt>
 <dd> Force operation.</dd>
-<dt><i>-c, &#8211;stdout</i></dt>
+<dt><i>-c, --stdout</i></dt>
 <dd> Write results to standard output.</dd>
-<dt><i>-k, &#8211;keep</i></dt>
+<dt><i>-k, --keep</i></dt>
 <dd> Write results to standard output.</dd>
-<dt><i>-T, &#8211;threads</i></dt>
+<dt><i>-T, --threads</i></dt>
 <dd> Maximal number of threads to run simultaneously.</dd>
-<dt><i>-D, &#8211;context-size</i></dt>
+<dt><i>-D, --context-size</i></dt>
 <dd> Context size per one thread specified as a multiple of dictionary size for active compression level.</dd>
-<dt><i>-V, &#8211;version</i></dt>
+<dt><i>-V, --version</i></dt>
 <dd> Display version of PXZ.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

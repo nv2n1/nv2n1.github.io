@@ -21,19 +21,19 @@ git clean[-d][-f][-i][-n][-q][-e&lt;pattern&gt;][-x | -X][--]&lt;path&gt;...
 <p> -d</p>
 <dl>
 <dd> Normally, when no &lt;path&gt; is specified, git clean will not recurse into untracked directories to avoid removing too much. Specify -d to have it recurse into such directories as well. If any paths are specified, -d is irrelevant; all untracked files matching the specified paths (with exceptions for nested git directories mentioned under <code>--force</code>) will be removed.</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> If the Git configuration variable clean.requireForce is not set to false, <i>git clean</i> will refuse to delete files or directories unless given -f or -i. Git will refuse to modify untracked nested git repositories (directories with a .git subdirectory) unless a second -f is given.</dd></dl>
-<p> -i, &#8211;interactive</p>
+<p> -i, --interactive</p>
 <dl>
 <dd> Show what would be done and clean files interactively. See &#8220;Interactive mode&#8221; for details.</dd></dl>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
 <dd> Don&#8217;t actually remove anything, just show what would be done.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Be quiet, only report errors, but not the files that are successfully removed.</dd></dl>
-<p> -e &lt;pattern&gt;, &#8211;exclude=&lt;pattern&gt;</p>
+<p> -e &lt;pattern&gt;, --exclude=&lt;pattern&gt;</p>
 <dl>
 <dd> Use the given exclude pattern in addition to the standard ignore rules (see <code><a href="/docs/linux/man/5-gitignore/">gitignore</a></code>(5)).</dd></dl>
 <p> -x</p>

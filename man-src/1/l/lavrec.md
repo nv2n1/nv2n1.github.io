@@ -108,9 +108,9 @@ description: "lavrec – Record MJPEG-video from a zoran/video4linux-device"
 <p> Okay, that&#8217;s a lot of options. Now how would I normally record video? Let&#8217;s assume you want to record at VCD resolution (352&#215;288) from PAL source. You might want some higher quality than default (80%). You use default audio options and record to an AVI file. That having said, your recording command line would look like:</p>
 <dl>
 <dt><code>From hardware MJPEG devices (S-video input)</code></dt>
-<dd> lavrec &#8211;format=a &#8211;input=P &#8211;quality=80 &#8211;decimation=2 /path/to/file.avi</dd>
+<dd> lavrec --format=a --input=P --quality=80 --decimation=2 /path/to/file.avi</dd>
 <dt><code>From normal video4linux devices</code></dt>
-<dd> lavrec &#8211;software-encoding &#8211;format=a &#8211;input=p &#8211;quality=80 &#8211;geometry=352&#215;288 /path/to/file.avi </dd>
+<dd> lavrec --software-encoding --format=a --input=p --quality=80 --geometry=352&#215;288 /path/to/file.avi </dd>
 </dl>
 <h2>BUGS</h2>
 <p> lavrec should be able to detect automatically whether to use software JPEG encoding or whether to use the card&#8217;s hardware JPEG encoding features (if available). </p>

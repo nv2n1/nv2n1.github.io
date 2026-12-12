@@ -99,7 +99,7 @@ errors_in
 bwm-ng -o csv -c 0
 </pre>
 <dt><code>html</code>:</dt>
-<dd> This is designed for use in the WWW. It uses the CSS file bwm-ng.css in current working dir. &quot;&#8211;htmlrefresh&quot; only affects the refresh of the page by the browser. For best results use the same value for &#8211;timeout and &#8211;htmlrefresh.</dd></dl>
+<dd> This is designed for use in the WWW. It uses the CSS file bwm-ng.css in current working dir. &quot;&#8211;htmlrefresh&quot; only affects the refresh of the page by the browser. For best results use the same value for --timeout and --htmlrefresh.</dd></dl>
 </dl>
 <h2>OPTIONS</h2>
 <p> The options that are recognized by <code>bwm-ng</code> can be divided into 3 different groups. The long versions can only be used if bwm-ng was compiled with getopt_long. </p>
@@ -133,7 +133,7 @@ bwm-ng -o csv -c 0
 <dt><code>-F, --outfile </code><i>filename</i></dt>
 <dd> specifies the use of a <i>outfile</i> instead of <i>stdout</i>. This option only affects <i>CSV</i> and <i>HTML</i> mode.</dd>
 <dt><code>-R, --htmlrefresh </code><i>seconds</i></dt>
-<dd> sets the <i>HTML</i> Meta refresh field to seconds in <i>HTML</i> mode. This will result in a reload of the page every <i>n</i> seconds by the browser. If this is set you want to use <i>&#8211;htmlheader</i> as well.</dd>
+<dd> sets the <i>HTML</i> Meta refresh field to seconds in <i>HTML</i> mode. This will result in a reload of the page every <i>n</i> seconds by the browser. If this is set you want to use <i>--htmlheader</i> as well.</dd>
 <dt><code>-H, --htmlheader </code><i>[value]</i></dt>
 <dd> if this option is used, <code>bwm-ng</code> will print the correct <i>HTML</i> header (&lt;html&gt;&lt;/html&gt;) including Meta fields before and after data. This is only useful in <i>HTML</i> mode. <i>value</i> can be 0 (off) or 1 (on), if the value is not given &#8216;1&#8217; is used.</dd>
 <dt><code>-N, --ansiout </code></dt>
@@ -149,7 +149,7 @@ bwm-ng -o csv -c 0
 <dt><code>-d, --dynamic </code><i>[value]</i></dt>
 <dd> shows bytes and bits with dynamic unit like K, M or G (Kilo, Mega, Giga). <i>value</i> can be 0 (off) or 1 (on), without a value &#8216;1&#8217; is used.</dd>
 <dt><code>-a, --allif </code><i>[mode]</i></dt>
-<dd> specifies whether only up and selected interfaces (<i>mode</i>=0), all which are up but maybe not selected (<i>mode</i>=1) or all, even down and not selected interfaces (<i>mode</i>=2). If no interface list given (<i>&#8211;interfaces</i>) <i>mode</i>=1 and <i>mode</i>=2 are the same.</dd>
+<dd> specifies whether only up and selected interfaces (<i>mode</i>=0), all which are up but maybe not selected (<i>mode</i>=1) or all, even down and not selected interfaces (<i>mode</i>=2). If no interface list given (<i>--interfaces</i>) <i>mode</i>=1 and <i>mode</i>=2 are the same.</dd>
 <dt><code>-I, --interfaces </code><i>list</i></dt>
 <dd> show only interfaces which are in this comma separated list (<code>whitelist</code>). If the list is prefixed by a &#8216;%&#8217; its meaning is negated and interfaces in this list are hidden from output (<code>blacklist</code>). (Example: %eth0,tun0)</dd>
 <dt><code>-S, --sumhidden </code><i>[value]</i></dt>
@@ -157,7 +157,7 @@ bwm-ng -o csv -c 0
 <dt><code>-A, --avglength </code><i>seconds</i></dt>
 <dd> sets the span in which the stats for average mode are collected. Default is 30 seconds or 2*<i>timeout</i>.</dd>
 <dt><code>-D, --daemon </code><i>[value]</i></dt>
-<dd> fork into background and daemonize if given and the optional value is not 0. This only affects <i>HTML</i> and <i>CSV</i> mode and <i>&#8211;outfile</i> is required.</dd>
+<dd> fork into background and daemonize if given and the optional value is not 0. This only affects <i>HTML</i> and <i>CSV</i> mode and <i>--outfile</i> is required.</dd>
 <dt><code>-h, --help </code><i></i></dt>
 <dd> show a help of command line options.</dd>
 <dt><code>-V, --version </code><i></i></dt>

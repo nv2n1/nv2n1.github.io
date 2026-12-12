@@ -486,8 +486,8 @@ VCPUs State Time(s)
 <dd> <i>policy</i> is a dot-separated list of names. The last part is the file name pre-fix for the policy XML file. The preceding name parts are translated into the local path pointing to the policy XML file relative to the global policy root directory (/etc/xen/acm-security/policies). For example, example.chwall_ste.client_v1 denotes the policy file example/chwall_ste/client_v1-security_policy.xml relative to the global policy root directory.</dd></dl>
 <dt><code>resetpolicy</code></dt>
 <dd> Reset the system&#8217;s policy to the default state where the DEFAULT policy is loaded and enforced. This operation may fail if for example guest VMs are running and and one of them uses a different label than what Domain-0 does. It is best to make sure that no guests are running before issuing this command.</dd>
-<dt><code>getpolicy</code> [&#8211;dumpxml]</dt>
-<dd> Displays information about the current xend-managed policy, such as name and type of the policy, the uuid xend has assigned to it on the local system, the version of the XML representation and the status of the policy, such as whether it is currently loaded into Xen or whether the policy is automatically loaded during system boot. With the <i>&#8211;dumpxml</i> option, the XML representation of the policy is displayed.</dd>
+<dt><code>getpolicy</code> [--dumpxml]</dt>
+<dd> Displays information about the current xend-managed policy, such as name and type of the policy, the uuid xend has assigned to it on the local system, the version of the XML representation and the status of the policy, such as whether it is currently loaded into Xen or whether the policy is automatically loaded during system boot. With the <i>--dumpxml</i> option, the XML representation of the policy is displayed.</dd>
 <dt><code>dumppolicy</code></dt>
 <dd> Prints the current security policy state information of Xen.</dd>
 <dt><code>labels</code> [<i>policy</i>] [<code>type=dom</code>|<code>res</code>|<code>any</code>]</dt>

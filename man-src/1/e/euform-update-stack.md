@@ -10,10 +10,10 @@ description: "euform-update-stack – Update a stack's template, parameters, or 
 
 <p> euform-update-stack &#8211; Update a stack&#8217;s template, parameters, or capabilities</p>
 <h2>SYNOPSIS</h2>
-<p> euform-update-stack [&#8211;template-file FILE | <code>--template-url</code> URL]</p>
+<p> euform-update-stack [--template-file FILE | <code>--template-url</code> URL]</p>
 <dl>
-<dt>[&#8211;capabilities CAP[,&#8230;]] [-p KEY=VALUE]</dt>
-<dd> [&#8211;tag KEY[=VALUE] | <code>--delete-tags]</code> [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] STACK</dd></dl>
+<dt>[--capabilities CAP[,&#8230;]] [-p KEY=VALUE]</dt>
+<dd> [--tag KEY[=VALUE] | <code>--delete-tags]</code> [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] STACK</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Update a stack&#8217;s template, parameters, or capabilities</p>
 <h3>positional arguments:</h3>

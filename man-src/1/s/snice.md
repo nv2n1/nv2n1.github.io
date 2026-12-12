@@ -50,7 +50,7 @@ description: "skill, snice – send a signal or report process status"
 <dt><code>--ns </code><i>pid</i></dt>
 <dd> Match the processes that belong to the same namespace as pid.</dd>
 <dt><code>--nslist </code><i>ns/</i>,,<i>&#8230;/</i></dt>
-<dd> list which namespaces will be considered for the &#8211;ns option. Available namespaces: ipc, mnt, net, pid, user, uts.</dd></dl>
+<dd> list which namespaces will be considered for the --ns option. Available namespaces: ipc, mnt, net, pid, user, uts.</dd></dl>
 <h2>SIGNALS</h2>
 <p> The behavior of signals is explained in <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) manual page.</p>
 <h2>EXAMPLES</h2>

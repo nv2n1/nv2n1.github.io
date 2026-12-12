@@ -186,15 +186,15 @@ description: "ettercap NG-0.7.3 – A multipurpose sniffer/content filter for ma
 <p> More detailed info about plugins and about how to write your own are found in the man page ettercap_plugin(8) </p>
 <dt><code>-F</code>, <code>--filter &lt;FILE&gt;</code></dt>
 <dd>Load the filter from the file &lt;FILE&gt;. The filter must be compiled with <a href="/docs/linux/man/8-etterfilter/">etterfilter</a>(8). The utility will compile the filter script and produce an ettercap-compliant binary filter file. Read the <a href="/docs/linux/man/8-etterfilter/">etterfilter</a>(8) man page for the list of functions you can use inside a filter script.<br/>
- NOTE: these filters are different from those set with &#8211;pcapfilter. An ettercap filter is a content filter and can modify the payload of a packet before forwarding it. Pcap filter are used to capture only certain packets.<br/>
+ NOTE: these filters are different from those set with --pcapfilter. An ettercap filter is a content filter and can modify the payload of a packet before forwarding it. Pcap filter are used to capture only certain packets.<br/>
  NOTE: you can use filters on pcapfile to modify them and save to another file, but in this case you have to pay attention on what you are doing, since ettercap will not recalculate checksums, nor split packets exceeding the mtu (snaplen) nor anything like that. </dd>
 <dt><code>-W</code>, <code>--wep-key &lt;KEY&gt;</code></dt>
 <dd>You can specify a WEP key to decrypt WiFi packets. Only the packets decrypted successfully will be passed to the decoders stack, the others will be skipped with a message.<br/>
  The parameter has the following syntax: N:T:KEY. Where N is the bit length of the wep key (64, 128 or 256), T is the type of the string (&#8216;s&#8217; for string and &#8216;p&#8217; for passphrase). KEY can be a string or an escaped hex sequences. </dd>
 <p> example:<br/>
- &#8211;wep-key 128:p:secret<br/>
- &#8211;wep-key 128:s:ettercapwep0<br/>
- &#8211;wep-key &#8217;64:s:&#8242; </p>
+ --wep-key 128:p:secret<br/>
+ --wep-key 128:s:ettercapwep0<br/>
+ --wep-key &#8217;64:s:&#8242; </p>
 <dt><code>-a</code>, <code>--config &lt;CONFIG&gt;</code></dt>
 <dd>Loads an alternative config file instead of the default in /etc/etter.conf. This is useful if you have many preconfigured files for different situations. </dd>
 <dt><code>VISUALIZATION OPTIONS</code></dt>

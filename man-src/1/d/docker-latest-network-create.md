@@ -12,7 +12,7 @@ description: "docker-network-create – create a new network"
 <h2>SYNOPSIS</h2>
 <p> <code>docker network create</code> [<code>--aux-address</code>=<i>map[]</i>] [<code>-d</code>|<code>--driver</code>=<i>DRIVER</i>] [<code>--gateway</code>=<i>[]</i>] [<code>--help</code>] [<code>--internal</code>] [<code>--ip-range</code>=<i>[]</i>] [<code>--ipam-driver</code>=<i>default</i>] [<code>--ipam-opt</code>=<i>map[]</i>] [<code>--ipv6</code>] [<code>--label</code>[=<i>[]</i>]] [<code>-o</code>|<code>--opt</code>=<i>map[]</i>] [<code>--subnet</code>=<i>[]</i>] NETWORK-NAME </p>
 <h2>DESCRIPTION</h2>
-<p> Creates a new network. The DRIVER accepts bridge or overlay which are the built-in network drivers. If you have installed a third party or your own custom network driver you can specify that DRIVER here also. If you don&#8217;t specify the &#8211;driver option, the command automatically creates a bridge network for you. When you install Docker Engine it creates a bridge network automatically. This network corresponds to the docker0 bridge that Engine has traditionally relied on. When launch a new container with docker run it automatically connects to this bridge network. You cannot remove this default bridge network but you can create new ones using the network create command. </p>
+<p> Creates a new network. The DRIVER accepts bridge or overlay which are the built-in network drivers. If you have installed a third party or your own custom network driver you can specify that DRIVER here also. If you don&#8217;t specify the --driver option, the command automatically creates a bridge network for you. When you install Docker Engine it creates a bridge network automatically. This network corresponds to the docker0 bridge that Engine has traditionally relied on. When launch a new container with docker run it automatically connects to this bridge network. You cannot remove this default bridge network but you can create new ones using the network create command. </p>
 <dl>
 <dd>
 <pre>
@@ -28,7 +28,7 @@ $ docker network create -d bridge my-bridge-network
 <dl>
 <dt>step]</dt>
 <dd>
-<p> item &#8211;cluster-store item &#8211;cluster-store-opt item &#8211;cluster-advertise</dd></dl>
+<p> item --cluster-store item --cluster-store-opt item --cluster-advertise</dd></dl>
 <p> To read more about these options and how to configure them, see &lt;<a rel="nofollow" href="https://docs.docker.com/engine/userguide/networking/get-started-overlay/">https://docs.docker.com/engine/userguide/networking/get-started-overlay/</a>&gt;. </p>
 <p> It is also a good idea, though not required, that you install Docker Swarm on to manage the cluster that makes up your network. Swarm provides sophisticated discovery and server management that can assist your implementation. </p>
 <p> Once you have prepared the overlay network prerequisites you simply choose a Docker host in the cluster and issue the following to create the network: </p>
@@ -40,7 +40,7 @@ $ docker network create -d overlay my-multihost-network
 </dd></dl>
 <p> Network names must be unique. The Docker daemon attempts to identify naming conflicts but this is not guaranteed. It is the user&#8217;s responsibility to avoid name conflicts. </p>
 <h2>Connect containers</h2>
-<p> When you start a container use the &#8211;net flag to connect it to a network. This adds the busybox container to the mynet network. </p>
+<p> When you start a container use the --net flag to connect it to a network. This adds the busybox container to the mynet network. </p>
 <dl>
 <dd>
 <pre>
@@ -51,21 +51,21 @@ $ docker run -itd --net=mynet busybox
 <p> You can connect multiple containers to the same network. Once connected, the containers can communicate using only another container&#8217;s IP address or name. For overlay networks or custom plugins that support multi-host connectivity, containers connected to the same multi-host network but launched from different Engines can also communicate in this way. </p>
 <p> You can disconnect a container from a network using the docker network disconnect command. </p>
 <h2>Specifying advanced options</h2>
-<p> When you create a network, Engine creates a non-overlapping subnetwork for the network by default. This subnetwork is not a subdivision of an existing network. It is purely for ip-addressing purposes. You can override this default and specify subnetwork values directly using the &#8211;subnet option. On a bridge network you can only create a single subnet: </p>
+<p> When you create a network, Engine creates a non-overlapping subnetwork for the network by default. This subnetwork is not a subdivision of an existing network. It is purely for ip-addressing purposes. You can override this default and specify subnetwork values directly using the --subnet option. On a bridge network you can only create a single subnet: </p>
 <dl>
 <dd>
 <pre>
 $ docker network create -d bridge --subnet=192.168.0.0/16 br0
 </pre>
 </dd></dl>
-<p> Additionally, you also specify the &#8211;gateway &#8211;ip-range and &#8211;aux-address options. </p>
+<p> Additionally, you also specify the --gateway --ip-range and --aux-address options. </p>
 <dl>
 <dd>
 <pre><code>
 $ docker network create-- driver = bridge-- subnet = 172.28.0.0 / 16 --ip - range = 172.28.5.0 / 24 --gateway = 172.28.5.254 br0
 </code></pre>
 </dd></dl>
-<p> If you omit the &#8211;gateway flag the Engine selects one for you from inside a preferred pool. For overlay networks and for network driver plugins that support it you can create multiple subnetworks. </p>
+<p> If you omit the --gateway flag the Engine selects one for you from inside a preferred pool. For overlay networks and for network driver plugins that support it you can create multiple subnetworks. </p>
 <dl>
 <dd>
 <pre><code>
@@ -75,7 +75,7 @@ $ docker network create - d overlay-- subnet = 192.168.0.0 / 16 --subnet = 192.1
 </dd></dl>
 <p> Be sure that your subnetworks do not overlap. If they do, the network create fails and Engine returns an error. </p>
 <h3>Network internal mode</h3>
-<p> By default, when you connect a container to an overlay network, Docker also connects a bridge network to it to provide external connectivity. If you want to create an externally isolated overlay network, you can specify the &#8211;internal option. </p>
+<p> By default, when you connect a container to an overlay network, Docker also connects a bridge network to it to provide external connectivity. If you want to create an externally isolated overlay network, you can specify the --internal option. </p>
 <h2>OPTIONS</h2>
 <p> <code>--aux-address</code>=map[]<br/>
 &nbsp;&nbsp;Auxiliary IPv4 or IPv6 addresses used by network driver </p>

@@ -15,23 +15,23 @@ description: "gnucash – personal finance manager"
 <p> <code>GnuCash</code> is a personal accounting package that allows you to record and track income, expenses, assets, and investments. It supports reconciliation, has substantial reporting capabilities, and is extensible using guile. It can import QIF data from Quicken(TM) and many other commercial accounting packages. It uses GTK+ and GNOME to provide an attractive user interface, and has extensive online help. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Show <code>GnuCash</code> version</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Show this help message</dd>
-<dt>&#8211;debug</dt>
+<dt>--debug</dt>
 <dd> Enable debugging mode: increasing logging to provide deep detail.</dd>
-<dt>&#8211;extra</dt>
+<dt>--extra</dt>
 <dd> Enable extra/development/debugging features.</dd>
-<dt>&#8211;log</dt>
+<dt>--log</dt>
 <dd> Log level overrides, of the form &quot;log.ger.path={debug,info,warn,crit,error}&quot;</dd>
-<dt>&#8211;logto</dt>
+<dt>--logto</dt>
 <dd> File to log into; defaults to &quot;/tmp/gnucash.trace&quot;; can be &quot;stderr&quot; or &quot;stdout&quot;.</dd>
-<dt>&#8211;nofile</dt>
+<dt>--nofile</dt>
 <dd> Do not load the last file opened</dd>
-<dt>&#8211;add-price-quotes FILE</dt>
+<dt>--add-price-quotes FILE</dt>
 <dd> Add price quotes to the given data file</dd>
-<dt>&#8211;namespace=REGEXP</dt>
+<dt>--namespace=REGEXP</dt>
 <dd> Regular expression determining which namespace commodities will be retrieved.</dd></dl>
 <h2>FILES</h2>
 <p> <i>~/.gnucash/config.auto</i></p>

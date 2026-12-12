@@ -43,16 +43,16 @@ description: "krusader – advanced twin-panel file manager and FTP client for K
 <dl>
 <dd> if there is already a tab open with that url, it is activated, otherwise a new tab is opened in the active panel</dd></dl>
 <h2>QT-OPTIONS</h2>
-<p> &quot;$ krusader &#8211;help-qt&quot; shows all Qt-options</p>
+<p> &quot;$ krusader --help-qt&quot; shows all Qt-options</p>
 <h2>KDE-OPTIONS</h2>
-<p> &quot;$ krusader &#8211;help-kde&quot; shows all KDE-options</p>
+<p> &quot;$ krusader --help-kde&quot; shows all KDE-options</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dd> &bull; $ krusader &#8211;left=/mnt/cdrom &#8211;right=<a href="ftp://downloads@myserver.net">ftp://downloads@myserver.net</a></dd></dl>
+<dd> &bull; $ krusader --left=/mnt/cdrom --right=<a href="ftp://downloads@myserver.net">ftp://downloads@myserver.net</a></dd></dl>
 <dl>
-<dd> &bull; $ krusader &#8211;left=/home,/usr,<a href="smb://workgroup.net">smb://workgroup.net</a> &#8211;right=<a href="fish://myserver.net">fish://myserver.net</a></dd></dl>
+<dd> &bull; $ krusader --left=/home,/usr,<a href="smb://workgroup.net">smb://workgroup.net</a> --right=<a href="fish://myserver.net">fish://myserver.net</a></dd></dl>
 <dl>
-<dd> &bull; $ krusader &#8211;profile=ftp_managment</dd></dl>
+<dd> &bull; $ krusader --profile=ftp_managment</dd></dl>
 <h2>FILES</h2>
 <p> Configuration files: </p>
 <p> ~/.kde/share/config/krusaderrc </p>

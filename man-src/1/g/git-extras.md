@@ -12,9 +12,9 @@ description: "git-extras – Awesome GIT utilities"
 <h2>SYNOPSIS</h2>
 <p> <code>git-extras</code> [-v,&#8211;version] [-h,&#8211;help] [update]</p>
 <h2>OPTIONS</h2>
-<p> -v, &#8211;version </p>
+<p> -v, --version </p>
 <p> Show git-extras version number. </p>
-<p> -h, &#8211;help </p>
+<p> -h, --help </p>
 <p> Show this help. This option can also be used for any of the extras commands. </p>
 <p> update </p>
 <p> Self update.</p>

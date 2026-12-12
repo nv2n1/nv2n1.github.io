@@ -22,9 +22,9 @@ description: "dcb – show / manipulate DCB (Data Center Bridging) settings"
 <dd>switches <code>dcb</code> to the specified network namespace <i>NETNS</i>. </dd>
 <dt><code>-V</code>,<code> --Version</code></dt>
 <dd>Print the version of the <code>dcb</code> utility and exit. </dd>
-<dt><code>-b,</code> &#8211;batch <code>&lt;FILENAME&gt;</code></dt>
+<dt><code>-b,</code> --batch <code>&lt;FILENAME&gt;</code></dt>
 <dd>Read commands from provided file or standard input and invoke them. First failure will cause termination of dcb. </dd>
-<dt><code>-f,</code> &#8211;force</dt>
+<dt><code>-f,</code> --force</dt>
 <dd>Don&#8217;t terminate dcb on errors in batch mode. If there were any errors during execution of the commands, the application return code will be non zero. </dd>
 <dt><code>-i</code>,<code> --iec</code></dt>
 <dd>When showing rates, use ISO/IEC 1024-based prefixes (Ki, Mi, Bi) instead of the 1000-based ones (K, M, B). </dd>

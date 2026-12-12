@@ -21,10 +21,10 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&nbsp;&#8211;release RELEASE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override the discovered release from current branch,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;which is used to determine the build target and value<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of dist macro. Generally, release is the name of a<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;branch created in your package repository. &#8211;release<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is an alias of &#8211;dist, hence &#8211;release should be<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;branch created in your package repository. --release<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is an alias of --dist, hence --release should be<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instead.<br/>
-&nbsp;&nbsp;&#8211;dist DIST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Deprecated. Use &#8211;release instead. You can use &#8211;dist<br/>
+&nbsp;&nbsp;&#8211;dist DIST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Deprecated. Use --release instead. You can use --dist<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for a while for backward-compatibility. It will be<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disabled in future version.<br/>
 &nbsp;&nbsp;&#8211;module-name MODULE_NAME<br/>
@@ -119,16 +119,16 @@ description: "rpkg – RPM Packaging utility"
 <dd> Print the name-version-release</dd></dl>
 <h2>COMMAND REFERENCE</h2>
 <h3>rpkg build</h3>
-<p>&nbsp;&nbsp;usage: rpkg build&nbsp;[-h]&nbsp;[&#8211;arches&nbsp;[ARCHES&nbsp;[ARCHES &#8230;]]]&nbsp;[&#8211;md5]&nbsp;[&#8211;nowait]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;target TARGET]&nbsp;[&#8211;background]&nbsp;[&#8211;skip-nvr-check]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;skip-tag]&nbsp;[&#8211;scratch]&nbsp;[&#8211;srpm&nbsp;[SRPM]]<br/>
+<p>&nbsp;&nbsp;usage: rpkg build&nbsp;[-h]&nbsp;[--arches&nbsp;[ARCHES&nbsp;[ARCHES &#8230;]]]&nbsp;[--md5]&nbsp;[--nowait]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--target TARGET]&nbsp;[--background]&nbsp;[--skip-nvr-check]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--skip-tag]&nbsp;[--scratch]&nbsp;[--srpm&nbsp;[SRPM]]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This command requests a build of the package in the build system. By default<br/>
 &nbsp;&nbsp;it discovers the target to build for based on branch data, and uses the latest<br/>
 &nbsp;&nbsp;commit as the build source.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;arches&nbsp;[ARCHES&nbsp;[ARCHES &#8230;]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Build for specific arches<br/>
 &nbsp;&#8211;md5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use md5 checksums&nbsp;(for older rpm hosts)<br/>
@@ -146,8 +146,8 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content.<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg chain-build</h3>
-<p>&nbsp;&nbsp;usage: rpkg chain-build&nbsp;[-h]&nbsp;[&#8211;arches&nbsp;[ARCHES&nbsp;[ARCHES &#8230;]]]&nbsp;[&#8211;md5]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;nowait]&nbsp;[&#8211;target TARGET]&nbsp;[&#8211;background]<br/>
+<p>&nbsp;&nbsp;usage: rpkg chain-build&nbsp;[-h]&nbsp;[--arches&nbsp;[ARCHES&nbsp;[ARCHES &#8230;]]]&nbsp;[--md5]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--nowait]&nbsp;[--target TARGET]&nbsp;[--background]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;package&nbsp;[package &#8230;]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;Build current package in order with other packages.<br/>
@@ -172,7 +172,7 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;package&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;List the packages and order you want to build in<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;arches&nbsp;[ARCHES&nbsp;[ARCHES &#8230;]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Build for specific arches<br/>
 &nbsp;&#8211;md5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use md5 checksums&nbsp;(for older rpm hosts)<br/>
@@ -181,7 +181,7 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&#8211;background&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Run the build at a low priority<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg ci</h3>
-<p>&nbsp;&nbsp;usage: rpkg ci&nbsp;[-h]&nbsp;[-m MESSAGE]&nbsp;[&#8211;with-changelog]&nbsp;[-c]&nbsp;[&#8211;raw]&nbsp;[-t]<br/>
+<p>&nbsp;&nbsp;usage: rpkg ci&nbsp;[-h]&nbsp;[-m MESSAGE]&nbsp;[--with-changelog]&nbsp;[-c]&nbsp;[--raw]&nbsp;[-t]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-F FILE]&nbsp;[-p]&nbsp;[-s]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[files&nbsp;[files &#8230;]]<br/>
 &nbsp;&nbsp;<br/>
@@ -191,41 +191,41 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Optional list of specific files to commit<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
-&nbsp;-m MESSAGE, &#8211;message MESSAGE<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-m MESSAGE, --message MESSAGE<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use the given&nbsp;&lt;msg&gt;&nbsp;as the commit message summary<br/>
 &nbsp;&#8211;with-changelog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get the last changelog from SPEC as commit message<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content. This option must be used with -m together.<br/>
-&nbsp;-c, &#8211;clog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Generate the commit message from the Changelog section<br/>
+&nbsp;-c, --clog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Generate the commit message from the Changelog section<br/>
 &nbsp;&#8211;raw&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Make the clog raw<br/>
-&nbsp;-t, &#8211;tag&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create a tag for this commit<br/>
-&nbsp;-F FILE, &#8211;file FILE&nbsp;&nbsp;Take the commit message from the given file<br/>
-&nbsp;-p, &#8211;push&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Commit and push as one action<br/>
-&nbsp;-s, &#8211;signoff&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Include a signed-off-by<br/>
+&nbsp;-t, --tag&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create a tag for this commit<br/>
+&nbsp;-F FILE, --file FILE&nbsp;&nbsp;Take the commit message from the given file<br/>
+&nbsp;-p, --push&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Commit and push as one action<br/>
+&nbsp;-s, --signoff&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Include a signed-off-by<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg clean</h3>
-<p>&nbsp;&nbsp;usage: rpkg clean&nbsp;[-h]&nbsp;[&#8211;dry-run]&nbsp;[-x]<br/>
+<p>&nbsp;&nbsp;usage: rpkg clean&nbsp;[-h]&nbsp;[--dry-run]&nbsp;[-x]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This command can be used to clean up your working directory. By default it<br/>
 &nbsp;&nbsp;will follow .gitignore rules.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;dry-run, -n&nbsp;&nbsp;Perform a dry-run<br/>
 &nbsp;-x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do not follow .gitignore rules<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg clog</h3>
-<p>&nbsp;&nbsp;usage: rpkg clog&nbsp;[-h]&nbsp;[&#8211;raw]<br/>
+<p>&nbsp;&nbsp;usage: rpkg clog&nbsp;[-h]&nbsp;[--raw]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This will create a file named&nbsp;&quot;clog&quot;&nbsp;that contains the latest rpm changelog<br/>
 &nbsp;&nbsp;entry. The leading&nbsp;&quot;-&nbsp;&quot;&nbsp;text will be stripped.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;raw&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Generate a more&nbsp;&quot;raw&quot;&nbsp;clog without twiddling the contents<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg clone</h3>
-<p>&nbsp;&nbsp;usage: rpkg clone&nbsp;[-h]&nbsp;[&#8211;branches]&nbsp;[&#8211;branch BRANCH]&nbsp;[&#8211;anonymous]<br/>
+<p>&nbsp;&nbsp;usage: rpkg clone&nbsp;[-h]&nbsp;[--branches]&nbsp;[--branch BRANCH]&nbsp;[--anonymous]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;module&nbsp;[clone_target]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This command will clone the named module from the configured repository base<br/>
@@ -236,14 +236,14 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;clone_target&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Directory in which to clone the module<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;branches, -B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do an old style checkout with subdirs for branches<br/>
 &nbsp;&#8211;branch BRANCH, -b BRANCH<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Check out a specific branch<br/>
 &nbsp;&#8211;anonymous, -a&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Check out a module anonymously<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg co</h3>
-<p>&nbsp;&nbsp;usage: rpkg co&nbsp;[-h]&nbsp;[&#8211;branches]&nbsp;[&#8211;branch BRANCH]&nbsp;[&#8211;anonymous]<br/>
+<p>&nbsp;&nbsp;usage: rpkg co&nbsp;[-h]&nbsp;[--branches]&nbsp;[--branch BRANCH]&nbsp;[--anonymous]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;module&nbsp;[clone_target]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;Alias for clone.<br/>
@@ -253,14 +253,14 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;clone_target&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Directory in which to clone the module<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;branches, -B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do an old style checkout with subdirs for branches<br/>
 &nbsp;&#8211;branch BRANCH, -b BRANCH<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Check out a specific branch<br/>
 &nbsp;&#8211;anonymous, -a&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Check out a module anonymously<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg commit</h3>
-<p>&nbsp;&nbsp;usage: rpkg commit&nbsp;[-h]&nbsp;[-m MESSAGE]&nbsp;[&#8211;with-changelog]&nbsp;[-c]&nbsp;[&#8211;raw]&nbsp;[-t]<br/>
+<p>&nbsp;&nbsp;usage: rpkg commit&nbsp;[-h]&nbsp;[-m MESSAGE]&nbsp;[--with-changelog]&nbsp;[-c]&nbsp;[--raw]&nbsp;[-t]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-F FILE]&nbsp;[-p]&nbsp;[-s]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[files&nbsp;[files &#8230;]]<br/>
 &nbsp;&nbsp;<br/>
@@ -273,43 +273,43 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Optional list of specific files to commit<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
-&nbsp;-m MESSAGE, &#8211;message MESSAGE<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-m MESSAGE, --message MESSAGE<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use the given&nbsp;&lt;msg&gt;&nbsp;as the commit message summary<br/>
 &nbsp;&#8211;with-changelog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get the last changelog from SPEC as commit message<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content. This option must be used with -m together.<br/>
-&nbsp;-c, &#8211;clog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Generate the commit message from the Changelog section<br/>
+&nbsp;-c, --clog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Generate the commit message from the Changelog section<br/>
 &nbsp;&#8211;raw&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Make the clog raw<br/>
-&nbsp;-t, &#8211;tag&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create a tag for this commit<br/>
-&nbsp;-F FILE, &#8211;file FILE&nbsp;&nbsp;Take the commit message from the given file<br/>
-&nbsp;-p, &#8211;push&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Commit and push as one action<br/>
-&nbsp;-s, &#8211;signoff&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Include a signed-off-by<br/>
+&nbsp;-t, --tag&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create a tag for this commit<br/>
+&nbsp;-F FILE, --file FILE&nbsp;&nbsp;Take the commit message from the given file<br/>
+&nbsp;-p, --push&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Commit and push as one action<br/>
+&nbsp;-s, --signoff&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Include a signed-off-by<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg compile</h3>
-<p>&nbsp;&nbsp;usage: rpkg compile&nbsp;[-h]&nbsp;[&#8211;builddir BUILDDIR]&nbsp;[&#8211;arch ARCH]&nbsp;[&#8211;short-circuit]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;nocheck]<br/>
+<p>&nbsp;&nbsp;usage: rpkg compile&nbsp;[-h]&nbsp;[--builddir BUILDDIR]&nbsp;[--arch ARCH]&nbsp;[--short-circuit]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--nocheck]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This command calls rpmbuild to compile the source. By default the prep and<br/>
 &nbsp;&nbsp;configure stages will be done as well, unless the short-circuit option is<br/>
 &nbsp;&nbsp;used.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;builddir BUILDDIR&nbsp;&nbsp;Define an alternate builddir<br/>
 &nbsp;&#8211;arch ARCH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Prep for a specific arch<br/>
 &nbsp;&#8211;short-circuit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;short-circuit compile<br/>
 &nbsp;&#8211;nocheck&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nocheck compile<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg container-build</h3>
-<p>&nbsp;&nbsp;usage: rpkg container-build&nbsp;[-h]&nbsp;[&#8211;repo-url&nbsp;[URL&nbsp;[URL &#8230;]]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;osbs-config PATH]&nbsp;[&#8211;instance SECTION]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;scratch]&nbsp;[&#8211;target TARGET]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;build-with&nbsp;{koji,osbs}]&nbsp;[&#8211;nowait]<br/>
+<p>&nbsp;&nbsp;usage: rpkg container-build&nbsp;[-h]&nbsp;[--repo-url&nbsp;[URL&nbsp;[URL &#8230;]]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--osbs-config PATH]&nbsp;[--instance SECTION]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--scratch]&nbsp;[--target TARGET]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--build-with&nbsp;{koji,osbs}]&nbsp;[--nowait]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;build a container.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;repo-url&nbsp;[URL&nbsp;[URL &#8230;]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;URL of yum repo file<br/>
 &nbsp;&#8211;target TARGET&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override the default target<br/>
@@ -328,18 +328,18 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&nbsp;</p>
 <h3>rpkg container-build-setup</h3>
 <p>&nbsp;&nbsp;usage: rpkg container-build-setup&nbsp;[-h]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&#8211;get-autorebuild | &#8211;set-autorebuild&nbsp;{true,false})<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(--get-autorebuild | --set-autorebuild&nbsp;{true,false})<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;set options for container-build.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;get-autorebuild&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get autorebuild value<br/>
 &nbsp;&#8211;set-autorebuild&nbsp;{true,false}<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Turn autorebuilds on/off<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg copr-build</h3>
-<p>&nbsp;&nbsp;usage: rpkg copr-build&nbsp;[-h]&nbsp;[&#8211;nowait]&nbsp;project<br/>
+<p>&nbsp;&nbsp;usage: rpkg copr-build&nbsp;[-h]&nbsp;[--nowait]&nbsp;project<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;Build package in Copr.<br/>
 &nbsp;&nbsp;<br/>
@@ -350,11 +350,11 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;project&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name of the project in format USER/PROJECT<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;nowait&nbsp;&nbsp;&nbsp;&nbsp;Don&#8217;t wait on build<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg diff</h3>
-<p>&nbsp;&nbsp;usage: rpkg diff&nbsp;[-h]&nbsp;[&#8211;cached]&nbsp;[files&nbsp;[files &#8230;]]<br/>
+<p>&nbsp;&nbsp;usage: rpkg diff&nbsp;[-h]&nbsp;[--cached]&nbsp;[files&nbsp;[files &#8230;]]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;Use git diff to show changes that have been made to tracked files. By default<br/>
 &nbsp;&nbsp;cached changes&nbsp;(changes that have been git added)&nbsp;will not be shown.<br/>
@@ -363,7 +363,7 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Optionally diff specific files<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;cached&nbsp;&nbsp;&nbsp;&nbsp;View staged changes<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg gimmespec</h3>
@@ -372,7 +372,7 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&nbsp;Print the spec file name.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg gitbuildhash</h3>
 <p>&nbsp;&nbsp;usage: rpkg gitbuildhash&nbsp;[-h]&nbsp;build<br/>
@@ -384,7 +384,7 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;build&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name-version-release of the build to query.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg giturl</h3>
 <p>&nbsp;&nbsp;usage: rpkg giturl&nbsp;[-h]<br/>
@@ -393,7 +393,7 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&nbsp;git hashsum of the HEAD of the current branch&nbsp;(which may not be pushed).<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg help</h3>
 <p>&nbsp;&nbsp;usage: rpkg help&nbsp;[-h]<br/>
@@ -401,10 +401,10 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&nbsp;Show usage.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg import</h3>
-<p>&nbsp;&nbsp;usage: rpkg import&nbsp;[-h]&nbsp;[&#8211;skip-diffs]&nbsp;srpm<br/>
+<p>&nbsp;&nbsp;usage: rpkg import&nbsp;[-h]&nbsp;[--skip-diffs]&nbsp;srpm<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This will extract sources, patches, and the spec file from an srpm and update<br/>
 &nbsp;&nbsp;the current module accordingly. It will import to the current branch by<br/>
@@ -414,74 +414,74 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;srpm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Source rpm to import<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;skip-diffs&nbsp;&nbsp;Don&#8217;t show diffs when import srpms<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg install</h3>
-<p>&nbsp;&nbsp;usage: rpkg install&nbsp;[-h]&nbsp;[&#8211;builddir BUILDDIR]&nbsp;[&#8211;arch ARCH]&nbsp;[&#8211;short-circuit]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;nocheck]<br/>
+<p>&nbsp;&nbsp;usage: rpkg install&nbsp;[-h]&nbsp;[--builddir BUILDDIR]&nbsp;[--arch ARCH]&nbsp;[--short-circuit]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--nocheck]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This will call rpmbuild to run the install section. All leading sections will<br/>
 &nbsp;&nbsp;be processed as well, unless the short-circuit option is used.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;builddir BUILDDIR&nbsp;&nbsp;Define an alternate builddir<br/>
 &nbsp;&#8211;arch ARCH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Prep for a specific arch<br/>
 &nbsp;&#8211;short-circuit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;short-circuit install<br/>
 &nbsp;&#8211;nocheck&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nocheck install<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg lint</h3>
-<p>&nbsp;&nbsp;usage: rpkg lint&nbsp;[-h]&nbsp;[&#8211;info]&nbsp;[&#8211;rpmlintconf RPMLINTCONF]<br/>
+<p>&nbsp;&nbsp;usage: rpkg lint&nbsp;[-h]&nbsp;[--info]&nbsp;[--rpmlintconf RPMLINTCONF]<br/>
 &nbsp;&nbsp;<br/>
-&nbsp;&nbsp;Rpmlint can be configured using the &#8211;rpmlintconf/-r option or by setting a<br/>
+&nbsp;&nbsp;Rpmlint can be configured using the --rpmlintconf/-r option or by setting a<br/>
 &nbsp;&nbsp;.rpmlint file in the working directory<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;info, -i&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display explanations for reported messages<br/>
 &nbsp;&#8211;rpmlintconf RPMLINTCONF, -r RPMLINTCONF<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use a specific configuration file for rpmlint<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg local</h3>
-<p>&nbsp;&nbsp;usage: rpkg local&nbsp;[-h]&nbsp;[&#8211;builddir BUILDDIR]&nbsp;[&#8211;arch ARCH]&nbsp;[&#8211;md5]<br/>
+<p>&nbsp;&nbsp;usage: rpkg local&nbsp;[-h]&nbsp;[--builddir BUILDDIR]&nbsp;[--arch ARCH]&nbsp;[--md5]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;Locally test run of rpmbuild producing binary RPMs. The rpmbuild output will<br/>
 &nbsp;&nbsp;be logged into a file named .build-%{version}-%{release}.log<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;builddir BUILDDIR&nbsp;&nbsp;Define an alternate builddir<br/>
 &nbsp;&#8211;arch ARCH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Prep for a specific arch<br/>
 &nbsp;&#8211;md5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use md5 checksums&nbsp;(for older rpm hosts)<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg mock-config</h3>
-<p>&nbsp;&nbsp;usage: rpkg mock-config&nbsp;[-h]&nbsp;[&#8211;target TARGET]&nbsp;[&#8211;arch ARCH]<br/>
+<p>&nbsp;&nbsp;usage: rpkg mock-config&nbsp;[-h]&nbsp;[--target TARGET]&nbsp;[--arch ARCH]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This will generate a mock config based on the buildsystem target<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;target TARGET&nbsp;&nbsp;Override target used for config<br/>
 &nbsp;&#8211;arch ARCH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override local arch<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg mockbuild</h3>
-<p>&nbsp;&nbsp;usage: rpkg mockbuild&nbsp;[-h]&nbsp;[&#8211;root CONFIG]&nbsp;[&#8211;md5]&nbsp;[&#8211;no-clean]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;no-cleanup-after]&nbsp;[&#8211;no-clean-all]<br/>
+<p>&nbsp;&nbsp;usage: rpkg mockbuild&nbsp;[-h]&nbsp;[--root CONFIG]&nbsp;[--md5]&nbsp;[--no-clean]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--no-cleanup-after]&nbsp;[--no-clean-all]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This will use the mock utility to build the package for the distribution<br/>
 &nbsp;&nbsp;detected from branch information. This can be overridden using the global<br/>
 &nbsp;&nbsp;&#8211;dist option. Your user must be in the local&nbsp;&quot;mock&quot;&nbsp;group.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
-&nbsp;&#8211;root CONFIG, &#8211;mock-config CONFIG<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;&#8211;root CONFIG, --mock-config CONFIG<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override mock configuration&nbsp;(like mock -r)<br/>
 &nbsp;&#8211;md5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use md5 checksums&nbsp;(for older rpm hosts)<br/>
 &nbsp;&#8211;no-clean, -n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do not clean chroot before building package<br/>
 &nbsp;&#8211;no-cleanup-after&nbsp;&nbsp;&nbsp;&nbsp;Do not clean chroot after building&nbsp;(if automatic<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cleanup is enabled<br/>
-&nbsp;&#8211;no-clean-all, -N&nbsp;&nbsp;&nbsp;&nbsp;Alias for both &#8211;no-clean and &#8211;no-cleanup-after<br/>
+&nbsp;&#8211;no-clean-all, -N&nbsp;&nbsp;&nbsp;&nbsp;Alias for both --no-clean and --no-cleanup-after<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;If config file for mock isn&#8217;t found in the&nbsp;/etc/mock directory, a temporary<br/>
 &nbsp;&nbsp;config directory for mock is created and populated with a config file created<br/>
@@ -494,7 +494,7 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&nbsp;since the last git tag was applied.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg new-sources</h3>
 <p>&nbsp;&nbsp;usage: rpkg new-sources&nbsp;[-h]&nbsp;files&nbsp;[files &#8230;]<br/>
@@ -507,10 +507,10 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;files<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg patch</h3>
-<p>&nbsp;&nbsp;usage: rpkg patch&nbsp;[-h]&nbsp;[&#8211;rediff]&nbsp;suffix<br/>
+<p>&nbsp;&nbsp;usage: rpkg patch&nbsp;[-h]&nbsp;[--rediff]&nbsp;suffix<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;Create and add a gendiff patch file.<br/>
 &nbsp;&nbsp;<br/>
@@ -518,7 +518,7 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;suffix&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Look for files with this suffix to diff<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;rediff&nbsp;&nbsp;&nbsp;&nbsp;Recreate gendiff file retaining comments Saves old patch file<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;with a suffix of&nbsp;~<br/>
 &nbsp;&nbsp;<br/>
@@ -526,51 +526,51 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&nbsp;added to the repo index<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg prep</h3>
-<p>&nbsp;&nbsp;usage: rpkg prep&nbsp;[-h]&nbsp;[&#8211;builddir BUILDDIR]&nbsp;[&#8211;arch ARCH]<br/>
+<p>&nbsp;&nbsp;usage: rpkg prep&nbsp;[-h]&nbsp;[--builddir BUILDDIR]&nbsp;[--arch ARCH]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;Use rpmbuild to&nbsp;&quot;prep&quot;&nbsp;the sources&nbsp;(unpack the source archive(s)&nbsp;and apply any<br/>
 &nbsp;&nbsp;patches.)<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;builddir BUILDDIR&nbsp;&nbsp;Define an alternate builddir<br/>
 &nbsp;&#8211;arch ARCH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Prep for a specific arch<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg pull</h3>
-<p>&nbsp;&nbsp;usage: rpkg pull&nbsp;[-h]&nbsp;[&#8211;rebase]&nbsp;[&#8211;no-rebase]<br/>
+<p>&nbsp;&nbsp;usage: rpkg pull&nbsp;[-h]&nbsp;[--rebase]&nbsp;[--no-rebase]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This command uses git to fetch remote changes and apply them to the current<br/>
 &nbsp;&nbsp;working copy. A rebase option is available which can be used to avoid merges.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;rebase&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Rebase the locally committed changes on top of the remote<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;changes after fetching. This can avoid a merge commit, but does<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rewrite local history.<br/>
 &nbsp;&#8211;no-rebase&nbsp;&nbsp;Do not rebase, overriding .git settings to the contrary<br/>
 &nbsp;&nbsp;<br/>
-&nbsp;&nbsp;See git pull &#8211;help for more details<br/>
+&nbsp;&nbsp;See git pull --help for more details<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg push</h3>
-<p>&nbsp;&nbsp;usage: rpkg push&nbsp;[-h]&nbsp;[&#8211;force]<br/>
+<p>&nbsp;&nbsp;usage: rpkg push&nbsp;[-h]&nbsp;[--force]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;Push changes to remote repository.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;force, -f&nbsp;&nbsp;Force push<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg scratch-build</h3>
-<p>&nbsp;&nbsp;usage: rpkg scratch-build&nbsp;[-h]&nbsp;[&#8211;arches&nbsp;[ARCHES&nbsp;[ARCHES &#8230;]]]&nbsp;[&#8211;md5]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;nowait]&nbsp;[&#8211;target TARGET]&nbsp;[&#8211;background]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;srpm&nbsp;[SRPM]]<br/>
+<p>&nbsp;&nbsp;usage: rpkg scratch-build&nbsp;[-h]&nbsp;[--arches&nbsp;[ARCHES&nbsp;[ARCHES &#8230;]]]&nbsp;[--md5]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--nowait]&nbsp;[--target TARGET]&nbsp;[--background]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--srpm&nbsp;[SRPM]]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This command will request a scratch build of the package. Without providing an<br/>
 &nbsp;&nbsp;srpm, it will attempt to build the latest commit, which must have been pushed.<br/>
 &nbsp;&nbsp;By default all appropriate arches will be built.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;arches&nbsp;[ARCHES&nbsp;[ARCHES &#8230;]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Build for specific arches<br/>
 &nbsp;&#8211;md5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use md5 checksums&nbsp;(for older rpm hosts)<br/>
@@ -582,25 +582,25 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;module content.<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg sources</h3>
-<p>&nbsp;&nbsp;usage: rpkg sources&nbsp;[-h]&nbsp;[&#8211;outdir OUTDIR]<br/>
+<p>&nbsp;&nbsp;usage: rpkg sources&nbsp;[-h]&nbsp;[--outdir OUTDIR]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;Download source files<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;outdir OUTDIR&nbsp;&nbsp;Directory to download files into&nbsp;(defaults to pwd)<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg srpm</h3>
-<p>&nbsp;&nbsp;usage: rpkg srpm&nbsp;[-h]&nbsp;[&#8211;md5]<br/>
+<p>&nbsp;&nbsp;usage: rpkg srpm&nbsp;[-h]&nbsp;[--md5]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;Create a source rpm<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;md5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use md5 checksums&nbsp;(for older rpm hosts)<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg switch-branch</h3>
-<p>&nbsp;&nbsp;usage: rpkg switch-branch&nbsp;[-h]&nbsp;[-l]&nbsp;[&#8211;fetch]&nbsp;[branch]<br/>
+<p>&nbsp;&nbsp;usage: rpkg switch-branch&nbsp;[-h]&nbsp;[-l]&nbsp;[--fetch]&nbsp;[branch]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This command can switch to a local git branch. If provided with a remote<br/>
 &nbsp;&nbsp;branch name that does not have a local match it will create one. It can also<br/>
@@ -610,12 +610,12 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;branch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Branch name to switch to<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
-&nbsp;-l, &#8211;list&nbsp;&nbsp;List both remote-tracking branches and local branches<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-l, --list&nbsp;&nbsp;List both remote-tracking branches and local branches<br/>
 &nbsp;&#8211;fetch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fetch new data from remote before switch<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg tag</h3>
-<p>&nbsp;&nbsp;usage: rpkg tag&nbsp;[-h]&nbsp;[-f]&nbsp;[-m MESSAGE]&nbsp;[-c]&nbsp;[&#8211;raw]&nbsp;[-F FILE]&nbsp;[-l]&nbsp;[-d]&nbsp;[tag]<br/>
+<p>&nbsp;&nbsp;usage: rpkg tag&nbsp;[-h]&nbsp;[-f]&nbsp;[-m MESSAGE]&nbsp;[-c]&nbsp;[--raw]&nbsp;[-F FILE]&nbsp;[-l]&nbsp;[-d]&nbsp;[tag]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;This command uses git to create, list, or delete tags.<br/>
 &nbsp;&nbsp;<br/>
@@ -623,17 +623,17 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;tag&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name of the tag<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
-&nbsp;-f, &#8211;force&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Force the creation of the tag<br/>
-&nbsp;-m MESSAGE, &#8211;message MESSAGE<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-f, --force&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Force the creation of the tag<br/>
+&nbsp;-m MESSAGE, --message MESSAGE<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use the given&nbsp;&lt;msg&gt;&nbsp;as the tag message<br/>
-&nbsp;-c, &#8211;clog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Generate the tag message from the spec changelog<br/>
+&nbsp;-c, --clog&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Generate the tag message from the spec changelog<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;section<br/>
 &nbsp;&#8211;raw&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Make the clog raw<br/>
-&nbsp;-F FILE, &#8211;file FILE&nbsp;&nbsp;Take the tag message from the given file<br/>
-&nbsp;-l, &#8211;list&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;List all tags with a given pattern, or all if not<br/>
+&nbsp;-F FILE, --file FILE&nbsp;&nbsp;Take the tag message from the given file<br/>
+&nbsp;-l, --list&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;List all tags with a given pattern, or all if not<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pattern is given<br/>
-&nbsp;-d, &#8211;delete&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Delete a tag<br/>
+&nbsp;-d, --delete&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Delete a tag<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg unused-patches</h3>
 <p>&nbsp;&nbsp;usage: rpkg unused-patches&nbsp;[-h]<br/>
@@ -641,7 +641,7 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&nbsp;Print list of patches not referenced by name in the specfile.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg upload</h3>
 <p>&nbsp;&nbsp;usage: rpkg upload&nbsp;[-h]&nbsp;files&nbsp;[files &#8230;]<br/>
@@ -653,16 +653,16 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;files<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&nbsp;</p>
 <h3>rpkg verify-files</h3>
-<p>&nbsp;&nbsp;usage: rpkg verify-files&nbsp;[-h]&nbsp;[&#8211;builddir BUILDDIR]&nbsp;[&#8211;arch ARCH]<br/>
+<p>&nbsp;&nbsp;usage: rpkg verify-files&nbsp;[-h]&nbsp;[--builddir BUILDDIR]&nbsp;[--arch ARCH]<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;Locally run&nbsp;&#8216;rpmbuild -bl&#8217;&nbsp;to verify the spec file&#8217;s&nbsp;%files sections. This<br/>
 &nbsp;&nbsp;requires a successful run of&nbsp;&#8216;rpkg install&#8217;&nbsp;in advance.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&#8211;builddir BUILDDIR&nbsp;&nbsp;Define an alternate builddir<br/>
 &nbsp;&#8211;arch ARCH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Prep for a specific arch<br/>
 &nbsp;&nbsp;</p>
@@ -672,7 +672,7 @@ description: "rpkg – RPM Packaging utility"
 &nbsp;&nbsp;Print the name-version-release.<br/>
 &nbsp;&nbsp;<br/>
 &nbsp;&nbsp;optional arguments:<br/>
-&nbsp;-h, &#8211;help&nbsp;&nbsp;show this help message and exit<br/>
+&nbsp;-h, --help&nbsp;&nbsp;show this help message and exit<br/>
 &nbsp;&nbsp;</p>
 <h2>SEE ALSO</h2>
 <p> <code><a rel="nofollow" href="https://fedorahosted.org/rpkg/">https://fedorahosted.org/rpkg/</a></code> </p>

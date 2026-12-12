@@ -10,7 +10,7 @@ description: "MUTTER – Clutter based compositing GTK2 Window Manager"
 
 <p> MUTTER &#8211; Clutter based compositing GTK2 Window Manager </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mutter</code> [&#8211;display=<i>DISPLAY</i>] [&#8211;replace] [&#8211;sm-client-id=<i>ID</i>] [&#8211;sm-disable] [&#8211;sm-save-file=<i>FILENAME</i>] [&#8211;version] [&#8211;help] [[&#8211;] command [argument&#8230;]]</p>
+<p> <code>mutter</code> [--display=<i>DISPLAY</i>] [--replace] [--sm-client-id=<i>ID</i>] [--sm-disable] [--sm-save-file=<i>FILENAME</i>] [--version] [--help] [[&#8211;] command [argument&#8230;]]</p>
 <h2>DESCRIPTION</h2>
 <p> This manual page documents briefly <code>mutter</code>. </p>
 <p> <code>mutter</code> is a minimal X window manager aimed at nontechnical users and is designed to integrate well with the GNOME desktop. <code>mutter</code> lacks some features that may be expected by traditional UNIX or other technical users; these users may want to investigate other available window managers for use with GNOME or standalone.</p>
@@ -19,7 +19,7 @@ description: "MUTTER – Clutter based compositing GTK2 Window Manager"
 <dt><code>--display=DISPLAY</code></dt>
 <dd> Connect to X display <i>DISPLAY</i>.</dd>
 <dt><code>--replace</code></dt>
-<dd> a window manager which is running is replaced by <code>mutter</code>. Users are encouraged to change the GNOME window manager by running the new WM with the &#8211;replace or -replace option, and subsequently saving the session.</dd>
+<dd> a window manager which is running is replaced by <code>mutter</code>. Users are encouraged to change the GNOME window manager by running the new WM with the --replace or -replace option, and subsequently saving the session.</dd>
 <dt><code>--sm-client-id=ID</code></dt>
 <dd> Specify a session management <i>ID</i>.</dd>
 <dt><code>--sm-disable</code></dt>

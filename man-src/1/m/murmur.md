@@ -10,16 +10,16 @@ description: "Murmur – PyGTK2 client for museek"
 
 <p> <code>Murmur</code> &#8211; PyGTK2 client for museek</p>
 <h2>SYNOPSIS</h2>
-<p> <code>murmur</code> [-c &#8211;config &lt;<i>filename</i>&gt;] [-l &#8211;log &lt;<i>directory</i>&gt;] [-v] [&#8211;version] [-d] [-h] [&#8211;help]</p>
+<p> <code>murmur</code> [-c --config &lt;<i>filename</i>&gt;] [-l --log &lt;<i>directory</i>&gt;] [-v] [--version] [-d] [-h] [--help]</p>
 <h2>DESCRIPTION</h2>
 <p> Murmur provides a GTK2 interface for the Museek Daemon for chatting, transferring files, managing users, viewing user info and browsing shares on the Soulseek P2P network and Soulfind Servers. </p>
 <p> You will need a configured and running <i><a href="/docs/linux/man/1-museekd/">museekd</a></i>(1).</p>
 <h2>OPTIONS</h2>
 <p> Murmur accepts the following options:</p>
 <dl>
-<dt><code>-c &lt;</code><i>filename</i>&gt;, &#8211;config &lt;<i>filename</i>&gt;</dt>
+<dt><code>-c &lt;</code><i>filename</i>&gt;, --config &lt;<i>filename</i>&gt;</dt>
 <dd> Use a different config file.</dd>
-<dt><code>-l &lt;</code><i>directory</i>&gt;, &#8211;log &lt;<i>directory</i>&gt;</dt>
+<dt><code>-l &lt;</code><i>directory</i>&gt;, --log &lt;<i>directory</i>&gt;</dt>
 <dd> Use a different chat log directory.</dd>
 <dt><code>-v, --version</code></dt>
 <dd> Display Version and exit.</dd>
@@ -32,9 +32,9 @@ description: "Murmur – PyGTK2 client for museek"
 <p> To run this program the standard way type: </p>
 <p> murmur </p>
 <p> Alternativly you use a different config file with: </p>
-<p> murmur &#8211;config config </p>
+<p> murmur --config config </p>
 <p> Or a different chat logging directory with: </p>
-<p> murmur &#8211;log logdir</p>
+<p> murmur --log logdir</p>
 <h2>FILES</h2>
 <dl>
 <dt>

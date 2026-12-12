@@ -10,10 +10,10 @@ description: "arm4_report – report on ARM 4 transactions"
 
 <p> arm4_report &#8211; report on ARM 4 transactions</p>
 <h2>SYNOPSIS</h2>
-<p> <code>arm4_report</code> <i>&#8211;help|-h</i><br/>
- <code>arm4_report</code> <i>&#8211;version|-V</i><br/>
- <code>arm4_report</code> [[<i>&#8211;summary|-s</i>] | [<i>&#8211;detailed|-d</i>]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>&#8211;config|-C config_file</i>]&nbsp;[<i>&#8211;archive|-a archive_directory</i>]</p>
+<p> <code>arm4_report</code> <i>--help|-h</i><br/>
+ <code>arm4_report</code> <i>--version|-V</i><br/>
+ <code>arm4_report</code> [[<i>--summary|-s</i>] | [<i>--detailed|-d</i>]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>--config|-C config_file</i>]&nbsp;[<i>--archive|-a archive_directory</i>]</p>
 <h2>WARNING</h2>
 <p> <code>This program is deprecated and may not exist in a future release</code></p>
 <h2>DESCRIPTION</h2>
@@ -31,7 +31,7 @@ description: "arm4_report – report on ARM 4 transactions"
 <dt><code>-C</code>, <code>--Config</code> <i>config_file</i></dt>
 <dd> specifies a configuration file for this instance instead of using the default configuration file. The default configuration file <i>/etc/arm4.conf</i> is used if none is specified.</dd>
 <dt><code>-a</code>, <code>--archive</code> <i>archive_directory</i></dt>
-<dd> read an archive created using the <code>arm4_control</code> <i>&#8211;archive</i> command.</dd></dl>
+<dd> read an archive created using the <code>arm4_control</code> <i>--archive</i> command.</dd></dl>
 <h2>KNOWN BUGS</h2>
 <p> Although intended to be used as a user space program, the current implementation accesses the database directly. This means that the program must be run by the database owner or as root.</p>
 <h2>REPORTING BUGS</h2>

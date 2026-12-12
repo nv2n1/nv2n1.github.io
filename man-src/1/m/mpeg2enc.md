@@ -173,7 +173,7 @@ INFO : [mpeg2enc] Signaling last frame = 499 mpeg2enc : seqencoder.cc : 433 : vo
 <p> Setting this flag adjusts the way texture detail is quantised to reduce the precision with which of high-frequency information encoded. This is very useful for <i>mildly</i> noisy sources. If you have really noisy material the filtering tools available in mjpegtools are a much better bet. The specified number must be in the range 0.0 to 2.0 gives the maxium quantisation boost. A useful number to use would be 1.5 or 1.0. </p>
 <p> <code>-H|--keep-hf</code> </p>
 <p> Setting this flag makes the encoder encode as much high-frequency information as possible. This is a good setting for maximising quality at VCD resolution with good quality low-noise source material. It can also help with &quot;swimmy&quot; material if you can spare the bitrate! </p>
-<p> <code>-D|</code>&#8211;intra_dc_prec<code>&nbsp;num</code> </p>
+<p> <code>-D|</code>--intra_dc_prec<code>&nbsp;num</code> </p>
 <p> Specifies the precision of the DC component. The default is 9. Most commercial DVDs use 10. Using 9 instead saves a few bits. Using 10 might help to avoid looking larger areas of nearly the same color blocky. A value of 11 is only valid at the next MPEG-2 profile/level so it&#8217;s not a currently meaningful value to use. </p>
 <h2>OPTION LETTERS FOR CHUNKING THE OUTPUT STREAM</h2>
 <p> <code>-S|--sequence-length</code>&nbsp;num </p>

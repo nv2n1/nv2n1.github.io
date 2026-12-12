@@ -35,7 +35,7 @@ description: "Lintian::Tutorial::TestSuite — Quick intro to running the Lintia
 </dl>
 <h3>Running tests under coverage</h3>
 <p>This feature is currently untested. </p>
-<p> It is possible to run most of the tests under Devel::Cover. This is done by passing <i>&#8211;coverage</i> to <i>t/bin/runtests</i>. Example: </p>
+<p> It is possible to run most of the tests under Devel::Cover. This is done by passing <i>--coverage</i> to <i>t/bin/runtests</i>. Example: </p>
 <pre> $ t/bin/runtests --coverage --dump-logs -j1 -k t debian/test-out</pre>
 <p>Please note that Devel::Cover does not seem to handle multiple threads too well. You may see spurious warnings/errors if you run the tests with 2 or more active worker threads. </p>
 <p> <code>Caveat</code> 1: Coverage for collections (i.e. programs in <i>collection/</i>) does not seem to work at the moment. Therefore, they often end up with (next to) zero coverage in the generated reports. </p>

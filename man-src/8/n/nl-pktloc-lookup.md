@@ -25,7 +25,7 @@ description: "nl-pktloc-lookup – Lookup packet location definitions"
 <dd>Prints the packet location definition in a special format that is understood by iproute2&#8217;s u32 selector parser. It will output a u32 selector which will compare the provided value with the value specified by the packet location. </dd>
 <p> Please note that due to the limitation of u32, it is not possible to use packet locations based on the link layer. nl-pktloc-lookup will print an error message in this case. </p>
 <p> Example:<br/>
-&nbsp;&nbsp;selector=$(nl-pktloc-lookup &#8211;u32 22 tcp.sport)<br/>
+&nbsp;&nbsp;selector=$(nl-pktloc-lookup --u32 22 tcp.sport)<br/>
 &nbsp;&nbsp;tc filter add&nbsp;[&#8230;]&nbsp;u32 match&nbsp;$(selector)&nbsp;flowid 1:2 </p>
 </dl>
 <h2>Files</h2>

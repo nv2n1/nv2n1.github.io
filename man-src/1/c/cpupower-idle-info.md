@@ -33,7 +33,7 @@ description: "cpupower idle-info – Utility to retrieve cpu idle kernel informa
 <p> &quot;intel_idle&quot; cpuidle driver </p>
 <p> In kernel 2.6.36 the intel_idle driver was introduced. It only serves recent Intel CPUs (Nehalem, Westmere, Sandybridge, Atoms or newer). On older Intel CPUs the acpi_idle driver is still used (if the BIOS provides C-state ACPI tables). The intel_idle driver knows the sleep state capabilities of the processor and ignores ACPI BIOS exported processor sleep states tables. </p>
 <h2>REMARKS</h2>
-<p> By default only values of core zero are displayed. How to display settings of other cores is described in the <a href="/docs/linux/man/1-cpupower/">cpupower</a>(1) manpage in the &#8211;cpu option section.</p>
+<p> By default only values of core zero are displayed. How to display settings of other cores is described in the <a href="/docs/linux/man/1-cpupower/">cpupower</a>(1) manpage in the --cpu option section.</p>
 <h2>REFERENCES</h2>
 <p> <a rel="nofollow" href="http://www.acpi.info/spec.htm">http://www.acpi.info/spec.htm</a></p>
 <h2>FILES</h2>

@@ -43,13 +43,13 @@ description: "mongod – MongoDB Server"
 <dd> Specifies the maximum number of simultaneous connections that <code>mongod</code> will accept. This setting has no effect if it is higher than your operating system&#8217;s configured maximum connection tracking threshold. </dd>
 <p> Changed in version 2.6: MongoDB removed the upward limit on the <code>maxConns</code> setting. </p>
 <dt><code>--syslog</code></dt>
-<dd> Sends all logging output to the host&#8217;s <i>syslog</i> system rather than to standard output or a log file as with <i>&#8211;logpath</i>. </dd>
-<p> <i>&#8211;syslog</i> is not supported on Windows.</p>
+<dd> Sends all logging output to the host&#8217;s <i>syslog</i> system rather than to standard output or a log file as with <i>--logpath</i>. </dd>
+<p> <i>--syslog</i> is not supported on Windows.</p>
 <dt><code>--syslogFacility &lt;string&gt;</code></dt>
-<dd> Specifies the facility level used when logging messages to syslog. The default is <code>user</code>. The value you specify must be supported by your operating system&#8217;s implementation of syslog. To use this option, you must enable the <i>&#8211;syslog</i> option.</dd>
+<dd> Specifies the facility level used when logging messages to syslog. The default is <code>user</code>. The value you specify must be supported by your operating system&#8217;s implementation of syslog. To use this option, you must enable the <i>--syslog</i> option.</dd>
 <dt><code>--logpath &lt;path&gt;</code></dt>
 <dd> Specifies the path for the log file that holds all diagnostic logging information. </dd>
-<p> Unless specified, <code>mongod</code> will output all log information to the standard output. Additionally, unless you also specify <i>&#8211;logappend</i>, the logfile will be overwritten when the process restarts. </p>
+<p> Unless specified, <code>mongod</code> will output all log information to the standard output. Additionally, unless you also specify <i>--logappend</i>, the logfile will be overwritten when the process restarts. </p>
 <p> <code>NOTE:</code> The behavior of the logging system may change in the near future in response to the <i>SERVER-4499</i> case.</p>
 <dt><code>--logappend</code></dt>
 <dd> Appends new entries to the end of the logfile when the <code>mongod</code> restarts instead of overwriting the content of the log.</dd>
@@ -105,7 +105,7 @@ description: "mongod – MongoDB Server"
 <p></center></p>
 <dt><code>--diaglog &lt;value&gt;</code></dt>
 <dd> Deprecated since version 2.6. </dd>
-<p> <i>&#8211;diaglog</i> is for internal use and not intended for most users. </p>
+<p> <i>--diaglog</i> is for internal use and not intended for most users. </p>
 <p> Creates a very verbose, <i>diagnostic log</i> for troubleshooting and recording various errors. MongoDB writes these log files in the <code>dbpath</code> directory in a series of files that begin with the string <code>diaglog</code> and end with the initiation time of the logging as a hex string. </p>
 <p> The specified value configures the level of verbosity. Possible values, and their impact are as follows. <center></p>
 <table>
@@ -184,13 +184,13 @@ mongosniff --source DIAGLOG /data/db/diaglog.4f76a58c
 <dt><code>--traceExceptions</code></dt>
 <dd> For internal diagnostic use only.</dd>
 <dt><code>--pidfilepath &lt;path&gt;</code></dt>
-<dd> Specifies a file location to hold the &quot;<i>PID</i>&quot; or process ID of the <code>mongod</code> process. Useful for tracking the <code>mongod</code> process in combination with the <i>&#8211;fork</i> option. </dd>
-<p> Without a specified <i>&#8211;pidfilepath</i> option, <code>mongod</code> creates no PID file.</p>
+<dd> Specifies a file location to hold the &quot;<i>PID</i>&quot; or process ID of the <code>mongod</code> process. Useful for tracking the <code>mongod</code> process in combination with the <i>--fork</i> option. </dd>
+<p> Without a specified <i>--pidfilepath</i> option, <code>mongod</code> creates no PID file.</p>
 <dt><code>--keyFile &lt;file&gt;</code></dt>
 <dd> Specifies the path to a key file to store authentication information. This option is used for interprocess authentication among the <code>mongos</code> and <code>mongod</code> instances of a <i>sharded cluster</i> or <i>replica set</i>.</dd>
 <dt><code>--setParameter &lt;options&gt;</code></dt>
 <dd> New in version 2.4. </dd>
-<p> Specifies an option to configure on startup. Specify multiple options with multiple <i>&#8211;setParameter</i> options. See <a rel="nofollow" href="http://docs.mongodb.org/manual/reference/parameters">http://docs.mongodb.org/manual/reference/parameters</a> for full documentation of these parameters. The <code>setParameter</code> database command provides access to many of these parameters. <i>&#8211;setParameter</i> supports the following options:</p>
+<p> Specifies an option to configure on startup. Specify multiple options with multiple <i>--setParameter</i> options. See <a rel="nofollow" href="http://docs.mongodb.org/manual/reference/parameters">http://docs.mongodb.org/manual/reference/parameters</a> for full documentation of these parameters. The <code>setParameter</code> database command provides access to many of these parameters. <i>--setParameter</i> supports the following options:</p>
 <dt>&bull;</dt>
 <dd> <code>enableLocalhostAuthBypass</code></dd>
 <dt>&bull;</dt>
@@ -233,11 +233,11 @@ mongosniff --source DIAGLOG /data/db/diaglog.4f76a58c
 <dt><code>--nohttpinterface</code></dt>
 <dd> Deprecated since version 2.6: MongoDB disables the HTTP interface by default. </dd>
 <p> Disables the HTTP interface. </p>
-<p> Do not use in conjunction with <i>&#8211;rest</i> or <i>&#8211;jsonp</i>. </p>
+<p> Do not use in conjunction with <i>--rest</i> or <i>--jsonp</i>. </p>
 <p> <code>NOTE:</code> In MongoDB Enterprise, the HTTP Console does not support Kerberos Authentication.</p>
 <dt><code>--clusterAuthMode &lt;option&gt;</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Enables <i>internal x.509 authentication</i> for membership to the cluster or replica set. The <i>&#8211;clusterAuthMode</i> option can have one of the following values: <center></p>
+<p> Enables <i>internal x.509 authentication</i> for membership to the cluster or replica set. The <i>--clusterAuthMode</i> option can have one of the following values: <center></p>
 <table>
 <tr VALIGN=top>
 <td COLSPAN=2>
@@ -298,11 +298,11 @@ mongosniff --source DIAGLOG /data/db/diaglog.4f76a58c
 <p></center> </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--nounixsocket</code></dt>
-<dd> Disables listening on the UNIX socket. <code>mongod</code> always listens on the UNIX socket, unless either: <i>&#8211;nounixsocket</i> is set, <code>bind_ip</code> is not set, or <code>bind_ip</code> does not specify <code>127.0.0.1</code>. </dd>
+<dd> Disables listening on the UNIX socket. <code>mongod</code> always listens on the UNIX socket, unless either: <i>--nounixsocket</i> is set, <code>bind_ip</code> is not set, or <code>bind_ip</code> does not specify <code>127.0.0.1</code>. </dd>
 <p> New in version 2.6: <code>mongod</code> installed from official <code>.deb</code> and <code>.rpm</code> packages have the <code>bind_ip</code> configuration set to <code>127.0.0.1</code> by default. </p>
 <dt><code>--unixSocketPrefix &lt;path&gt;</code></dt>
 <dd> Specifies a path for the UNIX socket. If this option has no value, <code>mongod</code> creates a socket with <code>/tmp</code> as a prefix. </dd>
-<p> MongoDB will always create and listen on a UNIX socket, unless <i>&#8211;nounixsocket</i> is set, <code>bind_ip</code> is not set, or <code>bind_ip</code> does not specify <code>127.0.0.1</code>.</p>
+<p> MongoDB will always create and listen on a UNIX socket, unless <i>--nounixsocket</i> is set, <code>bind_ip</code> is not set, or <code>bind_ip</code> does not specify <code>127.0.0.1</code>.</p>
 <dt><code>--fork</code></dt>
 <dd> Enables a <i>daemon</i> mode for <code>mongod</code> that runs the process in the background. This is the normal mode of operation in production and production-like environments but may not be desirable for testing.</dd>
 <dt><code>--auth</code></dt>
@@ -313,14 +313,14 @@ mongosniff --source DIAGLOG /data/db/diaglog.4f76a58c
 <dt><code>--ipv6</code></dt>
 <dd> Enables IPv6 support, which allows <code>mongod</code> to connect to the MongoDB instance using an IPv6 network. All MongoDB programs and processes, including <code>mongod</code>, disable IPv6 support by default.</dd>
 <dt><code>--jsonp</code></dt>
-<dd> Permits <i>JSONP</i> access via an HTTP interface. Consider the security implications of allowing this activity before enabling this option. If the HTTP interface is disabled, the <i>&#8211;jsonp</i> also enables the HTTP interface. </dd>
-<p> <code>SEE ALSO:</code> <i>&#8211;httpinterface</i></p>
+<dd> Permits <i>JSONP</i> access via an HTTP interface. Consider the security implications of allowing this activity before enabling this option. If the HTTP interface is disabled, the <i>--jsonp</i> also enables the HTTP interface. </dd>
+<p> <code>SEE ALSO:</code> <i>--httpinterface</i></p>
 <dt><code>--rest</code></dt>
 <dd> Enables the simple <i>REST</i> API. Consider the security implications of allowing this activity before enabling this option. </dd>
-<p> If the HTTP interface is disabled, the <i>&#8211;rest</i> setting also enables the HTTP interface. </p>
-<p> <code>SEE ALSO:</code> <i>&#8211;httpinterface</i> to enable the HTTP interface.</p>
+<p> If the HTTP interface is disabled, the <i>--rest</i> setting also enables the HTTP interface. </p>
+<p> <code>SEE ALSO:</code> <i>--httpinterface</i> to enable the HTTP interface.</p>
 <dt><code>--slowms &lt;value&gt;</code></dt>
-<dd> Defines the value of &quot;slow,&quot; for the <i>&#8211;profile</i> option. The database logs all slow queries to the log, even when the profiler is not turned on. When the database profiler is on, <code>mongod</code> the profiler writes to the <code>system.profile</code> collection. See the <code>profile</code> command for more information on the database profiler.</dd>
+<dd> Defines the value of &quot;slow,&quot; for the <i>--profile</i> option. The database logs all slow queries to the log, even when the profiler is not turned on. When the database profiler is on, <code>mongod</code> the profiler writes to the <code>system.profile</code> collection. See the <code>profile</code> command for more information on the database profiler.</dd>
 <dt><code>--profile &lt;level&gt;</code></dt>
 <dd> Changes the level of database profiling, which inserts information about operation performance into output of <code>mongod</code> or the log file. The following levels are available: <center></dd>
 <table>
@@ -378,11 +378,11 @@ mongosniff --source DIAGLOG /data/db/diaglog.4f76a58c
 <dd> Returns diagnostic system information and then exits. The information provides the page size, the number of physical pages, and the number of available physical pages.</dd>
 <dt><code>--dbpath &lt;path&gt;</code></dt>
 <dd> Specifies the directory where the <code>mongod</code> instance stores its data. Typical locations include: <code>/srv/mongodb</code>, <code>/var/lib/mongodb</code> or <code>/opt/mongodb</code> </dd>
-<p> Unless specified, <code>mongod</code> will look for data files in the default <code>/data/db</code> directory. (Windows systems use the <code>\data\db</code> directory.) If you installed using a package management system. Check the <code>/etc/mongodb.conf</code> file provided by your packages to see the configuration of the <i>&#8211;dbpath</i>.</p>
+<p> Unless specified, <code>mongod</code> will look for data files in the default <code>/data/db</code> directory. (Windows systems use the <code>\data\db</code> directory.) If you installed using a package management system. Check the <code>/etc/mongodb.conf</code> file provided by your packages to see the configuration of the <i>--dbpath</i>.</p>
 <dt><code>--directoryperdb</code></dt>
-<dd> Alters the storage pattern of the data directory to store each database&#8217;s files in a distinct folder. This option will create directories within the <i>&#8211;dbpath</i> named for each directory. </dd>
+<dd> Alters the storage pattern of the data directory to store each database&#8217;s files in a distinct folder. This option will create directories within the <i>--dbpath</i> named for each directory. </dd>
 <p> Use this option in conjunction with your file system and device configuration so that MongoDB will store data on a number of distinct disk devices to increase write throughput or disk capacity. </p>
-<p> <code>WARNING:</code> If you have an existing <code>mongod</code> instance and <code>dbpath</code>, and you want to enable <i>&#8211;directoryperdb</i>, you <code>must</code> migrate your existing databases to directories before setting <i>&#8211;directoryperdb</i> to access those databases.</dl>
+<p> <code>WARNING:</code> If you have an existing <code>mongod</code> instance and <code>dbpath</code>, and you want to enable <i>--directoryperdb</i>, you <code>must</code> migrate your existing databases to directories before setting <i>--directoryperdb</i> to access those databases.</dl>
 <h3>Example</h3>
 <p> Given a <code>dbpath</code> directory with the following items: </p>
 <pre>
@@ -395,7 +395,7 @@ test.0
 test.1
 test.ns
 </pre>
-<p> To enable <i>&#8211;directoryperdb</i> you would need to modify the <code>dbpath</code> to resemble the following: </p>
+<p> To enable <i>--directoryperdb</i> you would need to modify the <code>dbpath</code> to resemble the following: </p>
 <pre>
 journal
 mongod.lock
@@ -415,34 +415,34 @@ test/test.ns
 <dd> Specifies the default size for namespace files (i.e <code>.ns</code>). This option has no impact on the size of existing namespace files. The maximum size is 2047 megabytes. </dd>
 <p> The default value is 16 megabytes, which provides for approximately 24,000 namespaces. Each collection, as well as each index, counts as a namespace.</p>
 <dt><code>--quota</code></dt>
-<dd> Enables a maximum limit for the number data files each database can have. When running with <i>&#8211;quota</i>, there are a maximum of 8 data files per database. Adjust the quota with the <i>&#8211;quotaFiles</i> option.</dd>
+<dd> Enables a maximum limit for the number data files each database can have. When running with <i>--quota</i>, there are a maximum of 8 data files per database. Adjust the quota with the <i>--quotaFiles</i> option.</dd>
 <dt><code>--quotaFiles &lt;number&gt;</code></dt>
-<dd> Modifies the limit on the number of data files per database. This option requires the <i>&#8211;quota</i> setting. The default value for <i>&#8211;quotaFiles</i> is 8.</dd>
+<dd> Modifies the limit on the number of data files per database. This option requires the <i>--quota</i> setting. The default value for <i>--quotaFiles</i> is 8.</dd>
 <dt><code>--smallfiles</code></dt>
-<dd> Enables a mode where MongoDB uses a smaller default file size. Specifically, <i>&#8211;smallfiles</i> reduces the initial size for data files and limits them to 512 megabytes. <i>&#8211;smallfiles</i> also reduces the size of each <i>journal</i> files from 1 gigabyte to 128 megabytes. </dd>
-<p> Use <i>&#8211;smallfiles</i> if you have a large number of databases that each holds a small quantity of data. <i>&#8211;smallfiles</i> can lead your <code>mongod</code> to create a large number of files, which may affect performance for larger databases.</p>
+<dd> Enables a mode where MongoDB uses a smaller default file size. Specifically, <i>--smallfiles</i> reduces the initial size for data files and limits them to 512 megabytes. <i>--smallfiles</i> also reduces the size of each <i>journal</i> files from 1 gigabyte to 128 megabytes. </dd>
+<p> Use <i>--smallfiles</i> if you have a large number of databases that each holds a small quantity of data. <i>--smallfiles</i> can lead your <code>mongod</code> to create a large number of files, which may affect performance for larger databases.</p>
 <dt><code>--syncdelay &lt;value&gt;</code></dt>
 <dd> Controls how much time can pass before MongoDB flushes data to the data files via an <i>fsync</i> operation. <code>Do not set this value on production systems.</code> In almost every situation you should not set this value and use the default setting. </dd>
-<p> <code>WARNING:</code> If you set <i>&#8211;syncdelay</i> to <code>0</code>, MongoDB will not sync the memory mapped files to disk. </p>
+<p> <code>WARNING:</code> If you set <i>--syncdelay</i> to <code>0</code>, MongoDB will not sync the memory mapped files to disk. </p>
 <p> <code>mongod</code> writes data very quickly to the journal and lazily to the data files. The default <code>syncdelay</code> setting is 60 seconds. <code>syncdelay</code> has no effect on the <code>journal</code> files or <code>journaling</code>. </p>
 <p> The <code>serverStatus</code> command reports the background flush thread&#8217;s status via the <code>backgroundFlushing</code> field.</p>
 <dt><code>--upgrade</code></dt>
-<dd> Upgrades the on-disk data format of the files specified by the <i>&#8211;dbpath</i> to the latest version, if needed. </dd>
+<dd> Upgrades the on-disk data format of the files specified by the <i>--dbpath</i> to the latest version, if needed. </dd>
 <p> This option only affects the operation of <code>mongod</code> if the data files are in an old format. </p>
 <p> In most cases you should <code>not</code> set this value, so you can exercise the most control over your upgrade process. See the MongoDB <i>release notes</i> (on the download page) for more information about the upgrade process.</p>
 <dt><code>--repair</code></dt>
 <dd> Runs a repair routine on all databases. This is equivalent to shutting down and running the <code>repairDatabase</code> database command on all databases. </dd>
-<p> <code>WARNING:</code> During normal operations, only use the <code>repairDatabase</code> command and wrappers including <code>db.repairDatabase()</code> in the <code>mongo</code> shell and <i>mongod &#8211;repair</i>, to compact database files and/or reclaim disk space. Be aware that these operations remove and do not save any corrupt data during the repair process. </p>
+<p> <code>WARNING:</code> During normal operations, only use the <code>repairDatabase</code> command and wrappers including <code>db.repairDatabase()</code> in the <code>mongo</code> shell and <i>mongod --repair</i>, to compact database files and/or reclaim disk space. Be aware that these operations remove and do not save any corrupt data during the repair process. </p>
 <p> If you are trying to repair a <i>replica set</i> member, and you have access to an intact copy of your data (e.g. a recent backup or an intact member of the <i>replica set</i>), you should restore from that intact copy, and <code>not</code> use <code>repairDatabase</code>. </p>
 <p> When using <i>journaling</i>, there is almost never any need to run <code>repairDatabase</code>. In the event of an unclean shutdown, the server will be able restore the data files to a pristine state automatically. </p>
 <p> Changed in version 2.1.2. </p>
-<p> If you run the repair option <i>and</i> have data in a journal file, <code>mongod</code> refuses to start. In these cases you should start <code>mongod</code> without the <i>&#8211;repair</i> option to allow <code>mongod</code> to recover data from the journal. This completes more quickly and is more likely to produce valid data files. To continue the repair operation despite the journal files, shut down <code>mongod</code> cleanly and restart with the <i>&#8211;repair</i> option. </p>
-<p> <i>&#8211;repair</i> copies data from the source data files into new data files in the <code>repairpath</code>, and then replaces the original data files with the repaired data files. <i>If</i> <code>repairpath</code> is on the same device as <code>dbpath</code>, you <i>may</i> interrupt a <code>mongod</code> running <i>&#8211;repair</i> without affecting the integrity of the data set.</p>
+<p> If you run the repair option <i>and</i> have data in a journal file, <code>mongod</code> refuses to start. In these cases you should start <code>mongod</code> without the <i>--repair</i> option to allow <code>mongod</code> to recover data from the journal. This completes more quickly and is more likely to produce valid data files. To continue the repair operation despite the journal files, shut down <code>mongod</code> cleanly and restart with the <i>--repair</i> option. </p>
+<p> <i>--repair</i> copies data from the source data files into new data files in the <code>repairpath</code>, and then replaces the original data files with the repaired data files. <i>If</i> <code>repairpath</code> is on the same device as <code>dbpath</code>, you <i>may</i> interrupt a <code>mongod</code> running <i>--repair</i> without affecting the integrity of the data set.</p>
 <dt><code>--repairpath &lt;path&gt;</code></dt>
-<dd> Specifies the root directory containing MongoDB data files to use for the <i>&#8211;repair</i> operation. Defaults to a <code>_tmp</code> directory within the <code>dbpath</code>.</dd>
+<dd> Specifies the root directory containing MongoDB data files to use for the <i>--repair</i> operation. Defaults to a <code>_tmp</code> directory within the <code>dbpath</code>.</dd>
 <dt><code>--objcheck</code></dt>
-<dd> Forces the <code>mongod</code> to validate all requests from clients upon receipt to ensure that clients never insert invalid documents into the database. For objects with a high degree of sub-document nesting, <i>&#8211;objcheck</i> can have a small impact on performance. You can set <i>&#8211;noobjcheck</i> to disable object checking at runtime. </dd>
-<p> Changed in version 2.4: MongoDB enables <i>&#8211;objcheck</i> by default, to prevent any client from inserting malformed or invalid BSON into a MongoDB database. </p>
+<dd> Forces the <code>mongod</code> to validate all requests from clients upon receipt to ensure that clients never insert invalid documents into the database. For objects with a high degree of sub-document nesting, <i>--objcheck</i> can have a small impact on performance. You can set <i>--noobjcheck</i> to disable object checking at runtime. </dd>
+<p> Changed in version 2.4: MongoDB enables <i>--objcheck</i> by default, to prevent any client from inserting malformed or invalid BSON into a MongoDB database. </p>
 <dt><code>--noobjcheck</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Disables the default document validation that MongoDB performs on all incoming BSON documents.</p>
@@ -462,18 +462,18 @@ test/test.ns
 <p> If the journal is on a different block device than the data files the default journal commit interval is 30 milliseconds. </p>
 <p> To force <code>mongod</code> to commit to the journal more frequently, you can specify <code>j:true</code>. When a write operation with <code>j:true</code> is pending, <code>mongod</code> will reduce <code>journalCommitInterval</code> to a third of the set value.</p>
 <dt><code>--shutdown</code></dt>
-<dd> Used in <i>control scripts</i>, the <i>&#8211;shutdown</i> cleanly and safely terminates the <code>mongod</code> process. When invoking <code>mongod</code> with this option you must set the <i>&#8211;dbpath</i> option either directly or by way of the <code>configuration file</code> and the <i>&#8211;config</i> option. </dd>
-<p> The <i>&#8211;shutdown</i> option is available only on Linux systems.</dl>
+<dd> Used in <i>control scripts</i>, the <i>--shutdown</i> cleanly and safely terminates the <code>mongod</code> process. When invoking <code>mongod</code> with this option you must set the <i>--dbpath</i> option either directly or by way of the <code>configuration file</code> and the <i>--config</i> option. </dd>
+<p> The <i>--shutdown</i> option is available only on Linux systems.</dl>
 <h3>Replication Options</h3>
 <dl>
 <dt><code>--replSet &lt;setname&gt;</code></dt>
 <dd> Configures replication. Specify a replica set name as an argument to this set. All hosts in the replica set must have the same set name. </dd>
 <p> <code>IMPORTANT:</code> If your application connects to more than one replica set, each set should have a distinct name. Some drivers group replica set connections by replica set name.</p>
 <dt><code>--oplogSize &lt;value&gt;</code></dt>
-<dd> Specifies a maximum size in megabytes for the replication operation log (e.g. <i>oplog</i>.) By <code>mongod</code> creates an <i>oplog</i> based on the maximum amount of space available. For 64-bit systems, the op log is typically 5% of available disk space. Once the <code>mongod</code> has created the oplog for the first time, changing <i>&#8211;oplogSize</i> will not affect the size of the oplog.</dd>
+<dd> Specifies a maximum size in megabytes for the replication operation log (e.g. <i>oplog</i>.) By <code>mongod</code> creates an <i>oplog</i> based on the maximum amount of space available. For 64-bit systems, the op log is typically 5% of available disk space. Once the <code>mongod</code> has created the oplog for the first time, changing <i>--oplogSize</i> will not affect the size of the oplog.</dd>
 <dt><code>--replIndexPrefetch</code></dt>
 <dd> New in version 2.2. </dd>
-<p> You must use <i>&#8211;replIndexPrefetch</i> in conjunction with <code>replSet</code>. The default value is <code>all</code> and available options are:</p>
+<p> You must use <i>--replIndexPrefetch</i> in conjunction with <code>replSet</code>. The default value is <code>all</code> and available options are:</p>
 <dt>&bull;</dt>
 <dd> <code>none</code></dd>
 <dt>&bull;</dt>
@@ -489,13 +489,13 @@ test/test.ns
 <dt><code>--slave</code></dt>
 <dd> Configures <code>mongod</code> to run as a replication <i>slave</i>.</dd>
 <dt><code>--source &lt;host&gt;&lt;:port&gt;</code></dt>
-<dd> For use with the <i>&#8211;slave</i> option, the <code>--source</code> option designates the server that this instance will replicate.</dd>
+<dd> For use with the <i>--slave</i> option, the <code>--source</code> option designates the server that this instance will replicate.</dd>
 <dt><code>--only &lt;arg&gt;</code></dt>
-<dd> For use with the <i>&#8211;slave</i> option, the <code>--only</code> option specifies only a single <i>database</i> to replicate.</dd>
+<dd> For use with the <i>--slave</i> option, the <code>--only</code> option specifies only a single <i>database</i> to replicate.</dd>
 <dt><code>--slavedelay &lt;value&gt;</code></dt>
-<dd> For use with the <i>&#8211;slave</i> option, the <code>--slavedelay</code> option configures a &quot;delay&quot; in seconds, for this slave to wait to apply operations from the <i>master</i> node.</dd>
+<dd> For use with the <i>--slave</i> option, the <code>--slavedelay</code> option configures a &quot;delay&quot; in seconds, for this slave to wait to apply operations from the <i>master</i> node.</dd>
 <dt><code>--autoresync</code></dt>
-<dd> For use with the <i>&#8211;slave</i> option. When set, <i>&#8211;autoresync</i> option allows this slave to automatically resync if it is more than 10 seconds behind the master. This setting may be problematic if the <i>&#8211;oplogSize</i> specifies a too small oplog. </dd>
+<dd> For use with the <i>--slave</i> option. When set, <i>--autoresync</i> option allows this slave to automatically resync if it is more than 10 seconds behind the master. This setting may be problematic if the <i>--oplogSize</i> specifies a too small oplog. </dd>
 <p> If the <i>oplog</i> is not large enough to store the difference in changes between the master&#8217;s current state and the state of the slave, this instance will forcibly resync itself unnecessarily. When you set the <code>autoresync</code> option to <code>false</code>, the slave will not attempt an automatic resync more than once in a ten minute period.</p>
 <dt><code>--fastsync</code></dt>
 <dd> In the context of <i>replica set</i> replication, set this option if you have seeded this member with a snapshot of the <i>dbpath</i> of another member of the set. Otherwise the <code>mongod</code> will attempt to perform an initial sync, as though the member were a new member. </dd>
@@ -504,16 +504,16 @@ test/test.ns
 <h3>Sharded Cluster Options</h3>
 <dl>
 <dt><code>--configsvr</code></dt>
-<dd> Declares that this <code>mongod</code> instance serves as the <i>config database</i> of a sharded cluster. When running with this option, clients will not be able to write data to any database other than <code>config</code> and <code>admin</code>. The default port for a <code>mongod</code> with this option is <code>27019</code> and the default <i>&#8211;dbpath</i> directory is <code>/data/configdb</code>, unless specified. </dd>
-<p> Changed in version 2.2: <i>&#8211;configsvr</i> also sets <i>&#8211;smallfiles</i>. </p>
-<p> Changed in version 2.4: <i>&#8211;configsvr</i> creates a local <i>oplog</i>. </p>
-<p> Do not use <i>&#8211;configsvr</i> with <i>&#8211;replSet</i> or <i>&#8211;shardsvr</i>. Config servers cannot be a shard server or part of a <i>replica set</i>.</p>
+<dd> Declares that this <code>mongod</code> instance serves as the <i>config database</i> of a sharded cluster. When running with this option, clients will not be able to write data to any database other than <code>config</code> and <code>admin</code>. The default port for a <code>mongod</code> with this option is <code>27019</code> and the default <i>--dbpath</i> directory is <code>/data/configdb</code>, unless specified. </dd>
+<p> Changed in version 2.2: <i>--configsvr</i> also sets <i>--smallfiles</i>. </p>
+<p> Changed in version 2.4: <i>--configsvr</i> creates a local <i>oplog</i>. </p>
+<p> Do not use <i>--configsvr</i> with <i>--replSet</i> or <i>--shardsvr</i>. Config servers cannot be a shard server or part of a <i>replica set</i>.</p>
 <dt><code>--shardsvr</code></dt>
-<dd> Configures this <code>mongod</code> instance as a shard in a partitioned cluster. The default port for these instances is <code>27018</code>. The only effect of <i>&#8211;shardsvr</i> is to change the port number.</dd>
+<dd> Configures this <code>mongod</code> instance as a shard in a partitioned cluster. The default port for these instances is <code>27018</code>. The only effect of <i>--shardsvr</i> is to change the port number.</dd>
 <dt><code>--moveParanoia</code></dt>
 <dd> New in version 2.4. </dd>
-<p> During chunk migrations, <i>&#8211;moveParanoia</i> forces the <code>mongod</code> instances to save all documents migrated from this shard in the <code>moveChunk</code> directory of the <code>dbpath</code>. MongoDB does not delete data from this directory. </p>
-<p> Prior to 2.4, <i>&#8211;moveParanoia</i> was the default behavior of MongoDB.</dl>
+<p> During chunk migrations, <i>--moveParanoia</i> forces the <code>mongod</code> instances to save all documents migrated from this shard in the <code>moveChunk</code> directory of the <code>dbpath</code>. MongoDB does not delete data from this directory. </p>
+<p> Prior to 2.4, <i>--moveParanoia</i> was the default behavior of MongoDB.</dl>
 <h3>SSL Options</h3>
 <h3>See</h3>
 <p> <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl">http://docs.mongodb.org/manual/tutorial/configure-ssl</a> for full documentation of MongoDB&#8217;s support.</p>
@@ -524,7 +524,7 @@ test/test.ns
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslMode &lt;mode&gt;</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Enables SSL or mixed SSL on a port. The argument to the <i>&#8211;sslMode</i> option can be one of the following: <center></p>
+<p> Enables SSL or mixed SSL on a port. The argument to the <i>--sslMode</i> option can be one of the following: <center></p>
 <table>
 <tr VALIGN=top>
 <td COLSPAN=2>
@@ -587,12 +587,12 @@ test/test.ns
 <dt><code>--sslPEMKeyFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the <code>.pem</code> file that contains both the SSL certificate and key. Specify the file name of the <code>.pem</code> file using relative or absolute paths. </p>
-<p> This option is required when using the <i>&#8211;ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
+<p> This option is required when using the <i>--ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslPEMKeyPassword &lt;value&gt;</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>&#8211;sslPEMKeyFile</i>). Use <i>&#8211;sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongod</code> will redact the password from all logging and reporting output. </p>
-<p> If the private key in the PEM file is encrypted and you do not specify <i>&#8211;sslPEMKeyPassword</i>, <code>mongod</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
+<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>--sslPEMKeyFile</i>). Use <i>--sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongod</code> will redact the password from all logging and reporting output. </p>
+<p> If the private key in the PEM file is encrypted and you do not specify <i>--sslPEMKeyPassword</i>, <code>mongod</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslClusterFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
@@ -600,8 +600,8 @@ test/test.ns
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslClusterPassword &lt;value&gt;</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Specifies the password to de-crypt the x.509 certificate-key file specified with <i>&#8211;sslClusterFile</i>. Use <i>&#8211;sslClusterPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongod</code> will redact the password from all logging and reporting output. </p>
-<p> Changed in version 2.6: If the x.509 key file is encrypted and you do not specify <i>&#8211;sslClusterPassword</i>, <code>mongod</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
+<p> Specifies the password to de-crypt the x.509 certificate-key file specified with <i>--sslClusterFile</i>. Use <i>--sslClusterPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongod</code> will redact the password from all logging and reporting output. </p>
+<p> Changed in version 2.6: If the x.509 key file is encrypted and you do not specify <i>--sslClusterPassword</i>, <code>mongod</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslCAFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
@@ -617,18 +617,18 @@ test/test.ns
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslWeakCertificateValidation</code></dt>
 <dd> New in version 2.4. </dd>
-<p> Disables the requirement for SSL certificate validation that <i>&#8211;sslCAFile</i> enables. With <i>&#8211;sslWeakCertificateValidation</i>, <code>mongod</code> will accept connections when the client does not present a certificate when establishing the connection. </p>
-<p> If the client presents a certificate and <code>mongod</code> has <i>&#8211;sslWeakCertificateValidation</i> enabled, <code>mongod</code> will validate the certificate using the root certificate chain specified by <i>&#8211;sslCAFile</i> and reject clients with invalid certificates. </p>
-<p> Use <i>&#8211;sslWeakCertificateValidation</i> if you have a mixed deployment that includes clients that do not or cannot present certificates to <code>mongod</code>. </p>
+<p> Disables the requirement for SSL certificate validation that <i>--sslCAFile</i> enables. With <i>--sslWeakCertificateValidation</i>, <code>mongod</code> will accept connections when the client does not present a certificate when establishing the connection. </p>
+<p> If the client presents a certificate and <code>mongod</code> has <i>--sslWeakCertificateValidation</i> enabled, <code>mongod</code> will validate the certificate using the root certificate chain specified by <i>--sslCAFile</i> and reject clients with invalid certificates. </p>
+<p> Use <i>--sslWeakCertificateValidation</i> if you have a mixed deployment that includes clients that do not or cannot present certificates to <code>mongod</code>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslFIPSMode</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Directs <code>mongod</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>&#8211;sslFIPSMode</i>. </p>
+<p> Directs <code>mongod</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>--sslFIPSMode</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></dl>
 <h3>Audit Options</h3>
 <dl>
 <dt><code>--auditDestination</code></dt>
-<dd> Enables auditing. The <i>&#8211;auditDestination</i> option can have one of the following values: <center></dd>
+<dd> Enables auditing. The <i>--auditDestination</i> option can have one of the following values: <center></dd>
 <table>
 <tr VALIGN=top>
 <td COLSPAN=2>
@@ -668,7 +668,7 @@ test/test.ns
 </tr>
 <tr VALIGN=top>
 <td> <code>file</code> </td>
-<td> Output the audit events to the file specified in <i>&#8211;auditPath</i> in the format specified in <i>&#8211;auditFormat</i>.
+<td> Output the audit events to the file specified in <i>--auditPath</i> in the format specified in <i>--auditFormat</i>.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -680,7 +680,7 @@ test/test.ns
 <p></center> </p>
 <p> <code>NOTE:</code> The <code>audit system</code> is available only in <i>MongoDB Enterprise</i>.</p>
 <dt><code>--auditFormat</code></dt>
-<dd> Specifies the format of the output file if <i>&#8211;auditDestination</i> is <code>file</code>. The <i>&#8211;auditFormat</i> can have one of the following values: <center></dd>
+<dd> Specifies the format of the output file if <i>--auditDestination</i> is <code>file</code>. The <i>--auditFormat</i> can have one of the following values: <center></dd>
 <table>
 <tr VALIGN=top>
 <td COLSPAN=2>
@@ -699,7 +699,7 @@ test/test.ns
 </tr>
 <tr VALIGN=top>
 <td> <code>JSON</code> </td>
-<td> Output the audit events in JSON format to the file specified in <i>&#8211;auditPath</i>.
+<td> Output the audit events in JSON format to the file specified in <i>--auditPath</i>.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -709,7 +709,7 @@ test/test.ns
 </tr>
 <tr VALIGN=top>
 <td> <code>BSON</code> </td>
-<td> Output the audit events in BSON binary format to the file specified in <i>&#8211;auditPath</i>.
+<td> Output the audit events in BSON binary format to the file specified in <i>--auditPath</i>.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -722,7 +722,7 @@ test/test.ns
 <p> Printing audit events to a file in JSON format degrades server performance more than printing to a file in BSON format. </p>
 <p> <code>NOTE:</code> The <code>audit system</code> is available only in <i>MongoDB Enterprise</i>.</p>
 <dt><code>--auditPath</code></dt>
-<dd> Specifies the output file for auditing if <i>&#8211;auditDestination</i> has value of <code>file</code>. The <i>&#8211;auditPath</i> option can take either a full path name or a relative path name. </dd>
+<dd> Specifies the output file for auditing if <i>--auditDestination</i> has value of <code>file</code>. The <i>--auditPath</i> option can take either a full path name or a relative path name. </dd>
 <p> <code>NOTE:</code> The <code>audit system</code> is available only in <i>MongoDB Enterprise</i>.</p>
 <dt><code>--auditFilter</code></dt>
 <dd> Specifies the filter to limit the <i>types of operations</i> the audit system records. The option takes a document of the form: </dd>

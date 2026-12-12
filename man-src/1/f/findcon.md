@@ -25,28 +25,28 @@ description: "findcon – SELinux file context search tool"
 <h2>EXPRESSION</h2>
 <p> The following options allow the user to specify which files to print. A file must meet all specified criteria. If no expression is provided, all files are printed.</p>
 <dl>
-<dt>-t TYPE, &#8211;type=TYPE</dt>
+<dt>-t TYPE, --type=TYPE</dt>
 <dd> Search for files with a context containing the type TYPE.</dd>
-<dt>-u USER, &#8211;user=USER</dt>
+<dt>-u USER, --user=USER</dt>
 <dd> Search for files with a context containing the user USER.</dd>
-<dt>-r ROLE, &#8211;role=ROLE</dt>
+<dt>-r ROLE, --role=ROLE</dt>
 <dd> Search for files with a context containing the role ROLE.</dd>
-<dt>-m RANGE, &#8211;mls-range=RANGE</dt>
+<dt>-m RANGE, --mls-range=RANGE</dt>
 <dd> Search for files with a context with the MLS range of RANGE. Note that <code>findcon</code> ignores the SELinux translation library, if present. In addition, this flag is ignored if the <code>FCLIST</code> has no MLS information.</dd>
-<dt>&#8211;context=CONTEXT</dt>
+<dt>--context=CONTEXT</dt>
 <dd> Search for files matching this partial context. This flag overrides -t, -u, -r, and -m.</dd>
-<dt>-p PATH, &#8211;path=PATH</dt>
+<dt>-p PATH, --path=PATH</dt>
 <dd> Search for files which include PATH.</dd>
-<dt>-c CLASS, &#8211;class=CLASS</dt>
+<dt>-c CLASS, --class=CLASS</dt>
 <dd> Search only files of object class CLASS.</dd></dl>
 <h2>OPTIONS</h2>
 <p> The following additional options are available.</p>
 <dl>
-<dt>-R, &#8211;regex</dt>
-<dd> Search using regular expressions instead of exact string matching. This option does not affect the &#8211;class flag.</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-R, --regex</dt>
+<dd> Search using regular expressions instead of exact string matching. This option does not affect the --class flag.</dd>
+<dt>-h, --help</dt>
 <dd> Print help information and exit.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Print version information and exit.</dd></dl>
 <h2>PARTIAL CONTEXT</h2>
 <p> The <code>--context</code> flag specifies a partial context, which is a a colon separated list of user, role, and type. If the system supports MLS, the context may have a fourth field that gives the range. If a field is not specified or is the literal asterisk, then the query will always match the field.</p>

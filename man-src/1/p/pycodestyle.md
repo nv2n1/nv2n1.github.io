@@ -177,30 +177,30 @@ $ pycodestyle testsuite / E40.py-- format = default testsuite / E40.py : 2 : 10 
 <p>$ pycodestyle -h<br/>
 Usage: pycodestyle [options] input &#8230;<br/>
 Options:<br/>
-  &#8211;version            show program&#8217;s version number and exit<br/>
-  -h, &#8211;help           show this help message and exit<br/>
-  -v, &#8211;verbose        print status messages, or debug with -vv<br/>
-  -q, &#8211;quiet          report only file names, or nothing with -qq<br/>
-  &#8211;first              show first occurrence of each error<br/>
-  &#8211;exclude=patterns   exclude files or directories which match these comma<br/>
+  --version            show program&#8217;s version number and exit<br/>
+  -h, --help           show this help message and exit<br/>
+  -v, --verbose        print status messages, or debug with -vv<br/>
+  -q, --quiet          report only file names, or nothing with -qq<br/>
+  --first              show first occurrence of each error<br/>
+  --exclude=patterns   exclude files or directories which match these comma<br/>
                        separated patterns (default: .svn,CVS,.bzr,.hg,.git)<br/>
-  &#8211;filename=patterns  when parsing directories, only check filenames matching<br/>
+  --filename=patterns  when parsing directories, only check filenames matching<br/>
                        these comma separated patterns (default: *.py)<br/>
-  &#8211;select=errors      select errors and warnings (e.g. E,W6)<br/>
-  &#8211;ignore=errors      skip errors and warnings (e.g. E4,W)<br/>
-  &#8211;show-source        show source code for each error<br/>
-  &#8211;show-pep8          show text of PEP 8 for each error (implies &#8211;first)<br/>
-  &#8211;statistics         count errors and warnings<br/>
-  &#8211;count              print total number of errors and warnings to standard<br/>
+  --select=errors      select errors and warnings (e.g. E,W6)<br/>
+  --ignore=errors      skip errors and warnings (e.g. E4,W)<br/>
+  --show-source        show source code for each error<br/>
+  --show-pep8          show text of PEP 8 for each error (implies --first)<br/>
+  --statistics         count errors and warnings<br/>
+  --count              print total number of errors and warnings to standard<br/>
                        error and set exit code to 1 if total is not null<br/>
-  &#8211;max-line-length=n  set maximum allowed line length (default: 79)<br/>
-  &#8211;hang-closing       hang closing bracket instead of matching indentation of<br/>
+  --max-line-length=n  set maximum allowed line length (default: 79)<br/>
+  --hang-closing       hang closing bracket instead of matching indentation of<br/>
                        opening bracket&#8217;s line<br/>
-  &#8211;format=format      set the error format [default|pylint|&lt;custom&gt;]<br/>
-  &#8211;diff               report only lines changed according to the unified diff<br/>
+  --format=format      set the error format [default|pylint|&lt;custom&gt;]<br/>
+  --diff               report only lines changed according to the unified diff<br/>
                        received on STDIN<br/>
   Testing Options:<br/>
-    &#8211;benchmark        measure processing speed<br/>
+    --benchmark        measure processing speed<br/>
   Configuration:<br/>
     The project options are read from the [pep8] section of the tox.ini<br/>
     file or the setup.cfg file located in any parent folder of the path(s)<br/>

@@ -40,7 +40,7 @@ description: "gDesklets – provides an advanced architecture for desktop applet
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;configure&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Opens the configuration dialog)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Displays this text)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;check&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Dependency check for python bindings) </p>
-<p>&nbsp;[option]: &#8211;no-tray-icon&nbsp;&nbsp;&nbsp;(disables the systray icon) </p>
+<p>&nbsp;[option]: --no-tray-icon&nbsp;&nbsp;&nbsp;(disables the systray icon) </p>
 <p>&nbsp;&nbsp;If you don&#8217;t pass a command, the script will fall back to<br/>
 &nbsp;&nbsp;<code>gdesklets start</code>&nbsp;which is the default. </p>
 <h2>GDESKLETS-SHELL</h2>

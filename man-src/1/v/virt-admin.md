@@ -87,15 +87,15 @@ virt - admin[OPTION]...&lt;command&gt;[ARG]...
 <p> Each daemon server utilizes a threadpool to accomplish tasks requested by clients connected to it. Every time a client request arrives to the server, it checks whether there is a worker available to accomplish the given task or it should create a new worker for the job (rather than being destroyed, the worker becomes free once the task is finished). Creating new workers, however, is only possible when the current number of workers is still below the configured upper limit. </p>
 <p> In addition to these &#8216;standard&#8217; workers, a threadpool also contains a special set of workers called <i>priority</i> workers. Their purpose is to perform tasks that, unlike tasks carried out by normal workers, are within libvirt&#8217;s full control and libvirt guarantees that such a task cannot hang, thus will always finish. An example of such a task this would be destroying a domain:<br/>
 &nbsp;$&nbsp;virsh destroy&nbsp;&lt;domain&gt;.</dd></dl>
-<dt><code>srv-threadpool-set</code> <i>server</i> [<i>&#8211;min-workers</i> <code>count</code>] [<i>&#8211;max-workers</i> <code>count</code>] [<i>&#8211;priority-workers</i> <code>count</code>]</dt>
+<dt><code>srv-threadpool-set</code> <i>server</i> [<i>--min-workers</i> <code>count</code>] [<i>--max-workers</i> <code>count</code>] [<i>--priority-workers</i> <code>count</code>]</dt>
 <dd> Change threadpool attributes on a server. Only a fraction of all attributes as described in <i>srv-threadpool-info</i> is supported for the setter.</dd>
 <dl>
 <dl>
-<dt><i>&#8211;min-workers</i></dt>
+<dt><i>--min-workers</i></dt>
 <dd> The bottom limit to number of active workers in a threadpool.</dd>
-<dt><i>&#8211;max-workers</i></dt>
-<dd> The upper limit to number of active workers in a threadpool. If used in combination with option <i>&#8211;min-workers</i>, the value for the upper limit has to be greater than the value for the bottom limit, otherwise the command results in an error.</dd>
-<dt><i>&#8211;priority-workers</i></dt>
+<dt><i>--max-workers</i></dt>
+<dd> The upper limit to number of active workers in a threadpool. If used in combination with option <i>--min-workers</i>, the value for the upper limit has to be greater than the value for the bottom limit, otherwise the command results in an error.</dd>
+<dt><i>--priority-workers</i></dt>
 <dd> The current number of active priority workers in a threadpool.</dd></dl>
 </dl>
 <dl>
@@ -110,14 +110,14 @@ virt - admin[OPTION]...&lt;command&gt;[ARG]...
 &nbsp;nclients&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 3<br/>
 &nbsp;nclients_unauth_max : 20<br/>
 &nbsp;nclients_unauth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 0</p>
-<dt><code>srv-clients-set</code> <i>server</i> [<i>&#8211;max-clients</i> <code>count</code>] [<i>&#8211;max-unauth-clients</i> <code>count</code>]</dt>
+<dt><code>srv-clients-set</code> <i>server</i> [<i>--max-clients</i> <code>count</code>] [<i>--max-unauth-clients</i> <code>count</code>]</dt>
 <dd> Set new client-related limits on <i>server</i>.</dd>
 <dl>
 <dl>
-<dt><i>&#8211;max-clients</i></dt>
-<dd> Change the upper limit of the maximum overall number of clients connected to <i>server</i> to value <code>count</code>. The value for this limit has to be always greater than the value of <i>&#8211;max-unauth-clients</i>.</dd>
-<dt><i>&#8211;max-unauth-clients</i></dt>
-<dd> Change the upper limit of the maximum number of clients waiting for authentication, in order to be connected to <i>server</i>, to value <code>count</code>. The value for this limit has to be always lower than the value of <i>&#8211;max-clients</i>.</dd></dl>
+<dt><i>--max-clients</i></dt>
+<dd> Change the upper limit of the maximum overall number of clients connected to <i>server</i> to value <code>count</code>. The value for this limit has to be always greater than the value of <i>--max-unauth-clients</i>.</dd>
+<dt><i>--max-unauth-clients</i></dt>
+<dd> Change the upper limit of the maximum number of clients waiting for authentication, in order to be connected to <i>server</i>, to value <code>count</code>. The value for this limit has to be always lower than the value of <i>--max-clients</i>.</dd></dl>
 </dl>
 <dl>
 </dl>

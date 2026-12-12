@@ -17,23 +17,23 @@ description: "pro – Manage Ubuntu Pro services from Canonical"
 <p> Ubuntu Pro is a collection of services offered by Canonical to Ubuntu users. The Ubuntu Pro command line tool is used to attach a system to an Ubuntu Pro contract to then enable and disable services from Canonical. The available commands and services are described in more detail below. </p>
 <h2>COMMANDS</h2>
 <dl>
-<dt><code>attach</code> [&#8211;no-auto-enable] [&#8211;attach-config=/path/to/file.yaml] &lt;token&gt;</dt>
+<dt><code>attach</code> [--no-auto-enable] [--attach-config=/path/to/file.yaml] &lt;token&gt;</dt>
 <dd> Connect an Ubuntu Pro support contract to this machine. </dd>
 <p> The <i>token</i> parameter can be obtained from <a rel="nofollow" href="https://auth.contracts.canonical.com/.">https://auth.contracts.canonical.com/.</a> </p>
-<p> The <i>&#8211;attach-config</i> option can be used to provide a file with the token and optionally, a list of services to enable after attaching. The <i>token</i> parameter should not be used if this option is provided. An attach config file looks like the following:<br/>
+<p> The <i>--attach-config</i> option can be used to provide a file with the token and optionally, a list of services to enable after attaching. The <i>token</i> parameter should not be used if this option is provided. An attach config file looks like the following:<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;token: YOUR_TOKEN_HERE&nbsp;&nbsp;#&nbsp;required<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;enable_services:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;optional list of service names to auto-enable<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; esm-infra<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; esm-apps<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; cis </p>
-<p> The optional <i>&#8211;no-auto-enable</i> flag will disable the automatic enablement of recommended entitlements which usually happens immediately after a successful attach. </p>
+<p> The optional <i>--no-auto-enable</i> flag will disable the automatic enablement of recommended entitlements which usually happens immediately after a successful attach. </p>
 <p> The exit code can be:<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;0: on successful attach<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;1: in case of any error while trying to attach<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;2: if the machine is already attached </p>
 <dt><code>collect-logs [-o &lt;file&gt;| --output &lt;file&gt;]</code></dt>
 <dd> Create a tarball with all relevant logs and debug data. </dd>
-<p> The <i>&#8211;output</i> parameter defines the path to the tarball. If not provided, the file is saved as <code>ua_logs.tar.gz</code> in the current directory. </p>
+<p> The <i>--output</i> parameter defines the path to the tarball. If not provided, the file is saved as <code>ua_logs.tar.gz</code> in the current directory. </p>
 <dt><code>detach</code></dt>
 <dd> Remove the Ubuntu Pro support contract from this machine. This also disables all enabled services that can be. </dd>
 <dt><code>disable</code> [cc-eal|cis|esm|fips|fips-updates|livepatch|ros|ros-updates]</dt>
@@ -51,7 +51,7 @@ description: "pro – Manage Ubuntu Pro services from Canonical"
 <dd> Refresh contract and service details from Canonical. </dd>
 <dt><code>security-status</code></dt>
 <dd> Show security updates for packages in the system, including all available ESM related content. </dd>
-<dt><code>status</code> [&#8211;format=tabular|json|yaml] [&#8211;simulate-with-token TOKEN] [&#8211;all]</dt>
+<dt><code>status</code> [--format=tabular|json|yaml] [--simulate-with-token TOKEN] [--all]</dt>
 <dd> Report current status of Ubuntu Pro services on system. </dd>
 <p> This shows whether this machine is attached to an Ubuntu Pro support contract. When attached, the report includes the specific support contract details including contract name, expiry dates, and the status of each service on this system. </p>
 <p> The attached status output has four columns: </p>
@@ -61,8 +61,8 @@ description: "pro – Manage Ubuntu Pro services from Canonical"
 <p> <code>DESCRIPTION</code>: a brief description of the service </p>
 <p> The unattached status output instead has three columns. <code>SERVICE</code> and <code>DESCRIPTION</code> are the same as above, and there is the addition of: </p>
 <p> <code>AVAILABLE</code>: whether this service would be available if this machine were attached. The possible values are <i>yes</i> or <i>no</i>. </p>
-<p> If &#8211;simulate-with-token is used, then the output has five columns. <code>SERVICE</code>, <code>AVAILABLE</code>, <code>ENTITLED</code> and <code>DESCRIPTION</code> are the same as mentioned above, and <code>AUTO_ENABLED</code> shows whether the service is set to be enabled when that token is attached. </p>
-<p> If the &#8211;all flag is set, beta and unavailable services are also listed in the output. </p>
+<p> If --simulate-with-token is used, then the output has five columns. <code>SERVICE</code>, <code>AVAILABLE</code>, <code>ENTITLED</code> and <code>DESCRIPTION</code> are the same as mentioned above, and <code>AUTO_ENABLED</code> shows whether the service is set to be enabled when that token is attached. </p>
+<p> If the --all flag is set, beta and unavailable services are also listed in the output. </p>
 <dt><code>version</code></dt>
 <dd> Show version of the Ubuntu Pro package. </dd>
 </dl>

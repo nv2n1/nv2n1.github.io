@@ -29,7 +29,7 @@ git http - fetch[-c][-t][-a][-d][-v][-w filename][--recover][--stdin | --packfil
 <p> -w &lt;filename&gt;</p>
 <dl>
 <dd> Writes the commit-id into the filename under $GIT_DIR/refs/&lt;filename&gt; on the local end after the transfer is complete.</dd></dl>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl>
 <dd> Instead of a commit id on the command line (which is not expected in this case), <i>git http-fetch</i> expects lines on stdin in the format </dd>
 <dl>
@@ -39,13 +39,13 @@ git http - fetch[-c][-t][-a][-d][-v][-w filename][--recover][--stdin | --packfil
 </pre>
 </dd></dl>
 </dl>
-<p> &#8211;packfile=&lt;hash&gt;</p>
+<p> --packfile=&lt;hash&gt;</p>
 <dl>
-<dd> For internal use only. Instead of a commit id on the command line (which is not expected in this case), <i>git http-fetch</i> fetches the packfile directly at the given URL and uses index-pack to generate corresponding .idx and .keep files. The hash is used to determine the name of the temporary file and is arbitrary. The output of index-pack is printed to stdout. Requires &#8211;index-pack-args.</dd></dl>
-<p> &#8211;index-pack-args=&lt;args&gt;</p>
+<dd> For internal use only. Instead of a commit id on the command line (which is not expected in this case), <i>git http-fetch</i> fetches the packfile directly at the given URL and uses index-pack to generate corresponding .idx and .keep files. The hash is used to determine the name of the temporary file and is arbitrary. The output of index-pack is printed to stdout. Requires --index-pack-args.</dd></dl>
+<p> --index-pack-args=&lt;args&gt;</p>
 <dl>
 <dd> For internal use only. The command to run on the contents of the downloaded pack. Arguments are URL-encoded separated by spaces.</dd></dl>
-<p> &#8211;recover</p>
+<p> --recover</p>
 <dl>
 <dd> Verify that everything reachable from target is fetched. Used after an earlier fetch is interrupted.</dd></dl>
 <h2>GIT</h2>

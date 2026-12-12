@@ -12,7 +12,7 @@ description: "gdk-pixbuf-csource – C code generation utility for GdkPixbuf ima
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>gdk-pixbuf-csource</code> [OPTION&#8230;] [IMAGE]</dt>
-<dt> <code>gdk-pixbuf-csource</code> [OPTION&#8230;] &#8211;build-list [[NAME]&nbsp;[IMAGE]&#8230;]</dt></dl>
+<dt> <code>gdk-pixbuf-csource</code> [OPTION&#8230;] --build-list [[NAME]&nbsp;[IMAGE]&#8230;]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>gdk-pixbuf-csource</code></p>
 <dd>is a small utility that generates C code containing images, useful for compiling images directly into programs. </dd>

@@ -33,14 +33,14 @@ description: "enca — detect and convert encoding of text files"
 <dd>
 <p> enca -L ru file.htm</dd></dl>
 <p> and find out it&#8217;s KOI8-R (for example). Be warned, currently there are not many supported languages (see section <code>LANGUAGES</code>). </p>
-<p> Another warning concerns the fact several Enca&#8217;s features, namely its charset conversion capabilities, strongly depend on what other tools are installed on your system (see section <code>CONVERSION)</code>&#8211;run</p>
+<p> Another warning concerns the fact several Enca&#8217;s features, namely its charset conversion capabilities, strongly depend on what other tools are installed on your system (see section <code>CONVERSION)</code>--run</p>
 <dl>
 <dd>
-<p> enca &#8211;version</dd></dl>
+<p> enca --version</dd></dl>
 <p> to get list of features (see section <code>FEATURES</code>). Also try</p>
 <dl>
 <dd>
-<p> enca &#8211;help</dd></dl>
+<p> enca --help</dd></dl>
 <p> to get description of all other Enca options (and to find the rest of this manual page redundant).</p>
 <h2>DESCRIPTION</h2>
 <p> Enca reads given text files, or standard input when none are given, and uses knowledge about their language (must be supported by you) and a mixture of parsing, statistical analysis, guessing and black magic to determine their encodings, which it then prints to standard output (or it confesses it doesn&#8217;t have any idea what the encoding could be). By default, Enca presents results as a multiline human-readable descriptions, several other formats are available&#8211;see Output type selectors below. </p>
@@ -97,22 +97,22 @@ description: "enca — detect and convert encoding of text files"
 <dt><code>-L</code>, <code>--language=</code><i>LANG</i></dt>
 <dd> Sets language of input files to <i>LANG</i>. </dd>
 <p> More precisely, <i>LANG</i> can be any valid locale name (or alias with +locale-alias feature) of some supported language. You can also specify `none&#8217; as language name, only multibyte encodings are recognised then. Run </p>
-<p> enca &#8211;list languages </p>
+<p> enca --list languages </p>
 <p> to get list of supported languages. When you don&#8217;t specify any language Enca tries to guess your language from locale settings and assumes input files use this language. See section <code>LANGUAGES</code> for details.</dl>
 <h3>Conversion parameters</h3>
 <p> give you finer control of how charset conversion will be performed. They don&#8217;t affect anything when <code>-x</code> is not specified as output type. Please see section <code>CONVERSION</code> for the gory conversion details.</p>
 <dl>
 <dt><code>-C</code>, <code>--try-converters=</code><i>LIST</i></dt>
 <dd> Appends comma separated <i>LIST</i> to the list of converters that will be tried when you ask for conversion. Their names can be abbreviated as long as they are unambiguous. Run </dd>
-<p> enca &#8211;list converters </p>
+<p> enca --list converters </p>
 <p> to get list of all valid converter names (and see section <code>CONVERSION</code> for their description). </p>
 <p> The default list depends on how Enca has been compiled, run </p>
-<p> enca &#8211;help </p>
+<p> enca --help </p>
 <p> to find out default converter list. </p>
 <p> Note the default list is used only when you don&#8217;t specify <code>-C</code> at all. Otherwise, the list is built as if it were initially empty and every <code>-C</code> adds new converter(s) to it. Moreover, specifying <code>none</code> as converter name causes clearing the converter list.</p>
 <dt><code>-E</code>, <code>--external-converter-program=</code><i>PATH</i></dt>
 <dd> Sets external converter program name to <i>PATH</i>. Default external converter depends on how enca has been complied, and the possibility to use external converters may not be available at all. Run </dd>
-<p> enca &#8211;help </p>
+<p> enca --help </p>
 <p> to find out default converter program in your enca build.</dl>
 <h3>General options</h3>
 <p> don&#8217;t fit to other option categories&#8230;</p>
@@ -153,14 +153,14 @@ description: "enca — detect and convert encoding of text files"
 <p> is the simplest and far the fastest of all, can perform only a few byte-to-byte conversions and modifies files directly in place (may be considered dangerous, but is pretty efficient). You can get list of all encodings it can convert with</p>
 <dl>
 <dd>
-<p> enca &#8211;list built-in</dd></dl>
+<p> enca --list built-in</dd></dl>
 <p> Beside speed, its main advantage (and also disadvantage) is that it doesn&#8217;t care: it simply converts characters having a representation in target encoding, doesn&#8217;t touch anything else and never prints any error message. </p>
 <p> This converter can be specified as <code>built-in</code> with <code>-C</code>. </p>
 <h3>Librecode converter</h3>
 <p> is an interface to GNU recode library, that does the actual recoding job. It may or may not be compiled in; run</p>
 <dl>
 <dd>
-<p> enca &#8211;version</dd></dl>
+<p> enca --version</dd></dl>
 <p> to find out its availability in your enca build (feature +librecode-interface). </p>
 <p> You should be familiar with <i><a href="/docs/linux/man/1-recode/">recode</a></i>(1) before using it, since recode is a quite sophisticated and powerful charset conversion tool. You may run into problems using it together with Enca particularly because Enca&#8217;s support for surfaces not 100% compatible, because recode tries too hard to make the transformation reversible, because it sometimes silently ignores I/O errors, and because it&#8217;s incredibly buggy. Please see GNU recode info pages for details about recode library. </p>
 <p> This converter can be specified as <code>librecode</code> with <code>-C</code>. </p>
@@ -168,7 +168,7 @@ description: "enca — detect and convert encoding of text files"
 <p> is an interface to the UNIX98 <i>iconv</i>(3) conversion functions, that do the actual recoding job. It may or may not be compiled in; run</p>
 <dl>
 <dd>
-<p> enca &#8211;version</dd></dl>
+<p> enca --version</dd></dl>
 <p> to find out its availability in your enca build (feature +iconv-interface). </p>
 <p> While iconv is present on most today systems it only rarely offer some useful set of available conversions, the only notable exception being iconv from GNU libc. It is usually quite picky about surfaces, too (while, at the same time, not implementing surface conversion). It however probably represents the only standard(ized) tool able to perform conversion from/to Unicode. Please see iconv documentation about for details about its capabilities on your particular system. </p>
 <p> This converter can be specified as <code>iconv</code> with <code>-C</code>. </p>
@@ -200,11 +200,11 @@ description: "enca — detect and convert encoding of text files"
 <p> You can get list of recognised character sets with</p>
 <dl>
 <dd>
-<p> enca &#8211;list charsets</dd></dl>
+<p> enca --list charsets</dd></dl>
 <p> and using <code>--name</code> parameter you can select any name you want to be used in the listing. You can also list all surfaces with</p>
 <dl>
 <dd>
-<p> enca &#8211;list surfaces</dd></dl>
+<p> enca --list surfaces</dd></dl>
 <p> Encoding and surface names are case insensitive and non-alphanumeric characters are not taken into account. However, non-alphanumeric characters are mostly not allowed at all. The only allowed are: `-&#8216;, `_&#8217;, `.&#8217;, `:&#8217;, and~`/&#8217; (as charset/surface separator). So `ibm852&#8242; and `IBM-852&#8242; are the same, while `IBM 852&#8242; is not accepted. </p>
 <h3>Charsets</h3>
 <p> Following list of recognised charsets uses Enca&#8217;s names (<code>-e</code>) and verbal descriptions as reported by Enca (<code>-f</code>): </p>
@@ -591,7 +591,7 @@ description: "enca — detect and convert encoding of text files"
 <p> Several Enca&#8217;s features depend on what is available on your system and how it was compiled. You can get their list with</p>
 <dl>
 <dd>
-<p> enca &#8211;version</dd></dl>
+<p> enca --version</dd></dl>
 <p> Plus sign before a feature name means it&#8217;s available, minus sign means this build lacks the particular feature. </p>
 <p> <code>librecode-interface</code>. Enca has interface to GNU recode library charset conversion functions. </p>
 <p> <code>iconv-interface</code>. Enca has interface to UNIX98 iconv charset conversion functions. </p>

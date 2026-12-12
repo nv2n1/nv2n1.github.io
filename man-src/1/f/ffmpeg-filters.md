@@ -6117,7 +6117,7 @@ amovie = right.mp3[r];<br/>
 <dt><code>tensorflow</code></dt>
 <dd> TensorFlow backend. To enable this backend you need to install the TensorFlow for C library (see &lt;<code><a rel="nofollow" href="https://www.tensorflow.org/install/install_c">https://www.tensorflow.org/install/install_c</a></code>&gt;) and configure FFmpeg with <tt>&quot;--enable-libtensorflow&quot;</tt></dd>
 <dt><code>openvino</code></dt>
-<dd> OpenVINO backend. To enable this backend you need to build and install the OpenVINO for C library (see &lt;<code><a rel="nofollow" href="https://github.com/openvinotoolkit/openvino/blob/master/build-instruction.md">https://github.com/openvinotoolkit/openvino/blob/master/build-instruction.md</a></code>&gt;) and configure FFmpeg with <tt>&quot;--enable-libopenvino&quot;</tt> (&#8211;extra-cflags=-I&#8230; &#8211;extra-ldflags=-L&#8230; might be needed if the header files and libraries are not installed into system path)</dd></dl>
+<dd> OpenVINO backend. To enable this backend you need to build and install the OpenVINO for C library (see &lt;<code><a rel="nofollow" href="https://github.com/openvinotoolkit/openvino/blob/master/build-instruction.md">https://github.com/openvinotoolkit/openvino/blob/master/build-instruction.md</a></code>&gt;) and configure FFmpeg with <tt>&quot;--enable-libopenvino&quot;</tt> (--extra-cflags=-I&#8230; --extra-ldflags=-L&#8230; might be needed if the header files and libraries are not installed into system path)</dd></dl>
 </dl>
 <dl>
 <dd>

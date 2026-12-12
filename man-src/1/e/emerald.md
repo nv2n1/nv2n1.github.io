@@ -15,11 +15,11 @@ description: "emerald – The Emerald Windows Decorator"
 <p> <i>emerald</i> emerald is the windows decorator of the beryl project. .</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;replace</dt>
+<dt>--replace</dt>
 <dd> Replaces a current running decorator</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> outputs the current version of <i>emerald</i></dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> short usage statement about <i>emerald</i></dd></dl>
 <h2>SIGNALS</h2>
 <dl>

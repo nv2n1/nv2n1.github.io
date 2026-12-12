@@ -42,7 +42,7 @@ description: "dia – a diagram drawing program"
 </dl>
 <p> <code>-L </code><i>LAYER,LAYER,&#8230;</i> <code>--show-layers=</code><i>LAYER,LAYER,&#8230;</i></p>
 <dl>
-<dd> Only include specified layers when exporting. Layers can be specified either as a layer name, the layer number or a numeric range X-Y of layers. &#8211;show-layers=background,2-5 shows the layer named background and layers 2-5, &#8211;show-layers=2- shows layers 2 and up.</dd></dl>
+<dd> Only include specified layers when exporting. Layers can be specified either as a layer name, the layer number or a numeric range X-Y of layers. --show-layers=background,2-5 shows the layer named background and layers 2-5, --show-layers=2- shows layers 2 and up.</dd></dl>
 <p> <code>-t </code><i>FORMAT</i> <code>--export-to-format=</code><i>FORMAT</i></p>
 <dl>
 <dd> Export loaded file in FORMAT and exit. Format are described below.</dd></dl>

@@ -31,13 +31,13 @@ description: "loggen – Generate syslog messages at a specified rate"
 <p> <code>--active-connections &lt;number-of-connections&gt;</code></p>
 <dl>
 <dd> Number of connections <code>loggen</code> will use to send messages to the destination. This option is usable only when using TCP or TLS connections to the destination. Default value: 1 </dd>
-<p> The <code>loggen</code> utility waits until every connection is established before starting to to send messages. See also the <i>&#8211;idle-connections</i> option.</dl>
+<p> The <code>loggen</code> utility waits until every connection is established before starting to to send messages. See also the <i>--idle-connections</i> option.</dl>
 <p> <code>--csv</code> or <code>-C</code></p>
 <dl>
 <dd> Send the statistics of the sent messages to stdout as CSV. This can be used for plotting the message rate.</dd></dl>
 <p> <code>--dgram</code> or <code>-D</code></p>
 <dl>
-<dd> Use datagram socket (UDP or unix-dgram) to send the messages to the target. Requires the <i>&#8211;inet</i> option as well.</dd></dl>
+<dd> Use datagram socket (UDP or unix-dgram) to send the messages to the target. Requires the <i>--inet</i> option as well.</dd></dl>
 <p> <code>--dont-parse</code> or <code>-d</code></p>
 <dl>
 <dd> Do not parse the lines read from the input files, send them as received.</dd></dl>
@@ -46,24 +46,24 @@ description: "loggen – Generate syslog messages at a specified rate"
 <dd> Display a brief help message.</dd></dl>
 <p> <code>--idle-connections &lt;number-of-connections&gt;</code></p>
 <dl>
-<dd> Number of idle connections <code>loggen</code> will establish to the destination. Note that <code>loggen</code> will not send any messages on idle connections, but the connection is kept open using keep-alive messages. This option is usable only when using TCP or TLS connections to the destination. See also the <i>&#8211;active-connections</i> option. Default value: 0</dd></dl>
+<dd> Number of idle connections <code>loggen</code> will establish to the destination. Note that <code>loggen</code> will not send any messages on idle connections, but the connection is kept open using keep-alive messages. This option is usable only when using TCP or TLS connections to the destination. See also the <i>--active-connections</i> option. Default value: 0</dd></dl>
 <p> <code>--inet</code> or <code>-i</code></p>
 <dl>
-<dd> Use the TCP (by default) or UDP (when used together with the <i>&#8211;dgram</i> option) protocol to send the messages to the target.</dd></dl>
+<dd> Use the TCP (by default) or UDP (when used together with the <i>--dgram</i> option) protocol to send the messages to the target.</dd></dl>
 <p> <code>--interval &lt;seconds&gt;</code> or <code>-I &lt;seconds&gt;</code></p>
 <dl>
 <dd> The number of seconds <code>loggen</code> will run. Default value: 10 </dd>
-<p> Note that when the <i>&#8211;interval</i> and <i>&#8211;number</i> are used together, <code>loggen</code> will send messages until the period set in <i>&#8211;interval</i> expires or the amount of messages set in <i>&#8211;number</i> is reached, whichever happens first.</dl>
+<p> Note that when the <i>--interval</i> and <i>--number</i> are used together, <code>loggen</code> will send messages until the period set in <i>--interval</i> expires or the amount of messages set in <i>--number</i> is reached, whichever happens first.</dl>
 <p> <code>--ipv6</code> or <code>-6</code></p>
 <dl>
 <dd> Specify the destination using its IPv6 address. Note that the destination must have a real IPv6 address.</dd></dl>
 <p> <code>--loop-reading</code> or <code>-l</code></p>
 <dl>
-<dd> Read the file specified in <i>&#8211;read-file</i> option in loop: loggen will start reading from the beginning of the file when it reaches the end of the file.</dd></dl>
+<dd> Read the file specified in <i>--read-file</i> option in loop: loggen will start reading from the beginning of the file when it reaches the end of the file.</dd></dl>
 <p> <code>--number &lt;number-of-messages&gt;</code> or <code>-n &lt;number-of-messages&gt;</code></p>
 <dl>
 <dd> Number of messages to generate. </dd>
-<p> Note that when the <i>&#8211;interval</i> and <i>&#8211;number</i> are used together, <code>loggen</code> will send messages until the period set in <i>&#8211;interval</i> expires or the amount of messages set in <i>&#8211;number</i> is reached, whichever happens first.</dl>
+<p> Note that when the <i>--interval</i> and <i>--number</i> are used together, <code>loggen</code> will send messages until the period set in <i>--interval</i> expires or the amount of messages set in <i>--number</i> is reached, whichever happens first.</dl>
 <p> <code>--no-framing</code> or <code>-F</code></p>
 <dl>
 <dd> Do not use the framing of the IETF-syslog protocol style, even if the <i>syslog-proto</i> option is set.</dd></dl>
@@ -75,24 +75,24 @@ description: "loggen – Generate syslog messages at a specified rate"
 <dd> The number of messages generated per second for every active connection. Default value: 1000</dd></dl>
 <p> <code>--read-file &lt;filename&gt;</code> or <code>-R &lt;filename&gt;</code></p>
 <dl>
-<dd> Read the messages from a file and send them to the target. See also the <i>&#8211;skip-tokens</i> option. </dd>
+<dd> Read the messages from a file and send them to the target. See also the <i>--skip-tokens</i> option. </dd>
 <p> Specify <i>&#8211;</i> as the input file to read messages from the standard input (stdio). Note that when reading messages from the standard input, <code>loggen</code> can only use a single thread. The <i>-R &#8211;</i> parameters must be placed at end of command, like: <code>loggen 127.0.0.1 1061 --read-file --</code></dl>
 <p>&nbsp;&nbsp;Send the given sdata&nbsp;(e.g.&nbsp;&quot;[test name=\&quot;value\&quot;])&nbsp;in case of syslog-proto<br/>
 &nbsp;&nbsp;.PP <code>--sdata &lt;data-to-send&gt;</code> or <code>-p &lt;data-to-send&gt;</code></p>
 <dl>
-<dd> Send the argument of the <i>&#8211;sdata</i> option as the SDATA part of IETF-syslog (RFC5424 formatted) messages. Use it together with the <i>&#8211;syslog-proto</i> option. For example: <i>&#8211;sdata &quot;[test name=\&quot;value\&quot;]</i></dd></dl>
+<dd> Send the argument of the <i>--sdata</i> option as the SDATA part of IETF-syslog (RFC5424 formatted) messages. Use it together with the <i>--syslog-proto</i> option. For example: <i>--sdata &quot;[test name=\&quot;value\&quot;]</i></dd></dl>
 <p> <code>--size &lt;message-size&gt;</code> or <code>-s &lt;message-size&gt;</code></p>
 <dl>
 <dd> The size of a syslog message in bytes. Default value: 256. Minimum value: 127 bytes, maximum value: 8192 bytes.</dd></dl>
 <p> <code>--skip-tokens &lt;number&gt;</code></p>
 <dl>
-<dd> Skip the specified number of space-separated tokens (words) at the beginning of every line. For example, if the messages in the file look like <i>foo bar message</i>, <i>&#8211;skip-tokens 2</i> skips the <i>foo bar</i> part of the line, and sends only the <i>message</i> part. Works only when used together with the <i>&#8211;read-file</i> parameter. Default value: 3</dd></dl>
+<dd> Skip the specified number of space-separated tokens (words) at the beginning of every line. For example, if the messages in the file look like <i>foo bar message</i>, <i>--skip-tokens 2</i> skips the <i>foo bar</i> part of the line, and sends only the <i>message</i> part. Works only when used together with the <i>--read-file</i> parameter. Default value: 3</dd></dl>
 <p> <code>--stream</code> or <code>-S</code></p>
 <dl>
 <dd> Use a stream socket (TCP or unix-stream) to send the messages to the target.</dd></dl>
 <p> <code>--syslog-proto</code> or <code>-P</code></p>
 <dl>
-<dd> Use the new IETF-syslog message format as specified in RFC5424. By default, loggen uses the legacy BSD-syslog message format (as described in RFC3164). See also the <i>&#8211;no-framing</i> option.</dd></dl>
+<dd> Use the new IETF-syslog message format as specified in RFC5424. By default, loggen uses the legacy BSD-syslog message format (as described in RFC3164). See also the <i>--no-framing</i> option.</dd></dl>
 <p> <code>--unix &lt;/path/to/socket&gt;</code> or <code>-x &lt;/path/to/socket&gt;</code></p>
 <dl>
 <dd> Use a UNIX domain socket to send the messages to the target.</dd></dl>

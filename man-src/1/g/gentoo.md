@@ -10,7 +10,7 @@ description: "gentoo – A highly configurable file manager for X"
 
 <p> gentoo &#8211; A highly configurable file manager for X</p>
 <h2>SYNOPSIS</h2>
-<p> gentoo [&#8211;version] [&#8211;root-ok] [&#8211;no-rc] [&#8211;no-gtkrc] [&#8211;no-fam] [&#8211;left=path] [&#8211;right=path]</p>
+<p> gentoo [--version] [--root-ok] [--no-rc] [--no-gtkrc] [--no-fam] [--left=path] [--right=path]</p>
 <h2>DESCRIPTION</h2>
 <p> gentoo is a file manager for Linux and compatible systems. It allows you to interactively navigate your file system using the mouse, and also to perform various fairly standard operations (such as copy, move, rename, &#8230;) on the files and directories contained therein. </p>
 <p> gentoo always shows you the contents of two directories at once. Each of these is displayed in its own scrollable list, called a pane. At any time, exactly one pane is the <i>current</i> pane, and has a highlighted bar running across its top region. The current pane acts as the source for all file operations, while the other pane is the destination. You can select rows in panes using selection methods of varying complexity (from simply clicking a row, to selecting rows by name using a regular expression). Once you have a selection, you can click a button to perform some command on the selected files. </p>
@@ -44,7 +44,7 @@ description: "gentoo – A highly configurable file manager for X"
 <p> The actual paths shown in the two panes upon start-up can be controlled in various ways. There are four ways of getting a path to show up in pane. In order of decreasing priority, they are:</p>
 <dl>
 <dt>1. Command-line Argument</dt>
-<dd> Using the &#8211;left and &#8211;right (or their short forms, -1 and -2) command-line arguments overrides any other setting.</dd>
+<dd> Using the --left and --right (or their short forms, -1 and -2) command-line arguments overrides any other setting.</dd>
 <dt>2. Configured Default Directory</dt>
 <dd> If no command-line argument is present, and the &quot;Default Directory&quot; configuration option is set, that directory is used.</dd>
 <dt>3. Most Recently Visited Directory</dt>

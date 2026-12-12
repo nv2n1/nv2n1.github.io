@@ -26,7 +26,7 @@ description: "gpgv – Verify OpenPGP signatures"
 <dt><code>--quiet</code></dt>
 <dd> <code>-q</code> Try to be as quiet as possible. </dd>
 <dt><code>--keyring </code><i>file</i></dt>
-<dd> Add <i>file</i> to the list of keyrings. If <i>file</i> begins with a tilde and a slash, these are replaced by the HOME directory. If the filename does not contain a slash, it is assumed to be in the home-directory (&quot;~/.gnupg&quot; if &#8211;homedir is not used). </dd>
+<dd> Add <i>file</i> to the list of keyrings. If <i>file</i> begins with a tilde and a slash, these are replaced by the HOME directory. If the filename does not contain a slash, it is assumed to be in the home-directory (&quot;~/.gnupg&quot; if --homedir is not used). </dd>
 <dt><code>--output </code><i>file</i></dt>
 <dd> <code>-o </code><i>file</i> Write output to <i>file</i>; to write to stdout use <code>--</code>. This option can be used to get the signed text from a cleartext or binary signature; it also works for detached signatures, but in that case this option is in general not useful. Note that an existing file will be overwritten. </dd>
 <dt><code>--status-fd </code><i>n</i></dt>

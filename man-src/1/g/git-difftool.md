@@ -16,36 +16,36 @@ git difftool[&lt;options&gt;][&lt;commit&gt;[&lt;commit&gt;]][--][&lt;path&gt;..
 <h2>DESCRIPTION</h2>
 <p> <i>git difftool</i> is a Git command that allows you to compare and edit files between revisions using common diff tools. <i>git difftool</i> is a frontend to <i>git diff</i> and accepts the same options and arguments. See <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1).</p>
 <h2>OPTIONS</h2>
-<p> -d, &#8211;dir-diff</p>
+<p> -d, --dir-diff</p>
 <dl>
 <dd> Copy the modified files to a temporary location and perform a directory diff on them. This mode never prompts before launching the diff tool.</dd></dl>
-<p> -y, &#8211;no-prompt</p>
+<p> -y, --no-prompt</p>
 <dl>
 <dd> Do not prompt before launching a diff tool.</dd></dl>
-<p> &#8211;prompt</p>
+<p> --prompt</p>
 <dl>
 <dd> Prompt before each invocation of the diff tool. This is the default behaviour; the option is provided to override any configuration settings.</dd></dl>
-<p> &#8211;rotate-to=&lt;file&gt;</p>
+<p> --rotate-to=&lt;file&gt;</p>
 <dl>
 <dd> Start showing the diff for the given path, the paths before it will move to end and output.</dd></dl>
-<p> &#8211;skip-to=&lt;file&gt;</p>
+<p> --skip-to=&lt;file&gt;</p>
 <dl>
 <dd> Start showing the diff for the given path, skipping all the paths before it.</dd></dl>
-<p> -t &lt;tool&gt;, &#8211;tool=&lt;tool&gt;</p>
+<p> -t &lt;tool&gt;, --tool=&lt;tool&gt;</p>
 <dl>
 <dd> Use the diff tool specified by &lt;tool&gt;. Valid values include emerge, kompare, meld, and vimdiff. Run <code>git difftool --tool-help</code> for the list of valid &lt;tool&gt; settings. </dd>
 <p> If a diff tool is not specified, <i>git difftool</i> will use the configuration variable <code>diff.tool</code>. If the configuration variable <code>diff.tool</code> is not set, <i>git difftool</i> will pick a suitable default. </p>
 <p> You can explicitly provide a full path to the tool by setting the configuration variable <code>difftool.&lt;tool&gt;.path</code>. For example, you can configure the absolute path to kdiff3 by setting <code>difftool.kdiff3.path</code>. Otherwise, <i>git difftool</i> assumes the tool is available in PATH. </p>
 <p> Instead of running one of the known diff tools, <i>git difftool</i> can be customized to run an alternative program by specifying the command line to invoke in a configuration variable <code>difftool.&lt;tool&gt;.cmd</code>. </p>
 <p> When <i>git difftool</i> is invoked with this tool (either through the <code>-t</code> or <code>--tool</code> option or the <code>diff.tool</code> configuration variable) the configured command line will be invoked with the following variables available: <code>$LOCAL</code> is set to the name of the temporary file containing the contents of the diff pre-image and <code>$REMOTE</code> is set to the name of the temporary file containing the contents of the diff post-image. <code>$MERGED</code> is the name of the file which is being compared. <code>$BASE</code> is provided for compatibility with custom merge tool commands and has the same value as <code>$MERGED</code>.</dl>
-<p> &#8211;tool-help</p>
+<p> --tool-help</p>
 <dl>
 <dd> Print a list of diff tools that may be used with <code>--tool</code>.</dd></dl>
 <p> &#8211;[no-]symlinks</p>
 <dl>
 <dd> <i>git difftool</i>&#8216;s default behavior is create symlinks to the working tree when run in <code>--dir-diff</code> mode and the right-hand side of the comparison yields the same content as the file in the working tree. </dd>
 <p> Specifying <code>--no-symlinks</code> instructs <i>git difftool</i> to create copies instead. <code>--no-symlinks</code> is the default on Windows.</dl>
-<p> -x &lt;command&gt;, &#8211;extcmd=&lt;command&gt;</p>
+<p> -x &lt;command&gt;, --extcmd=&lt;command&gt;</p>
 <dl>
 <dd> Specify a custom command for viewing diffs. <i>git-difftool</i> ignores the configured defaults and runs <code>$command $LOCAL $REMOTE</code> when this option is specified. Additionally, <code>$BASE</code> is set in the environment.</dd></dl>
 <p> -g, &#8211;[no-]gui</p>

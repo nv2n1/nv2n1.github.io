@@ -15,7 +15,7 @@ description: "opaesmanalysis"
 <p>opaesmanalysis [-b|-e] [-s] [-d <i>dir</i>] [-G <i>esmchassisfile</i>] [-E#8217#160;&#8217;<i>esmchassis</i>&#8216;]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text.</dd>
 <dt>-b</dt>
 <dd>Baseline mode. Default is the compare/check mode.</dd>

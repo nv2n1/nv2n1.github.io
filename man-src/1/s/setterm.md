@@ -18,7 +18,7 @@ description: "setterm – set terminal attributes"
 <p> Below, an <i>8-color</i> can be <code>black</code>, <code>red</code>, <code>green</code>, <code>yellow</code>, <code>blue</code>, <code>magenta</code>, <code>cyan</code>, or <code>white</code>. </p>
 <p> A <i>16-color</i> can be an <i>8-color</i>, or <code>grey</code>, or <code>bright</code> followed by <code>red</code>, <code>green</code>, <code>yellow</code>, <code>blue</code>, <code>magenta</code>, <code>cyan</code>, or <code>white</code>. </p>
 <p> The various color options may be set independently, at least on virtual consoles, though the results of setting multiple modes (for example, <code>--underline</code> and <code>--half-bright</code>) are hardware-dependent. </p>
-<p> The optional arguments require &#8216;=&#8217; (equals sign) and not space between the option and the argument. For example &#8211;option=argument. </p>
+<p> The optional arguments require &#8216;=&#8217; (equals sign) and not space between the option and the argument. For example --option=argument. </p>
 <p> <code>--appcursorkeys</code> on|off</p>
 <dl>
 <dd> Sets Cursor Key Application Mode on or off. When on, ESC O A, ESC O B, etc. will be sent for the cursor keys instead of ESC [ A, ESC [ B, etc. See the <i>vi and Cursor-Keys</i> section of the <i>Text-Terminal-HOWTO</i> for how this can cause problems for <code>vi</code> users. Virtual consoles only.</dd></dl>

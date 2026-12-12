@@ -62,12 +62,12 @@ mongofiles &lt;options&gt; &lt;commands&gt; &lt;filename&gt;
 <dt><code>--sslPEMKeyFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the <code>.pem</code> file that contains both the SSL certificate and key. Specify the file name of the <code>.pem</code> file using relative or absolute paths. </p>
-<p> This option is required when using the <i>&#8211;ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
+<p> This option is required when using the <i>--ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslPEMKeyPassword &lt;value&gt;</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>&#8211;sslPEMKeyFile</i>). Use <i>&#8211;sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongofiles</code> will redact the password from all logging and reporting output. </p>
-<p> If the private key in the PEM file is encrypted and you do not specify <i>&#8211;sslPEMKeyPassword</i>, <code>mongofiles</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
+<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>--sslPEMKeyFile</i>). Use <i>--sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongofiles</code> will redact the password from all logging and reporting output. </p>
+<p> If the private key in the PEM file is encrypted and you do not specify <i>--sslPEMKeyPassword</i>, <code>mongofiles</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslCRLFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
@@ -79,7 +79,7 @@ mongofiles &lt;options&gt; &lt;commands&gt; &lt;filename&gt;
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslFIPSMode</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Directs <code>mongofiles</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>&#8211;sslFIPSMode</i>. </p>
+<p> Directs <code>mongofiles</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>--sslFIPSMode</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--username &lt;username&gt;, -u</code></dt>
 <dd> Specifies a username with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--password</code> and <code>--authenticationDatabase</code> options.</dd>
@@ -87,16 +87,16 @@ mongofiles &lt;options&gt; &lt;commands&gt; &lt;filename&gt;
 <dd> Specifies a password with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--username</code> and <code>--authenticationDatabase</code> options.</dd>
 <dt><code>--authenticationDatabase &lt;dbname&gt;</code></dt>
 <dd> New in version 2.4. </dd>
-<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongofiles</code> assumes that the database specified as the argument to the <i>&#8211;db</i> option holds the user&#8217;s credentials.</p>
+<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongofiles</code> assumes that the database specified as the argument to the <i>--db</i> option holds the user&#8217;s credentials.</p>
 <dt><code>--authenticationMechanism &lt;name&gt;</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Specifies the authentication mechanism. By default, the authentication mechanism is <code>MONGODB-CR</code>, which is the MongoDB challenge/response authentication mechanism. In MongoDB Enterprise, <code>mongofiles</code> also includes support for <code>GSSAPI</code> to handle Kerberos authentication. See <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication">http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication</a> for more information about Kerberos authentication.</p>
 <dt><code>--dbpath &lt;path&gt;</code></dt>
-<dd> Specifies the directory of the MongoDB data files. If used, the <i>&#8211;dbpath</i> option enables <code>mongofiles</code> to attach directly to local data files without a running <code>mongod</code>. When run with <i>&#8211;dbpath</i>, <code>mongofiles</code> locks access to the data directory. No <code>mongod</code> can access the same path while the process runs.</dd>
+<dd> Specifies the directory of the MongoDB data files. If used, the <i>--dbpath</i> option enables <code>mongofiles</code> to attach directly to local data files without a running <code>mongod</code>. When run with <i>--dbpath</i>, <code>mongofiles</code> locks access to the data directory. No <code>mongod</code> can access the same path while the process runs.</dd>
 <dt><code>--directoryperdb</code></dt>
-<dd> When used in conjunction with the corresponding option in <code>mongod</code>, allows <code>mongofiles</code> to access data from MongoDB instances that use an on-disk format where every database has a distinct directory. This option is only relevant when specifying the <i>&#8211;dbpath</i> option.</dd>
+<dd> When used in conjunction with the corresponding option in <code>mongod</code>, allows <code>mongofiles</code> to access data from MongoDB instances that use an on-disk format where every database has a distinct directory. This option is only relevant when specifying the <i>--dbpath</i> option.</dd>
 <dt><code>--journal</code></dt>
-<dd> Allows <code>mongofiles</code> operations to use the durability <i>journal</i> to ensure data files remain valid and recoverable. This option is only relevant when specifying the <i>&#8211;dbpath</i> option.</dd>
+<dd> Allows <code>mongofiles</code> operations to use the durability <i>journal</i> to ensure data files remain valid and recoverable. This option is only relevant when specifying the <i>--dbpath</i> option.</dd>
 <dt><code>--db &lt;database&gt;, -d</code></dt>
 <dd> Specifies the name of the database on which to run <code>mongofiles</code>.</dd>
 <dt><code>--collection &lt;collection&gt;, -c</code></dt>
@@ -118,10 +118,10 @@ mongofiles &lt;options&gt; &lt;commands&gt; &lt;filename&gt;
 <dd> Lists the files in the GridFS store with names that match any portion of <code>&lt;string&gt;</code>.</dd>
 <dt><code>put &lt;filename&gt;</code></dt>
 <dd> Copy the specified file from the local file system into GridFS storage. </dd>
-<p> Here, <code>&lt;filename&gt;</code> refers to the name the object will have in GridFS, and <code>mongofiles</code> assumes that this reflects the name the file has on the local file system. If the local filename is different use the <i>mongofiles &#8211;local</i> option.</p>
+<p> Here, <code>&lt;filename&gt;</code> refers to the name the object will have in GridFS, and <code>mongofiles</code> assumes that this reflects the name the file has on the local file system. If the local filename is different use the <i>mongofiles --local</i> option.</p>
 <dt><code>get &lt;filename&gt;</code></dt>
 <dd> Copy the specified file from GridFS storage to the local file system. </dd>
-<p> Here, <code>&lt;filename&gt;</code> refers to the name the object will have in GridFS, and <code>mongofiles</code> assumes that this reflects the name the file has on the local file system. If the local filename is different use the <i>mongofiles &#8211;local</i> option.</p>
+<p> Here, <code>&lt;filename&gt;</code> refers to the name the object will have in GridFS, and <code>mongofiles</code> assumes that this reflects the name the file has on the local file system. If the local filename is different use the <i>mongofiles --local</i> option.</p>
 <dt><code>delete &lt;filename&gt;</code></dt>
 <dd> Delete the specified file from GridFS storage.</dd></dl>
 <h2>EXAMPLES</h2>

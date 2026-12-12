@@ -336,7 +336,7 @@ description: "swanctl.conf – swanctl configuration file"
 <dt><code>secrets.token&lt;suffix&gt;.module</code> []</dt>
 <dd>Optional PKCS#11 module name to access the token. </dd>
 <dt><code>secrets.token&lt;suffix&gt;.pin</code> []</dt>
-<dd>Optional PIN required to access the key on the token. If none is provided the user is prompted during an interactive &#8211;load-creds call. </dd>
+<dd>Optional PIN required to access the key on the token. If none is provided the user is prompted during an interactive --load-creds call. </dd>
 <dt><code>pools</code></dt>
 <dd>Section defining named pools. Named pools may be referenced by connections with the <code>pools</code> option to assign virtual IPs and other configuration attributes. </dd>
 <dt><code>pools.&lt;name&gt;</code></dt>

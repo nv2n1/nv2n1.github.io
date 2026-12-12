@@ -13,14 +13,14 @@ description: "cargo-clean – Remove generated artifacts"
 <p> cargo clean [OPTIONS]</p>
 <h2>DESCRIPTION</h2>
 <p> Remove artifacts that cargo has generated in the past. </p>
-<p> If the &#8211;package argument is given, then SPEC is a package id specification which indicates which package should be built. If it is not given, then the current package is built. For more information on SPEC and its format, see the &quot;cargo help pkgid&quot; command.</p>
+<p> If the --package argument is given, then SPEC is a package id specification which indicates which package should be built. If it is not given, then the current package is built. For more information on SPEC and its format, see the &quot;cargo help pkgid&quot; command.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>-p </code>SPEC, &#8211;package SPEC &#8230;</dt>
+<dt><code>-p </code>SPEC, --package SPEC &#8230;</dt>
 <dd> Package to clean artifacts for.</dd>
 <dl>
 </dl>

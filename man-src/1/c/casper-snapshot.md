@@ -11,10 +11,10 @@ description: "casper-snapshot – a simple script to ease persistence usage."
 <p> casper-snapshot &#8211; a simple script to ease persistence usage.</p>
 <h2>SYNOPSIS</h2>
 <p> <code>casper-snapshot</code> [<code>-c</code>|<code>--cow</code> <i>DIRECTORY</i>] [<code>-d</code>|<code>--device</code> <i>DEVICE</i>] [<code>-e</code>|<code>--exclude-list</code> <i>FILE</i>] [<code>-o</code>|<code>--output</code> <i>FILE</i>] [<code>-t</code>|<code>--type</code> <i>TYPE</i>] </p>
-<p> <code>casper-snapshot</code> -r<code>|</code>&#8211;resync-string <i>STRING</i><br/>
- <code>casper-snapshot</code> -h<code>|</code>&#8211;help<br/>
- <code>casper-snapshot</code> -u<code>|</code>&#8211;usage<br/>
- <code>casper-snapshot</code> -v<code>|</code>&#8211;version </p>
+<p> <code>casper-snapshot</code> -r<code>|</code>--resync-string <i>STRING</i><br/>
+ <code>casper-snapshot</code> -h<code>|</code>--help<br/>
+ <code>casper-snapshot</code> -u<code>|</code>--usage<br/>
+ <code>casper-snapshot</code> -v<code>|</code>--version </p>
 <h2>DESCRIPTION</h2>
 <p> Casper-snapshot is a script which can be used to build the right types of persistent image files supported by casper. It is also used on exit by the casper init script to resync the boot-found snapshots devices. </p>
 <h2>OPTIONS</h2>

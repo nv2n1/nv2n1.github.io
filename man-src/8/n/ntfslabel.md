@@ -25,7 +25,7 @@ description: "ntfslabel – display/change the label on an ntfs file system"
 <dt><code>--new-serial</code>[<i>=ssssssssssssssss</i>], or</dt>
 <dt><code>--new-half-serial</code>[<i>=ssssssss</i>]</dt>
 <dd>Set a new serial number to the device, either the argument value, or a random one if no argument is given. The serial number is a 64 bit number, represented as a sixteen-digit hexadecimal number, used to identify the device during the mounting process. As a consequence, two devices with the same serial number cannot be mounted at the same time on the same computer. This is not the volume UUID used by Windows to locate files which have been moved to another volume. </dd>
-<p> The option &#8211;new-half-serial only changes the upper part of the serial number, keeping the lower part which is used by Windows unchanged. In this case the optional argument is an eight-digit hexadecimal number. </p>
+<p> The option --new-half-serial only changes the upper part of the serial number, keeping the lower part which is used by Windows unchanged. In this case the optional argument is an eight-digit hexadecimal number. </p>
 <dt><code>-n</code>, <code>--no-action</code></dt>
 <dd>Don&#8217;t actually write to disk.</dd>
 <dt><code>-q</code>, <code>--quiet</code></dt>

@@ -39,7 +39,7 @@ BidirIt must meet the requirements of ValueSwappable and LegacyBidirectionalIter
 <p>&nbsp;&nbsp;template&lt;class BidirIt&gt;<br/>
 &nbsp;&nbsp;void reverse(BidirIt first, BidirIt last)<br/>
 &nbsp;&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while ((first != last) &amp;&amp; (first != &#8211;last)) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while ((first != last) &amp;&amp; (first != --last)) {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::iter_swap(first++, last);<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
 &nbsp;&nbsp;}</p>

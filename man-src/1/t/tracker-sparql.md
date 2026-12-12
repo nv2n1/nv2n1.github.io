@@ -49,11 +49,11 @@ Properties: 2
 <dd> Returns a list of properties which are indexed in the database. Indexes improves query speed but also add an indexing penalty. The <i>property</i> does not have to be supplied here. This is optional and filters the results according to any argument supplied. With no <i>property</i>, all properties are listed. </dd>
 <dt><code>-t, --tree</code>=[<i>class</i>]</dt>
 <dd> Prints a tree showing all parent classes of <i>class</i> in the ontology. The <i>class</i> can be provided in shorthand or longhand (see <code>--get-shorthand</code> and <code>--get-longhand</code> for details). For example: </dd>
-<p>$ tracker sparql &#8211; t nmo : MMSMessage ROOT + &#8211;rdfs : Resource(C) | +&#8211;nie : InformationElement(C) | | +&#8211;nfo : Document(C) | | | +&#8211;nfo : TextDocument(C) | | | |  `&#8211;nmo : Message(C) | | | | | +&#8211;nmo : PhoneMessage(C) | | | | | |  `&#8211;nmo : MMSMessage(C)</p>
+<p>$ tracker sparql &#8211; t nmo : MMSMessage ROOT + --rdfs : Resource(C) | +&#8211;nie : InformationElement(C) | | +&#8211;nfo : Document(C) | | | +&#8211;nfo : TextDocument(C) | | | |  `&#8211;nmo : Message(C) | | | | | +&#8211;nmo : PhoneMessage(C) | | | | | |  `&#8211;nmo : MMSMessage(C)</p>
 <p> If no <i>class</i> is given, the entire tree is shown. </p>
 <p> The <code>--search</code> command line option can be used to highlight parts of the tree you&#8217;re looking for. The search is case insensitive. </p>
 <p> The <code>--properties</code> command line option can be used to show properties for each class displayed, for example: </p>
-<p>$ tracker sparql &#8211; t nfo : FileDataObject &#8211; p ROOT + &#8211;rdfs : Resource(C) | &#8212; &gt; http :                                                                                                                                                                                                     // purl.org/dc/elements/1.1/contributor (P)<br/>
+<p>$ tracker sparql &#8211; t nfo : FileDataObject &#8211; p ROOT + --rdfs : Resource(C) | &#8212; &gt; http :                                                                                                                                                                                                     // purl.org/dc/elements/1.1/contributor (P)<br/>
                                                                                         | &#8212; &gt; http :                                                                                                                                                                                       // purl.org/dc/elements/1.1/coverage (P)<br/>
                                                                                                       | &#8212; &gt; http :                                                                                                                                                                         // purl.org/dc/elements/1.1/creator (P)<br/>
                                                                                                                     | &#8212; &gt; http :                                                                                                                                                           // purl.org/dc/elements/1.1/date (P)<br/>
@@ -113,7 +113,7 @@ $ tracker sparql --get-longhand nmm:MusicPiece
 <pre>
 $ tracker sparql -q &quot;SELECT ?cl WHERE { ?cl a rdfs:Class }&quot;
 </pre>
-</dd><dt>List all properties for the Resources class (see &#8211;list-properties)</dt>
+</dd><dt>List all properties for the Resources class (see --list-properties)</dt>
 <dd>
 <pre>
 $ tracker sparql -q &quot;SELECT ?prop WHERE {

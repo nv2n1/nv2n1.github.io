@@ -45,7 +45,7 @@ description: "debconf – Debian package configuration system"
 </dl>
 <p> You can change the default frontend debconf uses by reconfiguring debconf. On the other hand, if you just want to change the frontend for a minute, you can set the DEBIAN_FRONTEND environment variable to the name of the frontend to use. For example:<br/>
 &nbsp;&nbsp;DEBIAN_FRONTEND=readline apt-get install slrn </p>
-<p> The <code><a href="/docs/linux/man/8-dpkg-reconfigure/">dpkg-reconfigure</a></code>(8) and <code><a href="/docs/linux/man/8-dpkg-preconfigure/">dpkg-preconfigure</a></code>(8) commands also let you pass <i>&#8211;frontend=</i> to them, followed by the frontend you want them to use. </p>
+<p> The <code><a href="/docs/linux/man/8-dpkg-reconfigure/">dpkg-reconfigure</a></code>(8) and <code><a href="/docs/linux/man/8-dpkg-preconfigure/">dpkg-preconfigure</a></code>(8) commands also let you pass <i>--frontend=</i> to them, followed by the frontend you want them to use. </p>
 <p> Note that not all frontends will work in all circumstances. If a frontend fails to start up for some reason, debconf will print out a message explaining why, and fall back to the next-most similar frontend.</p>
 <h2>Priorities</h2>
 <p>Another nice feature of debconf is that the questions it asks you are prioritized. If you don&#8217;t want to be bothered about every little thing, you can set up debconf to only ask you the most important questions. On the other hand, if you are a control freak, you can make it show you all questions. Each question has a priority. In increasing order of importance:</p>
@@ -58,7 +58,7 @@ description: "debconf – Debian package configuration system"
 <dd>Questions that don&#8217;t have a reasonable default.</dd>
 <dt><code>critical</code></dt>
 <dd>Questions that you really, really need to see (or else).</dd></dl>
-<p> Only questions with a priority equal to or greater than the priority you choose will be shown to you. You can set the priority value by reconfiguring debconf, or temporarily by passing <i>&#8211;priority=</i> followed by the value to the <code><a href="/docs/linux/man/8-dpkg-reconfigure/">dpkg-reconfigure</a></code>(8) and <code><a href="/docs/linux/man/8-dpkg-preconfigure/">dpkg-preconfigure</a></code>(8) commands, or by setting the DEBIAN_PRIORITY environment variable.</p>
+<p> Only questions with a priority equal to or greater than the priority you choose will be shown to you. You can set the priority value by reconfiguring debconf, or temporarily by passing <i>--priority=</i> followed by the value to the <code><a href="/docs/linux/man/8-dpkg-reconfigure/">dpkg-reconfigure</a></code>(8) and <code><a href="/docs/linux/man/8-dpkg-preconfigure/">dpkg-preconfigure</a></code>(8) commands, or by setting the DEBIAN_PRIORITY environment variable.</p>
 <h2>Backend Database</h2>
 <p>Debconf uses a rather flexible and potentially complicated backend database for storing data such as the answers to questions. The file <code>/etc/debconf.conf</code> is used to configure this database. If you need to set up something complicated, like make debconf read a remote database to get defaults, with local overrides, read the <code><a href="/docs/linux/man/5-debconf-conf/">debconf.conf</a></code>(5) man page for all the gory details. Generally, the backend database is located in <code>/var/cache/debconf/</code><br/>
 &nbsp;.</p>

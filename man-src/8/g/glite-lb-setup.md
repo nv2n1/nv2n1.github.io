@@ -14,15 +14,15 @@ description: "glite-lb-setup – script for setting up L&B services"
 <p>The <code>glite-lb-setup</code> script sets up the L&amp;B server based on environment and sourced files. The setup process is divided into individual <code>ACTIONS</code>. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-q</code>, &#8211;quiet</dt>
+<dt><code>-q</code>, --quiet</dt>
 <dd>Print only errors. </dd>
-<dt><code>-c</code>, &#8211;check</dt>
+<dt><code>-c</code>, --check</dt>
 <dd>Check database availability (check if setup has been already performed). In case there are no other <code>ACTIONS</code> listed, no default actions are performed and <code>glite-lb-setup</code> will exit immediately with return code 0 (if database exists) or 1 (in other cases). </dd>
-<dt><code>-l</code>, &#8211;list</dt>
+<dt><code>-l</code>, --list</dt>
 <dd>List <code>ACTIONS</code> to be executed and exit. This option can be used to view and/or select actions to be performed during setup. For example, the following pair of commands lists available actions and runs the setup omitting BDII: </dd>
-<p>&nbsp;glite-lb-setup &#8211;list<br/>
-&nbsp;glite-lb-setup&nbsp;`glite-lb-setup &#8211;list | sed&nbsp;&#8216;s/bdii//&#8217;` </p>
-<dt><code>-h</code>, &#8211;help</dt>
+<p>&nbsp;glite-lb-setup --list<br/>
+&nbsp;glite-lb-setup&nbsp;`glite-lb-setup --list | sed&nbsp;&#8216;s/bdii//&#8217;` </p>
+<dt><code>-h</code>, --help</dt>
 <dd>Display help. </dd>
 </dl>
 <h2>Actions</h2>

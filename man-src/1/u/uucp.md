@@ -53,7 +53,7 @@ uucp sys1!~user1/file1 sys2!~user2/file2 ~user3
 <dt><code>-W, --noexpand</code></dt>
 <dd> Do not prepend remote relative path names with the current directory.</dd>
 <dt><code>-t, --uuto</code></dt>
-<dd> This option is used by the <i>uuto</i> shell script. It causes <i>uucp</i> to interpret the final argument as <i>system!user.</i> The file(s) are sent to <i>~/receive/USER/LOCAL</i> on the remote system, where <i>USER</i> is from the final argument and <i>LOCAL</i> is the local UUCP system name. Also, <i>uucp</i> will act as though <i>&#8211;notify user</i> were specified.</dd>
+<dd> This option is used by the <i>uuto</i> shell script. It causes <i>uucp</i> to interpret the final argument as <i>system!user.</i> The file(s) are sent to <i>~/receive/USER/LOCAL</i> on the remote system, where <i>USER</i> is from the final argument and <i>LOCAL</i> is the local UUCP system name. Also, <i>uucp</i> will act as though <i>--notify user</i> were specified.</dd>
 <dt><code>-x type, --debug type</code></dt>
 <dd> Turn on particular debugging types. The following types are recognized: abnormal, chat, handshake, uucp-proto, proto, port, config, spooldir, execute, incoming, outgoing. Only abnormal, config, spooldir and execute are meaningful for <i>uucp.</i> </dd>
 <p> Multiple types may be given, separated by commas, and the <code>--debug</code> option may appear multiple times. A number may also be given, which will turn on that many types from the foregoing list; for example, <code>--debug 2</code> is equivalent to <code>--debug abnormal,chat.</code></p>

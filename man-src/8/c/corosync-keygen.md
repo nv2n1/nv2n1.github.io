@@ -15,7 +15,7 @@ description: "corosync-keygen – Generate an authentication key for Corosync."
 <p> <code>corosync-keygen</code> creates this key and writes it to /etc/corosync/authkey or to file specified by -k option. </p>
 <p> This private key must be copied to every processor in the cluster. If the private key isn&#8217;t the same for every node, those nodes with nonmatching private keys will not be able to join the same configuration. </p>
 <p> Copy the key to some security transportable storage or use ssh to transmit the key from node to node. Then install the key with the command: </p>
-<p> unix#: install -D &#8211;group=0 &#8211;owner=0 &#8211;mode=0400 /path_to_authkey/authkey /etc/corosync/authkey </p>
+<p> unix#: install -D --group=0 --owner=0 --mode=0400 /path_to_authkey/authkey /etc/corosync/authkey </p>
 <p> If a message &quot;Invalid digest&quot; appears from the corosync executive, the keys are not consistent between processors. </p>
 <p> <code>Note: corosync-keygen</code> will ask for user input to assist in generating entropy unless the -l option is used.</p>
 <h2>Options</h2>

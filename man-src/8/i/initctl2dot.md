@@ -15,13 +15,13 @@ description: "initctl2dot – manual page for initctl2dot"
 <p> With no options, <code><a href="/docs/linux/man/8-initctl/">initctl</a></code>(8) will be invoked automatically and the output written to file <i>upstart.dot</i>. If run from within an Upstart user session, unless <code>--system</code> is specified, the data generated will be for the user session.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-f</code> <i>INFILE</i> , &#8211;infile=<i>INFILE</i></dt>
+<dt><code>-f</code> <i>INFILE</i> , --infile=<i>INFILE</i></dt>
 <dd>File to read <code><a href="/docs/linux/man/8-initctl/">initctl</a></code>(8) output from (&quot;initctl show-config -e&quot;). If not specified, <code><a href="/docs/linux/man/8-initctl/">initctl</a></code>(8) will be run automatically.</dd>
 <dt><code>-h</code></dt>
 <dd>Display usage statement.</dd>
-<dt><code>-r</code> <i>RESTRICTIONS</i> , &#8211;restrict-to-jobs=<i>RESTRICTIONS</i></dt>
+<dt><code>-r</code> <i>RESTRICTIONS</i> , --restrict-to-jobs=<i>RESTRICTIONS</i></dt>
 <dd>Limit display of <code>start on</code> and <code>stop on</code> conditions to comma-separated list of jobs.</dd>
-<dt><code>-w</code> <i>OUTFILE</i> , &#8211;outfile=<i>OUTFILE</i></dt>
+<dt><code>-w</code> <i>OUTFILE</i> , --outfile=<i>OUTFILE</i></dt>
 <dd>File to write output to.</dd>
 <dt><code>--color-emits</code>=<i>COLOR_EMITS</i></dt>
 <dd>Specify color for &#8217;emits&#8217; lines.</dd>

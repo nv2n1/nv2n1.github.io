@@ -23,80 +23,80 @@ git tag[-a | -s | -u&lt;keyid&gt;][-f][-m&lt;msg&gt; | -F&lt;file&gt;][-e]&lt;ta
 <p> Tag objects (created with <code>-a</code>, <code>-s</code>, or <code>-u</code>) are called &quot;annotated&quot; tags; they contain a creation date, the tagger name and e-mail, a tagging message, and an optional GnuPG signature. Whereas a &quot;lightweight&quot; tag is simply a name for an object (usually a commit object). </p>
 <p> Annotated tags are meant for release while lightweight tags are meant for private or temporary object labels. For this reason, some git commands for naming objects (like <code>git describe</code>) will ignore lightweight tags by default.</p>
 <h2>OPTIONS</h2>
-<p> -a, &#8211;annotate</p>
+<p> -a, --annotate</p>
 <dl>
 <dd> Make an unsigned, annotated tag object</dd></dl>
-<p> -s, &#8211;sign</p>
+<p> -s, --sign</p>
 <dl>
 <dd> Make a GPG-signed tag, using the default e-mail address&#8217;s key. The default behavior of tag GPG-signing is controlled by <code>tag.gpgSign</code> configuration variable if it exists, or disabled otherwise. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;no-sign</p>
+<p> --no-sign</p>
 <dl>
 <dd> Override <code>tag.gpgSign</code> configuration variable that is set to force each and every tag to be signed.</dd></dl>
-<p> -u &lt;keyid&gt;, &#8211;local-user=&lt;keyid&gt;</p>
+<p> -u &lt;keyid&gt;, --local-user=&lt;keyid&gt;</p>
 <dl>
 <dd> Make a GPG-signed tag, using the given key.</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> Replace an existing tag with the given name (instead of failing)</dd></dl>
-<p> -d, &#8211;delete</p>
+<p> -d, --delete</p>
 <dl>
 <dd> Delete existing tags with the given names.</dd></dl>
-<p> -v, &#8211;verify</p>
+<p> -v, --verify</p>
 <dl>
 <dd> Verify the GPG signature of the given tag names.</dd></dl>
 <p> -n&lt;num&gt;</p>
 <dl>
 <dd> &lt;num&gt; specifies how many lines from the annotation, if any, are printed when using -l. Implies <code>--list</code>. </dd>
 <p> The default is not to print any annotation lines. If no number is given to <code>-n</code>, only the first line is printed. If the tag is not annotated, the commit message is displayed instead.</dl>
-<p> -l, &#8211;list</p>
+<p> -l, --list</p>
 <dl>
 <dd> List tags. With optional <code>&lt;pattern&gt;&#8230;</code>, e.g. <code>git tag --list &#8216;v-*&#8217;</code>, list only the tags that match the pattern(s). </dd>
 <p> Running &quot;git tag&quot; without arguments also lists all tags. The pattern is a shell wildcard (i.e., matched using <a href="/docs/linux/man/3-fnmatch/">fnmatch</a>(3)). Multiple patterns may be given; if any of them matches, the tag is shown. </p>
 <p> This option is implicitly supplied if any other list-like option such as <code>--contains</code> is provided. See the documentation for each of those options for details.</dl>
-<p> &#8211;sort=&lt;key&gt;</p>
+<p> --sort=&lt;key&gt;</p>
 <dl>
-<dd> Sort based on the key given. Prefix <code>--</code> to sort in descending order of the value. You may use the &#8211;sort=&lt;key&gt; option multiple times, in which case the last key becomes the primary key. Also supports &quot;version:refname&quot; or &quot;v:refname&quot; (tag names are treated as versions). The &quot;version:refname&quot; sort order can also be affected by the &quot;versionsort.suffix&quot; configuration variable. The keys supported are the same as those in <code>git for-each-ref</code>. Sort order defaults to the value configured for the <code>tag.sort</code> variable if it exists, or lexicographic order otherwise. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;color[=&lt;when&gt;]</p>
+<dd> Sort based on the key given. Prefix <code>--</code> to sort in descending order of the value. You may use the --sort=&lt;key&gt; option multiple times, in which case the last key becomes the primary key. Also supports &quot;version:refname&quot; or &quot;v:refname&quot; (tag names are treated as versions). The &quot;version:refname&quot; sort order can also be affected by the &quot;versionsort.suffix&quot; configuration variable. The keys supported are the same as those in <code>git for-each-ref</code>. Sort order defaults to the value configured for the <code>tag.sort</code> variable if it exists, or lexicographic order otherwise. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
+<p> --color[=&lt;when&gt;]</p>
 <dl>
 <dd> Respect any colors specified in the <code>--format</code> option. The <code>&lt;when&gt;</code> field must be one of <code>always</code>, <code>never</code>, or <code>auto</code> (if <code>&lt;when&gt;</code> is absent, behave as if <code>always</code> was given).</dd></dl>
-<p> -i, &#8211;ignore-case</p>
+<p> -i, --ignore-case</p>
 <dl>
 <dd> Sorting and filtering tags are case insensitive.</dd></dl>
-<p> &#8211;column[=&lt;options&gt;], &#8211;no-column</p>
+<p> --column[=&lt;options&gt;], --no-column</p>
 <dl>
 <dd> Display tag listing in columns. See configuration variable <code>column.tag</code> for option syntax. <code>--column</code> and <code>--no-column</code> without options are equivalent to <i>always</i> and <i>never</i> respectively. </dd>
 <p> This option is only applicable when listing tags without annotation lines.</dl>
-<p> &#8211;contains [&lt;commit&gt;]</p>
+<p> --contains [&lt;commit&gt;]</p>
 <dl>
 <dd> Only list tags which contain the specified commit (HEAD if not specified). Implies <code>--list</code>.</dd></dl>
-<p> &#8211;no-contains [&lt;commit&gt;]</p>
+<p> --no-contains [&lt;commit&gt;]</p>
 <dl>
 <dd> Only list tags which don&#8217;t contain the specified commit (HEAD if not specified). Implies <code>--list</code>.</dd></dl>
-<p> &#8211;merged [&lt;commit&gt;]</p>
+<p> --merged [&lt;commit&gt;]</p>
 <dl>
 <dd> Only list tags whose commits are reachable from the specified commit (<code>HEAD</code> if not specified).</dd></dl>
-<p> &#8211;no-merged [&lt;commit&gt;]</p>
+<p> --no-merged [&lt;commit&gt;]</p>
 <dl>
 <dd> Only list tags whose commits are not reachable from the specified commit (<code>HEAD</code> if not specified).</dd></dl>
-<p> &#8211;points-at &lt;object&gt;</p>
+<p> --points-at &lt;object&gt;</p>
 <dl>
 <dd> Only list tags of the given object (HEAD if not specified). Implies <code>--list</code>.</dd></dl>
-<p> -m &lt;msg&gt;, &#8211;message=&lt;msg&gt;</p>
+<p> -m &lt;msg&gt;, --message=&lt;msg&gt;</p>
 <dl>
 <dd> Use the given tag message (instead of prompting). If multiple <code>-m</code> options are given, their values are concatenated as separate paragraphs. Implies <code>-a</code> if none of <code>-a</code>, <code>-s</code>, or <code>-u &lt;keyid&gt;</code> is given.</dd></dl>
-<p> -F &lt;file&gt;, &#8211;file=&lt;file&gt;</p>
+<p> -F &lt;file&gt;, --file=&lt;file&gt;</p>
 <dl>
 <dd> Take the tag message from the given file. Use <i>&#8211;</i> to read the message from the standard input. Implies <code>-a</code> if none of <code>-a</code>, <code>-s</code>, or <code>-u &lt;keyid&gt;</code> is given.</dd></dl>
-<p> -e, &#8211;edit</p>
+<p> -e, --edit</p>
 <dl>
 <dd> The message taken from file with <code>-F</code> and command line with <code>-m</code> are usually used as the tag message unmodified. This option lets you further edit the message taken from these sources.</dd></dl>
-<p> &#8211;cleanup=&lt;mode&gt;</p>
+<p> --cleanup=&lt;mode&gt;</p>
 <dl>
 <dd> This option sets how the tag message is cleaned up. The <i>&lt;mode&gt;</i> can be one of <i>verbatim</i>, <i>whitespace</i> and <i>strip</i>. The <i>strip</i> mode is default. The <i>verbatim</i> mode does not change message at all, <i>whitespace</i> removes just leading/trailing whitespace lines and <i>strip</i> removes both whitespace and commentary.</dd></dl>
-<p> &#8211;create-reflog</p>
+<p> --create-reflog</p>
 <dl>
 <dd> Create a reflog for the tag. To globally enable reflogs for tags, see <code>core.logAllRefUpdates</code> in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1). The negated form <code>--no-create-reflog</code> only overrides an earlier <code>--create-reflog</code>, but currently does not negate the setting of <code>core.logAllRefUpdates</code>.</dd></dl>
-<p> &#8211;format=&lt;format&gt;</p>
+<p> --format=&lt;format&gt;</p>
 <dl>
 <dd> A string that interpolates <code>%(fieldname)</code> from a tag ref being shown and the object it points at. The format is the same as that of <code><a href="/docs/linux/man/1-git-for-each-ref/">git-for-each-ref</a></code>(1). When unspecified, defaults to <code>%(refname:strip=2)</code>.</dd></dl>
 <p> &lt;tagname&gt;</p>

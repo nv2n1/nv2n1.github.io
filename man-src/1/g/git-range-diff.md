@@ -27,18 +27,18 @@ git range - diff[--color = [&lt;when&gt;]][--no - color][&lt;diff - options&gt;]
 <dl>
 <dd> &bull; <code>&lt;base&gt; &lt;rev1&gt; &lt;rev2&gt;</code>: This is equivalent to <code>&lt;base&gt;..&lt;rev1&gt; &lt;base&gt;..&lt;rev2&gt;</code>.</dd></dl>
 <h2>OPTIONS</h2>
-<p> &#8211;no-dual-color</p>
+<p> --no-dual-color</p>
 <dl>
 <dd> When the commit diffs differ, &#8216;git range-diff` recreates the original diffs&#8217; coloring, and adds outer -/+ diff markers with the <code>background</code> being red/green to make it easier to see e.g. when there was a change in what exact lines were added. </dd>
 <p> Additionally, the commit diff lines that are only present in the first commit range are shown &quot;dimmed&quot; (this can be overridden using the <code>color.diff.&lt;slot&gt;</code> config setting where <code>&lt;slot&gt;</code> is one of <code>contextDimmed</code>, <code>oldDimmed</code> and <code>newDimmed</code>), and the commit diff lines that are only present in the second commit range are shown in bold (which can be overridden using the config settings <code>color.diff.&lt;slot&gt;</code> with <code>&lt;slot&gt;</code> being one of <code>contextBold</code>, <code>oldBold</code> or <code>newBold</code>). </p>
 <p> This is known to <code>range-diff</code> as &quot;dual coloring&quot;. Use <code>--no-dual-color</code> to revert to color all lines according to the outer diff markers (and completely ignore the inner diff when it comes to color).</dl>
-<p> &#8211;creation-factor=&lt;percent&gt;</p>
+<p> --creation-factor=&lt;percent&gt;</p>
 <dl>
 <dd> Set the creation/deletion cost fudge factor to <code>&lt;percent&gt;</code>. Defaults to 60. Try a larger value if <code>git range-diff</code> erroneously considers a large change a total rewrite (deletion of one commit and addition of another), and a smaller one in the reverse case. See the &#8220;Algorithm&#8220; section below for an explanation why this is needed.</dd></dl>
-<p> &#8211;left-only</p>
+<p> --left-only</p>
 <dl>
 <dd> Suppress commits that are missing from the first specified range (or the &quot;left range&quot; when using the <code>&lt;rev1&gt;&#8230;&lt;rev2&gt;</code> format).</dd></dl>
-<p> &#8211;right-only</p>
+<p> --right-only</p>
 <dl>
 <dd> Suppress commits that are missing from the second specified range (or the &quot;right range&quot; when using the <code>&lt;rev1&gt;&#8230;&lt;rev2&gt;</code> format).</dd></dl>
 <p> &#8211;[no-]notes[=&lt;ref&gt;]</p>

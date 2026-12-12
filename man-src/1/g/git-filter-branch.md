@@ -33,51 +33,51 @@ git filter - branch[--setup&lt;command&gt;][--subdirectory - filter&lt;directory
 <p> If any evaluation of &lt;command&gt; returns a non-zero exit status, the whole operation will be aborted. </p>
 <p> A <i>map</i> function is available that takes an &quot;original sha1 id&quot; argument and outputs a &quot;rewritten sha1 id&quot; if the commit has been already rewritten, and &quot;original sha1 id&quot; otherwise; the <i>map</i> function can return several ids on separate lines if your commit filter emitted multiple commits.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;setup &lt;command&gt;</p>
+<p> --setup &lt;command&gt;</p>
 <dl>
 <dd> This is not a real filter executed for each commit but a one time setup just before the loop. Therefore no commit-specific variables are defined yet. Functions or variables defined here can be used or modified in the following filter steps except the commit filter, for technical reasons.</dd></dl>
-<p> &#8211;subdirectory-filter &lt;directory&gt;</p>
+<p> --subdirectory-filter &lt;directory&gt;</p>
 <dl>
 <dd> Only look at the history which touches the given subdirectory. The result will contain that directory (and only that) as its project root. Implies the section called &#8220;Remap to ancestor&#8221;.</dd></dl>
-<p> &#8211;env-filter &lt;command&gt;</p>
+<p> --env-filter &lt;command&gt;</p>
 <dl>
 <dd> This filter may be used if you only need to modify the environment in which the commit will be performed. Specifically, you might want to rewrite the author/committer name/email/time environment variables (see <code><a href="/docs/linux/man/1-git-commit-tree/">git-commit-tree</a></code>(1) for details).</dd></dl>
-<p> &#8211;tree-filter &lt;command&gt;</p>
+<p> --tree-filter &lt;command&gt;</p>
 <dl>
 <dd> This is the filter for rewriting the tree and its contents. The argument is evaluated in shell with the working directory set to the root of the checked out tree. The new tree is then used as-is (new files are auto-added, disappeared files are auto-removed &#8211; neither .gitignore files nor any other ignore rules <code>HAVE ANY EFFECT</code>!).</dd></dl>
-<p> &#8211;index-filter &lt;command&gt;</p>
+<p> --index-filter &lt;command&gt;</p>
 <dl>
 <dd> This is the filter for rewriting the index. It is similar to the tree filter but does not check out the tree, which makes it much faster. Frequently used with <code>git rm --cached --ignore-unmatch &#8230;</code>, see EXAMPLES below. For hairy cases, see <code><a href="/docs/linux/man/1-git-update-index/">git-update-index</a></code>(1).</dd></dl>
-<p> &#8211;parent-filter &lt;command&gt;</p>
+<p> --parent-filter &lt;command&gt;</p>
 <dl>
 <dd> This is the filter for rewriting the commit&#8217;s parent list. It will receive the parent string on stdin and shall output the new parent string on stdout. The parent string is in the format described in <code><a href="/docs/linux/man/1-git-commit-tree/">git-commit-tree</a></code>(1): empty for the initial commit, &quot;-p parent&quot; for a normal commit and &quot;-p parent1 -p parent2 -p parent3 &#8230;&quot; for a merge commit.</dd></dl>
-<p> &#8211;msg-filter &lt;command&gt;</p>
+<p> --msg-filter &lt;command&gt;</p>
 <dl>
 <dd> This is the filter for rewriting the commit messages. The argument is evaluated in the shell with the original commit message on standard input; its standard output is used as the new commit message.</dd></dl>
-<p> &#8211;commit-filter &lt;command&gt;</p>
+<p> --commit-filter &lt;command&gt;</p>
 <dl>
 <dd> This is the filter for performing the commit. If this filter is specified, it will be called instead of the <i>git commit-tree</i> command, with arguments of the form &quot;&lt;TREE_ID&gt; [(-p &lt;PARENT_COMMIT_ID&gt;)&#8230;]&quot; and the log message on stdin. The commit id is expected on stdout. </dd>
 <p> As a special extension, the commit filter may emit multiple commit ids; in that case, the rewritten children of the original commit will have all of them as parents. </p>
 <p> You can use the <i>map</i> convenience function in this filter, and other convenience functions, too. For example, calling <i>skip_commit &quot;$@&quot;</i> will leave out the current commit (but not its changes! If you want that, use <i>git rebase</i> instead). </p>
 <p> You can also use the <code>git_commit_non_empty_tree &quot;$@&quot;</code> instead of <code>git commit-tree &quot;$@&quot;</code> if you don&#8217;t wish to keep commits with a single parent and that makes no change to the tree.</dl>
-<p> &#8211;tag-name-filter &lt;command&gt;</p>
+<p> --tag-name-filter &lt;command&gt;</p>
 <dl>
 <dd> This is the filter for rewriting tag names. When passed, it will be called for every tag ref that points to a rewritten object (or to a tag object which points to a rewritten object). The original tag name is passed via standard input, and the new tag name is expected on standard output. </dd>
 <p> The original tags are not deleted, but can be overwritten; use &quot;&#8211;tag-name-filter cat&quot; to simply update the tags. In this case, be very careful and make sure you have the old tags backed up in case the conversion has run afoul. </p>
 <p> Nearly proper rewriting of tag objects is supported. If the tag has a message attached, a new tag object will be created with the same message, author, and timestamp. If the tag has a signature attached, the signature will be stripped. It is by definition impossible to preserve signatures. The reason this is &quot;nearly&quot; proper, is because ideally if the tag did not change (points to the same object, has the same name, etc.) it should retain any signature. That is not the case, signatures will always be removed, buyer beware. There is also no support for changing the author or timestamp (or the tag message for that matter). Tags which point to other tags will be rewritten to point to the underlying commit.</dl>
-<p> &#8211;prune-empty</p>
+<p> --prune-empty</p>
 <dl>
 <dd> Some filters will generate empty commits that leave the tree untouched. This option instructs git-filter-branch to remove such commits if they have exactly one or zero non-pruned parents; merge commits will therefore remain intact. This option cannot be used together with <code>--commit-filter</code>, though the same effect can be achieved by using the provided <code>git_commit_non_empty_tree</code> function in a commit filter.</dd></dl>
-<p> &#8211;original &lt;namespace&gt;</p>
+<p> --original &lt;namespace&gt;</p>
 <dl>
 <dd> Use this option to set the namespace where the original commits will be stored. The default value is <i>refs/original</i>.</dd></dl>
 <p> -d &lt;directory&gt;</p>
 <dl>
 <dd> Use this option to set the path to the temporary directory used for rewriting. When applying a tree filter, the command needs to temporarily check out the tree to some directory, which may consume considerable space in case of large projects. By default it does this in the <code>.git-rewrite/</code> directory but you can override that choice by this parameter.</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> <i>git filter-branch</i> refuses to start with an existing temporary directory or when there are already refs starting with <i>refs/original/</i>, unless forced.</dd></dl>
-<p> &#8211;state-branch &lt;branch&gt;</p>
+<p> --state-branch &lt;branch&gt;</p>
 <dl>
 <dd> This option will cause the mapping from old to new objects to be loaded from named branch upon startup and saved as a new commit to that branch upon exit, enabling incremental of large trees. If <i>&lt;branch&gt;</i> does not exist it will be created.</dd></dl>
 <p> &lt;rev-list options&gt;&#8230;</p>
@@ -184,7 +184,7 @@ git filter &#8211; branch&#8211; env &#8211; filter &#8216; if test &#8220;$GIT_
                            fi if test &#8220;$GIT_COMMITTER_EMAIL&#8221; = &#8220;root [at] localhost&#8221; then<br/>
         GIT_COMMITTER_EMAIL = john[at] example.com<br/>
                                   fi<br/>
-&#8216; &#8212; &#8211;all
+&#8216; &#8212; --all
 </dd></dl>
 <p> To restrict rewriting to only part of the history, specify a revision range in addition to the new branch name. The new branch name will point to the top-most revision that a <i>git rev-list</i> of this range will print. </p>
 <p> Consider this history: </p>
@@ -249,7 +249,7 @@ git filter-branch --index-filter \
 <dd> &bull; even if you succeed at the map-deletes-for-renames chicanery, you still technically violate backward compatibility because users are allowed to filter files in ways that depend upon topology of commits instead of filtering solely based on file contents or names (though this has not been observed in the wild).</dd></dl>
 </dl>
 <dl>
-<dd> &bull; Even if you don&#8217;t need to edit files but only want to e.g. rename or remove some and thus can avoid checking out each file (i.e. you can use &#8211;index-filter), you still are passing shell snippets for your filters. This means that for every commit, you have to have a prepared git repo where those filters can be run. That&#8217;s a significant setup.</dd></dl>
+<dd> &bull; Even if you don&#8217;t need to edit files but only want to e.g. rename or remove some and thus can avoid checking out each file (i.e. you can use --index-filter), you still are passing shell snippets for your filters. This means that for every commit, you have to have a prepared git repo where those filters can be run. That&#8217;s a significant setup.</dd></dl>
 <dl>
 <dd> &bull; Further, several additional files are created or updated per commit by git-filter-branch. Some of these are for supporting the convenience functions provided by git-filter-branch (such as map()), while others are for keeping track of internal state (but could have also been accessed by user filters; one of git-filter-branch&#8217;s regression tests does so). This essentially amounts to using the filesystem as an IPC mechanism between git-filter-branch and the user-provided filters. Disks tend to be a slow IPC mechanism, and writing these files also effectively represents a forced synchronization point between separate processes that we hit with every commit.</dd></dl>
 <dl>
@@ -274,11 +274,11 @@ git filter-branch --index-filter \
 <dl>
 <dd> &bull; It&#8217;s far too easy to accidentally mix up old and new history. It&#8217;s still possible with any tool, but git-filter-branch almost invites it. If lucky, the only downside is users getting frustrated that they don&#8217;t know how to shrink their repo and remove the old stuff. If unlucky, they merge old and new history and end up with multiple &quot;copies&quot; of each commit, some of which have unwanted or sensitive files and others which don&#8217;t. This comes about in multiple different ways: </dd>
 <dl>
-<dd> &bull; the default to only doing a partial history rewrite (<i>&#8211;all</i> is not the default and few examples show it)</dd></dl>
+<dd> &bull; the default to only doing a partial history rewrite (<i>--all</i> is not the default and few examples show it)</dd></dl>
 <dl>
 <dd> &bull; the fact that there&#8217;s no automatic post-run cleanup</dd></dl>
 <dl>
-<dd> &bull; the fact that &#8211;tag-name-filter (when used to rename tags) doesn&#8217;t remove the old tags but just adds new ones with the new name</dd></dl>
+<dd> &bull; the fact that --tag-name-filter (when used to rename tags) doesn&#8217;t remove the old tags but just adds new ones with the new name</dd></dl>
 <dl>
 <dd> &bull; the fact that little educational information is provided to inform users of the ramifications of a rewrite and how to avoid mixing old and new history. For example, this man page discusses how users need to understand that they need to rebase their changes for all their branches on top of new history (or delete and reclone), but that&#8217;s only one of multiple concerns to consider. See the &quot;DISCUSSION&quot; section of the git filter-repo manual page for more details.</dd></dl>
 </dl>
@@ -287,24 +287,24 @@ git filter-branch --index-filter \
 <dl>
 <dd> &bull; Someone can do a history rewrite, realize they messed up, restore from the backups in refs/original/, and then redo their git-filter-branch command. (The backup in refs/original/ is not a real backup; it dereferences tags first.)</dd></dl>
 <dl>
-<dd> &bull; Running git-filter-branch with either &#8211;tags or &#8211;all in your &lt;rev-list options&gt;. In order to retain annotated tags as annotated, you must use &#8211;tag-name-filter (and must not have restored from refs/original/ in a previously botched rewrite).</dd></dl>
+<dd> &bull; Running git-filter-branch with either --tags or --all in your &lt;rev-list options&gt;. In order to retain annotated tags as annotated, you must use --tag-name-filter (and must not have restored from refs/original/ in a previously botched rewrite).</dd></dl>
 </dl>
 <dl>
-<dd> &bull; Any commit messages that specify an encoding will become corrupted by the rewrite; git-filter-branch ignores the encoding, takes the original bytes, and feeds it to commit-tree without telling it the proper encoding. (This happens whether or not &#8211;msg-filter is used.)</dd></dl>
+<dd> &bull; Any commit messages that specify an encoding will become corrupted by the rewrite; git-filter-branch ignores the encoding, takes the original bytes, and feeds it to commit-tree without telling it the proper encoding. (This happens whether or not --msg-filter is used.)</dd></dl>
 <dl>
 <dd> &bull; Commit messages (even if they are all UTF-8) by default become corrupted due to not being updated &#8212; any references to other commit hashes in commit messages will now refer to no-longer-extant commits.</dd></dl>
 <dl>
 <dd> &bull; There are no facilities for helping users find what unwanted crud they should delete, which means they are much more likely to have incomplete or partial cleanups that sometimes result in confusion and people wasting time trying to understand. (For example, folks tend to just look for big files to delete instead of big directories or extensions, and once they do so, then sometime later folks using the new repository who are going through history will notice a build artifact directory that has some files but not others, or a cache of dependencies (node_modules or similar) which couldn&#8217;t have ever been functional since it&#8217;s missing some files.)</dd></dl>
 <dl>
-<dd> &bull; If &#8211;prune-empty isn&#8217;t specified, then the filtering process can create hoards of confusing empty commits</dd></dl>
+<dd> &bull; If --prune-empty isn&#8217;t specified, then the filtering process can create hoards of confusing empty commits</dd></dl>
 <dl>
-<dd> &bull; If &#8211;prune-empty is specified, then intentionally placed empty commits from before the filtering operation are also pruned instead of just pruning commits that became empty due to filtering rules.</dd></dl>
+<dd> &bull; If --prune-empty is specified, then intentionally placed empty commits from before the filtering operation are also pruned instead of just pruning commits that became empty due to filtering rules.</dd></dl>
 <dl>
-<dd> &bull; If &#8211;prune-empty is specified, sometimes empty commits are missed and left around anyway (a somewhat rare bug, but it happens&#8230;)</dd></dl>
+<dd> &bull; If --prune-empty is specified, sometimes empty commits are missed and left around anyway (a somewhat rare bug, but it happens&#8230;)</dd></dl>
 <dl>
-<dd> &bull; A minor issue, but users who have a goal to update all names and emails in a repository may be led to &#8211;env-filter which will only update authors and committers, missing taggers.</dd></dl>
+<dd> &bull; A minor issue, but users who have a goal to update all names and emails in a repository may be led to --env-filter which will only update authors and committers, missing taggers.</dd></dl>
 <dl>
-<dd> &bull; If the user provides a &#8211;tag-name-filter that maps multiple tags to the same name, no warning or error is provided; git-filter-branch simply overwrites each tag in some undocumented pre-defined order resulting in only one tag at the end. (A git-filter-branch regression test requires this surprising behavior.)</dd></dl>
+<dd> &bull; If the user provides a --tag-name-filter that maps multiple tags to the same name, no warning or error is provided; git-filter-branch simply overwrites each tag in some undocumented pre-defined order resulting in only one tag at the end. (A git-filter-branch regression test requires this surprising behavior.)</dd></dl>
 <p> Also, the poor performance of git-filter-branch often leads to safety issues: </p>
 <dl>
 <dd> &bull; Coming up with the correct shell snippet to do the filtering you want is sometimes difficult unless you&#8217;re just doing a trivial modification such as deleting a couple files. Unfortunately, people often learn if the snippet is right or wrong by trying it out, but the rightness or wrongness can vary depending on special circumstances (spaces in filenames, non-ascii filenames, funny author names or emails, invalid timezones, presence of grafts or replace objects, etc.), meaning they may have to wait a long time, hit an error, then restart. The performance of git-filter-branch is so bad that this cycle is painful, reducing the time available to carefully re-check (to say nothing about what it does to the patience of the person doing the rewrite even if they do technically have more time available). This problem is extra compounded because errors from broken filters may not be shown for a long time and/or get lost in a sea of output. Even worse, broken filters often just result in silent incorrect rewrites.</dd></dl>

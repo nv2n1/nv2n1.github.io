@@ -23,7 +23,7 @@ description: "typefortune – manual page for typefortune (part of gtypist)"
 </dl>
 <h2>EXAMPLE</h2>
 <dl>
-<dd> To practice 3 fortunes and run gtypist as &#8211;silent -e 5 &#8211;word-processor:</dd>
+<dd> To practice 3 fortunes and run gtypist as --silent -e 5 --word-processor:</dd>
 <dd> `typefortune -n 3 -o &#8216;silent e,5 word-processor&#8217;</dd>
 </dl>
 <h2>SEE ALSO</h2>

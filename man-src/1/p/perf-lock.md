@@ -44,24 +44,24 @@ of lock instances.
 </pre>
 </dd></dl>
 <h2>COMMON OPTIONS</h2>
-<p> -i, &#8211;input=&lt;file&gt;</p>
+<p> -i, --input=&lt;file&gt;</p>
 <dl>
 <dd> Input file name. (default: perf.data unless stdin is a fifo)</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be more verbose (show symbol address, etc).</dd></dl>
-<p> -D, &#8211;dump-raw-trace</p>
+<p> -D, --dump-raw-trace</p>
 <dl>
 <dd> Dump raw trace in ASCII.</dd></dl>
 <h2>REPORT OPTIONS</h2>
-<p> -k, &#8211;key=&lt;value&gt;</p>
+<p> -k, --key=&lt;value&gt;</p>
 <dl>
 <dd> Sorting key. Possible values: acquired (default), contended, avg_wait, wait_total, wait_max, wait_min.</dd></dl>
 <h2>INFO OPTIONS</h2>
-<p> -t, &#8211;threads</p>
+<p> -t, --threads</p>
 <dl>
 <dd> dump thread list in perf.data</dd></dl>
-<p> -m, &#8211;map</p>
+<p> -m, --map</p>
 <dl>
 <dd> dump map of lock instances (address:name table)</dd></dl>
 <h2>SEE ALSO</h2>

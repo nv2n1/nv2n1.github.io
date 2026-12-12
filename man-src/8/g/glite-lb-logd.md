@@ -14,29 +14,29 @@ description: "glite-lb-logd – local logger daemon"
 <p><code>glite-lb-logd </code> accepts the L&amp;B events from their sources (via the producer L&amp;B API). It is responsible for fast acceptance of the events and their reliable storage in local files. Under normal conditions, the events are forwared to the <code>glite-lb-interlogd</code> immediately. The file storage allows the interlogger crash recovery. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c</code><i> FILE</i>, &#8211;cert <i>FILE</i></dt>
+<dt><code>-c</code><i> FILE</i>, --cert <i>FILE</i></dt>
 <dd>Get certificate from <i>FILE</i>. This option overrides the $X509_USER_CERT environment variable. </dd>
-<dt><code>-C</code><i> DIR</i>, &#8211;CAdir <i>DIR</i></dt>
+<dt><code>-C</code><i> DIR</i>, --CAdir <i>DIR</i></dt>
 <dd>Look for trusted CA&#8217;s certificates in <i>DIR</i>. This option overrides the $X509_CERT_DIR environment variable. </dd>
-<dt><code>-d</code>, &#8211;debug</dt>
+<dt><code>-d</code>, --debug</dt>
 <dd>Don&#8217;t run as daemon. Additional diagnostics are not enabled, they can be configured through log4c instead. </dd>
-<dt><code>-p</code><i> NUM</i>, &#8211;port <i>NUM</i></dt>
+<dt><code>-p</code><i> NUM</i>, --port <i>NUM</i></dt>
 <dd>Listen on the port <i>NUM</i>. </dd>
-<dt><code>-f</code><i> PREFIX</i>, &#8211;file-prefix <i>PREFIX</i></dt>
+<dt><code>-f</code><i> PREFIX</i>, --file-prefix <i>PREFIX</i></dt>
 <dd><i>PREFIX </i> is a path prefix of the event files. </dd>
 <p> For each job (jobid) a specific file is created that stores all events associated with this job. The job filename is constructed by stripping the protocol+server prefix from the jobid and appending the rest to this <i>PREFIX. </i> </p>
 <p> <i>PREFIX </i> defaults to /var/spool/glite/lb-locallogger/dglogd.log. </p>
 <p> The value has to be same as used in the cooperating glite-lb-logd. </p>
-<dt><code>-k</code><i> FILE</i>, &#8211;key <i>FILE</i></dt>
+<dt><code>-k</code><i> FILE</i>, --key <i>FILE</i></dt>
 <dd>Get private key from <i>FILE</i>. This option overrides the $X509_USER_KEY environment variable. </dd>
-<dt><code>-s</code><i> PATH</i>, &#8211;socket <i>PATH</i></dt>
+<dt><code>-s</code><i> PATH</i>, --socket <i>PATH</i></dt>
 <dd>Send the messages to interlogger through the UNIX socket <i>PATH</i>. </dd>
 <p> The value has to be same as used in the cooperating glite-lb-interlogd. </p>
-<dt><code>-i</code><i> FILE</i>, &#8211;pidfile <i>FILE</i></dt>
+<dt><code>-i</code><i> FILE</i>, --pidfile <i>FILE</i></dt>
 <dd>Store pid into <i>FILE</i>. Defaults to /var/run/glite/glite-lb-logd.pid. </dd>
-<dt><code>-V</code>, &#8211;version</dt>
+<dt><code>-V</code>, --version</dt>
 <dd>Print version and exit. </dd>
-<dt><code>-h</code>, &#8211;help</dt>
+<dt><code>-h</code>, --help</dt>
 <dd>Print help and exit. </dd>
 <dt><code>--noAuth</code></dt>
 <dd>Don&#8217;t require valid X509 credentials to run the daemon. Used for debugging only. </dd>

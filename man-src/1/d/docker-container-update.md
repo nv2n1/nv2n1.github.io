@@ -64,7 +64,7 @@ $ docker run -dit --name test2 --memory 300M ubuntu bash
 </pre>
 </dd></dl>
 <p> Update kernel memory of running container test2 will fail. You need to stop the container before updating the <code>--kernel-memory</code> setting. The next time you start it, the container uses the new value. </p>
-<p> Kernel version newer than (include) 4.6 does not have this limitation, you can use &#8211;kernel-memory the same way as other options. </p>
+<p> Kernel version newer than (include) 4.6 does not have this limitation, you can use --kernel-memory the same way as other options. </p>
 <h3>Update a container&#8217;s restart policy</h3>
 <p> You can change a container&#8217;s restart policy on a running container. The new restart policy takes effect instantly after you run docker container update on a container. </p>
 <p> To update restart policy for one or more containers: </p>

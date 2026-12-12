@@ -43,9 +43,9 @@ description: "trial – run unit tests"
 <p> Each `.cover&#8217; file contains a copy of the Python source of the module in question, with a prefix at the beginning of each line containing coverage information. For lines that are not executable (blank lines, comments, etc.) the prefix is blank. For executable lines that were run in the course of the test suite, the prefix is a number indicating the number of times that line was executed. The string `&gt;&gt;&gt;&gt;&gt;&gt;&#8217; prefixes executable lines that were not executed in the course of the test suite. </p>
 <p> Note that this functionality uses Python&#8217;s sys.settrace() function, so tests that call sys.settrace() themselves are likely to break trial&#8217;s coverage functionality.</p>
 <dt><code>--debugger</code></dt>
-<dd> Specifies the debugger to use when the &#8211;debug option is passed. The argument should be the fully qualified name of an object that implements the same interface as the standard library&#8217;s `pdb&#8217;.</dd>
+<dd> Specifies the debugger to use when the --debug option is passed. The argument should be the fully qualified name of an object that implements the same interface as the standard library&#8217;s `pdb&#8217;.</dd>
 <dt><code>--disablegc</code></dt>
-<dd> Disable the garbage collector for the duration of the test run. As each test is run, trial saves the TestResult objects, which means that Python&#8217;s garbage collector has more non-garbage objects to wade through, making each garbage-collection run slightly slower. Disabling garbage collection entirely will make some test suites complete faster (contrast &#8211;force-gc, below), at the cost of increasing (possibly greatly) memory consumption. This option also makes tests slightly more deterministic, which might help debugging in extreme circumstances.</dd>
+<dd> Disable the garbage collector for the duration of the test run. As each test is run, trial saves the TestResult objects, which means that Python&#8217;s garbage collector has more non-garbage objects to wade through, making each garbage-collection run slightly slower. Disabling garbage collection entirely will make some test suites complete faster (contrast --force-gc, below), at the cost of increasing (possibly greatly) memory consumption. This option also makes tests slightly more deterministic, which might help debugging in extreme circumstances.</dd>
 <dt><code>-e</code>, <code>--rterrors</code></dt>
 <dd> Print tracebacks to standard output as soon as they occur.</dd>
 <dt><code>--force-gc</code></dt>
@@ -53,11 +53,11 @@ description: "trial – run unit tests"
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print a usage message to standard output, then exit.</dd>
 <dt><code>--help-order</code></dt>
-<dd> Print a list of possible orders that TestCase test methods can be run in, then exit. The orders can be used with the &#8211;order option described below.</dd>
+<dd> Print a list of possible orders that TestCase test methods can be run in, then exit. The orders can be used with the --order option described below.</dd>
 <dt><code>--help-reporters</code></dt>
-<dd> Print a list of valid reporters to standard output, then exit. Reporters can be selected with the &#8211;reporter option described below.</dd>
+<dd> Print a list of valid reporters to standard output, then exit. Reporters can be selected with the --reporter option described below.</dd>
 <dt><code>--help-reactors</code></dt>
-<dd> Print a list of possible reactors to standard output, then exit. Not all listed reactors are available on every platform. Reactors can be selected with the &#8211;reactor option described below.</dd>
+<dd> Print a list of possible reactors to standard output, then exit. Not all listed reactors are available on every platform. Reactors can be selected with the --reactor option described below.</dd>
 <dt><code>-l</code>, <code>--logfile</code> <i>logfile</i></dt>
 <dd> Direct the log to a different file. The default file is `test.log&#8217;. <i>logfile</i> is relative to _trial_temp.</dd>
 <dt><code>-n</code>, <code>--dry-run</code></dt>
@@ -65,19 +65,19 @@ description: "trial – run unit tests"
 <dt><code>-N</code>, <code>--no-recurse</code></dt>
 <dd> By default, trial recurses through packages to find every module inside every subpackage. Unless, that is, you specify this option.</dd>
 <dt><code>--nopm</code></dt>
-<dd> Don&#8217;t automatically jump into debugger for post-mortem analysis of exceptions. Only usable in conjunction with &#8211;debug.</dd>
+<dd> Don&#8217;t automatically jump into debugger for post-mortem analysis of exceptions. Only usable in conjunction with --debug.</dd>
 <dt><code>--order</code> <i>order</i></dt>
-<dd> Specify what order to run the individual test methods within the given TestCases. By default, they are run alphabetically. See &#8211;help-order for a list of other valid values.</dd>
+<dd> Specify what order to run the individual test methods within the given TestCases. By default, they are run alphabetically. See --help-order for a list of other valid values.</dd>
 <dt><code>--profile</code></dt>
 <dd> Run tests under the Python profiler.</dd>
 <dt><code>-r</code>, <code>--reactor</code> <i>reactor</i></dt>
-<dd> Choose which reactor to use. See &#8211;help-reactors for a list.</dd>
+<dd> Choose which reactor to use. See --help-reactors for a list.</dd>
 <dt><code>--recursionlimit</code> <i>limit</i></dt>
 <dd> Set Python&#8217;s recursion limit. See sys.setrecursionlimit().</dd>
 <dt><code>--reporter</code> <i>reporter</i></dt>
-<dd> Select the reporter to use for trial&#8217;s output. Use the &#8211;help-reporters option to see a list of valid reporters.</dd>
+<dd> Select the reporter to use for trial&#8217;s output. Use the --help-reporters option to see a list of valid reporters.</dd>
 <dt><code>-x</code>, <code>--exitfirst</code></dt>
-<dd> Stop the test run after the first test which does not succeed. This includes failures, errors, or unexpected successes. Won&#8217;t work with the &#8211;jobs option currently.</dd>
+<dd> Stop the test run after the first test which does not succeed. This includes failures, errors, or unexpected successes. Won&#8217;t work with the --jobs option currently.</dd>
 <dt><code>--spew</code></dt>
 <dd> Print an insanely verbose log of everything that happens. Useful when debugging freezes or locks in complex code.</dd>
 <dt><code>--tbformat</code> <i>format</i></dt>
@@ -95,7 +95,7 @@ description: "trial – run unit tests"
 <dt><code>--without-module</code> <i>modulenames</i></dt>
 <dd> Simulate the lack of the specified comma-separated list of modules. This makes it look like the modules are not present in the system, causing tests to check the behavior for that configuration.</dd>
 <dt><code>-z</code>, <code>--random</code> <i>seed</i></dt>
-<dd> Run the tests in random order using the specified seed. Don&#8217;t pass this option if you also are passing &#8211;order.</dd></dl>
+<dd> Run the tests in random order using the specified seed. Don&#8217;t pass this option if you also are passing --order.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> The latest version of the trial documentation can be found at <a rel="nofollow" href="http://twistedmatrix.com/documents/current/core/howto/testing.html">http://twistedmatrix.com/documents/current/core/howto/testing.html</a></p>
 <h2>AUTHOR</h2>

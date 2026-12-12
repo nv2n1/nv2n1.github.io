@@ -49,7 +49,7 @@ description: "ffmpeg2theora – command-line converter to create Ogg Theora and 
 <dt><code>--optimize</code></dt>
 <dd> Optimize output Theora video, using a full search for motion vectors instead of a hierarchical one. This can reduce video bitrate about 5%, but it is slower and therefore is disabled by default.</dd>
 <dt><code>--speedlevel</code></dt>
-<dd> encoding is faster with higher values the cost is quality and bandwidth (default 1) available values depend on the version of libtheora check ffmpeg2theora &#8211;help for supported values.</dd>
+<dd> encoding is faster with higher values the cost is quality and bandwidth (default 1) available values depend on the version of libtheora check ffmpeg2theora --help for supported values.</dd>
 <dt><code>-x, --width</code></dt>
 <dd> Scale to given width (in pixels).</dd>
 <dt><code>-y, --height</code></dt>
@@ -65,13 +65,13 @@ description: "ffmpeg2theora – command-line converter to create Ogg Theora and 
 <dt><code>-K, --keyint</code></dt>
 <dd> [8 to 2147483647] Set keyframe interval (default: 64).</dd>
 <dt><code>-d, --buf-delay</code></dt>
-<dd> Buffer delay (in frames). Longer delays allow smoother rate adaptation and provide better overall quality, but require more client side buffering and add latency. The default value is the keyframe interval for one-pass encoding (or somewhat larger if &#8211;soft-target is used) and infinite for two-pass encoding. (only works in bitrate mode)</dd>
+<dd> Buffer delay (in frames). Longer delays allow smoother rate adaptation and provide better overall quality, but require more client side buffering and add latency. The default value is the keyframe interval for one-pass encoding (or somewhat larger if --soft-target is used) and infinite for two-pass encoding. (only works in bitrate mode)</dd>
 <dt><code>--no-upscaling</code></dt>
 <dd> only scale video or resample audio if input is bigger than provided parameter</dd></dl>
 <h3>Video transfer options:</h3>
 <dl>
 <dt><code>--pp</code></dt>
-<dd> Video Postprocessing, denoise, deblock, deinterlacer use &#8211;pp help for a list of available filters.</dd>
+<dd> Video Postprocessing, denoise, deblock, deinterlacer use --pp help for a list of available filters.</dd>
 <dt><code>-C, --contrast</code></dt>
 <dd> [0.1 to 10.0] contrast correction (default: 1.0). Note: lower values make the video darker.</dd>
 <dt><code>-B, --brightness </code></dt>
@@ -103,7 +103,7 @@ description: "ffmpeg2theora – command-line converter to create Ogg Theora and 
 <dd> Force deinterlace off.</dd>
 <dt><code>--vhook</code></dt>
 <dd> you can use ffmpeg&#8217;s vhook system, example:<br/>
-&nbsp;ffmpeg2theora &#8211;vhook&nbsp;&#8216;/path/watermark.so -f wm.gif&#8217;&nbsp;input.dv</dd>
+&nbsp;ffmpeg2theora --vhook&nbsp;&#8216;/path/watermark.so -f wm.gif&#8217;&nbsp;input.dv</dd>
 <dt><code>-f, --format</code></dt>
 <dd> Specify input format.</dd>
 <dt><code>--inputfps</code></dt>
@@ -117,7 +117,7 @@ description: "ffmpeg2theora – command-line converter to create Ogg Theora and 
 <h3>Subtitles options:</h3>
 <dl>
 <dt><code>--subtitles</code></dt>
-<dd> Encode subtitles from the given file to a multiplexed Kate stream. The input file should be in SubRip (.srt) format, encoded in UTF-8, unless the &#8211;subtitles-encoding option is also given.</dd>
+<dd> Encode subtitles from the given file to a multiplexed Kate stream. The input file should be in SubRip (.srt) format, encoded in UTF-8, unless the --subtitles-encoding option is also given.</dd>
 <dt><code>--subtitles-encoding encoding</code></dt>
 <dd> Assumes the corresponding subtitles file is encoded in the given encoding. If ffmpeg2theora was built with iconv support, all encodings supported by iconv may be used. Otherwise, UTF-8 and ISO-8859-1 (aka latin1) are supported. The default is UTF-8.</dd>
 <dt><code>--subtitles-language language</code></dt>
@@ -182,15 +182,15 @@ description: "ffmpeg2theora – command-line converter to create Ogg Theora and 
 <p> Encode a series of images:<br/>
 &nbsp;&nbsp;ffmpeg2theora frame%06d.png -o output.ogv </p>
 <p> Live streaming from V4L Device:<br/>
-&nbsp;&nbsp;ffmpeg2theora &#8211;no-skeleton&nbsp;/dev/video0 -f video4linux&nbsp;\<br/>
+&nbsp;&nbsp;ffmpeg2theora --no-skeleton&nbsp;/dev/video0 -f video4linux&nbsp;\<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;inputfps 15 -x 160 -y 128&nbsp;\<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-o &#8211; | oggfwd icast2server 8000 password&nbsp;/theora.ogv </p>
 <p>&nbsp;&nbsp;(you might have to use video4linux2 depending on your hardware)<br/>
 &nbsp;&nbsp; Live encoding from a DV camcorder (needs a fast machine):<br/>
 &nbsp;&nbsp;dvgrab &#8211; | ffmpeg2theora -f dv -x 352 -y 288 -o output.ogv &#8211; </p>
 <p> Live encoding and streaming to icecast server:<br/>
-&nbsp;&nbsp;dvgrab &#8211;format raw &#8211;&nbsp;\<br/>
-&nbsp;&nbsp;| ffmpeg2theora &#8211;no-skeleton -f dv -x 160 -y 128 -o&nbsp;/dev/stdout &#8211;&nbsp;\<br/>
+&nbsp;&nbsp;dvgrab --format raw &#8211;&nbsp;\<br/>
+&nbsp;&nbsp;| ffmpeg2theora --no-skeleton -f dv -x 160 -y 128 -o&nbsp;/dev/stdout &#8211;&nbsp;\<br/>
 &nbsp;&nbsp;| oggfwd icast2server 8000 password&nbsp;/theora.ogv </p>
 <h2>AUTHOR</h2>
 <p> ffmpeg2theora was written by jan gerber &lt;j@v2v.cc&gt;. </p>

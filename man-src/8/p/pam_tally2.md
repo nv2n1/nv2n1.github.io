@@ -11,7 +11,7 @@ description: "pam_tally2 – The login counter (tallying) module"
 <h2>Synopsis</h2>
 <dl>
 <dt> <code>pam_tally2.so</code> [file=<i>/path/to/counter</i>] [onerr=[<i>fail</i>|<i>succeed</i>]] [magic_root] [even_deny_root] [deny=<i>n</i>] [lock_time=<i>n</i>] [unlock_time=<i>n</i>] [root_unlock_time=<i>n</i>] [serialize] [audit] [silent] [no_log_info] [debug]</dt>
-<dt> <code>pam_tally2</code> [&#8211;file&nbsp;<i>/path/to/counter</i>] [&#8211;user&nbsp;<i>username</i>] [&#8211;reset[=<i>n</i>]] [&#8211;quiet]</dt></dl>
+<dt> <code>pam_tally2</code> [--file&nbsp;<i>/path/to/counter</i>] [--user&nbsp;<i>username</i>] [--reset[=<i>n</i>]] [--quiet]</dt></dl>
 <h2>Description</h2>
 <dd>This module maintains a count of attempted accesses, can reset count on success, can deny access if too many attempts fail. </dd>
 <p> pam_tally2 comes in two parts: <code>pam_tally2.so</code> and <code>pam_tally2</code>. The former is the PAM module and the latter, a stand-alone program. <code>pam_tally2</code> is an (optional) application which can be used to interrogate and manipulate the counter file. It can display user counts, set individual counts, or clear all counts. Setting artificially high counts may be useful for blocking users without changing their passwords. For example, one might find it useful to clear all counts every midnight from a cron job. </p>

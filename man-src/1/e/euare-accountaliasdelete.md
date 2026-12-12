@@ -10,10 +10,10 @@ description: "euare-accountaliasdelete – Delete an account's alias, a.k.a. its
 
 <p> euare-accountaliasdelete &#8211; Delete an account&#8217;s alias, a.k.a. its account name</p>
 <h2>SYNOPSIS</h2>
-<p> euare-accountaliasdelete [&#8211;as-account ACCOUNT] [-U URL]</p>
+<p> euare-accountaliasdelete [--as-account ACCOUNT] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ACCOUNT</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ACCOUNT</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Delete an account&#8217;s alias, a.k.a. its account name</p>
 <h3>positional arguments:</h3>

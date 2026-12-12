@@ -10,7 +10,7 @@ description: "dnstcpbench – tool to perform TCP benchmarking of nameservers"
 
 <p> dnstcpbench &#8211; tool to perform TCP benchmarking of nameservers </p>
 <h2>SYNOPSIS</h2>
-<p> <i>dnstcpbench</i> [&#8211;help] [&#8211;file=filename] [&#8211;verbose] [&#8211;udp-first, -u] [&#8211;workers] [&#8211;timeout-msec] remote-ip-address [remote-port]</p>
+<p> <i>dnstcpbench</i> [--help] [--file=filename] [--verbose] [--udp-first, -u] [--workers] [--timeout-msec] remote-ip-address [remote-port]</p>
 <h2>DESCRIPTION</h2>
 <p> dnstcpbench reads DNS queries (by default from standard input) and sends them out in parallel to a remote nameserver. By default TCP/IP is used, but optionally, UDP is tried first, which allows for the benchmarking of TCP/IP fallback. </p>
 <p> The input format is one query per line: qname single-space qtype. An example: <a rel="nofollow" href="http://www.powerdns.com">www.powerdns.com</a> ANY powerdns.com MX </p>
@@ -29,16 +29,16 @@ description: "dnstcpbench – tool to perform TCP benchmarking of nameservers"
 <p> -h,&#8211;help</p>
 <dl>
 <dd> Provide a helpful message</dd></dl>
-<p> &#8211;timeout-msec</p>
+<p> --timeout-msec</p>
 <dl>
 <dd> Number of milliseconds to wait for an answer</dd></dl>
-<p> &#8211;udp-first, -u</p>
+<p> --udp-first, -u</p>
 <dl>
 <dd> Attempt resolution via UDP first, only do TCP if truncated answer is received</dd></dl>
 <p> -v,&#8211;verbose</p>
 <dl>
 <dd> Be wordy on what the program is doing</dd></dl>
-<p> &#8211;workers</p>
+<p> --workers</p>
 <dl>
 <dd> Number of parallel worker threads to use.</dd></dl>
 <p> Remote IP address can be IPv4 or IPv6. Remote port defaults to 53.</p>

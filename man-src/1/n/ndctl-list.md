@@ -57,13 +57,13 @@ ndctl list --namespaces --bus=all --region=all
 </code></pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> -r, &#8211;region=</p>
+<p> -r, --region=</p>
 <dl>
-<dd> A <i>regionX</i> device name, or a region id number. The keyword <i>all</i> can be specified to carry out the operation on every region in the system, optionally filtered by bus id (see &#8211;bus= option).</dd></dl>
-<p> -b, &#8211;bus=</p>
+<dd> A <i>regionX</i> device name, or a region id number. The keyword <i>all</i> can be specified to carry out the operation on every region in the system, optionally filtered by bus id (see --bus= option).</dd></dl>
+<p> -b, --bus=</p>
 <dl>
 <dd> Enforce that the operation only be carried on devices that are attached to the given bus. Where <i>bus</i> can be a provider name or a bus id number.</dd></dl>
-<p> -d, &#8211;dimm=</p>
+<p> -d, --dimm=</p>
 <dl>
 <dd> An <i>nmemX</i> device name, or dimm id number. Filter listing by devices that reference the given dimm. For example to see all namespaces comprised of storage capacity on nmem0:</dd></dl>
 <dl>
@@ -72,19 +72,19 @@ ndctl list --namespaces --bus=all --region=all
 # ndctl list --dimm=nmem0 --namespaces
 </pre>
 </dd></dl>
-<p> -n, &#8211;namespace=</p>
+<p> -n, --namespace=</p>
 <dl>
 <dd> An <i>namespaceX.Y</i> device name, or namespace region plus id tuple <i>X.Y</i>. Limit the namespace list to the single identified device if present.</dd></dl>
-<p> -t, &#8211;type=</p>
+<p> -t, --type=</p>
 <dl>
 <dd> Filter listing by region type (<i>pmem</i> or <i>blk</i>)</dd></dl>
-<p> -B, &#8211;buses</p>
+<p> -B, --buses</p>
 <dl>
 <dd> Include bus info in the listing</dd></dl>
-<p> -D, &#8211;dimms</p>
+<p> -D, --dimms</p>
 <dl>
 <dd> Include dimm info in the listing</dd></dl>
-<p> -H, &#8211;health</p>
+<p> -H, --health</p>
 <dl>
 <dd> Include dimm health info in the listing. For example:</dd></dl>
 <dl>
@@ -107,13 +107,13 @@ ndctl list --namespaces --bus=all --region=all
 }
 </code></pre>
 </dd></dl>
-<p> -R, &#8211;regions</p>
+<p> -R, --regions</p>
 <dl>
 <dd> Include region info in the listing</dd></dl>
-<p> -N, &#8211;namespaces</p>
+<p> -N, --namespaces</p>
 <dl>
 <dd> Include namespace info in the listing. Namespace info is listed by default if no other options are specified to the command.</dd></dl>
-<p> -i, &#8211;idle</p>
+<p> -i, --idle</p>
 <dl>
 <dd> Include idle (not enabled) devices in the listing</dd></dl>
 <h2>SEE ALSO</h2>

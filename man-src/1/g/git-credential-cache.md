@@ -17,10 +17,10 @@ git config credential.helper 'cache [&lt;options&gt;]'
 <p> This command caches credentials in memory for use by future Git programs. The stored credentials never touch the disk, and are forgotten after a configurable timeout. The cache is accessible over a Unix domain socket, restricted to the current user by filesystem permissions. </p>
 <p> You probably don&#8217;t want to invoke this command directly; it is meant to be used as a credential helper by other parts of Git. See <code><a href="/docs/linux/man/7-gitcredentials/">gitcredentials</a></code>(7) or <code>EXAMPLES</code> below.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;timeout &lt;seconds&gt;</p>
+<p> --timeout &lt;seconds&gt;</p>
 <dl>
 <dd> Number of seconds to cache credentials (default: 900).</dd></dl>
-<p> &#8211;socket &lt;path&gt;</p>
+<p> --socket &lt;path&gt;</p>
 <dl>
 <dd> Use <code>&lt;path&gt;</code> to contact a running cache daemon (or start a new cache daemon if one is not started). Defaults to <code>$XDG_CACHE_HOME/git/credential/socket</code> unless <code>~/.git-credential-cache/</code> exists in which case <code>~/.git-credential-cache/socket</code> is used instead. If your home directory is on a network-mounted filesystem, you may need to change this to a local filesystem. You must specify an absolute path.</dd></dl>
 <h2>CONTROLLING THE DAEMON</h2>

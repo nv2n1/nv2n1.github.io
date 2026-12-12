@@ -24,7 +24,7 @@ gdal_retile.py[-v][-co NAME = VALUE] * [-of out_format][-ps pixelWidth pixelHeig
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> This utility will retile a set of input tile(s). All the input tile(s) must be georeferenced in the same coordinate system and have a matching number of bands. Optionally pyramid levels are generated. It is possible to generate shape file(s) for the tiled output. </p>
-<p> If your number of input tiles exhausts the command line buffer, use the general &#8211;optfile option </p>
+<p> If your number of input tiles exhausts the command line buffer, use the general --optfile option </p>
 <dl>
 <dt><code>-targetDir</code> <i>directory</i>:</dt>
 <dd> The directory where the tile result is created. Pyramids are stored in subdirectories numbered from 1. Created tile names have a numbering schema and contain the name of the source tiles(s)</dd>

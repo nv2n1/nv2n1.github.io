@@ -50,7 +50,7 @@ description: "postgrey – Postfix Greylisting Policy Server"
 <h2>Description</h2>
 <p>Postgrey is a Postfix policy server implementing greylisting. </p>
 <p> When a request for delivery of a mail is received by Postfix via SMTP, the triplet <tt>&quot;CLIENT_IP&quot;</tt> / <tt>&quot;SENDER&quot;</tt> / <tt>&quot;RECIPIENT&quot;</tt> is built. If it is the first time that this triplet is seen, or if the triplet was first seen less than <i>delay</i> seconds (300 is the default), then the mail gets rejected with a temporary error. Hopefully spammers or viruses will not try again later, as it is however required per RFC. </p>
-<p> Note that you shouldn&#8217;t use the &#8211;lookup-by-host option unless you know what you are doing: there are a lot of mail servers that use a pool of addresses to send emails, so that they can change IP every time they try again. That&#8217;s why without this option postgrey will strip the last byte of the IP address when doing lookups in the database.</p>
+<p> Note that you shouldn&#8217;t use the --lookup-by-host option unless you know what you are doing: there are a lot of mail servers that use a pool of addresses to send emails, so that they can change IP every time they try again. That&#8217;s why without this option postgrey will strip the last byte of the IP address when doing lookups in the database.</p>
 <h3>Installation</h3>
 <dl>
 <dt>&bull;</dt>
@@ -75,7 +75,7 @@ description: "postgrey – Postfix Greylisting Policy Server"
 <pre> /etc/postfix/postgrey_whitelist_clients
  /etc/postfix/postgrey_whitelist_clients.local
  /etc/postfix/postgrey_whitelist_recipients</pre>
-<p>You can specify alternative paths with the &#8211;whitelist-x options. </p>
+<p>You can specify alternative paths with the --whitelist-x options. </p>
 <p> Postgrey whitelists follow similar syntax rules as Postfix access tables. The following can be specified for <code>recipient addresses</code>:</p>
 <dl>
 <dt>domain.addr</dt>
@@ -97,14 +97,14 @@ description: "postgrey – Postfix Greylisting Policy Server"
 <dt>/regexp/</dt>
 <dd>anything that matches <tt>&quot;regexp&quot;</tt> (the full address is matched).</dd></dl>
 <h3>Auto-whitelisting clients</h3>
-<p>With the option &#8211;auto-whitelist-clients a client IP address will be automatically whitelisted if the following conditions are met:</p>
+<p>With the option --auto-whitelist-clients a client IP address will be automatically whitelisted if the following conditions are met:</p>
 <dl>
 <dt>&bull;</dt>
-<dd>At least 5 successfull attempts of delivering a mail (after greylisting was done). That number can be changed by specifying a number after the &#8211;auto-whitelist-clients argument. Only one attempt per hour counts.</dd>
+<dd>At least 5 successfull attempts of delivering a mail (after greylisting was done). That number can be changed by specifying a number after the --auto-whitelist-clients argument. Only one attempt per hour counts.</dd>
 <dt>&bull;</dt>
-<dd>The client was last seen before &#8211;max-age days (35 per default).</dd></dl>
+<dd>The client was last seen before --max-age days (35 per default).</dd></dl>
 <h3>Greylist Action</h3>
-<p>To set the action to be returned to postfix when a message fails postgrey&#8217;s tests and should be deferred, use the &#8211;greylist-action=ACTION option. </p>
+<p>To set the action to be returned to postfix when a message fails postgrey&#8217;s tests and should be deferred, use the --greylist-action=ACTION option. </p>
 <p> By default, postgrey returns DEFER_IF_PERMIT, which causes postfix to check the rest of the restrictions and defer the message only if it would otherwise be accepted. A delay action of 451 causes postfix to always defer the message with an SMTP reply code of 451 (temp fail). </p>
 <p> See the postfix manual page <i><a href="/docs/linux/man/5-access/">access</a></i>(5) for a discussion of the actions allowed.</p>
 <h3>Greylist Text</h3>
@@ -131,7 +131,7 @@ description: "postgrey – Postfix Greylisting Policy Server"
 <dt>%h</dt>
 <dd>The host.</dd></dl>
 <h3>Privacy</h3>
-<p>The &#8211;privacy option enable the use of a SHA1 hash function to store IPs and emails in the greylisting database. This will defeat straight forward attempts to retrieve mail user behaviours.</p>
+<p>The --privacy option enable the use of a SHA1 hash function to store IPs and emails in the greylisting database. This will defeat straight forward attempts to retrieve mail user behaviours.</p>
 <h3>SEE ALSO</h3>
 <p>See &lt;<a rel="nofollow" href="http://www.greylisting.org/">http://www.greylisting.org/</a>&gt; for a description of what greylisting is and &lt;<a rel="nofollow" href="http://www.postfix.org/SMTPD_POLICY_README.html">http://www.postfix.org/SMTPD_POLICY_README.html</a>&gt; for a description of how Postfix policy servers work.</p>
 <h2>Copyright</h2>

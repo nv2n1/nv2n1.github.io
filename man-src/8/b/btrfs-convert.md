@@ -16,7 +16,7 @@ description: "btrfs-convert – convert from ext2/3/4 or reiserfs filesystem to 
 <dd>&bull; ext2, ext3, ext4 &#8212; original feature, always built in</dd></dl>
 <dl>
 <dd>&bull; reiserfs &#8212; since version 4.13, optionally built, requires libreiserfscore 3.6.27</dd></dl>
-<p> The list of supported source filesystem by a given binary is listed at the end of help (option <i>&#8211;help</i>).</p>
+<p> The list of supported source filesystem by a given binary is listed at the end of help (option <i>--help</i>).</p>
 <dl>
 <dd> <code>Warning</code> <br/>
  If you are going to perform rollback to the original filesystem, you should not execute <code>btrfs balance</code> command on the converted filesystem. This will change the extent layout and make <code>btrfs-convert</code> unable to rollback.  The conversion utilizes free space of the original filesystem. The exact estimate of the required space cannot be foretold. The final btrfs metadata might occupy several gigabytes on a hundreds-gigabyte filesystem. If the ability to rollback is no longer important, the it is recommended to perform a few more steps to transition the btrfs filesystem to a more compact layout. This is because the conversion inherits the original data blocks&#8217; fragmentation, and also because the metadata blocks are bound to the original free space layout. Due to different constraints, it is only possible to convert filesystems that have a supported data block size (ie. the same that would be valid for <i>mkfs.btrfs</i>). This is typically the system page size (4KiB on x86_64 machines).</dd>
@@ -38,7 +38,7 @@ description: "btrfs-convert – convert from ext2/3/4 or reiserfs filesystem to 
 <pre># btrfs balance start -m /mnt/btrfs</pre>
 </dd></dl>
 <h2>Options</h2>
-<p>&#8211;csum <i>&lt;type&gt;</i>, &#8211;checksum <i>&lt;type&gt;</i></p>
+<p>--csum <i>&lt;type&gt;</i>, --checksum <i>&lt;type&gt;</i></p>
 <dl>
 <dd>Specify the checksum algorithm. Default is <i>crc32c</i>. Valid values are <i>crc32c</i>, <i>xxhash</i>, <i>sha256</i> or <i>blake2</i>. To mount such filesystem kernel must support the checksums as well.</dd></dl>
 <p> -d|&#8211;no-datasum</p>
@@ -70,7 +70,7 @@ description: "btrfs-convert – convert from ext2/3/4 or reiserfs filesystem to 
 <p> -p|&#8211;progress</p>
 <dl>
 <dd>show progress of conversion (a heartbeat indicator and number of inodes processed), on by default</dd></dl>
-<p> &#8211;no-progress</p>
+<p> --no-progress</p>
 <dl>
 <dd>disable progress and show only the main phases of conversion</dd></dl>
 <h2>Exit Status</h2>

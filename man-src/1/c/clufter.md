@@ -14,7 +14,7 @@ description: "clufter – CLUster FilTER"
 <h2>DESCRIPTION</h2>
 <p> Tool/library for transforming/analyzing cluster configuration formats </p>
 <p> While primarily aimed at (CMAN,rgmanager)-&gt;(Corosync/CMAN,Pacemaker) cluster stacks configuration conversion (as per RHEL trend), the command-filter-format framework (capable of XSLT) offers also other uses through its plugin library.</p>
-<h3>Commands (as available, but stable); built-in only, use &#8211;list to get all:</h3>
+<h3>Commands (as available, but stable); built-in only, use --list to get all:</h3>
 <dl>
 <dt>ccs-artefacts</dt>
 <dd> Output artefacts referenced in the config. in CVS format</dd>

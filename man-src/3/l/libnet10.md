@@ -332,7 +332,7 @@ u_char *libnet_build_asn1_bitstring(u_char *data, int *datalen,
 <p> TCP control bits: </p>
 <h2>COMPLIATION USING THE CONFIGURE SCRIPT</h2>
 <p> To properly compile your applications under libnet, you should use the `libnet-config` script. This script is created during the GNU configure process will ensure that future compilations linked against libnet contain the correct CPP and CFLAG options as well as additional libraries for the targeted architecture. To invoke it simply: </p>
-<p>&nbsp;gcc&nbsp;`libnet-config &#8211;defines &#8211;cflags`&nbsp;foo.c -o foo&nbsp;`libnet-config &#8211;libs` </p>
+<p>&nbsp;gcc&nbsp;`libnet-config --defines --cflags`&nbsp;foo.c -o foo&nbsp;`libnet-config --libs` </p>
 <p> The script handles all libnet dependencies and concessions for the architecture it was compiled on. </p>
 <h2>SEE ALSO</h2>
 <p> pcap(3), bpf(4), dlpi(7P)</p>

@@ -17,14 +17,14 @@ description: "ncid-kpopup – Popup Caller ID using KDE"
 <p> <code>ncid-tivo</code> &#8211; display Caller ID on TiVo using text2osd </p>
 <p> <code>ncid-yac</code> &#8211; Send Caller ID to YAC listeners</p>
 <h2>SYNOPSIS</h2>
-<p> ncid &#8211;no-gui [&#8211;ring #] [&#8211;message] &#8211;call-prog &#8211;program <code>ncid-page</code> </p>
-<p> ncid &#8211;no-gui [&#8211;message] &#8211;call-prog &#8211;program <code>ncid-kpopup</code> </p>
-<p> ncid &#8211;no-gui [&#8211;message] &#8211;call-prog &#8211;program <code>ncid-samba</code> </p>
-<p> ncid &#8211;no-gui [&#8211;message] &#8211;call-prog &#8211;program <code>ncid-speak</code> </p>
-<p> ncid &#8211;no-gui [&#8211;message] &#8211;call-prog &#8211;program <code>ncid-mythtv</code> </p>
-<p> ncid &#8211;no-gui [&#8211;message] &#8211;call-prog &#8211;program <code>ncid-skel</code> </p>
-<p> ncid &#8211;no-gui [&#8211;message] &#8211;call-prog &#8211;program <code>ncid-tivo</code> </p>
-<p> ncid &#8211;no-gui [&#8211;message] &#8211;call-prog &#8211;program <code>ncid-yac</code></p>
+<p> ncid --no-gui [--ring #] [--message] --call-prog --program <code>ncid-page</code> </p>
+<p> ncid --no-gui [--message] --call-prog --program <code>ncid-kpopup</code> </p>
+<p> ncid --no-gui [--message] --call-prog --program <code>ncid-samba</code> </p>
+<p> ncid --no-gui [--message] --call-prog --program <code>ncid-speak</code> </p>
+<p> ncid --no-gui [--message] --call-prog --program <code>ncid-mythtv</code> </p>
+<p> ncid --no-gui [--message] --call-prog --program <code>ncid-skel</code> </p>
+<p> ncid --no-gui [--message] --call-prog --program <code>ncid-tivo</code> </p>
+<p> ncid --no-gui [--message] --call-prog --program <code>ncid-yac</code></p>
 <h2>DESCRIPTION</h2>
 <p> These are ncid output modules and are normally located in the <code>/usr/share/ncid</code> directory. </p>
 <p> The client, <code>ncid</code>, can be configured to call any one module. It cannot call multiple modules, but multiple <code>ncid</code> clients can be used each calling a different output module. </p>

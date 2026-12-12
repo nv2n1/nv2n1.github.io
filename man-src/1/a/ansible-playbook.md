@@ -29,10 +29,10 @@ description: "ansible-playbook – run an ansible playbook"
 <dd> Prompt for the connection password, if it is needed for the transport used. For example, using ssh and not having a key-based authentication with ssh-agent.</dd></dl>
 <p> <code>--ask-su-pass</code></p>
 <dl>
-<dd> Prompt for su password, used with &#8211;su (deprecated, use become).</dd></dl>
+<dd> Prompt for su password, used with --su (deprecated, use become).</dd></dl>
 <p> <code>--ask-sudo-pass</code></p>
 <dl>
-<dd> Prompt for the password to use with &#8211;sudo, if any (deprecated, use become).</dd></dl>
+<dd> Prompt for the password to use with --sudo, if any (deprecated, use become).</dd></dl>
 <p> <code>--ask-vault-pass</code></p>
 <dl>
 <dd> Prompt for vault password.</dd></dl>
@@ -44,7 +44,7 @@ description: "ansible-playbook – run an ansible playbook"
 <dd> Connection type to use. Most common options are <i>paramiko</i> (SSH), <i>ssh</i>, <i>winrm</i> and <i>local</i>. <i>local</i> is mostly useful for crontab or kickstarts.</dd></dl>
 <p> <code>-D</code>, <code>--diff</code></p>
 <dl>
-<dd> When changing any templated files, show the unified diffs of how they changed. When used with &#8211;check, shows how the files would have changed if &#8211;check were not used.</dd></dl>
+<dd> When changing any templated files, show the unified diffs of how they changed. When used with --check, shows how the files would have changed if --check were not used.</dd></dl>
 <p> <code>-e</code> <i>EXTRA_VARS</i>, <code>--extra-vars=</code><i>EXTRA_VARS</i></p>
 <dl>
 <dd> Extra variables to inject into a playbook, in key=value key=value format or as quoted YAML/JSON (hashes and arrays). To load variables from a file, specify the file preceded by @ (e.g. @vars.yml).</dd></dl>
@@ -87,7 +87,7 @@ description: "ansible-playbook – run an ansible playbook"
 <p> <code>--step</code></p>
 <dl>
 <dd> One-step-at-a-time: confirm each task before running.</dd></dl>
-<p> <code>-S</code>, &#8211;su*</p>
+<p> <code>-S</code>, --su*</p>
 <dl>
 <dd> Run operations with su (deprecated, use become).</dd></dl>
 <p> <code>-R SU-USER</code>, <code>--su-user=</code><i>SU_USER</i></p>

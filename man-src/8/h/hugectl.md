@@ -38,7 +38,7 @@ description: "hugectl – Control policy for backing text, data and malloc() wit
 <dd>This option forces <code>hugectl</code> to use the <code>libhugetlbfs</code> libraries within the given prefix.  The following options affect the verbosity of libhugetlbfs.</dd>
 <dl>
 <dt><code>--verbose &lt;level&gt;, -v</code></dt>
-<dd>The default value for the verbosity level is 1 and the range of the value can be set with &#8211;verbose from 0 to 99. The higher the value, the more verbose the library will be. 0 is quiet and 3 will output much debugging information. The verbosity level is increased by one each time -v is specified.</dd>
+<dd>The default value for the verbosity level is 1 and the range of the value can be set with --verbose from 0 to 99. The higher the value, the more verbose the library will be. 0 is quiet and 3 will output much debugging information. The verbosity level is increased by one each time -v is specified.</dd>
 <dt><code>-q</code></dt>
 <dd>The -q option will drecease the verbosity level by 1 each time it is specified to a minimum of 0. </dd>
 <h2>See Also</h2>

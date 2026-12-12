@@ -41,8 +41,8 @@ description: "libguestfs-test-tool – Diagnostics for libguestfs"
 <dt><code>--version</code></dt>
 <dd> Display the libguestfs version number and exit.</dd></dl>
 <h2>TRYING OUT A DIFFERENT VERSION OF QEMU</h2>
-<p> If you have compiled another version of qemu from source and would like to try that, then you can use the <i>&#8211;qemudir</i> option to point to the qemu source directory. </p>
-<p> If you have downloaded a qemu binary from somewhere, use the <i>&#8211;qemu</i> option to point to the binary. </p>
+<p> If you have compiled another version of qemu from source and would like to try that, then you can use the <i>--qemudir</i> option to point to the qemu source directory. </p>
+<p> If you have downloaded a qemu binary from somewhere, use the <i>--qemu</i> option to point to the binary. </p>
 <p> Note when using these options, you can ignore the business of qemu wrapper scripts (&#8220;QEMU WRAPPERS&#8221; in <i>guestfs</i>(3)), since libguestfs-test-tool writes a wrapper script for you if one is needed.</p>
 <h2>TRYING OUT A DIFFERENT KERNEL</h2>
 <p> You can tell supermin to try a different kernel. You do this by setting the environment variables <tt>&quot;SUPERMIN_KERNEL&quot;</tt>, <tt>&quot;SUPERMIN_KERNEL_VERSION&quot;</tt> and/or <tt>&quot;SUPERMIN_MODULES&quot;</tt>. </p>

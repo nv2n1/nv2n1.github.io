@@ -10,19 +10,19 @@ description: "tv_grab_il – Grab TV listings for Israel."
 
 <p> tv_grab_il &#8211; Grab TV listings for Israel. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_il &#8211;help </p>
-<p> tv_grab_il &#8211;version </p>
-<p> tv_grab_il &#8211;capabilities </p>
-<p> tv_grab_il &#8211;description </p>
-<p> tv_grab_il [&#8211;config-file FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
-<p> tv_grab_il &#8211;configure [&#8211;config-file FILE] </p>
-<p> tv_grab_il &#8211;configure-api [&#8211;stage NAME]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;config-file&nbsp;FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE] </p>
-<p> tv_grab_il &#8211;list-channels [&#8211;config-file FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug]</p>
+<p> tv_grab_il --help </p>
+<p> tv_grab_il --version </p>
+<p> tv_grab_il --capabilities </p>
+<p> tv_grab_il --description </p>
+<p> tv_grab_il [--config-file FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days N]&nbsp;[--offset N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug] </p>
+<p> tv_grab_il --configure [--config-file FILE] </p>
+<p> tv_grab_il --configure-api [--stage NAME]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--config-file&nbsp;FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE] </p>
+<p> tv_grab_il --list-channels [--config-file FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV listings in XMLTV format for many channels available in Israel. The data comes from tv.walla.co.il. </p>
 <p> First you must run <code>tv_grab_il --configure</code> to choose which channels you want to receive. </p>

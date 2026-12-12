@@ -13,7 +13,7 @@ description: "euca-describe-instance-attribute – Show one of an instance's att
 <p> euca-describe-instance-attribute</p>
 <dl>
 <dt>(<code>-b</code> | <code>--disable-api-termination</code> | <code>--ebs-optimized</code> | <code>-g</code> | <code>-p</code> | <code>--instance-initiated-shutdown-behavior</code> | <code>-t</code> | <code>--kernel</code> | <code>--ramdisk</code> | <code>--root-device-name</code> | <code>--source-dest-check</code> | <code>--user-data</code>)</dt>
-<dd> [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] INSTANCE</dd></dl>
+<dd> [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] INSTANCE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Show one of an instance&#8217;s attributes.</p>
 <h2>DESCRIPTION</h2>

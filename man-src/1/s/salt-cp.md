@@ -45,7 +45,7 @@ salt - cp '*'[options] SOURCE DEST salt - cp - E '.*'[options] SOURCE DEST salt 
 <dd> The target expression will be interpreted as a comma-delimited list; example: server1.foo.bar,server2.foo.bar,example7.quo.qux</dd>
 <dt><code>-G, --grain</code></dt>
 <dd> The target expression matches values returned by the Salt grains system on the minions. The target expression is in the format of &#8216;&lt;grain value&gt;:&lt;glob expression&gt;&#8217;; example: &#8216;os:Arch*&#8217; </dd>
-<p> This was changed in version 0.9.8 to accept glob expressions instead of regular expression. To use regular expression matching with grains, use the &#8211;grain-pcre option.</p>
+<p> This was changed in version 0.9.8 to accept glob expressions instead of regular expression. To use regular expression matching with grains, use the --grain-pcre option.</p>
 <dt><code>--grain-pcre</code></dt>
 <dd> The target expression matches values returned by the Salt grains system on the minions. The target expression is in the format of &#8216;&lt;grain value&gt;:&lt; regular expression&gt;&#8217;; example: &#8216;os:Arch.*&#8217;</dd>
 <dt><code>-N, --nodegroup</code></dt>

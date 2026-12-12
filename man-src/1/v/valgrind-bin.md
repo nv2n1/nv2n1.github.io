@@ -51,7 +51,7 @@ description: "valgrind – a suite of tools for debugging and profiling programs
 <dd>This is the same as <code>--trace-children-skip</code>, with one difference: the decision as to whether to trace into a child process is made by examining the arguments to the child process, rather than the name of its executable.</dd></dl>
 <p> <code>--child-silent-after-fork=&lt;yes|no&gt; [default: no] </code></p>
 <dl COMPACT>
-<dd>When enabled, Valgrind will not show any debugging or logging output for the child process resulting from a <i>fork</i> call. This can make the output less confusing (although more misleading) when dealing with processes that create children. It is particularly useful in conjunction with <i>&#8211;trace-children=</i>. Use of this option is also strongly recommended if you are requesting XML output (<i>&#8211;xml=yes</i>), since otherwise the XML from child and parent may become mixed up, which usually makes it useless.</dd></dl>
+<dd>When enabled, Valgrind will not show any debugging or logging output for the child process resulting from a <i>fork</i> call. This can make the output less confusing (although more misleading) when dealing with processes that create children. It is particularly useful in conjunction with <i>--trace-children=</i>. Use of this option is also strongly recommended if you are requesting XML output (<i>--xml=yes</i>), since otherwise the XML from child and parent may become mixed up, which usually makes it useless.</dd></dl>
 <p> <code>--vgdb=&lt;no|yes|full&gt; [default: yes] </code></p>
 <dl COMPACT>
 <dd>Valgrind will provide &quot;gdbserver&quot; functionality when <code>--vgdb=yes</code> or <code>--vgdb=full</code> is specified. This allows an external GNU GDB debugger to control and debug your program when it runs on Valgrind. <code>--vgdb=full</code> incurs significant performance overheads, but provides more precise breakpoints and watchpoints. See Debugging your program using Valgrind&#8217;s gdbserver and GDB for a detailed description. </dd>
@@ -105,7 +105,7 @@ description: "valgrind – a suite of tools for debugging and profiling programs
 <dd>Specifies that Valgrind should send its XML output to the specified file descriptor. It must be used in conjunction with <code>--xml=yes</code>.</dd></dl>
 <p> <code>--xml-file=&lt;filename&gt; </code></p>
 <dl COMPACT>
-<dd>Specifies that Valgrind should send its XML output to the specified file. It must be used in conjunction with <code>--xml=yes</code>. Any <code>%p</code> or <code>%q</code> sequences appearing in the filename are expanded in exactly the same way as they are for <code>--log-file</code>. See the description of &#8211;log-file for details.</dd></dl>
+<dd>Specifies that Valgrind should send its XML output to the specified file. It must be used in conjunction with <code>--xml=yes</code>. Any <code>%p</code> or <code>%q</code> sequences appearing in the filename are expanded in exactly the same way as they are for <code>--log-file</code>. See the description of --log-file for details.</dd></dl>
 <p> <code>--xml-socket=&lt;ip-address:port-number&gt; </code></p>
 <dl COMPACT>
 <dd>Specifies that Valgrind should send its XML output the specified port at the specified IP address. It must be used in conjunction with <code>--xml=yes</code>. The form of the argument is the same as that used by <code>--log-socket</code>. See the description of <code>--log-socket</code> for further details.</dd></dl>
@@ -128,8 +128,8 @@ description: "valgrind – a suite of tools for debugging and profiling programs
 <p> Stack scanning is a simple technique: the unwinder reads words from the stack, and tries to guess which of them might be return addresses, by checking to see if they point just after ARM or Thumb call instructions. If so, the word is added to the backtrace. </p>
 <p> The main danger occurs when a function call returns, leaving its return address exposed, and a new function is called, but the new function does not overwrite the old address. The result of this is that the backtrace may contain entries for functions which have already returned, and so be very confusing. </p>
 <p> A second limitation of this implementation is that it will scan only the page (4KB, normally) containing the starting stack pointer. If the stack frames are large, this may result in only a few (or not even any) being present in the trace. Also, if you are unlucky and have an initial stack pointer near the end of its containing page, the scan may miss all interesting frames. </p>
-<p> By default stack scanning is disabled. The normal use case is to ask for it when a stack trace would otherwise be very short. So, to enable it, use &#8211;unw-stack-scan-thresh=number. This requests Valgrind to try using stack scanning to &quot;extend&quot; stack traces which contain fewer than number frames. </p>
-<p> If stack scanning does take place, it will only generate at most the number of frames specified by &#8211;unw-stack-scan-frames. Typically, stack scanning generates so many garbage entries that this value is set to a low value (5) by default. In no case will a stack trace larger than the value specified by &#8211;num-callers be created.</dl>
+<p> By default stack scanning is disabled. The normal use case is to ask for it when a stack trace would otherwise be very short. So, to enable it, use --unw-stack-scan-thresh=number. This requests Valgrind to try using stack scanning to &quot;extend&quot; stack traces which contain fewer than number frames. </p>
+<p> If stack scanning does take place, it will only generate at most the number of frames specified by --unw-stack-scan-frames. Typically, stack scanning generates so many garbage entries that this value is set to a low value (5) by default. In no case will a stack trace larger than the value specified by --num-callers be created.</dl>
 <p> <code>--error-limit=&lt;yes|no&gt; [default: yes] </code></p>
 <dl COMPACT>
 <dd>When enabled, Valgrind stops reporting errors after 10,000,000 in total, or 1,000 different ones, have been seen. This is to stop the error tracking machinery from becoming a huge performance overhead in programs with many errors.</dd></dl>
@@ -138,7 +138,7 @@ description: "valgrind – a suite of tools for debugging and profiling programs
 <dd>Specifies an alternative exit code to return if Valgrind reported any errors in the run. When set to the default value (zero), the return value from Valgrind will always be the return value of the process being simulated. When set to a nonzero value, that value is returned instead, if Valgrind detects any errors. This is useful for using Valgrind as part of an automated test suite, since it makes it easy to detect test cases for which Valgrind has reported errors, just by inspecting return codes.</dd></dl>
 <p> <code>--exit-on-first-error=&lt;yes|no&gt; [default: no] </code></p>
 <dl COMPACT>
-<dd>If this option is enabled, Valgrind exits on the first error. A nonzero exit value must be defined using &#8211;error-exitcode option. Useful if you are running regression tests or have some other automated test machinery.</dd></dl>
+<dd>If this option is enabled, Valgrind exits on the first error. A nonzero exit value must be defined using --error-exitcode option. Useful if you are running regression tests or have some other automated test machinery.</dd></dl>
 <p> <code>--error-markers=&lt;begin&gt;,&lt;end&gt; [default: none]</code></p>
 <dl COMPACT>
 <dd>When errors are output as plain text (i.e. XML not used), <code>--error-markers</code> instructs to output a line containing the <code>begin</code> (<code>end</code>) string before (after) each error. </dd>
@@ -183,12 +183,12 @@ description: "valgrind – a suite of tools for debugging and profiling programs
 <p> The debuginfo server must accept TCP connections on port port. The debuginfo server is contained in the source file auxprogs/valgrind-di-server.c. It will only serve from the directory it is started in. port defaults to 1500 in both client and server if not specified. </p>
 <p> If Valgrind looks for the debuginfo for /w/x/y/zz.so by using the debuginfo server, it will strip the pathname components and merely request zz.so on the server. That in turn will look only in its current working directory for a matching debuginfo object. </p>
 <p> The debuginfo data is transmitted in small fragments (8 KB) as requested by Valgrind. Each block is compressed using LZO to reduce transmission time. The implementation has been tuned for best performance over a single-stage 802.11g (WiFi) network link. </p>
-<p> Note that checks for matching primary vs debug objects, using GNU debuglink CRC scheme, are performed even when using the debuginfo server. To disable such checking, you need to also specify &#8211;allow-mismatched-debuginfo=yes. </p>
+<p> Note that checks for matching primary vs debug objects, using GNU debuglink CRC scheme, are performed even when using the debuginfo server. To disable such checking, you need to also specify --allow-mismatched-debuginfo=yes. </p>
 <p> By default the Valgrind build system will build valgrind-di-server for the target platform, which is almost certainly not what you want. So far we have been unable to find out how to get automake/autoconf to build it for the build platform. If you want to use it, you will have to recompile it by hand using the command shown at the top of auxprogs/valgrind-di-server.c.</dl>
 <p> <code>--allow-mismatched-debuginfo=no|yes [no] </code></p>
 <dl COMPACT>
 <dd>When reading debuginfo from separate debuginfo objects, Valgrind will by default check that the main and debuginfo objects match, using the GNU debuglink mechanism. This guarantees that it does not read debuginfo from out of date debuginfo objects, and also ensures that Valgrind can&#8217;t crash as a result of mismatches. </dd>
-<p> This check can be overridden using &#8211;allow-mismatched-debuginfo=yes. This may be useful when the debuginfo and main objects have not been split in the proper way. Be careful when using this, though: it disables all consistency checking, and Valgrind has been observed to crash when the main and debuginfo objects don&#8217;t match.</dl>
+<p> This check can be overridden using --allow-mismatched-debuginfo=yes. This may be useful when the debuginfo and main objects have not been split in the proper way. Be careful when using this, though: it disables all consistency checking, and Valgrind has been observed to crash when the main and debuginfo objects don&#8217;t match.</dl>
 <p> <code>--suppressions=&lt;filename&gt; [default: $PREFIX/lib/valgrind/default.supp] </code></p>
 <dl COMPACT>
 <dd>Specifies an extra file from which to read descriptions of errors to suppress. You may use up to 100 extra suppression files.</dd></dl>
@@ -234,7 +234,7 @@ description: "valgrind – a suite of tools for debugging and profiling programs
 <p> As discussed further in the description of <code>--max-stackframe</code>, a requirement for a large stack is a sign of potential portability problems. You are best advised to place all large data in heap-allocated memory.</dl>
 <p> <code>--max-threads=&lt;number&gt; [default: 500] </code></p>
 <dl COMPACT>
-<dd>By default, Valgrind can handle to up to 500 threads. Occasionally, that number is too small. Use this option to provide a different limit. E.g. &#8211;max-threads=3000.</dd></dl>
+<dd>By default, Valgrind can handle to up to 500 threads. Occasionally, that number is too small. Use this option to provide a different limit. E.g. --max-threads=3000.</dd></dl>
 <h2>Malloc()-Related Options</h2>
 <p>For tools that use their own version of malloc (e.g. Memcheck, Massif, Helgrind, DRD), the following options apply. </p>
 <p> <code>--alignment=&lt;number&gt; [default: 8 or 16, depending on the platform] </code></p>
@@ -253,7 +253,7 @@ description: "valgrind – a suite of tools for debugging and profiling programs
 <p> Note that the overhead in cpu and memory to produce an xtree depends on the tool. The overhead in cpu is small for the value <i>allocs</i>, as the information needed to produce this report is maintained in any case by the tool. For massif and helgrind, specifying <i>full</i> implies to capture a stack trace for each free operation, while normally these tools only capture an allocation stack trace. For Memcheck, the cpu overhead for the value <i>full</i> is small, as this can only be used in combination with <code>--keep-stacktraces=alloc-and-free</code> or <code>--keep-stacktraces=alloc-then-free</code>, which already records a stack trace for each free operation. The memory overhead varies between 5 and 10 words per unique stacktrace in the xtree, plus the memory needed to record the stack trace for the free operations, if needed specifically for the xtree.</dl>
 <p> <code>--xtree-memory-file=&lt;filename&gt; [default: xtmemory.kcg.%p] </code></p>
 <dl COMPACT>
-<dd>Specifies that Valgrind should produce the xtree memory report in the specified file. Any <code>%p</code> or <code>%q</code> sequences appearing in the filename are expanded in exactly the same way as they are for <code>--log-file</code>. See the description of &#8211;log-file for details. </dd>
+<dd>Specifies that Valgrind should produce the xtree memory report in the specified file. Any <code>%p</code> or <code>%q</code> sequences appearing in the filename are expanded in exactly the same way as they are for <code>--log-file</code>. See the description of --log-file for details. </dd>
 <p> If the filename contains the extension <code>.ms</code>, then the produced file format will be a massif output file format. If the filename contains the extension <code>.kcg</code> or no extension is provided or recognised, then the produced file format will be a callgrind output format. </p>
 <p> See ??? for a detailed explanation about execution trees formats.</dl>
 <h2>Uncommon Options</h2>
@@ -425,8 +425,8 @@ description: "valgrind – a suite of tools for debugging and profiling programs
 <p> <code>--require-text-symbol=:sonamepatt:fnnamepatt</code></p>
 <dl COMPACT>
 <dd>When a shared object whose soname matches <i>sonamepatt</i> is loaded into the process, examine all the text symbols it exports. If none of those match <i>fnnamepatt</i>, print an error message and abandon the run. This makes it possible to ensure that the run does not continue unless a given shared object contains a particular function name. </dd>
-<p> Both <i>sonamepatt</i> and <i>fnnamepatt</i> can be written using the usual <i>?</i> and <i>*</i> wildcards. For example: <i>&quot;:*libc.so*:foo?bar&quot;</i>. You may use characters other than a colon to separate the two patterns. It is only important that the first character and the separator character are the same. For example, the above example could also be written <i>&quot;Q*libc.so*Qfoo?bar&quot;</i>. Multiple <i> &#8211;require-text-symbol</i> flags are allowed, in which case shared objects that are loaded into the process will be checked against all of them. </p>
-<p> The purpose of this is to support reliable usage of marked-up libraries. For example, suppose we have a version of GCC&#8217;s <i>libgomp.so</i> which has been marked up with annotations to support Helgrind. It is only too easy and confusing to load the wrong, un-annotated <i>libgomp.so</i> into the application. So the idea is: add a text symbol in the marked-up library, for example <i>annotated_for_helgrind_3_6</i>, and then give the flag <i>&#8211;require-text-symbol=:*libgomp*so*:annotated_for_helgrind_3_6</i> so that when <i>libgomp.so</i> is loaded, Valgrind scans its symbol table, and if the symbol isn&#8217;t present the run is aborted, rather than continuing silently with the un-marked-up library. Note that you should put the entire flag in quotes to stop shells expanding up the <i>*</i> and <i>?</i> wildcards.</dl>
+<p> Both <i>sonamepatt</i> and <i>fnnamepatt</i> can be written using the usual <i>?</i> and <i>*</i> wildcards. For example: <i>&quot;:*libc.so*:foo?bar&quot;</i>. You may use characters other than a colon to separate the two patterns. It is only important that the first character and the separator character are the same. For example, the above example could also be written <i>&quot;Q*libc.so*Qfoo?bar&quot;</i>. Multiple <i> --require-text-symbol</i> flags are allowed, in which case shared objects that are loaded into the process will be checked against all of them. </p>
+<p> The purpose of this is to support reliable usage of marked-up libraries. For example, suppose we have a version of GCC&#8217;s <i>libgomp.so</i> which has been marked up with annotations to support Helgrind. It is only too easy and confusing to load the wrong, un-annotated <i>libgomp.so</i> into the application. So the idea is: add a text symbol in the marked-up library, for example <i>annotated_for_helgrind_3_6</i>, and then give the flag <i>--require-text-symbol=:*libgomp*so*:annotated_for_helgrind_3_6</i> so that when <i>libgomp.so</i> is loaded, Valgrind scans its symbol table, and if the symbol isn&#8217;t present the run is aborted, rather than continuing silently with the un-marked-up library. Note that you should put the entire flag in quotes to stop shells expanding up the <i>*</i> and <i>?</i> wildcards.</dl>
 <p> <code>--soname-synonyms=syn1=pattern1,syn2=pattern2,&#8230;</code></p>
 <dl COMPACT>
 <dd>When a shared library is loaded, Valgrind checks for functions in the library that must be replaced or wrapped. For example, Memcheck replaces some string and memory functions (strchr, strlen, strcpy, memchr, memcpy, memmove, etc.) with its own versions. Such replacements are normally done only in shared libraries whose soname matches a predefined soname pattern (e.g. <i>libc.so*</i> on linux). By default, no replacement is done for a statically linked binary or for alternative libraries, except for the allocation functions (malloc, free, calloc, memalign, realloc, operator new, operator delete, etc.) Such allocation functions are intercepted by default in any shared library or in the executable if they are exported as global symbols. This means that if a replacement allocation library such as tcmalloc is found, its functions are also intercepted by default. In some cases, the replacements allow <code>--soname-synonyms</code> to specify one additional synonym pattern, giving flexibility in the replacement. Or to prevent interception of all public allocation symbols. </dd>
@@ -578,7 +578,7 @@ PROGRESS: U 130s, W 134s, 97.0% CPU, EvC 574.90M, TIn 657.5k, TOut 3.0k, #thr 63
 <p> See ??? for a detailed explanation about execution trees.</dl>
 <p> <code>--xtree-leak-file=&lt;filename&gt; [default: xtleak.kcg.%p] </code></p>
 <dl COMPACT>
-<dd>Specifies that Valgrind should produce the xtree leak report in the specified file. Any <code>%p</code>, <code>%q</code> or <code>%n</code> sequences appearing in the filename are expanded in exactly the same way as they are for <code>--log-file</code>. See the description of &#8211;log-file for details. </dd>
+<dd>Specifies that Valgrind should produce the xtree leak report in the specified file. Any <code>%p</code>, <code>%q</code> or <code>%n</code> sequences appearing in the filename are expanded in exactly the same way as they are for <code>--log-file</code>. See the description of --log-file for details. </dd>
 <p> See ??? for a detailed explanation about execution trees formats.</dl>
 <p> <code>--undef-value-errors=&lt;yes|no&gt; [default: yes] </code></p>
 <dl COMPACT>
@@ -609,8 +609,8 @@ PROGRESS: U 130s, W 134s, 97.0% CPU, EvC 574.90M, TIn 657.5k, TOut 3.0k, #thr 63
 <p> With <i>alloc-and-free</i>, both allocation and the deallocation stack traces for the block are stored. Hence a &quot;use after free&quot; error will show both, which may make the error easier to diagnose. Compared to <i>alloc-then-free</i>, this setting slightly increases Valgrind&#8217;s memory use as the block contains two references instead of one. </p>
 <p> With <i>alloc</i>, only the allocation stack trace is recorded (and reported). With <i>free</i>, only the deallocation stack trace is recorded (and reported). These values somewhat decrease Valgrind&#8217;s memory and cpu usage. They can be useful depending on the error types you are searching for and the level of detail you need to analyse them. For example, if you are only interested in memory leak errors, it is sufficient to record the allocation stack traces. </p>
 <p> With <i>none</i>, no stack traces are recorded for malloc and free operations. If your program allocates a lot of blocks and/or allocates/frees from many different stack traces, this can significantly decrease cpu and/or memory required. Of course, few details will be reported for errors related to heap blocks. </p>
-<p> Note that once a stack trace is recorded, Valgrind keeps the stack trace in memory even if it is not referenced by any block. Some programs (for example, recursive algorithms) can generate a huge number of stack traces. If Valgrind uses too much memory in such circumstances, you can reduce the memory required with the options <i>&#8211;keep-stacktraces</i> and/or by using a smaller value for the option <i>&#8211;num-callers</i>. </p>
-<p> If you want to use &#8211;xtree-memory=full memory profiling (see ??? ), then you cannot specify <i>&#8211;keep-stacktraces=free</i> or <i>&#8211;keep-stacktraces=none</i>.</dl>
+<p> Note that once a stack trace is recorded, Valgrind keeps the stack trace in memory even if it is not referenced by any block. Some programs (for example, recursive algorithms) can generate a huge number of stack traces. If Valgrind uses too much memory in such circumstances, you can reduce the memory required with the options <i>--keep-stacktraces</i> and/or by using a smaller value for the option <i>--num-callers</i>. </p>
+<p> If you want to use --xtree-memory=full memory profiling (see ??? ), then you cannot specify <i>--keep-stacktraces=free</i> or <i>--keep-stacktraces=none</i>.</dl>
 <p> <code>--freelist-vol=&lt;number&gt; [default: 20000000] </code></p>
 <dl COMPACT>
 <dd>When the client program releases memory using <code>free</code> (in C) or delete (C++), that memory is not immediately made available for re-allocation. Instead, it is marked inaccessible and placed in a queue of freed blocks. The purpose is to defer as long as possible the point at which freed-up memory comes back into circulation. This increases the chance that Memcheck will be able to detect invalid accesses to blocks for some significant period of time after they have been freed. </dd>
@@ -631,7 +631,7 @@ PROGRESS: U 130s, W 134s, 97.0% CPU, EvC 574.90M, TIn 657.5k, TOut 3.0k, #thr 63
 <dl COMPACT>
 <dd>When enabled, Memcheck checks that heap blocks are deallocated using a function that matches the allocating function. That is, it expects <i>free</i> to be used to deallocate blocks allocated by <i>malloc</i>, <i>delete</i> for blocks allocated by <i>new</i>, and <i>delete[]</i> for blocks allocated by <i>new[]</i>. If a mismatch is detected, an error is reported. This is in general important because in some environments, freeing with a non-matching function can cause crashes. </dd>
 <p> There is however a scenario where such mismatches cannot be avoided. That is when the user provides implementations of <i>new</i>/<i>new[]</i> that call <i>malloc</i> and of <i>delete</i>/<i>delete[]</i> that call <i>free</i>, and these functions are asymmetrically inlined. For example, imagine that <i>delete[]</i> is inlined but <i>new[]</i> is not. The result is that Memcheck &quot;sees&quot; all <i>delete[]</i> calls as direct calls to <i>free</i>, even when the program source contains no mismatched calls. </p>
-<p> This causes a lot of confusing and irrelevant error reports. <i>&#8211;show-mismatched-frees=no</i> disables these checks. It is not generally advisable to disable them, though, because you may miss real errors as a result.</dl>
+<p> This causes a lot of confusing and irrelevant error reports. <i>--show-mismatched-frees=no</i> disables these checks. It is not generally advisable to disable them, though, because you may miss real errors as a result.</dl>
 <p> <code>--ignore-ranges=0xPP-0xQQ[,0xRR-0xSS] </code></p>
 <dl COMPACT>
 <dd>Any ranges listed in this option (and multiple ranges can be specified, separated by commas) will be ignored by Memcheck&#8217;s addressability checking.</dd></dl>
@@ -754,7 +754,7 @@ PROGRESS: U 130s, W 134s, 97.0% CPU, EvC 574.90M, TIn 657.5k, TOut 3.0k, #thr 63
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function prologue will be kept till the next call or return.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.RE </dd>
 <dl COMPACT>
-<dd>&bull; On the other hand, &#8211;delta-stacktrace=yes sometimes helps to<br/>
+<dd>&bull; On the other hand, --delta-stacktrace=yes sometimes helps to<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtain a correct stacktrace, for example when the unwind info allows<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a correct stacktrace to be done in the beginning of the sequence,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;but not later on in the instruction sequence..RE </dd>
@@ -763,10 +763,10 @@ PROGRESS: U 130s, W 134s, 97.0% CPU, EvC 574.90M, TIn 657.5k, TOut 3.0k, #thr 63
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;partially based on platform dependent heuristics, which have to be<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tuned/validated specifically for the platform. Also, unwinding in a<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function prologue must be good enough to allow using<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;delta-stacktrace=yes. Currently, the option &#8211;delta-stacktrace=yes<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;delta-stacktrace=yes. Currently, the option --delta-stacktrace=yes<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;has been reasonably validated only on linux x86 32 bits and linux<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;amd64 64 bits. For more details about how to validate<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;delta-stacktrace=yes, see debug option &#8211;hg-sanity-flags and the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;delta-stacktrace=yes, see debug option --hg-sanity-flags and the<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function check_cached_rcec_ok in libhb_core.c..RE </dd>
 </dl>
 <p> <code>--conflict-cache-size=N [default: 1000000] </code></p>
@@ -808,7 +808,7 @@ PROGRESS: U 130s, W 134s, 97.0% CPU, EvC 574.90M, TIn 657.5k, TOut 3.0k, #thr 63
 <dl COMPACT>
 <dd>&bull; Don&#8217;t enable this option when using custom memory allocators that use the VG_USERREQ__MALLOCLIKE_BLOCK and VG_USERREQ__FREELIKE_BLOCK because that would result in false positives.</dd></dl>
 <dl COMPACT>
-<dd>&bull; Don&#8217;t enable this option when using reference-counted objects because that will result in false positives, even when that code has been annotated properly with ANNOTATE_HAPPENS_BEFORE and ANNOTATE_HAPPENS_AFTER. See e.g. the output of the following command for an example: valgrind &#8211;tool=drd &#8211;free-is-write=yes drd/tests/annotate_smart_pointer.</dd></dl>
+<dd>&bull; Don&#8217;t enable this option when using reference-counted objects because that will result in false positives, even when that code has been annotated properly with ANNOTATE_HAPPENS_BEFORE and ANNOTATE_HAPPENS_AFTER. See e.g. the output of the following command for an example: valgrind --tool=drd --free-is-write=yes drd/tests/annotate_smart_pointer.</dd></dl>
 </dl>
 <p> <code> --report-signal-unlocked=&lt;yes|no&gt; [default: yes] </code></p>
 <dl COMPACT>

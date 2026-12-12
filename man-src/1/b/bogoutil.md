@@ -14,10 +14,10 @@ description: "bogoutil – Dumps, loads, and maintains bogofilter database files
 <dt> <code>bogoutil</code> {-h | -V}</dt>
 <dt> <code>bogoutil</code> [options] {-d&nbsp;<i>file</i> | -H&nbsp;<i>file</i> | -l&nbsp;<i>file</i> | -m&nbsp;<i>file</i> | -w&nbsp;<i>file</i> | -p&nbsp;<i>file</i>}</dt>
 <dt> <code>bogoutil</code> {-r&nbsp;<i>file</i> | -R&nbsp;<i>file</i>}</dt>
-<dt> <code>bogoutil</code> {&#8211;db-print-leafpage-count&nbsp;<i>file</i> | &#8211;db-print-pagesize&nbsp;<i>file</i> | &#8211;db-verify&nbsp;<i>file</i> | &#8211;db-checkpoint&nbsp;<i>directory</i>&nbsp;[flag&#8230;] | &#8211;db-list-logfiles&nbsp;<i>directory</i> | &#8211;db-prune&nbsp;<i>directory</i> | &#8211;db-recover&nbsp;<i>directory</i> | &#8211;db-recover-harder&nbsp;<i>directory</i> | &#8211;db-remove-environment&nbsp;<i>directory</i>}</dt></dl>
+<dt> <code>bogoutil</code> {&#8211;db-print-leafpage-count&nbsp;<i>file</i> | --db-print-pagesize&nbsp;<i>file</i> | --db-verify&nbsp;<i>file</i> | --db-checkpoint&nbsp;<i>directory</i>&nbsp;[flag&#8230;] | --db-list-logfiles&nbsp;<i>directory</i> | --db-prune&nbsp;<i>directory</i> | --db-recover&nbsp;<i>directory</i> | --db-recover-harder&nbsp;<i>directory</i> | --db-remove-environment&nbsp;<i>directory</i>}</dt></dl>
 <dd>where <code>options</code> is</dd>
 <dl>
-<dt> <code>bogoutil</code> [-v] [-n] [-C] [-D] [-a&nbsp;<i>age</i>] [-c&nbsp;<i>count</i>] [-s&nbsp;<i>min,max</i>] [-y&nbsp;<i>date</i>] [-I&nbsp;<i>file</i>] [-O&nbsp;<i>file</i>] [-x&nbsp;<i>flags</i>] [&#8211;config-file&nbsp;<i>file</i>]</dt></dl>
+<dt> <code>bogoutil</code> [-v] [-n] [-C] [-D] [-a&nbsp;<i>age</i>] [-c&nbsp;<i>count</i>] [-s&nbsp;<i>min,max</i>] [-y&nbsp;<i>date</i>] [-I&nbsp;<i>file</i>] [-O&nbsp;<i>file</i>] [-x&nbsp;<i>flags</i>] [--config-file&nbsp;<i>file</i>]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>Bogoutil is part of the bogofilter Bayesian spam filter package. </dd>
 <p> It is used to dump and load bogofilter&#8217;s Berkeley DB databases to and from text files, perform database maintenance functions, and to display the values for specific words.</p>

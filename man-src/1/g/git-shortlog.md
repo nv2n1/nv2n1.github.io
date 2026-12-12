@@ -18,16 +18,16 @@ git shortlog[&lt;options&gt;][&lt;revision range&gt;][[--]&lt;path&gt;...] git l
 <p> Additionally, &quot;[PATCH]&quot; will be stripped from the commit description. </p>
 <p> If no revisions are passed on the command line and either standard input is not a terminal or there is no current branch, <i>git shortlog</i> will output a summary of the log read from standard input, without reference to the current repository.</p>
 <h2>OPTIONS</h2>
-<p> -n, &#8211;numbered</p>
+<p> -n, --numbered</p>
 <dl>
 <dd> Sort output according to the number of commits per author instead of author alphabetic order.</dd></dl>
-<p> -s, &#8211;summary</p>
+<p> -s, --summary</p>
 <dl>
 <dd> Suppress commit description and provide a commit count summary only.</dd></dl>
-<p> -e, &#8211;email</p>
+<p> -e, --email</p>
 <dl>
 <dd> Show the email address of each author.</dd></dl>
-<p> &#8211;format[=&lt;format&gt;]</p>
+<p> --format[=&lt;format&gt;]</p>
 <dl>
 <dd> Instead of the commit subject, use some other information to describe each commit. <i>&lt;format&gt;</i> can be any string accepted by the <code>--format</code> option of <i>git log</i>, such as <i>* [%h] %s</i>. (See the &quot;PRETTY FORMATS&quot; section of <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1).) </dd>
 <dl>
@@ -37,7 +37,7 @@ Each pretty-printed commit will be rewrapped before it is shown.
 </pre>
 </dd></dl>
 </dl>
-<p> &#8211;group=&lt;type&gt;</p>
+<p> --group=&lt;type&gt;</p>
 <dl>
 <dd> Group commits based on <code>&lt;type&gt;</code>. If no <code>--group</code> option is specified, the default is <code>author</code>. <code>&lt;type&gt;</code> is one of: </dd>
 <dl>
@@ -49,7 +49,7 @@ Each pretty-printed commit will be rewrapped before it is shown.
 <p> Note that commits that do not include the trailer will not be counted. Likewise, commits with multiple trailers (e.g., multiple signoffs) may be counted more than once (but only once per unique trailer value in that commit). </p>
 <p> Shortlog will attempt to parse each trailer value as a <code>name &lt;email&gt;</code> identity. If successful, the mailmap is applied and the email is omitted unless the <code>--email</code> option is specified. If the value cannot be parsed as an identity, it will be taken literally and completely.</dl>
 <p> If <code>--group</code> is specified multiple times, commits are counted under each value (but again, only once per unique value in that commit). For example, <code>git shortlog --group=author --group=trailer:co-authored-by</code> counts both authors and co-authors.</dl>
-<p> -c, &#8211;committer</p>
+<p> -c, --committer</p>
 <dl>
 <dd> This is an alias for <code>--group=committer</code>.</dd></dl>
 <p> -w[&lt;width&gt;[,&lt;indent1&gt;[,&lt;indent2&gt;]]]</p>
@@ -67,121 +67,121 @@ Each pretty-printed commit will be rewrapped before it is shown.
 <p> Besides specifying a range of commits that should be listed using the special notations explained in the description, additional commit limiting may be applied. </p>
 <p> Using more options generally further limits the output (e.g. <code>--since=&lt;date1&gt;</code> limits to commits newer than <code>&lt;date1&gt;</code>, and using it with <code>--grep=&lt;pattern&gt;</code> further limits to commits whose log message has a line that matches <code>&lt;pattern&gt;</code>), unless otherwise noted. </p>
 <p> Note that these are applied before commit ordering and formatting options, such as <code>--reverse</code>. </p>
-<p> -&lt;number&gt;, -n &lt;number&gt;, &#8211;max-count=&lt;number&gt;</p>
+<p> -&lt;number&gt;, -n &lt;number&gt;, --max-count=&lt;number&gt;</p>
 <dl>
 <dd> Limit the number of commits to output.</dd></dl>
-<p> &#8211;skip=&lt;number&gt;</p>
+<p> --skip=&lt;number&gt;</p>
 <dl>
 <dd> Skip <i>number</i> commits before starting to show the commit output.</dd></dl>
-<p> &#8211;since=&lt;date&gt;, &#8211;after=&lt;date&gt;</p>
+<p> --since=&lt;date&gt;, --after=&lt;date&gt;</p>
 <dl>
 <dd> Show commits more recent than a specific date.</dd></dl>
-<p> &#8211;until=&lt;date&gt;, &#8211;before=&lt;date&gt;</p>
+<p> --until=&lt;date&gt;, --before=&lt;date&gt;</p>
 <dl>
 <dd> Show commits older than a specific date.</dd></dl>
-<p> &#8211;author=&lt;pattern&gt;, &#8211;committer=&lt;pattern&gt;</p>
+<p> --author=&lt;pattern&gt;, --committer=&lt;pattern&gt;</p>
 <dl>
 <dd> Limit the commits output to ones with author/committer header lines that match the specified pattern (regular expression). With more than one <code>--author=&lt;pattern&gt;</code>, commits whose author matches any of the given patterns are chosen (similarly for multiple <code>--committer=&lt;pattern&gt;</code>).</dd></dl>
-<p> &#8211;grep-reflog=&lt;pattern&gt;</p>
+<p> --grep-reflog=&lt;pattern&gt;</p>
 <dl>
 <dd> Limit the commits output to ones with reflog entries that match the specified pattern (regular expression). With more than one <code>--grep-reflog</code>, commits whose reflog message matches any of the given patterns are chosen. It is an error to use this option unless <code>--walk-reflogs</code> is in use.</dd></dl>
-<p> &#8211;grep=&lt;pattern&gt;</p>
+<p> --grep=&lt;pattern&gt;</p>
 <dl>
 <dd> Limit the commits output to ones with log message that matches the specified pattern (regular expression). With more than one <code>--grep=&lt;pattern&gt;</code>, commits whose message matches any of the given patterns are chosen (but see <code>--all-match</code>). </dd>
 <p> When <code>--notes</code> is in effect, the message from the notes is matched as if it were part of the log message.</dl>
-<p> &#8211;all-match</p>
+<p> --all-match</p>
 <dl>
 <dd> Limit the commits output to ones that match all given <code>--grep</code>, instead of ones that match at least one.</dd></dl>
-<p> &#8211;invert-grep</p>
+<p> --invert-grep</p>
 <dl>
 <dd> Limit the commits output to ones with log message that do not match the pattern specified with <code>--grep=&lt;pattern&gt;</code>.</dd></dl>
-<p> -i, &#8211;regexp-ignore-case</p>
+<p> -i, --regexp-ignore-case</p>
 <dl>
 <dd> Match the regular expression limiting patterns without regard to letter case.</dd></dl>
-<p> &#8211;basic-regexp</p>
+<p> --basic-regexp</p>
 <dl>
 <dd> Consider the limiting patterns to be basic regular expressions; this is the default.</dd></dl>
-<p> -E, &#8211;extended-regexp</p>
+<p> -E, --extended-regexp</p>
 <dl>
 <dd> Consider the limiting patterns to be extended regular expressions instead of the default basic regular expressions.</dd></dl>
-<p> -F, &#8211;fixed-strings</p>
+<p> -F, --fixed-strings</p>
 <dl>
 <dd> Consider the limiting patterns to be fixed strings (don&#8217;t interpret pattern as a regular expression).</dd></dl>
-<p> -P, &#8211;perl-regexp</p>
+<p> -P, --perl-regexp</p>
 <dl>
 <dd> Consider the limiting patterns to be Perl-compatible regular expressions. </dd>
 <p> Support for these types of regular expressions is an optional compile-time dependency. If Git wasn&#8217;t compiled with support for them providing this option will cause it to die.</dl>
-<p> &#8211;remove-empty</p>
+<p> --remove-empty</p>
 <dl>
 <dd> Stop when a given path disappears from the tree.</dd></dl>
-<p> &#8211;merges</p>
+<p> --merges</p>
 <dl>
 <dd> Print only merge commits. This is exactly the same as <code>--min-parents=2</code>.</dd></dl>
-<p> &#8211;no-merges</p>
+<p> --no-merges</p>
 <dl>
 <dd> Do not print commits with more than one parent. This is exactly the same as <code>--max-parents=1</code>.</dd></dl>
-<p> &#8211;min-parents=&lt;number&gt;, &#8211;max-parents=&lt;number&gt;, &#8211;no-min-parents, &#8211;no-max-parents</p>
+<p> --min-parents=&lt;number&gt;, --max-parents=&lt;number&gt;, --no-min-parents, --no-max-parents</p>
 <dl>
 <dd> Show only commits which have at least (or at most) that many parent commits. In particular, <code>--max-parents=1</code> is the same as <code>--no-merges</code>, <code>--min-parents=2</code> is the same as <code>--merges</code>. <code>--max-parents=0</code> gives all root commits and <code>--min-parents=3</code> all octopus merges. </dd>
 <p> <code>--no-min-parents</code> and <code>--no-max-parents</code> reset these limits (to no limit) again. Equivalent forms are <code>--min-parents=0</code> (any commit has 0 or more parents) and <code>--max-parents=-1</code> (negative numbers denote no upper limit).</dl>
-<p> &#8211;first-parent</p>
+<p> --first-parent</p>
 <dl>
 <dd> Follow only the first parent commit upon seeing a merge commit. This option can give a better overview when viewing the evolution of a particular topic branch, because merges into a topic branch tend to be only about adjusting to updated upstream from time to time, and this option allows you to ignore the individual commits brought in to your history by such a merge.</dd></dl>
-<p> &#8211;not</p>
+<p> --not</p>
 <dl>
 <dd> Reverses the meaning of the <i>^</i> prefix (or lack thereof) for all following revision specifiers, up to the next <code>--not</code>.</dd></dl>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd> Pretend as if all the refs in <code>refs/</code>, along with <code>HEAD</code>, are listed on the command line as <i>&lt;commit&gt;</i>.</dd></dl>
-<p> &#8211;branches[=&lt;pattern&gt;]</p>
+<p> --branches[=&lt;pattern&gt;]</p>
 <dl>
 <dd> Pretend as if all the refs in <code>refs/heads</code> are listed on the command line as <i>&lt;commit&gt;</i>. If <i>&lt;pattern&gt;</i> is given, limit branches to ones matching given shell glob. If pattern lacks <i>?</i>, <i>*</i>, or <i>[</i>, <i>/*</i> at the end is implied.</dd></dl>
-<p> &#8211;tags[=&lt;pattern&gt;]</p>
+<p> --tags[=&lt;pattern&gt;]</p>
 <dl>
 <dd> Pretend as if all the refs in <code>refs/tags</code> are listed on the command line as <i>&lt;commit&gt;</i>. If <i>&lt;pattern&gt;</i> is given, limit tags to ones matching given shell glob. If pattern lacks <i>?</i>, <i>*</i>, or <i>[</i>, <i>/*</i> at the end is implied.</dd></dl>
-<p> &#8211;remotes[=&lt;pattern&gt;]</p>
+<p> --remotes[=&lt;pattern&gt;]</p>
 <dl>
 <dd> Pretend as if all the refs in <code>refs/remotes</code> are listed on the command line as <i>&lt;commit&gt;</i>. If <i>&lt;pattern&gt;</i> is given, limit remote-tracking branches to ones matching given shell glob. If pattern lacks <i>?</i>, <i>*</i>, or <i>[</i>, <i>/*</i> at the end is implied.</dd></dl>
-<p> &#8211;glob=&lt;glob-pattern&gt;</p>
+<p> --glob=&lt;glob-pattern&gt;</p>
 <dl>
 <dd> Pretend as if all the refs matching shell glob <i>&lt;glob-pattern&gt;</i> are listed on the command line as <i>&lt;commit&gt;</i>. Leading <i>refs/</i>, is automatically prepended if missing. If pattern lacks <i>?</i>, <i>*</i>, or <i>[</i>, <i>/*</i> at the end is implied.</dd></dl>
-<p> &#8211;exclude=&lt;glob-pattern&gt;</p>
+<p> --exclude=&lt;glob-pattern&gt;</p>
 <dl>
 <dd> Do not include refs matching <i>&lt;glob-pattern&gt;</i> that the next <code>--all</code>, <code>--branches</code>, <code>--tags</code>, <code>--remotes</code>, or <code>--glob</code> would otherwise consider. Repetitions of this option accumulate exclusion patterns up to the next <code>--all</code>, <code>--branches</code>, <code>--tags</code>, <code>--remotes</code>, or <code>--glob</code> option (other options or arguments do not clear accumulated patterns). </dd>
 <p> The patterns given should not begin with <code>refs/heads</code>, <code>refs/tags</code>, or <code>refs/remotes</code> when applied to <code>--branches</code>, <code>--tags</code>, or <code>--remotes</code>, respectively, and they must begin with <code>refs/</code> when applied to <code>--glob</code> or <code>--all</code>. If a trailing <i>/*</i> is intended, it must be given explicitly.</dl>
-<p> &#8211;reflog</p>
+<p> --reflog</p>
 <dl>
 <dd> Pretend as if all objects mentioned by reflogs are listed on the command line as <code>&lt;commit&gt;</code>.</dd></dl>
-<p> &#8211;alternate-refs</p>
+<p> --alternate-refs</p>
 <dl>
 <dd> Pretend as if all objects mentioned as ref tips of alternate repositories were listed on the command line. An alternate repository is any repository whose object directory is specified in <code>objects/info/alternates</code>. The set of included objects may be modified by <code>core.alternateRefsCommand</code>, etc. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;single-worktree</p>
+<p> --single-worktree</p>
 <dl>
 <dd> By default, all working trees will be examined by the following options when there are more than one (see <code><a href="/docs/linux/man/1-git-worktree/">git-worktree</a></code>(1)): <code>--all</code>, <code>--reflog</code> and <code>--indexed-objects</code>. This option forces them to examine the current working tree only.</dd></dl>
-<p> &#8211;ignore-missing</p>
+<p> --ignore-missing</p>
 <dl>
 <dd> Upon seeing an invalid object name in the input, pretend as if the bad input was not given.</dd></dl>
-<p> &#8211;bisect</p>
+<p> --bisect</p>
 <dl>
 <dd> Pretend as if the bad bisection ref <code>refs/bisect/bad</code> was listed and as if it was followed by <code>--not</code> and the good bisection refs <code>refs/bisect/good-*</code> on the command line.</dd></dl>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl>
 <dd> In addition to the <i>&lt;commit&gt;</i> listed on the command line, read them from the standard input. If a <code>&#8212;</code> separator is seen, stop reading commits and start reading paths to limit the result.</dd></dl>
-<p> &#8211;cherry-mark</p>
+<p> --cherry-mark</p>
 <dl>
 <dd> Like <code>--cherry-pick</code> (see below) but mark equivalent commits with <code>=</code> rather than omitting them, and inequivalent ones with <code>+</code>.</dd></dl>
-<p> &#8211;cherry-pick</p>
+<p> --cherry-pick</p>
 <dl>
 <dd> Omit any commit that introduces the same change as another commit on the &#8220;other side&#8221; when the set of commits are limited with symmetric difference. </dd>
 <p> For example, if you have two branches, <code>A</code> and <code>B</code>, a usual way to list all commits on only one side of them is with <code>--left-right</code> (see the example below in the description of the <code>--left-right</code> option). However, it shows the commits that were cherry-picked from the other branch (for example, &#8220;3rd on b&#8221; may be cherry-picked from branch A). With this option, such pairs of commits are excluded from the output.</dl>
-<p> &#8211;left-only, &#8211;right-only</p>
+<p> --left-only, --right-only</p>
 <dl>
 <dd> List only commits on the respective side of a symmetric difference, i.e. only those which would be marked <code>&lt;</code> resp. <code>&gt;</code> by <code>--left-right</code>. </dd>
 <p> For example, <code>--cherry-pick --right-only A&#8230;B</code> omits those commits from <code>B</code> which are in <code>A</code> or are patch-equivalent to a commit in <code>A</code>. In other words, this lists the <code>+</code> commits from <code>git cherry A B</code>. More precisely, <code>--cherry-pick --right-only --no-merges</code> gives the exact list.</dl>
-<p> &#8211;cherry</p>
+<p> --cherry</p>
 <dl>
 <dd> A synonym for <code>--right-only --cherry-mark --no-merges</code>; useful to limit the output to the commits on our side and mark those that have been applied to the other side of a forked history with <code>git log --cherry upstream&#8230;mybranch</code>, similar to <code>git cherry upstream mybranch</code>.</dd></dl>
-<p> -g, &#8211;walk-reflogs</p>
+<p> -g, --walk-reflogs</p>
 <dl>
 <dd> Instead of walking the commit ancestry chain, walk reflog entries from the most recent one to older ones. When this option is used you cannot specify commits to exclude (that is, <i>^commit</i>, <i>commit1..commit2</i>, and <i>commit1&#8230;commit2</i> notations cannot be used). </dd>
 <p> With <code>--pretty</code> format other than <code>oneline</code> and <code>reference</code> (for obvious reasons), this causes the output to have two extra lines of information taken from the reflog. The reflog designator in the output may be shown as <code>ref@{Nth}</code> (where <code>Nth</code> is the reverse-chronological index in the reflog) or as <code>ref@{timestamp}</code> (with the timestamp for that entry), depending on a few rules: </p>
@@ -195,10 +195,10 @@ Each pretty-printed commit will be rewrapped before it is shown.
 <dd> 4. Otherwise, show the index format.</dd></dl>
 <p> Under <code>--pretty=oneline</code>, the commit message is prefixed with this information on the same line. This option cannot be combined with <code>--reverse</code>. See also <code><a href="/docs/linux/man/1-git-reflog/">git-reflog</a></code>(1). </p>
 <p> Under <code>--pretty=reference</code>, this information will not be shown at all.</dl>
-<p> &#8211;merge</p>
+<p> --merge</p>
 <dl>
 <dd> After a failed merge, show refs that touch files having a conflict and don&#8217;t exist on all heads to merge.</dd></dl>
-<p> &#8211;boundary</p>
+<p> --boundary</p>
 <dl>
 <dd> Output excluded boundary commits. Boundary commits are prefixed with <code>--</code>.</dd></dl>
 <h3>History Simplification</h3>
@@ -207,7 +207,7 @@ Each pretty-printed commit will be rewrapped before it is shown.
 <p> &lt;paths&gt;</p>
 <dl>
 <dd> Commits modifying the given &lt;paths&gt; are selected.</dd></dl>
-<p> &#8211;simplify-by-decoration</p>
+<p> --simplify-by-decoration</p>
 <dl>
 <dd> Commits that are referred by some branch or tag are selected.</dd></dl>
 <p> Note that extra commits can be shown to give a meaningful history. </p>
@@ -215,22 +215,22 @@ Each pretty-printed commit will be rewrapped before it is shown.
 <p> Default mode</p>
 <dl>
 <dd> Simplifies the history to the simplest history explaining the final state of the tree. Simplest because it prunes some side branches if the end result is the same (i.e. merging branches with the same content)</dd></dl>
-<p> &#8211;show-pulls</p>
+<p> --show-pulls</p>
 <dl>
 <dd> Include all commits from the default mode, but also any merge commits that are not TREESAME to the first parent but are TREESAME to a later parent. This mode is helpful for showing the merge commits that &quot;first introduced&quot; a change to a branch.</dd></dl>
-<p> &#8211;full-history</p>
+<p> --full-history</p>
 <dl>
 <dd> Same as the default mode, but does not prune some history.</dd></dl>
-<p> &#8211;dense</p>
+<p> --dense</p>
 <dl>
 <dd> Only the selected commits are shown, plus some to have a meaningful history.</dd></dl>
-<p> &#8211;sparse</p>
+<p> --sparse</p>
 <dl>
 <dd> All commits in the simplified history are shown.</dd></dl>
-<p> &#8211;simplify-merges</p>
+<p> --simplify-merges</p>
 <dl>
 <dd> Additional option to <code>--full-history</code> to remove some needless merges from the resulting history, as there are no selected commits contributing to this merge.</dd></dl>
-<p> &#8211;ancestry-path</p>
+<p> --ancestry-path</p>
 <dl>
 <dd> When given a range of commits to display (e.g. <i>commit1..commit2</i> or <i>commit2 ^commit1</i>), only display commits that exist directly on the ancestry chain between the <i>commit1</i> and <i>commit2</i>, i.e. commits that are both descendants of <i>commit1</i>, and ancestors of <i>commit2</i>.</dd></dl>
 <p> A more detailed explanation follows. </p>
@@ -268,7 +268,7 @@ Each pretty-printed commit will be rewrapped before it is shown.
 </dd></dl>
 <p> Note how the rule to only follow the TREESAME parent, if one is available, removed <code>B</code> from consideration entirely. <code>C</code> was considered via <code>N</code>, but is TREESAME. Root commits are compared to an empty tree, so <code>I</code> is !TREESAME. </p>
 <p> Parent/child relations are only visible with <code>--parents</code>, but that does not affect the commits selected in default mode, so we have shown the parent lines.</dl>
-<p> &#8211;full-history without parent rewriting</p>
+<p> --full-history without parent rewriting</p>
 <dl>
 <dd> This mode differs from the default in one point: always follow all parents of a merge, even if it is TREESAME to one of them. Even if more than one side of the merge has commits that are included, this does not imply that the merge itself is! In the example, we get </dd>
 <dl>
@@ -279,7 +279,7 @@ Each pretty-printed commit will be rewrapped before it is shown.
 </dd></dl>
 <p> <code>M</code> was excluded because it is TREESAME to both parents. <code>E</code>, <code>C</code> and <code>B</code> were all walked, but only <code>B</code> was !TREESAME, so the others do not appear. </p>
 <p> Note that without parent rewriting, it is not really possible to talk about the parent/child relationships between the commits, so we show them disconnected.</dl>
-<p> &#8211;full-history with parent rewriting</p>
+<p> --full-history with parent rewriting</p>
 <dl>
 <dd> Ordinary commits are only included if they are !TREESAME (though this can be changed, see <code>--sparse</code> below). </dd>
 <p> Merges are always included. However, their parent list is rewritten: Along each parent, prune away commits that are not included themselves. This results in </p>
@@ -291,14 +291,14 @@ Each pretty-printed commit will be rewrapped before it is shown.
 </dd></dl>
 <p> Compare to <code>--full-history</code> without rewriting above. Note that <code>E</code> was pruned away because it is TREESAME, but the parent list of P was rewritten to contain <code>E</code>&#8216;s parent <code>I</code>. The same happened for <code>C</code> and <code>N</code>, and <code>X</code>, <code>Y</code> and <code>Q</code>.</dl>
 <p> In addition to the above settings, you can change whether TREESAME affects inclusion: </p>
-<p> &#8211;dense</p>
+<p> --dense</p>
 <dl>
 <dd> Commits that are walked are included if they are not TREESAME to any parent.</dd></dl>
-<p> &#8211;sparse</p>
+<p> --sparse</p>
 <dl>
 <dd> All commits that are walked are included. </dd>
 <p> Note that without <code>--full-history</code>, this still simplifies merges: if one of the parents is TREESAME, we follow only that one, so the other sides of the merge are never walked.</dl>
-<p> &#8211;simplify-merges</p>
+<p> --simplify-merges</p>
 <dl>
 <dd> First, build a history graph in the same way that <code>--full-history</code> with parent rewriting does (see above). </dd>
 <p> Then simplify each commit <code>C</code> to its replacement <code>C&#8217;</code> in the final history according to the following rules: </p>
@@ -324,7 +324,7 @@ Each pretty-printed commit will be rewrapped before it is shown.
 <dd> &bull; <code>Q</code>&#8216;s parent list had <code>Y</code> simplified to <code>X</code>. <code>X</code> was then removed, because it was a TREESAME root. <code>Q</code> was then removed completely, because it had one parent and is TREESAME.</dd></dl>
 </dl>
 <p> There is another simplification mode available: </p>
-<p> &#8211;ancestry-path</p>
+<p> --ancestry-path</p>
 <dl>
 <dd> Limit the displayed commits to those directly on the ancestry chain between the &#8220;from&#8221; and &#8220;to&#8221; commits in the given commit range. I.e. only display commits that are ancestor of the &#8220;to&#8221; commit and descendants of the &#8220;from&#8221; commit. </dd>
 <p> As an example use case, consider the following commit history: </p>
@@ -361,7 +361,7 @@ E&#8211; &#8212; &#8212; -F<br/>
 <p> When using <code>--full-history</code>, Git walks every edge. This will discover the commits <code>A</code> and <code>B</code> and the merge <code>M</code>, but also will reveal the merge commits <code>O</code> and <code>P</code>. With parent rewriting, the resulting graph is: </p>
 <dl>
 <dd>
-.- A&#8211; &#8211; M&#8211; &#8212; &#8212; &#8211;N&#8211; &#8211; O&#8211; &#8211; P / / \  \  \/ / / I B   \ R &#8211; &#8216;`&#8211;&#8216; /<br/>
+.- A&#8211; &#8211; M&#8211; &#8212; &#8212; --N&#8211; &#8211; O&#8211; &#8211; P / / \  \  \/ / / I B   \ R &#8211; &#8216;`&#8211;&#8216; /<br/>
          \ /     \/ /<br/>
           \ / /\ /<br/>
            `&#8211; -X&#8211; &#8216;  `&#8212;&#8212;&#8216;
@@ -378,7 +378,7 @@ E&#8211; &#8212; &#8212; -F<br/>
 <p> In this view, we see all of the important single-parent changes from <code>A</code>, <code>B</code>, and <code>X</code>. We also see the carefully-resolved merge <code>M</code> and the not-so-carefully-resolved merge <code>R</code>. This is usually enough information to determine why the commits <code>A</code> and <code>B</code> &quot;disappeared&quot; from history in the default view. However, there are a few issues with this approach. </p>
 <p> The first issue is performance. Unlike any previous option, the <code>--simplify-merges</code> option requires walking the entire commit history before returning a single result. This can make the option difficult to use for very large repositories. </p>
 <p> The second issue is one of auditing. When many contributors are working on the same repository, it is important which merge commits introduced a change into an important branch. The problematic merge <code>R</code> above is not likely to be the merge commit that was used to merge into an important branch. Instead, the merge <code>N</code> was used to merge <code>R</code> and <code>X</code> into the important branch. This commit may have information about why the change <code>X</code> came to override the changes from <code>A</code> and <code>B</code> in its commit message. </p>
-<p> &#8211;show-pulls</p>
+<p> --show-pulls</p>
 <dl>
 <dd> In addition to the commits shown in the default history, show each merge commit that is not TREESAME to its first parent but is TREESAME to a later parent. </dd>
 <p> When a merge commit is included by <code>--show-pulls</code>, the merge is treated as if it &quot;pulled&quot; the change from another branch. When using <code>--show-pulls</code> on this example (and no other options) the resulting graph is: </p>

@@ -16,10 +16,10 @@ stg goto[options][--]&lt;patch - name&gt;
 <h2>DESCRIPTION</h2>
 <p> Push/pop patches to/from the stack until the one given on the command line becomes current.</p>
 <h2>OPTIONS</h2>
-<p> -k, &#8211;keep</p>
+<p> -k, --keep</p>
 <dl>
 <dd> Keep the local changes.</dd></dl>
-<p> -m, &#8211;merged</p>
+<p> -m, --merged</p>
 <dl>
 <dd> Check for patches merged upstream.</dd></dl>
 <h2>STGIT</h2>

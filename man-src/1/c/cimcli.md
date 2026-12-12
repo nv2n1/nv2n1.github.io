@@ -76,7 +76,7 @@ description: "cimcli – command line WBEM Client"
 <dt>3.</dt>
 <dd> Operation Parameter Options &#8211; Options that represent the optional input parameters for operations. The [operation] defines the CIM Operation that will be executed and the options define the optional request parameters. Typical context options might be -n namespace (used on most but not all operations) or -niq which sets includequalifiers to false for operations that use the includeQualifiers optional parameter. </dd>
 <dt>4.</dt>
-<dd> Help Options &#8211; Options to display help (-h, &#8211;help, &#8211;ho to get a list of all options, and -hc to get a list of all operations). When these options are requested, no server request is executed. </dd>
+<dd> Help Options &#8211; Options to display help (-h, --help, --ho to get a list of all options, and -hc to get a list of all operations). When these options are requested, no server request is executed. </dd>
 </dl>
 <h3>[value-parameter]</h3>
 <p> Some of the operations allow or require extra parameters, for example to supply property value definitions for create and modify instance. These are typically keywords or keyword/value pairs and are defined as part of the particular operation that use them. </p>
@@ -90,7 +90,7 @@ description: "cimcli – command line WBEM Client"
 <dt><code>String</code></dt>
 <dd> requires a string parameter following the option (ex. -n root/test).</dd>
 <dt><code>Integer</code></dt>
-<dd> requires an integer following the option (ex. &#8211;delay 4).</dd>
+<dd> requires an integer following the option (ex. --delay 4).</dd>
 <dt><code>Keyword</code></dt>
 <dd> requires a defined keyword following the option. </dd>
 </dl>
@@ -107,12 +107,12 @@ description: "cimcli – command line WBEM Client"
 <dt><code>-p [password]</code></dt>
 <dd> String option where [password] defines the password to be used in the connection to the CIM server for the command.</dd>
 <dt><code>-s</code></dt>
-<dd> Connect with SSL &#8211; Specifies that <code>cimcli</code> should attempt to connect over a secure connection using SSL. This option causes <code>cimcli</code> to modify the client connect call to set the SSLContext option to the certificate defined with the &#8211;cert and &#8211;key options. If this option is set but neither the &#8211;cert or &#8211;key options are included, the SSLContext for the connect call is submitted with the Cert and key marked NULL. </dd>
+<dd> Connect with SSL &#8211; Specifies that <code>cimcli</code> should attempt to connect over a secure connection using SSL. This option causes <code>cimcli</code> to modify the client connect call to set the SSLContext option to the certificate defined with the --cert and --key options. If this option is set but neither the --cert or --key options are included, the SSLContext for the connect call is submitted with the Cert and key marked NULL. </dd>
 <p> <code>NOTE</code> Since SSL is a compile <code>cimcli</code> compile option, the -s options and following options will not even exist in a <code>cimcli</code> that was compiled with the SSL capabilities disabled.</p>
 <dt><code>--cert [certificate file path]</code></dt>
-<dd> String options. [certificate-file path defines the file name of a certificate to be used with the client connect if the -s option is set. This is optional and used only with the -s and &#8211;key options. If exits, the client key (&#8211;key option) must also exist</dd>
+<dd> String options. [certificate-file path defines the file name of a certificate to be used with the client connect if the -s option is set. This is optional and used only with the -s and --key options. If exits, the client key (--key option) must also exist</dd>
 <dt><code>--key [client key file path]</code></dt>
-<dd> Defines the file name of a Client private key. This is optional and only has an effect on connections made over HTTPS using the -s option. If exists the client certificate (&#8211;cert option) must also exist. </dd>
+<dd> Defines the file name of a Client private key. This is optional and only has an effect on connections made over HTTPS using the -s option. If exists the client certificate (--cert option) must also exist. </dd>
 <dt><code>--truststore [clientTrustStorePath]</code></dt>
 <dd> Defines a file or directory containing a truststore that the client uses to verify server certificates. Default is that no trust store exists </dd>
 </dl>
@@ -124,11 +124,11 @@ description: "cimcli – command line WBEM Client"
 <dt><code>--sort</code></dt>
 <dd> Requests <code>cimcli</code> to sort the returned entities for multi-entity operations (ex. enumerate, reference, associator). Normally the order of returned entities is random from most CIM Servers; setting this option outputs the objects in a defined order. The order is based on the name element for classes and qualifier declarations and on the object path returned for CIM instances and CIM objects.</dd>
 <dt><code>--r [repeat_count]</code></dt>
-<dd> Repeat the operation [repeat_count] times. This repeats the operation without disconnecting. This option is useful for defining tests that load the server with repeated calls and also for getting average times for an operation by taking the average of a number of calls (when used with the summary information option (&#8211;sum) and the measure time option (&#8211;t)).</dd>
+<dd> Repeat the operation [repeat_count] times. This repeats the operation without disconnecting. This option is useful for defining tests that load the server with repeated calls and also for getting average times for an operation by taking the average of a number of calls (when used with the summary information option (--sum) and the measure time option (--t)).</dd>
 <dt><code>-delay [seconds]</code></dt>
 <dd> Delay [seconds] seconds between connect and issuing the operation request.</dd>
 <dt><code>--sum</code></dt>
-<dd> When set, <code>cimcli</code> presents only summary information, not full output. Generally <code>cimcli</code> presents counts of objects returned in place of the names or objects themselves when this option is set. See also the repeat (&#8211;r) and measure time (&#8211;t) options.</dd>
+<dd> When set, <code>cimcli</code> presents only summary information, not full output. Generally <code>cimcli</code> presents counts of objects returned in place of the names or objects themselves when this option is set. See also the repeat (--r) and measure time (--t) options.</dd>
 <dt><code>--count [object_count]</code></dt>
 <dd> Defines an expected count of objects to be returned in the response. <code>cimcli</code> is terminated with an error exit if the number of objects returned does not match the object_count supplied with the option. This can be used in batch files to test for number of objects returned by an operation. In addition to the error status code, a message of the general form:</dd>
 <dl>
@@ -375,11 +375,11 @@ cimcli ec CIM_ManagedElement -di -nlo </p>
 <p> It displays the instances names that were returned by the CIM server in response to the enumerateInstances CIM operation with the defined input parameters. </p>
 <p> <code>Examples:</code><br/>
 &nbsp;cimcli ni CIM_ManagedElement -p password -n name&nbsp;\<br/>
-&nbsp;&nbsp;-n root/PG_Interop &#8211;sort </p>
+&nbsp;&nbsp;-n root/PG_Interop --sort </p>
 <p>&nbsp;&nbsp;Execute the enumerateInstanceNames operation on<br/>
 &nbsp;&nbsp;CIM_ManagedElement in the root/PG_Interop namespace.<br/>
 &nbsp;&nbsp;Sort the returned list of instance paths. </p>
-<p>&nbsp;cimcli ni CIM_Door &#8211;sum<br/>
+<p>&nbsp;cimcli ni CIM_Door --sum<br/>
 &nbsp;&nbsp;Execute the enumerateInstanceNames operation on the class<br/>
 &nbsp;&nbsp;CIM_Door and return the count of instance paths returned. </p>
 </dl>
@@ -404,7 +404,7 @@ cimcli ec CIM_ManagedElement -di -nlo </p>
 <p> Execute an enumerateinstancenames on all classes to get all class names within the defined namespace or class hiearchy below the target input class. if no class name is psecified on input this function enumerates the complete set of classes namespace to get the classes and the enumerateInstanceNames command to enumerate all of the instances for each class. It returns the list of all of the instance names found in the namespace and a summary of the number of instances of each class that has instances. </p>
 <p> The syntax for this operation is: </p>
 <p> <code>cimcli niall [className] [options]</code> </p>
-<p> where the options include any of the universal options (ex. namespace, location, etc.). Specifically the &#8211;sum option allows returning only the summary information including count of instances for each class that has instances in the namespace. </p>
+<p> where the options include any of the universal options (ex. namespace, location, etc.). Specifically the --sum option allows returning only the summary information including count of instances for each class that has instances in the namespace. </p>
 <p> <code>Examples:</code><br/>
 &nbsp;cimcli niall -n test/testproviders </p>
 <p>&nbsp;&nbsp;Returns all instancenames in the namespace<br/>
@@ -759,7 +759,7 @@ cimcli ns<br/>
 <dt><code>-ar association_role_name</code></dt>
 <dd> Defines an association role for associator operations. Example: -ar dependent. This optional parameter is used only with the association CIM Operations. </dd>
 <dt><code>--cert [certificateFilePath]</code></dt>
-<dd> Defines a certificate to be used with the client connect if the -s option is set. This is optional and used only with the -s and &#8211;key options. The parameter value certificateFilePath is required with the parameter and defined the file containing the certificate. If this parameter exists the &#8211;key parameter must also exist to be a valid SSL request. This represents the X509 certificate of the client that will be sent to the server during an SLL handshake if the server requests it. </dd>
+<dd> Defines a certificate to be used with the client connect if the -s option is set. This is optional and used only with the -s and --key options. The parameter value certificateFilePath is required with the parameter and defined the file containing the certificate. If this parameter exists the --key parameter must also exist to be a valid SSL request. This represents the X509 certificate of the client that will be sent to the server during an SLL handshake if the server requests it. </dd>
 <dt><code>--count [object_count]</code></dt>
 <dd> Defines an expected count of objects to be returned in the response. <code>cimcli</code> is terminated with an error exit if the number of objects returned does not match the object_count supplied with the option. This test can be used in batch files to test for number of objects returned by an operation. In addition to the error status code, a message of the general form:<br/>
 &nbsp;&nbsp;&quot;Failed count test. Expected=&nbsp;xx. Received=&nbsp;yy&quot; is output to cerr. </dd>
@@ -798,7 +798,7 @@ cimcli en CIM_ManagedElement -count 100 </p>
 <dt><code>-iq</code></dt>
 <dd> Specifies the includeQualifiers operation input parameter for selected commands.Since the CIM/XML default for this parameter is true for some operations (class operations) and false for others (instance operations), the option is useful only for instance operations. Also the includeQualifiers parameter has been deprecated in the CIM/XML specification so the results for instance operations is undetermined. See also -niq for the includeQualifiers parameter for class operations. </dd>
 <dt><code>--key [client key file path]</code></dt>
-<dd> Defines a Client private key. This is optional and only has an effect on connections made over HTTPS using the -ssl option. If this parameter exists the client certificate parameter (&#8211;cert) must also exist to be usable. </dd>
+<dd> Defines a Client private key. This is optional and only has an effect on connections made over HTTPS using the -ssl option. If this parameter exists the client certificate parameter (--cert) must also exist to be usable. </dd>
 <dt><code>-l [location]</code></dt>
 <dd> Define CIM Server host address for the operation. This includes either name or IP address and optional port number(HostName:port). The default is localhost:5988. If name is used without port, port 5988 is assumed. Examples include -l fred, -l fred:9999, -l 10.1.134.66 -l 10.1.134.123:5977 </dd>
 <dt><code>-lo</code></dt>
@@ -829,7 +829,7 @@ cimcli en CIM_ManagedElement -count 100 </p>
 <dt><code>--setRtnHostNames [SubstituteHostName]</code></dt>
 <dd> String option with a required parameter that set a substitute host name which <code>cimcli</code> will insert into returned objects to replace host names returned from the server. This option was defined because the object paths/references returned by the CIM Server may include the host name as part of the returned object path which makes it difficult to compare the returned paths to a defined path. Using this option forces any returned host names to be changed to the string parameter supplied with the option. </dd>
 <dt><code>--sum</code></dt>
-<dd> Displays only summary counts for enumerations, associators, etc.This option is used to with the repeat option to repeat an operation without getting the full return display. It reduces the display to summary information. It is often used with the time option &#8211;t to generate time for execution information on many repetitions of a command. </dd>
+<dd> Displays only summary counts for enumerations, associators, etc.This option is used to with the repeat option to repeat an operation without getting the full return display. It reduces the display to summary information. It is often used with the time option --t to generate time for execution information on many repetitions of a command. </dd>
 <dt><code>--timeout [seconds]</code></dt>
 <dd> Set the connection timeout in seconds. If not set, the timeout is the default Pegasus client timeout which for Pegasus is normally to about 30 seconds. This option executes the client call to set timeout. </dd>
 <dt><code>-trace [trace_level]</code></dt>
@@ -841,14 +841,14 @@ cimcli en CIM_ManagedElement -count 100 </p>
 <dt><code>-v</code></dt>
 <dd> Verbose Display. Includes Detailed parameter Input display and display of each operation in an enumeration sequence (open, pull, close). Default(false). Outputs extra information about the parameters actually used in the request and the return from the operation. This is primarily a debugging tool. for enumeration context it outputs information on each request/response in the sequence including timing information. </dd>
 <dt><code>--r [repeat_count]</code></dt>
-<dd> Number of times to repeat the function. Zero means one time. The option can be used to repeat an operation within a single call to <code>cimcli</code>. It simply repeats the operation defined the number of times defined by the repeat_count within the same connection. Thus, it establishes the connection executes the operation repeat_count times and then terminates. It can be used with the &#8211;time option to measure execution times for many repetitions of an operation. </dd>
+<dd> Number of times to repeat the function. Zero means one time. The option can be used to repeat an operation within a single call to <code>cimcli</code>. It simply repeats the operation defined the number of times defined by the repeat_count within the same connection. Thus, it establishes the connection executes the operation repeat_count times and then terminates. It can be used with the --time option to measure execution times for many repetitions of an operation. </dd>
 <dt><code>-s</code></dt>
-<dd> Boolean option that specifies that the Client should attempt to connect over the secure connection using SSL. This option causes <code>cimcli</code> to modify the client connect call to set the SSLContext option to the certificate defined with the &#8211;cert and &#8211;key options. If this option is set but neither the &#8211;cert or &#8211;key options are included, the SSLContext for the connect call is submitted with the Cert and key marked NULL. </dd>
+<dd> Boolean option that specifies that the Client should attempt to connect over the secure connection using SSL. This option causes <code>cimcli</code> to modify the client connect call to set the SSLContext option to the certificate defined with the --cert and --key options. If this option is set but neither the --cert or --key options are included, the SSLContext for the connect call is submitted with the Cert and key marked NULL. </dd>
 <p> NOTE: since SSL is considered a compilable option with <code>cimcli</code>, these options may not even exist in a Pegasus environment that was compiled with the SSL capabilities disabled. </p>
 <dt><code>--sort</code></dt>
 <dd> Sort the output objects before display for multi-object outputs such as enumerates, references, associations, and their corrsponding &#8230;names operations and for the enumerateQualifierDecls. Whereever <code>cimcli</code> delivers multiple entities in the response, the use of this option tells <code>cimcli</code> to attempt to sort the output entities. Generally the sort order is assending order using a) class name for operations that return classes and b) CIM Object Path for operations that return instances. </dd>
 <dt><code>--t</code></dt>
-<dd> Measure time for the operation and present results. When set the response time for the operation is presented with the command output. If the &#8211;r (repeat) option is set, minimum, maximum, and average times are presented. Note that the time for the operation itself is presented in addition to the overall time for connect, operation, and disconnect. If statistics are being gathered by the server, setting this option also presents the server time, and the client round trip time which are calculated by the server and client infrastructure. </dd>
+<dd> Measure time for the operation and present results. When set the response time for the operation is presented with the command output. If the --r (repeat) option is set, minimum, maximum, and average times are presented. Note that the time for the operation itself is presented in addition to the overall time for connect, operation, and disconnect. If statistics are being gathered by the server, setting this option also presents the server time, and the client round trip time which are calculated by the server and client infrastructure. </dd>
 <dt><code>-x</code></dt>
 <dd> Output objects in xml instead of mof format. Default(false) </dd>
 <dt><code>-pt [pullTimeout]</code></dt>

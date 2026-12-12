@@ -10,7 +10,7 @@ description: "samba – Server to provide AD and SMB/CIFS services to clients"
 <p>samba &#8211; Server to provide AD and SMB/CIFS services to clients</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>samba [-D] [-i] [-M&nbsp;&lt;model&gt;] [&#8211;maximum-runtime=&lt;seconds&gt;] [-b] [&#8211;help] [&#8211;usage] [-d&nbsp;&lt;debug level&gt;] [&#8211;debug-stderr] [-s&nbsp;&lt;configuration file&gt;] [&#8211;option=&lt;smb_conf_param&gt;=&lt;value&gt;] [-l&nbsp;&lt;log directory&gt;] [&#8211;leak-report] [&#8211;leak-report-full] [-V]</dd></dl>
+<dd>samba [-D] [-i] [-M&nbsp;&lt;model&gt;] [--maximum-runtime=&lt;seconds&gt;] [-b] [--help] [--usage] [-d&nbsp;&lt;debug level&gt;] [--debug-stderr] [-s&nbsp;&lt;configuration file&gt;] [--option=&lt;smb_conf_param&gt;=&lt;value&gt;] [-l&nbsp;&lt;log directory&gt;] [--leak-report] [--leak-report-full] [-V]</dd></dl>
 <h2>Description</h2>
 <p>This program is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> samba is the server daemon that provides Active Directory, filesharing and printing services to clients. The server provides filespace and directory services to clients using the SMB (or CIFS) protocol and other related protocols such as DCE/RPC, LDAP and Kerberos. </p>
@@ -27,22 +27,22 @@ description: "samba – Server to provide AD and SMB/CIFS services to clients"
 <p> -M model</p>
 <dl>
 <dd>This parameter can be used to specify the &quot;process model&quot; samba should use. This determines how concurrent clients are handled. Available process models include <i>single</i> (everything in a single process), <i>standard</i> (similar behaviour to that of Samba 3), <i>thread</i> (single process, different threads.</dd></dl>
-<p> &#8211;maximum-runtime=seconds</p>
+<p> --maximum-runtime=seconds</p>
 <dl>
 <dd>Set maximum runtime of the server process till autotermination in seconds.</dd></dl>
 <p> -b|&#8211;show-build</p>
 <dl>
 <dd>Print information about how Samba was built.</dd></dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd>Display brief usage message.</dd></dl>
-<p> &#8211;debug-stderr</p>
+<p> --debug-stderr</p>
 <dl>
 <dd>Send debug output to STDERR.</dd></dl>
-<p> &#8211;leak-report</p>
+<p> --leak-report</p>
 <dl>
 <dd>Enable talloc leak reporting on exit.</dd></dl>
-<p> &#8211;leak-report-full</p>
+<p> --leak-report-full</p>
 <dl>
 <dd>Enable full talloc leak reporting on exit.</dd></dl>
 <p> -d|&#8211;debuglevel=level</p>
@@ -60,13 +60,13 @@ description: "samba – Server to provide AD and SMB/CIFS services to clients"
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd>Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd>Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <p> -?|&#8211;help</p>
 <dl>
 <dd>Print a summary of command line options.</dd></dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd>Display brief usage message.</dd></dl>
 <h2>Files</h2>

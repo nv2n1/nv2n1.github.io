@@ -10,10 +10,10 @@ description: "guilt-commit – Commit specified number of patches"
 
 <p> guilt-commit &#8211; Commit specified number of patches </p>
 <h2>SYNOPSIS</h2>
-<p> <i>guilt-commit</i> -n &lt;num&gt; | -a | &#8211;all </p>
+<p> <i>guilt-commit</i> -n &lt;num&gt; | -a | --all </p>
 <p> Turn specified number of bottom most patches into Git commits. This removes the the patches from the series, and status file.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;all, -a</p>
+<p> --all, -a</p>
 <dl>
 <dd> Commit all applied patches</dd></dl>
 <p> -n &lt;num&gt;</p>

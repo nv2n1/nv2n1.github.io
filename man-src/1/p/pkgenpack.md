@@ -16,7 +16,7 @@ description: "pkgenpack – PackageKit Pack Generator"
 <dd>This manual page documents briefly the <code>pkgenpack</code> command. </dd>
 <p> <code>pkgenpack</code> is the command line client for PackageKit for creating service packs.</p>
 <h2>WHAT IS A SERVICE PACK?</h2>
-<p> A service pack is a tarball which contains a set of packages and their dependencies. The user can reduce the dependencies to be packed using the &#8211;with-package-list option. Along with the dependencies, a service pack has a file named metadata.conf which contains the information about the distribution and creation date of the pack.</p>
+<p> A service pack is a tarball which contains a set of packages and their dependencies. The user can reduce the dependencies to be packed using the --with-package-list option. Along with the dependencies, a service pack has a file named metadata.conf which contains the information about the distribution and creation date of the pack.</p>
 <h2>CREATING A SERVICE PACK?</h2>
 <p> A service pack is created using the command <code>pkgenpack</code>.</p>
 <h2>OPTIONS</h2>

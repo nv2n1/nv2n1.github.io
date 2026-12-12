@@ -14,7 +14,7 @@ description: "flatpak-remote-list – List remote repositories"
 <dt> <code>flatpak remote-list</code> [OPTION&#8230;]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>Lists the known remote repositories, in priority order. </dd>
-<p> By default, both per-user and system-wide installations are shown. Use the &#8211;user, &#8211;system or &#8211;installation options to change this.</p>
+<p> By default, both per-user and system-wide installations are shown. Use the --user, --system or --installation options to change this.</p>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
 <p> <code>-h</code>, <code>--help</code></p>
@@ -28,7 +28,7 @@ description: "flatpak-remote-list – List remote repositories"
 <dd> Show the default system-wide configuration.</dd></dl>
 <p> <code>--installation=NAME</code></p>
 <dl>
-<dd> Show a system-wide installation by NAME among those defined in /etc/flatpak/installations.d. Using &#8211;installation=default is equivalent to using &#8211;system.</dd></dl>
+<dd> Show a system-wide installation by NAME among those defined in /etc/flatpak/installations.d. Using --installation=default is equivalent to using --system.</dd></dl>
 <p> <code>-d</code>, <code>--show-details</code></p>
 <dl>
 <dd> Show more information each repository in addition to the name.</dd></dl>

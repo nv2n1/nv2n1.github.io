@@ -13,7 +13,7 @@ description: "opacheckload"
 <p>opacheckload [-f <i>hostfile</i>] [-h &#8216;<i>hosts</i>&#8216;] [-r] [-a|-n numprocs] [-d uploaddir]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-f <i>hostfile</i></dt>
 <dd>File with hosts to check. Default = /etc/sysconfig/opa/hosts </dd>

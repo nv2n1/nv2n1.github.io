@@ -36,7 +36,7 @@ description: "perlbs2000 – building and installing Perl for BS2000."
 <p> # add flag <tt>%pure_parser:</tt> </p>
 <p> tmpfile=/tmp/bison.$$.y echo <tt>%pure_parser</tt> &gt; <tt>$tmpfile</tt> cat <tt>$1</tt> &gt;&gt; <tt>$tmpfile</tt> </p>
 <p> # call bison: </p>
-<p> echo &#8220;/usr/local/bin/bison &#8211;yacc <tt>$params</tt> <tt>$1</tt>			(Pure Parser)&#8221; /usr/local/bin/bison &#8211;yacc <tt>$params</tt> <tt>$tmpfile</tt> </p>
+<p> echo &#8220;/usr/local/bin/bison --yacc <tt>$params</tt> <tt>$1</tt>			(Pure Parser)&#8221; /usr/local/bin/bison --yacc <tt>$params</tt> <tt>$tmpfile</tt> </p>
 <p> # cleanup: </p>
 <p> rm -f <tt>$tmpfile</tt> &#8212;&#8211;8&lt;&#8212;&#8212;&#8212;-8&lt;&#8212;&#8211; </p>
 <p> We still use the normal yacc for a2p.y though!!! We made a softlink called byacc to distinguish between the two versions: </p>

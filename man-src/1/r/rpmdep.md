@@ -44,7 +44,7 @@ description: "rpmdep – display the full dependency of an installed rpm package
 <dt><code>-clear-cache</code></dt>
 <dd> to remove cache file. Can be used with -use-cache to write a new cache.</dd>
 <dt><code>--depending</code></dt>
-<dd> instead of showing package dependencies (rpm -qR), display packages wich are depending upon the given argument : it then act as an improved &#8216;rpm -q &#8211;whatrequires&#8217; command</dd>
+<dd> instead of showing package dependencies (rpm -qR), display packages wich are depending upon the given argument : it then act as an improved &#8216;rpm -q --whatrequires&#8217; command</dd>
 <dt><code>--all</code></dt>
 <dd> rpmdep will then work on all installed packages, and display the results sorted by the number of depends (or dependings).</dd></dl>
 <h2>USAGE</h2>

@@ -85,11 +85,11 @@ description: "fsarchiver – filesystem archiver"
 <h3>save a /dev/sda1 to an archive split into volumes of 680MB:</h3>
 <p>fsarchiver savefs -s 680 /data/myarchive1.fsa /dev/sda1</p>
 <h3>save a filesystem and exclude all files/dirs called &#8216;pagefile.*&#8217;</h3>
-<p>fsarchiver savefs /data/myarchive.fsa /dev/sda1 &#8211;exclude=&#8217;pagefile.*&#8217;</p>
+<p>fsarchiver savefs /data/myarchive.fsa /dev/sda1 --exclude=&#8217;pagefile.*&#8217;</p>
 <h3>exclude &#8216;share&#8217; in both &#8216;/usr/share&#8217; and &#8216;/usr/local/share&#8217;:</h3>
-<p>fsarchiver savefs /data/myarchive.fsa &#8211;exclude=share</p>
+<p>fsarchiver savefs /data/myarchive.fsa --exclude=share</p>
 <h3>absolute exclude valid for &#8216;/usr/share&#8217; but not &#8216;/usr/local/share&#8217;</h3>
-<p>fsarchiver savefs /data/myarchive.fsa &#8211;exclude=/usr/share</p>
+<p>fsarchiver savefs /data/myarchive.fsa --exclude=/usr/share</p>
 <h3>save a filesystem (/dev/sda1) to an encrypted archive:</h3>
 <p>fsarchiver savefs -c mypassword /data/myarchive1.fsa /dev/sda1</p>
 <h3>extract an archive made of simple files to /tmp/extract:</h3>

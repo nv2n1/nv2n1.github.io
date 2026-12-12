@@ -18,7 +18,7 @@ evtest --query /dev/input/eventX &lt;type&gt; &lt;value&gt;
 </pre>
 <h2>DESCRIPTION</h2>
 <p> The first invocation type displayed above (&quot;capture mode&quot;) causes evtest to display information about the specified input device, including all the events supported by the device. It then monitors the device and displays all the events layer events generated. </p>
-<p> If the &#8211;grab flag is given in capture mode, evtest keeps an EVIOCGRAB on the device. While this grab is active, other processes will not receive events from the kernel devices. The grab is released again when evtest quits. </p>
+<p> If the --grab flag is given in capture mode, evtest keeps an EVIOCGRAB on the device. While this grab is active, other processes will not receive events from the kernel devices. The grab is released again when evtest quits. </p>
 <p> In the second invocation type (&quot;query mode&quot;), evtest performs a one-shot query of the state of a specific key <code>value</code> of an event <code>type</code>. </p>
 <p> <code>type</code> is one of: <code>EV_KEY</code>, <code>EV_SW</code>, <code>EV_SND</code>, <code>EV_LED</code> (or the numerical value) </p>
 <p> <code>value</code> can be either a decimal representation (e.g. 44), hex (e.g. 0x2c), or the constant name (e.g. KEY_Z) of the key/switch/sound/LED being queried. </p>

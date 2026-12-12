@@ -9,9 +9,9 @@ description: "smp_conf_general – invoke CONFIGURE GENERAL SMP function"
 
 <p>smp_conf_general &#8211; invoke CONFIGURE GENERAL SMP function</p>
 <h2>Synopsis</h2>
-<p><code>smp_conf_general</code> [<i>&#8211;connect=CO</i>] [<i>&#8211;expected=EX</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;inactivity=IN</i>] [<i>&#8211;interface=PARAMS</i>] [<i>&#8211;nexus=NE</i>] [<i>&#8211;open=OP</i>] [<i>&#8211;power=PD</i>] [<i>&#8211;raw</i>] [<i>&#8211;reduced=RE</i>] [<i>&#8211;sa=SAS_ADDR</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>SMP_DEVICE[,N]</i></p>
+<p><code>smp_conf_general</code> [<i>--connect=CO</i>] [<i>--expected=EX</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--inactivity=IN</i>] [<i>--interface=PARAMS</i>] [<i>--nexus=NE</i>] [<i>--open=OP</i>] [<i>--power=PD</i>] [<i>--raw</i>] [<i>--reduced=RE</i>] [<i>--sa=SAS_ADDR</i>] [<i>--verbose</i>] [<i>--version</i>] <i>SMP_DEVICE[,N]</i></p>
 <h2>Description</h2>
-<p>Sends a SAS Serial Management Protocol (SMP) CONFIGURE GENERAL function request to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>&#8211;sa=SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present.</p>
+<p>Sends a SAS Serial Management Protocol (SMP) CONFIGURE GENERAL function request to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>--sa=SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present.</p>
 <h2>Options</h2>
 <p>Mandatory arguments to long options are mandatory for short options as well.</p>
 <dl>

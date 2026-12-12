@@ -9,7 +9,7 @@ description: "sg_test_rwbuf – test a SCSI host adapter by issuing dummy writes
 
 <p>sg_test_rwbuf &#8211; test a SCSI host adapter by issuing dummy writes and reads</p>
 <h2>Synopsis</h2>
-<p><code>sg_test_rwbuf</code> [<i>&#8211;addrd=AR</i>] [<i>&#8211;addwr=AW</i>] [<i>&#8211;help</i>] [<i>&#8211;quick</i>] <i>&#8211;size=SZ</i> [<i>&#8211;times=NUM</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i> </p>
+<p><code>sg_test_rwbuf</code> [<i>--addrd=AR</i>] [<i>--addwr=AW</i>] [<i>--help</i>] [<i>--quick</i>] <i>--size=SZ</i> [<i>--times=NUM</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i> </p>
 <p> or an older deprecated format <code>sg_test_rwbuf</code> <i>DEVICE</i> <i>SZ</i> [<i>AW</i>] [<i>AR</i>]</p>
 <h2>Description</h2>
 <p>sg_test_rwbuf writes and reads back <i>SZ</i> bytes to the internal buffer of <i>DEVICE</i> (e.g. /dev/sda or /dev/sg0). A pseudo random pattern is written to the data buffer on the device then read back. If the same pattern is found &#8216;Success&#8217; is reported. If they do not match (checksums unequal) then this is reported and up to 24 bytes from the first point of mismatch are reported; the first line shows what was written and the second line shows what was received. For testing purposes, you can ask it to write <i>AW</i> or read <i>AR</i> additional bytes.</p>
@@ -25,7 +25,7 @@ description: "sg_test_rwbuf – test a SCSI host adapter by issuing dummy writes
 <dt><code>-q</code>, <code>--quick</code></dt>
 <dd>Perform a READ BUFFER descriptor command to find out the available data buffer length and offset, print them out then exit (without testing with write/read sequences).</dd>
 <dt><code>-s</code>, <code>--size</code>=<i>SZ</i></dt>
-<dd>where <i>SZ</i> is the size of buffer in bytes to be written then read and checked. This number needs to be less than or equal to the size of the device&#8217;s data buffer which can be seen from the <i>&#8211;quick</i> option. Either this option or the <i>&#8211;quick</i> option should be given.</dd>
+<dd>where <i>SZ</i> is the size of buffer in bytes to be written then read and checked. This number needs to be less than or equal to the size of the device&#8217;s data buffer which can be seen from the <i>--quick</i> option. Either this option or the <i>--quick</i> option should be given.</dd>
 <dt><code>-t</code>, <code>--times</code>=<i>NUM</i></dt>
 <dd>where <i>NUM</i> is the number of times to repeat the write/read to buffer test. Default value is 1 .</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>

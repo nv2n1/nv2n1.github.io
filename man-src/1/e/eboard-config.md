@@ -10,7 +10,7 @@ description: "eboard-config – program to get information about the installed e
 
 <p> eboard-config &#8211; program to get information about the installed eboard.</p>
 <h2>SYNOPSIS</h2>
-<p> eboard-config [<i>&#8211;prefix|&#8211;datadir|&#8211;bindir|&#8211;version</i>]</p>
+<p> eboard-config [<i>--prefix|&#8211;datadir|&#8211;bindir|&#8211;version</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> This manual page briefly documents the <code>eboard-config</code> command. This manual page was contributed by the developers of the Debian GNU/Linux distribution. </p>
 <p> eboard-config reports the installation options that the currently installed version of eboard was compiled with.</p>

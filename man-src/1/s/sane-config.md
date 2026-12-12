@@ -19,7 +19,7 @@ description: "sane-config – get information about the installed version of lib
 <dt><code>--version</code></dt>
 <dd> Print the currently installed version of libsane on the standard output.</dd>
 <dt><code>--help OPTION</code></dt>
-<dd> Print a short usage message. If OPTION is specified, help for that option (e.g. &#8211;libs) is printed (if available).</dd>
+<dd> Print a short usage message. If OPTION is specified, help for that option (e.g. --libs) is printed (if available).</dd>
 <dt><code>--libs</code></dt>
 <dd> Print the additional libraries that are necessary to link a <code>SANE</code> frontend to libsane.</dd>
 <dt><code>--ldflags</code></dt>

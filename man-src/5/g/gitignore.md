@@ -61,7 +61,7 @@ description: "gitignore – Specifies intentionally untracked files to ignore"
 <p>The optional configuration variable <code>core.excludesFile</code> indicates a path to a file containing patterns of file names to exclude, similar to <code>$GIT_DIR/info/exclude</code>. Patterns in the exclude file are used in addition to those in <code>$GIT_DIR/info/exclude</code>.</p>
 <h2>Notes</h2>
 <p>The purpose of gitignore files is to ensure that certain files not tracked by Git remain untracked. </p>
-<p> To stop tracking a file that is currently tracked, use <i>git rm &#8211;cached</i>. </p>
+<p> To stop tracking a file that is currently tracked, use <i>git rm --cached</i>. </p>
 <p> Git does not follow symbolic links when accessing a <code>.gitignore</code> file in the working tree. This keeps behavior consistent when the file is accessed from the index or a tree versus from the filesystem.</p>
 <h2>Examples</h2>
 <dl>

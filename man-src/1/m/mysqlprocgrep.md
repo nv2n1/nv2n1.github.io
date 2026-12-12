@@ -13,9 +13,9 @@ description: "mysqlprocgrep – Search Server Process Lists"
 <dl>
 <dt> <code>mysqlprocgrep [</code><i>options</i><code>]</code></dt></dl>
 <h2>DESCRIPTION</h2>
-<dd>This utility scans the process lists for the servers specified using instances of the <code>--server</code> option and selects those that match the conditions specified using the <code>--age</code> and &#8211;match-xxx options. For a process to match, all conditions given must match. The utility then either prints the selected processes (the default) or executes certain actions on them. </dd>
-<p> If no <code>--age</code> or &#8211;match-xxx options are given, the utility selects all processes. </p>
-<p> The &#8211;match-xxx options correspond to the columns in the <code>INFORMATION_SCHEMA.PROCESSLIST</code> table. For example, <code>--match-command</code> specifies a matching condition for <code>PROCESSLIST.COMMAND</code> column values. There is no &#8211;match-time option. To specify a condition based on process time, use <code>--age</code>. </p>
+<dd>This utility scans the process lists for the servers specified using instances of the <code>--server</code> option and selects those that match the conditions specified using the <code>--age</code> and --match-xxx options. For a process to match, all conditions given must match. The utility then either prints the selected processes (the default) or executes certain actions on them. </dd>
+<p> If no <code>--age</code> or --match-xxx options are given, the utility selects all processes. </p>
+<p> The --match-xxx options correspond to the columns in the <code>INFORMATION_SCHEMA.PROCESSLIST</code> table. For example, <code>--match-command</code> specifies a matching condition for <code>PROCESSLIST.COMMAND</code> column values. There is no --match-time option. To specify a condition based on process time, use <code>--age</code>. </p>
 <p> Processes that can be seen and killed are subject to whether the account used to connect to the server has the <code>PROCESS</code> and <code>SUPER</code> privileges. Without <code>PROCESS</code>, the account cannot see processes belonging to other accounts Without <code>SUPER</code>, the account cannot kill processes belonging to other accounts </p>
 <p> To specify how to display output, use one of the following values with the <code>--format</code> option: </p>
 <dl>
@@ -33,54 +33,54 @@ description: "mysqlprocgrep – Search Server Process Lists"
 <p>Options </p>
 <p> <code>mysqlprocgrep</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;age=&lt;time&gt; </dd>
+<dd> &bull; --age=&lt;time&gt; </dd>
 <p> Select only processes that have been in the current state more than a given time. The time value can be specified in two formats: either using the hh:mm:ss format, with hours and minutes optional, or as a sequence of numbers with a suffix giving the period size. </p>
 <p> The permitted suffixes are <code>s</code> (second), <code>m</code> (minute), <code>h</code> (hour), <code>d</code> (day), and <code>w</code> (week). For example, <code>4h15m</code> mean 4 hours and 15 minutes. </p>
 <p> For both formats, the specification can optionally be preceded by + or -, where + means older than the given time, and &#8211; means younger than the given time.</dl>
 <dl>
-<dd> &bull; &#8211;format=&lt;format&gt;, -f&lt;format&gt; </dd>
+<dd> &bull; --format=&lt;format&gt;, -f&lt;format&gt; </dd>
 <p> Specify the output display format. Permitted format values are <code>grid</code>, <code>csv</code>, <code>tab</code>, and <code>vertical</code>. The default is <code>grid</code>.</dl>
 <dl>
-<dd> &bull; &#8211;kill-connection </dd>
+<dd> &bull; --kill-connection </dd>
 <p> Kill the connection for all matching processes (like the <code>KILL CONNECTION</code> statement).</dl>
 <dl>
-<dd> &bull; &#8211;kill-query </dd>
+<dd> &bull; --kill-query </dd>
 <p> Kill the query for all matching processes (like the <code>KILL QUERY</code> statement).</dl>
 <dl>
-<dd> &bull; &#8211;match-command=&lt;pattern&gt; </dd>
+<dd> &bull; --match-command=&lt;pattern&gt; </dd>
 <p> Match all processes where the <code>Command</code> field matches the pattern.</dl>
 <dl>
-<dd> &bull; &#8211;match-db=&lt;pattern&gt; </dd>
+<dd> &bull; --match-db=&lt;pattern&gt; </dd>
 <p> Match all processes where the <code>Db</code> field matches the pattern.</dl>
 <dl>
-<dd> &bull; &#8211;match-host=&lt;pattern&gt; </dd>
+<dd> &bull; --match-host=&lt;pattern&gt; </dd>
 <p> Match all processes where the <code>Host</code> field matches the pattern.</dl>
 <dl>
-<dd> &bull; &#8211;match-info=&lt;pattern&gt; </dd>
+<dd> &bull; --match-info=&lt;pattern&gt; </dd>
 <p> Match all processes where the <code>Info</code> field matches the pattern.</dl>
 <dl>
-<dd> &bull; &#8211;match-state=&lt;pattern&gt; </dd>
+<dd> &bull; --match-state=&lt;pattern&gt; </dd>
 <p> Match all processes where the <code>State</code> field matches the pattern.</dl>
 <dl>
-<dd> &bull; &#8211;match-user=&lt;pattern&gt; </dd>
+<dd> &bull; --match-user=&lt;pattern&gt; </dd>
 <p> Match all processes where the <code>User</code> field matches the pattern.</dl>
 <dl>
-<dd> &bull; &#8211;print </dd>
+<dd> &bull; --print </dd>
 <p> Print information about the matching processes. This is the default if no <code>--kill-connection</code> or <code>--kill-query</code> option is given. If a kill option is given, <code>--print</code> prints information about the processes before killing them.</dl>
 <dl>
-<dd> &bull; &#8211;regexp, &#8211;basic-regexp, -G </dd>
-<p> Perform pattern matches using the <code>REGEXP</code> operator. The default is to use <code>LIKE</code> for matching. This affects the &#8211;match-xxx options.</dl>
+<dd> &bull; --regexp, --basic-regexp, -G </dd>
+<p> Perform pattern matches using the <code>REGEXP</code> operator. The default is to use <code>LIKE</code> for matching. This affects the --match-xxx options.</dl>
 <dl>
-<dd> &bull; &#8211;server=&lt;source&gt; </dd>
+<dd> &bull; --server=&lt;source&gt; </dd>
 <p> Connection information for a server to search in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;]. Use this option multiple times to search multiple servers.</dl>
 <dl>
-<dd> &bull; &#8211;sql, &#8211;print-sql, -Q </dd>
+<dd> &bull; --sql, --print-sql, -Q </dd>
 <p> Instead of displaying the selected processes, emit the <code>SELECT</code> statement that retrieves information about them. If the <code>--kill-connection</code> or <code>--kill-query</code> option is given, the utility generates a stored procedure named kill_processes() for killing the queries rather than a <code>SELECT</code> statement.</dl>
 <dl>
-<dd> &bull; &#8211;sql-body </dd>
+<dd> &bull; --sql-body </dd>
 <p> Like <code>--sql</code>, but produces the output as the body of a stored procedure without the <code>CREATE PROCEDURE</code> part of the definition. This could be used, for example, to generate an event for the server Event Manager. </p>
 <p> When used with a kill option, code for killing the matching queries is generated. Note that it is not possible to execute the emitted code unless it is put in a stored routine, event, or trigger. For example, the following code could be generated to kill all idle connections for user www-data: </p>
 <dl>
@@ -105,10 +105,10 @@ CLOSE kill_cursor;
 </dd></dl>
 </dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> For the <code>--format</code> option, the permitted values are not case sensitive. In addition, values may be specified as any unambiguous prefix of a valid value. For example, <code>--format=g</code> specifies the grid format. An error occurs if a prefix matches more than one valid value. </p>
@@ -118,7 +118,7 @@ EXAMPLES </p>
 <p> Kill all queries created by user mats that are younger than 1 minute: </p>
 <dl>
 <dd>
-mysqlprocgrep&#8211; server = root[at] localhost&#8211; match &#8211; user = mats&#8211; age = -1m &#8211;kill &#8211; query
+mysqlprocgrep&#8211; server = root[at] localhost&#8211; match &#8211; user = mats&#8211; age = -1m --kill &#8211; query
 </dd></dl>
 <p> Kill all connections that have been idle for more than 1 hour: </p>
 <dl>

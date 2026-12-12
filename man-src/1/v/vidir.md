@@ -17,7 +17,7 @@ description: "vidir – edit directories and filenames"
 <p> Filenames to be edited may be given any combination of <i>directory</i>s (which will be expanded to the non-recursive list of all files within <i>directory</i>), <i>file</i>s, or <i>&#8211;</i>. If the latter is specified, <code>vidir</code> reads a list of filenames from stdin and displays those for editing.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd> Verbosely display the actions taken by the program.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

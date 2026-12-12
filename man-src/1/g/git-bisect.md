@@ -234,12 +234,12 @@ $ git bisect run my_script arguments
 <p> You may often find that during a bisect session you want to have temporary modifications (e.g. s/#define DEBUG 0/#define DEBUG 1/ in a header file, or &quot;revision that does not have this commit needs this patch applied to work around another problem this bisection is not interested in&quot;) applied to the revision being tested. </p>
 <p> To cope with such a situation, after the inner <i>git bisect</i> finds the next revision to test, the script can apply the patch before compiling, run the real test, and afterwards decide if the revision (possibly with the needed patch) passed the test and then rewind the tree to the pristine state. Finally the script should exit with the status of the real test to let the <code>git bisect run</code> command loop determine the eventual outcome of the bisect session.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;no-checkout</p>
+<p> --no-checkout</p>
 <dl>
 <dd> Do not checkout the new working tree at each iteration of the bisection process. Instead just update a special reference named <code>BISECT_HEAD</code> to make it point to the commit that should be tested. </dd>
 <p> This option may be useful when the test you would perform in each step does not require a checked out tree. </p>
 <p> If the repository is bare, <code>--no-checkout</code> is assumed.</dl>
-<p> &#8211;first-parent</p>
+<p> --first-parent</p>
 <dl>
 <dd> Follow only the first parent commit upon seeing a merge commit. </dd>
 <p> In detecting regressions introduced through the merging of a branch, the merge commit will be identified as introduction of the bug and its ancestors will be ignored. </p>

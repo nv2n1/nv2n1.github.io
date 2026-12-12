@@ -9,9 +9,9 @@ description: "fcrls – Fibre Channel Read Link Error Status Block (RLS) tool"
 
 <p>fcrls &#8211; Fibre Channel Read Link Error Status Block (RLS) tool</p>
 <h2>Synopsis</h2>
-<p><code>fcrls</code> &#8211;port <i>rport_bsg_name</i> [&#8211;quiet] </p>
-<p> <code>fcrls</code> &#8211;fcid <i>rport_port_FC-ID</i> [&#8211;quiet] </p>
-<p> <code>fcrls</code> &#8211;help</p>
+<p><code>fcrls</code> --port <i>rport_bsg_name</i> [--quiet] </p>
+<p> <code>fcrls</code> --fcid <i>rport_port_FC-ID</i> [--quiet] </p>
+<p> <code>fcrls</code> --help</p>
 <h2>Description</h2>
 <p>The <code>fcrls</code> command performs Fibre Channel Read Link Error Status Block (RLS) ELS request (see FC-LS-2) via BSG over a given rport bsg name or FC-ID. </p>
 <p> <code>fcrls</code> takes either a rport bsg name or a rport port FC-ID as the input. To disable verbose output, use the <code>--quiet</code> option.</p>

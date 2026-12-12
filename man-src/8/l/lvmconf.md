@@ -30,9 +30,9 @@ description: "lvmconf — LVM configuration modifier"
 <dt><code>--services</code></dt>
 <dd>In addition to setting the lvm configuration, also enable or disable related Systemd or SysV clvmd and lvmetad services. This script does not configure services provided by cluster resource agents.</dd>
 <dt><code>--mirrorservice</code></dt>
-<dd>Also enable or disable optional cmirrord service when handling services (applicable only with &#8211;services).</dd>
+<dd>Also enable or disable optional cmirrord service when handling services (applicable only with --services).</dd>
 <dt><code>--startstopservices</code></dt>
-<dd>In addition to enabling or disabling related services, start or stop them immediately (applicable only with &#8211;services).</dd></dl>
+<dd>In addition to enabling or disabling related services, start or stop them immediately (applicable only with --services).</dd></dl>
 <h2>Files</h2>
 <p><i>/etc/lvm/lvm.conf</i></p>
 <h2>See Also</h2>

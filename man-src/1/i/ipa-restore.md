@@ -18,7 +18,7 @@ description: "ipa-restore – Restore an IPA master"
 <dt>The naming convention for data backups is ipa-data-YEAR-MM-DD-HH-MM-SS In the GMT time zone.</dt>
 <dt>The type of backup is automatically detected. A data restore can be done from either type.</dt>
 <dt><code>WARNING</code>: A full restore will restore files like /etc/passwd, /etc/group, /etc/resolv.conf as well. Any file that IPA may have touched is backed up and restored.</dt>
-<dt>An encrypted backup is also automatically detected and the root keyring is used by default. The &#8211;keyring option can be used to define the full path to the private and public keys.</dt>
+<dt>An encrypted backup is also automatically detected and the root keyring is used by default. The --keyring option can be used to define the full path to the private and public keys.</dt>
 <dt>Within the subdirectory is file, header, that describes the back up including the type, system, date of backup, the version of IPA, the version of the backup and the services on the master.</dt>
 <dt>A backup can not be restored on another host.</dt>
 <dt>A backup can not be restored in a different version of IPA.</dt>
@@ -44,15 +44,15 @@ description: "ipa-restore – Restore an IPA master"
 <dt><code>--no-logs</code></dt>
 <dd> Exclude the IPA service log files in the backup (if they were backed up).</dd>
 <dt><code>--online</code></dt>
-<dd> Perform the restore on-line. Requires data-only backup or the &#8211;data option.</dd>
+<dd> Perform the restore on-line. Requires data-only backup or the --data option.</dd>
 <dt><code>--instance</code>=<i>INSTANCE</i></dt>
-<dd> Restore only the databases in this 389-ds instance. The default is to restore all found (at most this is the IPA REALM instance and the PKI-IPA instance). Requires data-only backup or the &#8211;data option.</dd>
+<dd> Restore only the databases in this 389-ds instance. The default is to restore all found (at most this is the IPA REALM instance and the PKI-IPA instance). Requires data-only backup or the --data option.</dd>
 <dt><code>--backend</code>=<i>BACKEND</i></dt>
-<dd> The backend to restore within an instance or instances. Requires data-only backup or the &#8211;data option.</dd>
+<dd> The backend to restore within an instance or instances. Requires data-only backup or the --data option.</dd>
 <dt><code>--v</code>, <code>--verbose</code></dt>
 <dd> Print debugging information</dd>
 <dt><code>-d</code>, <code>--debug</code></dt>
-<dd> Alias for &#8211;verbose</dd>
+<dd> Alias for --verbose</dd>
 <dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Output only errors</dd>
 <dt><code>--log-file</code>=<i>FILE</i></dt>

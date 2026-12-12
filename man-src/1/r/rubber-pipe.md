@@ -23,7 +23,7 @@ description: "rubber – a building system for LaTeX documents"
 <dt><code>--cache</code></dt>
 <dd> Use the experimental cache system. This uses a file <i>rubber.cache</i> in the current directory to store the results of parsing and dependency analysis, so that subsequent compilations are faster.</dd>
 <dt><code>--clean</code></dt>
-<dd> Remove all files produced by the compilation, instead of building the document. This option is present in <code>rubber</code> only. It applies to the compilation as it would be done with the other options of the command line, i.e. saying &quot;rubber &#8211;clean foo&quot; will not delete foo.ps, while saying &quot;rubber &#8211;ps &#8211;clean foo&quot; will.</dd>
+<dd> Remove all files produced by the compilation, instead of building the document. This option is present in <code>rubber</code> only. It applies to the compilation as it would be done with the other options of the command line, i.e. saying &quot;rubber --clean foo&quot; will not delete foo.ps, while saying &quot;rubber --ps --clean foo&quot; will.</dd>
 <dt><code>-c, --command</code><i>&nbsp;&lt;command&gt;</i></dt>
 <dd> Execute the specified command (or directive) <i>before</i> parsing the input files. See section &quot;Directives&quot; for details.</dd>
 <dt><code>-e, --epilogue</code><i>&nbsp;&lt;command&gt;</i></dt>
@@ -51,9 +51,9 @@ description: "rubber – a building system for LaTeX documents"
 <dt><code>-o, --post</code>&nbsp;&lt;module&gt;<code>[:</code>&lt;args&gt;<code>]</code></dt>
 <dd> Use the specified module as a post-processor. This is similar to the <i>-m</i> options except that the module is loaded <i>after</i> parsing the document.</dd>
 <dt><code>-d, --pdf</code></dt>
-<dd> Produce PDF output. When this option comes after <i>&#8211;ps</i> (for instance in the form <i>-pd</i>) it is a synonym for <i>-o ps2pdf</i>, otherwise it acts as <i>-m pdftex</i>, in order to use pdfLaTeX instead of LaTeX.</dd>
+<dd> Produce PDF output. When this option comes after <i>--ps</i> (for instance in the form <i>-pd</i>) it is a synonym for <i>-o ps2pdf</i>, otherwise it acts as <i>-m pdftex</i>, in order to use pdfLaTeX instead of LaTeX.</dd>
 <dt><code>-p, --ps</code></dt>
-<dd> Process the DVI produced by the process through <code><a href="/docs/linux/man/1-dvips/">dvips</a></code>(1) to produce a PostScript document. This option is a synonym for <i>-o dvips</i>, it cannot come after <i>&#8211;pdf</i>.</dd>
+<dd> Process the DVI produced by the process through <code><a href="/docs/linux/man/1-dvips/">dvips</a></code>(1) to produce a PostScript document. This option is a synonym for <i>-o dvips</i>, it cannot come after <i>--pdf</i>.</dd>
 <dt><code>-q, --quiet</code></dt>
 <dd> Decrease the verbosity level. This is the reverse of <i>-v</i>.</dd>
 <dt><code>-r, --read</code><i>&nbsp;&lt;file&gt;</i></dt>
@@ -115,7 +115,7 @@ description: "rubber – a building system for LaTeX documents"
 <dt><code>dvipdfm</code></dt>
 <dd> Runs <code><a href="/docs/linux/man/1-dvipdfm/">dvipdfm</a></code>(1) at the end of compilation to produce a PDF document.</dd>
 <dt><code>dvips</code></dt>
-<dd> Runs <code><a href="/docs/linux/man/1-dvips/">dvips</a></code>(1) at the end of compilation to produce a PostScript document. This module is also loaded by the command line option <i>&#8211;ps</i>.</dd>
+<dd> Runs <code><a href="/docs/linux/man/1-dvips/">dvips</a></code>(1) at the end of compilation to produce a PostScript document. This module is also loaded by the command line option <i>--ps</i>.</dd>
 <dt><code>expand</code></dt>
 <dd> Produce an expanded LaTeX source by replacing \input macros by included files, bibliography macros by the bibliography produced by <code><a href="/docs/linux/man/1-bibtex/">bibtex</a></code>(1), and local classes and packages by their source. If the main file is <i>foo.tex</i> then then expanded file will be named <i>foo-final.tex</i>. See the info documentation for details.</dd>
 <dt><code>gz</code></dt>
@@ -132,7 +132,7 @@ description: "rubber – a building system for LaTeX documents"
 <dt><code>omega</code></dt>
 <dd> Use the Omega compiler instead of TeX, i.e. compiles the document using <code><a href="/docs/linux/man/1-lambda/">lambda</a></code>(1) instead of <code>latex</code>. If the module <code>dvips</code> is used too, it will use <code><a href="/docs/linux/man/1-odvips/">odvips</a></code>(1) to translate the DVI file. Note that this module is triggered automatically when the document uses the package <code>omega</code>.</dd>
 <dt><code>pdftex</code></dt>
-<dd> Instructs Rubber to use <code><a href="/docs/linux/man/1-pdflatex/">pdflatex</a></code>(1) instead of <code><a href="/docs/linux/man/1-latex/">latex</a></code>(1) to compile the document. By default, this produces a PDF file instead of a DVI, but when loading the module with the option <code>dvi</code> (for instance by saying <i>-m pdftex:dvi</i>) the document is compiled into DVI using <code>pdflatex</code>. This module is also loaded by the command line option <i>&#8211;pdf</i>.</dd>
+<dd> Instructs Rubber to use <code><a href="/docs/linux/man/1-pdflatex/">pdflatex</a></code>(1) instead of <code><a href="/docs/linux/man/1-latex/">latex</a></code>(1) to compile the document. By default, this produces a PDF file instead of a DVI, but when loading the module with the option <code>dvi</code> (for instance by saying <i>-m pdftex:dvi</i>) the document is compiled into DVI using <code>pdflatex</code>. This module is also loaded by the command line option <i>--pdf</i>.</dd>
 <dt><code>vtex</code></dt>
 <dd> Instructs Rubber to use the VTeX compiler. By default this uses <code>vlatex</code> as the compiler to produce PDF output. With the option <code>ps</code> (e.g. when saying &quot;rubber -m vtex:ps foo.tex&quot;) the compiler used is <code>vlatexp</code> and the result is a PostScript file.</dd></dl>
 <h2>DIRECTIVES</h2>
@@ -145,13 +145,13 @@ description: "rubber – a building system for LaTeX documents"
 <dt><code>alias</code><i>&nbsp;&lt;name1&gt;&nbsp;&lt;name2&gt;</i></dt>
 <dd> Pretend that the LaTeX macro <i>name1</i> is equivalent to <i>name2</i>. This can be useful when defining wrappers around supported macros.</dd>
 <dt><code>clean</code><i>&nbsp;&lt;file&gt;</i></dt>
-<dd> Indicates that the specified file should be removed when cleaning using <i>&#8211;clean</i>.</dd>
+<dd> Indicates that the specified file should be removed when cleaning using <i>--clean</i>.</dd>
 <dt><code>depend</code><i>&nbsp;&lt;file&gt;</i></dt>
 <dd> Consider the specified file as a dependency, so that its modification time will be checked.</dd>
 <dt><code>make</code><i>&nbsp;&lt;file&gt;</i><code>&nbsp;[</code><i>&lt;options&gt;</i><code>]</code></dt>
 <dd> Declare that the specified file has to be generated. Options can specify the way it should be produced, the available options are <code>from</code><i>&nbsp;&lt;file&gt;</i> to specify the source and <code>with</code><i>&nbsp;&lt;rule&gt;</i> to specify the conversion rule. For instance, saying &quot;make foo.pdf from foo.eps&quot; indicates that <i>foo.pdf</i> should be produced from <i>foo.eps</i>, with any conversion rule that can do it. See the info documentation for details on file conversion.</dd>
 <dt><code>module</code><i>&nbsp;&lt;module&gt;</i><code>&nbsp;[</code><i>&lt;options&gt;</i><code>]</code></dt>
-<dd> Loads the specified module, possibly with options. This is equivalent to the command-line option <i>&#8211;module</i>.</dd>
+<dd> Loads the specified module, possibly with options. This is equivalent to the command-line option <i>--module</i>.</dd>
 <dt><code>onchange</code><i>&nbsp;&lt;file&gt;&nbsp;&lt;command&gt;</i></dt>
 <dd> Execute the specified shell command after compiling if the contents of the specified file have changed. The file name ends at the first space.</dd>
 <dt><code>paper</code><i>&nbsp;&lt;options&gt;</i></dt>

@@ -73,7 +73,7 @@ description: "htags – generate hypertext from source code."
 <dt><code>--statistics</code></dt>
 <dd> Print statistics information.</dd>
 <dt><code>--suggest</code></dt>
-<dd> <code>Htags</code> selects popular options instead of beginners. It is equivalent to &#8216;-afghInosTxv &#8211;show-position&#8217; now.</dd>
+<dd> <code>Htags</code> selects popular options instead of beginners. It is equivalent to &#8216;-afghInosTxv --show-position&#8217; now.</dd>
 <dt><code>-T</code>, <code>--table-flist</code>[=<i>fields</i>]</dt>
 <dd> Generate file list using &lt;table&gt; tag. The <i>fields</i> is used for field number in a line. The default is 5.</dd>
 <dt><code>-t</code>, <code>--title</code> <i>title</i></dt>

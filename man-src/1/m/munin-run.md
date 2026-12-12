@@ -28,7 +28,7 @@ description: "munin-run – A program to run Munin plugins from the command line
 <dt><code>--help </code></dt>
 <dd> View this help message.</dd>
 <dt><code>--debug </code></dt>
-<dd> Print debug messages. Debug messages are sent to STDOUT and are prefixed with &#8220;#&#8221; (this makes it easier for other parts of munin to use munin-run and still have &#8211;debug on). Only errors go to STDERR.</dd>
+<dd> Print debug messages. Debug messages are sent to STDOUT and are prefixed with &#8220;#&#8221; (this makes it easier for other parts of munin to use munin-run and still have --debug on). Only errors go to STDERR.</dd>
 <dt><code>--pidebug </code></dt>
 <dd> Plugin debug. Sets the environment variable MUNIN_DEBUG to 1 so that plugins may enable debugging. [disabled]</dd>
 <dt><code>--version </code></dt>

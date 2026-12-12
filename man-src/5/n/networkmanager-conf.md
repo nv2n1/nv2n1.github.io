@@ -109,7 +109,7 @@ no-auto-default=*</pre>
 <dl>
 <dd>Comma separated list of options to aid debugging. This value will be combined with the environment variable NM_DEBUG. Currently, the following values are supported: </dd>
 <p> RLIMIT_CORE: set ulimit -c unlimited to write out core dumps. Beware, that a core dump can contain sensitive information such as passwords or configuration settings. </p>
-<p> fatal-warnings: set g_log_set_always_fatal() to core dump on warning messages from glib. This is equivalent to the &#8211;g-fatal-warnings command line option.</dl>
+<p> fatal-warnings: set g_log_set_always_fatal() to core dump on warning messages from glib. This is equivalent to the --g-fatal-warnings command line option.</dl>
 <p> <i>autoconnect-retries-default</i></p>
 <dl>
 <dd>The number of times a connection activation should be automatically tried before switching to another one. This value applies only to connections that can auto-connect and have a connection.autoconnect-retries property set to -1. If not specified, connections will be tried 4 times. Setting this value to 1 means to try activation once, without retry.</dd></dl>

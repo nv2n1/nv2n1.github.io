@@ -15,6 +15,6 @@ description: "sndfile-interleave – convert multiple single channel files into 
  <code>sndfile-deinterleave</code> filename </p>
 <h2>DESCRIPTION</h2>
 <p> sndfile-interleave and sndfile-deinterleave use libsndfile (<a rel="nofollow" href="http://www.mega-nerd.com/libsndfile/)">http://www.mega-nerd.com/libsndfile/)</a> to convert back and forth between multiple single channel files and a single multi-channel sound file. </p>
-<p> Run &quot;sndfile-interleave &#8211;help&quot; or &quot;sndfile-deinterleave &#8211;help&quot; for more information </p>
+<p> Run &quot;sndfile-interleave --help&quot; or &quot;sndfile-deinterleave --help&quot; for more information </p>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Erik de Castro Lopo &lt;erikd [at] mega-nerd.com&gt;. </p>

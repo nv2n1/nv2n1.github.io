@@ -38,7 +38,7 @@ description: "ldapvi – LDAP client"
 <dd> Disable or enable SASL.</dd>
 <dt><code>--bind-dialog</code> [never,auto,always]</dt>
 <dd> Interactive login dialog.</dd></dl>
-<h3>SASL options (these parameters set &#8211;bind sasl):</h3>
+<h3>SASL options (these parameters set --bind sasl):</h3>
 <dl>
 <dt> <code>-I</code>, <code>--sasl-interactive</code> Set <code>--bind-dialog</code> always.</dt>
 <dt><code>-O</code>, <code>--sasl-secprops</code> P</dt>
@@ -130,8 +130,8 @@ description: "ldapvi – LDAP client"
 <p> Report bugs to &quot;ldapvi [at] lists.askja.de&quot;.</p>
 <h2>GETTING STARTED</h2>
 <p> Assuming a suitably configured LDAP library, run ldapvi without arguments to see all entries available. </p>
-<p> Otherwise, try `ldapvi -h HOSTNAME &#8211;discover&#8217; to query the ROOT DSE for available naming contexts. </p>
-<p> Once that works, run `ldapvi -h HOSTNAME &#8211;discover &#8211;config&#8217; to generate sample configuration that can be pasted into ~/.ldaprc or /etc/ldap/ldap.conf. </p>
+<p> Otherwise, try `ldapvi -h HOSTNAME --discover&#8217; to query the ROOT DSE for available naming contexts. </p>
+<p> Once that works, run `ldapvi -h HOSTNAME --discover --config&#8217; to generate sample configuration that can be pasted into ~/.ldaprc or /etc/ldap/ldap.conf. </p>
 <h2>FILE FORMAT</h2>
 <p> ldapvi uses an LDIF-like syntax, but not standard LDIF. Please refer to <a rel="nofollow" href="http://www.lichteblau.com/ldapvi/manual.xml#syntax">http://www.lichteblau.com/ldapvi/manual.xml#syntax</a> </p>
 <h2>BUGS</h2>

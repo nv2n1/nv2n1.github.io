@@ -24,7 +24,7 @@ description: "llvm-addr2line – a drop-in replacement for addr2line"
 <dt>&bull;</dt>
 <dd> <code>llvm-addr2line</code> defaults not to print inlined frames. Use <i>-i</i> to show inlined frames for a source code location in an inlined function.</dd>
 <dt>&bull;</dt>
-<dd> <code>llvm-addr2line</code> uses <i>–output-style=GNU</i> by default.</dd>
+<dd> <code>llvm-addr2line</code> uses <i>--output-style=GNU</i> by default.</dd>
 <dt>&bull;</dt>
 <dd> <code>llvm-addr2line</code> parses options from the environment variable <code>LLVM_ADDR2LINE_OPTS</code> instead of from <code>LLVM_SYMBOLIZER_OPTS</code>.</dd></dl>
 <h2>SEE ALSO</h2>

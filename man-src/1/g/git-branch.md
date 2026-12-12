@@ -34,96 +34,96 @@ git branch[--color[=&lt;when&gt;] | --no - color][--show - current]
 <p> With a <code>-d</code> or <code>-D</code> option, <code>&lt;branchname&gt;</code> will be deleted. You may specify more than one branch for deletion. If the branch currently has a reflog then the reflog will also be deleted. </p>
 <p> Use <code>-r</code> together with <code>-d</code> to delete remote-tracking branches. Note, that it only makes sense to delete remote-tracking branches if they no longer exist in the remote repository or if <i>git fetch</i> was configured not to fetch them again. See also the <i>prune</i> subcommand of <code><a href="/docs/linux/man/1-git-remote/">git-remote</a></code>(1) for a way to clean up all obsolete remote-tracking branches.</p>
 <h2>OPTIONS</h2>
-<p> -d, &#8211;delete</p>
+<p> -d, --delete</p>
 <dl>
 <dd> Delete a branch. The branch must be fully merged in its upstream branch, or in <code>HEAD</code> if no upstream was set with <code>--track</code> or <code>--set-upstream-to</code>.</dd></dl>
 <p> -D</p>
 <dl>
 <dd> Shortcut for <code>--delete --force</code>.</dd></dl>
-<p> &#8211;create-reflog</p>
+<p> --create-reflog</p>
 <dl>
 <dd> Create the branch&#8217;s reflog. This activates recording of all changes made to the branch ref, enabling use of date based sha1 expressions such as &quot;&lt;branchname&gt;@{yesterday}&quot;. Note that in non-bare repositories, reflogs are usually enabled by default by the <code>core.logAllRefUpdates</code> config option. The negated form <code>--no-create-reflog</code> only overrides an earlier <code>--create-reflog</code>, but currently does not negate the setting of <code>core.logAllRefUpdates</code>.</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> Reset &lt;branchname&gt; to &lt;startpoint&gt;, even if &lt;branchname&gt; exists already. Without <code>-f</code>, <i>git branch</i> refuses to change an existing branch. In combination with <code>-d</code> (or <code>--delete</code>), allow deleting the branch irrespective of its merged status, or whether it even points to a valid commit. In combination with <code>-m</code> (or <code>--move</code>), allow renaming the branch even if the new branch name already exists, the same applies for <code>-c</code> (or <code>--copy</code>).</dd></dl>
-<p> -m, &#8211;move</p>
+<p> -m, --move</p>
 <dl>
 <dd> Move/rename a branch, together with its config and reflog.</dd></dl>
 <p> -M</p>
 <dl>
 <dd> Shortcut for <code>--move --force</code>.</dd></dl>
-<p> -c, &#8211;copy</p>
+<p> -c, --copy</p>
 <dl>
 <dd> Copy a branch, together with its config and reflog.</dd></dl>
 <p> -C</p>
 <dl>
 <dd> Shortcut for <code>--copy --force</code>.</dd></dl>
-<p> &#8211;color[=&lt;when&gt;]</p>
+<p> --color[=&lt;when&gt;]</p>
 <dl>
 <dd> Color branches to highlight current, local, and remote-tracking branches. The value must be always (the default), never, or auto.</dd></dl>
-<p> &#8211;no-color</p>
+<p> --no-color</p>
 <dl>
 <dd> Turn off branch colors, even when the configuration file gives the default to color output. Same as <code>--color=never</code>.</dd></dl>
-<p> -i, &#8211;ignore-case</p>
+<p> -i, --ignore-case</p>
 <dl>
 <dd> Sorting and filtering branches are case insensitive.</dd></dl>
-<p> &#8211;column[=&lt;options&gt;], &#8211;no-column</p>
+<p> --column[=&lt;options&gt;], --no-column</p>
 <dl>
 <dd> Display branch listing in columns. See configuration variable <code>column.branch</code> for option syntax. <code>--column</code> and <code>--no-column</code> without options are equivalent to <i>always</i> and <i>never</i> respectively. </dd>
 <p> This option is only applicable in non-verbose mode.</dl>
-<p> -r, &#8211;remotes</p>
+<p> -r, --remotes</p>
 <dl>
 <dd> List or delete (if used with -d) the remote-tracking branches. Combine with <code>--list</code> to match the optional pattern(s).</dd></dl>
-<p> -a, &#8211;all</p>
+<p> -a, --all</p>
 <dl>
 <dd> List both remote-tracking branches and local branches. Combine with <code>--list</code> to match optional pattern(s).</dd></dl>
-<p> -l, &#8211;list</p>
+<p> -l, --list</p>
 <dl>
 <dd> List branches. With optional <code>&lt;pattern&gt;&#8230;</code>, e.g. <code>git branch --list &#8216;maint-*&#8217;</code>, list only the branches that match the pattern(s).</dd></dl>
-<p> &#8211;show-current</p>
+<p> --show-current</p>
 <dl>
 <dd> Print the name of the current branch. In detached HEAD state, nothing is printed.</dd></dl>
-<p> -v, -vv, &#8211;verbose</p>
+<p> -v, -vv, --verbose</p>
 <dl>
 <dd> When in list mode, show sha1 and commit subject line for each head, along with relationship to upstream branch (if any). If given twice, print the path of the linked worktree (if any) and the name of the upstream branch, as well (see also <code>git remote show &lt;remote&gt;</code>). Note that the current worktree&#8217;s HEAD will not have its path printed (it will always be your current directory).</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Be more quiet when creating or deleting a branch, suppressing non-error messages.</dd></dl>
-<p> &#8211;abbrev=&lt;n&gt;</p>
+<p> --abbrev=&lt;n&gt;</p>
 <dl>
 <dd> In the verbose listing that show the commit object name, show the shortest prefix that is at least <i>&lt;n&gt;</i> hexdigits long that uniquely refers the object. The default value is 7 and can be overridden by the <code>core.abbrev</code> config option.</dd></dl>
-<p> &#8211;no-abbrev</p>
+<p> --no-abbrev</p>
 <dl>
 <dd> Display the full sha1s in the output listing rather than abbreviating them.</dd></dl>
-<p> -t, &#8211;track</p>
+<p> -t, --track</p>
 <dl>
 <dd> When creating a new branch, set up <code>branch.&lt;name&gt;.remote</code> and <code>branch.&lt;name&gt;.merge</code> configuration entries to mark the start-point branch as &quot;upstream&quot; from the new branch. This configuration will tell git to show the relationship between the two branches in <code>git status</code> and <code>git branch -v</code>. Furthermore, it directs <code>git pull</code> without arguments to pull from the upstream when the new branch is checked out. </dd>
 <p> This behavior is the default when the start point is a remote-tracking branch. Set the branch.autoSetupMerge configuration variable to <code>false</code> if you want <code>git switch</code>, <code>git checkout</code> and <code>git branch</code> to always behave as if <code>--no-track</code> were given. Set it to <code>always</code> if you want this behavior when the start-point is either a local or remote-tracking branch.</dl>
-<p> &#8211;no-track</p>
+<p> --no-track</p>
 <dl>
 <dd> Do not set up &quot;upstream&quot; configuration, even if the branch.autoSetupMerge configuration variable is true.</dd></dl>
-<p> &#8211;set-upstream</p>
+<p> --set-upstream</p>
 <dl>
 <dd> As this option had confusing syntax, it is no longer supported. Please use <code>--track</code> or <code>--set-upstream-to</code> instead.</dd></dl>
-<p> -u &lt;upstream&gt;, &#8211;set-upstream-to=&lt;upstream&gt;</p>
+<p> -u &lt;upstream&gt;, --set-upstream-to=&lt;upstream&gt;</p>
 <dl>
 <dd> Set up &lt;branchname&gt;&#8217;s tracking information so &lt;upstream&gt; is considered &lt;branchname&gt;&#8217;s upstream branch. If no &lt;branchname&gt; is specified, then it defaults to the current branch.</dd></dl>
-<p> &#8211;unset-upstream</p>
+<p> --unset-upstream</p>
 <dl>
 <dd> Remove the upstream information for &lt;branchname&gt;. If no branch is specified it defaults to the current branch.</dd></dl>
-<p> &#8211;edit-description</p>
+<p> --edit-description</p>
 <dl>
 <dd> Open an editor and edit the text to explain what the branch is for, to be used by various other commands (e.g. <code>format-patch</code>, <code>request-pull</code>, and <code>merge</code> (if enabled)). Multi-line explanations may be used.</dd></dl>
-<p> &#8211;contains [&lt;commit&gt;]</p>
+<p> --contains [&lt;commit&gt;]</p>
 <dl>
 <dd> Only list branches which contain the specified commit (HEAD if not specified). Implies <code>--list</code>.</dd></dl>
-<p> &#8211;no-contains [&lt;commit&gt;]</p>
+<p> --no-contains [&lt;commit&gt;]</p>
 <dl>
 <dd> Only list branches which don&#8217;t contain the specified commit (HEAD if not specified). Implies <code>--list</code>.</dd></dl>
-<p> &#8211;merged [&lt;commit&gt;]</p>
+<p> --merged [&lt;commit&gt;]</p>
 <dl>
 <dd> Only list branches whose tips are reachable from the specified commit (HEAD if not specified). Implies <code>--list</code>.</dd></dl>
-<p> &#8211;no-merged [&lt;commit&gt;]</p>
+<p> --no-merged [&lt;commit&gt;]</p>
 <dl>
 <dd> Only list branches whose tips are not reachable from the specified commit (HEAD if not specified). Implies <code>--list</code>.</dd></dl>
 <p> &lt;branchname&gt;</p>
@@ -138,13 +138,13 @@ git branch[--color[=&lt;when&gt;] | --no - color][--show - current]
 <p> &lt;newbranch&gt;</p>
 <dl>
 <dd> The new name for an existing branch. The same restrictions as for &lt;branchname&gt; apply.</dd></dl>
-<p> &#8211;sort=&lt;key&gt;</p>
+<p> --sort=&lt;key&gt;</p>
 <dl>
-<dd> Sort based on the key given. Prefix <code>--</code> to sort in descending order of the value. You may use the &#8211;sort=&lt;key&gt; option multiple times, in which case the last key becomes the primary key. The keys supported are the same as those in <code>git for-each-ref</code>. Sort order defaults to the value configured for the <code>branch.sort</code> variable if exists, or to sorting based on the full refname (including <code>refs/&#8230;</code> prefix). This lists detached HEAD (if present) first, then local branches and finally remote-tracking branches. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;points-at &lt;object&gt;</p>
+<dd> Sort based on the key given. Prefix <code>--</code> to sort in descending order of the value. You may use the --sort=&lt;key&gt; option multiple times, in which case the last key becomes the primary key. The keys supported are the same as those in <code>git for-each-ref</code>. Sort order defaults to the value configured for the <code>branch.sort</code> variable if exists, or to sorting based on the full refname (including <code>refs/&#8230;</code> prefix). This lists detached HEAD (if present) first, then local branches and finally remote-tracking branches. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
+<p> --points-at &lt;object&gt;</p>
 <dl>
 <dd> Only list branches of the given object.</dd></dl>
-<p> &#8211;format &lt;format&gt;</p>
+<p> --format &lt;format&gt;</p>
 <dl>
 <dd> A string that interpolates <code>%(fieldname)</code> from a branch ref being shown and the object it points at. The format is the same as that of <code><a href="/docs/linux/man/1-git-for-each-ref/">git-for-each-ref</a></code>(1).</dd></dl>
 <h2>CONFIGURATION</h2>

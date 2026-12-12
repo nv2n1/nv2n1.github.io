@@ -20,7 +20,7 @@ description: "wmweather – dockable weather monitor"
 <dt><code>-s&nbsp;</code><i>id</i><code>, --station=</code><i>id</i></dt>
 <dd> This option tells <code>wmweather</code> which METAR station to show data for. <i>id</i> can be any four-letter ICAO location indicator, which can be found at <i><a rel="nofollow" href="http://www.nws.noaa.gov/tg/siteloc.shtml">http://www.nws.noaa.gov/tg/siteloc.shtml</a></i>.</dd>
 <dt><code>-c, --compat</code></dt>
-<dd> Switch into compatibility mode. The old monitor style will be used, default metric pressure units are millimeters of Mercury instead of hectoPascal, and the colorization options are enabled. When the time turns red, this means that the weather report is older than 24 hours. When the wind speed turns red, this means that the wind is gusty and the listed value is an average only. Similarly, a red direction indicates a variable wind direction and the value given is the average direction. The symbolic link <i>wmWeather</i> is functionally equivalent to <i>wmweather &#8211;compat</i>.</dd>
+<dd> Switch into compatibility mode. The old monitor style will be used, default metric pressure units are millimeters of Mercury instead of hectoPascal, and the colorization options are enabled. When the time turns red, this means that the weather report is older than 24 hours. When the wind speed turns red, this means that the wind is gusty and the listed value is an average only. Similarly, a red direction indicates a variable wind direction and the value given is the average direction. The symbolic link <i>wmWeather</i> is functionally equivalent to <i>wmweather --compat</i>.</dd>
 <dt><code>-d&nbsp;</code><i>[@]min</i><code>, --delay=</code><i>[@]min</i></dt>
 <dd> Set the time (in minutes) between updates, default is 15 minutes. Use <i>@</i> to specify minutes past the hour.</dd>
 <dt><code>-m, --metric</code></dt>
@@ -34,9 +34,9 @@ description: "wmweather – dockable weather monitor"
 <dt><code>-n, --knots</code></dt>
 <dd> Display wind speed in units of knots, i.e. sea miles per hour.</dd>
 <dt><code>-u, --utc</code></dt>
-<dd> Display update time in UTC instead of localtime. This is equivalent to &#8211;time=+0000.</dd>
+<dd> Display update time in UTC instead of localtime. This is equivalent to --time=+0000.</dd>
 <dt><code>-t&nbsp;</code><i>offset</i><code>, --time=</code><i>offset</i></dt>
-<dd> Convert update time according to (RFC 822 compliant) time <i>offset</i> rather than to localtime, e.g. &#8211;time=+0100 for MET.</dd>
+<dd> Convert update time according to (RFC 822 compliant) time <i>offset</i> rather than to localtime, e.g. --time=+0100 for MET.</dd>
 <dt><code>-x&nbsp;</code><i>host[:port]</i><code>, --proxy=</code><i>host[:port]</i></dt>
 <dd> Proxy specification, this option is passed to libcurl.</dd>
 <dt><code>-U&nbsp;</code><i>username[:password]</i><code>, --proxy-user=</code><i>username[:password]</i></dt>
@@ -44,7 +44,7 @@ description: "wmweather – dockable weather monitor"
 <dt><code>--lcd</code></dt>
 <dd> Use LCD style display.</dd>
 <dt><code>--display=</code><i>id</i></dt>
-<dd> Set the display to use, e.g. &#8211;display=:0.0.</dd>
+<dd> Set the display to use, e.g. --display=:0.0.</dd>
 <dt><code>--geometry=</code><i>pos</i></dt>
 <dd> Set the position of the dock app. Note that the size (64&#215;64) is hard-coded and cannot be changed.</dd>
 <dt><code>-h, --help</code></dt>
@@ -62,7 +62,7 @@ description: "wmweather – dockable weather monitor"
 <dt><code>--bc=</code><i>color</i></dt>
 <dd> When toggled to compatibility mode, set the background color (#8e8e69 is LCD-ish).</dd>
 <dt><code>--lc=</code><i>color</i></dt>
-<dd> When toggled to compatibility mode, set the color of the labels, e.g. &#8211;lc=red or &#8211;lc=salmon or &#8211;lc=#4523ff.</dd>
+<dd> When toggled to compatibility mode, set the color of the labels, e.g. --lc=red or --lc=salmon or --lc=#4523ff.</dd>
 <dt><code>--dc=</code><i>color</i></dt>
 <dd> When toggled to compatibility mode, set the color of the data entries.</dd>
 <dt><code>--wgc=</code><i>color</i></dt>

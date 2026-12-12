@@ -13,7 +13,7 @@ description: "euca-assign-private-ip-addresses – Assign one or more private IP
 <p> euca-assign-private-ip-addresses [-n INTERFACE]</p>
 <dl>
 <dt>(<code>--secondary-address</code> ADDRESS | <code>--secondary-count</code> COUNT)</dt>
-<dd> [&#8211;allow-reassignment] [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dd> [--allow-reassignment] [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Assign one or more private IP addresses to a network interface</p>
 <h2>DESCRIPTION</h2>

@@ -22,28 +22,28 @@ description: "ctan-o-mat – Validate and upload a package for CTAN"
 <h2>OPTIONS</h2>
 <dl>
 <dt>-h</dt>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Print this short summary about the usage and exit the program.</dd>
 <dt>-i</dt>
-<dt>&#8211;init</dt>
+<dt>--init</dt>
 <dd> Create an empty template for a configuration.</dd>
-<dt>&#8211;list licenses</dt>
+<dt>--list licenses</dt>
 <dd> List the known licenses of CTAN to the standard output stream. Each license is represented as one line. The line contains the fields key, name, free indicator. Those fields are separated by tab characters. Afterwards the program terminates without processing any further arguments.</dd>
-<dt>&#8211;config &lt;package configuration&gt;</dt>
-<dt>&#8211;pkg &lt;package configuration&gt;</dt>
-<dt>&#8211;package &lt;package configuration&gt;</dt>
+<dt>--config &lt;package configuration&gt;</dt>
+<dt>--pkg &lt;package configuration&gt;</dt>
+<dt>--package &lt;package configuration&gt;</dt>
 <dd> Set the package configuration file.</dd>
 <dt>-s</dt>
-<dt>&#8211;submit</dt>
+<dt>--submit</dt>
 <dd> Upload the submission, validate it and officially submit it to CTAN it the validation succeeds.</dd>
 <dt>-v</dt>
-<dt>&#8211;verbose</dt>
+<dt>--verbose</dt>
 <dd> Print some more information during the processing (verbose mode).</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Print the version number of this program and exit.</dd>
-<dt>&#8211;validate</dt>
+<dt>--validate</dt>
 <dt>-n</dt>
-<dt>&#8211;noaction</dt>
+<dt>--noaction</dt>
 <dd> Do not perform the final upload. The package is validated and the resulting messages are printed.</dd>
 <dt>&lt;package&gt;</dt>
 <dd> This parameter is the name of a package configuration (see section CONFIGURATION) contained in a file. If not set otherwise the package configuration defaults to the name of the current directory with <tt>&quot;.pkg&quot;</tt> appended.</dd></dl>

@@ -46,7 +46,7 @@ Then : $(CC)... `net - snmp - config-- agent - libs`</code></pre>
 <p> You will need to perform a few tasks in order to accomplish this. First off, you will need to initialize both the SNMP library and the SNMP agent library. As indicated above, this is done slightly differently depending on whether or not you are going to perform as a master agent or an AgentX sub-agent.</p>
 <h2>Configuration</h2>
 <p>If you intend to operate as an AgentX sub-agent, you will have to configured the Net-SNMP package with agentx support (which is turned on by default, so just don&#8217;t turn it off) </p>
-<p> Additionally, you will need to link against the Net-SNMP libraries (use the output of &quot;net-snmp-config &#8211;agent-libs&quot; to get a library list) and call subagent_pre_init() as indicated above.</p>
+<p> Additionally, you will need to link against the Net-SNMP libraries (use the output of &quot;net-snmp-config --agent-libs&quot; to get a library list) and call subagent_pre_init() as indicated above.</p>
 <h2>Compiling</h2>
 <p>In order to make use of any of the above API, you will need to link against at least the four libraries listed above.</p>
 <h2>Functions</h2>

@@ -81,18 +81,18 @@ description: "zstd – zstd, zstdmt, unzstd, zstdcat – Compress or decompress 
 <dd> <code>-D DICT</code>: use <code>DICT</code> as Dictionary to compress or decompress FILE(s)</dd>
 <dt>&bull;</dt>
 <dd> <code>--patch-from FILE</code>: Specify the file to be used as a reference point for zstd&#8217;s diff engine. This is effectively dictionary compression with some convenient parameter selection, namely that windowSize &gt; srcSize.</dd>
-<dd> Note: cannot use both this and -D together Note: <code>--long</code> mode will be automatically activated if chainLog &lt; fileLog (fileLog being the windowLog required to cover the whole file). You can also manually force it. Node: for all levels, you can use &#8211;patch-from in &#8211;single-thread mode to improve compression ratio at the cost of speed Note: for level 19, you can get increased compression ratio at the cost of speed by specifying <code>--zstd=targetLength=</code> to be something large (i.e 4096), and by setting a large <code>--zstd=chainLog=</code></dd>
+<dd> Note: cannot use both this and -D together Note: <code>--long</code> mode will be automatically activated if chainLog &lt; fileLog (fileLog being the windowLog required to cover the whole file). You can also manually force it. Node: for all levels, you can use --patch-from in --single-thread mode to improve compression ratio at the cost of speed Note: for level 19, you can get increased compression ratio at the cost of speed by specifying <code>--zstd=targetLength=</code> to be something large (i.e 4096), and by setting a large <code>--zstd=chainLog=</code></dd>
 <dt>&bull;</dt>
 <dd> <code>--rsyncable</code> : <code>zstd</code> will periodically synchronize the compression state to make the compressed file more rsync-friendly. There is a negligible impact to compression ratio, and the faster compression levels will see a small compression speed hit. This feature does not work with <code>--single-thread</code>. You probably don&#8217;t want to use it with long range mode, since it will decrease the effectiveness of the synchronization points, but your milage may vary.</dd>
 <dt>&bull;</dt>
 <dd> <code>-C</code>, <code>--[no-]check</code>: add integrity check computed from uncompressed data (default: enabled)</dd>
 <dt>&bull;</dt>
-<dd> <code>--[no-]content-size</code>: enable / disable whether or not the original size of the file is placed in the header of the compressed file. The default option is &#8211;content-size (meaning that the original size will be placed in the header).</dd>
+<dd> <code>--[no-]content-size</code>: enable / disable whether or not the original size of the file is placed in the header of the compressed file. The default option is --content-size (meaning that the original size will be placed in the header).</dd>
 <dt>&bull;</dt>
 <dd> <code>--no-dictID</code>: do not store dictionary ID within frame header (dictionary compression). The decoder will have to rely on implicit knowledge about which dictionary to use, it won&#8217;t be able to check if it&#8217;s correct.</dd>
 <dt>&bull;</dt>
 <dd> <code>-M#</code>, <code>--memory=#</code>: Set a memory usage limit. By default, Zstandard uses 128 MB for decompression as the maximum amount of memory the decompressor is allowed to use, but you can override this manually if need be in either direction (ie. you can increase or decrease it).</dd>
-<dd> This is also used during compression when using with &#8211;patch-from=. In this case, this parameter overrides that maximum size allowed for a dictionary. (128 MB).</dd>
+<dd> This is also used during compression when using with --patch-from=. In this case, this parameter overrides that maximum size allowed for a dictionary. (128 MB).</dd>
 <dt>&bull;</dt>
 <dd> <code>--stream-size=#</code> : Sets the pledged source size of input coming from a stream. This value must be exact, as it will be included in the produced frame header. Incorrect stream sizes will cause an error. This information will be used to better optimize compression parameters, resulting in better and potentially faster compression, especially for smaller source sizes.</dd>
 <dt>&bull;</dt>
@@ -193,7 +193,7 @@ description: "zstd – zstd, zstdmt, unzstd, zstdcat – Compress or decompress 
 <p> <code>Output Format:</code> CompressionLevel#Filename : IntputSize -&gt; OutputSize (CompressionRatio), CompressionSpeed, DecompressionSpeed </p>
 <p> <code>Methodology:</code> For both compression and decompression speed, the entire input is compressed/decompressed in-memory to measure speed. A run lasts at least 1 sec, so when files are small, they are compressed/decompressed several times per run, in order to improve measurement accuracy.</p>
 <h2>ADVANCED COMPRESSION OPTIONS</h2>
-<h3>&#8211;zstd[=options]:</h3>
+<h3>--zstd[=options]:</h3>
 <p> <code>zstd</code> provides 22 predefined compression levels. The selected or default predefined compression level can be changed with advanced compression options. The <i>options</i> are provided as a comma-separated list. You may specify only the options you want to change and the rest will be taken from the selected or default compression level. The list of available <i>options</i>:</p>
 <dl>
 <dt><code>strategy</code>=<i>strat</i>, <code>strat</code>=<i>strat</i></dt>

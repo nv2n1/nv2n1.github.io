@@ -10,19 +10,19 @@ description: "tv_grab_eu_epgdata – Grab TV listings for parts of Europe."
 
 <p> tv_grab_eu_epgdata &#8211; Grab TV listings for parts of Europe. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_eu_epgdata &#8211;help tv_grab_eu_epgdata tv_grab_eu_epgdata &#8211;version </p>
-<p> tv_grab_eu_epgdata &#8211;capabilities </p>
-<p> tv_grab_eu_epgdata &#8211;description </p>
-<p> tv_grab_eu_epgdata [&#8211;config-file FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
-<p> tv_grab_eu_epgdata &#8211;configure [&#8211;config-file FILE] </p>
-<p> tv_grab_eu_epgdata &#8211;configure-api [&#8211;stage NAME]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;config-file&nbsp;FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE] </p>
-<p> tv_grab_eu_epgdata &#8211;list-channels [&#8211;config-file FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
-<p> tv_grab_eu_epgdata &#8211;preferredmethod</p>
+<p> tv_grab_eu_epgdata --help tv_grab_eu_epgdata tv_grab_eu_epgdata --version </p>
+<p> tv_grab_eu_epgdata --capabilities </p>
+<p> tv_grab_eu_epgdata --description </p>
+<p> tv_grab_eu_epgdata [--config-file FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days N]&nbsp;[--offset N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug] </p>
+<p> tv_grab_eu_epgdata --configure [--config-file FILE] </p>
+<p> tv_grab_eu_epgdata --configure-api [--stage NAME]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--config-file&nbsp;FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE] </p>
+<p> tv_grab_eu_epgdata --list-channels [--config-file FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug] </p>
+<p> tv_grab_eu_epgdata --preferredmethod</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV and listings in XMLTV format for many stations available in Europe. </p>
 <p> First you must run <code>tv_grab_eu_epgdata --configure</code> to choose which stations you want to receive. </p>
@@ -45,10 +45,10 @@ description: "tv_grab_eu_epgdata – Grab TV listings for parts of Europe."
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(see&nbsp;<a rel="nofollow" href="http://wiki.xmltv.org/index.php/XmltvCapabilities)">http://wiki.xmltv.org/index.php/XmltvCapabilities)</a> =head1 ENVIRONMENT VARIABLES </p>
 <p> The environment variable HOME can be set to change where configuration files are stored. All configuration is stored in <tt>$HOME</tt>/.xmltv/. On Windows, it might be necessary to set HOME to a path without spaces in it.</p>
 <h2>SUPPORTED CHANNELS</h2>
-<p> For a list of supported channels, see the channel_ids file distributed with this grabber. If additional channels are available, you will receive a warning when you run &#8211;configure. </p>
+<p> For a list of supported channels, see the channel_ids file distributed with this grabber. If additional channels are available, you will receive a warning when you run --configure. </p>
 <p> Once I am aware that new channels are available, the channel_ids file will be updated and this grabber will automatically fetch an updated copy.</p>
 <h2>COMPATIBILITY</h2>
-<p> The channel ids used in this grabber aim to be mostly possible with other grabbers, eg tv_grab_de_prisma and some other grabbers for other countries. NOTE: Retaining compatibility was not always possible or practicable. You can get a list of channel ids using &#8211;list-channels</p>
+<p> The channel ids used in this grabber aim to be mostly possible with other grabbers, eg tv_grab_de_prisma and some other grabbers for other countries. NOTE: Retaining compatibility was not always possible or practicable. You can get a list of channel ids using --list-channels</p>
 <h2>AUTHOR</h2>
 <p> Michael Haas, laga -at- laga -dot- ath -dot &#8211; cx. This documentation is copied from tv_grab_se_swedb by Mattias Holmlund, which in turn was copied from tv_grab_uk by Ed Avis. Parts of the code are copied from tv_grab_se_swedb and tv_grab_na_dd (in XMLTV 0.5.45) as well as various other sources.</p>
 <h2>BUGS</h2>

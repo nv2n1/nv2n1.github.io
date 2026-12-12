@@ -11,63 +11,63 @@ description: "pure-ftpd – simple File Transfer Protocol server"
 <h2>Synopsis</h2>
 <p><code>pure-ftpd [-0] [-1] [-2] [-4] [-6] [-a gid] [-A] [-b] [-B] [-c clients] [-C cnx/ip] [-d [-d]] [-D] [-e] [-E] [-f facility] [-F fortunes file] [-g pidfile] [-G] [-H] [-i] [-I] [-j] [-J ciphers] [-k percentage] [-K] [-l authentication[:config file]] [-L max files:max depth] [-m maxload] [-M] [-n maxfiles:maxsize] [-N] [-o] [-O format:log file] [-p first:last] [-P ip address or host name] [-q upload:download ratio] [-Q upload:download ratio] [-r] [-R] [-s] [-S [address,][port]] [-t upload bandwidth:download bandwidth] [-T upload bandwidth:download bandwidth] [-u uid] [-U umask files:umask dirs] [-v bonjour name] [-V ip address] [-w] [-W] [-x] [-X] [-y max user sessions:max anon sessions] [-Y tls behavior] [-z] [-Z]</code><br/>
  Alternative style :<br/>
- -0 &#8211;notruncate<br/>
- -1 &#8211;logpid<br/>
- -2 &#8211;certfile<br/>
- -4 &#8211;ipv4only<br/>
- -6 &#8211;ipv6only<br/>
- -a &#8211;trustedgid<br/>
- -A &#8211;chrooteveryone<br/>
- -b &#8211;brokenclientscompatibility<br/>
- -B &#8211;daemonize<br/>
- -c &#8211;maxclientsnumber<br/>
- -C &#8211;maxclientsperip<br/>
- -d &#8211;verboselog<br/>
- -D &#8211;displaydotfiles<br/>
- -e &#8211;anonymousonly<br/>
- -E &#8211;noanonymous<br/>
- -f &#8211;syslogfacility<br/>
- -F &#8211;fortunesfile<br/>
- -g &#8211;pidfile<br/>
- -G &#8211;norename<br/>
- -h &#8211;help<br/>
- -H &#8211;dontresolve<br/>
- -i &#8211;anonymouscantupload<br/>
- -I &#8211;maxidletime<br/>
- -j &#8211;createhomedir<br/>
- -J &#8211;tlsciphersuite<br/>
- -k &#8211;maxdiskusagepct<br/>
- -K &#8211;keepallfiles<br/>
- -l &#8211;login<br/>
- -L &#8211;limitrecursion<br/>
- -m &#8211;maxload<br/>
- -M &#8211;anonymouscancreatedirs<br/>
- -n &#8211;quota<br/>
- -N &#8211;natmode<br/>
- -o &#8211;uploadscript<br/>
- -O &#8211;altlog<br/>
- -p &#8211;passiveportrange<br/>
- -P &#8211;forcepassiveip<br/>
- -q &#8211;anonymousratio<br/>
- -Q &#8211;userratio<br/>
- -r &#8211;autorename<br/>
- -R &#8211;nochmod<br/>
- -s &#8211;antiwarez<br/>
- -S &#8211;bind<br/>
- -t &#8211;anonymousbandwidth<br/>
- -T &#8211;userbandwidth<br/>
- -u &#8211;minuid<br/>
- -U &#8211;umask<br/>
- -v &#8211;bonjour<br/>
- -V &#8211;trustedip<br/>
- -w &#8211;allowuserfxp<br/>
- -W &#8211;allowanonymousfxp<br/>
- -x &#8211;prohibitdotfileswrite<br/>
- -X &#8211;prohibitdotfilesread<br/>
- -y &#8211;peruserlimits<br/>
- -Y &#8211;tls<br/>
- -z &#8211;allowdotfiles<br/>
- -Z &#8211;customerproof </p>
+ -0 --notruncate<br/>
+ -1 --logpid<br/>
+ -2 --certfile<br/>
+ -4 --ipv4only<br/>
+ -6 --ipv6only<br/>
+ -a --trustedgid<br/>
+ -A --chrooteveryone<br/>
+ -b --brokenclientscompatibility<br/>
+ -B --daemonize<br/>
+ -c --maxclientsnumber<br/>
+ -C --maxclientsperip<br/>
+ -d --verboselog<br/>
+ -D --displaydotfiles<br/>
+ -e --anonymousonly<br/>
+ -E --noanonymous<br/>
+ -f --syslogfacility<br/>
+ -F --fortunesfile<br/>
+ -g --pidfile<br/>
+ -G --norename<br/>
+ -h --help<br/>
+ -H --dontresolve<br/>
+ -i --anonymouscantupload<br/>
+ -I --maxidletime<br/>
+ -j --createhomedir<br/>
+ -J --tlsciphersuite<br/>
+ -k --maxdiskusagepct<br/>
+ -K --keepallfiles<br/>
+ -l --login<br/>
+ -L --limitrecursion<br/>
+ -m --maxload<br/>
+ -M --anonymouscancreatedirs<br/>
+ -n --quota<br/>
+ -N --natmode<br/>
+ -o --uploadscript<br/>
+ -O --altlog<br/>
+ -p --passiveportrange<br/>
+ -P --forcepassiveip<br/>
+ -q --anonymousratio<br/>
+ -Q --userratio<br/>
+ -r --autorename<br/>
+ -R --nochmod<br/>
+ -s --antiwarez<br/>
+ -S --bind<br/>
+ -t --anonymousbandwidth<br/>
+ -T --userbandwidth<br/>
+ -u --minuid<br/>
+ -U --umask<br/>
+ -v --bonjour<br/>
+ -V --trustedip<br/>
+ -w --allowuserfxp<br/>
+ -W --allowanonymousfxp<br/>
+ -x --prohibitdotfileswrite<br/>
+ -X --prohibitdotfilesread<br/>
+ -y --peruserlimits<br/>
+ -Y --tls<br/>
+ -z --allowdotfiles<br/>
+ -Z --customerproof </p>
 <h2>Description</h2>
 <p><code>Pure-FTPd</code> is a small, simple server for the old and hairy File Transfer Protocol, designed to use less resources than older servers, be smaller and very secure, and to never execute any external program. It support most-used features and commands of FTP (including many modern extensions), and leaves out everything which is deprecated, meaningless, insecure, or correlates with trouble. IPv6 is fully supported. </p>
 <h2>Options</h2>
@@ -215,7 +215,7 @@ description: "pure-ftpd – simple File Transfer Protocol server"
 <p> On-the-fly tar is not supported, for several reasons. I feel that users who want to get many files should use a special FTP client such as &quot;mirror,&quot; which also supports incremental fetch. I don&#8217;t want to either add several hundred lines of code to create tar files or execute an external tar. Finally, on-the-fly tar distorts log files. </p>
 <p> On-the-fly compression is left out too. Most files on an FTP site are compressed already, and if a file isn&#8217;t, there presumably is a reason why. (As for decompression: Don&#8217;t FTP users waste bandwidth enough without help from on-the-fly decompression?)</p>
 <h2>Directory Aliases</h2>
-<p>Shortcuts for the &quot;cd&quot; command can be set up if the server has been compiled with the &#8211;with-diraliases feature. </p>
+<p>Shortcuts for the &quot;cd&quot; command can be set up if the server has been compiled with the --with-diraliases feature. </p>
 <p> To enable directory aliases, create a file called <i>/etc/pure-ftpd/pureftpd-dir-aliases</i> and alternate lines of alias names and associated directories.</p>
 <h2>Anonymous Ftp</h2>
 <p>This server leaves out some of the commands and features that have been used to subvert anonymous FTP servers in the past, but still you have to be a little bit careful in order to support anonymous FTP without risk to the rest of your files. </p>

@@ -41,12 +41,12 @@ mysqlslap-- delimiter = ";" --create = "CREATE TABLE a (b int);INSERT INTO a VAL
 <p> Let <code>mysqlslap</code> build the query SQL statement with a table of two INT columns and three VARCHAR columns. Use five clients querying 20 times each. Do not create the table or insert the data (that is, use the previous test&#8217;s schema and data): </p>
 <dl>
 <dd>
-mysqlslap&#8211; concurrency = 5 &#8211;iterations = 20 &#8211;number &#8211; int &#8211; cols = 2 &#8211;number &#8211; char &#8211; cols = 3 &#8211;auto &#8211; generate &#8211; sql
+mysqlslap&#8211; concurrency = 5 --iterations = 20 --number &#8211; int &#8211; cols = 2 --number &#8211; char &#8211; cols = 3 --auto &#8211; generate &#8211; sql
 </dd></dl>
 <p> Tell the program to load the create, insert, and query SQL statements from the specified files, where the create.sql file has multiple table creation statements delimited by &#8216;;&#8217; and multiple insert statements delimited by &#8216;;&#8217;. The <code>--query</code> file will have multiple queries delimited by &#8216;;&#8217;. Run all the load statements, then run all the queries in the query file with five clients (five times each): </p>
 <dl>
 <dd>
-mysqlslap&#8211; concurrency = 5 &#8211;iterations = 5 &#8211;query = query.sql&#8211; create = create.sql&#8211; delimiter = &#8220;;&#8221;
+mysqlslap&#8211; concurrency = 5 --iterations = 5 --query = query.sql&#8211; create = create.sql&#8211; delimiter = &#8220;;&#8221;
 </dd></dl>
 <p> <code>mysqlslap</code> supports the following options, which can be specified on the command line or in the [mysqlslap] and [client] groups of an option file. For information about option files used by MySQL programs, see Section 4.2.2.2, &#8220;Using Option Files&#8221;. </p>
 <dl>

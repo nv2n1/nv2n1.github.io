@@ -9,7 +9,7 @@ description: "register-ds-admin.pl – Registers Directory Server instances with
 
 <p>register-ds-admin.pl &#8211; Registers Directory Server instances with an Admin Server</p>
 <h2>Synopsis</h2>
-<p><code>register-ds-admin.pl</code> [<i>&#8211;options</i>] <i>&#8212; </i>[<i>args</i>]</p>
+<p><code>register-ds-admin.pl</code> [<i>--options</i>] <i>&#8212; </i>[<i>args</i>]</p>
 <h2>Description</h2>
 <p>Registers existing Directory Server instances with an existing Admin Server. This command does the set up necessary for the use of the Console to manage the Directory Server instances you are registering. Use this command with the <code>--update</code> option after an upgrade to refresh the server information (version, build number, etc.) in the Console. Can be run in interactive mode with different levels of verbosity, or in silent mode with parameters supplied in a .inf format file or on the command line. </p>
 <h2>Options</h2>
@@ -32,7 +32,7 @@ description: "register-ds-admin.pl – Registers Directory Server instances with
 <dt><code>--update</code></dt>
 <dd>Update an existing installation (e.g. after upgrading packages)</dd>
 <dt><code>--continue</code></dt>
-<dd>(update only) keep going despite errors (also &#8211;force)</dd></dl>
+<dd>(update only) keep going despite errors (also --force)</dd></dl>
 <p> For all options, you can also use the short name e.g. <code>-h</code>, <code>-d</code>, etc. For the <code>-d</code> argument, specifying it more than once will increase the debug level e.g. <code>-ddddd</code> </p>
 <p> args: You can supply default .inf data in this format:</p>
 <dl>

@@ -26,8 +26,8 @@ description: "lircrcd – daemon to handle consistent .lircrc state among client
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-p, --premission=</code><i>mode</i></dt>
-<dd> The &#8211;permission option gives the file permission of the Unix domain socket lircrcd creates on startup in octal representation. Read the documentation for chmod for further details. If no &#8211;permission option is given when the socket is created the default is to give only the user owning the file read and write permissions (0600 in octal representation).</dd>
+<dd> The --permission option gives the file permission of the Unix domain socket lircrcd creates on startup in octal representation. Read the documentation for chmod for further details. If no --permission option is given when the socket is created the default is to give only the user owning the file read and write permissions (0600 in octal representation).</dd>
 <dt><code>-o, --output=</code><i>socket</i></dt>
-<dd> With the &#8211;output option you can select the Unix domain socket, which lircrcd will create. The default is to append a &quot;d&quot; character to the config filename given.</dd></dl>
+<dd> With the --output option you can select the Unix domain socket, which lircrcd will create. The default is to append a &quot;d&quot; character to the config filename given.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> The documentation for <code>lirc</code> is maintained as html pages. They are located under html/ in the documentation directory. </p>

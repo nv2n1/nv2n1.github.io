@@ -64,7 +64,7 @@ description: "arctest – ARC Test Suite"
 <h2>EXAMPLES</h2>
 <p> arctest -J 1 -c &lt;clustername&gt; </p>
 <p> will submit test job number 1 to the specified cluster belonging to the flavor of it. </p>
-<p> arctest &#8211;certificate </p>
+<p> arctest --certificate </p>
 <p> will print basic information about the user&#8217;s certificate. </p>
 <h2>COPYRIGHT</h2>
 <p> APACHE LICENSE Version 2.0 </p>

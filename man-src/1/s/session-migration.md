@@ -18,7 +18,7 @@ description: "session-migration – Migrate in user session settings."
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--dry-run</code></dt>
-<dd> This parameter enables to run the session-migration tool without really launching the scripts and marking them are migrated. It&#8217;s generally used with &#8211;verbose for debugging purposes. </dd>
+<dd> This parameter enables to run the session-migration tool without really launching the scripts and marking them are migrated. It&#8217;s generally used with --verbose for debugging purposes. </dd>
 <dt><code>--file</code>&nbsp;<i>filename</i></dt>
 <dd> This parameter, followed by a path or filename, tells sesions-migration to only consider that script file and ignoring XDG_DATA_DIR. It won&#8217;t log as well this special file as being migrated. </dd>
 <dt><code>--help</code></dt>

@@ -28,7 +28,7 @@ description: "dnf.plugin.config_manager – DNF config-manager Plugin"
 <dt><code>--set-enabled</code></dt>
 <dd>Enable the specified repos (automatically saves).</dd>
 <dt><code>--save</code></dt>
-<dd>Save the current options (useful with &#8211;setopt).</dd></dl>
+<dd>Save the current options (useful with --setopt).</dd></dl>
 <h2>Examples</h2>
 <dl>
 <dt><code>dnf config-manager --add-repo <a rel="nofollow" href="http://example.com/some/additional.repo">http://example.com/some/additional.repo</a></code></dt>

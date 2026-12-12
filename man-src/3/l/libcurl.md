@@ -38,7 +38,7 @@ description: "libcurl – client-side URL transfers"
 <h2>LINKING WITH LIBCURL</h2>
 <p> On unix-like machines, there&#8217;s a tool named curl-config that gets installed with the rest of the curl stuff when &#8216;make install&#8217; is performed. </p>
 <p> curl-config is added to make it easier for applications to link with libcurl and developers to learn about libcurl and how to use it. </p>
-<p> Run &#8216;curl-config &#8211;libs&#8217; to get the (additional) linker options you need to link with the particular version of libcurl you&#8217;ve installed. See the <i><a href="/docs/linux/man/1-curl-config/">curl-config</a>(1)</i> man page for further details. </p>
+<p> Run &#8216;curl-config --libs&#8217; to get the (additional) linker options you need to link with the particular version of libcurl you&#8217;ve installed. See the <i><a href="/docs/linux/man/1-curl-config/">curl-config</a>(1)</i> man page for further details. </p>
 <p> Unix-like operating system that ship libcurl as part of their distributions often don&#8217;t provide the curl-config tool, but simply install the library and headers in the common path for this purpose. </p>
 <h2>LIBCURL SYMBOL NAMES</h2>
 <p> All public functions in the libcurl interface are prefixed with &#8216;curl_&#8217; (with a lowercase c). You can find other functions in the library source code, but other prefixes indicate that the functions are private and may change without further notice in the next release. </p>

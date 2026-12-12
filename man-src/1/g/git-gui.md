@@ -37,16 +37,16 @@ git gui[&lt;command&gt;][arguments]
 <p> git gui blame v0.99.8 Makefile</p>
 <dl>
 <dd> Show the contents of <i>Makefile</i> in revision <i>v0.99.8</i> and provide annotations for each line. Unlike the above example the file is read from the object database and not the working directory.</dd></dl>
-<p> git gui blame &#8211;line=100 Makefile</p>
+<p> git gui blame --line=100 Makefile</p>
 <dl>
 <dd> Loads annotations as described above and automatically scrolls the view to center on line <i>100</i>.</dd></dl>
 <p> git gui citool</p>
 <dl>
 <dd> Make one commit and return to the shell when it is complete. This command returns a non-zero exit code if the window was closed in any way other than by making a commit.</dd></dl>
-<p> git gui citool &#8211;amend</p>
+<p> git gui citool --amend</p>
 <dl>
 <dd> Automatically enter the <i>Amend Last Commit</i> mode of the interface.</dd></dl>
-<p> git gui citool &#8211;nocommit</p>
+<p> git gui citool --nocommit</p>
 <dl>
 <dd> Behave as normal citool, but instead of making a commit simply terminate with a zero exit code. It still checks that the index does not contain any unmerged entries, so you can use it as a GUI version of <code><a href="/docs/linux/man/1-git-mergetool/">git-mergetool</a></code>(1)</dd></dl>
 <p> git citool</p>

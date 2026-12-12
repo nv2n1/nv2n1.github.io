@@ -22,19 +22,19 @@ git hash - object[-t&lt;type&gt;][-w][--path = &lt;file&gt; | --no - filters][--
 <p> -w</p>
 <dl>
 <dd> Actually write the object into the object database.</dd></dl>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl>
 <dd> Read the object from standard input instead of from a file.</dd></dl>
-<p> &#8211;stdin-paths</p>
+<p> --stdin-paths</p>
 <dl>
 <dd> Read file names from the standard input, one per line, instead of from the command-line.</dd></dl>
-<p> &#8211;path</p>
+<p> --path</p>
 <dl>
 <dd> Hash object as it were located at the given path. The location of file does not directly influence on the hash value, but path is used to determine what Git filters should be applied to the object before it can be placed to the object database, and, as result of applying filters, the actual blob put into the object database may differ from the given file. This option is mainly useful for hashing temporary files located outside of the working directory or files read from stdin.</dd></dl>
-<p> &#8211;no-filters</p>
+<p> --no-filters</p>
 <dl>
 <dd> Hash the contents as is, ignoring any input filter that would have been chosen by the attributes mechanism, including the end-of-line conversion. If the file is read from standard input then this is always implied, unless the <code>--path</code> option is given.</dd></dl>
-<p> &#8211;literally</p>
+<p> --literally</p>
 <dl>
 <dd> Allow <code>--stdin</code> to hash any garbage into a loose object which might not otherwise pass standard object parsing or git-fsck checks. Useful for stress-testing Git itself or reproducing characteristics of corrupt or bogus objects encountered in the wild.</dd></dl>
 <h2>GIT</h2>

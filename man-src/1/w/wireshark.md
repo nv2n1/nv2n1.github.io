@@ -128,7 +128,7 @@ description: "wireshark – Interactively dump and analyze network traffic"
 <dd> Print a list of the interfaces on which <code>Wireshark</code> can capture, and exit. For each network interface, a number and an interface name, possibly followed by a text description of the interface, is printed. The interface name or the number can be supplied to the <code>-i</code> flag to specify an interface on which to capture. </dd>
 <p> This can be useful on systems that don&#8217;t have a command to list them (e.g., Windows systems, or UNIX systems lacking <code>ifconfig -a</code>); the number can be useful on Windows 2000 and later systems, where the interface name is a somewhat complex string. </p>
 <p> Note that &#8220;can capture&#8221; means that <code>Wireshark</code> was able to open that device to do a live capture; if, on your system, a program doing a network capture must be run from an account with special privileges (for example, as root), then, if <code>Wireshark</code> is run with the <code>-D</code> flag and is not run from such an account, it will not list any interfaces.</p>
-<dt>&#8211;display=&lt;X display to use&gt;</dt>
+<dt>--display=&lt;X display to use&gt;</dt>
 <dd> Specifies the X display to use. A hostname and screen (otherhost:0.0) or just a screen (:0.0) can be specified. This option is not available under Windows.</dd>
 <dt>-f &lt;capture filter&gt;</dt>
 <dd> Set the capture filter expression. </dd>

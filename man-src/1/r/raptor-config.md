@@ -10,7 +10,7 @@ description: "raptor-config – script to get information about the installed ve
 
 <p> raptor-config &#8211; script to get information about the installed version of Raptor </p>
 <h2>SYNOPSIS</h2>
-<p> <code>raptor-config</code> [&#8211;cflags] [&#8211;options] [&#8211;help] [&#8211;libs] [&#8211;libtool-libs] [&#8211;private-libs] [&#8211;prefix<i>[=DIR]</i>] [&#8211;version-decimal] [&#8211;version]</p>
+<p> <code>raptor-config</code> [--cflags] [--options] [--help] [--libs] [--libtool-libs] [--private-libs] [--prefix<i>[=DIR]</i>] [--version-decimal] [--version]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>raptor-config</i> is a tool that is used to determine the compile and linker flags that should be used to compile and link programs that use the Raptor RDF parser library.</p>
 <h2>OPTIONS</h2>
@@ -29,7 +29,7 @@ description: "raptor-config – script to get information about the installed ve
 <dt><code>--private-libs</code></dt>
 <dd> Print the linker flags that are necessary to build the raptor shared library. This option is not usually needed because the raptor shared library has already been dynamically linked against these flags.</dd>
 <dt><code>--prefix=PREFIX</code></dt>
-<dd> If specified, use PREFIX instead of the installation prefix that raptor was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option must be specified before any &#8211;libs or &#8211;cflags options.</dd>
+<dd> If specified, use PREFIX instead of the installation prefix that raptor was built with when computing the output for the --cflags and --libs options. This option must be specified before any --libs or --cflags options.</dd>
 <dt><code>--version</code></dt>
 <dd> Print the currently installed version of raptor on the standard output.</dd>
 <dt><code>--version-decimal</code></dt>

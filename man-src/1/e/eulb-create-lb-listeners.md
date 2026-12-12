@@ -13,7 +13,7 @@ description: "eulb-create-lb-listeners – Add one or more listeners to a load b
 <p> eulb-create-lb-listeners <code>-l</code> &quot;lb-port=PORT,</p>
 <dl>
 <dt>protocol={HTTP,HTTPS,SSL,TCP},</dt>
-<dd> instance-port=PORT, instance-protocol={HTTP,HTTPS,SSL,TCP}, cert-id=ARN&quot; [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ELB</dd></dl>
+<dd> instance-port=PORT, instance-protocol={HTTP,HTTPS,SSL,TCP}, cert-id=ARN&quot; [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ELB</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Add one or more listeners to a load balancer</p>
 <h3>positional arguments:</h3>

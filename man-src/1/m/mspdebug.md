@@ -29,13 +29,13 @@ description: "MSPDebug – debugging tool for MSP430 MCUs"
 <dd> Specify a particular USB device to connect to. Without this option, the first device of the appropriate type is opened.</dd>
 <dt>-n</dt>
 <dd> Do not process the startup file (~/.mspdebug).</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Display a brief help message and exit.</dd>
-<dt>&#8211;fet-list</dt>
+<dt>--fet-list</dt>
 <dd> Display a list of devices supported by the FET driver (the driver used for <code>-R</code> and <code>-u</code> operating modes).</dd>
-<dt>&#8211;fet-force-id <i>string</i></dt>
+<dt>--fet-force-id <i>string</i></dt>
 <dd> When using a FET device, force the connected chip to be recognised by MSPDebug as one of the given type during initialization. This overrides the device ID returned by the FET.</dd>
-<dt>&#8211;usb-list</dt>
+<dt>--usb-list</dt>
 <dd> List available USB devices and exit.</dd></dl>
 <h2>DRIVERS</h2>
 <p> A driver name must be specified on the command line for MSPDebug to connect to. Valid driver names are listed here.</p>

@@ -18,7 +18,7 @@ description: "rpmdb2solv – convert the rpm database into a solv file"
 <dd> Write the generated solv to <i>OUTFILE</i> instead of standard output.</dd></dl>
 <p> <code>-P</code></p>
 <dl>
-<dd> Print percentages as packages are being read in. The output format is like rpm&#8217;s &#8211;percent option.</dd></dl>
+<dd> Print percentages as packages are being read in. The output format is like rpm&#8217;s --percent option.</dd></dl>
 <p> <code>-r</code> <i>ROOTDIR</i></p>
 <dl>
 <dd> Use <i>ROOTDIR</i> as root directory.</dd></dl>

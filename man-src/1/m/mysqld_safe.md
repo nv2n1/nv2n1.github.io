@@ -156,7 +156,7 @@ malloc-lib=/opt/lib/libtcmalloc_minimal.so
 <p> The Unix socket file that the server should use when listening for local connections.</dl>
 <dl>
 <dd> &bull; <code>--syslog</code>, <code>--skip-syslog</code> </dd>
-<p> <code>--syslog</code> causes error messages to be sent to syslog on systems that support the <code>logger</code> program. &#8211;skip-syslog suppresses the use of syslog; messages are written to an error log file. </p>
+<p> <code>--syslog</code> causes error messages to be sent to syslog on systems that support the <code>logger</code> program. --skip-syslog suppresses the use of syslog; messages are written to an error log file. </p>
 <p> When syslog is used for error logging, the daemon.err facility/severity is used for all log messages. </p>
 <p> Using these options to control <code>mysqld</code> logging is deprecated. To write error log output to the system log, use the instructions at Section 5.4.2.7, &#8220;Error Logging to the System Log&#8221;. To control the facility, use the server log_syslog_facility system variable.</dl>
 <dl>

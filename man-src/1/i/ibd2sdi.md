@@ -44,11 +44,11 @@ shell &gt; ibd2sdi&#8211; help<br/>
                 Usage :./<br/>
             ibd2sdi[-v][-c&lt;strict &#8211; check&gt;][-d&lt;dump file name&gt;][-n] filename1[filenames] See http : // dev.mysql.com/doc/refman/8.0/en/ibd2sdi.html for usage hints.<br/>
                                                                                                     -h,<br/>
-    &#8211;help Display this help and exit.- v, &#8211;version Display version information and exit.- #, &#8211;debug[= name] Output debug log.See http : // dev.mysql.com/doc/refman/8.0/en/dbug-package.html<br/>
+    --help Display this help and exit.- v, --version Display version information and exit.- #, --debug[= name] Output debug log.See http : // dev.mysql.com/doc/refman/8.0/en/dbug-package.html<br/>
                                                                                                                                            -d,<br/>
-    &#8211;dump &#8211; file = name<br/>
+    --dump &#8211; file = name<br/>
                         Dump the tablespace SDI into the file passed by user.Without the filename,<br/>
-             it will default to stdout &#8211; s, &#8211;skip &#8211; data Skip retrieving data from SDI records.Retrieve only id and type.- i, &#8211;id = #Retrieve the SDI record matching the id passed by user.- t, &#8211;type = #Retrieve the SDI records matching the type passed by user.- c, &#8211;strict &#8211; check = name Specify the strict checksum algorithm by the user.Allowed values are innodb, crc32, none.- n, &#8211;no &#8211; check Ignore the checksum verification.- p, &#8211;pretty Pretty format the SDI output.If false, SDI would be not human readable but it will be of less size(Defaults to on; use&#8211; skip &#8211; pretty to disable.) Variables(&#8211;variable &#8211; name = value) and boolean options{FALSE | TRUE} Value(after reading options)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;debug(No default value) dump &#8211; file(No default value) skip &#8211; data FALSE id 0 type 0 strict &#8211; check crc32 no &#8211; check FALSE pretty TRUE
+             it will default to stdout &#8211; s, --skip &#8211; data Skip retrieving data from SDI records.Retrieve only id and type.- i, --id = #Retrieve the SDI record matching the id passed by user.- t, --type = #Retrieve the SDI records matching the type passed by user.- c, --strict &#8211; check = name Specify the strict checksum algorithm by the user.Allowed values are innodb, crc32, none.- n, --no &#8211; check Ignore the checksum verification.- p, --pretty Pretty format the SDI output.If false, SDI would be not human readable but it will be of less size(Defaults to on; use&#8211; skip &#8211; pretty to disable.) Variables(--variable &#8211; name = value) and boolean options{FALSE | TRUE} Value(after reading options)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --debug(No default value) dump &#8211; file(No default value) skip &#8211; data FALSE id 0 type 0 strict &#8211; check crc32 no &#8211; check FALSE pretty TRUE
 </dd></dl>
 </dl>
 <dl>
@@ -193,7 +193,7 @@ shell&gt; <code>ibd2sdi --no-check ../data/test/t1.ibd</code>
 </dl>
 <dl>
 <dd> &bull; <code>--pretty</code>, <code>-p</code> </dd>
-<p> Outputs SDI data in JSON pretty print format. Enabled by default. If disabled, SDI is not human readable but is smaller in size. Use &#8211;skip-pretty to disable. </p>
+<p> Outputs SDI data in JSON pretty print format. Enabled by default. If disabled, SDI is not human readable but is smaller in size. Use --skip-pretty to disable. </p>
 <dl>
 <dd>
 <pre>

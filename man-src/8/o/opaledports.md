@@ -13,7 +13,7 @@ description: "opaledports"
 <p>opaledports [-h hfi] [-p port] [-C] [-s|-d] [on|off] #8217lt; portlist.csv</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-h <i>hfi</i></dt>
 <dd>HFI to send through/to. Default is first HFI. </dd>

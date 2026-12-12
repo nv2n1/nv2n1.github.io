@@ -9,9 +9,9 @@ description: "smp_zone_lock – invoke ZONE LOCK SMP function"
 
 <p>smp_zone_lock &#8211; invoke ZONE LOCK SMP function</p>
 <h2>Synopsis</h2>
-<p><code>smp_zone_lock</code> [<i>&#8211;expected=EX</i>] [<i>&#8211;fpass=FP</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;inactivity=TL</i>] [<i>&#8211;interface=PARAMS</i>] [<i>&#8211;password=PA</i>] [<i>&#8211;raw</i>] [<i>&#8211;sa=SAS_ADDR</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>SMP_DEVICE[,N]</i></p>
+<p><code>smp_zone_lock</code> [<i>--expected=EX</i>] [<i>--fpass=FP</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--inactivity=TL</i>] [<i>--interface=PARAMS</i>] [<i>--password=PA</i>] [<i>--raw</i>] [<i>--sa=SAS_ADDR</i>] [<i>--verbose</i>] [<i>--version</i>] <i>SMP_DEVICE[,N]</i></p>
 <h2>Description</h2>
-<p>Sends a SAS Serial Management Protocol (SMP) ZONE LOCK function request to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>&#8211;sa=SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present.</p>
+<p>Sends a SAS Serial Management Protocol (SMP) ZONE LOCK function request to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>--sa=SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present.</p>
 <h2>Options</h2>
 <p>Mandatory arguments to long options are mandatory for short options as well.</p>
 <dl>
@@ -28,7 +28,7 @@ description: "smp_zone_lock – invoke ZONE LOCK SMP function"
 <dt><code>-I</code>, <code>--interface</code>=<i>PARAMS</i></dt>
 <dd>interface specific parameters. In this case &quot;interface&quot; refers to the path through the operating system to the SMP initiator. See the smp_utils man page for more information.</dd>
 <dt><code>-P</code>, <code>--password</code>=<i>PA</i></dt>
-<dd>where <i>PA</i> is the zone manager password which may be up to 32 bytes long. This option cannot be give together with the <i>&#8211;fpass=FP</i> option. The default password is 32 NULLs (zero bytes) and <i>PA</i> is padded with NULLs to the right (to make it 32 bytes long in the request).</dd>
+<dd>where <i>PA</i> is the zone manager password which may be up to 32 bytes long. This option cannot be give together with the <i>--fpass=FP</i> option. The default password is 32 NULLs (zero bytes) and <i>PA</i> is padded with NULLs to the right (to make it 32 bytes long in the request).</dd>
 <dt><code>-r</code>, <code>--raw</code></dt>
 <dd>send the response (less the CRC field) to stdout in binary. All error messages are sent to stderr.</dd>
 <dt><code>-s</code>, <code>--sa</code>=<i>SAS_ADDR</i></dt>

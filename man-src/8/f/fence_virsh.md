@@ -37,7 +37,7 @@ description: "fence_virsh – Fence agent for virsh"
 <dt><code>-p, --password=[password]</code></dt>
 <dd>Login password or passphrase <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>--ssh-options=[options]</code></dt>
-<dd>SSH options to use (Default Value: -t &#8216;/bin/bash -c &quot;PS1=T\#&nbsp; /bin/bash &#8211;noprofile &#8211;norc&quot;&#8217;) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
+<dd>SSH options to use (Default Value: -t &#8216;/bin/bash -c &quot;PS1=T\#&nbsp; /bin/bash --noprofile --norc&quot;&#8217;) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>-o, --action=[action]</code></dt>
 <dd>Fencing Action (Default Value: reboot) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>-l, --username=[name]</code></dt>
@@ -113,7 +113,7 @@ description: "fence_virsh – Fence agent for virsh"
 <dt><code>passwd</code></dt>
 <dd>Login password or passphrase <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>ssh_options</code></dt>
-<dd>SSH options to use (Default Value: -t &#8216;/bin/bash -c &quot;PS1=T\#&nbsp; /bin/bash &#8211;noprofile &#8211;norc&quot;&#8217;) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
+<dd>SSH options to use (Default Value: -t &#8216;/bin/bash -c &quot;PS1=T\#&nbsp; /bin/bash --noprofile --norc&quot;&#8217;) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>action</code></dt>
 <dd>Fencing Action (Default Value: reboot) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>login</code></dt>

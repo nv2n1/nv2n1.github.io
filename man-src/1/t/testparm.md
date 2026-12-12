@@ -11,7 +11,7 @@ description: "testparm – check an smb.conf configuration file for internal cor
 <p> testparm &#8211; check an smb.conf configuration file for internal correctness </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dd>testparm [-s|&#8211;suppress-prompt] [&#8211;help] [-v|&#8211;verbose] {config filename} [hostname hostIP]</dd></dl>
+<dd>testparm [-s|&#8211;suppress-prompt] [--help] [-v|&#8211;verbose] {config filename} [hostname hostIP]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This tool is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> testparm is a very simple test program to check an <code><a href="/docs/linux/man/8-smbd/">smbd</a></code>(8) configuration file for internal correctness. If this program reports no problems, you can use the configuration file with confidence that smbd will successfully load the configuration file. </p>
@@ -25,13 +25,13 @@ description: "testparm – check an smb.conf configuration file for internal cor
 <p> -V|&#8211;version</p>
 <dl>
 <dd> Prints the program version number.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd> Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <p> -?|&#8211;help</p>
 <dl>
 <dd> Print a summary of command line options.</dd></dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd> Display brief usage message.</dd></dl>
 <p> -d|&#8211;debuglevel=level</p>
@@ -43,13 +43,13 @@ description: "testparm – check an smb.conf configuration file for internal cor
 <p> -v|&#8211;verbose</p>
 <dl>
 <dd> If this option is specified, testparm will also output all options that were not used in <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) and are thus set to their defaults.</dd></dl>
-<p> &#8211;parameter-name parametername</p>
+<p> --parameter-name parametername</p>
 <dl>
 <dd> Dumps the named parameter. If no section-name is set the view is limited by default to the global section. It is also possible to dump a parametrical option. Therefore the option has to be separated by a colon from the parametername.</dd></dl>
-<p> &#8211;section-name sectionname</p>
+<p> --section-name sectionname</p>
 <dl>
 <dd> Dumps the named section.</dd></dl>
-<p> &#8211;show-all-parameters</p>
+<p> --show-all-parameters</p>
 <dl>
 <dd> Show the parameters, type, possible values.</dd></dl>
 <p> -l|&#8211;skip-logic-checks</p>

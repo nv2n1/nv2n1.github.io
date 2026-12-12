@@ -480,6 +480,6 @@ description: "get_iplayer – Stream Recording tool and PVR for BBC iPlayer, BBC
 <p> This manual page was originally written by Jonathan Wiltshire &lt;jmw [at] debian.org&gt; for the Debian project (but may be used by others).</p>
 <h2>COPYRIGHT NOTICE</h2>
 <p> get_iplayer v2.94, Copyright (C) 2008-2010 Phil Lewis<br/>
-&nbsp;&nbsp;This program comes with ABSOLUTELY NO WARRANTY;&nbsp;for details use &#8211;warranty.<br/>
+&nbsp;&nbsp;This program comes with ABSOLUTELY NO WARRANTY;&nbsp;for details use --warranty.<br/>
 &nbsp;&nbsp;This is free software, and you are welcome to redistribute it under certain<br/>
-&nbsp;&nbsp;conditions;&nbsp;use &#8211;conditions for details. </p>
+&nbsp;&nbsp;conditions;&nbsp;use --conditions for details. </p>

@@ -14,15 +14,15 @@ description: "puppet-describe – Display help about resource types"
 <p>puppet describe [-h|&#8211;help] [-s|&#8211;short] [-p|&#8211;providers] [-l|&#8211;list] [-m|&#8211;meta]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Print this help text</dd>
-<dt>&#8211;providers</dt>
+<dt>--providers</dt>
 <dd>Describe providers in detail for each type</dd>
-<dt>&#8211;list</dt>
+<dt>--list</dt>
 <dd>List all types</dd>
-<dt>&#8211;meta</dt>
+<dt>--meta</dt>
 <dd>List all metaparameters</dd>
-<dt>&#8211;short</dt>
+<dt>--short</dt>
 <dd>List only parameters without detail</dd></dl>
 <h2>Example</h2>
 <pre>$ puppet describe --list

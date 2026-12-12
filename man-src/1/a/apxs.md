@@ -98,9 +98,9 @@ description: "apxs – APache eXtenSion tool"
 <dt>-l <i>libname</i></dt>
 <dd> This option is directly passed through to the linker command. Use this to add your own libraries to search to the build process.</dd>
 <dt>-Wc,<i>compiler-flags</i></dt>
-<dd> This option passes <i>compiler-flags</i> as additional flags to the libtool &#8211;mode=compile command. Use this to add local compiler-specific options.</dd>
+<dd> This option passes <i>compiler-flags</i> as additional flags to the libtool --mode=compile command. Use this to add local compiler-specific options.</dd>
 <dt>-Wl,<i>linker-flags</i></dt>
-<dd> This option passes <i>linker-flags</i> as additional flags to the libtool &#8211;mode=link command. Use this to add local linker-specific options.</dd>
+<dd> This option passes <i>linker-flags</i> as additional flags to the libtool --mode=link command. Use this to add local linker-specific options.</dd>
 <dt>-p</dt>
 <dd> This option causes apxs to link against the apr/apr-util libraries. This is useful when compiling helper programs that use the apr/apr-util libraries.<br/>
 &nbsp;&nbsp;</dd></dl>

@@ -46,13 +46,13 @@ description: "upstart-local-bridge – Bridge between Upstart and a local client
 <dd>SOCKET_PATH=<i>PATH</i></dd></dl>
 <h2>Examples</h2>
 <dl>
-<dt>upstart-local-bridge &#8211;event=foo &#8211;path=/var/foo/bar</dt>
+<dt>upstart-local-bridge --event=foo --path=/var/foo/bar</dt>
 <dd>Listen on local socket <i>/var/foo/bar</i> and when a name=value pair is read, emit an event of the form: </dd>
 <dl>
 <dd>
 <pre>foo SOCKET_TYPE=unix SOCKET_VARIANT=named SOCKET_PATH=/var/foo/bar name=value</pre>
 </dd></dl>
-<dt>upstart-local-bridge &#8211;event=bar &#8211;path=@/var/foo/bar</dt>
+<dt>upstart-local-bridge --event=bar --path=@/var/foo/bar</dt>
 <dd>Listen on abstract socket <i>@/var/foo/bar</i> and when a name=value pair is read, emit an event of the form: </dd>
 <dl>
 <dd>

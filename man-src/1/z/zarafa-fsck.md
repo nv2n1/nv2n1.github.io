@@ -15,7 +15,7 @@ description: "zarafa-fsck – Start the Zarafa fsck calendar check program."
 <h2>DESCRIPTION</h2>
 <dd>The program finds all items in the default calendar folder of the given user, and checks if all items are compatible with Microsoft Outlook. It specifically tests for known issues with reminders and recurrcences.</dd>
 <h2>OPTIONS</h2>
-<p> Various options are possible. Only the &#8211;user options is required. </p>
+<p> Various options are possible. Only the --user options is required. </p>
 <p> <code>--user</code>, <code>-u</code> <i>username</i></p>
 <dl>
 <dd> The name of the user to login with, and to check the calender of.</dd></dl>
@@ -24,13 +24,13 @@ description: "zarafa-fsck – Start the Zarafa fsck calendar check program."
 <dd> The password of the user to login with. If this is not passed, you will be prompted for the password, and it will not be displayed when typed.</dd></dl>
 <p> <code>--prompt</code>, <code>-P</code></p>
 <dl>
-<dd> Prompt for the password of the user to login with. Overrides the &#8211;pass option.</dd></dl>
+<dd> Prompt for the password of the user to login with. Overrides the --pass option.</dd></dl>
 <p> <code>--acceptdisclaimer</code></p>
 <dl>
-<dd> Auto accept the disclaimer so no user input is needed to accept the disclaimer. This can be used for scripts along with <i>&#8211;autofix </i>argument.</dd></dl>
+<dd> Auto accept the disclaimer so no user input is needed to accept the disclaimer. This can be used for scripts along with <i>--autofix </i>argument.</dd></dl>
 <p> <code>--public</code></p>
 <dl>
-<dd> Check the public store for user given with the <i>&#8211;user</i>argument.</dd></dl>
+<dd> Check the public store for user given with the <i>--user</i>argument.</dd></dl>
 <p> <code>--host</code>, <code>-h</code> <i>path</i></p>
 <dl>
 <dd> Connect to the Zarafa server through <i>path</i>, e.g. file:///path/to/socket. Default: file:///var/run/zarafa.</dd></dl>

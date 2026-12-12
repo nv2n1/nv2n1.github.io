@@ -31,7 +31,7 @@ Any empty lines or lines that does not have the correct format will be ignored.<
 <pre>directories.tokendir = /var/lib/softhsm/tokens/</pre>
 </dd></dl>
 <h2>Objectstore.Backend</h2>
-<p>The backend to use by SoftHSM to store token objects. Either &quot;file&quot; or &quot;db&quot; is supported. In order to use the &quot;db&quot; backend, the SoftHSM build needs to be configured with &quot;configure &#8211;with-objectstore-backend-db&quot; </p>
+<p>The backend to use by SoftHSM to store token objects. Either &quot;file&quot; or &quot;db&quot; is supported. In order to use the &quot;db&quot; backend, the SoftHSM build needs to be configured with &quot;configure --with-objectstore-backend-db&quot; </p>
 <dl>
 <dd>
 <pre>objectstore.backend = file</pre>

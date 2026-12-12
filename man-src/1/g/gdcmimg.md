@@ -82,7 +82,7 @@ file-out  output filename
   * PGM       (pgm, pnm, ppm)
   * DICOM     ()
 </pre>
-<p> For RAW file format, you should take special care of the &#8211;endian option. For the (old) JPEG file format, both the lossy and lossless format are supported, user should pay attention to the &#8211;sign option. For file format such as RLE or RAW, user is expected to fill in information required to find the dimension and type of input data as there is no other way to find this information. For all other file format, the properties are derived from the file format itself. PNM file are supposed to be big endian.</p>
+<p> For RAW file format, you should take special care of the --endian option. For the (old) JPEG file format, both the lossy and lossless format are supported, user should pay attention to the --sign option. For file format such as RLE or RAW, user is expected to fill in information required to find the dimension and type of input data as there is no other way to find this information. For all other file format, the properties are derived from the file format itself. PNM file are supposed to be big endian.</p>
 <h2>Typical usage</h2>
 <h3>Remove a rectangular part of the image</h3>
 <p> To fill the region [0,100]x[0,100] of a DICOM image simply do: </p>
@@ -140,7 +140,7 @@ $ gdcmimg 1.jpg 2.jpg 3.jpg 4.jpg output.dcm
 $ gdcmimg input.jp2 output_jp2.dcm
 $ gdcmconv --j2k --force output_jp2.dcm output_j2k.dcm
 </pre>
-<p> For RLE file, no check is done for crossing the row boundary. It is recommended to use gdcmconv &#8211;rle to re-encode into a proper RLE file in case of doubt. </p>
+<p> For RLE file, no check is done for crossing the row boundary. It is recommended to use gdcmconv --rle to re-encode into a proper RLE file in case of doubt. </p>
 <p> Of course if the compression is not ok with your setup, you can always de-encapsulated the DICOM file (typically JPEG) to a non-encapsulated form, using gdcmconv: </p>
 <pre>
 $ gdcmconv --raw input_jpeg.dcm output_raw.dcm

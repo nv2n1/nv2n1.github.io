@@ -14,27 +14,27 @@ description: "ec2-converter, creates ready to bundle EC2 AMI disk images for Ama
 <p><code>ec2-converter</code> creates creates ready to bundle EC2 AMI disk images for Amazon&#8217;s EC2.</p>
 <h2>Options</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd>Shows a help message and exits.</dd></dl>
 <h2>Image Options</h2>
 <p>These options define the converted EC2 AMI image.</p>
 <dl>
-<dt>-f IMAGEFILE &#8211;imagefile=IMAGEFILE</dt>
+<dt>-f IMAGEFILE --imagefile=IMAGEFILE</dt>
 <dd>Image filename or directory to convert</dd>
-<dt>-n IMAGENAME, &#8211;imagename=IMAGENAME</dt>
+<dt>-n IMAGENAME, --imagename=IMAGENAME</dt>
 <dd>Name of EC2 AMI image to be created (default based on config name)</dd>
-<dt>&#8211;inputtype=INPUTTYPE</dt>
+<dt>--inputtype=INPUTTYPE</dt>
 <dd>Input image type valid options are: (loopbackfs, diskimage, directory)</dd>
-<dt>&#8211;ssh=(yes/no)</dt>
+<dt>--ssh=(yes/no)</dt>
 <dd>Configure ssh to allow remote logins, default is yes,set to no if ssh is not installed</dd>
-<dt>&#8211;rpmcheck=(yes/no)</dt>
+<dt>--rpmcheck=(yes/no)</dt>
 <dd>Perform rpm package checks (curl/openssh-server), default is yes, set to no to override</dd></dl>
 <h2>System Directory Options</h2>
 <p>These options define directories used on your system for creating the AMI image</p>
 <dl>
-<dt>-t TMPDIR, &#8211;tmpdir=TMPDIR</dt>
+<dt>-t TMPDIR, --tmpdir=TMPDIR</dt>
 <dd>Temporary directory to use (default: /var/tmp)</dd>
-<dt>&#8211;cache=CACHEDIR</dt>
+<dt>--cache=CACHEDIR</dt>
 <dd>Cache directory to use (default: private cache)</dd></dl>
 <h2>Examples</h2>
 <p>Convert a partitioned disk image created by appliance-creator </p>

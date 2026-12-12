@@ -82,7 +82,7 @@ description: "guestfs-performance – engineering libguestfs for greatest perfor
 <h2>REDUCING THE NUMBER OF TIMES THE APPLIANCE IS LAUNCHED</h2>
 <p> By far the most effective, though not always the simplest way to get good performance is to ensure that the appliance is launched the minimum number of times. This will probably involve changing your libguestfs application. </p>
 <p> Try to call <tt>&quot;guestfs_launch&quot;</tt> at most once per target virtual machine or disk image. </p>
-<p> Instead of using a separate instance of <code><a href="/docs/linux/man/1-guestfish/">guestfish</a></code>(1) to make a series of changes to the same guest, use a single instance of guestfish and/or use the guestfish <i>&#8211;listen</i> option. </p>
+<p> Instead of using a separate instance of <code><a href="/docs/linux/man/1-guestfish/">guestfish</a></code>(1) to make a series of changes to the same guest, use a single instance of guestfish and/or use the guestfish <i>--listen</i> option. </p>
 <p> Consider writing your program as a daemon which holds a guest open while making a series of changes. Or marshal all the operations you want to perform before opening the guest. </p>
 <p> You can also try adding disks from multiple guests to a single appliance. Before trying this, note the following points:</p>
 <dl>

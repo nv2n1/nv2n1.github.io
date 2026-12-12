@@ -14,11 +14,11 @@ description: "atomic-run – Execute container image run method"
 <h2>DESCRIPTION</h2>
 <p> <code>atomic run</code> attempts to start an existing container or run a container from an image, first reading the LABEL RUN field in the container IMAGE. </p>
 <p> If the container image has a LABEL RUN instruction like the following: </p>
-<p> LABEL RUN /usr/bin/docker run -t -i &#8211;rm \${OPT1} &#8211;cap-add=SYS_ADMIN &#8211;net=host -v \${LOGDIR}:/var/log -v \${DATADIR}:/var/lib &#8211;name \${NAME} \${IMAGE} \${OPT2} run.sh \${OPT3} </p>
+<p> LABEL RUN /usr/bin/docker run -t -i --rm \${OPT1} --cap-add=SYS_ADMIN --net=host -v \${LOGDIR}:/var/log -v \${DATADIR}:/var/lib --name \${NAME} \${IMAGE} \${OPT2} run.sh \${OPT3} </p>
 <p> atomic run will run the following: </p>
-<p> /usr/bin/docker run -t -i &#8211;rm &#8211;cap-add=SYS_ADMIN &#8211;net=host -v ${LOGDIR}:/var/log -v ${DATADIR}:/var/lib &#8211;name ${NAME} ${IMAGE} run.sh </p>
+<p> /usr/bin/docker run -t -i --rm --cap-add=SYS_ADMIN --net=host -v ${LOGDIR}:/var/log -v ${DATADIR}:/var/lib --name ${NAME} ${IMAGE} run.sh </p>
 <p> If this field does not exist, atomic run defaults to the following: </p>
-<p> /usr/bin/docker run -t -i &#8211;rm -v ${LOGDIR}:/var/log -v ${DATADIR}:/var/lib &#8211;name ${NAME} ${IMAGE} </p>
+<p> /usr/bin/docker run -t -i --rm -v ${LOGDIR}:/var/log -v ${DATADIR}:/var/lib --name ${NAME} ${IMAGE} </p>
 <p> These defaults are suggested values for your container images. </p>
 <p> atomic run will set the following environment variables for use in the command: </p>
 <p> <code>NAME</code><br/>
@@ -32,19 +32,19 @@ description: "atomic-run – Execute container image run method"
 <p> <code>SUDO_GID</code><br/>
 &nbsp;&nbsp;The SUDO_GID environment variable.&nbsp;&nbsp;This is useful with the docker -u option for user space tools.&nbsp;&nbsp;If the environment variable is not available, the default GID of the value for SUDO_UID is used.&nbsp;&nbsp;If this value is not available, the value of&nbsp;/proc/self/loginuid is used. </p>
 <p> <code>RUN_OPTS</code><br/>
-&nbsp;&nbsp;Content of file specified by LABEL RUN_OPTS_FILE.&nbsp;&nbsp;During atomic install, the install.sh can populate the file with any additional options that need to be passed to docker run, for example &#8211;hostname=<a rel="nofollow" href="http://www.example.test">www.example.test</a>&nbsp;or &#8211;net host. The file name undergoes environment variable expansion, so for example LABEL RUN_OPTS_FILE&nbsp;&#8216;/var/lib/${NAME}/docker-run-opts&#8217;&nbsp;can be used to store per-container configuration. </p>
+&nbsp;&nbsp;Content of file specified by LABEL RUN_OPTS_FILE.&nbsp;&nbsp;During atomic install, the install.sh can populate the file with any additional options that need to be passed to docker run, for example --hostname=<a rel="nofollow" href="http://www.example.test">www.example.test</a>&nbsp;or --net host. The file name undergoes environment variable expansion, so for example LABEL RUN_OPTS_FILE&nbsp;&#8216;/var/lib/${NAME}/docker-run-opts&#8217;&nbsp;can be used to store per-container configuration. </p>
 <h2>OPTIONS:</h2>
 <p> <code>-h</code> <code>--help</code><br/>
 &nbsp;&nbsp;Print usage statement </p>
 <p> <code>--display</code><br/>
-&nbsp;&nbsp;Display the image&#8217;s run options and environment variables populated into the run command. The run command will not execute if &#8211;display is specified. If &#8211;display is not specified the run command will execute. </p>
+&nbsp;&nbsp;Display the image&#8217;s run options and environment variables populated into the run command. The run command will not execute if --display is specified. If --display is not specified the run command will execute. </p>
 <p> <code>--n</code> <code>--name</code>=&quot;&quot;<br/>
 Use this name for creating run content for the container. NAME will default to the IMAGENAME if it is not specified. </p>
 <p> <code>--spc</code><br/>
 &nbsp;&nbsp;Run container in super privileged container mode.&nbsp;&nbsp;The image will run with the following command: </p>
-<p> /usr/bin/docker run -t -i &#8211;rm &#8211;privileged -v /:/host -v /run:/run &#8211;net=host &#8211;ipc=host &#8211;pid=host -e HOST=/host -e NAME=${NAME} -e IMAGE=${IMAGE} &#8211;name ${NAME} ${IMAGE} </p>
+<p> /usr/bin/docker run -t -i --rm --privileged -v /:/host -v /run:/run --net=host --ipc=host --pid=host -e HOST=/host -e NAME=${NAME} -e IMAGE=${IMAGE} --name ${NAME} ${IMAGE} </p>
 <p> <code>-storage</code><br/>
-Allows you to override the default definition for the storage backend where your image will reside if pulled.&nbsp;&nbsp;If the image is already local, the &#8211;storage option will dictate where atomic should look for the image prior to running. Valid options are docker and ostree. </p>
+Allows you to override the default definition for the storage backend where your image will reside if pulled.&nbsp;&nbsp;If the image is already local, the --storage option will dictate where atomic should look for the image prior to running. Valid options are docker and ostree. </p>
 <p> <code>--quiet</code><br/>
 &nbsp;&nbsp;Run without verbose messaging&nbsp;(i.e. security warnings). </p>
 <h2>HISTORY</h2>

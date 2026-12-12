@@ -10,11 +10,11 @@ description: "advdef – AdvanceCOMP Deflate Compression Utility"
 
 <p> advdef &#8211; AdvanceCOMP Deflate Compression Utility</p>
 <h2>SYNOPSIS</h2>
-<p> advdef [-z, &#8211;recompress] [-0, &#8211;shrink-store] </p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-1, &#8211;shrink-fast] [-2, &#8211;shrink-normal] [-3, &#8211;shrink-extra]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-4, &#8211;shrink-insane] [-i, &#8211;iter N]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-f, &#8211;force] [-q, &#8211;quiet]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-h, &#8211;help] [-V, &#8211;version] FILES&#8230;</p>
+<p> advdef [-z, --recompress] [-0, --shrink-store] </p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-1, --shrink-fast] [-2, --shrink-normal] [-3, --shrink-extra]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-4, --shrink-insane] [-i, --iter N]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-f, --force] [-q, --quiet]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-h, --help] [-V, --version] FILES&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> The main purpose of this utility is to recompress the data present in the .png, .mng, .gz, .tgz and .svgz files. </p>
 <p> The internal structure of the files isn&#8217;t changed. Only the compressed data is modified.</p>
@@ -29,9 +29,9 @@ description: "advdef – AdvanceCOMP Deflate Compression Utility"
 <dt><code>-2, --shrink-normal</code></dt>
 <dd> Set the compression level to &quot;normal&quot; using the 7z compressor. This is the default level of compression.</dd>
 <dt><code>-3, --shrink-extra</code></dt>
-<dd> Set the compression level to &quot;extra&quot; using the 7z compressor. You can define the compressor iterations with the -i, &#8211;iter option.</dd>
+<dd> Set the compression level to &quot;extra&quot; using the 7z compressor. You can define the compressor iterations with the -i, --iter option.</dd>
 <dt><code>-4, --shrink-insane</code></dt>
-<dd> Set the compression level to &quot;insane&quot; using the zopfli compressor. You can define the compressor iterations with the -i, &#8211;iter option.</dd>
+<dd> Set the compression level to &quot;insane&quot; using the zopfli compressor. You can define the compressor iterations with the -i, --iter option.</dd>
 <dt><code>-i, --iter N</code></dt>
 <dd> Define an additional numer of iterations for the 7z and zopfli compressors for modes -3 and -4. More iterations usually give a better compression, but may require a lot more time. Try for example with 10, 15, 20, and so on.</dd>
 <dt><code>-f, --force</code></dt>

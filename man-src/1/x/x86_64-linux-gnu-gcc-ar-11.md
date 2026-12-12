@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-x86_64-linux-gnu-gcc-ar-11/"
 description: "gcc-ar – a wrapper around ar adding the –plugin option"
 ---
 
-<p> gcc-ar &#8211; a wrapper around ar adding the &#8211;plugin option</p>
+<p> gcc-ar &#8211; a wrapper around ar adding the --plugin option</p>
 <h2>SYNOPSIS</h2>
 <p> gcc-ar [<code>OPTION</code>] &#8230; [<i></i><i>ARGS</i><i></i>&#8230;] </p>
 <h2>DESCRIPTION</h2>

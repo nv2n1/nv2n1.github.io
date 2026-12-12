@@ -15,7 +15,7 @@ description: "debconf – developers guide"
 <h2>The Config Script</h2>
 <p>Debconf adds an additional maintainer script, the config script, to the set of maintainer scripts that can be in debian packages (the postinst, preinst, postrm, and prerm). The config script is responsible for asking any questions necessary to configure the package. </p>
 <p> Note: It is a little confusing that dpkg refers to running a package&#8217;s postinst script as &quot;configuring&quot; the package, since a package that uses debconf is often fully pre-configured, by its config script, before the postinst ever runs. Oh well. </p>
-<p> Like the postinst, the config script is passed two parameters when it is run. The first tells what action is being performed, and the second is the version of the package that is currently installed. So, like in a postinst, you can use dpkg &#8211;compare-versions on $2 to make some behavior happen only on upgrade from a particular version of a package, and things like that. </p>
+<p> Like the postinst, the config script is passed two parameters when it is run. The first tells what action is being performed, and the second is the version of the package that is currently installed. So, like in a postinst, you can use dpkg --compare-versions on $2 to make some behavior happen only on upgrade from a particular version of a package, and things like that. </p>
 <p> The config script can be run in one of three ways:</p>
 <dl>
 <dt><code>1</code></dt>

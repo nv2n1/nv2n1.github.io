@@ -16,7 +16,7 @@ description: "packetforge-ng – forge packets: ARP, UDP, ICMP or custom packets
  To create an encrypted packet, you must have a PRGA (pseudo random genration algorithm) file. This is used to encrypt the packet you create. This is typically obtained from aireplay-ng chopchop or fragmentation attacks.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-H, &#8211;help</i></dt>
+<dt><i>-H, --help</i></dt>
 <dd> Shows the help screen.</dd>
 <dt><i>-p &lt;fctrl&gt;</i></dt>
 <dd> Set frame control word (hex)</dd>
@@ -46,15 +46,15 @@ description: "packetforge-ng – forge packets: ARP, UDP, ICMP or custom packets
 <dd> Set Time To Live in IP-Header</dd>
 <dt><i>-s &lt;size&gt;</i></dt>
 <dd> Set size of the generated null packet.</dd>
-<dt><i>-0, &#8211;arp</i></dt>
+<dt><i>-0, --arp</i></dt>
 <dd> Forge an ARP packet</dd>
-<dt><i>-1, &#8211;udp</i></dt>
+<dt><i>-1, --udp</i></dt>
 <dd> Forge an UDP packet</dd>
-<dt><i>-2, &#8211;icmp</i></dt>
+<dt><i>-2, --icmp</i></dt>
 <dd> Forge an ICMP packet</dd>
-<dt><i>-3, &#8211;null</i></dt>
+<dt><i>-3, --null</i></dt>
 <dd> Forge a llc null packet</dd>
-<dt><i>-9, &#8211;custom</i></dt>
+<dt><i>-9, --custom</i></dt>
 <dd> Build a custom packet, requires -r to read an unencrypted frame out of a pcap file.</dd></dl>
 <h2>EXAMPLE</h2>
 <p> <code>packetforge-ng</code> -y test.xor -a 00:09:5b:12:40:cc -h 00:10:2a:cb:30:14 -k 192.168.1.100 -l 192.168.1.1 -w arp-request.cap</p>

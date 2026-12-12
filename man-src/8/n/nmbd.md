@@ -10,7 +10,7 @@ description: "nmbd – NetBIOS name server to provide NetBIOS over IP naming ser
 <p>nmbd &#8211; NetBIOS name server to provide NetBIOS over IP naming services to clients</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>nmbd [-D|&#8211;daemon] [-F|&#8211;foreground] [-S|&#8211;log-stdout] [-i|&#8211;interactive] [-V] [-d&nbsp;&lt;debug level&gt;] [-H|&#8211;hosts&nbsp;&lt;lmhosts file&gt;] [-l&nbsp;&lt;log directory&gt;] [-p|&#8211;port&nbsp;&lt;port number&gt;] [-s&nbsp;&lt;configuration file&gt;] [&#8211;no-process-group]</dd></dl>
+<dd>nmbd [-D|&#8211;daemon] [-F|&#8211;foreground] [-S|&#8211;log-stdout] [-i|&#8211;interactive] [-V] [-d&nbsp;&lt;debug level&gt;] [-H|&#8211;hosts&nbsp;&lt;lmhosts file&gt;] [-l&nbsp;&lt;log directory&gt;] [-p|&#8211;port&nbsp;&lt;port number&gt;] [-s&nbsp;&lt;configuration file&gt;] [--no-process-group]</dd></dl>
 <h2>Description</h2>
 <p>This program is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> nmbd is a server that understands and can reply to NetBIOS over IP name service requests, like those produced by SMB/CIFS clients such as Windows 95/98/ME, Windows NT, Windows 2000, Windows XP and LanManager clients. It also participates in the browsing protocols which make up the Windows &quot;Network Neighborhood&quot; view. </p>
@@ -34,7 +34,7 @@ description: "nmbd – NetBIOS name server to provide NetBIOS over IP naming ser
 <p> -?|&#8211;help</p>
 <dl>
 <dd>Print a summary of command line options.</dd></dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd>Display brief usage message.</dd></dl>
 <p> -H|&#8211;hosts &lt;filename&gt;</p>
@@ -56,13 +56,13 @@ description: "nmbd – NetBIOS name server to provide NetBIOS over IP naming ser
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd>Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd>Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <p> -p|&#8211;port &lt;UDP port number&gt;</p>
 <dl>
 <dd>UDP port number is a positive integer value. This option changes the default UDP port number (normally 137) that nmbd responds to name queries on. Don&#8217;t use this option unless you are an expert, in which case you won&#8217;t need help!</dd></dl>
-<p> &#8211;no-process-group</p>
+<p> --no-process-group</p>
 <dl>
 <dd>Do not create a new process group for nmbd.</dd></dl>
 <h2>Files</h2>

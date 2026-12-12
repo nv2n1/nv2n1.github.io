@@ -33,7 +33,7 @@ description: "mockchain – chain package builder."
 <dt><code>-r</code> CONFIG, <code>--root</code>=<i>CONFIG</i></dt>
 <dd> chroot config name to use in the mock build </dd>
 <dt><code>--recurse</code></dt>
-<dd> build all pkgs, record the failures and try to rebuild them again and again until everything gets built (or until the set of pkgs failing to build are the same over) sets &#8211;continue </dd>
+<dd> build all pkgs, record the failures and try to rebuild them again and again until everything gets built (or until the set of pkgs failing to build are the same over) sets --continue </dd>
 </dl>
 <h2>AUTHORS</h2>
 <p> Seth Vidal &lt;skvidal1.3.3&quot;fedoraproject.org&gt; </p>

@@ -606,7 +606,7 @@ description: "transcode – filter modules collection"
 <dd> Display in fullscreen mode</dd></dl>
 <dl>
 <dd> The filter listens to mouse and key strokes. If you click into the preview window, the first time say near the upper left corner and the second time near the lower right corner, transcode will draw a rectangle and will print out the coordinates of this rectangle on stdout and the socket. See the table below for available keys. </dd>
-<p> When you start transcode with the &#8211;socket option and the pv filter with (for example) cache=20 you can talk to transcode and the pv filter at runtime using the socket. </p>
+<p> When you start transcode with the --socket option and the pv filter with (for example) cache=20 you can talk to transcode and the pv filter at runtime using the socket. </p>
 <pre>
 transcode -i file.avi -J pv=cache=30 --socket /tmp/sock
 </pre>

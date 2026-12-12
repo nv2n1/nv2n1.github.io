@@ -16,35 +16,35 @@ description: "hp-setup – Printer/Fax Setup Utility"
 <h2>MODE</h2>
 <dl>
 <dt>Run in graphical UI mode:</dt>
-<dd> -u or &#8211;gui (Default)</dd>
+<dd> -u or --gui (Default)</dd>
 <dt>Run in interactive mode:</dt>
-<dd> -i or &#8211;interactive</dd></dl>
+<dd> -i or --interactive</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt>Automatic mode:</dt>
-<dd> -a or &#8211;auto (-i mode only)</dd>
+<dd> -a or --auto (-i mode only)</dd>
 <dt>To specify the port on a multi-port JetDirect:</dt>
-<dd> &#8211;port=&lt;port&gt; (Valid values are 1*, 2, and 3. *default)</dd>
+<dd> --port=&lt;port&gt; (Valid values are 1*, 2, and 3. *default)</dd>
 <dt>No testpage in automatic mode:</dt>
 <dd> -x (-i mode only)</dd>
 <dt>To specify a CUPS printer queue name:</dt>
-<dd> -p&lt;printer&gt; or &#8211;printer=&lt;printer&gt; (-i mode only)</dd>
+<dd> -p&lt;printer&gt; or --printer=&lt;printer&gt; (-i mode only)</dd>
 <dt>To specify a CUPS fax queue name:</dt>
-<dd> -f&lt;fax&gt; or &#8211;fax=&lt;fax&gt; (-i mode only)</dd>
+<dd> -f&lt;fax&gt; or --fax=&lt;fax&gt; (-i mode only)</dd>
 <dt>Type of queue(s) to install:</dt>
-<dd> -t&lt;typelist&gt; or &#8211;type=&lt;typelist&gt;. &lt;typelist&gt;: print*, fax* (*default) (-i mode only)</dd>
+<dd> -t&lt;typelist&gt; or --type=&lt;typelist&gt;. &lt;typelist&gt;: print*, fax* (*default) (-i mode only)</dd>
 <dt>To specify the device URI to install:</dt>
-<dd> -d&lt;device&gt; or &#8211;device=&lt;device&gt; (&#8211;qt4 mode only)</dd>
+<dd> -d&lt;device&gt; or --device=&lt;device&gt; (--qt4 mode only)</dd>
 <dt>Remove printers or faxes instead of setting-up:</dt>
-<dd> -r or &#8211;rm or &#8211;remove</dd>
+<dd> -r or --rm or --remove</dd>
 <dt>Set the language:</dt>
-<dd> &#8211;loc=&lt;lang&gt; or &#8211;lang=&lt;lang&gt;. Use &#8211;loc=? or &#8211;lang=? to see a list of available language codes.</dd>
+<dd> --loc=&lt;lang&gt; or --lang=&lt;lang&gt;. Use --loc=? or --lang=? to see a list of available language codes.</dd>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd></dl>
+<dd> -h or --help</dd></dl>
 <h2>SERIAL NO.|USB ID|IP|DEVNODE</h2>
 <dl>
 <dt>USB bus:device (usb only):</dt>
@@ -70,13 +70,13 @@ description: "hp-setup – Printer/Fax Setup Utility"
 <dt>Network:</dt>
 <dd> $ hp-setup -i 66.35.250.209</dd>
 <dt>Network, Jetdirect port 2:</dt>
-<dd> $ hp-setup -i &#8211;port=2 66.35.250.209</dd>
+<dd> $ hp-setup -i --port=2 66.35.250.209</dd>
 <dt>Parallel:</dt>
 <dd> $ hp-setup -i /dev/parport0</dd>
 <dt>USB or parallel, using serial number:</dt>
 <dd> $ hp-setup -i US12345678A</dd>
 <dt>USB, automatic:</dt>
-<dd> $ hp-setup -i &#8211;auto 001:002</dd>
+<dd> $ hp-setup -i --auto 001:002</dd>
 <dt>Parallel, automatic, no testpage:</dt>
 <dd> $ hp-setup -i -a -x /dev/parport0</dd>
 <dt>Parallel, choose device:</dt>
@@ -87,7 +87,7 @@ description: "hp-setup – Printer/Fax Setup Utility"
 <dt>2. Using &#8216;lsusb&#8217; to obtain USB IDs: (example)</dt>
 <dt> $ lsusb</dt>
 <dt> Bus 003 Device 011: ID 03f0:c202 Hewlett-Packard</dt>
-<dt> $ hp-setup &#8211;auto 003:011</dt>
+<dt> $ hp-setup --auto 003:011</dt>
 <dt> (Note: You may have to run &#8216;lsusb&#8217; from /sbin or another location. Use &#8216;$ locate lsusb&#8217; to determine this.)</dt>
 <dt>3. Parameters -a, -f, -p, or -t are not valid in GUI (-u) mode.</dt>
 </dl>

@@ -10,14 +10,14 @@ description: "tv_grab_huro – Grab TV listings for Hungary or Romania."
 
 <p> tv_grab_huro &#8211; Grab TV listings for Hungary or Romania. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_huro &#8211;help </p>
-<p> tv_grab_huro [&#8211;config-file FILE] &#8211;configure [&#8211;gui GUITYPE] </p>
-<p> tv_grab_huro [&#8211;config-file FILE] [&#8211;output FILE] [&#8211;days N] [&#8211;offset N] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&#8211;slow] [&#8211;get-full-description] [&#8211;max-desc-length LENGTH]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&#8211;icons | (&#8211;local-icons DIRECTORY [&#8211;no-fetch-icons])]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&#8211;gui GUITYPE] [&#8211;quiet]</p>
-<p> tv_grab_huro &#8211;list-channels &#8211;loc [hu | ro] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&#8211;icons | (&#8211;local-icons DIRECTORY [&#8211;no-fetch-icons])]</p>
-<p> tv_grab_huro &#8211;capabilities </p>
-<p> tv_grab_huro &#8211;version</p>
+<p> tv_grab_huro --help </p>
+<p> tv_grab_huro [--config-file FILE] --configure [--gui GUITYPE] </p>
+<p> tv_grab_huro [--config-file FILE] [--output FILE] [--days N] [--offset N] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[--slow] [--get-full-description] [--max-desc-length LENGTH]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[--icons | (--local-icons DIRECTORY [--no-fetch-icons])]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[--gui GUITYPE] [--quiet]</p>
+<p> tv_grab_huro --list-channels --loc [hu | ro] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[--icons | (--local-icons DIRECTORY [--no-fetch-icons])]</p>
+<p> tv_grab_huro --capabilities </p>
+<p> tv_grab_huro --version</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV listings for several channels available in Hungary or Romania. The grabber relies on parsing HTML so it might stop working at any time. </p>
 <p> First run <code>tv_grab_huro --configure</code> to choose, which channels you want to download. Then running <code>tv_grab_huro</code> with no arguments will output listings in XML format to standard output. </p>

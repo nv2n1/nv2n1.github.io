@@ -149,7 +149,7 @@ description: "ngircd.conf – configuration file of ngIRCd"
 <dt><code>CipherList</code> (string)</dt>
 <dd>Select cipher suites allowed for SSL/TLS connections. This defaults to &quot;HIGH:!aNULL:@STRENGTH:!SSLv3&quot; (OpenSSL) or &quot;SECURE128:-VERS-SSL3.0&quot; (GnuTLS). Please see &#8216;man 1ssl ciphers&#8217; (OpenSSL) and &#8216;man 3 gnutls_priority_init&#8217; (GnuTLS) for details.</dd>
 <dt><code>DHFile</code> (string)</dt>
-<dd>Name of the Diffie-Hellman Parameter file. Can be created with GnuTLS &quot;certtool &#8211;generate-dh-params&quot; or &quot;openssl dhparam&quot;. If this file is not present, it will be generated on startup when ngIRCd was compiled with GnuTLS support (this may take some time). If ngIRCd was compiled with OpenSSL, then (Ephemeral)-Diffie-Hellman Key Exchanges and several Cipher Suites will not be available.</dd>
+<dd>Name of the Diffie-Hellman Parameter file. Can be created with GnuTLS &quot;certtool --generate-dh-params&quot; or &quot;openssl dhparam&quot;. If this file is not present, it will be generated on startup when ngIRCd was compiled with GnuTLS support (this may take some time). If ngIRCd was compiled with OpenSSL, then (Ephemeral)-Diffie-Hellman Key Exchanges and several Cipher Suites will not be available.</dd>
 <dt><code>KeyFile</code> (string)</dt>
 <dd>Filename of SSL Server Key to be used for SSL connections. This is required for SSL/TLS support.</dd>
 <dt><code>KeyFilePassword</code> (string)</dt>
@@ -224,7 +224,7 @@ description: "ngircd.conf – configuration file of ngIRCd"
 <dt><code>MaxUsers</code> (number)</dt>
 <dd>Set maximum user limit for this channel (only relevant if channel mode &quot;l&quot; is set).</dd></dl>
 <h2>Hints</h2>
-<p>It&#8217;s wise to use &quot;ngircd &#8211;configtest&quot; to validate the configuration file after changing it. See <code><a href="/docs/linux/man/8-ngircd/">ngircd</a></code>(8) for details.</p>
+<p>It&#8217;s wise to use &quot;ngircd --configtest&quot; to validate the configuration file after changing it. See <code><a href="/docs/linux/man/8-ngircd/">ngircd</a></code>(8) for details.</p>
 <h2>Author</h2>
 <p>Alexander Barton, &lt;alex [at] barton.de&gt;<br/>
  Florian Westphal, &lt;fw [at] strlen.de&gt; </p>

@@ -10,15 +10,15 @@ description: "tv_grab_combiner – Grab listings by combining data from several 
 
 <p> tv_grab_combiner &#8211; Grab listings by combining data from several grabbers. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_combiner &#8211;help </p>
-<p> tv_grab_combiner &#8211;configure [&#8211;config-file FILE] </p>
-<p> tv_grab_combiner [&#8211;config-file FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]</p>
+<p> tv_grab_combiner --help </p>
+<p> tv_grab_combiner --configure [--config-file FILE] </p>
+<p> tv_grab_combiner [--config-file FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days N]&nbsp;[--offset N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV and listings in XMLTV format by combining data from several other grabbers. </p>
 <p> First you must run <code>tv_grab_combiner --configure</code> to choose which grabbers you want to grab data with and how these grabbers should be configured. </p>
-<p> Then you can run <code>tv_grab_combiner</code> with the &#8211;days and &#8211;offset options to grab data. Omitting these options will use the default values for these parameters for each grabber. Since these defaults differs between grabbers, you might end up with data for different periods of time for different channels.</p>
+<p> Then you can run <code>tv_grab_combiner</code> with the --days and --offset options to grab data. Omitting these options will use the default values for these parameters for each grabber. Since these defaults differs between grabbers, you might end up with data for different periods of time for different channels.</p>
 <h2>OPTIONS</h2>
 <p> <code>--configure</code> Prompt for which grabbers to use, how these grabbers shall be configured and write the configuration file. </p>
 <p> <code>--config-file </code><code>FILE</code> Set the name of the configuration file, the default is <code>~/.xmltv/tv_grab_combiner.conf</code>. This is the file written by <code>--configure</code> and read when grabbing. </p>

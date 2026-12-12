@@ -15,9 +15,9 @@ description: "nghttpx – HTTP/2 proxy"
 <p> A reverse proxy for HTTP/2, HTTP/1 and SPDY.</p>
 <dl>
 <dt><code>&lt;PRIVATE_KEY&gt;</code></dt>
-<dd> Set path to server&#8217;s private key. Required unless <i>-p</i>, <i>&#8211;client</i> or <i>&#8211;frontend-no-tls</i> are given.</dd>
+<dd> Set path to server&#8217;s private key. Required unless <i>-p</i>, <i>--client</i> or <i>--frontend-no-tls</i> are given.</dd>
 <dt><code>&lt;CERT&gt;</code></dt>
-<dd> Set path to server&#8217;s certificate. Required unless <i>-p</i>, <i>&#8211;client</i> or <i>&#8211;frontend-no-tls</i> are given. To make OCSP stapling work, this must be absolute path.</dd></dl>
+<dd> Set path to server&#8217;s certificate. Required unless <i>-p</i>, <i>--client</i> or <i>--frontend-no-tls</i> are given. To make OCSP stapling work, this must be absolute path.</dd></dl>
 <h2>OPTIONS</h2>
 <p> The options are categorized into several groups.</p>
 <h3>Connections</h3>
@@ -44,7 +44,7 @@ description: "nghttpx – HTTP/2 proxy"
 <dt><code>--backend-ipv6</code></dt>
 <dd> Resolve backend hostname to IPv6 address only.</dd>
 <dt><code>--backend-http-proxy-uri=&lt;URI&gt;</code></dt>
-<dd> Specify proxy URI in the form <i>http:/</i>/[&lt;USER&gt;:&lt;PASS&gt;@]&lt;PROXY&gt;:&lt;PORT&gt;. If a proxy requires authentication, specify &lt;USER&gt; and &lt;PASS&gt;. Note that they must be properly percent-encoded. This proxy is used when the backend connection is HTTP/2. First, make a CONNECT request to the proxy and it connects to the backend on behalf of nghttpx. This forms tunnel. After that, nghttpx performs SSL/TLS handshake with the downstream through the tunnel. The timeouts when connecting and making CONNECT request can be specified by <i>&#8211;backend-read-timeout</i> and <i>&#8211;backend-write-timeout</i> options.</dd>
+<dd> Specify proxy URI in the form <i>http:/</i>/[&lt;USER&gt;:&lt;PASS&gt;@]&lt;PROXY&gt;:&lt;PORT&gt;. If a proxy requires authentication, specify &lt;USER&gt; and &lt;PASS&gt;. Note that they must be properly percent-encoded. This proxy is used when the backend connection is HTTP/2. First, make a CONNECT request to the proxy and it connects to the backend on behalf of nghttpx. This forms tunnel. After that, nghttpx performs SSL/TLS handshake with the downstream through the tunnel. The timeouts when connecting and making CONNECT request can be specified by <i>--backend-read-timeout</i> and <i>--backend-write-timeout</i> options.</dd>
 <dt><code>--accept-proxy-protocol</code></dt>
 <dd> Accept PROXY protocol version 1 on frontend connection.</dd></dl>
 <h3>Performance</h3>
@@ -82,10 +82,10 @@ description: "nghttpx – HTTP/2 proxy"
 <dt><code>--backend-http2-connections-per-worker=&lt;N&gt;</code></dt>
 <dd> Set maximum number of backend HTTP/2 physical connections per worker. If pattern is used in <i>-b</i> option, this limit is applied to each pattern group (in other words, each pattern group can have maximum &lt;N&gt; HTTP/2 connections). The default value is 0, which means that the value is adjusted to the number of backend addresses. If pattern is used, this adjustment is done for each pattern group.</dd>
 <dt><code>--backend-http1-connections-per-host=&lt;N&gt;</code></dt>
-<dd> Set maximum number of backend concurrent HTTP/1 connections per origin host. This option is meaningful when <i>-s</i> option is used. The origin host is determined by authority portion of request URI (or :authority header field for HTTP/2). To limit the number of connections per frontend for default mode, use <i>&#8211;backend-http1-connections-per-frontend</i>. </dd>
+<dd> Set maximum number of backend concurrent HTTP/1 connections per origin host. This option is meaningful when <i>-s</i> option is used. The origin host is determined by authority portion of request URI (or :authority header field for HTTP/2). To limit the number of connections per frontend for default mode, use <i>--backend-http1-connections-per-frontend</i>. </dd>
 <p> Default: <code>8</code></p>
 <dt><code>--backend-http1-connections-per-frontend=&lt;N&gt;</code></dt>
-<dd> Set maximum number of backend concurrent HTTP/1 connections per frontend. This option is only used for default mode. 0 means unlimited. To limit the number of connections per host for HTTP/2 or SPDY proxy mode (-s option), use <i>&#8211;backend-http1-connections-per-host</i>. </dd>
+<dd> Set maximum number of backend concurrent HTTP/1 connections per frontend. This option is only used for default mode. 0 means unlimited. To limit the number of connections per host for HTTP/2 or SPDY proxy mode (-s option), use <i>--backend-http1-connections-per-host</i>. </dd>
 <p> Default: <code>0</code></p>
 <dt><code>--rlimit-nofile=&lt;N&gt;</code></dt>
 <dd> Set maximum number of open files (RLIMIT_NOFILE) to &lt;N&gt;. If 0 is given, nghttpx does not set the limit. </dd>
@@ -133,9 +133,9 @@ description: "nghttpx – HTTP/2 proxy"
 <dt><code>--ciphers=&lt;SUITE&gt;</code></dt>
 <dd> Set allowed cipher list. The format of the string is described in OpenSSL ciphers(1).</dd>
 <dt><code>-k, --insecure</code></dt>
-<dd> Don&#8217;t verify backend server&#8217;s certificate if <i>-p</i>, <i>&#8211;client</i> or <i>&#8211;http2-bridge</i> are given and <i>&#8211;backend-no-tls</i> is not given.</dd>
+<dd> Don&#8217;t verify backend server&#8217;s certificate if <i>-p</i>, <i>--client</i> or <i>--http2-bridge</i> are given and <i>--backend-no-tls</i> is not given.</dd>
 <dt><code>--cacert=&lt;PATH&gt;</code></dt>
-<dd> Set path to trusted CA certificate file if <i>-p</i>, <i>&#8211;client</i> or <i>&#8211;http2-bridge</i> are given and <i>&#8211;backend-no-tls</i> is not given. The file must be in PEM format. It can contain multiple certificates. If the linked OpenSSL is configured to load system wide certificates, they are loaded at startup regardless of this option.</dd>
+<dd> Set path to trusted CA certificate file if <i>-p</i>, <i>--client</i> or <i>--http2-bridge</i> are given and <i>--backend-no-tls</i> is not given. The file must be in PEM format. It can contain multiple certificates. If the linked OpenSSL is configured to load system wide certificates, they are loaded at startup regardless of this option.</dd>
 <dt><code>--private-key-passwd-file=&lt;PATH&gt;</code></dt>
 <dd> Path to file that contains password for the server&#8217;s private key. If none is given and the private key is password protected it&#8217;ll be requested interactively.</dd>
 <dt><code>--subcert=&lt;KEYPATH&gt;:&lt;CERTPATH&gt;</code></dt>
@@ -159,14 +159,14 @@ description: "nghttpx – HTTP/2 proxy"
 <dd> Comma delimited list of SSL/TLS protocol to be enabled. The following protocols are available: TLSv1.2, TLSv1.1 and TLSv1.0. The name matching is done in case-insensitive manner. The parameter must be delimited by a single comma only and any white spaces are treated as a part of protocol string. If the protocol list advertised by client does not overlap this list, you will receive the error message &quot;unknown protocol&quot;. </dd>
 <p> Default: <code>TLSv1.2,TLSv1.1</code></p>
 <dt><code>--tls-ticket-key-file=&lt;PATH&gt;</code></dt>
-<dd> Path to file that contains random data to construct TLS session ticket parameters. If aes-128-cbc is given in <i>&#8211;tls-ticket-key-cipher</i>, the file must contain exactly 48 bytes. If aes-256-cbc is given in <i>&#8211;tls-ticket-key-cipher</i>, the file must contain exactly 80 bytes. This options can be used repeatedly to specify multiple ticket parameters. If several files are given, only the first key is used to encrypt TLS session tickets. Other keys are accepted but server will issue new session ticket with first key. This allows session key rotation. Please note that key rotation does not occur automatically. User should rearrange files or change options values and restart nghttpx gracefully. If opening or reading given file fails, all loaded keys are discarded and it is treated as if none of this option is given. If this option is not given or an error occurred while opening or reading a file, key is generated every 1 hour internally and they are valid for 12 hours. This is recommended if ticket key sharing between nghttpx instances is not required.</dd>
+<dd> Path to file that contains random data to construct TLS session ticket parameters. If aes-128-cbc is given in <i>--tls-ticket-key-cipher</i>, the file must contain exactly 48 bytes. If aes-256-cbc is given in <i>--tls-ticket-key-cipher</i>, the file must contain exactly 80 bytes. This options can be used repeatedly to specify multiple ticket parameters. If several files are given, only the first key is used to encrypt TLS session tickets. Other keys are accepted but server will issue new session ticket with first key. This allows session key rotation. Please note that key rotation does not occur automatically. User should rearrange files or change options values and restart nghttpx gracefully. If opening or reading given file fails, all loaded keys are discarded and it is treated as if none of this option is given. If this option is not given or an error occurred while opening or reading a file, key is generated every 1 hour internally and they are valid for 12 hours. This is recommended if ticket key sharing between nghttpx instances is not required.</dd>
 <dt><code>--tls-ticket-key-memcached=&lt;HOST&gt;,&lt;PORT&gt;</code></dt>
 <dd> Specify address of memcached server to store session cache. This enables shared TLS ticket key between multiple nghttpx instances. nghttpx does not set TLS ticket key to memcached. The external ticket key generator is required. nghttpx just gets TLS ticket keys from memcached, and use them, possibly replacing current set of keys. It is up to extern TLS ticket key generator to rotate keys frequently. See &quot;TLS SESSION TICKET RESUMPTION&quot; section in manual page to know the data format in memcached entry.</dd>
 <dt><code>--tls-ticket-key-memcached-interval=&lt;DURATION&gt;</code></dt>
 <dd> Set interval to get TLS ticket keys from memcached. </dd>
 <p> Default: <code>10m</code></p>
 <dt><code>--tls-ticket-key-memcached-max-retry=&lt;N&gt;</code></dt>
-<dd> Set maximum number of consecutive retries before abandoning TLS ticket key retrieval. If this number is reached, the attempt is considered as failure, and &quot;failure&quot; count is incremented by 1, which contributed to the value controlled <i>&#8211;tls-ticket-key-memcached-max-fail</i> option. </dd>
+<dd> Set maximum number of consecutive retries before abandoning TLS ticket key retrieval. If this number is reached, the attempt is considered as failure, and &quot;failure&quot; count is incremented by 1, which contributed to the value controlled <i>--tls-ticket-key-memcached-max-fail</i> option. </dd>
 <p> Default: <code>3</code></p>
 <dt><code>--tls-ticket-key-memcached-max-fail=&lt;N&gt;</code></dt>
 <dd> Set maximum number of consecutive failure before disabling TLS ticket until next scheduled key retrieval. </dd>
@@ -184,10 +184,10 @@ description: "nghttpx – HTTP/2 proxy"
 <dt><code>--tls-session-cache-memcached=&lt;HOST&gt;,&lt;PORT&gt;</code></dt>
 <dd> Specify address of memcached server to store session cache. This enables shared session cache between multiple nghttpx instances.</dd>
 <dt><code>--tls-dyn-rec-warmup-threshold=&lt;SIZE&gt;</code></dt>
-<dd> Specify the threshold size for TLS dynamic record size behaviour. During a TLS session, after the threshold number of bytes have been written, the TLS record size will be increased to the maximum allowed (16K). The max record size will continue to be used on the active TLS session. After <i>&#8211;tls-dyn-rec-idle-timeout</i> has elapsed, the record size is reduced to 1300 bytes. Specify 0 to always use the maximum record size, regardless of idle period. This behaviour applies to all TLS based frontends, and TLS HTTP/2 backends. </dd>
+<dd> Specify the threshold size for TLS dynamic record size behaviour. During a TLS session, after the threshold number of bytes have been written, the TLS record size will be increased to the maximum allowed (16K). The max record size will continue to be used on the active TLS session. After <i>--tls-dyn-rec-idle-timeout</i> has elapsed, the record size is reduced to 1300 bytes. Specify 0 to always use the maximum record size, regardless of idle period. This behaviour applies to all TLS based frontends, and TLS HTTP/2 backends. </dd>
 <p> Default: <code>1M</code></p>
 <dt><code>--tls-dyn-rec-idle-timeout=&lt;DURATION&gt;</code></dt>
-<dd> Specify TLS dynamic record size behaviour timeout. See <i>&#8211;tls-dyn-rec-warmup-threshold</i> for more information. This behaviour applies to all TLS based frontends, and TLS HTTP/2 backends. </dd>
+<dd> Specify TLS dynamic record size behaviour timeout. See <i>--tls-dyn-rec-warmup-threshold</i> for more information. This behaviour applies to all TLS based frontends, and TLS HTTP/2 backends. </dd>
 <p> Default: <code>1s</code></dl>
 <h3>HTTP/2 and SPDY</h3>
 <dl>
@@ -215,19 +215,19 @@ description: "nghttpx – HTTP/2 proxy"
 <dt><code>--padding=&lt;N&gt;</code></dt>
 <dd> Add at most &lt;N&gt; bytes to a HTTP/2 frame payload as padding. Specify 0 to disable padding. This option is meant for debugging purpose and not intended to enhance protocol security.</dd>
 <dt><code>--no-server-push</code></dt>
-<dd> Disable HTTP/2 server push. Server push is supported by default mode and HTTP/2 frontend via Link header field. It is also supported if both frontend and backend are HTTP/2 (which implies <i>&#8211;http2-bridge</i> or <i>&#8211;client</i> mode). In this case, server push from backend session is relayed to frontend, and server push via Link header field is also supported. HTTP SPDY frontend does not support server push.</dd></dl>
+<dd> Disable HTTP/2 server push. Server push is supported by default mode and HTTP/2 frontend via Link header field. It is also supported if both frontend and backend are HTTP/2 (which implies <i>--http2-bridge</i> or <i>--client</i> mode). In this case, server push from backend session is relayed to frontend, and server push via Link header field is also supported. HTTP SPDY frontend does not support server push.</dd></dl>
 <h3>Mode</h3>
 <dl>
 <dt><code>(default mode)</code></dt>
-<dd> Accept HTTP/2, SPDY and HTTP/1.1 over SSL/TLS. If <i>&#8211;frontend-no-tls</i> is used, accept HTTP/2 and HTTP/1.1. The incoming HTTP/1.1 connection can be upgraded to HTTP/2 through HTTP Upgrade. The protocol to the backend is HTTP/1.1.</dd>
+<dd> Accept HTTP/2, SPDY and HTTP/1.1 over SSL/TLS. If <i>--frontend-no-tls</i> is used, accept HTTP/2 and HTTP/1.1. The incoming HTTP/1.1 connection can be upgraded to HTTP/2 through HTTP Upgrade. The protocol to the backend is HTTP/1.1.</dd>
 <dt><code>-s, --http2-proxy</code></dt>
 <dd> Like default mode, but enable secure proxy mode.</dd>
 <dt><code>--http2-bridge</code></dt>
-<dd> Like default mode, but communicate with the backend in HTTP/2 over SSL/TLS. Thus the incoming all connections are converted to HTTP/2 connection and relayed to the backend. See <i>&#8211;backend-http-proxy-uri</i> option if you are behind the proxy and want to connect to the outside HTTP/2 proxy.</dd>
+<dd> Like default mode, but communicate with the backend in HTTP/2 over SSL/TLS. Thus the incoming all connections are converted to HTTP/2 connection and relayed to the backend. See <i>--backend-http-proxy-uri</i> option if you are behind the proxy and want to connect to the outside HTTP/2 proxy.</dd>
 <dt><code>--client</code></dt>
 <dd> Accept HTTP/2 and HTTP/1.1 without SSL/TLS. The incoming HTTP/1.1 connection can be upgraded to HTTP/2 connection through HTTP Upgrade. The protocol to the backend is HTTP/2. To use nghttpx as a forward proxy, use <i>-p</i> option instead.</dd>
 <dt><code>-p, --client-proxy</code></dt>
-<dd> Like <i>&#8211;client</i> option, but it also requires the request path from frontend must be an absolute URI, suitable for use as a forward proxy.</dd></dl>
+<dd> Like <i>--client</i> option, but it also requires the request path from frontend must be an absolute URI, suitable for use as a forward proxy.</dd></dl>
 <h3>Logging</h3>
 <dl>
 <dt><code>-L, --log-level=&lt;LEVEL&gt;</code></dt>
@@ -236,7 +236,7 @@ description: "nghttpx – HTTP/2 proxy"
 <dt><code>--accesslog-file=&lt;PATH&gt;</code></dt>
 <dd> Set path to write access log. To reopen file, send USR1 signal to nghttpx.</dd>
 <dt><code>--accesslog-syslog</code></dt>
-<dd> Send access log to syslog. If this option is used, <i>&#8211;accesslog-file</i> option is ignored.</dd>
+<dd> Send access log to syslog. If this option is used, <i>--accesslog-file</i> option is ignored.</dd>
 <dt><code>--accesslog-format=&lt;FORMAT&gt;</code></dt>
 <dd> Specify format string for access log. The default format is combined format. The following variables are available:</dd>
 <dt>&bull;</dt>
@@ -274,10 +274,10 @@ description: "nghttpx – HTTP/2 proxy"
 <p> The variable can be enclosed by &quot;{&quot; and &quot;}&quot; for disambiguation (e.g., ${remote_addr}). </p>
 <p> Default: <code>$remote_addr -- -- [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot;</code></p>
 <dt><code>--errorlog-file=&lt;PATH&gt;</code></dt>
-<dd> Set path to write error log. To reopen file, send USR1 signal to nghttpx. stderr will be redirected to the error log file unless <i>&#8211;errorlog-syslog</i> is used. </dd>
+<dd> Set path to write error log. To reopen file, send USR1 signal to nghttpx. stderr will be redirected to the error log file unless <i>--errorlog-syslog</i> is used. </dd>
 <p> Default: <code>/dev/stderr</code></p>
 <dt><code>--errorlog-syslog</code></dt>
-<dd> Send error log to syslog. If this option is used, <i>&#8211;errorlog-file</i> option is ignored.</dd>
+<dd> Send error log to syslog. If this option is used, <i>--errorlog-file</i> option is ignored.</dd>
 <dt><code>--syslog-facility=&lt;FACILITY&gt;</code></dt>
 <dd> Set syslog facility to &lt;FACILITY&gt;. </dd>
 <p> Default: <code>daemon</code></dl>
@@ -288,7 +288,7 @@ description: "nghttpx – HTTP/2 proxy"
 <dt><code>--strip-incoming-x-forwarded-for</code></dt>
 <dd> Strip X-Forwarded-For header field from inbound client requests.</dd>
 <dt><code>--add-forwarded=&lt;LIST&gt;</code></dt>
-<dd> Append RFC 7239 Forwarded header field with parameters specified in comma delimited list &lt;LIST&gt;. The supported parameters are &quot;by&quot;, &quot;for&quot;, &quot;host&quot;, and &quot;proto&quot;. By default, the value of &quot;by&quot; and &quot;for&quot; parameters are obfuscated string. See <i>&#8211;forwarded-by</i> and <i>&#8211;forwarded-for</i> options respectively. Note that nghttpx does not translate non-standard X-Forwarded-* header fields into Forwarded header field, and vice versa.</dd>
+<dd> Append RFC 7239 Forwarded header field with parameters specified in comma delimited list &lt;LIST&gt;. The supported parameters are &quot;by&quot;, &quot;for&quot;, &quot;host&quot;, and &quot;proto&quot;. By default, the value of &quot;by&quot; and &quot;for&quot; parameters are obfuscated string. See <i>--forwarded-by</i> and <i>--forwarded-for</i> options respectively. Note that nghttpx does not translate non-standard X-Forwarded-* header fields into Forwarded header field, and vice versa.</dd>
 <dt><code>--strip-incoming-forwarded</code></dt>
 <dd> Strip Forwarded header field from inbound client requests.</dd>
 <dt><code>--forwarded-by=(obfuscated|ip|&lt;VALUE&gt;)</code></dt>
@@ -300,15 +300,15 @@ description: "nghttpx – HTTP/2 proxy"
 <dt><code>--no-via</code></dt>
 <dd> Don&#8217;t append to Via header field. If Via header field is received, it is left unaltered.</dd>
 <dt><code>--no-location-rewrite</code></dt>
-<dd> Don&#8217;t rewrite location header field on <i>&#8211;http2-bridge</i>, <i>&#8211;client</i> and default mode. For <i>&#8211;http2-proxy</i> and <i>&#8211;client-proxy</i> mode, location header field will not be altered regardless of this option.</dd>
+<dd> Don&#8217;t rewrite location header field on <i>--http2-bridge</i>, <i>--client</i> and default mode. For <i>--http2-proxy</i> and <i>--client-proxy</i> mode, location header field will not be altered regardless of this option.</dd>
 <dt><code>--host-rewrite</code></dt>
-<dd> Rewrite host and :authority header fields on <i>&#8211;http2-bridge</i>, <i>&#8211;client</i> and default mode. For <i>&#8211;http2-proxy</i> and <i>&#8211;client-proxy</i> mode, these headers will not be altered regardless of this option.</dd>
+<dd> Rewrite host and :authority header fields on <i>--http2-bridge</i>, <i>--client</i> and default mode. For <i>--http2-proxy</i> and <i>--client-proxy</i> mode, these headers will not be altered regardless of this option.</dd>
 <dt><code>--altsvc=&lt;PROTOID,PORT[,HOST,[ORIGIN]]&gt;</code></dt>
-<dd> Specify protocol ID, port, host and origin of alternative service. &lt;HOST&gt; and &lt;ORIGIN&gt; are optional. They are advertised in alt-svc header field only in HTTP/1.1 frontend. This option can be used multiple times to specify multiple alternative services. Example: <i>&#8211;altsvc</i>=h2,443</dd>
+<dd> Specify protocol ID, port, host and origin of alternative service. &lt;HOST&gt; and &lt;ORIGIN&gt; are optional. They are advertised in alt-svc header field only in HTTP/1.1 frontend. This option can be used multiple times to specify multiple alternative services. Example: <i>--altsvc</i>=h2,443</dd>
 <dt><code>--add-request-header=&lt;HEADER&gt;</code></dt>
-<dd> Specify additional header field to add to request header set. This option just appends header field and won&#8217;t replace anything already set. This option can be used several times to specify multiple header fields. Example: <i>&#8211;add-request-header</i>=&quot;foo: bar&quot;</dd>
+<dd> Specify additional header field to add to request header set. This option just appends header field and won&#8217;t replace anything already set. This option can be used several times to specify multiple header fields. Example: <i>--add-request-header</i>=&quot;foo: bar&quot;</dd>
 <dt><code>--add-response-header=&lt;HEADER&gt;</code></dt>
-<dd> Specify additional header field to add to response header set. This option just appends header field and won&#8217;t replace anything already set. This option can be used several times to specify multiple header fields. Example: <i>&#8211;add-response-header</i>=&quot;foo: bar&quot;</dd>
+<dd> Specify additional header field to add to response header set. This option just appends header field and won&#8217;t replace anything already set. This option can be used several times to specify multiple header fields. Example: <i>--add-response-header</i>=&quot;foo: bar&quot;</dd>
 <dt><code>--header-field-buffer=&lt;SIZE&gt;</code></dt>
 <dd> Set maximum buffer size for incoming HTTP request header field list. This is the sum of header name and value in bytes. </dd>
 <p> Default: <code>64K</code></p>
@@ -351,7 +351,7 @@ description: "nghttpx – HTTP/2 proxy"
 <h2>FILES</h2>
 <dl>
 <dt><i>/etc/nghttpx/nghttpx.conf</i></dt>
-<dd> The default configuration file path nghttpx searches at startup. The configuration file path can be changed using <i>&#8211;conf</i> option. </dd>
+<dd> The default configuration file path nghttpx searches at startup. The configuration file path can be changed using <i>--conf</i> option. </dd>
 <p> Those lines which are staring <code>#</code> are treated as comment. </p>
 <p> The option name in the configuration file is the long command-line option name with leading <code>&#8212;</code> stripped (e.g., <code>frontend</code>). Put <code>=</code> between option name and value. Don&#8217;t put extra leading or trailing spaces. </p>
 <p> When specifying arguments including characters which have special meaning to a shell, we usually use quotes so that shell does not interpret them. When writing this configuration file, quotes for this purpose must not be used. For example, specify additional request header field, do this: </p>
@@ -364,7 +364,7 @@ add-request-header=&quot;foo: bar&quot;
 </pre>
 <p> The options which do not take argument in the command-line <i>take</i> argument in the configuration file. Specify <code>yes</code> as an argument (e.g., <code>http2-proxy=yes</code>). If other string is given, it is ignored. </p>
 <p> To specify private key and certificate file which are given as positional arguments in command-line, use <code>private-key-file</code> and <code>certificate-file</code>. </p>
-<p> <i>&#8211;conf</i> option cannot be used in the configuration file and will be ignored if specified.</dl>
+<p> <i>--conf</i> option cannot be used in the configuration file and will be ignored if specified.</dl>
 <h2>SIGNALS</h2>
 <dl>
 <dt><code>SIGQUIT</code></dt>
@@ -385,35 +385,35 @@ Link: &lt;/css/theme.css&gt;; rel=preload
 <dt>1.</dt>
 <dd> The associated stream must have method &quot;GET&quot; or &quot;POST&quot;. The associated stream&#8217;s status code must be 200. </dd>
 <p> This limitation may be loosened in the future release. </p>
-<p> nghttpx also supports server push if both frontend and backend are HTTP/2 (which implies <i>&#8211;http2-bridge</i> or <i>&#8211;client</i>). In this case, in addition to server push via Link header field, server push from backend is relayed to frontend HTTP/2 session. </p>
-<p> HTTP/2 server push will be disabled if <i>&#8211;http2-proxy</i> or <i>&#8211;client-proxy</i> is used.</dl>
+<p> nghttpx also supports server push if both frontend and backend are HTTP/2 (which implies <i>--http2-bridge</i> or <i>--client</i>). In this case, in addition to server push via Link header field, server push from backend is relayed to frontend HTTP/2 session. </p>
+<p> HTTP/2 server push will be disabled if <i>--http2-proxy</i> or <i>--client-proxy</i> is used.</dl>
 <h2>UNIX DOMAIN SOCKET</h2>
 <p> nghttpx supports UNIX domain socket with a filename for both frontend and backend connections. </p>
 <p> Please note that current nghttpx implementation does not delete a socket with a filename. And on start up, if nghttpx detects that the specified socket already exists in the file system, nghttpx first deletes it. However, if SIGUSR2 is used to execute new binary and both old and new configurations use same filename, new binary does not delete the socket and continues to use it.</p>
 <h2>OCSP STAPLING</h2>
 <p> OCSP query is done using external Python script <code>fetch-ocsp-response</code>, which has been originally developed in Perl as part of h2o project (<i><a rel="nofollow" href="https://github.com/h2o/h2o">https://github.com/h2o/h2o</a></i>), and was translated into Python. </p>
-<p> The script file is usually installed under <code>$(prefix)/share/nghttp2/</code> directory. The actual path to script can be customized using <i>&#8211;fetch-ocsp-response-file</i> option. </p>
+<p> The script file is usually installed under <code>$(prefix)/share/nghttp2/</code> directory. The actual path to script can be customized using <i>--fetch-ocsp-response-file</i> option. </p>
 <p> If OCSP query is failed, previous OCSP response, if any, is continued to be used.</p>
 <h2>TLS SESSION RESUMPTION</h2>
 <p> nghttpx supports TLS session resumption through both session ID and session ticket.</p>
 <h3>SESSION ID RESUMPTION</h3>
 <p> By default, session ID is shared by all worker threads. </p>
-<p> If <i>&#8211;tls-session-cache-memcached</i> is given, nghttpx will insert serialized session data to memcached with <code>nghttpx:tls-session-cache:</code> + lowercased hex string of session ID as a memcached entry key, with expiry time 12 hours. Session timeout is set to 12 hours.</p>
+<p> If <i>--tls-session-cache-memcached</i> is given, nghttpx will insert serialized session data to memcached with <code>nghttpx:tls-session-cache:</code> + lowercased hex string of session ID as a memcached entry key, with expiry time 12 hours. Session timeout is set to 12 hours.</p>
 <h3>TLS SESSION TICKET RESUMPTION</h3>
 <p> By default, session ticket is shared by all worker threads. The automatic key rotation is also enabled by default. Every an hour, new encryption key is generated, and previous encryption key becomes decryption only key. We set session timeout to 12 hours, and thus we keep at most 12 keys. </p>
-<p> If <i>&#8211;tls-ticket-key-memcached</i> is given, encryption keys are retrieved from memcached. nghttpx just reads keys from memcached; one has to deploy key generator program to update keys frequently (e.g., every 1 hour). The example key generator tlsticketupdate.go is available under contrib directory in nghttp2 archive. The memcached entry key is <code>nghttpx:tls-ticket-key</code>. The data format stored in memcached is the binary format described below: </p>
+<p> If <i>--tls-ticket-key-memcached</i> is given, encryption keys are retrieved from memcached. nghttpx just reads keys from memcached; one has to deploy key generator program to update keys frequently (e.g., every 1 hour). The example key generator tlsticketupdate.go is available under contrib directory in nghttp2 archive. The memcached entry key is <code>nghttpx:tls-ticket-key</code>. The data format stored in memcached is the binary format described below: </p>
 <pre><code>
 + -- -- -- -- -- -- --+-- -- -- -+-- -- -- -- -- -- -- --+ | VERSION(4) | LEN(2) | KEY(48 or 80)... + -- -- -- -- -- -- --+-- -- -- -+-- -- -- -- -- -- -- --+^ |
     | |
     +-- -- -- -- -- -- -- -- -- -- -- --+(LEN, KEY)pair can be repeated
 </code></pre>
 <p> All numbers in the above figure is bytes. All integer fields are network byte order. </p>
-<p> First 4 bytes integer VERSION field, which must be 1. The 2 bytes integer LEN field gives the length of following KEY field, which contains key. If <i>&#8211;tls-ticket-key-cipher</i>=aes-128-cbc is used, LEN must be 48. If <i>&#8211;tls-ticket-key-cipher</i>=aes-256-cbc is used, LEN must be 80. LEN and KEY pair can be repeated multiple times to store multiple keys. The key appeared first is used as encryption key. All the remaining keys are used as decryption only. </p>
-<p> If <i>&#8211;tls-ticket-key-file</i> is given, encryption key is read from the given file. In this case, nghttpx does not rotate key automatically. To rotate key, one has to restart nghttpx (see SIGNALS).</p>
+<p> First 4 bytes integer VERSION field, which must be 1. The 2 bytes integer LEN field gives the length of following KEY field, which contains key. If <i>--tls-ticket-key-cipher</i>=aes-128-cbc is used, LEN must be 48. If <i>--tls-ticket-key-cipher</i>=aes-256-cbc is used, LEN must be 80. LEN and KEY pair can be repeated multiple times to store multiple keys. The key appeared first is used as encryption key. All the remaining keys are used as decryption only. </p>
+<p> If <i>--tls-ticket-key-file</i> is given, encryption key is read from the given file. In this case, nghttpx does not rotate key automatically. To rotate key, one has to restart nghttpx (see SIGNALS).</p>
 <h2>MRUBY SCRIPTING</h2>
 <p> <code>WARNING:</code> The current mruby extension API is experimental and not frozen. The API is subject to change in the future release. </p>
 <p> nghttpx allows users to extend its capability using mruby scripts. nghttpx has 2 hook points to execute mruby script: request phase and response phase. The request phase hook is invoked after all request header fields are received from client. The response phase hook is invoked after all response header fields are received from backend server. These hooks allows users to modify header fields, or common HTTP variables, like authority or request path, and even return custom response without forwarding request to backend servers. </p>
-<p> To specify mruby script file, use <i>&#8211;mruby-file</i> option. The script will be evaluated once per thread on startup, and it must instantiate object and evaluate it as the return value (e.g., <code>App.new</code>). This object is called app object. If app object defines <code>on_req</code> method, it is called with <i>Nghttpx::Env</i> object on request hook. Similarly, if app object defines <code>on_resp</code> method, it is called with <i>Nghttpx::Env</i> object on response hook. For each method invocation, user can can access <i>Nghttpx::Request</i> and <i>Nghttpx::Response</i> objects via <i>Nghttpx::Env#req</i> and <i>Nghttpx::Env#resp</i> respectively.</p>
+<p> To specify mruby script file, use <i>--mruby-file</i> option. The script will be evaluated once per thread on startup, and it must instantiate object and evaluate it as the return value (e.g., <code>App.new</code>). This object is called app object. If app object defines <code>on_req</code> method, it is called with <i>Nghttpx::Env</i> object on request hook. Similarly, if app object defines <code>on_resp</code> method, it is called with <i>Nghttpx::Env</i> object on response hook. For each method invocation, user can can access <i>Nghttpx::Request</i> and <i>Nghttpx::Response</i> objects via <i>Nghttpx::Env#req</i> and <i>Nghttpx::Env#resp</i> respectively.</p>
 <dl>
 <dt><code>Nghttpx::REQUEST_PHASE</code></dt>
 <dd> Constant to represent request phase.</dd>

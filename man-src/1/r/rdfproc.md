@@ -35,7 +35,7 @@ description: "rdfproc – Redland RDF processor utility"
 <dd> Set the output FORMAT for sequences of triples, such as from a search (find command) to a Redland serializer. Use -h or -o help to see the full list of supported formats.</dd>
 <dt><code>-p, --password</code></dt>
 <dd> Read the storage option &#8216;password&#8217; from standard input. Terminated by end of line (&#8216;
-&#8217;) or end of file. This is equivalent to setting it using -t or &#8211;storage-options but does not require exposing the password in the argument list.</dd>
+&#8217;) or end of file. This is equivalent to setting it using -t or --storage-options but does not require exposing the password in the argument list.</dd>
 <dt><code>-q, --quiet</code></dt>
 <dd> Suppress informational messages (that go to stderr)</dd>
 <dt><code>-r, --results </code><i>FORMAT</i></dt>
@@ -95,8 +95,8 @@ description: "rdfproc – Redland RDF processor utility"
 <dd> Show one node/all nodes that match triples (<i>SUBJECT</i>, <i>PREDICATE</i>, ?) </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
-<p> RDFPROC_STORAGE_OPTIONS can be set to provide storage options instead of using the option -t, &#8211;storage-options <i>OPTIONS</i>. When both are given, command options are applied last. </p>
-<p> RDFPROC_STORAGE_TYPE can be set to provide a storage type instead of using the option -s, &#8211;storage <i>TYPE</i>. When both are given, the storage type from the command is used.</p>
+<p> RDFPROC_STORAGE_OPTIONS can be set to provide storage options instead of using the option -t, --storage-options <i>OPTIONS</i>. When both are given, command options are applied last. </p>
+<p> RDFPROC_STORAGE_TYPE can be set to provide a storage type instead of using the option -s, --storage <i>TYPE</i>. When both are given, the storage type from the command is used.</p>
 <h2>CONFORMING TO</h2>
 <p> <i>RDF/XML Syntax (Revised)</i>, W3C Recommendation, <a rel="nofollow" href="http://www.w3.org/TR/rdf-syntax-grammar/">http://www.w3.org/TR/rdf-syntax-grammar/</a> </p>
 <p> <i>N-Triples</i>, in <i>RDF Test Cases</i>, Jan Grant and Dave Beckett (eds.) W3C Recommendation, <a rel="nofollow" href="http://www.w3.org/TR/rdf-testcases/#ntriples">http://www.w3.org/TR/rdf-testcases/#ntriples</a></p>

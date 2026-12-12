@@ -10,7 +10,7 @@ description: "bcftools – utilities for variant calling and manipulating VCFs a
 
 <p> bcftools &#8211; utilities for variant calling and manipulating VCFs and BCFs. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>bcftools</code> [&#8211;version|&#8211;version-only] [&#8211;help] [<i>COMMAND</i>] [<i>OPTIONS</i>]</p>
+<p> <code>bcftools</code> [--version|&#8211;version-only] [--help] [<i>COMMAND</i>] [<i>OPTIONS</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> BCFtools is a set of utilities that manipulate variant calls in the Variant Call Format (VCF) and its binary counterpart BCF. All commands work transparently with both VCFs and BCFs, both uncompressed and BGZF-compressed. </p>
 <p> Most commands accept VCF, bgzipped VCF and BCF with filetype detected automatically even when streaming from a pipe. Indexed VCF and BCF will work in all situations. Un-indexed VCF and BCF and streams will work in most, but not all situations. In general, whenever multiple VCFs are read simultaneously, they must be indexed and therefore also compressed. (Note that files with non-standard index names can be accessed as e.g. &quot;bcftools view -r X:2928329 file.vcf.gz##idx##non-standard-index-name&quot;.) </p>
@@ -191,7 +191,7 @@ description: "bcftools – utilities for variant calling and manipulating VCFs a
 <dd> Same as <code>--regions-overlap</code> but for <code>-t/-T</code>.</dd></dl>
 <p> <code>--threads</code> <i>INT</i></p>
 <dl>
-<dd> Use multithreading with <i>INT</i> worker threads. The option is currently used only for the compression of the output stream, only when <i>&#8211;output-type</i> is <i>b</i> or <i>z</i>. Default: 0.</dd></dl>
+<dd> Use multithreading with <i>INT</i> worker threads. The option is currently used only for the compression of the output stream, only when <i>--output-type</i> is <i>b</i> or <i>z</i>. Default: 0.</dd></dl>
 <p> <code>--write-index</code></p>
 <dl>
 <dd> Automatically index the output files. Can be used only for compressed BCF and VCF output.</dd></dl>
@@ -553,7 +553,7 @@ bcftools query - f '%CHROM	%POS	%REF	%ALT	%AN	%AC
 <dl>
 <dd> the HMM probability of transition to another copy number state. Increasing this values leads to smaller and more frequent calls.</dd></dl>
 <h3>bcftools concat <i>[OPTIONS]</i> <i>FILE1</i> <i>FILE2</i> [&#8230;]</h3>
-<p> Concatenate or combine VCF/BCF files. All source files must have the same sample columns appearing in the same order. Can be used, for example, to concatenate chromosome VCFs into one VCF, or combine a SNP VCF and an indel VCF into one. The input files must be sorted by chr and position. The files must be given in the correct order to produce sorted VCF on output unless the <code>-a, --allow-overlaps</code> option is specified. With the &#8211;naive option, the files are concatenated without being recompressed, which is very fast.. </p>
+<p> Concatenate or combine VCF/BCF files. All source files must have the same sample columns appearing in the same order. Can be used, for example, to concatenate chromosome VCFs into one VCF, or combine a SNP VCF and an indel VCF into one. The input files must be sorted by chr and position. The files must be given in the correct order to produce sorted VCF on output unless the <code>-a, --allow-overlaps</code> option is specified. With the --naive option, the files are concatenated without being recompressed, which is very fast.. </p>
 <p> <code>-a, --allow-overlaps</code></p>
 <dl>
 <dd> First coordinate of the next file can precede last record of the current file.</dd></dl>
@@ -588,7 +588,7 @@ bcftools query - f '%CHROM	%POS	%REF	%ALT	%AN	%AC
 <dd> Concatenate VCF or BCF files without recompression. This is very fast but requires that all files are of the same type (all VCF or all BCF) and have the same headers. This is because all tags and chromosome names in the BCF body rely on the order of the contig and tag definitions in the header. A header check compatibility is performed and the program throws an error if it is not safe to use the option.</dd></dl>
 <p> <code>--naive-force</code></p>
 <dl>
-<dd> Same as &#8211;naive, but header compatibility is not checked. Dangerous, use with caution.</dd></dl>
+<dd> Same as --naive, but header compatibility is not checked. Dangerous, use with caution.</dd></dl>
 <p> <code>-o, --output</code> <i>FILE</i></p>
 <dl>
 <dd> see <code>Common Options</code></dd></dl>
@@ -658,7 +658,7 @@ bcftools query - f '%CHROM	%POS	%REF	%ALT	%AN	%AC
 <dd> include only sites for which <i>EXPRESSION</i> is true. For valid expressions see <code>EXPRESSIONS</code>.</dd></dl>
 <p> <code>-I, --iupac-codes</code></p>
 <dl>
-<dd> output variants in the form of IUPAC ambiguity codes determined from FORMAT/GT fields. By default all samples are used and can be subset with -s, &#8211;samples and -S, &#8211;samples-file. Use -s &#8211; to ignore samples and use only the REF and ALT columns. NOTE: prior to version 1.17 the IUPAC codes were determined solely from REF,ALT columns and sample genotypes were not considered.</dd></dl>
+<dd> output variants in the form of IUPAC ambiguity codes determined from FORMAT/GT fields. By default all samples are used and can be subset with -s, --samples and -S, --samples-file. Use -s &#8211; to ignore samples and use only the REF and ALT columns. NOTE: prior to version 1.17 the IUPAC codes were determined solely from REF,ALT columns and sample genotypes were not considered.</dd></dl>
 <p> <code>--mark-del</code> <i>CHAR</i></p>
 <dl>
 <dd> instead of removing sequence, insert CHAR for deletions</dd></dl>
@@ -682,10 +682,10 @@ bcftools query - f '%CHROM	%POS	%REF	%ALT	%AN	%AC
 <dd> write output to a file</dd></dl>
 <p> <code>-s, --samples</code> <i>LIST</i></p>
 <dl>
-<dd> apply variants of the listed samples. See also the option -I, &#8211;iupac-codes</dd></dl>
+<dd> apply variants of the listed samples. See also the option -I, --iupac-codes</dd></dl>
 <p> <code>-S, --samples-file</code> <i>FILE</i></p>
 <dl>
-<dd> apply variants of the samples listed in the file. See also the option -I, &#8211;iupac-codes</dd></dl>
+<dd> apply variants of the samples listed in the file. See also the option -I, --iupac-codes</dd></dl>
 <p> <code>Examples:</code> </p>
 <dl>
 <dd>
@@ -759,7 +759,7 @@ bcftools query - f '%CHROM	%POS	%REF	%ALT	%AN	%AC
  The file .gen and .sample file format are:</dd></dl>
 <dl>
 <dd>
-.gen(with&#8211; 3N6 &#8211;vcf &#8211; ids)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -chr1 1 : 111485207_G_A rsID1 111485207 G A 0 1 0 0 1 0 chr1 1 : 111494194_C_T rsID2 111494194 C T 0 1 0 0 0 1<br/>
+.gen(with&#8211; 3N6 --vcf &#8211; ids)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -chr1 1 : 111485207_G_A rsID1 111485207 G A 0 1 0 0 1 0 chr1 1 : 111494194_C_T rsID2 111494194 C T 0 1 0 0 0 1<br/>
     .gen(with&#8211; vcf &#8211; ids)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -1 : 111485207_G_A rsID1 111485207 G A 0 1 0 0 1 0 1 : 111494194_C_T rsID2 111494194 C T 0 1 0 0 0 1<br/>
     .gen(the default)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;1 : 111485207_G_A 1 : 111485207_G_A 111485207 G A 0 1 0 0 1 0 1 : 111494194_C_T 1 : 111494194_C_T 111494194 C T 0 1 0 0 0 1<br/>
     .sample<br/>
@@ -1188,7 +1188,7 @@ And similarly here, the second is filtered:
 <p> <code>-r, --regions</code> <i>chr</i>|<i>chr:pos</i>|<i>chr:from-to</i>|<i>chr:from-</i>[,&#8230;]</p>
 <dl>
 <dd> Restrict to comma-separated list of regions, see <code>Common Options</code></dd></dl>
-<p> *-R, &#8211;regions-file&#8217; <i>FILE</i></p>
+<p> *-R, --regions-file&#8217; <i>FILE</i></p>
 <dl>
 <dd> Restrict to regions listed in a file, see <code>Common Options</code></dd></dl>
 <p> <code>--regions-overlap</code> <i>0</i>|<i>1</i>|<i>2</i></p>
@@ -1452,7 +1452,7 @@ And similarly here, the second is filtered:
 <p> <code>-D, --full-BAQ</code></p>
 <dl>
 <dd> Run the BAQ algorithm on all reads, not just those in problematic regions. This matches the behaviour for Bcftools 1.12 and earlier. </dd>
-<p> By default mpileup uses heuristics to decide when to apply the BAQ algorithm. Most sequences will not be BAQ adjusted, giving a CPU time closer to &#8211;no-BAQ, but it will still be applied in regions with suspected problematic alignments. This has been tested to work well on single sample data with even allele frequency, but the reliability is unknown for multi-sample calling and for low allele frequency variants so full BAQ is still recommended in those scenarios.</dl>
+<p> By default mpileup uses heuristics to decide when to apply the BAQ algorithm. Most sequences will not be BAQ adjusted, giving a CPU time closer to --no-BAQ, but it will still be applied in regions with suspected problematic alignments. This has been tested to work well on single sample data with even allele frequency, but the reliability is unknown for multi-sample calling and for low allele frequency variants so full BAQ is still recommended in those scenarios.</dl>
 <p> <code>-d, --max-depth</code> <i>INT</i></p>
 <dl>
 <dd> At a position, read maximally <i>INT</i> reads per input file. Note that the original <code>samtools mpileup</code> command had a minimum value of <i>8000/n</i> where <i>n</i> was the number of input files given to mpileup. This means that in <code>samtools mpileup</code> the default was highly likely to be increased and the <code>-d</code> parameter would have an effect only once above the cross-sample minimum of 8000. This behavior was problematic when working with a combination of single- and multi-sample bams, therefore in <code>bcftools mpileup</code> the user is given the full control (and responsibility), and an informative message is printed instead [250]</dd></dl>
@@ -2495,7 +2495,7 @@ Notation : D = Data, AZ = autozygosity, HW = Hardy &#8211; Weinberg(non &#8211; 
 <dl>
 <dd> see <code>Common Options</code>. Note that it is possible to create multiple subsets simultaneously using the <code>split</code> plugin.</dd></dl>
 <h3>Filter options:</h3>
-<p> Note that filter options below dealing with counting the number of alleles will, for speed, first check for the values of AC and AN in the INFO column to avoid parsing all the genotype (FORMAT/GT) fields in the VCF. This means that filters like <i>&#8211;uncalled</i>, &#8211;exclude-uncalled&#8217;, or <i>&#8211;min-af 0.1</i> will be calculated from INFO/AC and INFO/AN when available or FORMAT/GT otherwise. However, it will not attempt to use any other existing field, like INFO/AF for example. For that, use <i>&#8211;exclude AF&lt;0.1</i> instead. </p>
+<p> Note that filter options below dealing with counting the number of alleles will, for speed, first check for the values of AC and AN in the INFO column to avoid parsing all the genotype (FORMAT/GT) fields in the VCF. This means that filters like <i>--uncalled</i>, --exclude-uncalled&#8217;, or <i>--min-af 0.1</i> will be calculated from INFO/AC and INFO/AN when available or FORMAT/GT otherwise. However, it will not attempt to use any other existing field, like INFO/AF for example. For that, use <i>--exclude AF&lt;0.1</i> instead. </p>
 <p> Also note that one must be careful when sample subsetting and filtering is performed in a single command because the order of internal operations can influence the result. For example, the <code>-i/-e</code> filtering is performed before sample removal, but the <code>-P</code> filtering is performed after, and some are inherently ambiguous, for example allele counts can be taken from the INFO column when present but calculated on the fly when absent. Therefore it is strongly recommended to spell out the required order explicitly by separating such commands into two steps. (Make sure to use the <code>-O u</code> option when piping!) </p>
 <p> <code>-c, --min-ac</code> <i>INT</i>[<i>:nref</i>|<i>:alt1</i>|<i>:minor</i>|<i>:major</i>|:&#8217;nonmajor&#8217;]</p>
 <dl>
@@ -2557,11 +2557,11 @@ Notation : D = Data, AZ = autozygosity, HW = Hardy &#8211; Weinberg(non &#8211; 
 <p> <code>-X, --exclude-private</code></p>
 <dl>
 <dd> exclude sites where only the subset samples carry an non-reference allele</dd></dl>
-<h3>bcftools help [<i>COMMAND</i>] | bcftools &#8211;help [<i>COMMAND</i>]</h3>
+<h3>bcftools help [<i>COMMAND</i>] | bcftools --help [<i>COMMAND</i>]</h3>
 <p> Display a brief usage message listing the bcftools commands available. If the name of a command is also given, e.g., bcftools help view, the detailed usage message for that particular command is displayed.</p>
-<h3>bcftools [<i>&#8211;version</i>|<i>-v</i>]</h3>
+<h3>bcftools [<i>--version</i>|<i>-v</i>]</h3>
 <p> Display the version numbers and copyright information for bcftools and the important libraries used by bcftools.</p>
-<h3>bcftools [<i>&#8211;version-only</i>]</h3>
+<h3>bcftools [<i>--version-only</i>]</h3>
 <p> Display the full bcftools version number in a machine-readable format.</p>
 <h2>FILTERING EXPRESSIONS</h2>
 <p> These filtering expressions are accepted by most of the commands. </p>

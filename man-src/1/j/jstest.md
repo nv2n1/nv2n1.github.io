@@ -19,13 +19,13 @@ description: "jstest – joystick test program"
 <dt><code>--normal</code></dt>
 <dd> One-line mode showing immediate status.</dd>
 <dt><code>--old</code></dt>
-<dd> Same as &#8211;normal, using 0.x interface.</dd>
+<dd> Same as --normal, using 0.x interface.</dd>
 <dt><code>--event</code></dt>
 <dd> Prints events as they come in.</dd>
 <dt><code>--nonblock</code></dt>
-<dd> Same as &#8211;event, in nonblocking mode.</dd>
+<dd> Same as --event, in nonblocking mode.</dd>
 <dt><code>--select</code></dt>
-<dd> Same as &#8211;event, using <code><a href="/docs/linux/man/2-select/">select</a></code>(2) call.</dd></dl>
+<dd> Same as --event, using <code><a href="/docs/linux/man/2-select/">select</a></code>(2) call.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-fftest/">fftest</a></code>(1), <code><a href="/docs/linux/man/1-jscal/">jscal</a></code>(1).</p>
 <h2>AUTHOR</h2>

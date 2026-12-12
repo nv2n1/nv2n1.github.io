@@ -15,7 +15,7 @@ description: "yum-changelog"
 <p> <code><a href="/docs/linux/man/1-yum-changelog/">yum-changelog</a>(1)</code> is a Yum plugin for viewing package changelogs before/after updating. yum will invoke <code><a href="/docs/linux/man/1-yum-changelog/">yum-changelog</a>(1)</code> plugin if the <code>--changelog</code> option or the <code>changelog</code> command is used with yum.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;changelog</dt>
+<dt>--changelog</dt>
 <dd> Show changelog delta of updated packages</dd></dl>
 <h2>COMMANDS</h2>
 <dl>

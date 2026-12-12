@@ -9,7 +9,7 @@ description: "bundle-init – Generates a Gemfile into the current working direc
 
 <p><code>bundle-init</code> &#8211; Generates a Gemfile into the current working directory </p>
 <h2>Synopsis</h2>
-<p><code>bundle init</code> [&#8211;gemspec=FILE]</p>
+<p><code>bundle init</code> [--gemspec=FILE]</p>
 <h2>Description</h2>
 <p>Init generates a default [<code>Gemfile(5)</code>][Gemfile(5)] in the current working directory. When adding a [<code>Gemfile(5)</code>][Gemfile(5)] to a gem with a gemspec, the <code>--gemspec</code> option will automatically add each dependency listed in the gemspec file to the newly created [<code>Gemfile(5)</code>][Gemfile(5)].</p>
 <h2>Options</h2>

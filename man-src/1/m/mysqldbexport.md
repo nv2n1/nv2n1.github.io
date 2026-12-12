@@ -74,71 +74,71 @@ mysqldbexport-- server = root[at] server1 : 3306 --format = csv db1-- export = d
 OPTIONS </p>
 <p> <code>mysqldbexport</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;bulk-insert, -b </dd>
+<dd> &bull; --bulk-insert, -b </dd>
 <p> Use bulk insert statements for data.</dl>
 <dl>
-<dd> &bull; &#8211;comment-rpl </dd>
+<dd> &bull; --comment-rpl </dd>
 <p> Place the replication statements in comment statements. Valid only with the <code>--rpl</code> option.</dl>
 <dl>
-<dd> &bull; &#8211;display=&lt;display&gt;, -d&lt;display&gt; </dd>
+<dd> &bull; --display=&lt;display&gt;, -d&lt;display&gt; </dd>
 <p> Control the number of columns shown. Permitted display values are <code>brief</code> (minimal columns for object creation), <code>full* (all columns), and **names</code> (only object names; not valid for <code>--format=sql</code>). The default is <code>brief</code>.</dl>
 <dl>
-<dd> &bull; &#8211;exclude=&lt;exclude&gt;, -x&lt;exclude&gt; </dd>
+<dd> &bull; --exclude=&lt;exclude&gt;, -x&lt;exclude&gt; </dd>
 <p> Exclude one or more objects from the operation using either a specific name such as db1.t1 or a search pattern. Use this option multiple times to specify multiple exclusions. By default, patterns use <code>LIKE</code> matching. With the <code>--regexp</code> option, patterns use <code>REGEXP</code> matching. </p>
 <p> This option does not apply to grants.</dl>
 <dl>
-<dd> &bull; &#8211;export=&lt;export&gt;, -e&lt;export&gt; </dd>
+<dd> &bull; --export=&lt;export&gt;, -e&lt;export&gt; </dd>
 <p> Specify the export format. Permitted format values are <code>definitions</code> = export only the definitions (metadata) for the objects in the database list, <code>data</code> = export only the table data for the tables in the database list, and <code>both</code> = export the definitions and the data. The default is <code>definitions</code>.</dl>
 <dl>
-<dd> &bull; &#8211;file-per-table </dd>
+<dd> &bull; --file-per-table </dd>
 <p> Write table data to separate files. This is Valid only if the export output includes data (that is, if <code>--export=data</code> or <code>--export=both</code> are given). This option produces files named <i>db_name</i>.*tbl_name*.*format*. For example, a <code>csv</code> export of two tables named t1 and t2 in database d1, results in files named db1.t1.csv and db1.t2.csv. If table definitions are included in the export, they are written to stdout as usual.</dl>
 <dl>
-<dd> &bull; &#8211;format=&lt;format&gt;, -f&lt;format&gt; </dd>
+<dd> &bull; --format=&lt;format&gt;, -f&lt;format&gt; </dd>
 <p> Specify the output display format. Permitted format values are <code>sql</code>, <code>grid</code>, <code>tab</code>, <code>csv</code>, and <code>vertical</code>. The default is <code>sql</code>.</dl>
 <dl>
-<dd> &bull; &#8211;locking=&lt;locking&gt; </dd>
+<dd> &bull; --locking=&lt;locking&gt; </dd>
 <p> Choose the lock type for the operation. Permitted lock values are <code>no-locks</code> (do not use any table locks), <code>lock-all</code> (use table locks but no transaction and no consistent read), and <code>snapshot</code> (consistent read using a single transaction). The default is <code>snapshot</code>.</dl>
 <dl>
-<dd> &bull; &#8211;no-headers, -h </dd>
+<dd> &bull; --no-headers, -h </dd>
 <p> Do not display column headers. This option applies only for <code>csv</code> and <code>tab</code> output.</dl>
 <dl>
-<dd> &bull; &#8211;quiet, -q </dd>
+<dd> &bull; --quiet, -q </dd>
 <p> Turn off all messages for quiet execution.</dl>
 <dl>
-<dd> &bull; &#8211;regexp, &#8211;basic-regexp, -G </dd>
+<dd> &bull; --regexp, --basic-regexp, -G </dd>
 <p> Perform pattern matches using the <code>REGEXP</code> operator. The default is to use <code>LIKE</code> for matching.</dl>
 <dl>
-<dd> &bull; &#8211;rpl=&lt;dump_option&gt;, &#8211;replication=&lt;dump_option&gt; </dd>
+<dd> &bull; --rpl=&lt;dump_option&gt;, --replication=&lt;dump_option&gt; </dd>
 <p> Include replication information. Permitted values are <code>master</code> (include the <code>CHANGE MASTER</code> statement using the source server as the master), <code>slave</code> (include the <code>CHANGE MASTER</code> statement using the destination server&#8217;s master information), and <code>both</code> (include the <code>master</code> and <code>slave</code> options where applicable).</dl>
 <dl>
-<dd> &bull; &#8211;rpl-file=RPL_FILE, &#8211;replication-file=RPL_FILE </dd>
+<dd> &bull; --rpl-file=RPL_FILE, --replication-file=RPL_FILE </dd>
 <p> The path and file name where the generated replication information should be written. Valid only with the <code>--rpl</code> option.</dl>
 <dl>
-<dd> &bull; &#8211;rpl-user=&lt;replication_user&gt; </dd>
+<dd> &bull; --rpl-user=&lt;replication_user&gt; </dd>
 <p> The user and password for the replication user requirement, in the format: &lt;<i>user</i>&gt;[:&lt;<i>password</i>&gt;] or &lt;<i>login-path</i>&gt;. For example, rpl:passwd. The default is None.</dl>
 <dl>
-<dd> &bull; &#8211;server=&lt;server&gt; </dd>
+<dd> &bull; --server=&lt;server&gt; </dd>
 <p> Connection information for the server in &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[::&lt;<i>port</i>&gt;][::&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;skip=&lt;skip-objects&gt; </dd>
+<dd> &bull; --skip=&lt;skip-objects&gt; </dd>
 <p> Specify objects to skip in the operation as a comma-separated list (no spaces). Permitted values are <code>CREATE_DB</code>, <code>DATA</code>, <code>EVENTS</code>, <code>FUNCTIONS</code>, <code>GRANTS</code>, <code>PROCEDURES</code>, <code>TABLES</code>, <code>TRIGGERS</code>, and <code>VIEWS</code>.</dl>
 <dl>
-<dd> &bull; &#8211;skip-blobs </dd>
+<dd> &bull; --skip-blobs </dd>
 <p> Do not export BLOB data.</dl>
 <dl>
-<dd> &bull; &#8211;skip-gtid </dd>
+<dd> &bull; --skip-gtid </dd>
 <p> Skip creation of GTID_PURGED statements.</dl>
 <dl>
-<dd> &bull; &#8211;all </dd>
+<dd> &bull; --all </dd>
 <p> Generate an export file with all of the databases and the GTIDs executed to that point.</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> You must provide connection parameters (user, host, password, and so forth) for an account that has the appropriate privileges to access all objects in the operation. </p>

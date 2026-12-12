@@ -21,9 +21,9 @@ description: "Geany — a small and lightweight IDE"
 <dd> A space-separated list of filenames. Absolute and relative filenames can be used. Geany also recognises line and column information when appended to the filename with colons, e.g. &quot;geany foo.bar:10:5&quot; will open the file foo.bar and place the cursor in line 10 at column 5.</dd>
 <dd> Projects can also be opened but a project file (*.geany) must be the first non-option argument. All additionally given files are ignored.</dd>
 <dt> <code>+number</code></dt>
-<dd> Set initial line <i>number</i> for the first opened file (same as &#8211;line, do not put a space between the + sign and the number). E.g. &quot;geany +7 foo.bar&quot; will open the file foo.bar and place the cursor in line 7.</dd>
+<dd> Set initial line <i>number</i> for the first opened file (same as --line, do not put a space between the + sign and the number). E.g. &quot;geany +7 foo.bar&quot; will open the file foo.bar and place the cursor in line 7.</dd>
 <dt> <code>--column</code></dt>
-<dd> Set initial column number for the first opened file (useful in conjunction with &#8211;line).</dd>
+<dd> Set initial column number for the first opened file (useful in conjunction with --line).</dd>
 <dt><code>-c</code>, <code>--config</code></dt>
 <dd> Use an alternate configuration directory. Default configuration directory is ~/.config/geany/ and there resides geany.conf and some template files.</dd>
 <dt> <code>--ft-names</code></dt>

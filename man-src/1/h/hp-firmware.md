@@ -16,27 +16,27 @@ description: "hp-firmware – Firmware Download Utility"
 <h2>PRINTER|DEVICE-URI</h2>
 <dl>
 <dt>To specify a device-URI:</dt>
-<dd> -d&lt;device-uri&gt; or &#8211;device=&lt;device-uri&gt;</dd>
+<dd> -d&lt;device-uri&gt; or --device=&lt;device-uri&gt;</dd>
 <dt>To specify a CUPS printer:</dt>
-<dd> -p&lt;printer&gt; or &#8211;printer=&lt;printer&gt;</dd></dl>
+<dd> -p&lt;printer&gt; or --printer=&lt;printer&gt;</dd></dl>
 <h2>MODE</h2>
 <dl>
 <dt>Run in interactive mode:</dt>
-<dd> -i or &#8211;interactive</dd>
+<dd> -i or --interactive</dd>
 <dt>Run in non-interactive mode:</dt>
-<dd> -n or &#8211;non-interactive</dd></dl>
+<dd> -n or --non-interactive</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd>
+<dd> -h or --help</dd>
 <dt>Use USB IDs to specify printer:</dt>
 <dd> -s bbb:ddd, where bbb is the USB bus ID and ddd is the USB device ID. The &#8216;:&#8217; and all leading zeroes must be present.</dd>
 <dt>Seconds to delay before download:</dt>
-<dd> -y&lt;secs&gt; or &#8211;delay=&lt;secs&gt; (float value, e.g. 0.5)</dd></dl>
+<dd> -y&lt;secs&gt; or --delay=&lt;secs&gt; (float value, e.g. 0.5)</dd></dl>
 <h2>SEE ALSO</h2>
 <p> hp-plugin hp-toolbox</p>
 <h2>AUTHOR</h2>

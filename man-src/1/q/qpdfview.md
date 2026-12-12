@@ -15,17 +15,17 @@ description: "qpdfview – tabbed document viewer"
 <p> <code>qpdfview</code> is a simple viewer for document files in the portable document format (PDF). It uses the Poppler library for rendering and the Qt toolkit for its interface.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Displays usage information.</dd>
-<dt>&#8211;quiet</dt>
+<dt>--quiet</dt>
 <dd> Suppresses warning messages which are displayed if the program fails to open a file.</dd>
-<dt>&#8211;search text</dt>
+<dt>--search text</dt>
 <dd> Initiates a search for <i>text</i> in the current tab.</dd>
-<dt>&#8211;unique</dt>
+<dt>--unique</dt>
 <dd> If an instance of qpdfview is started with this option, any files that are opened using this option afterwards, are opened as tabs in the original window. If a file is already opened in a tab of the original window, it is merely reloaded.</dd>
-<dt>&#8211;instance name</dt>
+<dt>--instance name</dt>
 <dd> Uses <i>name</i> as the name of the instance contacted or created using the &quot;&#8211;unique&quot; option. This allows one to run multiple instances and remotely open and refresh tabs in any of them by passing the instance name. The argument must only contain the characters &quot;[A-Z][a-z][0-9]_&quot; and must not begin with a digit.</dd>
-<dt>&#8211;choose-instance</dt>
+<dt>--choose-instance</dt>
 <dd> Can be combined with the &quot;&#8211;unique&quot; option to display a dialog at start-up where the instance name can be chosen with all instances that have tabs stored as suggestions.</dd>
 <dt>[file[#page]]</dt>
 <dd> <i>file</i> specifies the file to open. The optional parameter <i>page</i> opens the file at the given page. Multiple files will be opened in separate tabs.</dd>

@@ -9,9 +9,9 @@ description: "scap-as-rpm – manual page for scap-as-rpm"
 
 <p>scap-as-rpm &#8211; manual page for scap-as-rpm</p>
 <h2>Description</h2>
-<p>usage: scap-as-rpm [-h] [&#8211;pkg-name PKG_NAME] [&#8211;pkg-version PKG_VERSION]</p>
+<p>usage: scap-as-rpm [-h] [--pkg-name PKG_NAME] [--pkg-version PKG_VERSION]</p>
 <dl>
-<dd>[&#8211;pkg-release PKG_RELEASE] [&#8211;pkg-summary PKG_SUMMARY] [&#8211;pkg-license PKG_LICENSE] [&#8211;pkg-scap-location PKG_SCAP_LOCATION] [&#8211;rpm-destination RPM_DESTINATION] [&#8211;srpm-destination SRPM_DESTINATION] FILE [FILE &#8230;]</dd></dl>
+<dd>[--pkg-release PKG_RELEASE] [--pkg-summary PKG_SUMMARY] [--pkg-license PKG_LICENSE] [--pkg-scap-location PKG_SCAP_LOCATION] [--rpm-destination RPM_DESTINATION] [--srpm-destination SRPM_DESTINATION] FILE [FILE &#8230;]</dd></dl>
 <p> Takes given SCAP input(s) and makes an RPM package that contains them. The result RPM can be installed using # yum install ./package-name-1-1.rpm which will put the contents into <i>/usr/share/xml/scap</i>. No dependency on openscap or scapworkbench is enforced in the output package so you can use any SCAP-capable scanner to evaluate the content.</p>
 <h3>positional arguments:</h3>
 <dl>

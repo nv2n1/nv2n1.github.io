@@ -11,7 +11,7 @@ description: "mktap – create twisted.servers"
 <p> mktap &#8211; create twisted.servers</p>
 <h2>SYNOPSIS</h2>
 <p> <code>mktap</code> [<i>options</i>] <i>apptype</i> [<i>application_option</i>]&#8230; </p>
-<p> <code>mktap</code> <i>apptype</i> &#8211;help</p>
+<p> <code>mktap</code> <i>apptype</i> --help</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>--help</code> prints out a usage message to standard output.</p>
 <dl>
@@ -53,7 +53,7 @@ description: "mktap – create twisted.servers"
 <dt><code>-p</code>, <code>--port</code> <i>&lt;port&gt;</i></dt>
 <dd> &lt;port&gt; is a number representing which port you want to start the server on.</dd>
 <dt><code>-m</code>, <code>--mime_type</code> <i>&lt;mimetype&gt;</i></dt>
-<dd> &lt;mimetype&gt; is the default MIME type to use for files in a &#8211;path web server when none can be determined for a particular extension. The default is &#8216;text/html&#8217;.</dd>
+<dd> &lt;mimetype&gt; is the default MIME type to use for files in a --path web server when none can be determined for a particular extension. The default is &#8216;text/html&#8217;.</dd>
 <dt><code>--allow_ignore_ext</code></dt>
 <dd> Specify whether or not a request for &#8216;foo&#8217; should return &#8216;foo.ext&#8217;. Default is off.</dd>
 <dt><code>--ignore-ext</code> <i>.&lt;extension&gt;</i></dt>

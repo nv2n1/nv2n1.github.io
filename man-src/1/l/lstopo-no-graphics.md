@@ -120,9 +120,9 @@ description: "lstopo, lstopo-no-graphics, hwloc-ls – Show the topology of the 
 <dt><code>svg</code></dt>
 <dd> If lstopo was compiled with the proper support, lstopo outputs an SVG representation of the map.</dd>
 <dt><code>synthetic</code></dt>
-<dd> If the topology is symmetric (which requires that the root object has its symmetric_subtree field set), lstopo outputs a synthetic description string. This output may be reused as an input synthetic topology description later. Note that I/O devices often cause topology asymmetry. Adding &#8211;no-io may then be useful when the synthetic export fails. See also the Synthetic topologies section in the documentation.</dd>
+<dd> If the topology is symmetric (which requires that the root object has its symmetric_subtree field set), lstopo outputs a synthetic description string. This output may be reused as an input synthetic topology description later. Note that I/O devices often cause topology asymmetry. Adding --no-io may then be useful when the synthetic export fails. See also the Synthetic topologies section in the documentation.</dd>
 <dt><code>xml</code></dt>
-<dd> If lstopo was compiled with the proper support, lstopo outputs an XML representation of the map. It may be reused later, even on another machine, with lstopo &#8211;input, the HWLOC_XMLFILE environment variable, or the hwloc_topology_set_xml() function. </dd>
+<dd> If lstopo was compiled with the proper support, lstopo outputs an XML representation of the map. It may be reused later, even on another machine, with lstopo --input, the HWLOC_XMLFILE environment variable, or the hwloc_topology_set_xml() function. </dd>
 </dl>
 <p> The following special names may be used:</p>
 <dl>
@@ -133,7 +133,7 @@ description: "lstopo, lstopo-no-graphics, hwloc-ls – Show the topology of the 
 <dt><code>-.&lt;format&gt;</code></dt>
 <dd> If the entire filename is &quot;-.&lt;format&gt;&quot;, lstopo behaves as if &quot;&#8211;of &lt;format&gt; -&quot; was given, which means a file of the given format is sent to the standard output. </dd>
 </dl>
-<p> See the output of &quot;lstopo &#8211;help&quot; for a specific list of what graphical output formats are supported in your hwloc installation.</p>
+<p> See the output of &quot;lstopo --help&quot; for a specific list of what graphical output formats are supported in your hwloc installation.</p>
 <h2>COLORS</h2>
 <p> Individual CPUs are colored in the graphical output formats to indicate different characteristics:</p>
 <dl>
@@ -164,7 +164,7 @@ description: "lstopo, lstopo-no-graphics, hwloc-ls – Show the topology of the 
 &nbsp;hwloc-annotate save.xml save.xml core:all info lstopoStyle&nbsp;&quot;Background=#0000ff;Text=#ffffff&quot;<br/>
 &nbsp;lstopo -i save.xml </code></p>
 <h2>LAYOUT</h2>
-<p> In its graphical output, lstopo uses simple rectangular heuristics to try to achieve a 4/3 ratio between width and height. However, in the particular case of NUMA nodes, the layout is always a flat rectangle, to avoid letting the user believe any particular NUMA topology (lstopo is not able to render that yet). The layout of a level may be changed with &#8211;vert, &#8211;horiz, and &#8211;rect.</p>
+<p> In its graphical output, lstopo uses simple rectangular heuristics to try to achieve a 4/3 ratio between width and height. However, in the particular case of NUMA nodes, the layout is always a flat rectangle, to avoid letting the user believe any particular NUMA topology (lstopo is not able to render that yet). The layout of a level may be changed with --vert, --horiz, and --rect.</p>
 <h2>EXAMPLES</h2>
 <p> To display the machine topology in textual mode: </p>
 <p>&nbsp;lstopo-no-graphics </p>
@@ -177,30 +177,30 @@ description: "lstopo, lstopo-no-graphics, hwloc-ls – Show the topology of the 
 <p> To export an XML file on a machine and later display the corresponding graphical output on another machine: </p>
 <p>&nbsp;machine1$&nbsp;lstopo file.xml<br/>
 &nbsp;&lt;transfer file.xml from machine1 to machine2&gt;<br/>
-&nbsp;machine2$&nbsp;lstopo &#8211;input file.xml </p>
+&nbsp;machine2$&nbsp;lstopo --input file.xml </p>
 <p> To save the current machine topology to XML and later reload it faster while still considering it as the current machine: </p>
 <p>$&nbsp;lstopo file.xml<br/>
 &lt;&#8230;&gt;<br/>
-$&nbsp;lstopo &#8211;input file.xml &#8211;thissystem </p>
+$&nbsp;lstopo --input file.xml --thissystem </p>
 <p> To restrict an XML topology to only physical processors 0, 1, 4 and 5: </p>
-<p>&nbsp;lstopo &#8211;input file.xml &#8211;restrict 0x33 newfile.xml </p>
+<p>&nbsp;lstopo --input file.xml --restrict 0x33 newfile.xml </p>
 <p> To restrict an XML topology to only numa node whose logical index is 1: </p>
-<p>&nbsp;lstopo &#8211;input file.xml &#8211;restrict&nbsp;$(hwloc-calc &#8211;input file.xml node:1)&nbsp;newfile.xml </p>
+<p>&nbsp;lstopo --input file.xml --restrict&nbsp;$(hwloc-calc --input file.xml node:1)&nbsp;newfile.xml </p>
 <p> To display a summary of the topology: </p>
 <p>&nbsp;lstopo -s </p>
 <p> To get more details about the topology: </p>
 <p>&nbsp;lstopo -v </p>
 <p> To only show cores: </p>
-<p>&nbsp;lstopo &#8211;only core </p>
+<p>&nbsp;lstopo --only core </p>
 <p> To show cpusets: </p>
-<p>&nbsp;lstopo &#8211;cpuset </p>
+<p>&nbsp;lstopo --cpuset </p>
 <p> To only show the cpusets of package: </p>
-<p>&nbsp;lstopo &#8211;only package &#8211;cpuset-only </p>
+<p>&nbsp;lstopo --only package --cpuset-only </p>
 <p> Simulate a fake hierarchy; this example shows with 2 NUMA nodes of 2 processor units: </p>
-<p>&nbsp;lstopo &#8211;input&nbsp;&quot;n:2 2&quot; </p>
+<p>&nbsp;lstopo --input&nbsp;&quot;n:2 2&quot; </p>
 <p> To count the number of logical processors in the system </p>
-<p>lstopo &#8211;only pu | wc -l </p>
+<p>lstopo --only pu | wc -l </p>
 <p> To append the kernel release and version to the graphical legend: </p>
-<p>lstopo &#8211;append-legend&nbsp;&quot;Kernel release:&nbsp;$(uname -r)&quot;&nbsp;&#8211;append-legend&nbsp;&quot;Kernel version:&nbsp;$(uname -v)&quot; </p>
+<p>lstopo --append-legend&nbsp;&quot;Kernel release:&nbsp;$(uname -r)&quot;&nbsp;&#8211;append-legend&nbsp;&quot;Kernel version:&nbsp;$(uname -v)&quot; </p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/7-hwloc/">hwloc</a>(7), <a href="/docs/linux/man/1-hwloc-info/">hwloc-info</a>(1), <a href="/docs/linux/man/1-hwloc-bind/">hwloc-bind</a>(1), <a href="/docs/linux/man/1-hwloc-annotate/">hwloc-annotate</a>(1), <a href="/docs/linux/man/1-hwloc-ps/">hwloc-ps</a>(1), <a href="/docs/linux/man/1-hwloc-gather-topology/">hwloc-gather-topology</a>(1) </p>

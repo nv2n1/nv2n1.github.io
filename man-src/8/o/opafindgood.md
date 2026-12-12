@@ -27,7 +27,7 @@ description: "opafindgood Checks for hosts that are able to be pinged, accessed 
  [-p <i>ports</i>] [-T <i>timelimit</i>]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text.</dd>
 <dt>-R</dt>
 <dd>Skips the running test (SSH). Recommended if password-less SSH is not set up.</dd>

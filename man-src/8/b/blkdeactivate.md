@@ -60,7 +60,7 @@ description: "blkdeactivate — utility to deactivate block devices"
 <dt><code>-u</code>, <code>--umount</code></dt>
 <dd>Unmount a mounted device before trying to deactivate it. Without this option used, a device that is mounted is not deactivated.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
-<dd>Run in verbose mode. Use &#8211;vv for even more verbose mode.</dd></dl>
+<dd>Run in verbose mode. Use --vv for even more verbose mode.</dd></dl>
 <h2>Examples</h2>
 <p>Deactivate all supported block devices found in the system, skipping mounted devices. # <code>blkdeactivate</code> </p>
 <p> Deactivate all supported block devices found in the system, unmounting any mounted devices first, if possible. # <code>blkdeactivate -u</code> </p>

@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongimcv_pki-verify/"
 description: "pki –verify – Verify a certificate using a CA certificate"
 ---
 
-<p>pki &#8211;verify &#8211; Verify a certificate using a CA certificate</p>
+<p>pki --verify &#8211; Verify a certificate using a CA certificate</p>
 <h2>Synopsis</h2>
 <p>[ <code>--in </code><i>file</i> ] [ <code>--cacert </code><i>file</i> ] [ <code>--debug </code><i>level</i> ] [ <code>--online</code> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>

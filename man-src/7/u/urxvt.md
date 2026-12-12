@@ -2277,14 +2277,14 @@ printf '\33]2;%s' &quot;new window title&quot;</code></pre>
 <p>General hint: if you get compile errors, then likely your configuration hasn&#8217;t been tested well. Either try with <tt>&quot;--enable-everything&quot;</tt> or use the default configuration (i.e. no <tt>&quot;--enable-xxx&quot;</tt> or <tt>&quot;--disable-xxx&quot;</tt> switches). Of course, you should always report when a combination doesn&#8217;t work, so it can be fixed. Marc Lehmann &lt;rxvt [at] schmorp.de&gt;. </p>
 <p> All</p>
 <dl>
-<dt>&#8211;enable-everything</dt>
+<dt>--enable-everything</dt>
 <dd>Add (or remove) support for all non-multichoice options listed in <tt>&quot;./configure --help&quot;</tt>, except for <tt>&quot;--enable-assert&quot;</tt> and <tt>&quot;--enable-256-color&quot;</tt>. </dd>
 <p> You can specify this and then disable options you do not like by <i>following</i> this with the appropriate <tt>&quot;--disable-...&quot;</tt> arguments, or you can start with a minimal configuration by specifying <tt>&quot;--disable-everything&quot;</tt> and than adding just the <tt>&quot;--enable-...&quot;</tt> arguments you want.</p>
-<dt>&#8211;enable-xft (default: on)</dt>
+<dt>--enable-xft (default: on)</dt>
 <dd>Add support for Xft (anti-aliased, among others) fonts. Xft fonts are slower and require lots of memory, but as long as you don&#8217;t use them, you don&#8217;t pay for them.</dd>
-<dt>&#8211;enable-font-styles (default: on)</dt>
+<dt>--enable-font-styles (default: on)</dt>
 <dd>Add support for <code>bold</code>, <i>italic</i> and bold italic font styles. The fonts can be set manually or automatically.</dd>
-<dt>&#8211;with-codesets=CS,&#8230; (default: all)</dt>
+<dt>--with-codesets=CS,&#8230; (default: all)</dt>
 <dd>Compile in support for additional codeset (encoding) groups (<tt>&quot;eu&quot;</tt>, <tt>&quot;vn&quot;</tt> are always compiled in, which includes most 8-bit character sets). These codeset tables are used for driving X11 core fonts, they are not required for Xft fonts, although having them compiled in lets rxvt-unicode choose replacement fonts more intelligently. Compiling them in will make your binary bigger (all of together cost about 700kB), but it doesn&#8217;t increase memory usage unless you use a font requiring one of these encodings. </dd>
 <table>
 <tr VALIGN=top>
@@ -2318,52 +2318,52 @@ printf '\33]2;%s' &quot;new window title&quot;</code></pre>
 </td>
 </tr>
 </table>
-<dt>&#8211;enable-xim (default: on)</dt>
+<dt>--enable-xim (default: on)</dt>
 <dd>Add support for XIM (X Input Method) protocol. This allows using alternative input methods (e.g. kinput2) and will also correctly set up the input for people using dead keys or compose keys.</dd>
-<dt>&#8211;enable-unicode3 (default: off)</dt>
+<dt>--enable-unicode3 (default: off)</dt>
 <dd>Recommended to stay off unless you really need non-BMP characters. </dd>
 <p> Enable direct support for displaying unicode codepoints above 65535 (the basic multilingual page). This increases storage requirements per character from 2 to 4 bytes. X11 fonts do not yet support these extra characters, but Xft does. </p>
 <p> Please note that rxvt-unicode can store unicode code points &gt;65535 even without this flag, but the number of such characters is limited to a few thousand (shared with combining characters, see next switch), and right now rxvt-unicode cannot display them (input/output and cut&amp;paste still work, though).</p>
-<dt>&#8211;enable-combining (default: on)</dt>
+<dt>--enable-combining (default: on)</dt>
 <dd>Enable automatic composition of combining characters into composite characters. This is required for proper viewing of text where accents are encoded as separate unicode characters. This is done by using precomposed characters when available or creating new pseudo-characters when no precomposed form exists. </dd>
-<p> Without &#8211;enable-unicode3, the number of additional precomposed characters is somewhat limited (the 6400 private use characters will be (ab-)used). With &#8211;enable-unicode3, no practical limit exists. </p>
-<p> This option will also enable storage (but not display) of characters beyond plane 0 (&gt;65535) when &#8211;enable-unicode3 was not specified. </p>
+<p> Without --enable-unicode3, the number of additional precomposed characters is somewhat limited (the 6400 private use characters will be (ab-)used). With --enable-unicode3, no practical limit exists. </p>
+<p> This option will also enable storage (but not display) of characters beyond plane 0 (&gt;65535) when --enable-unicode3 was not specified. </p>
 <p> The combining table also contains entries for arabic presentation forms, but these are not currently used. Bug me if you want these to be used (and tell me how these are to be used&#8230;).</p>
-<dt>&#8211;enable-fallback[=CLASS] (default: Rxvt)</dt>
-<dd>When reading resource settings, also read settings for class CLASS. To disable resource fallback use &#8211;disable-fallback.</dd>
-<dt>&#8211;with-res-name=NAME (default: urxvt)</dt>
-<dd>Use the given name as default application name when reading resources. Specify &#8211;with-res-name=rxvt to replace rxvt.</dd>
-<dt>&#8211;with-res-class=CLASS (default: URxvt)</dt>
-<dd>Use the given class as default application class when reading resources. Specify &#8211;with-res-class=Rxvt to replace rxvt.</dd>
-<dt>&#8211;enable-utmp (default: on)</dt>
+<dt>--enable-fallback[=CLASS] (default: Rxvt)</dt>
+<dd>When reading resource settings, also read settings for class CLASS. To disable resource fallback use --disable-fallback.</dd>
+<dt>--with-res-name=NAME (default: urxvt)</dt>
+<dd>Use the given name as default application name when reading resources. Specify --with-res-name=rxvt to replace rxvt.</dd>
+<dt>--with-res-class=CLASS (default: URxvt)</dt>
+<dd>Use the given class as default application class when reading resources. Specify --with-res-class=Rxvt to replace rxvt.</dd>
+<dt>--enable-utmp (default: on)</dt>
 <dd>Write user and tty to utmp file (used by programs like <i>w</i>) at start of rxvt execution and delete information when rxvt exits.</dd>
-<dt>&#8211;enable-wtmp (default: on)</dt>
-<dd>Write user and tty to wtmp file (used by programs like <i>last</i>) at start of rxvt execution and write logout when rxvt exits. This option requires &#8211;enable-utmp to also be specified.</dd>
-<dt>&#8211;enable-lastlog (default: on)</dt>
-<dd>Write user and tty to lastlog file (used by programs like <i>lastlogin</i>) at start of rxvt execution. This option requires &#8211;enable-utmp to also be specified.</dd>
-<dt>&#8211;enable-pixbuf (default: on)</dt>
+<dt>--enable-wtmp (default: on)</dt>
+<dd>Write user and tty to wtmp file (used by programs like <i>last</i>) at start of rxvt execution and write logout when rxvt exits. This option requires --enable-utmp to also be specified.</dd>
+<dt>--enable-lastlog (default: on)</dt>
+<dd>Write user and tty to lastlog file (used by programs like <i>lastlogin</i>) at start of rxvt execution. This option requires --enable-utmp to also be specified.</dd>
+<dt>--enable-pixbuf (default: on)</dt>
 <dd>Add support for GDK-PixBuf to be used for background images. It adds support for many file formats including JPG, PNG, TIFF, GIF, XPM, BMP, ICO and TGA.</dd>
-<dt>&#8211;enable-startup-notification (default: on)</dt>
+<dt>--enable-startup-notification (default: on)</dt>
 <dd>Add support for freedesktop startup notifications. This allows window managers to display some kind of progress indicator during startup.</dd>
-<dt>&#8211;enable-transparency (default: on)</dt>
+<dt>--enable-transparency (default: on)</dt>
 <dd>Add support for using the root pixmap as background to simulate transparency. Note that this feature depends on libXrender and on the availability of the RENDER extension in the X server.</dd>
-<dt>&#8211;enable-fading (default: on)</dt>
+<dt>--enable-fading (default: on)</dt>
 <dd>Add support for fading the text when focus is lost.</dd>
-<dt>&#8211;enable-rxvt-scroll (default: on)</dt>
+<dt>--enable-rxvt-scroll (default: on)</dt>
 <dd>Add support for the original rxvt scrollbar.</dd>
-<dt>&#8211;enable-next-scroll (default: on)</dt>
+<dt>--enable-next-scroll (default: on)</dt>
 <dd>Add support for a NeXT-like scrollbar.</dd>
-<dt>&#8211;enable-xterm-scroll (default: on)</dt>
+<dt>--enable-xterm-scroll (default: on)</dt>
 <dd>Add support for an Xterm-like scrollbar.</dd>
-<dt>&#8211;disable-backspace-key</dt>
+<dt>--disable-backspace-key</dt>
 <dd>Removes any handling of the backspace key by us &#8211; let the X server do it.</dd>
-<dt>&#8211;disable-delete-key</dt>
+<dt>--disable-delete-key</dt>
 <dd>Removes any handling of the delete key by us &#8211; let the X server do it.</dd>
-<dt>&#8211;disable-resources</dt>
+<dt>--disable-resources</dt>
 <dd>Removes any support for resource checking.</dd>
-<dt>&#8211;disable-swapscreen</dt>
+<dt>--disable-swapscreen</dt>
 <dd>Remove support for secondary/swap screen.</dd>
-<dt>&#8211;enable-frills (default: on)</dt>
+<dt>--enable-frills (default: on)</dt>
 <dd>Add support for many small features that are not essential but nice to have. Normally you want this, but for very small binaries you may want to disable this. </dd>
 <p> A non-exhaustive list of features enabled by <tt>&quot;--enable-frills&quot;</tt> (possibly in combination with other switches) is: </p>
 <pre> MWM-hints
@@ -2398,37 +2398,37 @@ printf '\33]2;%s' &quot;new window title&quot;</code></pre>
  rectangular selections
  trailing space removal for selections
  verbose X error handling</pre>
-<dt>&#8211;enable-iso14755 (default: on)</dt>
+<dt>--enable-iso14755 (default: on)</dt>
 <dd>Enable extended ISO 14755 support (see <a href="/docs/linux/man/1-urxvt/">urxvt</a>(1)). Basic support (section 5.1) is enabled by <tt>&quot;--enable-frills&quot;</tt>, while support for 5.2, 5.3 and 5.4 is enabled with this switch.</dd>
-<dt>&#8211;enable-keepscrolling (default: on)</dt>
+<dt>--enable-keepscrolling (default: on)</dt>
 <dd>Add support for continual scrolling of the display when you hold the mouse button down on a scrollbar arrow.</dd>
-<dt>&#8211;enable-selectionscrolling (default: on)</dt>
+<dt>--enable-selectionscrolling (default: on)</dt>
 <dd>Add support for scrolling when the selection moves to the top or bottom of the screen.</dd>
-<dt>&#8211;enable-mousewheel (default: on)</dt>
+<dt>--enable-mousewheel (default: on)</dt>
 <dd>Add support for scrolling via mouse wheel or buttons 4 &amp; 5.</dd>
-<dt>&#8211;enable-slipwheeling (default: on)</dt>
-<dd>Add support for continual scrolling (using the mouse wheel as an accelerator) while the control key is held down. This option requires &#8211;enable-mousewheel to also be specified.</dd>
-<dt>&#8211;enable-smart-resize (default: off)</dt>
+<dt>--enable-slipwheeling (default: on)</dt>
+<dd>Add support for continual scrolling (using the mouse wheel as an accelerator) while the control key is held down. This option requires --enable-mousewheel to also be specified.</dd>
+<dt>--enable-smart-resize (default: off)</dt>
 <dd>Add smart growth/shrink behaviour when resizing. This should keep the window corner which is closest to a corner of the screen in a fixed position.</dd>
-<dt>&#8211;enable-text-blink (default: on)</dt>
+<dt>--enable-text-blink (default: on)</dt>
 <dd>Add support for blinking text.</dd>
-<dt>&#8211;enable-pointer-blank (default: on)</dt>
+<dt>--enable-pointer-blank (default: on)</dt>
 <dd>Add support to have the pointer disappear when typing or inactive.</dd>
-<dt>&#8211;enable-perl (default: on)</dt>
+<dt>--enable-perl (default: on)</dt>
 <dd>Enable an embedded perl interpreter. See the <code>urxvt</code>perl<code>(3)</code> manpage for more info on this feature, or the files in <i>src/perl/</i> for the extensions that are installed by default. The perl interpreter that is used can be specified via the <tt>&quot;PERL&quot;</tt> environment variable when running configure. Even when compiled in, perl will <i>not</i> be initialised when all extensions have been disabled <tt>&quot;-pe &quot;&quot; --perl-ext-common &quot;&quot;&quot;</tt>, so it should be safe to enable from a resource standpoint.</dd>
-<dt>&#8211;enable-assert (default: off)</dt>
+<dt>--enable-assert (default: off)</dt>
 <dd>Enables the assertions in the code, normally disabled. This switch is only useful when developing rxvt-unicode.</dd>
-<dt>&#8211;enable-256-color (default: off)</dt>
+<dt>--enable-256-color (default: off)</dt>
 <dd>Force use of so-called 256 colour mode, to work around buggy applications that do not support termcap/terminfo, or simply improve support for applications hardcoding the xterm 256 colour table. </dd>
 <p> This switch breaks termcap/terminfo compatibility to <tt>&quot;TERM=rxvt-unicode&quot;</tt>, and consequently sets <tt>&quot;TERM&quot;</tt> to <tt>&quot;rxvt-unicode-256color&quot;</tt> by default (<i>doc/etc/</i> contains termcap/terminfo definitions for both). </p>
 <p> It also results in higher memory usage and can slow down urxvt dramatically when more than six fonts are in use by a terminal instance.</p>
-<dt>&#8211;with-name=NAME (default: urxvt)</dt>
+<dt>--with-name=NAME (default: urxvt)</dt>
 <dd>Set the basename for the installed binaries, resulting in <tt>&quot;urxvt&quot;</tt>, <tt>&quot;urxvtd&quot;</tt> etc.). Specify <tt>&quot;--with-name=rxvt&quot;</tt> to replace with <tt>&quot;rxvt&quot;</tt>.</dd>
-<dt>&#8211;with-term=NAME (default: rxvt-unicode)</dt>
+<dt>--with-term=NAME (default: rxvt-unicode)</dt>
 <dd>Change the environmental variable for the terminal to NAME.</dd>
-<dt>&#8211;with-terminfo=PATH</dt>
+<dt>--with-terminfo=PATH</dt>
 <dd>Change the environmental variable for the path to the terminfo tree to PATH.</dd>
-<dt>&#8211;with-x</dt>
+<dt>--with-x</dt>
 <dd>Use the X Window System (pretty much default, eh?).</dd></dl>
 <h2>Authors</h2>
 <p>Marc Lehmann &lt;rxvt [at] schmorp.de&gt; converted this document to pod and reworked it from the original Rxvt documentation, which was done by Geoff Wing &lt;gcw [at] pobox.com&gt;, who in turn used the XTerm documentation and other sources.</p>

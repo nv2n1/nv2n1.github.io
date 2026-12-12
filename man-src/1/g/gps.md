@@ -12,7 +12,7 @@ description: "gps, xgps, xgpsspeed, cgps, lcdgps, gegps – test clients for gps
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>xgps</code> [-D&nbsp;<i>debug-level</i>] [-h] [-V] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [-u&nbsp;[[i]&nbsp;|&nbsp;[n]&nbsp;|&nbsp;[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>xgpsspeed</code> [-D&nbsp;<i>debug-level</i>] [-h] [-V] [&#8211;speedunits&nbsp;{[mph]&nbsp;|&nbsp;[kph]&nbsp;|&nbsp;[knots]}] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
+<dt> <code>xgpsspeed</code> [-D&nbsp;<i>debug-level</i>] [-h] [-V] [--speedunits&nbsp;{[mph]&nbsp;|&nbsp;[kph]&nbsp;|&nbsp;[knots]}] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
 <dt> <code>cgps</code> [-D&nbsp;<i>debug-level</i>] [-h] [-V] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [-m] [-s] [-u&nbsp;[[i]&nbsp;|&nbsp;[n]&nbsp;|&nbsp;[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
 <dt> <code>lcdgps</code> [-h] [-V] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [-u&nbsp;[[i]&nbsp;|&nbsp;[n]&nbsp;|&nbsp;[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
 <dt> <code>gpxlogger</code> [-D&nbsp;<i>debug-level</i>] [-d] [-e&nbsp;<i>export-method</i>] [-f&nbsp;<i>filename</i>] [-l] [-m&nbsp;<i>minmove</i>] [-h] [-V] [-i&nbsp;<i>track timeout</i>] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
@@ -63,9 +63,9 @@ GPSD_UNITS one of : imperial = miles / feet
 <p> In the sky view, satellites are color-coded to indicate quality of signal; consult the data display to the left for exact figures in dB. Square icons indicate WAAS/EGNOS satellites, circles indicate ordinary GPS satellites. Filled icons were used in the last fix, outline icons were not.</p>
 <h3>xgpsspeed</h3>
 <p> xgpsspeed is a speedometer that uses position information from the GPS. It accepts an -h option and optional argument as for gps, or a -V option to dump the package version and exit. </p>
-<p> The default display mode resembles a car speedometer. With the option &#8211;nautical you get a more elaborate speed and track presentation modeled after a marine navigation display. </p>
+<p> The default display mode resembles a car speedometer. With the option --nautical you get a more elaborate speed and track presentation modeled after a marine navigation display. </p>
 <p> The -speedunits option can be used to set the speed units for display; follow the keyword with knots for nautical miles per hour, kph for kilometres per hour, or mph for miles per hour. The default is miles per hour. </p>
-<p> In the nautical mode only, &#8211;maxspeed sets the maximum on the speedometer.</p>
+<p> In the nautical mode only, --maxspeed sets the maximum on the speedometer.</p>
 <h3>cgps</h3>
 <p> cgps is a client resembling xgps, but without the pictorial satellite display and able to run on a serial terminal or terminal emulator. </p>
 <p> The <code>-s</code> option prevents cgps from displaying the data coming from the daemon. This display can also be toggled with the s command. </p>

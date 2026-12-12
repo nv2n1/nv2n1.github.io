@@ -14,8 +14,8 @@ description: "cargo-bench – Execute benchmarks of a package"
 <h2>DESCRIPTION</h2>
 <p> Execute all benchmarks of a local package. </p>
 <p> All of the trailing arguments are passed to the benchmark binaries generated for filtering benchmarks and generally providing options configuring how they run. </p>
-<p> If the &#8211;package argument is given, then SPEC is a package id specification which indicates which package should be built. If it is not given, then the current package is built. For more information on SPEC and its format, see the &quot;cargo help pkgid&quot; command. </p>
-<p> The &#8211;jobs argument affects the building of the benchmark executable but does not affect how many jobs are used when running the benchmarks. </p>
+<p> If the --package argument is given, then SPEC is a package id specification which indicates which package should be built. If it is not given, then the current package is built. For more information on SPEC and its format, see the &quot;cargo help pkgid&quot; command. </p>
+<p> The --jobs argument affects the building of the benchmark executable but does not affect how many jobs are used when running the benchmarks. </p>
 <p> Compilation can be customized with the &#8216;bench&#8217; profile in the manifest.</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -47,11 +47,11 @@ description: "cargo-bench – Execute benchmarks of a package"
 <dd> Compile, but don&#8217;t run benchmarks.</dd>
 <dl>
 </dl>
-<dt><code>-p </code>SPEC, &#8211;package SPEC &#8230;</dt>
+<dt><code>-p </code>SPEC, --package SPEC &#8230;</dt>
 <dd> Package to benchmarks for.</dd>
 <dl>
 </dl>
-<dt><code>-j </code>IN, &#8211;jobs IN</dt>
+<dt><code>-j </code>IN, --jobs IN</dt>
 <dd> Number of parallel jobs, defaults to # of CPUs.</dd>
 <dl>
 </dl>

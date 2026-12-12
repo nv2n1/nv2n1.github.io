@@ -85,13 +85,13 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <dd># crm_mon -1</dd></dl>
 <p> Display your cluster status, group resources by node, and include inactive resources in the list:</p>
 <dl>
-<dd># crm_mon &#8211;group-by-node &#8211;inactive</dd></dl>
+<dd># crm_mon --group-by-node --inactive</dd></dl>
 <p> Start crm_mon as a background daemon and have it write the cluster status to an HTML file:</p>
 <dl>
-<dd># crm_mon &#8211;daemonize &#8211;as-html /path/to/docroot/filename.html</dd></dl>
+<dd># crm_mon --daemonize --as-html /path/to/docroot/filename.html</dd></dl>
 <p> Start crm_mon and export the current cluster status as xml to stdout, then exit.:</p>
 <dl>
-<dd># crm_mon &#8211;as-xml</dd></dl>
+<dd># crm_mon --as-xml</dd></dl>
 <h2>Author</h2>
 <p>Written by Andrew Beekhof</p>
 <h2>Reporting Bugs</h2>

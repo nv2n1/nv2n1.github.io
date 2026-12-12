@@ -42,7 +42,7 @@ description: "The talloc debugging support functions –"
 <h3>void talloc_disable_null_tracking (void)</h3>
 <p>Disable tracking of the NULL memory context. This disables tracking of the NULL memory context.</p>
 <h3>void talloc_enable_leak_report (void)</h3>
-<p>Enable leak report when a program exits. This enables calling of talloc_report(NULL, stderr) when the program exits. In Samba4 this is enabled by using the &#8211;leak-report command line option. </p>
+<p>Enable leak report when a program exits. This enables calling of talloc_report(NULL, stderr) when the program exits. In Samba4 this is enabled by using the --leak-report command line option. </p>
 <p> For it to be useful, this function must be called before any other talloc function as it establishes a &#8216;null context&#8217; that acts as the top of the tree. If you don&#8217;t call this function first then passing NULL to <code>talloc_report()</code> or <code>talloc_report_full()</code> won&#8217;t give you the full tree printout. </p>
 <p> Here is a typical talloc report: </p>
 <pre>* talloc report on 'null_context' (total 267 bytes in 15 blocks)
@@ -56,7 +56,7 @@ description: "The talloc debugging support functions –"
 * </pre>
 <p>&nbsp;</p>
 <h3>void talloc_enable_leak_report_full (void)</h3>
-<p>Enable full leak report when a program exits. This enables calling of talloc_report_full(NULL, stderr) when the program exits. In Samba4 this is enabled by using the &#8211;leak-report-full command line option. </p>
+<p>Enable full leak report when a program exits. This enables calling of talloc_report_full(NULL, stderr) when the program exits. In Samba4 this is enabled by using the --leak-report-full command line option. </p>
 <p> For it to be useful, this function must be called before any other talloc function as it establishes a &#8216;null context&#8217; that acts as the top of the tree. If you don&#8217;t call this function first then passing NULL to <code>talloc_report()</code> or <code>talloc_report_full()</code> won&#8217;t give you the full tree printout. </p>
 <p> Here is a typical full report: </p>
 <pre>* full talloc report on 'root' (total 18 bytes in 8 blocks)

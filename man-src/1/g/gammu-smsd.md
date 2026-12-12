@@ -51,10 +51,10 @@ description: "gammu-smsd – SMS daemon for Gammu"
 <dl>
 <dt>Start SMSD as a deamon on Linux:</dt>
 <dd>
-<p> gammu-smsd &#8211;config /etc/gammu-smsdrc &#8211;pid /var/run/gammu-smsd.pid &#8211;daemon </p>
+<p> gammu-smsd --config /etc/gammu-smsdrc --pid /var/run/gammu-smsd.pid --daemon </p>
 </dd><dt>Start SMSD as a deamon on Linux with reduced privileges:</dt>
 <dd>
-<p> gammu-smsd &#8211;config /etc/gammu-smsdrc &#8211;pid /var/run/gammu-smsd.pid &#8211;daemon &#8211;user gammu &#8211;group gammu </p>
+<p> gammu-smsd --config /etc/gammu-smsdrc --pid /var/run/gammu-smsd.pid --daemon --user gammu --group gammu </p>
 </dd></dl>
 <h3>Windows Service Examples</h3>
 <dl>

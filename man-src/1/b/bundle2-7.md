@@ -9,7 +9,7 @@ description: "bundle – Ruby Dependency Management"
 
 <p><code>bundle</code> &#8211; Ruby Dependency Management </p>
 <h2>Synopsis</h2>
-<p><code>bundle</code> COMMAND [&#8211;no-color] [&#8211;verbose] [ARGS]</p>
+<p><code>bundle</code> COMMAND [--no-color] [--verbose] [ARGS]</p>
 <h2>Description</h2>
 <p>Bundler manages an <code>application&#8217;s dependencies</code> through its entire life across many machines systematically and repeatably. </p>
 <p> See the bundler website <i><a rel="nofollow" href="https://bundler.io">https://bundler.io</a></i> for information on getting started, and Gemfile(5) for more information on the <code>Gemfile</code> format.</p>

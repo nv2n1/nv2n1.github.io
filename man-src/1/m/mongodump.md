@@ -70,12 +70,12 @@ description: "mongodump – MongoDB Data Dump Utility"
 <dt><code>--sslPEMKeyFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the <code>.pem</code> file that contains both the SSL certificate and key. Specify the file name of the <code>.pem</code> file using relative or absolute paths. </p>
-<p> This option is required when using the <i>&#8211;ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
+<p> This option is required when using the <i>--ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslPEMKeyPassword &lt;value&gt;</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>&#8211;sslPEMKeyFile</i>). Use <i>&#8211;sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongodump</code> will redact the password from all logging and reporting output. </p>
-<p> If the private key in the PEM file is encrypted and you do not specify <i>&#8211;sslPEMKeyPassword</i>, <code>mongodump</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
+<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>--sslPEMKeyFile</i>). Use <i>--sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongodump</code> will redact the password from all logging and reporting output. </p>
+<p> If the private key in the PEM file is encrypted and you do not specify <i>--sslPEMKeyPassword</i>, <code>mongodump</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslCRLFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
@@ -87,7 +87,7 @@ description: "mongodump – MongoDB Data Dump Utility"
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslFIPSMode</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Directs <code>mongodump</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>&#8211;sslFIPSMode</i>. </p>
+<p> Directs <code>mongodump</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>--sslFIPSMode</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--username &lt;username&gt;, -u</code></dt>
 <dd> Specifies a username with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--password</code> and <code>--authenticationDatabase</code> options.</dd>
@@ -95,16 +95,16 @@ description: "mongodump – MongoDB Data Dump Utility"
 <dd> Specifies a password with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--username</code> and <code>--authenticationDatabase</code> options.</dd>
 <dt><code>--authenticationDatabase &lt;dbname&gt;</code></dt>
 <dd> New in version 2.4. </dd>
-<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongodump</code> assumes that the database specified as the argument to the <i>&#8211;db</i> option holds the user&#8217;s credentials.</p>
+<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongodump</code> assumes that the database specified as the argument to the <i>--db</i> option holds the user&#8217;s credentials.</p>
 <dt><code>--authenticationMechanism &lt;name&gt;</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Specifies the authentication mechanism. By default, the authentication mechanism is <code>MONGODB-CR</code>, which is the MongoDB challenge/response authentication mechanism. In MongoDB Enterprise, <code>mongodump</code> also includes support for <code>GSSAPI</code> to handle Kerberos authentication. See <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication">http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication</a> for more information about Kerberos authentication.</p>
 <dt><code>--dbpath &lt;path&gt;</code></dt>
-<dd> Specifies the directory of the MongoDB data files. If used, the <i>&#8211;dbpath</i> option enables <code>mongodump</code> to attach directly to local data files without a running <code>mongod</code>. When run with <i>&#8211;dbpath</i>, <code>mongodump</code> locks access to the data directory. No <code>mongod</code> can access the same path while the process runs.</dd>
+<dd> Specifies the directory of the MongoDB data files. If used, the <i>--dbpath</i> option enables <code>mongodump</code> to attach directly to local data files without a running <code>mongod</code>. When run with <i>--dbpath</i>, <code>mongodump</code> locks access to the data directory. No <code>mongod</code> can access the same path while the process runs.</dd>
 <dt><code>--directoryperdb</code></dt>
-<dd> When used in conjunction with the corresponding option in <code>mongod</code>, allows <code>mongodump</code> to access data from MongoDB instances that use an on-disk format where every database has a distinct directory. This option is only relevant when specifying the <i>&#8211;dbpath</i> option.</dd>
+<dd> When used in conjunction with the corresponding option in <code>mongod</code>, allows <code>mongodump</code> to access data from MongoDB instances that use an on-disk format where every database has a distinct directory. This option is only relevant when specifying the <i>--dbpath</i> option.</dd>
 <dt><code>--journal</code></dt>
-<dd> Allows <code>mongodump</code> operations to use the durability <i>journal</i> to ensure data files remain valid and recoverable. This option is only relevant when specifying the <i>&#8211;dbpath</i> option.</dd>
+<dd> Allows <code>mongodump</code> operations to use the durability <i>journal</i> to ensure data files remain valid and recoverable. This option is only relevant when specifying the <i>--dbpath</i> option.</dd>
 <dt><code>--db &lt;database&gt;, -d</code></dt>
 <dd> Specifies a database to backup. If you do not specify a database, <code>mongodump</code> copies all databases in this instance into the dump files.</dd>
 <dt><code>--collection &lt;collection&gt;, -c</code></dt>
@@ -115,24 +115,24 @@ description: "mongodump – MongoDB Data Dump Utility"
 <dt><code>--query &lt;json&gt;, -q</code></dt>
 <dd> Provides a <i>JSON document</i> as a query that optionally limits the documents included in the output of <code>mongodump</code>.</dd>
 <dt><code>--oplog</code></dt>
-<dd> Ensures that <code>mongodump</code> creates a dump of the database that includes a partial <i>oplog</i> containing operations from the duration of the <code>mongodump</code> operation. This oplog produces an effective point-in-time snapshot of the state of a <code>mongod</code> instance. To restore to a specific point-in-time backup, use the output created with this option in conjunction with <i>mongorestore &#8211;oplogReplay</i>. </dd>
-<p> Without <i>&#8211;oplog</i>, if there are write operations during the dump operation, the dump will not reflect a single moment in time. Changes made to the database during the update process can affect the output of the backup. </p>
-<p> <i>&#8211;oplog</i> has no effect when running <code>mongodump</code> against a <code>mongos</code> instance to dump the entire contents of a sharded cluster. However, you can use <i>&#8211;oplog</i> to dump individual shards. </p>
-<p> <i>&#8211;oplog</i> only works against nodes that maintain an <i>oplog</i>. This includes all members of a replica set, as well as <i>master</i> nodes in master/slave replication deployments. </p>
-<p> <i>&#8211;oplog</i> does not dump the oplog collection.</p>
+<dd> Ensures that <code>mongodump</code> creates a dump of the database that includes a partial <i>oplog</i> containing operations from the duration of the <code>mongodump</code> operation. This oplog produces an effective point-in-time snapshot of the state of a <code>mongod</code> instance. To restore to a specific point-in-time backup, use the output created with this option in conjunction with <i>mongorestore --oplogReplay</i>. </dd>
+<p> Without <i>--oplog</i>, if there are write operations during the dump operation, the dump will not reflect a single moment in time. Changes made to the database during the update process can affect the output of the backup. </p>
+<p> <i>--oplog</i> has no effect when running <code>mongodump</code> against a <code>mongos</code> instance to dump the entire contents of a sharded cluster. However, you can use <i>--oplog</i> to dump individual shards. </p>
+<p> <i>--oplog</i> only works against nodes that maintain an <i>oplog</i>. This includes all members of a replica set, as well as <i>master</i> nodes in master/slave replication deployments. </p>
+<p> <i>--oplog</i> does not dump the oplog collection.</p>
 <dt><code>--repair</code></dt>
 <dd> Runs a repair option in addition to dumping the database. The repair option attempts to repair a database that may be in an invalid state as a result of an improper shutdown or <code>mongod</code> crash. </dd>
-<p> The <i>&#8211;repair</i> option uses aggressive data-recovery algorithms that may produce a large amount of duplication.</p>
+<p> The <i>--repair</i> option uses aggressive data-recovery algorithms that may produce a large amount of duplication.</p>
 <dt><code>--forceTableScan</code></dt>
-<dd> Forces <code>mongodump</code> to scan the data store directly: typically, <code>mongodump</code> saves entries as they appear in the index of the <code>_id</code> field. Use <i>&#8211;forceTableScan</i> to skip the index and scan the data directly. Typically there are two cases where this behavior is preferable to the default:</dd>
+<dd> Forces <code>mongodump</code> to scan the data store directly: typically, <code>mongodump</code> saves entries as they appear in the index of the <code>_id</code> field. Use <i>--forceTableScan</i> to skip the index and scan the data directly. Typically there are two cases where this behavior is preferable to the default:</dd>
 <dt>1.</dt>
 <dd> If you have key sizes over 800 bytes that would not be present in the <code>_id</code> index.</dd>
 <dt>2.</dt>
 <dd> Your database uses a custom <code>_id</code> field. </dd>
-<p> When you run with <i>&#8211;forceTableScan</i>, <code>mongodump</code> does not use <code>$snapshot</code>. As a result, the dump produced by <code>mongodump</code> can reflect the state of the database at many different points in time. </p>
-<p> <code>IMPORTANT:</code> Use <i>&#8211;forceTableScan</i> with extreme caution and consideration.</p>
+<p> When you run with <i>--forceTableScan</i>, <code>mongodump</code> does not use <code>$snapshot</code>. As a result, the dump produced by <code>mongodump</code> can reflect the state of the database at many different points in time. </p>
+<p> <code>IMPORTANT:</code> Use <i>--forceTableScan</i> with extreme caution and consideration.</p>
 <dt><code>--dumpDbUsersAndRoles</code></dt>
-<dd> Includes user and role definitions when performing <code>mongodump</code> on a specific database. This option applies only when you specify a database in the <i>&#8211;db</i> option. MongoDB always includes user and role definitions when <code>mongodump</code> applies to an entire instance and not just a specific database.</dd></dl>
+<dd> Includes user and role definitions when performing <code>mongodump</code> on a specific database. This option applies only when you specify a database in the <i>--db</i> option. MongoDB always includes user and role definitions when <code>mongodump</code> applies to an entire instance and not just a specific database.</dd></dl>
 <h2>USE</h2>
 <p> See the <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/backup-with-mongodump">http://docs.mongodb.org/manual/tutorial/backup-with-mongodump</a> for a larger overview of <code>mongodump</code> usage. Also see the <code>mongorestore</code> document for an overview of the <code>mongorestore</code>, which provides the related inverse functionality. </p>
 <p> The following command creates a dump file that contains only the collection named <code>collection</code> in the database named <code>test</code>. In this case the database is running on the local interface on port <code>27017</code>: </p>

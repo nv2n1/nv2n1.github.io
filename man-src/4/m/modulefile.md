@@ -46,13 +46,13 @@ break</pre>
 <p> <code>unsetenv</code> <i>variable</i> [<i>value</i>]</p>
 <dl>
 <dd>Unsets environment <i>variable</i>. However, if there is an optional <i>value</i>, then when unloading a module, it will set <i>variable</i> to <i>value</i>. The <code>unsetenv</code> command changes the process&#8217; environment like <code>setenv</code>.</dd></dl>
-<p> <code>append-path</code> [ <i>-d C</i> | <i>&#8211;delim C</i> | <i>&#8211;delim=C</i> ] <i>variable</i> <i>value</i><br/>
- <code>prepend-path</code> [ <i>-d C</i> | <i>&#8211;delim C</i> | <i>&#8211;delim=C</i> ] <i>variable</i> <i>value</i></p>
+<p> <code>append-path</code> [ <i>-d C</i> | <i>--delim C</i> | <i>--delim=C</i> ] <i>variable</i> <i>value</i><br/>
+ <code>prepend-path</code> [ <i>-d C</i> | <i>--delim C</i> | <i>--delim=C</i> ] <i>variable</i> <i>value</i></p>
 <dl>
 <dd>Append or prepend <i>value</i> to environment <i>variable</i>. The <i>variable</i> is a colon, or delimiter, separated list such as<br/>
- &quot;PATH=directory:directory:directory&quot;. The default delimiter is a colon &#8216;:&#8217;, but an arbitrary one can be given by the <i>&#8211;delim</i> option. For example a space can be used instead (which will need to be handled in the Tcl specially by enclosing it in &quot; &quot; or { }). A space, however, can not be specified by the <i>&#8211;delim=C</i> form. </dd>
+ &quot;PATH=directory:directory:directory&quot;. The default delimiter is a colon &#8216;:&#8217;, but an arbitrary one can be given by the <i>--delim</i> option. For example a space can be used instead (which will need to be handled in the Tcl specially by enclosing it in &quot; &quot; or { }). A space, however, can not be specified by the <i>--delim=C</i> form. </dd>
 <p> If the <i>variable</i> is not set, it is created. When a <i>modulefile</i> is unloaded, <code>append-path</code> and <code>prepend-path</code> become <code>remove-path</code>.</dl>
-<p> <code>remove-path</code> [ <i>-d C</i> | <i>&#8211;delim C</i> | <i>&#8211;delim=C</i> ] <i>variable</i> <i>value</i></p>
+<p> <code>remove-path</code> [ <i>-d C</i> | <i>--delim C</i> | <i>--delim=C</i> ] <i>variable</i> <i>value</i></p>
 <dl>
 <dd>Remove <i>value</i> from the colon, or delimiter, separated list in <i>variable</i>. See <i>prepend-path</i> or <i>append-path</i> for further explanation of using an arbitrary delimiter. Every string between colons, or delimiters, in <i>variable</i> is compared to <i>value</i>. If the two match, <i>value</i> is removed from <i>variable</i>.</dd></dl>
 <p> <code>prereq</code> <i>modulefile</i> [ <i>modulefile</i> &#8230; ]<br/>

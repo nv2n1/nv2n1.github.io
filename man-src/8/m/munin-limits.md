@@ -13,26 +13,26 @@ description: "munin-limits – A program to check for any off-limit values"
 <h2>Options</h2>
 <dl>
 <dt><code>--service &lt;service&gt;</code></dt>
-<dd>Limit services to those of &lt;service&gt;. Multiple &#8211;service options may be supplied. [unset]</dd>
+<dd>Limit services to those of &lt;service&gt;. Multiple --service options may be supplied. [unset]</dd>
 <dt><code>--host &lt;host&gt;</code></dt>
-<dd>Limit hosts to those of &lt;host&lt;gt&gt;. Multiple &#8211;host options may be supplied. [unset]</dd>
+<dd>Limit hosts to those of &lt;host&lt;gt&gt;. Multiple --host options may be supplied. [unset]</dd>
 <dt><code>--contact &lt;contact&gt;</code></dt>
-<dd>Limit contacts to those of &lt;contact&lt;gt&gt;. Multiple &#8211;contact options may be supplied. [unset]</dd>
+<dd>Limit contacts to those of &lt;contact&lt;gt&gt;. Multiple --contact options may be supplied. [unset]</dd>
 <dt><code>--config &lt;file&gt;</code></dt>
 <dd>Use &lt;file&gt; as configuration file. [/etc/munin/munin.conf]</dd>
 <dt><code>--always-send &lt;severity list&gt;</code></dt>
 <dd>Force sending of messages even if you normally wouldn&#8217;t. </dd>
 <p> The &lt;severity list&gt; can be a whitespace or comma separated list of the values &#8220;ok&#8221;, &#8220;warning&#8221;, &#8220;critical&#8221; or &#8220;unknown&#8221;. </p>
 <p> This option may be specified several times, to add more values. </p>
-<p> Use of &#8220;&#8211;always-send&#8221; overrides the &#8220;always_send&#8221; value in munin.conf for configured contacts. See also &#8211;force.</p>
+<p> Use of &#8220;--always-send&#8221; overrides the &#8220;always_send&#8221; value in munin.conf for configured contacts. See also --force.</p>
 <dt><code>--force</code></dt>
-<dd>Alias for &#8220;&#8211;always-send ok,warning,critical,unknown&#8221;</dd>
+<dd>Alias for &#8220;--always-send ok,warning,critical,unknown&#8221;</dd>
 <dt><code>--[no]force-run-as-root</code></dt>
-<dd>Force running as root (stupid and unnecessary). [&#8211;noforce-root]</dd>
+<dd>Force running as root (stupid and unnecessary). [--noforce-root]</dd>
 <dt><code>--help</code></dt>
 <dd>View help message.</dd>
 <dt><code>--[no]debug</code></dt>
-<dd>If set, view debug messages. [&#8211;nodebug]</dd></dl>
+<dd>If set, view debug messages. [--nodebug]</dd></dl>
 <h2>Description</h2>
 <p>Munin-limits is a part of the package Munin, which is used in combination with Munin&#8217;s node. Munin is a group of programs to gather data from Munin&#8217;s nodes, graph them, create html-pages, and optionally warn Nagios about any off-limit values. </p>
 <p> Munin-limits checks if any values are above or below the set limits, and saves these notes to a file. This file is later used by programs like munin-nagios (to warn nagios) and munin-html (to incorporate them in the web display). </p>

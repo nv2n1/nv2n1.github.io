@@ -13,7 +13,7 @@ description: "cargo-run – Run the current project"
 <p> cargo run [OPTIONS] [&#8211;] [&lt;ARGS&gt;&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Run the main binary of the local package (src/main.rs). </p>
-<p> If neither &#8211;bin nor &#8211;example are given, then if the project only has one bin target it will be run. Otherwise &#8211;bin specifies the bin target to run, and &#8211;example specifies the example target to run. At most one of &#8211;bin or &#8211;example can be provided. </p>
+<p> If neither --bin nor --example are given, then if the project only has one bin target it will be run. Otherwise --bin specifies the bin target to run, and --example specifies the example target to run. At most one of --bin or --example can be provided. </p>
 <p> All of the trailing arguments are passed to the binary to run. If you&#8217;re passing arguments to both Cargo and the binary, the ones after &#8212; go to the binary, the ones before go to Cargo.</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -29,7 +29,7 @@ description: "cargo-run – Run the current project"
 <dd> Name of the example target to run.</dd>
 <dl>
 </dl>
-<dt><code>-j </code>IN, &#8211;jobs IN</dt>
+<dt><code>-j </code>IN, --jobs IN</dt>
 <dd> Number of parallel jobs, defaults to # of CPUs.</dd>
 <dl>
 </dl>

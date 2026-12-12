@@ -13,7 +13,7 @@ description: "opaallanalysis"
 <p>opaallanalysis [-b|-e] [-s] [-d <i>dir</i>] [-c <i>file</i>] [-t <i>portsfile</i>] [-p <i>ports</i>] [-F#8217#160; <i>chassisfile</i>] [-H &#8216;<i>chassis</i>&#8216;] [-G <i>esmchassisfile</i>] [-E <i>esmchassis</i>] [-T <i>topology_input</i>]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text.</dd>
 <dt>-b</dt>
 <dd>Baseline mode. Default is compare/check mode.</dd>

@@ -12,7 +12,7 @@ description: "mmg – a GUI for"
 <p><a href="/docs/linux/man/1-mkvmerge/">mkvmerge</a></code>(1) including a chapter and a header editor</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>mmg</code> [[&#8211;edit-headers&nbsp;{filename.mkv}] | [preferences-file.mmg] | [source-file.ext]]</dt></dl>
+<dt> <code>mmg</code> [[--edit-headers&nbsp;{filename.mkv}] | [preferences-file.mmg] | [source-file.ext]]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code><a href="/docs/linux/man/1-mmg/">mmg</a></code>(1)</p>
 <dd>is a wxWindows(TM) based GUI for <code><a href="/docs/linux/man/1-mkvmerge/">mkvmerge</a></code>(1). It offers easy access to all of <code><a href="/docs/linux/man/1-mkvmerge/">mkvmerge</a></code>(1)&#8217;s options. All settings (e.g. source files, track options etc) can be saved and restored. Included is a chapter editor that can read OGM style and XML style chapter files, write XML style chapter files and even read chapters from Matroska(TM) files and write chapters directly to Matroska(TM) files. Included is also a header editor that can be used to quickly change properties of existing Matroska(TM) files without needing a complete remux. </dd>

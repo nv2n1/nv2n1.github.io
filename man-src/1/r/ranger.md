@@ -18,7 +18,7 @@ description: "ranger – visual file manager"
 <p> Inside <i>ranger</i>, you can press <i>?</i> for a list of key bindings, commands or settings. </p>
 <p> The file <i></i><i>README</i><i>.md</i> contains install instructions. </p>
 <p> The file <i></i><i>HACKING</i><i>.md</i> contains guidelines for code modification. </p>
-<p> The directory <i>doc/configs</i> contains configuration files. They are usually installed to <i>/etc/ranger/config</i> and can be obtained with ranger&#8217;s &#8211;copy-config option. </p>
+<p> The directory <i>doc/configs</i> contains configuration files. They are usually installed to <i>/etc/ranger/config</i> and can be obtained with ranger&#8217;s --copy-config option. </p>
 <p> The directory <i>examples</i> contains reference implementations for ranger plugins, sample configuration files and some programs for integrating ranger with other software. They are usually installed to <i>/usr/share/doc/ranger/examples</i>. </p>
 <p> The man page of <code><a href="/docs/linux/man/1-rifle/">rifle</a></code>(1) describes the functions of the file opener </p>
 <p> The section <i></i><i>LINKS</i><i></i> of this man page contains further resources.</p>
@@ -41,7 +41,7 @@ description: "ranger – visual file manager"
 <dt><code>--copy-config</code>=<i>file</i></dt>
 <dd> Create copies of the default configuration files in your local configuration directory. Existing ones will not be overwritten. Possible values: <i>all</i>, <i>commands</i>, <i>commands_full</i>, <i>rc</i>, <i>rifle</i>, <i>scope</i>. </dd>
 <p> Note: You may want to disable loading of the global configuration files by exporting <i>RANGER_LOAD_DEFAULT_RC=FALSE</i> in your environment. See also: <code>FILES</code>, <code>ENVIRONMENT</code> </p>
-<p> &#8211;copy-config=<code>commands</code> will copy only a small sample configuration file with a thoroughly commented example. It is recommended to keep this file tidy to avoid getting defunct commands on ranger upgrades. The full default commands.py can be copied with &#8211;copy-config=<code>commands_full</code>, but that file will be ignored by ranger and serves only as a reference for making your own commands.</p>
+<p> --copy-config=<code>commands</code> will copy only a small sample configuration file with a thoroughly commented example. It is recommended to keep this file tidy to avoid getting defunct commands on ranger upgrades. The full default commands.py can be copied with --copy-config=<code>commands_full</code>, but that file will be ignored by ranger and serves only as a reference for making your own commands.</p>
 <dt><code>--choosefile</code>=<i>targetfile</i></dt>
 <dd> Allows you to pick a file with ranger. This changes the behavior so that when you open a file, ranger will exit and write the absolute path of that file into <i>targetfile</i>.</dd>
 <dt><code>--choosefiles</code>=<i>targetfile</i></dt>
@@ -236,7 +236,7 @@ description: "ranger – visual file manager"
 </pre>
 <p> Note that you should NOT simply overwrite a function unless you know what you&#8217;re doing. Instead, save the existing function and call it from your new one. This way, multiple plugins can use the same hook. There are several sample plugins in the <i>/usr/share/doc/ranger/examples/</i> directory, including a hello-world plugin that describes this procedure.</p>
 <h2>KEY BINDINGS</h2>
-<p> Key bindings are defined in the file <i></i>%rangerdir<i>/config/rc.conf</i>. Check this file for a list of all key bindings. You can copy it to your local configuration directory with the &#8211;copy-config=rc option. </p>
+<p> Key bindings are defined in the file <i></i>%rangerdir<i>/config/rc.conf</i>. Check this file for a list of all key bindings. You can copy it to your local configuration directory with the --copy-config=rc option. </p>
 <p> Many key bindings take an additional numeric argument. Type <i>5j</i> to move down 5 lines, <i>2l</i> to open a file in mode 2, <i>10&lt;Space&gt;</i> to mark 10 files. </p>
 <p> This list contains the most useful bindings:</p>
 <h3>MAIN BINDINGS</h3>
@@ -894,7 +894,7 @@ setting type | example values-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -
 <dt>unmark_tag [<i>tags</i>]</dt>
 <dd> Unmark all tags that are tagged with either of the given tags. When leaving out the tag argument, all tagged files are unmarked.</dd></dl>
 <h2>FILES</h2>
-<p> ranger reads several configuration files which are located in <i></i>$HOME<i>/.config/ranger</i> or <i></i>$XDG_CONFIG_HOME<i>/ranger</i> if <tt>$XDG_CONFIG_HOME</tt> is defined. You can use the &#8211;copy-config option to obtain the default configuration files. The files contain further documentation. </p>
+<p> ranger reads several configuration files which are located in <i></i>$HOME<i>/.config/ranger</i> or <i></i>$XDG_CONFIG_HOME<i>/ranger</i> if <tt>$XDG_CONFIG_HOME</tt> is defined. You can use the --copy-config option to obtain the default configuration files. The files contain further documentation. </p>
 <p> <i>rc.conf</i>, <i>commands.py</i> and <i>colorschemes</i> do not need to be copied fully as they will only be adding to the default configuration files except if explicitly overridden. This may lead to some confusing situations, for example when a key is being bound despite the corresponding line being removed from the user&#8217;s copy of the configuration file. This behavior may be disabled with an environment variable (see also: <code>ENVIRONMENT</code>). Note: All other configuration files only read from one source; i.e. default OR user, not both. <i>rc.conf</i> and <i>commands.py</i> are additionally read from <i>/etc/ranger</i> if they exist for system-wide configuration, user configuration overrides system configuration which overrides the default configuration. </p>
 <p> When starting ranger with the <code>--clean</code> option, it will not access or create any of these files.</p>
 <h3>CONFIGURATION</h3>
@@ -904,7 +904,7 @@ setting type | example values-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -
 <dt>commands.py</dt>
 <dd> A python module that defines commands which can be used in ranger&#8217;s console by typing &#8220;:&#8221; or in the rc.conf file. Note that you can define commands in the same manner within plugins.</dd>
 <dt>commands_full.py</dt>
-<dd> This file is copied by &#8211;copy-config=commands_full and serves as a reference for custom commands. It is entirely ignored by ranger.</dd>
+<dd> This file is copied by --copy-config=commands_full and serves as a reference for custom commands. It is entirely ignored by ranger.</dd>
 <dt>rifle.conf</dt>
 <dd> This is the configuration file for the built-in file launcher called &#8220;rifle&#8221;.</dd>
 <dt>scope.sh</dt>

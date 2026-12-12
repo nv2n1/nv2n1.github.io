@@ -68,7 +68,7 @@ virt - ls[--options] domname directory virt - ls[--options] disk.img[disk.img...
  [etc.]
 </pre>
 <h3>LONG LISTING</h3>
-<p> With the <i>-l</i> (<i>&#8211;long</i>) option, the output is like the <tt>&quot;ls -l&quot;</tt> command (more specifically, like the <tt>&quot;guestfs_ll&quot;</tt> function). </p>
+<p> With the <i>-l</i> (<i>--long</i>) option, the output is like the <tt>&quot;ls -l&quot;</tt> command (more specifically, like the <tt>&quot;guestfs_ll&quot;</tt> function). </p>
 <pre>
  $ virt-ls -l -d guest /
  total 204
@@ -78,7 +78,7 @@ virt - ls[--options] domname directory virt - ls[--options] disk.img[disk.img...
 </pre>
 <p> Note that while this is useful for displaying a directory, do not try parsing this output in another program. Use &#8220;RECURSIVE LONG LISTING&#8221; instead.</p>
 <h3>RECURSIVE LISTING</h3>
-<p> With the <i>-R</i> (<i>&#8211;recursive</i>) option, <tt>&quot;virt-ls&quot;</tt> lists the names of files and directories recursively: </p>
+<p> With the <i>-R</i> (<i>--recursive</i>) option, <tt>&quot;virt-ls&quot;</tt> lists the names of files and directories recursively: </p>
 <pre>
  $ virt-ls -R -d guest /tmp
  foo

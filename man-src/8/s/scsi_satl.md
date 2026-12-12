@@ -9,7 +9,7 @@ description: "scsi_satl – check SCSI to ATA Translation (SAT) device support"
 
 <p>scsi_satl &#8211; check SCSI to ATA Translation (SAT) device support</p>
 <h2>Synopsis</h2>
-<p><code>scsi_satl</code> [<i>&#8211;help</i>] [<i>&#8211;log</i>] [<i>&#8211;quiet</i>] [<i>&#8211;verbose</i>] <i>DEVICE</i></p>
+<p><code>scsi_satl</code> [<i>--help</i>] [<i>--log</i>] [<i>--quiet</i>] [<i>--verbose</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>This bash shell script calls several SCSI commands on the given <i>DEVICE</i> that is assumed to be an ATA device behind a SCSI to ATA Translation (SAT) layer (SATL). The results of each test and a pass/fail count are output.</p>
 <h2>Options</h2>

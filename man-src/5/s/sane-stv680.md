@@ -26,7 +26,7 @@ Creative WebCam Go mini 0x041e 0x4007 untested</pre>
 scanimage -B -d stv680:libusb:001:002 --batch=out%d.ppm --batch-count 5 --mode &quot;Color RGB&quot;</code></pre>
 <p> If you have any success with a camera not listed here, or if you observe any strange behavior, please report to the backend maintainer or to the SANE mailing list. Valid command line options and their syntax can be listed by using:</p>
 <dl>
-<dd>scanimage &#8211;help -d stv680</dd></dl>
+<dd>scanimage --help -d stv680</dd></dl>
 <dl>
 <dt><code>Scan Mode</code></dt>
 <dt><code>--mode</code></dt>

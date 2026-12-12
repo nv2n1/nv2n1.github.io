@@ -11,7 +11,7 @@ description: "kjs5 – KDE ECMAScript compatible interpreter"
 <p> kjs5 &#8211; KDE ECMAScript compatible interpreter </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>kjs5</code> [[&#8211;help] | [-help] | [-h]] [[&#8211;version] | [-version] | [-v]] [[-e<i>&nbsp;statement</i>]] [<i>script</i>]</dt></dl>
+<dt> <code>kjs5</code> [[--help] | [-help] | [-h]] [[--version] | [-version] | [-v]] [[-e<i>&nbsp;statement</i>]] [<i>script</i>]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>kjs</code></p>
 <dd>is KDE ECMAScript/JavaScript engine.</dd>

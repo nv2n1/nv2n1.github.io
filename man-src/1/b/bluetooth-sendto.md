@@ -10,14 +10,14 @@ description: "bluetooth-sendto – GTK application for transferring files over B
 
 <p> bluetooth-sendto &#8211; GTK application for transferring files over Bluetooth </p>
 <h2>SYNOPSIS</h2>
-<p> <code>bluetooth-sendto</code> [&#8211;device=XX:XX:XX:XX:XX:XX [&#8211;name=NAME]] [file&#8230;]</p>
+<p> <code>bluetooth-sendto</code> [--device=XX:XX:XX:XX:XX:XX [--name=NAME]] [file&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>bluetooth-sendto</i> will display a dialog for transferring files over Bluetooth. <i>bluetooth-sendto</i> is part of gnome-bluetooth, see also <a rel="nofollow" href="http://live.gnome.org/GnomeBluetooth">http://live.gnome.org/GnomeBluetooth</a></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;device</dt>
+<dt>--device</dt>
 <dd> Define the device address to send the file(s) to. If omitted a chooser will be displayed.</dd>
-<dt>&#8211;name</dt>
+<dt>--name</dt>
 <dd> Define the device name to send the file(s) to. If omitted it will be auto detected.</dd>
 <dt>file</dt>
 <dd> The file(s) to send to the device. If omitted a chooser will be displayed.</dd></dl>

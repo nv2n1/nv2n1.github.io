@@ -85,7 +85,7 @@ description: "BeakerLib – a shell-level integration testing library"
     rlJournalPrintText [--full-journal]
 </pre>
 <dl>
-<dt>&#8211;full-journal</dt>
+<dt>--full-journal</dt>
 <dd> With this option, additional items like some HW information will be printed in the journal.</dd></dl>
 <p> Example: </p>
 <p>    ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::<br/>
@@ -575,7 +575,7 @@ description: "BeakerLib – a shell-level integration testing library"
 <dd> Package release like <tt>&quot;55.fc9&quot;</tt></dd>
 <dt>arch</dt>
 <dd> Package architucture like <tt>&quot;i386&quot;</tt></dd>
-<dt>&#8211;all</dt>
+<dt>--all</dt>
 <dd> Assert all packages listed in the <tt>$PACKAGES</tt> <tt>$REQUIRES</tt> and <tt>$COLLECTIONS</tt> environment variables.</dd></dl>
 <p> Returns 0 and asserts PASS if the specified package is installed. </p>
 <p> <i>rlAssertNotRpm</i> </p>
@@ -686,43 +686,43 @@ description: "BeakerLib – a shell-level integration testing library"
 <p> If the -o option is provided, asserts PASS if the above conditions are met and the mountpoint uses all the given options. </p>
 <p> <i>rlHash, rlUnhash</i> </p>
 <p> Hashes/Unhashes given string. </p>
-<p>rlHash[&#8211;decode][&#8211;algorithm HASH_ALG]&#8211; stdin | STRING rlUnhash[&#8211;algorithm HASH_ALG]&#8211; stdin | STRING</p>
+<p>rlHash[--decode][--algorithm HASH_ALG]&#8211; stdin | STRING rlUnhash[--algorithm HASH_ALG]&#8211; stdin | STRING</p>
 <dl>
-<dt>&#8211;decode</dt>
+<dt>--decode</dt>
 <dd> Unhash given string.</dd>
-<dt>&#8211;algorithm</dt>
+<dt>--algorithm</dt>
 <dd> Use given hash algorithm. Currently supported algorithms:<br/>
 &nbsp;&nbsp;base64<br/>
 &nbsp;&nbsp;base64_&nbsp;&#8211; this is standard base64 where&nbsp;&#8216;=&#8217;&nbsp;is replaced by&nbsp;&#8216;_&#8217;<br/>
 &nbsp;&nbsp;hex </dd>
 <p> Defaults to hex. Default algorithm can be override using global variable rlHashAlgorithm.</p>
-<dt>&#8211;stdin</dt>
+<dt>--stdin</dt>
 <dd> Get the string from stdin.</dd>
 <dt>STRING</dt>
 <dd> String to be hashed/unhashed.</dd></dl>
 <p> Returns 0 if success. </p>
-<p> Example with &#8211;clean: </p>
+<p> Example with --clean: </p>
 <pre>
     hash=rlHash &quot;text&quot;
 </pre>
 <h3>Backup and Restore</h3>
 <p> <i>rlFileBackup</i> </p>
 <p> Create a backup of files or directories (recursive). Can be used multiple times to add more files to backup. Backing up an already backed up file overwrites the original backup. </p>
-<p>rlFileBackup[&#8211;clean][&#8211;namespace name][&#8211;missing &#8211; ok | &#8211;no &#8211; missing &#8211; ok] file[file&#8230;]</p>
-<p> You can use <tt>&quot;rlRun&quot;</tt> for asserting the result but keep in mind meaning of exit codes, especialy exit code 8, if using without &#8211;clean option.</p>
+<p>rlFileBackup[--clean][--namespace name][--missing &#8211; ok | --no &#8211; missing &#8211; ok] file[file&#8230;]</p>
+<p> You can use <tt>&quot;rlRun&quot;</tt> for asserting the result but keep in mind meaning of exit codes, especialy exit code 8, if using without --clean option.</p>
 <dl>
-<dt>&#8211;clean</dt>
-<dd> If this option is provided (have to be first option of the command), then file/dir backuped using this command (provided in next options) will be (recursively) removed before we will restore it. This option implies &#8211;missing-ok, this can be overridden by &#8211;no-missing-ok.</dd>
-<dt>&#8211;namespace name</dt>
+<dt>--clean</dt>
+<dd> If this option is provided (have to be first option of the command), then file/dir backuped using this command (provided in next options) will be (recursively) removed before we will restore it. This option implies --missing-ok, this can be overridden by --no-missing-ok.</dd>
+<dt>--namespace name</dt>
 <dd> Specifies the namespace to use. Namespaces can be used to separate backups and their restoration.</dd>
-<dt>&#8211;missing-ok</dt>
+<dt>--missing-ok</dt>
 <dd> Do not raise an error in case of missing file to backup.</dd>
-<dt>&#8211;no-missing-ok</dt>
-<dd> Do raise an error in case of missing file to backup. This is useful with &#8211;clean. This behaviour can be globally set by global variable BEAKERLIB_FILEBACKUP_MISSING_OK=false.</dd>
+<dt>--no-missing-ok</dt>
+<dd> Do raise an error in case of missing file to backup. This is useful with --clean. This behaviour can be globally set by global variable BEAKERLIB_FILEBACKUP_MISSING_OK=false.</dd>
 <dt>file</dt>
 <dd> Files and/or directories to be backed up.</dd></dl>
 <p> Returns 0 if the backup was successful. Returns 1 if parsing of parameters was not successful. Returns 2 if no files specification was provided. Returns 3 if BEAKERLIB_DIR variable is not set, e.g. rlJournalStart was not executed. Returns 4 if creating of main backup destination directories was not successful. Returns 5 if creating of file specific backup destination directories was not successful. Returns 6 if the copy of backed up files was not successful. Returns 7 if attributes of backedup files were not successfuly copied. Returns 8 if backed up files does not exist. This can be suppressed based on other options. </p>
-<p> Example with &#8211;clean: </p>
+<p> Example with --clean: </p>
 <pre>
     touch cleandir/aaa
     rlRun &quot;rlFileBackup --clean cleandir/&quot;
@@ -740,7 +740,7 @@ description: "BeakerLib – a shell-level integration testing library"
 </pre>
 <p> You can use <tt>&quot;rlRun&quot;</tt> for asserting the result.</p>
 <dl>
-<dt>&#8211;namespace name</dt>
+<dt>--namespace name</dt>
 <dd> Specifies the namespace to use. Namespaces can be used to separate backups and their restoration.</dd></dl>
 <p> Returns 0 if backup dir is found and files are restored successfully. </p>
 <p> Return code bits meaning XXXXX<br/>
@@ -888,7 +888,7 @@ description: "BeakerLib – a shell-level integration testing library"
     rlImport LIBRARY [LIBRARY2...]
 </pre>
 <dl>
-<dt>&#8211;all</dt>
+<dt>--all</dt>
 <dd> Read Makefile in current/original directory, pick library requirements up and import them all.</dd>
 <dt>LIBRARY</dt>
 <dd> Must have &#8216;component/library&#8217; format. Identifies the library to import.</dd></dl>
@@ -924,7 +924,7 @@ description: "BeakerLib – a shell-level integration testing library"
 <dd> Delay between subsequent checks for existence of file. Default 1.</dd></dl>
 <p> <i>rlWaitForSocket</i> </p>
 <p> Pauses script execution until socket starts listening. Returns 0 if socket started listening, 1 if timeout was reached or PID exited. Return code is greater than 1 in case of error. </p>
-<p>rlWaitForSocket{port | path}[-p PID][-t time][-d delay][&#8211;close]</p>
+<p>rlWaitForSocket{port | path}[-p PID][-t time][-d delay][--close]</p>
 <dl>
 <dt>port|path</dt>
 <dd> Network port to wait for opening or a path to UNIX socket. Regular expressions are also supported.</dd>
@@ -934,7 +934,7 @@ description: "BeakerLib – a shell-level integration testing library"
 <dd> PID of the process that should also be running. If the process exits before the socket is opened, the command returns with status code of 1.</dd>
 <dt>-d delay</dt>
 <dd> Delay between subsequent checks for availability of socket. Default 1.</dd>
-<dt>&#8211;close</dt>
+<dt>--close</dt>
 <dd> Wait for the socket to stop listening.</dd></dl>
 <p> <i>rlWait</i> </p>
 <p> Wrapper around bash builtin `wait&#8217; command. See <i>bash_builtins</i>(1) man page. Kills the process and all its children if the timeout elapses. </p>

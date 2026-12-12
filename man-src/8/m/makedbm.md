@@ -13,7 +13,7 @@ description: "makedbm – create or dump a ypserv database file"
 <dt> <code>/usr/lib/yp/makedbm</code> [-a | -r] [-b] [-c] [-s] [-l] [-i&nbsp;<i>YP_INPUT_NAME</i>] [-o&nbsp;<i>YP_OUTPUT_NAME</i>] [-m&nbsp;<i>YP_MASTER_NAME</i>] <i>inputfile</i> <i>dbname</i></dt>
 <dt> <code>/usr/lib/yp/makedbm</code> -u&nbsp;<i>dbname</i></dt>
 <dt> <code>/usr/lib/yp/makedbm</code> -c</dt>
-<dt> <code>/usr/lib/yp/makedbm</code> &#8211;version</dt></dl>
+<dt> <code>/usr/lib/yp/makedbm</code> --version</dt></dl>
 <h2>Description</h2>
 <p><code>makedbm</code></p>
 <dd>takes the inputfile and converts it to a ypserv database file. In the moment, GDBM is used as database. Each line of the input file is converted to a single record. All characters up to the first TAB or SPACE are the key, and the rest of the line is the data. <code>makedbm</code> does not treat `#&#8217; as a special character.</dd>

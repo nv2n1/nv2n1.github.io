@@ -27,7 +27,7 @@ description: "git-strip-merge – A git-merge wrapper that deletes files on a \"
 <dd> message for the merge commit. Since we are not merging &lt;branch&gt; directly, but rather a detached commit based on it, we forge a message similar to git&#8217;s default for a branch merge. Otherwise git would use in message the full and ugly SHA1 of our commit. Default message is: &quot;Merge stripped branch &#8216;&lt;branch&gt;&#8217;&quot;.</dd></dl>
 <p> For both commit messages, the token &quot;&lt;branch&gt;&quot; is replaced for the actual &lt;branch&gt; name. </p>
 <p> Additional options are passed unchecked to git merge. </p>
-<p> All options must precede &lt;branch&gt; and FILE(s), except -h and &#8211;help that may appear anywhere on the command line.</p>
+<p> All options must precede &lt;branch&gt; and FILE(s), except -h and --help that may appear anywhere on the command line.</p>
 <h2>EXAMPLE</h2>
 <pre>
 git-strip-merge design &quot;photoshop/*&quot;

@@ -80,7 +80,7 @@ done
 [ -n &quot;$_do_insmodpost&quot; ] &amp;&amp; /sbin/initqueue --settled --unique --onetime /sbin/insmodpost.sh
 unset _do_insmodpost</pre>
 </dd></dl>
-<p> <i>insmodpost.sh</i>, which is called in the <i>initqueue/settled</i> hook will just modprobe the kernel modules specified in all rd.driver.post kernel command line parameters. It runs after udev has settled and is only called once (&#8211;onetime). </p>
+<p> <i>insmodpost.sh</i>, which is called in the <i>initqueue/settled</i> hook will just modprobe the kernel modules specified in all rd.driver.post kernel command line parameters. It runs after udev has settled and is only called once (--onetime). </p>
 <p> <i>insmodpost.sh</i>: </p>
 <dl>
 <dd>

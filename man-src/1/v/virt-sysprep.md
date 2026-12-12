@@ -27,7 +27,7 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <dt><code>-a</code> file</dt>
 <dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format</i> option.</p>
+<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format</i> option.</p>
 <dt><code>-a</code> URI</dt>
 <dt><code>--add</code> URI</dt>
 <dd> Add a remote disk. The URI format is compatible with guestfish. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
@@ -50,9 +50,9 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
  --enable ssh-hostkeys,udev-persistent-net
 </pre>
 <p> would enable ONLY <tt>&quot;ssh-hostkeys&quot;</tt> and <tt>&quot;udev-persistent-net&quot;</tt> operations. </p>
-<p> If the <i>&#8211;enable</i> option is not given, then we default to trying most sysprep operations (see <i>&#8211;list-operations</i> to show which are enabled). </p>
-<p> Regardless of the <i>&#8211;enable</i> option, sysprep operations are skipped for some guest types. </p>
-<p> Use <i>&#8211;list-operations</i> to list operations supported by a particular version of virt-sysprep. </p>
+<p> If the <i>--enable</i> option is not given, then we default to trying most sysprep operations (see <i>--list-operations</i> to show which are enabled). </p>
+<p> Regardless of the <i>--enable</i> option, sysprep operations are skipped for some guest types. </p>
+<p> Use <i>--list-operations</i> to list operations supported by a particular version of virt-sysprep. </p>
 <p> See &#8220;OPERATIONS&#8221; below for a list and an explanation of each operation.</p>
 <dt><code>--operation</code> operations</dt>
 <dt><code>--operations</code> operations</dt>
@@ -61,19 +61,19 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
  --operations ssh-hostkeys,udev-persistent-net
 </pre>
 <p> would enable ONLY <tt>&quot;ssh-hostkeys&quot;</tt> and <tt>&quot;udev-persistent-net&quot;</tt> operations. </p>
-<p> <i>&#8211;operations</i> allows you to enable and disable any operation, including the default ones (which would be tried when specifying neither <i>&#8211;operations</i> nor <i>&#8211;enable</i>) and all the available ones; prepending a <tt>&quot;-&quot;</tt> in front of an operation name removes it from the list of enabled operations, while the meta-names <tt>&quot;defaults&quot;</tt> and <tt>&quot;all&quot;</tt> represent respectively the operations enabled by default and all the available ones. For example: </p>
+<p> <i>--operations</i> allows you to enable and disable any operation, including the default ones (which would be tried when specifying neither <i>--operations</i> nor <i>--enable</i>) and all the available ones; prepending a <tt>&quot;-&quot;</tt> in front of an operation name removes it from the list of enabled operations, while the meta-names <tt>&quot;defaults&quot;</tt> and <tt>&quot;all&quot;</tt> represent respectively the operations enabled by default and all the available ones. For example: </p>
 <pre>
  --operations firewall-rules,defaults,-tmp-files
 </pre>
 <p> would enable the <tt>&quot;firewall-rules&quot;</tt> operation (regardless whether it is enabled by default), all the default ones, and disable the <tt>&quot;tmp-files&quot;</tt> operation. </p>
-<p> <i>&#8211;operations</i> can be specified multiple times; the first time the set of enabled operations is empty, while any further <i>&#8211;operations</i> affects the operations enabled so far. </p>
-<p> If the <i>&#8211;operations</i> option is not given, then we default to trying most sysprep operations (see <i>&#8211;list-operations</i> to show which are enabled). </p>
-<p> Regardless of the <i>&#8211;operations</i> option, sysprep operations are skipped for some guest types. </p>
-<p> Use <i>&#8211;list-operations</i> to list operations supported by a particular version of virt-sysprep. </p>
+<p> <i>--operations</i> can be specified multiple times; the first time the set of enabled operations is empty, while any further <i>--operations</i> affects the operations enabled so far. </p>
+<p> If the <i>--operations</i> option is not given, then we default to trying most sysprep operations (see <i>--list-operations</i> to show which are enabled). </p>
+<p> Regardless of the <i>--operations</i> option, sysprep operations are skipped for some guest types. </p>
+<p> Use <i>--list-operations</i> to list operations supported by a particular version of virt-sysprep. </p>
 <p> See &#8220;OPERATIONS&#8221; below for a list and an explanation of each operation.</p>
 <dt><code>--format</code> raw|qcow2|..</dt>
 <dt><code>--format</code> auto</dt>
-<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format auto</i> switches back to auto-detection for subsequent <i>-a</i> options. </dd>
+<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format auto</i> switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
  virt-sysprep --format raw -a disk.img
@@ -95,7 +95,7 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
  dhcp-server-state * Remove DHCP server leases
  [etc]
 </pre>
-<p> The first field is the operation name, which can be supplied to <i>&#8211;enable</i>. The second field is a <tt>&quot;*&quot;</tt> character if the operation is enabled by default or blank if not. Subsequent fields on the same line are the description of the operation. </p>
+<p> The first field is the operation name, which can be supplied to <i>--enable</i>. The second field is a <tt>&quot;*&quot;</tt> character if the operation is enabled by default or blank if not. Subsequent fields on the same line are the description of the operation. </p>
 <p> Before libguestfs 1.17.33 only the first (operation name) field was shown and all operations were enabled by default.</p>
 <dt><code>--mount-options</code> mp:opts[;mp:opts;&#8230;]</dt>
 <dd> Set the mount options used when libguestfs opens the disk image. Note this has no effect on the guest. It is used when opening certain guests such as ones using the UFS (BSD) filesystem. </dd>
@@ -116,7 +116,7 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <dt><code>--network</code></dt>
 <dt><code>--no-network</code></dt>
 <dd> Enable or disable network access from the guest during the installation. </dd>
-<p> In virt-sysprep, the network is <i>disabled</i> by default. You must use <i>&#8211;network</i> to enable it, in order that options such as <i>&#8211;install</i> or <i>&#8211;update</i> will work. </p>
+<p> In virt-sysprep, the network is <i>disabled</i> by default. You must use <i>--network</i> to enable it, in order that options such as <i>--install</i> or <i>--update</i> will work. </p>
 <p> <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) has more information about the security advantages of disabling the network.</p>
 <dt><code>-v</code></dt>
 <dt><code>--verbose</code></dt>
@@ -142,7 +142,7 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
  edit /some/file:\
    s/^OPT=.*/OPT=ok/
 </pre>
-<p> The commands are handled in the same order as they are in the file, as if they were specified as <i>&#8211;delete /some/file</i> on the command line.</p>
+<p> The commands are handled in the same order as they are in the file, as if they were specified as <i>--delete /some/file</i> on the command line.</p>
 <dt><code>--copy</code> SOURCE:DEST (see &quot;customize&quot; below)</dt>
 <dd> Copy files or directories recursively inside the guest. </dd>
 <p> Wildcards cannot be used.</p>
@@ -155,7 +155,7 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <pre>
  virt-customize --delete '/var/log/*.log'.
 </pre>
-<p> See also: <i>&#8211;upload</i>, <i>&#8211;scrub</i>.</p>
+<p> See also: <i>--upload</i>, <i>--scrub</i>.</p>
 <dt><code>--edit</code> FILE:EXPR (see &quot;customize&quot; below)</dt>
 <dd> Edit <tt>&quot;FILE&quot;</tt> using the Perl expression <tt>&quot;EXPR&quot;</tt>. </dd>
 <p> Be careful to properly quote the expression to prevent it from being altered by the shell. </p>
@@ -164,15 +164,15 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <dt><code>--firstboot</code> SCRIPT (see &quot;customize&quot; below)</dt>
 <dd> Install <tt>&quot;SCRIPT&quot;</tt> inside the guest, so that when the guest first boots up, the script runs (as root, late in the boot process). </dd>
 <p> The script is automatically chmod +x after installation in the guest. </p>
-<p> The alternative version <i>&#8211;firstboot-command</i> is the same, but it conveniently wraps the command up in a single line script for you. </p>
-<p> You can have multiple <i>&#8211;firstboot</i> options. They run in the same order that they appear on the command line. </p>
+<p> The alternative version <i>--firstboot-command</i> is the same, but it conveniently wraps the command up in a single line script for you. </p>
+<p> You can have multiple <i>--firstboot</i> options. They run in the same order that they appear on the command line. </p>
 <p> Please take a look at &#8220;FIRST BOOT SCRIPTS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for more information and caveats about the first boot scripts. </p>
-<p> See also <i>&#8211;run</i>.</p>
+<p> See also <i>--run</i>.</p>
 <dt><code>--firstboot-command</code> &#8216;CMD+ARGS&#8216; (see &quot;customize&quot; below)</dt>
 <dd> Run command (and arguments) inside the guest when the guest first boots up (as root, late in the boot process). </dd>
-<p> You can have multiple <i>&#8211;firstboot</i> options. They run in the same order that they appear on the command line. </p>
+<p> You can have multiple <i>--firstboot</i> options. They run in the same order that they appear on the command line. </p>
 <p> Please take a look at &#8220;FIRST BOOT SCRIPTS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for more information and caveats about the first boot scripts. </p>
-<p> See also <i>&#8211;run</i>.</p>
+<p> See also <i>--run</i>.</p>
 <dt><code>--firstboot-install</code> PKG,PKG.. (see &quot;customize&quot; below)</dt>
 <dd> Install the named packages (a comma-separated list). These are installed when the guest first boots using the guest&#8217;s package manager (eg. apt, yum, etc.) and the guest&#8217;s network connection. </dd>
 <p> For an overview on the different ways to install packages, see &#8220;INSTALLING PACKAGES&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1).</p>
@@ -181,7 +181,7 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <dt><code>--install</code> PKG,PKG.. (see &quot;customize&quot; below)</dt>
 <dd> Install the named packages (a comma-separated list). These are installed during the image build using the guest&#8217;s package manager (eg. apt, yum, etc.) and the host&#8217;s network connection. </dd>
 <p> For an overview on the different ways to install packages, see &#8220;INSTALLING PACKAGES&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1). </p>
-<p> See also <i>&#8211;update</i>, <i>&#8211;uninstall</i>.</p>
+<p> See also <i>--update</i>, <i>--uninstall</i>.</p>
 <dt><code>--keep-user-accounts</code> USERS (see &quot;user-account&quot; below)</dt>
 <dd> The user accounts to be kept in the guest. The value of this option is a list of user names separated by comma, where specifying an user means it is going to be kept. For example: </dd>
 <pre>
@@ -208,7 +208,7 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <p> <tt>&quot;sha256&quot;</tt> and <tt>&quot;sha512&quot;</tt> require glibc ≥ 2.7 (check <i><a href="/docs/linux/man/3-crypt/">crypt</a></i>(3) inside the guest). </p>
 <p> <tt>&quot;md5&quot;</tt> will work with relatively old Linux guests (eg. RHEL 3), but is not secure against modern attacks. </p>
 <p> The default is <tt>&quot;sha512&quot;</tt> unless libguestfs detects an old guest that didn&#8217;t have support for SHA-512, in which case it will use <tt>&quot;md5&quot;</tt>. You can override libguestfs by specifying this option. </p>
-<p> Note this does not change the default password encryption used by the guest when you create new user accounts inside the guest. If you want to do that, then you should use the <i>&#8211;edit</i> option to modify <tt>&quot;/etc/sysconfig/authconfig&quot;</tt> (Fedora, RHEL) or <tt>&quot;/etc/pam.d/common-password&quot;</tt> (Debian, Ubuntu).</p>
+<p> Note this does not change the default password encryption used by the guest when you create new user accounts inside the guest. If you want to do that, then you should use the <i>--edit</i> option to modify <tt>&quot;/etc/sysconfig/authconfig&quot;</tt> (Fedora, RHEL) or <tt>&quot;/etc/pam.d/common-password&quot;</tt> (Debian, Ubuntu).</p>
 <dt><code>--remove-user-accounts</code> USERS (see &quot;user-account&quot; below)</dt>
 <dd> The user accounts to be removed from the guest. The value of this option is a list of user names separated by comma, where specifying an user means it is going to be removed. For example: </dd>
 <pre>
@@ -219,27 +219,27 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <dt><code>--root-password</code> SELECTOR (see &quot;customize&quot; below)</dt>
 <dd> Set the root password. </dd>
 <p> See &#8220;USERS AND PASSWORDS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for the format of the <tt>&quot;SELECTOR&quot;</tt> field, and also how to set up user accounts. </p>
-<p> Note: In virt-builder, if you <i>don&#8217;t</i> set <i>&#8211;root-password</i> then the guest is given a <i>random</i> root password.</p>
+<p> Note: In virt-builder, if you <i>don&#8217;t</i> set <i>--root-password</i> then the guest is given a <i>random</i> root password.</p>
 <dt><code>--run</code> SCRIPT (see &quot;customize&quot; below)</dt>
 <dd> Run the shell script (or any program) called <tt>&quot;SCRIPT&quot;</tt> on the disk image. The script runs virtualized inside a small appliance, chrooted into the guest filesystem. </dd>
 <p> The script is automatically chmod +x. </p>
-<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>&#8211;attach</i>). You can also upload data files (<i>&#8211;upload</i>). </p>
-<p> You can have multiple <i>&#8211;run</i> options. They run in the same order that they appear on the command line. </p>
-<p> See also: <i>&#8211;firstboot</i>, <i>&#8211;attach</i>, <i>&#8211;upload</i>.</p>
+<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>--attach</i>). You can also upload data files (<i>--upload</i>). </p>
+<p> You can have multiple <i>--run</i> options. They run in the same order that they appear on the command line. </p>
+<p> See also: <i>--firstboot</i>, <i>--attach</i>, <i>--upload</i>.</p>
 <dt><code>--run-command</code> &#8216;CMD+ARGS&#8216; (see &quot;customize&quot; below)</dt>
 <dd> Run the command and arguments on the disk image. The command runs virtualized inside a small appliance, chrooted into the guest filesystem. </dd>
-<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>&#8211;attach</i>). You can also upload data files (<i>&#8211;upload</i>). </p>
-<p> You can have multiple <i>&#8211;run-command</i> options. They run in the same order that they appear on the command line. </p>
-<p> See also: <i>&#8211;firstboot</i>, <i>&#8211;attach</i>, <i>&#8211;upload</i>.</p>
+<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>--attach</i>). You can also upload data files (<i>--upload</i>). </p>
+<p> You can have multiple <i>--run-command</i> options. They run in the same order that they appear on the command line. </p>
+<p> See also: <i>--firstboot</i>, <i>--attach</i>, <i>--upload</i>.</p>
 <dt><code>--script</code> SCRIPT (see &quot;script&quot; below)</dt>
 <dd> Run the named <tt>&quot;SCRIPT&quot;</tt> (a shell script or program) against the guest. The script can be any program on the host. The script&#8217;s current directory will be the guest&#8217;s root directory. </dd>
 <p> <code>Note:</code> If the script is not on the <tt>$PATH</tt>, then you must give the full absolute path to the script.</p>
 <dt><code>--scriptdir</code> SCRIPTDIR (see &quot;script&quot; below)</dt>
-<dd> The mount point (an empty directory on the host) used when the <tt>&quot;script&quot;</tt> operation is enabled and one or more scripts are specified using <i>&#8211;script</i> parameter(s). </dd>
+<dd> The mount point (an empty directory on the host) used when the <tt>&quot;script&quot;</tt> operation is enabled and one or more scripts are specified using <i>--script</i> parameter(s). </dd>
 <p> <code>Note:</code> <tt>&quot;SCRIPTDIR&quot;</tt> <code>must</code> be an absolute path. </p>
-<p> If <i>&#8211;scriptdir</i> is not specified then a temporary mountpoint will be created.</p>
+<p> If <i>--scriptdir</i> is not specified then a temporary mountpoint will be created.</p>
 <dt><code>--scrub</code> FILE (see &quot;customize&quot; below)</dt>
-<dd> Scrub a file from the guest. This is like <i>&#8211;delete</i> except that:</dd>
+<dd> Scrub a file from the guest. This is like <i>--delete</i> except that:</dd>
 <dl>
 <dl>
 <dt>&bull;</dt>
@@ -261,7 +261,7 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <p> See &#8220;SUBSCRIPTION-MANAGER&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for the format of the <tt>&quot;SELECTOR&quot;</tt> field.</p>
 <dt><code>--sm-register</code> (see &quot;customize&quot; below)</dt>
 <dd> Register the guest using <tt>&quot;subscription-manager&quot;</tt>. </dd>
-<p> This requires credentials being set using <i>&#8211;sm-credentials</i>.</p>
+<p> This requires credentials being set using <i>--sm-credentials</i>.</p>
 <dt><code>--sm-remove</code> (see &quot;customize&quot; below)</dt>
 <dd> Remove all the subscriptions from the guest using <tt>&quot;subscription-manager&quot;</tt>.</dd>
 <dt><code>--sm-unregister</code> (see &quot;customize&quot; below)</dt>
@@ -269,7 +269,7 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <dt><code>--ssh-inject</code> USER[:SELECTOR] (see &quot;customize&quot; below)</dt>
 <dd> Inject an ssh key so the given <tt>&quot;USER&quot;</tt> will be able to log in over ssh without supplying a password. The <tt>&quot;USER&quot;</tt> must exist already in the guest. </dd>
 <p> See &#8220;SSH KEYS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for the format of the <tt>&quot;SELECTOR&quot;</tt> field. </p>
-<p> You can have multiple <i>&#8211;ssh-inject</i> options, for different users and also for more keys for each user.</p>
+<p> You can have multiple <i>--ssh-inject</i> options, for different users and also for more keys for each user.</p>
 <dt><code>--timezone</code> TIMEZONE (see &quot;customize&quot; below)</dt>
 <dd> Set the default timezone of the guest to <tt>&quot;TIMEZONE&quot;</tt>. Use a location string like <tt>&quot;Europe/London&quot;</tt></dd>
 <dt><code>--touch</code> FILE (see &quot;customize&quot; below)</dt>
@@ -280,26 +280,26 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <dd> This command recursively truncates all files under <tt>&quot;PATH&quot;</tt> to zero-length.</dd>
 <dt><code>--uninstall</code> PKG,PKG.. (see &quot;customize&quot; below)</dt>
 <dd> Uninstall the named packages (a comma-separated list). These are removed during the image build using the guest&#8217;s package manager (eg. apt, yum, etc.). Dependent packages may also need to be uninstalled to satisfy the request. </dd>
-<p> See also <i>&#8211;install</i>, <i>&#8211;update</i>.</p>
+<p> See also <i>--install</i>, <i>--update</i>.</p>
 <dt><code>--update</code> (see &quot;customize&quot; below)</dt>
 <dd> Do the equivalent of <tt>&quot;yum update&quot;</tt>, <tt>&quot;apt-get upgrade&quot;</tt>, or whatever command is required to update the packages already installed in the template to their latest versions. </dd>
-<p> See also <i>&#8211;install</i>, <i>&#8211;uninstall</i>.</p>
+<p> See also <i>--install</i>, <i>--uninstall</i>.</p>
 <dt><code>--upload</code> FILE:DEST (see &quot;customize&quot; below)</dt>
 <dd> Upload local file <tt>&quot;FILE&quot;</tt> to destination <tt>&quot;DEST&quot;</tt> in the disk image. File owner and permissions from the original are preserved, so you should set them to what you want them to be in the disk image. </dd>
 <p> <tt>&quot;DEST&quot;</tt> could be the final filename. This can be used to rename the file on upload. </p>
 <p> If <tt>&quot;DEST&quot;</tt> is a directory name (which must already exist in the guest) then the file is uploaded into that directory, and it keeps the same name as on the local filesystem. </p>
-<p> See also: <i>&#8211;mkdir</i>, <i>&#8211;delete</i>, <i>&#8211;scrub</i>.</p>
+<p> See also: <i>--mkdir</i>, <i>--delete</i>, <i>--scrub</i>.</p>
 <dt><code>--write</code> FILE:CONTENT (see &quot;customize&quot; below)</dt>
 <dd> Write <tt>&quot;CONTENT&quot;</tt> to <tt>&quot;FILE&quot;</tt>.</dd></dl>
 <h2>OPERATIONS</h2>
-<p> If the <i>&#8211;enable</i>/<i>&#8211;operations</i> option is <i>not</i> given, then most sysprep operations are enabled. </p>
-<p> Use <tt>&quot;virt-sysprep --list-operations&quot;</tt> to list all operations for your virt-sysprep binary. The ones which are enabled by default are marked with a <tt>&quot;*&quot;</tt> character. Regardless of the <i>&#8211;enable</i>/<i>&#8211;operations</i> options, sysprep operations are skipped for some guest types. </p>
-<p> Operations can be individually enabled using the <i>&#8211;enable</i>/<i>&#8211;operations</i> options. Use a comma-separated list, for example: </p>
+<p> If the <i>--enable</i>/<i>--operations</i> option is <i>not</i> given, then most sysprep operations are enabled. </p>
+<p> Use <tt>&quot;virt-sysprep --list-operations&quot;</tt> to list all operations for your virt-sysprep binary. The ones which are enabled by default are marked with a <tt>&quot;*&quot;</tt> character. Regardless of the <i>--enable</i>/<i>--operations</i> options, sysprep operations are skipped for some guest types. </p>
+<p> Operations can be individually enabled using the <i>--enable</i>/<i>--operations</i> options. Use a comma-separated list, for example: </p>
 <pre>
  virt-sysprep --operations ssh-hostkeys,udev-persistent-net [etc..]
 </pre>
 <p> Future versions of virt-sysprep may add more operations. If you are using virt-sysprep and want predictable behaviour, specify only the operations that you want to have enabled. </p>
-<p> <tt>&quot;*&quot;</tt> = enabled by default when no <i>&#8211;enable</i>/<i>&#8211;operations</i> option is given.</p>
+<p> <tt>&quot;*&quot;</tt> = enabled by default when no <i>--enable</i>/<i>--operations</i> option is given.</p>
 <h3><code>abrt-data</code> *</h3>
 <p> Remove the crash data generated by ABRT. </p>
 <p> Remove the automatically generated ABRT crash data in <tt>&quot;/var/spool/abrt/&quot;</tt>.</p>
@@ -451,10 +451,10 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <p> Run arbitrary scripts against the guest. </p>
 <p> The <tt>&quot;script&quot;</tt> module lets you run arbitrary shell scripts or programs against the guest. </p>
 <p> Note this feature requires FUSE support. You may have to enable this in your host, for example by adding the current user to the <tt>&quot;fuse&quot;</tt> group, or by loading a kernel module. </p>
-<p> Use one or more <i>&#8211;script</i> parameters to specify scripts or programs that will be run against the guest. </p>
+<p> Use one or more <i>--script</i> parameters to specify scripts or programs that will be run against the guest. </p>
 <p> The script or program is run with its current directory being the guest&#8217;s root directory, so relative paths should be used. For example: <tt>&quot;rm etc/resolv.conf&quot;</tt> in the script would remove a Linux guest&#8217;s DNS configuration file, but <tt>&quot;rm /etc/resolv.conf&quot;</tt> would (try to) remove the host&#8217;s file. </p>
-<p> Normally a temporary mount point for the guest is used, but you can choose a specific one by using the <i>&#8211;scriptdir</i> parameter. </p>
-<p> <code>Note:</code> This is different from <i>&#8211;firstboot</i> scripts (which run in the context of the guest when it is booting first time). <i>&#8211;script</i> scripts run on the host, not in the guest.</p>
+<p> Normally a temporary mount point for the guest is used, but you can choose a specific one by using the <i>--scriptdir</i> parameter. </p>
+<p> <code>Note:</code> This is different from <i>--firstboot</i> scripts (which run in the context of the guest when it is booting first time). <i>--script</i> scripts run on the host, not in the guest.</p>
 <h3><code>smolt-uuid</code> *</h3>
 <p> Remove the Smolt hardware UUID.</p>
 <h3><code>ssh-hostkeys</code> *</h3>
@@ -484,7 +484,7 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <h3><code>user-account</code></h3>
 <p> Remove the user accounts in the guest. </p>
 <p> By default remove all the user accounts and their home directories. The &#8220;root&#8221; account is not removed. </p>
-<p> See the <i>&#8211;remove-user-accounts</i> parameter for a way to specify how to remove only some users, or to not remove some others.</p>
+<p> See the <i>--remove-user-accounts</i> parameter for a way to specify how to remove only some users, or to not remove some others.</p>
 <h3><code>utmp</code> *</h3>
 <p> Remove the utmp file. </p>
 <p> This file records who is currently logged in on a machine. In modern Linux distros it is stored in a ramdisk and hence not part of the virtual machine&#8217;s disk, but it was stored on disk in older distros.</p>
@@ -589,15 +589,15 @@ virt - resize template -- -- -- -- -- &gt;
 </code></pre>
 <p> If you want to give people cloned guests, but let them pick the size of the guest themselves (eg. depending on how much they are prepared to pay for disk space), then instead of copying the template, you can run <i><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></i>(1). Virt-resize performs a copy and resize, and thus is ideal for cloning guests from a template.</p>
 <h2>FIRSTBOOT VS SCRIPT</h2>
-<p> The two options <i>&#8211;firstboot</i> and <i>&#8211;script</i> both supply shell scripts that are run against the guest. However these two options are significantly different. </p>
-<p> <i>&#8211;firstboot script</i> uploads the file <tt>&quot;script&quot;</tt> into the guest and arranges that it will run, in the guest, when the guest is next booted. (The script will only run once, at the &#8220;first boot&#8221;). </p>
-<p> <i>&#8211;script script</i> runs the shell <tt>&quot;script&quot;</tt> <i>on the host</i>, with its current directory inside the guest filesystem. </p>
-<p> If you needed, for example, to <tt>&quot;yum install&quot;</tt> new packages, then you <i>must not</i> use <i>&#8211;script</i> for this, since that would (a) run the <tt>&quot;yum&quot;</tt> command on the host and (b) wouldn&#8217;t have access to the same resources (repositories, keys, etc.) as the guest. Any command that needs to run on the guest <i>must</i> be run via <i>&#8211;firstboot</i>. </p>
-<p> On the other hand if you need to make adjustments to the guest filesystem (eg. copying in files), then <i>&#8211;script</i> is ideal since (a) it has access to the host filesystem and (b) you will get immediate feedback on errors. </p>
+<p> The two options <i>--firstboot</i> and <i>--script</i> both supply shell scripts that are run against the guest. However these two options are significantly different. </p>
+<p> <i>--firstboot script</i> uploads the file <tt>&quot;script&quot;</tt> into the guest and arranges that it will run, in the guest, when the guest is next booted. (The script will only run once, at the &#8220;first boot&#8221;). </p>
+<p> <i>--script script</i> runs the shell <tt>&quot;script&quot;</tt> <i>on the host</i>, with its current directory inside the guest filesystem. </p>
+<p> If you needed, for example, to <tt>&quot;yum install&quot;</tt> new packages, then you <i>must not</i> use <i>--script</i> for this, since that would (a) run the <tt>&quot;yum&quot;</tt> command on the host and (b) wouldn&#8217;t have access to the same resources (repositories, keys, etc.) as the guest. Any command that needs to run on the guest <i>must</i> be run via <i>--firstboot</i>. </p>
+<p> On the other hand if you need to make adjustments to the guest filesystem (eg. copying in files), then <i>--script</i> is ideal since (a) it has access to the host filesystem and (b) you will get immediate feedback on errors. </p>
 <p> Either or both options can be used multiple times on the command line.</p>
 <h2>SECURITY</h2>
 <p> Although virt-sysprep removes some sensitive information from the guest, it does not pretend to remove all of it. You should examine the &#8220;OPERATIONS&#8221; above and the guest afterwards. </p>
-<p> Sensitive files are simply removed. The data they contained may still exist on the disk, easily recovered with a hex editor or undelete tool. The <i>&#8211;scrub</i> option can be used to scrub files instead of just deleting them. <i><a href="/docs/linux/man/1-virt-sparsify/">virt-sparsify</a></i>(1) is another way to remove this content. See also the <i><a href="/docs/linux/man/1-scrub/">scrub</a></i>(1) command to get rid of deleted content in directory entries and inodes.</p>
+<p> Sensitive files are simply removed. The data they contained may still exist on the disk, easily recovered with a hex editor or undelete tool. The <i>--scrub</i> option can be used to scrub files instead of just deleting them. <i><a href="/docs/linux/man/1-virt-sparsify/">virt-sparsify</a></i>(1) is another way to remove this content. See also the <i><a href="/docs/linux/man/1-scrub/">scrub</a></i>(1) command to get rid of deleted content in directory entries and inodes.</p>
 <h3>RANDOM SEED</h3>
 <p> <i>(This section applies to Linux guests only)</i> </p>
 <p> For supported guests, virt-sysprep writes a few bytes of randomness from the host into the guest&#8217;s random seed file. </p>
@@ -623,7 +623,7 @@ virt - resize template -- -- -- -- -- &gt;
 <dl>
 <dl>
 <dt><i>rhsrvany.exe</i></dt>
-<dd> This is the RHSrvAny Windows binary, used to install a &#8220;firstboot&#8221; script in Windows guests. It is required if you intend to use the <i>&#8211;firstboot</i> or <i>&#8211;firstboot-command</i> options with Windows guests. </dd>
+<dd> This is the RHSrvAny Windows binary, used to install a &#8220;firstboot&#8221; script in Windows guests. It is required if you intend to use the <i>--firstboot</i> or <i>--firstboot-command</i> options with Windows guests. </dd>
 <p> See also: <tt>&quot;<a rel="nofollow" href="https://github.com/rwmjones/rhsrvany">https://github.com/rwmjones/rhsrvany</a>&quot;</tt></dl>
 </dl>
 <dl>

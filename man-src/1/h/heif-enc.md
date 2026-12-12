@@ -17,7 +17,7 @@ description: "heif-enc – convert image to HEIC/HEIF"
 <dl>
 <dt><code>-q</code>&nbsp;<i>QUALITY</i>, <code>--quality</code>&nbsp;<i>QUALITY</i></dt>
 <dd> Defines quality level between 0 and 100 for the generated output file.</dd>
-<dt><code>-L</code>, &#8211;lossless</dt>
+<dt><code>-L</code>, --lossless</dt>
 <dd> Generate lossless output (<code>-q</code> has no effect)</dd>
 <dt><code>-t</code>&nbsp;<i>SIZE</i>, <code>--thumb</code>&nbsp;<i>SIZE</i></dt>
 <dd> Generate thumbnail with maximum size <i>SIZE</i> pixels (default: off).</dd>
@@ -27,9 +27,9 @@ description: "heif-enc – convert image to HEIC/HEIF"
 <dd> Do not save alpha channel in thumbnail image.</dd>
 <dt><code>-o</code>&nbsp;<i>FILENAME</i>, <code>--output</code>&nbsp;<i>FILENAME</i></dt>
 <dd> Output filename (optional).</dd>
-<dt><code>-v</code>, &#8211;verbose</dt>
+<dt><code>-v</code>, --verbose</dt>
 <dd> Enable logging output (more <code>-v</code> will increase logging level).</dd>
-<dt><code>-P</code>, &#8211;params</dt>
+<dt><code>-P</code>, --params</dt>
 <dd> Show all encoder parameters.</dd>
 <dt><code>-b</code>&nbsp;<i>DEPTH</i></dt>
 <dd> Bit-depth of generated HEIF file when using 16-bit PNG input (default: 10 bit).</dd>

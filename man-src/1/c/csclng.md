@@ -10,12 +10,12 @@ description: "csclng – a compiler wrapper that runs the Clang analyzer in back
 
 <p> csclng &#8211; a compiler wrapper that runs the Clang analyzer in background </p>
 <h2>SYNOPSIS</h2>
-<p> <code>csclng</code> [<i>&#8211;help</i> | <i>&#8211;print-path-to-wrap</i>]</p>
+<p> <code>csclng</code> [<i>--help</i> | <i>--print-path-to-wrap</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> csclng is a compiler wrapper that runs clang in background. Create a symbolic link to csclng named as your compiler (gcc, g++, &#8230;) and put it to your $PATH. </p>
 <p> The following parameters are given to clang by default: </p>
 <dl>
-<dd> &bull; &#8211;analyze</dd></dl>
+<dd> &bull; --analyze</dd></dl>
 <p> The following parameters are passed to clang from compiler&#8217;s command line: </p>
 <dl>
 <dd> &bull; -D&#8230;</dd></dl>

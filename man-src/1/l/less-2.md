@@ -215,7 +215,7 @@ description: "less – opposite of more"
 <dd>Save the input to a file. This only works if the input is a pipe, not an ordinary file.</dd></dl>
 <h2>Options</h2>
 <p>Command line options are described below. Most options may be changed while <i>less</i> is running, via the &quot;-&quot; command. </p>
-<p> Most options may be given in one of two forms: either a dash followed by a single letter, or two dashes followed by a long option name. A long option name may be abbreviated as long as the abbreviation is unambiguous. For example, &#8211;quit-at-eof may be abbreviated &#8211;quit, but not &#8211;qui, since both &#8211;quit-at-eof and &#8211;quiet begin with &#8211;qui. Some long option names are in uppercase, such as &#8211;QUIT-AT-EOF, as distinct from &#8211;quit-at-eof. Such option names need only have their first letter capitalized; the remainder of the name may be in either case. For example, &#8211;Quit-at-eof is equivalent to &#8211;QUIT-AT-EOF. </p>
+<p> Most options may be given in one of two forms: either a dash followed by a single letter, or two dashes followed by a long option name. A long option name may be abbreviated as long as the abbreviation is unambiguous. For example, --quit-at-eof may be abbreviated --quit, but not --qui, since both --quit-at-eof and --quiet begin with --qui. Some long option names are in uppercase, such as --QUIT-AT-EOF, as distinct from --quit-at-eof. Such option names need only have their first letter capitalized; the remainder of the name may be in either case. For example, --Quit-at-eof is equivalent to --QUIT-AT-EOF. </p>
 <p> Options are also taken from the environment variable &quot;LESS&quot;. For example, to avoid typing &quot;less -options &#8230;&quot; each time <i>less</i> is invoked, you might tell <i>csh</i>: </p>
 <p> setenv LESS &quot;-options&quot; </p>
 <p> or if you use <i>sh</i>: </p>
@@ -224,25 +224,25 @@ description: "less – opposite of more"
 <p> The environment variable is parsed before the command line, so command line options override the LESS environment variable. If an option appears in the LESS variable, it can be reset to its default value on the command line by beginning the command line option with &quot;-+&quot;. </p>
 <p> Some options like -k or -D require a string to follow the option letter. The string for that option is considered to end when a dollar sign ($) is found. For example, you can set two -D options on MS-DOS like this: </p>
 <p> LESS=&quot;Dn9.1$Ds4.1&quot; </p>
-<p> If the &#8211;use-backslash option appears earlier in the options, then a dollar sign or backslash may be included literally in an option string by preceding it with a backslash. If the &#8211;use-backslash option is not in effect, then backslashes are not treated specially, and there is no way to include a dollar sign in the option string.</p>
+<p> If the --use-backslash option appears earlier in the options, then a dollar sign or backslash may be included literally in an option string by preceding it with a backslash. If the --use-backslash option is not in effect, then backslashes are not treated specially, and there is no way to include a dollar sign in the option string.</p>
 <dl>
-<dt>-? or &#8211;help</dt>
+<dt>-? or --help</dt>
 <dd>This option displays a summary of the commands accepted by <i>less</i> (the same as the h command). (Depending on how your shell interprets the question mark, it may be necessary to quote the question mark, thus: &quot;-\?&quot;.)</dd>
-<dt>-a or &#8211;search-skip-screen</dt>
+<dt>-a or --search-skip-screen</dt>
 <dd>By default, forward searches start at the top of the displayed screen and backwards searches start at the bottom of the displayed screen (except for repeated searches invoked by the n or N commands, which start after or before the &quot;target&quot; line respectively; see the -j option for more about the target line). The -a option causes forward searches to instead start at the bottom of the screen and backward searches to start at the top of the screen, thus skipping all lines displayed on the screen.</dd>
-<dt>-A or &#8211;SEARCH-SKIP-SCREEN</dt>
+<dt>-A or --SEARCH-SKIP-SCREEN</dt>
 <dd>Causes all forward searches (not just non-repeated searches) to start just after the target line, and all backward searches to start just before the target line. Thus, forward searches will skip part of the displayed screen (from the first line up to and including the target line). Similarly backwards searches will skip the displayed screen from the last line up to and including the target line. This was the default behavior in less versions prior to 441.</dd>
-<dt>-b<i>n</i> or &#8211;buffers=<i>n</i></dt>
+<dt>-b<i>n</i> or --buffers=<i>n</i></dt>
 <dd>Specifies the amount of buffer space <i>less</i> will use for each file, in units of kilobytes (1024 bytes). By default 64 KB of buffer space is used for each file (unless the file is a pipe; see the -B option). The -b option specifies instead that <i>n</i> kilobytes of buffer space should be used for each file. If <i>n</i> is -1, buffer space is unlimited; that is, the entire file can be read into memory.</dd>
-<dt>-B or &#8211;auto-buffers</dt>
+<dt>-B or --auto-buffers</dt>
 <dd>By default, when data is read from a pipe, buffers are allocated automatically as needed. If a large amount of data is read from the pipe, this can cause a large amount of memory to be allocated. The -B option disables this automatic allocation of buffers for pipes, so that only 64 KB (or the amount of space specified by the -b option) is used for the pipe. Warning: use of -B can result in erroneous display, since only the most recently viewed part of the piped data is kept in memory; any earlier data is lost.</dd>
-<dt>-c or &#8211;clear-screen</dt>
+<dt>-c or --clear-screen</dt>
 <dd>Causes full screen repaints to be painted from the top line down. By default, full screen repaints are done by scrolling from the bottom of the screen.</dd>
-<dt>-C or &#8211;CLEAR-SCREEN</dt>
+<dt>-C or --CLEAR-SCREEN</dt>
 <dd>Same as -c, for compatibility with older versions of <i>less</i>.</dd>
-<dt>-d or &#8211;dumb</dt>
+<dt>-d or --dumb</dt>
 <dd>The -d option suppresses the error message normally displayed if the terminal is dumb; that is, lacks some important capability, such as the ability to clear the screen or scroll backward. The -d option does not otherwise change the behavior of <i>less</i> on a dumb terminal.</dd>
-<dt>-D<code>x</code><i>color</i> or &#8211;color=<code>x</code><i>color</i></dt>
+<dt>-D<code>x</code><i>color</i> or --color=<code>x</code><i>color</i></dt>
 <dd>Changes the color of different parts of the displayed text. <code>x</code> is a single character which selects the type of text whose color is being set:</dd>
 <dl>
 <dl>
@@ -275,7 +275,7 @@ description: "less – opposite of more"
 </dl>
 <p>&nbsp;</p>
 <dl>
-<dd>The uppercase letters can be used only when the &#8211;use-color option is enabled. When text color is specified by both an uppercase letter and a lowercase letter, the uppercase letter takes precedence. For example, error messages are normally displayed as standout text. So if both &quot;s&quot; and &quot;E&quot; are given a color, the &quot;E&quot; color applies to error messages, and the &quot;s&quot; color applies to other standout text. The &quot;d&quot; and &quot;u&quot; letters refer to bold and underline text formed by overstriking with backspaces (see the -u option), not to text using ANSI escape sequences with the -R option. </dd>
+<dd>The uppercase letters can be used only when the --use-color option is enabled. When text color is specified by both an uppercase letter and a lowercase letter, the uppercase letter takes precedence. For example, error messages are normally displayed as standout text. So if both &quot;s&quot; and &quot;E&quot; are given a color, the &quot;E&quot; color applies to error messages, and the &quot;s&quot; color applies to other standout text. The &quot;d&quot; and &quot;u&quot; letters refer to bold and underline text formed by overstriking with backspaces (see the -u option), not to text using ANSI escape sequences with the -R option. </dd>
 <p> A lowercase letter may be followed by a + to indicate that both the normal format change and the specified color should both be used. For example, -Dug displays underlined text as green without underlining; the green color has replaced the usual underline formatting. But -Du+g displays underlined text as both green and in underlined format. </p>
 <p> <i>color</i> is either a 4-bit color string or an 8-bit color string: </p>
 <p> A 4-bit color string is zero, one or two characters, where the first character specifies the foreground color and the second specifies the background color as follows:</p>
@@ -300,52 +300,52 @@ description: "less – opposite of more"
 <p> An 8-bit color string is one or two decimal integers separated by a dot, where the first integer specifies the foreground color and the second specifies the background color. Each integer is a value between 0 and 255 inclusive which selects a &quot;CSI 38;5&quot; color value (see<br/>
  <a rel="nofollow" href="https://en.wikipedia.org/wiki/ANSI_escape_code#SGR_parameters)">https://en.wikipedia.org/wiki/ANSI_escape_code#SGR_parameters)</a> If either integer is a &quot;-&quot; or is omitted, the corresponding color is set to that of normal text. On MS-DOS versions of <i>less</i>, 8-bit color is not supported; instead, decimal values are interpreted as 4-bit CHAR_INFO.Attributes values (see<br/>
  <a rel="nofollow" href="https://docs.microsoft.com/en-us/windows/console/char-info-str">https://docs.microsoft.com/en-us/windows/console/char-info-str</a>).</dl>
-<dt>-e or &#8211;quit-at-eof</dt>
+<dt>-e or --quit-at-eof</dt>
 <dd>Causes <i>less</i> to automatically exit the second time it reaches end-of-file. By default, the only way to exit <i>less</i> is via the &quot;q&quot; command.</dd>
-<dt>-E or &#8211;QUIT-AT-EOF</dt>
+<dt>-E or --QUIT-AT-EOF</dt>
 <dd>Causes <i>less</i> to automatically exit the first time it reaches end-of-file.</dd>
-<dt>-f or &#8211;force</dt>
+<dt>-f or --force</dt>
 <dd>Forces non-regular files to be opened. (A non-regular file is a directory or a device special file.) Also suppresses the warning message when a binary file is opened. By default, <i>less</i> will refuse to open non-regular files. Note that some operating systems will not allow directories to be read, even if -f is set.</dd>
-<dt>-F or &#8211;quit-if-one-screen</dt>
+<dt>-F or --quit-if-one-screen</dt>
 <dd>Causes <i>less</i> to automatically exit if the entire file can be displayed on the first screen.</dd>
-<dt>-g or &#8211;hilite-search</dt>
+<dt>-g or --hilite-search</dt>
 <dd>Normally, <i>less</i> will highlight ALL strings which match the last search command. The -g option changes this behavior to highlight only the particular string which was found by the last search command. This can cause <i>less</i> to run somewhat faster than the default.</dd>
-<dt>-G or &#8211;HILITE-SEARCH</dt>
+<dt>-G or --HILITE-SEARCH</dt>
 <dd>The -G option suppresses all highlighting of strings found by search commands.</dd>
-<dt>-h<i>n</i> or &#8211;max-back-scroll=<i>n</i></dt>
+<dt>-h<i>n</i> or --max-back-scroll=<i>n</i></dt>
 <dd>Specifies a maximum number of lines to scroll backward. If it is necessary to scroll backward more than <i>n</i> lines, the screen is repainted in a forward direction instead. (If the terminal does not have the ability to scroll backward, -h0 is implied.)</dd>
-<dt>-i or &#8211;ignore-case</dt>
+<dt>-i or --ignore-case</dt>
 <dd>Causes searches to ignore case; that is, uppercase and lowercase are considered identical. This option is ignored if any uppercase letters appear in the search pattern; in other words, if a pattern contains uppercase letters, then that search does not ignore case.</dd>
-<dt>-I or &#8211;IGNORE-CASE</dt>
+<dt>-I or --IGNORE-CASE</dt>
 <dd>Like -i, but searches ignore case even if the pattern contains uppercase letters.</dd>
-<dt>-j<i>n</i> or &#8211;jump-target=<i>n</i></dt>
+<dt>-j<i>n</i> or --jump-target=<i>n</i></dt>
 <dd>Specifies a line on the screen where the &quot;target&quot; line is to be positioned. The target line is the line specified by any command to search for a pattern, jump to a line number, jump to a file percentage or jump to a tag. The screen line may be specified by a number: the top line on the screen is 1, the next is 2, and so on. The number may be negative to specify a line relative to the bottom of the screen: the bottom line on the screen is -1, the second to the bottom is -2, and so on. Alternately, the screen line may be specified as a fraction of the height of the screen, starting with a decimal point: .5 is in the middle of the screen, .3 is three tenths down from the first line, and so on. If the line is specified as a fraction, the actual line number is recalculated if the terminal window is resized, so that the target line remains at the specified fraction of the screen height. If any form of the -j option is used, repeated forward searches (invoked with &quot;n&quot; or &quot;N&quot;) begin at the line immediately after the target line, and repeated backward searches begin at the target line, unless changed by -a or -A. For example, if &quot;-j4&quot; is used, the target line is the fourth line on the screen, so forward searches begin at the fifth line on the screen. However nonrepeated searches (invoked with &quot;/&quot; or &quot;?&quot;) always begin at the start or end of the current screen respectively.</dd>
-<dt>-J or &#8211;status-column</dt>
+<dt>-J or --status-column</dt>
 <dd>Displays a status column at the left edge of the screen. The status column shows the lines that matched the current search, and any lines that are marked (via the m or M command).</dd>
-<dt>-k<i>filename</i> or &#8211;lesskey-file=<i>filename</i></dt>
+<dt>-k<i>filename</i> or --lesskey-file=<i>filename</i></dt>
 <dd>Causes <i>less</i> to open and interpret the named file as a <i><a href="/docs/linux/man/1-lesskey/">lesskey</a></i>(1) binary file. Multiple -k options may be specified. If the LESSKEY or LESSKEY_SYSTEM environment variable is set, or if a lesskey file is found in a standard place (see KEY BINDINGS), it is also used as a <i>lesskey</i> file.</dd>
-<dt>&#8211;lesskey-src=<i>filename</i></dt>
+<dt>--lesskey-src=<i>filename</i></dt>
 <dd>Causes <i>less</i> to open and interpret the named file as a <i><a href="/docs/linux/man/1-lesskey/">lesskey</a></i>(1) source file. If the LESSKEYIN or LESSKEYIN_SYSTEM environment variable is set, or if a lesskey source file is found in a standard place (see KEY BINDINGS), it is also used as a <i>lesskey source</i> file. Prior to version 582, the <i>lesskey</i> program needed to be run to convert a <i>lesskey source</i> file to a <i>lesskey binary</i> file for <i>less</i> to use. Newer versions of <i>less</i> read the <i>lesskey source</i> file directly and ignore the binary file if the source file exists.</dd>
-<dt>-K or &#8211;quit-on-intr</dt>
+<dt>-K or --quit-on-intr</dt>
 <dd>Causes <i>less</i> to exit immediately (with status 2) when an interrupt character (usually ^C) is typed. Normally, an interrupt character causes <i>less</i> to stop whatever it is doing and return to its command prompt. Note that use of this option makes it impossible to return to the command prompt from the &quot;F&quot; command.</dd>
-<dt>-L or &#8211;no-lessopen</dt>
+<dt>-L or --no-lessopen</dt>
 <dd>Ignore the LESSOPEN environment variable (see the INPUT PREPROCESSOR section below). This option can be set from within <i>less</i>, but it will apply only to files opened subsequently, not to the file which is currently open.</dd>
-<dt>-m or &#8211;long-prompt</dt>
+<dt>-m or --long-prompt</dt>
 <dd>Causes <i>less</i> to prompt verbosely (like <i>more</i>), with the percent into the file. By default, <i>less</i> prompts with a colon.</dd>
-<dt>-M or &#8211;LONG-PROMPT</dt>
+<dt>-M or --LONG-PROMPT</dt>
 <dd>Causes <i>less</i> to prompt even more verbosely than <i>more</i>.</dd>
-<dt>-n or &#8211;line-numbers</dt>
+<dt>-n or --line-numbers</dt>
 <dd>Suppresses line numbers. The default (to use line numbers) may cause <i>less</i> to run more slowly in some cases, especially with a very large input file. Suppressing line numbers with the -n option will avoid this problem. Using line numbers means: the line number will be displayed in the verbose prompt and in the = command, and the v command will pass the current line number to the editor (see also the discussion of LESSEDIT in PROMPTS below).</dd>
-<dt>-N or &#8211;LINE-NUMBERS</dt>
+<dt>-N or --LINE-NUMBERS</dt>
 <dd>Causes a line number to be displayed at the beginning of each line in the display.</dd>
-<dt>-o<i>filename</i> or &#8211;log-file=<i>filename</i></dt>
+<dt>-o<i>filename</i> or --log-file=<i>filename</i></dt>
 <dd>Causes <i>less</i> to copy its input to the named file as it is being viewed. This applies only when the input file is a pipe, not an ordinary file. If the file already exists, <i>less</i> will ask for confirmation before overwriting it.</dd>
-<dt>-O<i>filename</i> or &#8211;LOG-FILE=<i>filename</i></dt>
+<dt>-O<i>filename</i> or --LOG-FILE=<i>filename</i></dt>
 <dd>The -O option is like -o, but it will overwrite an existing file without asking for confirmation. </dd>
 <p> If no log file has been specified, the -o and -O options can be used from within <i>less</i> to specify a log file. Without a file name, they will simply report the name of the log file. The &quot;s&quot; command is equivalent to specifying -o from within <i>less</i>.</p>
-<dt>-p<i>pattern</i> or &#8211;pattern=<i>pattern</i></dt>
+<dt>-p<i>pattern</i> or --pattern=<i>pattern</i></dt>
 <dd>The -p option on the command line is equivalent to specifying +/<i>pattern</i>; that is, it tells <i>less</i> to start at the first occurrence of <i>pattern</i> in the file.</dd>
-<dt>-P<i>prompt</i> or &#8211;prompt=<i>prompt</i></dt>
+<dt>-P<i>prompt</i> or --prompt=<i>prompt</i></dt>
 <dd>Provides a way to tailor the three prompt styles to your own preference. This option would normally be put in the LESS environment variable, rather than being typed in with each <i>less</i> command. Such an option must either be the last option in the LESS variable, or be terminated by a dollar sign.<br/>
 &nbsp;-Ps followed by a string changes the default&nbsp;(short)&nbsp;prompt to that string.<br/>
 &nbsp;-Pm changes the medium&nbsp;(-m)&nbsp;prompt.<br/>
@@ -354,14 +354,14 @@ description: "less – opposite of more"
 &nbsp;-P=&nbsp;changes the message printed by the&nbsp;=&nbsp;command.<br/>
 &nbsp;-Pw changes the message printed while waiting for data&nbsp;(in the F command). </dd>
 <p> All prompt strings consist of a sequence of letters and special escape sequences. See the section on PROMPTS for more details.</p>
-<dt>-q or &#8211;quiet or &#8211;silent</dt>
+<dt>-q or --quiet or --silent</dt>
 <dd>Causes moderately &quot;quiet&quot; operation: the terminal bell is not rung if an attempt is made to scroll past the end of the file or before the beginning of the file. If the terminal has a &quot;visual bell&quot;, it is used instead. The bell will be rung on certain other errors, such as typing an invalid character. The default is to ring the terminal bell in all such cases.</dd>
-<dt>-Q or &#8211;QUIET or &#8211;SILENT</dt>
+<dt>-Q or --QUIET or --SILENT</dt>
 <dd>Causes totally &quot;quiet&quot; operation: the terminal bell is never rung. If the terminal has a &quot;visual bell&quot;, it is used in all cases where the terminal bell would have been rung.</dd>
-<dt>-r or &#8211;raw-control-chars</dt>
+<dt>-r or --raw-control-chars</dt>
 <dd>Causes &quot;raw&quot; control characters to be displayed. The default is to display control characters using the caret notation; for example, a control-A (octal 001) is displayed as &quot;^A&quot;. Warning: when the -r option is used, <i>less</i> cannot keep track of the actual appearance of the screen (since this depends on how the screen responds to each type of control character). Thus, various display problems may result, such as long lines being split in the wrong place. </dd>
 <p> USE OF THE -r OPTION IS NOT RECOMMENDED.</p>
-<dt>-R or &#8211;RAW-CONTROL-CHARS</dt>
+<dt>-R or --RAW-CONTROL-CHARS</dt>
 <dd>Like -r, but only ANSI &quot;color&quot; escape sequences and OSC 8 hyperlink sequences are output in &quot;raw&quot; form. Unlike -r, the screen appearance is maintained correctly, provided that there are no escape sequences in the file other than these types of escape sequences. Color escape sequences are only supported when the color is changed within one line, not across lines. In other words, the beginning of each line is assumed to be normal (non-colored), regardless of any escape sequences in previous lines. For the purpose of keeping track of screen appearance, these escape sequences are assumed to not move the cursor. </dd>
 <p> OSC 8 hyperlinks are sequences of the form: </p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ESC ] 8 ; &#8230; \7</p>
@@ -369,68 +369,68 @@ description: "less – opposite of more"
 <p> ANSI color escape sequences are sequences of the form: </p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ESC [ &#8230; m</p>
 <p> where the &quot;&#8230;&quot; is zero or more color specification characters. You can make <i>less</i> think that characters other than &quot;m&quot; can end ANSI color escape sequences by setting the environment variable LESSANSIENDCHARS to the list of characters which can end a color escape sequence. And you can make <i>less</i> think that characters other than the standard ones may appear between the ESC and the m by setting the environment variable LESSANSIMIDCHARS to the list of characters which can appear.</p>
-<dt>-s or &#8211;squeeze-blank-lines</dt>
+<dt>-s or --squeeze-blank-lines</dt>
 <dd>Causes consecutive blank lines to be squeezed into a single blank line. This is useful when viewing <i>nroff</i> output.</dd>
-<dt>-S or &#8211;chop-long-lines</dt>
+<dt>-S or --chop-long-lines</dt>
 <dd>Causes lines longer than the screen width to be chopped (truncated) rather than wrapped. That is, the portion of a long line that does not fit in the screen width is not displayed until you press RIGHT-ARROW. The default is to wrap long lines; that is, display the remainder on the next line.</dd>
-<dt>-t<i>tag</i> or &#8211;tag=<i>tag</i></dt>
+<dt>-t<i>tag</i> or --tag=<i>tag</i></dt>
 <dd>The -t option, followed immediately by a TAG, will edit the file containing that tag. For this to work, tag information must be available; for example, there may be a file in the current directory called &quot;tags&quot;, which was previously built by <i><a href="/docs/linux/man/1-ctags/">ctags</a></i>(1) or an equivalent command. If the environment variable LESSGLOBALTAGS is set, it is taken to be the name of a command compatible with <i><a href="/docs/linux/man/1-global/">global</a></i>(1), and that command is executed to find the tag. (See <a rel="nofollow" href="http://www.gnu.org/software/global/global.html">http://www.gnu.org/software/global/global.html</a>). The -t option may also be specified from within <i>less</i> (using the &#8211; command) as a way of examining a new file. The command &quot;:t&quot; is equivalent to specifying -t from within <i>less</i>.</dd>
-<dt>-T<i>tagsfile</i> or &#8211;tag-file=<i>tagsfile</i></dt>
+<dt>-T<i>tagsfile</i> or --tag-file=<i>tagsfile</i></dt>
 <dd>Specifies a tags file to be used instead of &quot;tags&quot;.</dd>
-<dt>-u or &#8211;underline-special</dt>
+<dt>-u or --underline-special</dt>
 <dd>Causes backspaces and carriage returns to be treated as printable characters; that is, they are sent to the terminal when they appear in the input.</dd>
-<dt>-U or &#8211;UNDERLINE-SPECIAL</dt>
+<dt>-U or --UNDERLINE-SPECIAL</dt>
 <dd>Causes backspaces, tabs, carriage returns and &quot;formatting characters&quot; (as defined by Unicode) to be treated as control characters; that is, they are handled as specified by the -r option. </dd>
 <p> By default, if neither -u nor -U is given, backspaces which appear adjacent to an underscore character are treated specially: the underlined text is displayed using the terminal&#8217;s hardware underlining capability. Also, backspaces which appear between two identical characters are treated specially: the overstruck text is printed using the terminal&#8217;s hardware boldface capability. Other backspaces are deleted, along with the preceding character. Carriage returns immediately followed by a newline are deleted. Other carriage returns are handled as specified by the -r option. Unicode formatting characters, such as the Byte Order Mark, are sent to the terminal. Text which is overstruck or underlined can be searched for if neither -u nor -U is in effect.</p>
-<dt>-V or &#8211;version</dt>
+<dt>-V or --version</dt>
 <dd>Displays the version number of <i>less</i>.</dd>
-<dt>-w or &#8211;hilite-unread</dt>
+<dt>-w or --hilite-unread</dt>
 <dd>Temporarily highlights the first &quot;new&quot; line after a forward movement of a full page. The first &quot;new&quot; line is the line immediately following the line previously at the bottom of the screen. Also highlights the target line after a g or p command. The highlight is removed at the next command which causes movement. The entire line is highlighted, unless the -J option is in effect, in which case only the status column is highlighted.</dd>
-<dt>-W or &#8211;HILITE-UNREAD</dt>
+<dt>-W or --HILITE-UNREAD</dt>
 <dd>Like -w, but temporarily highlights the first new line after any forward movement command larger than one line.</dd>
-<dt>-x<i>n</i>,&#8230; or &#8211;tabs=<i>n</i>,&#8230;</dt>
+<dt>-x<i>n</i>,&#8230; or --tabs=<i>n</i>,&#8230;</dt>
 <dd>Sets tab stops. If only one <i>n</i> is specified, tab stops are set at multiples of <i>n</i>. If multiple values separated by commas are specified, tab stops are set at those positions, and then continue with the same spacing as the last two. For example, <i>-x9,17</i> will set tabs at positions 9, 17, 25, 33, etc. The default for <i>n</i> is 8.</dd>
-<dt>-X or &#8211;no-init</dt>
+<dt>-X or --no-init</dt>
 <dd>Disables sending the termcap initialization and deinitialization strings to the terminal. This is sometimes desirable if the deinitialization string does something unnecessary, like clearing the screen.</dd>
-<dt>-y<i>n</i> or &#8211;max-forw-scroll=<i>n</i></dt>
+<dt>-y<i>n</i> or --max-forw-scroll=<i>n</i></dt>
 <dd>Specifies a maximum number of lines to scroll forward. If it is necessary to scroll forward more than <i>n</i> lines, the screen is repainted instead. The -c or -C option may be used to repaint from the top of the screen if desired. By default, any forward movement causes scrolling.</dd>
-<dt>-z<i>n</i> or &#8211;window=<i>n</i> or &#8211;<i>n</i></dt>
+<dt>-z<i>n</i> or --window=<i>n</i> or &#8211;<i>n</i></dt>
 <dd>Changes the default scrolling window size to <i>n</i> lines. The default is one screenful. The z and w commands can also be used to change the window size. The &quot;z&quot; may be omitted for compatibility with some versions of <i>more</i>. If the number <i>n</i> is negative, it indicates <i>n</i> lines less than the current screen size. For example, if the screen is 24 lines, <i>-z-4</i> sets the scrolling window to 20 lines. If the screen is resized to 40 lines, the scrolling window automatically changes to 36 lines.</dd>
-<dt>-&quot;<i>cc</i>&nbsp;or &#8211;quotes=<i>cc</i></dt>
+<dt>-&quot;<i>cc</i>&nbsp;or --quotes=<i>cc</i></dt>
 <dd>Changes the filename quoting character. This may be necessary if you are trying to name a file which contains both spaces and quote characters. Followed by a single character, this changes the quote character to that character. Filenames containing a space should then be surrounded by that character rather than by double quotes. Followed by two characters, changes the open quote to the first character, and the close quote to the second character. Filenames containing a space should then be preceded by the open quote character and followed by the close quote character. Note that even after the quote characters are changed, this option remains -&quot; (a dash followed by a double quote).</dd>
-<dt>-~ or &#8211;tilde</dt>
+<dt>-~ or --tilde</dt>
 <dd>Normally lines after end of file are displayed as a single tilde (~). This option causes lines after end of file to be displayed as blank lines.</dd>
-<dt>-# or &#8211;shift</dt>
+<dt>-# or --shift</dt>
 <dd>Specifies the default number of positions to scroll horizontally in the RIGHTARROW and LEFTARROW commands. If the number specified is zero, it sets the default number of positions to one half of the screen width. Alternately, the number may be specified as a fraction of the width of the screen, starting with a decimal point: .5 is half of the screen width, .3 is three tenths of the screen width, and so on. If the number is specified as a fraction, the actual number of scroll positions is recalculated if the terminal window is resized, so that the actual scroll remains at the specified fraction of the screen width.</dd>
-<dt>&#8211;file-size</dt>
-<dd>If &#8211;file-size is specified, <i>less</i> will determine the size of the file immediately after opening the file. Normally this is not done, because it can be slow if the input file is large.</dd>
-<dt>&#8211;follow-name</dt>
-<dd>Normally, if the input file is renamed while an F command is executing, <i>less</i> will continue to display the contents of the original file despite its name change. If &#8211;follow-name is specified, during an F command <i>less</i> will periodically attempt to reopen the file by name. If the reopen succeeds and the file is a different file from the original (which means that a new file has been created with the same name as the original (now renamed) file), <i>less</i> will display the contents of that new file.</dd>
-<dt>&#8211;incsearch</dt>
+<dt>--file-size</dt>
+<dd>If --file-size is specified, <i>less</i> will determine the size of the file immediately after opening the file. Normally this is not done, because it can be slow if the input file is large.</dd>
+<dt>--follow-name</dt>
+<dd>Normally, if the input file is renamed while an F command is executing, <i>less</i> will continue to display the contents of the original file despite its name change. If --follow-name is specified, during an F command <i>less</i> will periodically attempt to reopen the file by name. If the reopen succeeds and the file is a different file from the original (which means that a new file has been created with the same name as the original (now renamed) file), <i>less</i> will display the contents of that new file.</dd>
+<dt>--incsearch</dt>
 <dd>Subsequent search commands will be &quot;incremental&quot;; that is, <i>less</i> will advance to the next line containing the search pattern as each character of the pattern is typed in.</dd>
-<dt>&#8211;line-num-width</dt>
+<dt>--line-num-width</dt>
 <dd>Sets the minimum width of the line number field when the -N option is in effect. The default is 7 characters.</dd>
-<dt>&#8211;mouse</dt>
-<dd>Enables mouse input: scrolling the mouse wheel down moves forward in the file, scrolling the mouse wheel up moves backwards in the file, and clicking the mouse sets the &quot;#&quot; mark to the line where the mouse is clicked. The number of lines to scroll when the wheel is moved can be set by the &#8211;wheel-lines option. Mouse input works only on terminals which support X11 mouse reporting, and on the Windows version of <i>less</i>.</dd>
-<dt>&#8211;MOUSE</dt>
-<dd>Like &#8211;mouse, except the direction scrolled on mouse wheel movement is reversed.</dd>
-<dt>&#8211;no-keypad</dt>
+<dt>--mouse</dt>
+<dd>Enables mouse input: scrolling the mouse wheel down moves forward in the file, scrolling the mouse wheel up moves backwards in the file, and clicking the mouse sets the &quot;#&quot; mark to the line where the mouse is clicked. The number of lines to scroll when the wheel is moved can be set by the --wheel-lines option. Mouse input works only on terminals which support X11 mouse reporting, and on the Windows version of <i>less</i>.</dd>
+<dt>--MOUSE</dt>
+<dd>Like --mouse, except the direction scrolled on mouse wheel movement is reversed.</dd>
+<dt>--no-keypad</dt>
 <dd>Disables sending the keypad initialization and deinitialization strings to the terminal. This is sometimes useful if the keypad strings make the numeric keypad behave in an undesirable manner.</dd>
-<dt>&#8211;no-histdups</dt>
+<dt>--no-histdups</dt>
 <dd>This option changes the behavior so that if a search string or file name is typed in, and the same string is already in the history list, the existing copy is removed from the history list before the new one is added. Thus, a given string will appear only once in the history list. Normally, a string may appear multiple times.</dd>
-<dt>&#8211;rscroll</dt>
+<dt>--rscroll</dt>
 <dd>This option changes the character used to mark truncated lines. It may begin with a two-character attribute indicator like LESSBINFMT does. If there is no attribute indicator, standout is used. If set to &quot;-&quot;, truncated lines are not marked.</dd>
-<dt>&#8211;save-marks</dt>
+<dt>--save-marks</dt>
 <dd>Save marks in the history file, so marks are retained across different invocations of <i>less</i>.</dd>
-<dt>&#8211;status-col-width</dt>
+<dt>--status-col-width</dt>
 <dd>Sets the width of the status column when the -J option is in effect. The default is 2 characters.</dd>
-<dt>&#8211;use-backslash</dt>
-<dd>This option changes the interpretations of options which follow this one. After the &#8211;use-backslash option, any backslash in an option string is removed and the following character is taken literally. This allows a dollar sign to be included in option strings.</dd>
-<dt>&#8211;use-color</dt>
+<dt>--use-backslash</dt>
+<dd>This option changes the interpretations of options which follow this one. After the --use-backslash option, any backslash in an option string is removed and the following character is taken literally. This allows a dollar sign to be included in option strings.</dd>
+<dt>--use-color</dt>
 <dd>Enables the colored text in various places. The -D option can be used to change the colors. Colored text works only if the terminal supports ANSI color escape sequences (as defined in ECMA-48 SGR; see<br/>
  <a rel="nofollow" href="https://www.ecma-international.org/publications-and-standards/standards/ecma-48">https://www.ecma-international.org/publications-and-standards/standards/ecma-48</a>).</dd>
-<dt>&#8211;wheel-lines=<i>n</i></dt>
-<dd>Set the number of lines to scroll when the mouse wheel is scrolled and the &#8211;mouse or &#8211;MOUSE option is in effect. The default is 1 line.</dd>
+<dt>--wheel-lines=<i>n</i></dt>
+<dd>Set the number of lines to scroll when the mouse wheel is scrolled and the --mouse or --MOUSE option is in effect. The default is 1 line.</dd>
 <dt>&#8212;</dt>
 <dd>A command line argument of &quot;&#8211;&quot; marks the end of option arguments. Any arguments following this are interpreted as filenames. This can be useful when viewing a file whose name begins with a &quot;-&quot; or &quot;+&quot;.</dd>
 <dt>+</dt>

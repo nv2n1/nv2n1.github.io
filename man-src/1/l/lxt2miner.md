@@ -28,7 +28,7 @@ description: "lxt2miner – Data mining of LXT2 files"
 <dt><code>-h,--help</code></dt>
 <dd> Show help screen.</dd></dl>
 <h2>EXAMPLES</h2>
-<p> lxt2miner dumpfile.lxt2 &#8211;hex 20470000 -n</p>
+<p> lxt2miner dumpfile.lxt2 --hex 20470000 -n</p>
 <dl>
 <dt>This attempts to match the hex value 20470000 across all facilities and when the value is encountered, the facname only is printed to stdout in order to generate a gtkwave compatible save file.</dt>
 </dl>

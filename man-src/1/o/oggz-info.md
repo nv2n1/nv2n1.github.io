@@ -11,8 +11,8 @@ description: "oggz-info — Display information about one or more Ogg files and 
 <p> oggz-info &#8212; Display information about one or more Ogg files and their bitstreams.<br/>
 &nbsp;</p>
 <h2>SYNOPSIS</h2>
-<p> <code>oggz-info</code> [-l | &#8211;length ] [-b | &#8211;bitrate ] [-g | &#8211;page-stats ] [-p | &#8211;packet-stats ] [-k | &#8211;skeleton ] [-a | &#8211;all ] filename &#8230; </p>
-<p> <code>oggz-info</code> [-h | &#8211;help ] [-v | &#8211;version ]</p>
+<p> <code>oggz-info</code> [-l | --length ] [-b | --bitrate ] [-g | --page-stats ] [-p | --packet-stats ] [-k | --skeleton ] [-a | --all ] filename &#8230; </p>
+<p> <code>oggz-info</code> [-h | --help ] [-v | --version ]</p>
 <h2>Description</h2>
 <p> <code>oggz-info</code> displays information about one or more Ogg files and their bitstreams.<br/>
 &nbsp;</p>
@@ -21,23 +21,23 @@ description: "oggz-info — Display information about one or more Ogg files and 
 &nbsp;</p>
 <h3>Display options</h3>
 <dl>
-<dt>-l, &#8211;length</dt>
+<dt>-l, --length</dt>
 <dd> Display content lengths.</dd>
-<dt>-b, &#8211;bitrate</dt>
+<dt>-b, --bitrate</dt>
 <dd> Display bitrate information.</dd>
-<dt>-g, &#8211;page-stats</dt>
+<dt>-g, --page-stats</dt>
 <dd> Display Ogg page statistics.</dd>
-<dt>-p, &#8211;packet-stats</dt>
+<dt>-p, --packet-stats</dt>
 <dd> Display Ogg packet statistics.</dd>
-<dt>-k, &#8211;skeleton</dt>
+<dt>-k, --skeleton</dt>
 <dd> Display Extra data from OggSkeleton bitstream.</dd>
-<dt>-a, &#8211;all</dt>
+<dt>-a, --all</dt>
 <dd> Display all information.</dd></dl>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display usage information and exit.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Output version information and exit.</dd></dl>
 <h2>Units of measurement</h2>
 <p> <code>oggz-info</code> displays information using the following units:<br/>

@@ -30,7 +30,7 @@ description: "reposurgeon – surgical operations on repositories"
 <p> Also note that, if your DVCS does the usual thing of making commit IDs a cryptographic hash of content and parent links, editing a publicly-accessible repository with this tool would be a bad idea. All of the surgical operations in <code>reposurgeon</code> will modify the hash chains. </p>
 <p> Please also see the notes on system-specific issues under the section called &#8220;LIMITATIONS AND GUARANTEES&#8221;.</p>
 <h2>OPERATION</h2>
-<p> The program can be run in one of two modes, either as an interactive command interpreter or in batch mode to execute commands given as arguments on the <code>reposurgeon</code> invocation line. The only differences between these modes are (1) the interactive one begins by turning on the &#8216;verbose 1&#8217; option, (2) in batch mode all errors (including normally recoverable errors in selection-set syntax) are fatal, and (3) each command-line argument beginning with &#8220;&#8211;&#8221; has that stripped off (which, in particular means that &#8211;help and &#8211;version will work as expected). Also, in interactive mode, Ctrl-P and Ctrl-N will be available to scroll through your command history and tab completion of both command keywords and name arguments (wherever that makes semantic sense) is available. </p>
+<p> The program can be run in one of two modes, either as an interactive command interpreter or in batch mode to execute commands given as arguments on the <code>reposurgeon</code> invocation line. The only differences between these modes are (1) the interactive one begins by turning on the &#8216;verbose 1&#8217; option, (2) in batch mode all errors (including normally recoverable errors in selection-set syntax) are fatal, and (3) each command-line argument beginning with &#8220;&#8211;&#8221; has that stripped off (which, in particular means that --help and --version will work as expected). Also, in interactive mode, Ctrl-P and Ctrl-N will be available to scroll through your command history and tab completion of both command keywords and name arguments (wherever that makes semantic sense) is available. </p>
 <p> A git-fast-import stream consists of a sequence of commands which must be executed in the specified sequence to build the repo; to avoid confusion with <code>reposurgeon</code> commands we will refer to the stream commands as <i>events</i> in this documentation. These events are implicitly numbered from 1 upwards. Most commands require specifying a selection of event sequence numbers so <code>reposurgeon</code> will know which events to modify or delete. </p>
 <p> For all the details of event types and semantics, see the <code><a href="/docs/linux/man/1-git-fast-import/">git-fast-import</a></code>(1) manual page; the rest of this paragraph is a quick start for the impatient. Most events in a stream are <code>commits</code> describing revision states of the repository; these group together under a single change comment one or more <code>fileops</code> (file operations), which usually point to <code>blobs</code> that are revision states of individual files. A fileop may also be a delete operation indicating that a specified previously-existing file was deleted as part of the version commit; there are a couple of other special fileop types of lesser importance. </p>
 <p> Commands to <code>reposurgeon</code> consist of a command keyword, sometimes preceded by a selection set, sometimes followed by whitespace-separated arguments. It is often possible to omit the selection-set argument and have it default to something reasonable. </p>
@@ -402,7 +402,7 @@ Remove the first.gitignore fileop in the repo.
 <p> Do set negation with prefix ~; it has higher precedence than &amp; and | but lower than ?</p>
 <h3>IMPORT AND EXPORT</h3>
 <p> <code>reposurgeon</code> can hold multiple repository states in core. Each has a name. At any given time, one may be selected for editing. Commands in this group import repositories, export them, and manipulate the in-core list and the selection. </p>
-<p> <code>read</code> [&#8211;format=fossil] [<i>directory</i>|<i>&#8211;</i>|<i>&lt;infile</i>]</p>
+<p> <code>read</code> [--format=fossil] [<i>directory</i>|<i>&#8211;</i>|<i>&lt;infile</i>]</p>
 <dl>
 <dd> With a directory-name argument, this command attempts to read in the contents of a repository in any supported version-control system under that directory; read with no arguments does this in the current directory. If output is redirected to a plain file, it will be read in as a fast-import stream or Subversion dumpfile. With an argument of &#8220;-&#8220;, this command reads a fast-import stream or Subversion dumpfile from standard input (this will be useful in filters constructed with command-line arguments). </dd>
 <p> If the contents is a fast-import stream, any &quot;cvs-revision&quot; property on a commit is taken to be a newline-separated list of CVS revision cookies pointing to the commit, and used for reference lifting. </p>
@@ -412,7 +412,7 @@ Remove the first.gitignore fileop in the repo.
 <p> If the read location is a file and the <code>--format=fossil</code> is used, the file is interpreted as a Fossil repository. </p>
 <p> The just-read-in repo is added to the list of loaded repositories and becomes the current one, selected for surgery. If it was read from a plain file and the file name ends with one of the extensions .fi or .svn, that extension is removed from the load list name. </p>
 <p> Note: this command does not take a selection set.</dl>
-<p> <code>write</code> [&#8211;legacy] [&#8211;format=fossil] [&#8211;noincremental] [&#8211;callout] [<i>&gt;outfile</i>|<i>&#8211;</i>]</p>
+<p> <code>write</code> [--legacy] [--format=fossil] [--noincremental] [--callout] [<i>&gt;outfile</i>|<i>&#8211;</i>]</p>
 <dl>
 <dd> Dump selected events as a fast-import stream representing the edited repository; the default selection set is all events. Where to dump to is standard output if there is no argument or the argument is &#8216;-&#8216;, or the target of an output redirect. </dd>
 <p> Alternatively, if there is no redirect and the argument names a directory, the repository is rebuilt into that directory, with any selection set being ignored; if that target directory is nonempty its contents are backed up to a save directory. </p>
@@ -493,7 +493,7 @@ shell dot &lt;/tmp/foo$$ -Tpng | display -; rm /tmp/foo$$
 <p> <code>lint</code> [&gt;<i>outfile</i>]</p>
 <dl>
 <dd> Look for DAG and metadata configurations that may indicate a problem. Presently checks for: (1) Mid-branch deletes, (2) disconnected commits, (3) parentless commits, (4) the existence of multiple roots, (5) committer and author IDs that don&#8217;t look well-formed as DVCS IDs, (6) multiple child links with identical branch labels descending from the same commit, (7) time and action-stamp collisions. </dd>
-<p> Options to issue only partial reports are supported; &quot;lint &#8211;options&quot; or &quot;lint -?&quot; lists them. </p>
+<p> Options to issue only partial reports are supported; &quot;lint --options&quot; or &quot;lint -?&quot; lists them. </p>
 <p> The options and output format of this command are unstable; they may change without notice as more sanity checks are added.</dl>
 <p> <code>when</code> &gt;<i>timespec</i></p>
 <dl>
@@ -502,7 +502,7 @@ shell dot &lt;/tmp/foo$$ -Tpng | display -; rm /tmp/foo$$
 <p> These are the operations the rest of reposurgeon is designed to support. </p>
 <p> <code>squash</code> [<i>policy&#8230;</i>]</p>
 <dl>
-<dd> Combine or delete commits in a selection set of events. The default selection set for this command is empty. Has no effect on events other than commits unless the &#8211;delete policy is selected; see the &#8216;delete&#8217; command for discussion. </dd>
+<dd> Combine or delete commits in a selection set of events. The default selection set for this command is empty. Has no effect on events other than commits unless the --delete policy is selected; see the &#8216;delete&#8217; command for discussion. </dd>
 <p> Normally, when a commit is squashed, its file operation list (and any associated blob references) gets either prepended to the beginning of the operation list of each of the commit&#8217;s children or appended to the operation list of each of the commit&#8217;s parents. Then children of a deleted commit get it removed from their parent set and its parents added to their parent set. </p>
 <p> The default is to squash forward, modifying children; but see the list of policy modifiers below for how to change this. </p>
 <dl>
@@ -538,19 +538,19 @@ shell dot &lt;/tmp/foo$$ -Tpng | display -; rm /tmp/foo$$
 <p> <code>--complain</code></p>
 <dl>
 <dd> The opposite of quiet. Can be specified for explicitness.</dd></dl>
-<p> Under any of these policies except &#8220;&#8211;delete&#8221;, deleting a commit that has children does not back out the changes made by that commit, as they will still be present in the blobs attached to versions past the end of the deletion set. All a delete does when the commit has children is lose the metadata information about when and by who those changes were actually made; after the delete any such changes will be attributed to the first undeleted children of the deleted commits. It is expected that this command will be useful mainly for removing commits mechanically generated by repository converters such as <code>cvs2svn</code>.</dl>
+<p> Under any of these policies except &#8220;--delete&#8221;, deleting a commit that has children does not back out the changes made by that commit, as they will still be present in the blobs attached to versions past the end of the deletion set. All a delete does when the commit has children is lose the metadata information about when and by who those changes were actually made; after the delete any such changes will be attributed to the first undeleted children of the deleted commits. It is expected that this command will be useful mainly for removing commits mechanically generated by repository converters such as <code>cvs2svn</code>.</dl>
 <p> <code>delete</code> [<i>policy&#8230;</i>]</p>
 <dl>
-<dd> Delete a selection set of events. The default selection set for this command is empty. On a set of commits, this is equivalent to a squash with the &#8211;delete flag. It unconditionally deletes tags, resets, and passthroughs; blobs can be removed only as a side effect of deleting every commit that points at them.</dd></dl>
+<dd> Delete a selection set of events. The default selection set for this command is empty. On a set of commits, this is equivalent to a squash with the --delete flag. It unconditionally deletes tags, resets, and passthroughs; blobs can be removed only as a side effect of deleting every commit that points at them.</dd></dl>
 <p> <code>divide</code> <i>parent</i> [<i>child</i>]</p>
 <dl>
 <dd> Attempt to partition a repo by cutting the parent-child link between two specified commits (they must be adjacent). Does not take a general selection set. It is only necessary to specify the parent commit, unless it has multiple children in which case the child commit must follow (separate it with a comma). </dd>
 <p> If the repo was named &#8216;foo&#8217;, you will normally end up with two repos named &#8216;foo-early&#8217; and &#8216;foo-late&#8217; (option and feature events at the beginning of the early segment will be duplicated onto the beginning of the late one.). But if the commit graph would remain connected through another path after the cut, the behavior changes. In this case, if the parent and child were on the same branch &#8216;qux&#8217;, the branch segments are renamed &#8216;qux-early&#8217; and &#8216;qux-late&#8217; but the repo is not divided.</dl>
-<p> <code>expunge</code> <i>[&#8211;notagify] [path | /regexp/]&#8230;</i></p>
+<p> <code>expunge</code> <i>[--notagify] [path | /regexp/]&#8230;</i></p>
 <dl>
 <dd> Expunge files from the selected portion of the repo history; the default is the entire history. The arguments to this command may be paths or Python regular expressions matching paths (regexps must be marked by being surrounded with //). </dd>
 <p> All filemodify (M) operations and delete (D) operations involving a matched file in the selected set of events are disconnected from the repo and put in a removal set. Renames are followed as the tool walks forward in the selection set; each triggers a warning message. If a selected file is a copy (C) target, the copy will be deleted and a warning message issued. If a selected file is a copy source, the copy target will be added to the list of paths to be deleted and a warning issued. </p>
-<p> After file expunges have been performed, any commits with no remaining file operations will be removed, and any tags pointing to them. By default each deleted commit is replaced with a tag of the form &#8217;emptycommit-<i>ident</i>&#8216; on the preceding commit unless &#8211;notagify is specified as an argument. Commits with deleted fileops pointing both in and outside the path set are not deleted, but are cloned into the removal set. </p>
+<p> After file expunges have been performed, any commits with no remaining file operations will be removed, and any tags pointing to them. By default each deleted commit is replaced with a tag of the form &#8217;emptycommit-<i>ident</i>&#8216; on the preceding commit unless --notagify is specified as an argument. Commits with deleted fileops pointing both in and outside the path set are not deleted, but are cloned into the removal set. </p>
 <p> The removal set is not discarded. It is assembled into a new repository named after the old one with the suffix &quot;-expunges&quot; added. Thus, this command can be used to carve a repository into sections by file path matches.</dl>
 <p> <code>tagify</code> [<code>--canonicalize</code>] [<code>--tipdeletes</code>] [<code>--tagify-merges</code>]</p>
 <dl>
@@ -564,8 +564,8 @@ shell dot &lt;/tmp/foo$$ -Tpng | display -; rm /tmp/foo$$
 <dd> Scan the selection set for runs of commits with identical comments close to each other in time (this is a common form of scar tissues in repository up-conversions from older file-oriented version-control systems). Merge these cliques by deleting all but the last commit, in order; fileops from the deleted commits are pushed forward to that last one </dd>
 <p> The optional second argument, if present, is a maximum time separation in seconds; the default is 90 seconds. </p>
 <p> The default selection set for this command is =C, all commits. Occasionally you may want to restrict it, for example to avoid coalescing unrelated cliques of &quot;*** empty log message ***&quot; commits from CVS lifts. </p>
-<p> With the &#8211;debug option, show messages about mismatches. </p>
-<p> With the &#8211;changelog option, any commit with a comment containing the string &#8217;empty log message&#8217; (such as is generated by CVS) and containing exactly one file operation modifying a path ending in ChangeLog is treated specially. Such ChangeLog commits are considered to match any commit before them by content, and will coalesce with it if the committer matches and the commit separation is small enough. This option handles a convention used by Free Software Foundation projects.</dl>
+<p> With the --debug option, show messages about mismatches. </p>
+<p> With the --changelog option, any commit with a comment containing the string &#8217;empty log message&#8217; (such as is generated by CVS) and containing exactly one file operation modifying a path ending in ChangeLog is treated specially. Such ChangeLog commits are considered to match any commit before them by content, and will coalesce with it if the committer matches and the commit separation is small enough. This option handles a convention used by Free Software Foundation projects.</dl>
 <p> <code>split</code> <code>{at|by}</code> <i>item</i></p>
 <dl>
 <dd> The first argument is required to be a commit location; the second is a preposition which indicates which splitting method to use. If the preposition is &#8216;at&#8217;, then the third argument must be an integer 1-origin index of a file operation within the commit. If it is &#8216;by&#8217;, then the third argument must be a pathname to be prefix-matched, pathname match is done first). </dd>
@@ -591,13 +591,13 @@ shell dot &lt;/tmp/foo$$ -Tpng | display -; rm /tmp/foo$$
 <dl>
 <dd> Emit a mailbox file of messages in RFC822 format representing the contents of repository metadata. Takes a selection set; members of the set other than commits, annotated tags, and passthroughs are ignored (that is, presently, blobs and resets). </dd>
 <p> The output from this command can optionally be redirected to a named output file. Prefix the filename with &#8220;&gt;&#8221; and give it as a following argument. </p>
-<p> May have an option &#8211;filter, followed by = and a /-enclosed regular expression. If this is given, only headers with names matching it are emitted. In this context the name of the header includes its trailing colon.</dl>
-<p> <code>mailbox_in</code> [&lt;<i>infile</i>] [<i>&#8211;changed</i> &gt;<i>outfile</i>]</p>
+<p> May have an option --filter, followed by = and a /-enclosed regular expression. If this is given, only headers with names matching it are emitted. In this context the name of the header includes its trailing colon.</dl>
+<p> <code>mailbox_in</code> [&lt;<i>infile</i>] [<i>--changed</i> &gt;<i>outfile</i>]</p>
 <dl>
 <dd> Accept a mailbox file of messages in RFC822 format representing the contents of the metadata in selected commits and annotated tags. Takes no selection set. If there is an argument it will be taken as the name of a mailbox file to read from; no argument, or one of &#8216;-&#8216;; reads from standard input. </dd>
 <p> Users should be aware that modifying an Event-Number or Event-Mark field will change which event the update from that message is applied to. This is unlikely to have good results. </p>
 <p> If the Event-Number and Event-Mark fields are absent, the mailbox_in logic will attempt to match the commit or tag first by Legacy-ID, then by a unique committer ID and timestamp pair. </p>
-<p> If output is redirected and the modifier &#8220;&#8211;changed&#8221; appears, a minimal set of modifications actually made is written to the output file in a form that can be fed back in.</dl>
+<p> If output is redirected and the modifier &#8220;--changed&#8221; appears, a minimal set of modifications actually made is written to the output file in a form that can be fed back in.</dl>
 <p> <code>setfield</code> <i>attribute</i> <i>value</i></p>
 <dl>
 <dd> In the selected objects (defaulting to none) set every instance of a named field to a string value. The string may be quoted to include whitespace, and use backslash escapes interpreted by the Python string-escape codec, such as 
@@ -606,16 +606,16 @@ shell dot &lt;/tmp/foo$$ -Tpng | display -; rm /tmp/foo$$
 <p> <code>append</code> [<code>--rstrip</code>] [&gt;<i>text</i>]</p>
 <dl>
 <dd> Append text to the comments of commits and tags in the specified selection set. The text is the first token of the command and may be a quoted string. C-style escape sequences in the string are interpreted using Python&#8217;s string_decode codec. </dd>
-<p> If the option &#8211;rstrip is given, the comment is right-stripped before the new text is appended.</dl>
-<p> <code>filter</code> [<i>&#8211;shell</i>|<i>&#8211;regex</i>|<i>&#8211;replace</i>|<i>&#8211;dedos</i>]</p>
+<p> If the option --rstrip is given, the comment is right-stripped before the new text is appended.</dl>
+<p> <code>filter</code> [<i>--shell</i>|<i>--regex</i>|<i>--replace</i>|<i>--dedos</i>]</p>
 <dl>
 <dd> Run blobs, commit comments, or tag comments in the selection set through the filter specified on the command line. </dd>
-<p> In any mode other than &#8211;dedos, attempting to specify a selection set including both blobs and non-blobs (that is, commits or tags) throws an error. Inline content in commits is filtered when the selection set contains (only) blobs and the commit is within the range bounded by the earliest and latest blob in the specification. </p>
+<p> In any mode other than --dedos, attempting to specify a selection set including both blobs and non-blobs (that is, commits or tags) throws an error. Inline content in commits is filtered when the selection set contains (only) blobs and the commit is within the range bounded by the earliest and latest blob in the specification. </p>
 <p> When filtering blobs, if the command line contains the magic cookie &#8216;%PATHS%&#8217; it is replaced with a space-separated list of all paths that reference the blob. </p>
-<p> With &#8211;shell, the remainder of the line specifies a filter as a shell command. Each blob or comment is presented to the filter on standard input; the content is replaced with whatever the filter emits to standard output. </p>
-<p> With &#8211;regex, the remainder of the line is expected to be a Python regular expression substitution written as /from/to/ with from and to being passed as arguments to the standard re.sub() function and it applied to modify the content. Actually, any non-space character will work as a delimiter in place of the /; this makes it easier to use / in patterns. Ordinarily only the first such substitution is performed; putting &#8216;g&#8217; after the slash replaces globally, and a numeric literal gives the maximum number of substitutions to perform. Other flags available restrict substitution scope &#8211; &#8216;c&#8217; for comment text only, &#8216;C&#8217; for committer name only, &#8216;a&#8217; for author names only. Note that parsing of a &#8211;regex argument will be confused by ant substring consisting of whitespace followed by #; use &quot;\s&quot; rather than whitespace to avoid this. </p>
-<p> With &#8211;replace, the behavior is like &#8211;regexp but the expressions are not interpreted as regular expressions. (This is slightly faster). </p>
-<p> With &#8211;dedos, DOS/Windows-style 
+<p> With --shell, the remainder of the line specifies a filter as a shell command. Each blob or comment is presented to the filter on standard input; the content is replaced with whatever the filter emits to standard output. </p>
+<p> With --regex, the remainder of the line is expected to be a Python regular expression substitution written as /from/to/ with from and to being passed as arguments to the standard re.sub() function and it applied to modify the content. Actually, any non-space character will work as a delimiter in place of the /; this makes it easier to use / in patterns. Ordinarily only the first such substitution is performed; putting &#8216;g&#8217; after the slash replaces globally, and a numeric literal gives the maximum number of substitutions to perform. Other flags available restrict substitution scope &#8211; &#8216;c&#8217; for comment text only, &#8216;C&#8217; for committer name only, &#8216;a&#8217; for author names only. Note that parsing of a --regex argument will be confused by ant substring consisting of whitespace followed by #; use &quot;\s&quot; rather than whitespace to avoid this. </p>
+<p> With --replace, the behavior is like --regexp but the expressions are not interpreted as regular expressions. (This is slightly faster). </p>
+<p> With --dedos, DOS/Windows-style 
  line terminators are replaced with 
 .</dl>
 <p> <code>transcode</code> <i>codec</i></p>
@@ -633,18 +633,18 @@ shell dot &lt;/tmp/foo$$ -Tpng | display -; rm /tmp/foo$$
 <dl>
 <dd> Apply a time offset to all time/date stamps in the selected set. An offset argument is required; it may be in the form [+-]ss, [+-]mm:ss or [+-]hh:mm:ss. The leading sign is required to distinguish it from a selection expression. </dd>
 <p> Optionally you may also specify another argument in the form [+-]hhmm, a timezone literal to apply. To apply a timezone without an offset, use an offset literal of +0 or -0.</dl>
-<p> <code>unite</code> [&#8211;prune] <i>reponame</i>&#8230;</p>
+<p> <code>unite</code> [--prune] <i>reponame</i>&#8230;</p>
 <dl>
 <dd> Unite repositories. Name any number of loaded repositories; they will be united into one union repo and removed from the load list. The union repo will be selected. </dd>
 <p> The root of each repo (other than the oldest repo) will be grafted as a child to the last commit in the dump with a preceding commit date. This will produce a union repository with one branch for each part. Running last to first, duplicate tag and branch names will be disambiguated using the source repository name (thus, recent duplicates will get priority over older ones). After all grafts, marks will be renumbered. </p>
 <p> The name of the new repo will be the names of all parts concatenated, separated by &#8216;+&#8217;. It will have no source directory or preferred system type. </p>
-<p> With the option &#8211;prune, at each join D operations for every ancestral file existing will be prepended to the root commit, then it will be canonicalized using the rules for squashing the effect will be that only files with properly matching M, R, and C operations in the root survive.</dl>
-<p> <code>graft</code> [&#8211;prune] <i>reponame</i></p>
+<p> With the option --prune, at each join D operations for every ancestral file existing will be prepended to the root commit, then it will be canonicalized using the rules for squashing the effect will be that only files with properly matching M, R, and C operations in the root survive.</dl>
+<p> <code>graft</code> [--prune] <i>reponame</i></p>
 <dl>
 <dd> For when unite doesn&#8217;t give you enough control. This command may have either of two forms, selected by the size of the selection set. The first argument is always required to be the name of a loaded repo. </dd>
 <p> If the selection set is of size 1, it must identify a single commit in the currently chosen repo; in this case the name repo&#8217;s root will become a child of the specified commit. If the selection set is empty, the named repo must contain one or more callouts matching a commits in the currently chosen repo. </p>
 <p> Labels and branches in the named repo are prefixed with its name; then it is grafted to the selected one. Any other callouts in the named repo are also resolved in the context of the currently chosen one. Finally, the named repo is removed from the load list. </p>
-<p> With the option &#8211;prune, prepend a deleteall operation into the root of the grafted repository.</dl>
+<p> With the option --prune, prepend a deleteall operation into the root of the grafted repository.</dl>
 <p> <code>path</code> [<i>source</i>] <code>rename</code> [<code>--force</code>] [<i>target</i>]</p>
 <dl>
 <dd> Rename a path in every fileop of every selected commit. The default selection set is all commits. The first argument is interpreted as a Python regular expression to match against paths; the second may contain back-reference syntax. </dd>
@@ -759,12 +759,12 @@ shell dot &lt;/tmp/foo$$ -Tpng | display -; rm /tmp/foo$$
 #git stamp &lt; commit &#8211; ish&gt; &#8211; print a reposurgeon &#8211; style action stamp<br/>
     stamp = show &#8211; s&#8211; format = &#8216;%cI!%ce&#8217;<br/>
 #git scommit &lt; stamp&gt; &lt; rev &#8211; list &#8211; args&gt; &#8211; list most recent commit that matches &lt; stamp&gt;.<br/>
-#Must also specify a branch to search or &#8211;all, after these arguments.<br/>
-    scommit = &#8220;!f(){ d=${1%%!*}; a=${1##*!}; arg=\&#8221;&#8211;until=$d -1\&#8221;; if [ $a != $1 ]; then arg=\&#8221;$arg &#8211;committer=$a\&#8221;; fi; shift; git rev-list $arg ${1:+\&#8221;$@\&#8221;}; }; f&#8221;<br/>
+#Must also specify a branch to search or --all, after these arguments.<br/>
+    scommit = &#8220;!f(){ d=${1%%!*}; a=${1##*!}; arg=\&#8221;&#8211;until=$d -1\&#8221;; if [ $a != $1 ]; then arg=\&#8221;$arg --committer=$a\&#8221;; fi; shift; git rev-list $arg ${1:+\&#8221;$@\&#8221;}; }; f&#8221;<br/>
 #git scommits &lt; stamp&gt; &lt; rev &#8211; list &#8211; args&gt; &#8211; as above, but list all matching commits.<br/>
-    scommits = &#8220;!f(){ d=${1%%!*}; a=${1##*!}; arg=\&#8221;&#8211;until=$d &#8211;after $d\&#8221;; if [ $a != $1 ]; then arg=\&#8221;$arg &#8211;committer=$a\&#8221;; fi; shift; git rev-list $arg ${1:+\&#8221;$@\&#8221;}; }; f&#8221;<br/>
+    scommits = &#8220;!f(){ d=${1%%!*}; a=${1##*!}; arg=\&#8221;&#8211;until=$d --after $d\&#8221;; if [ $a != $1 ]; then arg=\&#8221;$arg --committer=$a\&#8221;; fi; shift; git rev-list $arg ${1:+\&#8221;$@\&#8221;}; }; f&#8221;<br/>
 #git smaster &lt; stamp&gt; &#8211; list most recent commit on master that matches &lt; stamp&gt;.<br/>
-    smaster = &#8220;!f(){ git scommit \&#8221;$1\&#8221; master &#8211;first-parent; }; f&#8221; smasters = &#8220;!f(){ git scommits \&#8221;$1\&#8221; master &#8211;first-parent; }; f&#8221;<br/>
+    smaster = &#8220;!f(){ git scommit \&#8221;$1\&#8221; master --first-parent; }; f&#8221; smasters = &#8220;!f(){ git scommits \&#8221;$1\&#8221; master --first-parent; }; f&#8221;<br/>
 #git shs &lt; stamp&gt; &#8211; show the commits on master that match &lt; stamp&gt;.<br/>
     shs = &#8220;!f(){ stamp=$(git smasters $1); shift; git show ${stamp:?not found} $*; }; f&#8221;<br/>
 #git slog &lt; stamp&gt; &lt; log &#8211; args&gt; &#8211; start git log at &lt; stamp&gt; on master<br/>
@@ -814,11 +814,11 @@ define changelog&lt;{0}&gt; &amp; / empty log message / squash&#8211; pushback d
 <p> is equivalent to the more verbose </p>
 <dl>
 <dd>
-&lt;2012-08-14T21:51:35Z&gt; &amp; /empty log message/ squash &#8211;pushback<br/>
-&lt;2012-08-08T22:52:14Z&gt; &amp; /empty log message/ squash &#8211;pushback<br/>
-&lt;2012-08-07T04:48:26Z&gt; &amp; /empty log message/ squash &#8211;pushback<br/>
-&lt;2012-08-08T07:19:09Z&gt; &amp; /empty log message/ squash &#8211;pushback<br/>
-&lt;2012-07-28T18:40:10Z&gt; &amp; /empty log message/ squash &#8211;pushback
+&lt;2012-08-14T21:51:35Z&gt; &amp; /empty log message/ squash --pushback<br/>
+&lt;2012-08-08T22:52:14Z&gt; &amp; /empty log message/ squash --pushback<br/>
+&lt;2012-08-07T04:48:26Z&gt; &amp; /empty log message/ squash --pushback<br/>
+&lt;2012-08-08T07:19:09Z&gt; &amp; /empty log message/ squash --pushback<br/>
+&lt;2012-07-28T18:40:10Z&gt; &amp; /empty log message/ squash --pushback
 </dd></dl>
 <p> but you are less likely to make difficult-to-notice errors typing the first version. </p>
 <p> (Also note how the text regexp acts as a failsafe against the possibility of typing a wrong date that doesn&#8217;t refer to a commit with an empty comment. This was a real-world example from the CVS-to-git conversion of groff.) </p>
@@ -971,18 +971,18 @@ bookmarks=heads/
 <p> reposurgeon can read Subversion dumpfiles or edit a Subversion repository (and you must point it at a repository, not a checkout directory). The reposurgeon distribution includes a script named &#8220;repotool&#8221; that you can use to make and then incrementally update a local mirror of a remote repository for editing or conversion purposes.</p>
 <h3>READING SUBVERSION REPOSITORIES</h3>
 <p> Certain optional modifiers on the read command change its behavior when reading Subversion repositories: </p>
-<p> &#8211;nobranch</p>
+<p> --nobranch</p>
 <dl>
 <dd> Suppress branch analysis.</dd></dl>
-<p> &#8211;ignore-properties</p>
+<p> --ignore-properties</p>
 <dl>
 <dd> Suppress read-time warnings about discarded property settings.</dd></dl>
-<p> &#8211;user-ignores</p>
+<p> --user-ignores</p>
 <dl>
 <dd> Don&#8217;t generate .gitignore files from svn:ignore properties. Instead, just pass through .gitignore files found in the history.</dd></dl>
-<p> &#8211;use-uuid</p>
+<p> --use-uuid</p>
 <dl>
-<dd> If the &#8211;use-uuid read option is set, the repository&#8217;s UUID will be used as the hostname when faking up email addresses, a la git-svn. Otherwise, addresses will be generated the way git cvs-import does it, simply ciopying the username into the address field.</dd></dl>
+<dd> If the --use-uuid read option is set, the repository&#8217;s UUID will be used as the hostname when faking up email addresses, a la git-svn. Otherwise, addresses will be generated the way git cvs-import does it, simply ciopying the username into the address field.</dd></dl>
 <p> These modifiers can go anywhere in any order on the read command line after the read verb. They must be whitespace-separated. </p>
 <p> Here are the rules used for mapping subdirectories in a Subversion repository to branches: </p>
 <dl>
@@ -1003,8 +1003,8 @@ bookmarks=heads/
 <p> Occasionally (and usually by mistake) a branchy Subversion repository will contain revisions that touch multiple branches. These are handled by partitioning them into multiple import-stream commits, one on each affected branch. The Legacy-ID of such a split commit will have a pseudo-decimal part &#8211; for example, if Subversion revision 2317 touches three branches, the three generated commits will have IDs 2317.1, 2317.2, and 2317.3. </p>
 <p> The svn:executable and svn:special properties are translated into permission settings in the input stream; svn:executable becomes 100755 and svn:special becomes 120000 (indicating a symlink; the blob contents will be the path to which the symlink should resolve). </p>
 <p> Any cvs2svn:rev properties generated by cvs2svn are incorporated into the internal map used for reference-lifting, then discarded. </p>
-<p> Normally, per-directory svn:ignore properties become .gitignore files. Actual .gitignore files in a Subversion directory are presumed to have been created by git-svn users separately from native Subversion ignore properties and discarded with a warning. It is up to the user to merge the content of such files into the target repository by hand. But this behavior is inverted by the &#8211;user-ignores option; if that is on, .gitignore files are passed through and Subversion svn:ignore properties are discarded. </p>
-<p> (Regardless of the setting of the &#8211;user-ignores option, .cvsignore files found in Subversion repositories always become .gitignores in the translation. The assumption is that these date from before a CVS-to-SVN lift and should be preserved to affect behavior when browsing that section of the repository.) </p>
+<p> Normally, per-directory svn:ignore properties become .gitignore files. Actual .gitignore files in a Subversion directory are presumed to have been created by git-svn users separately from native Subversion ignore properties and discarded with a warning. It is up to the user to merge the content of such files into the target repository by hand. But this behavior is inverted by the --user-ignores option; if that is on, .gitignore files are passed through and Subversion svn:ignore properties are discarded. </p>
+<p> (Regardless of the setting of the --user-ignores option, .cvsignore files found in Subversion repositories always become .gitignores in the translation. The assumption is that these date from before a CVS-to-SVN lift and should be preserved to affect behavior when browsing that section of the repository.) </p>
 <p> svn:mergeinfo properties are interpreted. Any svn:mergeinfo property on a revision A with a merge source range ending in revision B produces a merge link such that B becomes a parent of A. </p>
 <p> All other Subversion properties are discarded. (This may change in a future release.) The property for which this is most likely to cause semantic problems is svn:eol-style. However, since property-change-only commits get turned into annotated tags, the translated tags will retain information about setting changes. </p>
 <p> The sub-second resolution on Subversion commit dates is discarded; Git wants integer timestamps only. </p>
@@ -1014,7 +1014,7 @@ bookmarks=heads/
 <p> <code>reposurgeon</code> tries hard to silently do the right thing, but there are Subversion edge cases in which it emits warnings because a human may need to intervene and perform fixups by hand. Here are the less obvious messages it may emit: </p>
 <p> user-generated .gitignore</p>
 <dl>
-<dd> This message means means <code>reposurgeon</code> has found a .gitignore file in the Subversion repository it is analyzing. This probably happened because somebody was using <code>git-svn</code> as a live gateway, and created ignores which may or may not be congruent with those in the generated .gitignore files that the Subversion ignore properties will be translated into. You&#8217;ll need to make a policy decision about which set of ignores to use in the conversion, and possibly set the &#8211;user-ignores option on read to pass through user-created .gitignore files; in that case this warning will not be emitted.</dd></dl>
+<dd> This message means means <code>reposurgeon</code> has found a .gitignore file in the Subversion repository it is analyzing. This probably happened because somebody was using <code>git-svn</code> as a live gateway, and created ignores which may or may not be congruent with those in the generated .gitignore files that the Subversion ignore properties will be translated into. You&#8217;ll need to make a policy decision about which set of ignores to use in the conversion, and possibly set the --user-ignores option on read to pass through user-created .gitignore files; in that case this warning will not be emitted.</dd></dl>
 <p> can&#8217;t connect nonempty branch XXXX to origin</p>
 <dl>
 <dd> This is a serious error. <code>reposurgeon</code> has been unable to find a link from a specified branch to the trunk (master) branch. The commit graph will not be fully connected and will need manual repair.</dd></dl>
@@ -1023,7 +1023,7 @@ bookmarks=heads/
 <dd> A Subversion node change on a file sets or clears properties, but no ancestor can be found for this file. Executable or symlink position may be set wrongly on later revisions of this file. Subversion user-defined properties may also be scrambled or lost. Usually this error can be ignored.</dd></dl>
 <p> properties set</p>
 <dl>
-<dd> <code>reposurgeon</code> has detected a setting of a user-defined property, or the Subversion properties svn:externals. These properties cannot be expressed in an import stream; the user is notified in case this is a showstopper for the conversion or some corrective action is required, but normally this error can be ignored. This warning is suppressed by the &#8211;ignore-properties option.</dd></dl>
+<dd> <code>reposurgeon</code> has detected a setting of a user-defined property, or the Subversion properties svn:externals. These properties cannot be expressed in an import stream; the user is notified in case this is a showstopper for the conversion or some corrective action is required, but normally this error can be ignored. This warning is suppressed by the --ignore-properties option.</dd></dl>
 <p> branch links detected by file ops only</p>
 <dl>
 <dd> Branch links are normally deduced by examining Subversion directory copy operations. A common user error (making a branch with a non-Subversion directory copy and then doing an svn add on the contends) can defeat this. While <code>reposurgeon</code> should detect and cope with most such copies correctly, you should examine the commit graph to check that the branch is rooted at the correct place.</dd></dl>
@@ -1246,7 +1246,7 @@ define lastchange
 </dd></dl>
 <p> List the last commit that refers to a ChangeLog file containing a specified string. (The trick here is that ? extends the singleton set consisting of the last eligible ChangeLog blob to its set of referring commits, and <code>list</code>only notices the commits.)</p>
 <h2>STREAM SYNTAX EXTENSIONS</h2>
-<p> The event-stream parser in &#8220;reposurgeon&#8221; supports some extended syntax. Exporters designed to work with &#8220;reposurgeon&#8221; may have a &#8211;reposurgeon option that enables emission of extended syntax; notably, this is true of <code>cvs-fast-export</code>(1). The remainder of this section describes these syntax extensions. The properties they set are (usually) preserved and re-output when the stream file is written. </p>
+<p> The event-stream parser in &#8220;reposurgeon&#8221; supports some extended syntax. Exporters designed to work with &#8220;reposurgeon&#8221; may have a --reposurgeon option that enables emission of extended syntax; notably, this is true of <code>cvs-fast-export</code>(1). The remainder of this section describes these syntax extensions. The properties they set are (usually) preserved and re-output when the stream file is written. </p>
 <p> The token &#8220;#reposurgeon&#8221; at the start of a comment line in a fast-import stream signals reposurgeon that the remainder is an extension command to be interpreted by &#8220;reposurgeon&#8221;. </p>
 <p> One such extension command is implemented: <code>#sourcetype</code>, which behaves identically to the reposurgeon<code>sourcetype</code> command. An exporter for a version-control system named &#8220;frobozz&#8221; could, for example, say </p>
 <dl>
@@ -1274,7 +1274,7 @@ M 644 inline README
 <p> In versions before 3.23, &#8220;prefer&#8221; changed the repository type as well as the preferred output format. </p>
 <p> In versions before 3.0, the general command syntax put the command verb first, then the selection set (if any) then modifiers (VSO). It has changed to optional selection set first, then command verb, then modifiers (SVO). The change made parsing simpler, allowed abolishing some noise keywords, and recapitulates a successful design pattern in some other Unix tools &#8211; notably <code><a href="/docs/linux/man/1-sed/">sed</a></code>(1). </p>
 <p> In versions before 3.0, path expressions only matched commits, not commits and the associated blobs as well. The names of the &#8220;a&#8221; and &#8220;c&#8221; flags were different. </p>
-<p> In <code>reposurgeon</code> versions before 3.0, the delete command had the semantics of squash; also, the policy flags did not require a &#8220;&#8211;&#8221; prefix. The &#8220;&#8211;delete&#8221; flag was named &#8220;obliterate&#8221;. </p>
+<p> In <code>reposurgeon</code> versions before 3.0, the delete command had the semantics of squash; also, the policy flags did not require a &#8220;&#8211;&#8221; prefix. The &#8220;--delete&#8221; flag was named &#8220;obliterate&#8221;. </p>
 <p> In <code>reposurgeon</code> versions before 3.0, read and write optionally took file arguments rather than requiring redirects (and the write command never wrote into directories). This was changed in order to allow these commands to have modifiers. These modifiers replaced several global options that no longer exist. </p>
 <p> In <code>reposurgeon</code> versions before 3.0, the earliest factor in a unite command always kept its tag and branch names unaltered. The new rule for resolving name conflicts, giving priority to the latest factor, produces more natural behavior when uniting two repositories end to end; the master branch of the second (later) one keeps its name. </p>
 <p> In <code>reposurgeon</code> versions before 3.0, the tagify command expected policies as trailing arguments to alter its behaviour. The new syntax uses similarly named options with leading dashes, that can appear anywhere after the tagify command </p>

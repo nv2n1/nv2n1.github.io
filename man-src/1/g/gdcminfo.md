@@ -89,7 +89,7 @@ PixelRepresentation:1
 Orientation Label: SAGITTAL
 </pre>
 <h3>Checking the md5sum of the Pixel Data</h3>
-<p> After compressing a DICOM file (see gdcmconv) using a lossless compression algorithm, it is fairly easy to compare the two files for differences at DICOM attribute level. However one operation is slightly easier to do: how to make sure the compression was actually lossless ? In this case one could use the &#8211;md5sum operation. </p>
+<p> After compressing a DICOM file (see gdcmconv) using a lossless compression algorithm, it is fairly easy to compare the two files for differences at DICOM attribute level. However one operation is slightly easier to do: how to make sure the compression was actually lossless ? In this case one could use the --md5sum operation. </p>
 <p> Take an uncompressed DICOM image file: </p>
 <pre>
 $ gdcminfo --md5sum SIEMENS_ImageLocationUN.dcm

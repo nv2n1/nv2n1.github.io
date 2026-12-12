@@ -41,8 +41,8 @@ description: "arcproxy – ARC Credentials Proxy generation utility"
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;has such a role, the role will be put into AC </dd>
 <dt><code>-o</code></dt>
 <dd> group&lt;:role&gt;. Specify ordering of attributes.<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example: &#8211;order&nbsp;/knowarc.eu/coredev:Developer,/knowarc.eu/testers:Tester<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or: &#8211;order&nbsp;/knowarc.eu/coredev:Developer &#8211;order&nbsp;/knowarc.eu/testers:Tester<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example: --order&nbsp;/knowarc.eu/coredev:Developer,/knowarc.eu/testers:Tester<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or: --order&nbsp;/knowarc.eu/coredev:Developer --order&nbsp;/knowarc.eu/testers:Tester<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Note that it does not make sense to specify the order if you have two or more different VOMS server specified </dd>
 <dt><code>-G</code></dt>
 <dd> use GSI communication protocol for contacting VOMS services </dd>
@@ -85,7 +85,7 @@ description: "arcproxy – ARC Credentials Proxy generation utility"
 <dt><code>-N</code></dt>
 <dd> don&#8217;t prompt for a credential passphrase, when retrieve a credential from on MyProxy server.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The precondition of this choice is the credential is PUT onto&nbsp;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the MyProxy server without a passphrase by using -R&nbsp;(&#8211;retrievable_by_cert)&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the MyProxy server without a passphrase by using -R&nbsp;(--retrievable_by_cert)&nbsp;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option when being PUTing onto Myproxy server.&nbsp;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This option is specific for the GET command when contacting Myproxy server. </dd>
 <dt><code>-R</code></dt>

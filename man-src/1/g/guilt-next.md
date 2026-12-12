@@ -14,7 +14,7 @@ description: "guilt-next – Output the name of next patch to be pushed"
 <h2>DESCRIPTION</h2>
 <p> Output the name of next patch to be pushed. If linkguilt:guilt-push[1] is issued, this patch would be the topmost patch.</p>
 <h2>OPTIONS</h2>
-<p> -p, &#8211;path</p>
+<p> -p, --path</p>
 <dl>
 <dd> Output full path instead of just patch name.</dd></dl>
 <h2>AUTHOR</h2>

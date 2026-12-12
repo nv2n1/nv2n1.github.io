@@ -21,13 +21,13 @@ description: "repoquery – query information from Yum repositories"
 <dt><code>--version</code></dt>
 <dd> Report program version and exit.</dd>
 <dt><code>--repoid=&lt;repo&gt;</code></dt>
-<dd> Specify which repository to query. Using this option disables all repositories not explicitly enabled with &#8211;repoid option (can be used multiple times). By default repoquery uses whatever repositories are enabled in YUM configuration.</dd>
+<dd> Specify which repository to query. Using this option disables all repositories not explicitly enabled with --repoid option (can be used multiple times). By default repoquery uses whatever repositories are enabled in YUM configuration.</dd>
 <dt><code>--enablerepo=&lt;repo&gt;</code></dt>
 <dd> In addition to the default set, query the given additional repository, even if it is disabled in YUM configuration. Can be used multiple times.</dd>
 <dt><code>--disablerepo=&lt;repo&gt;</code></dt>
 <dd> Do not query the given repository, even if it is enabled in YUM configuration. Can be used multiple times.</dd>
 <dt><code>--repofrompath=&lt;repoid&gt;,&lt;path/url&gt;</code></dt>
-<dd> Specify a path or url to a repository (same path as in a baseurl) to add to the repositories for this query. This option can be used multiple times. If you want to view only the pkgs from this repository combine this with &#8211;repoid. The repoid for the repository is specified by &lt;repoid&gt;.</dd>
+<dd> Specify a path or url to a repository (same path as in a baseurl) to add to the repositories for this query. This option can be used multiple times. If you want to view only the pkgs from this repository combine this with --repoid. The repoid for the repository is specified by &lt;repoid&gt;.</dd>
 <dt><code>--plugins</code></dt>
 <dd> Enable YUM plugin support.</dd>
 <dt><code>-q, --query</code></dt>
@@ -45,11 +45,11 @@ description: "repoquery – query information from Yum repositories"
 <dt><code>-c &lt;config file&gt;, --config=&lt;config file&gt;</code></dt>
 <dd> Use alternative config file (default is /etc/yum.conf).</dd>
 <dt><code>--releasever=version</code></dt>
-<dd> Pretend the current release version is the given string. This is very useful when combined with &#8211;installroot. You can also use &#8211;releasever=/ to take the releasever information from outside the installroot. Note that with the default upstream cachedir, of /var/cache/yum, using this option will corrupt your cache (and you can use $releasever in your cachedir configuration to stop this).</dd>
+<dd> Pretend the current release version is the given string. This is very useful when combined with --installroot. You can also use --releasever=/ to take the releasever information from outside the installroot. Note that with the default upstream cachedir, of /var/cache/yum, using this option will corrupt your cache (and you can use $releasever in your cachedir configuration to stop this).</dd>
 <dt><code>--installroot=root</code></dt>
-<dd> Specifies an alternative installroot, relative to which all packages will be installed. Think of this like doing &quot;chroot &lt;root&gt; yum&quot; except using &#8211;installroot allows yum to work before the chroot is created. Note: You may also want to use the option &#8211;releasever=/ when creating the installroot as otherwise the $releasever value is taken from the rpmdb within the installroot (and thus. will be empty, before creation).</dd>
+<dd> Specifies an alternative installroot, relative to which all packages will be installed. Think of this like doing &quot;chroot &lt;root&gt; yum&quot; except using --installroot allows yum to work before the chroot is created. Note: You may also want to use the option --releasever=/ when creating the installroot as otherwise the $releasever value is taken from the rpmdb within the installroot (and thus. will be empty, before creation).</dd>
 <dt><code>--setopt=option=value</code></dt>
-<dd> Set any config option in yum config or repo files. For options in the global config just use: &#8211;setopt=option=value for repo options use: &#8211;setopt=repoid.option=value </dd>
+<dd> Set any config option in yum config or repo files. For options in the global config just use: --setopt=option=value for repo options use: --setopt=repoid.option=value </dd>
 </dl>
 <h2>PACKAGE QUERY OPTIONS</h2>
 <dl>
@@ -60,7 +60,7 @@ description: "repoquery – query information from Yum repositories"
 <dt><code>-R, --requires</code></dt>
 <dd> List package dependencies.</dd>
 <dt><code>--resolve</code></dt>
-<dd> When used with &#8211;requires, resolve capabilities to originating packages.</dd>
+<dd> When used with --requires, resolve capabilities to originating packages.</dd>
 <dt><code>--provides</code></dt>
 <dd> List capabilities package provides.</dd>
 <dt><code>--obsoletes</code></dt>
@@ -86,9 +86,9 @@ description: "repoquery – query information from Yum repositories"
 <dt><code>--qf=FORMAT, --queryformat=FORMAT</code></dt>
 <dd> Specify custom output format for queries. You can add &quot;:date&quot;, &quot;:day&quot; and &quot;:isodate&quot; to all the tags that are a time, and you can add &quot;:k&quot;, &quot;:m&quot;, &quot;:g&quot;, &quot;:t&quot; and &quot;:h&quot; to sizes. You can also specify field width as in sprintf (Eg. %-20{name})</dd>
 <dt><code>--output [text|ascii-tree|dot-tree]</code></dt>
-<dd> Output format which can be used with &#8211;requires/&#8211;whatrequires/&#8211;obsoletes/&#8211;conflicts. Default output is &#8216;text&#8217;.</dd>
+<dd> Output format which can be used with --requires/&#8211;whatrequires/&#8211;obsoletes/&#8211;conflicts. Default output is &#8216;text&#8217;.</dd>
 <dt><code>--level [all|any int]</code></dt>
-<dd> In combination with &#8211;output ascii-tree|dot-tree this option specifies the number of level to print on the tree. Default level is &#8216;all&#8217;.</dd></dl>
+<dd> In combination with --output ascii-tree|dot-tree this option specifies the number of level to print on the tree. Default level is &#8216;all&#8217;.</dd></dl>
 <h2>PACKAGE SELECTION OPTIONS</h2>
 <dl>
 <dt><code>-a, --all</code></dt>
@@ -106,11 +106,11 @@ description: "repoquery – query information from Yum repositories"
 <dt><code>--whatrequires CAPABILITY</code></dt>
 <dd> Query all packages that require CAPABILITY.</dd>
 <dt><code>--alldeps</code></dt>
-<dd> When used with &#8211;whatrequires, look for non-explicit dependencies in addition to explicit ones (e.g. files and Provides in addition to package names). This is the default.</dd>
+<dd> When used with --whatrequires, look for non-explicit dependencies in addition to explicit ones (e.g. files and Provides in addition to package names). This is the default.</dd>
 <dt><code>--exactdeps</code></dt>
-<dd> When used with &#8211;whatrequires, search for dependencies only exactly as given. This is effectively the opposite of &#8211;alldeps.</dd>
+<dd> When used with --whatrequires, search for dependencies only exactly as given. This is effectively the opposite of --alldeps.</dd>
 <dt><code>--recursive</code></dt>
-<dd> When used with &#8211;whatrequires, and &#8211;requires &#8211;resolve, query packages recursively.</dd>
+<dd> When used with --whatrequires, and --requires --resolve, query packages recursively.</dd>
 <dt><code>--archlist=ARCH1[,ARCH2&#8230;]</code></dt>
 <dd> Limit the query to packages of given architecture(s). Valid values are all architectures known to rpm/yum such as &#8216;i386&#8217; and &#8216;src&#8217; for source RPMS. Note that repoquery will now change yum&#8217;s &quot;arch&quot; to the first value in the archlist. So &quot;&#8211;archlist=i386,i686&quot; will change yum&#8217;s canonical arch to i386, but allow packages of i386 and i686.</dd>
 <dt><code>--pkgnarrow=WHAT</code></dt>

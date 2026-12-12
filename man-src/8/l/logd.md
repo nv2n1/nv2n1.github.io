@@ -21,7 +21,7 @@ description: "logd – job output logging daemon"
 <p>To eliminate race conditions on startup, such as not being ready to receive connections when the first job is started, the following procedure is used. </p>
 <p> Once ready to receive connections, <code>logd</code> raises the <i>SIGSTOP</i> signal, putting itself to sleep until continued by another process. </p>
 <p> After starting <code>logd</code>, <code><a href="/docs/linux/man/8-init/">init</a></code>(8) waits for the process to stop if it hasn&#8217;t already, and then sends it the <i>SIGCONT</i> signal so that it can proceed. Only once this has happened, will <code><a href="/docs/linux/man/8-init/">init</a></code>(8) start other jobs. </p>
-<p> When the <i>&#8211;daemon</i> option is given, this is not performed; instead <code>logd</code> will not detach from the console until it is listening on the socket.</p>
+<p> When the <i>--daemon</i> option is given, this is not performed; instead <code>logd</code> will not detach from the console until it is listening on the socket.</p>
 <h2>Socket Protocol</h2>
 <p><code>logd</code> listens on a <code><a href="/docs/linux/man/7-unix/">unix</a></code>(7) stream socket in the abstract namespace, bound to <i>/com/ubuntu/upstart/logd</i>. </p>
 <p> <code><a href="/docs/linux/man/8-init/">init</a></code>(8) opens a new connection for each job that is to be logged, binding the socket to the standard input, output and error file descriptors for the job. </p>

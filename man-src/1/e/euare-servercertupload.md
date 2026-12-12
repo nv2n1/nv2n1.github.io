@@ -13,7 +13,7 @@ description: "euare-servercertupload – Upload a server certificate"
 <p> euare-servercertupload (<code>-c</code> CERT_CONTENT | <code>--certificate-file</code> FILE)</p>
 <dl>
 <dt>(<code>--private-key</code> KEY | <code>--private-key-file</code> FILE)</dt>
-<dd> [&#8211;certificate-chain CHAIN | <code>--certificate-chain-file</code> FILE] [-p PATH] [&#8211;as-account ACCOUNT] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] CERT</dd></dl>
+<dd> [--certificate-chain CHAIN | <code>--certificate-chain-file</code> FILE] [-p PATH] [--as-account ACCOUNT] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] CERT</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Upload a server certificate</p>
 <h3>positional arguments:</h3>

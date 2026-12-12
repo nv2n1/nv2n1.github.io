@@ -10,11 +10,11 @@ description: "keychain – re-use ssh-agent and/or gpg-agent between logins"
 
 <p> keychain &#8211; re-use ssh-agent and/or gpg-agent between logins</p>
 <h2>SYNOPSIS</h2>
-<p> keychain&nbsp;[&nbsp;-hkQqV&nbsp;]&nbsp;[&nbsp;&#8211;clear &#8211;help &#8211;ignore-missing &#8211;noask &#8211;nocolor &#8211;nogui &#8211;nolock &#8211;quick &#8211;quiet &#8211;version&nbsp;] [&nbsp;&#8211;agents&nbsp;<i>list</i>&nbsp;]&nbsp;[&nbsp;&#8211;attempts&nbsp;<i>num</i>&nbsp;]&nbsp;[&nbsp;&#8211;dir&nbsp;<i>dirname</i>&nbsp;] [&nbsp;&#8211;host&nbsp;<i>name</i>&nbsp;]&nbsp;[&nbsp;&#8211;lockwait&nbsp;<i>seconds</i>&nbsp;] [&nbsp;&#8211;stop&nbsp;<i>which</i>&nbsp;]&nbsp;[&nbsp;&#8211;timeout&nbsp;<i>minutes</i>&nbsp;]&nbsp;[&nbsp;keys&#8230;&nbsp;]</p>
+<p> keychain&nbsp;[&nbsp;-hkQqV&nbsp;]&nbsp;[&nbsp;&#8211;clear --help --ignore-missing --noask --nocolor --nogui --nolock --quick --quiet --version&nbsp;] [&nbsp;&#8211;agents&nbsp;<i>list</i>&nbsp;]&nbsp;[&nbsp;&#8211;attempts&nbsp;<i>num</i>&nbsp;]&nbsp;[&nbsp;&#8211;dir&nbsp;<i>dirname</i>&nbsp;] [&nbsp;&#8211;host&nbsp;<i>name</i>&nbsp;]&nbsp;[&nbsp;&#8211;lockwait&nbsp;<i>seconds</i>&nbsp;] [&nbsp;&#8211;stop&nbsp;<i>which</i>&nbsp;]&nbsp;[&nbsp;&#8211;timeout&nbsp;<i>minutes</i>&nbsp;]&nbsp;[&nbsp;keys&#8230;&nbsp;]</p>
 <h2>DESCRIPTION</h2>
-<p> keychain is a manager for ssh-agent, typically run from ~/.bash_profile. It allows your shells and cron jobs to share a single ssh-agent process. By default, the ssh-agent started by keychain is long-running and will continue to run, even after you have logged out from the system. If you want to change this behavior, take a look at the &#8211;clear and &#8211;timeout options, described below. </p>
+<p> keychain is a manager for ssh-agent, typically run from ~/.bash_profile. It allows your shells and cron jobs to share a single ssh-agent process. By default, the ssh-agent started by keychain is long-running and will continue to run, even after you have logged out from the system. If you want to change this behavior, take a look at the --clear and --timeout options, described below. </p>
 <p> When keychain is run, it checks for a running ssh-agent, otherwise it starts one. It saves the ssh-agent environment variables to ~/.keychain/${HOSTNAME}-sh, so that subsequent logins and non-interactive shells such as cron jobs can source the file and make passwordless ssh connections. In addition, when keychain runs, it verifies that the key files specified on the command-line are known to ssh-agent, otherwise it loads them, prompting you for a password if necessary. </p>
-<p> Keychain also supports gpg-agent in the same ways that ssh-agent is supported. By default keychain attempts to start all available agents but will fall back to only gpg-agent or only ssh-agent if either is unavailable. You can specifically limit keychain using the &#8211;agents option. </p>
+<p> Keychain also supports gpg-agent in the same ways that ssh-agent is supported. By default keychain attempts to start all available agents but will fall back to only gpg-agent or only ssh-agent if either is unavailable. You can specifically limit keychain using the --agents option. </p>
 <p> keychain supports most UNIX-like operating systems, including Cygwin. It works with Bourne-compatible, csh-compatible and fish shells.</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -31,7 +31,7 @@ description: "keychain – re-use ssh-agent and/or gpg-agent between logins"
 <dt><code>--eval</code></dt>
 <dd> Keychain will print lines to be evaluated in the shell on stdout. It respects the SHELL environment variable to determine if Bourne shell or C shell output is expected.</dd>
 <dt><code>--env</code> <i>filename</i></dt>
-<dd> After parsing options, keychain will load additional environment settings from &#8220;filename&#8221;. By default, if &#8220;&#8211;env&#8221; is not given, then keychain will attempt to load from ~/.keychain/[hostname]-env or alternatively ~/.keychain/env. The purpose of this file is to override settings such as PATH, in case ssh is stored in a non-standard place.</dd>
+<dd> After parsing options, keychain will load additional environment settings from &#8220;filename&#8221;. By default, if &#8220;--env&#8221; is not given, then keychain will attempt to load from ~/.keychain/[hostname]-env or alternatively ~/.keychain/env. The purpose of this file is to override settings such as PATH, in case ssh is stored in a non-standard place.</dd>
 <dt><code>-h --help</code></dt>
 <dd> Show help that looks remarkably like this man-page.</dd>
 <dt><code>--host</code> <i>name</i></dt>
@@ -53,7 +53,7 @@ description: "keychain – re-use ssh-agent and/or gpg-agent between logins"
 </dl>
 <dl>
 <dd>
-<p> By default, keychain-2.5.0 and later will behave as if &#8220;&#8211;inherit local-once&#8221; is specified. You should specify &#8220;&#8211;noinherit&#8221; if you want the older behavior.</dd></dl>
+<p> By default, keychain-2.5.0 and later will behave as if &#8220;--inherit local-once&#8221; is specified. You should specify &#8220;--noinherit&#8221; if you want the older behavior.</dd></dl>
 <dt><code>--lockwait</code> <i>seconds</i></dt>
 <dd> How long to wait for the lock to become available. Defaults to 30 seconds. -1 indicates to wait forever.</dd>
 <dt><code>--noask</code></dt>
@@ -63,7 +63,7 @@ description: "keychain – re-use ssh-agent and/or gpg-agent between logins"
 <dt><code>--nogui</code></dt>
 <dd> Don&#8217;t honor SSH_ASKPASS, if it is set. This will cause ssh-add to prompt on the terminal instead of using a graphical program.</dd>
 <dt><code>--noinherit</code></dt>
-<dd> Don&#8217;t inherit any agent processes, overriding the default &#8220;&#8211;inherit local-once&#8221;</dd>
+<dd> Don&#8217;t inherit any agent processes, overriding the default &#8220;--inherit local-once&#8221;</dd>
 <dt><code>--nolock</code></dt>
 <dd> Don&#8217;t attempt to use a lockfile while manipulating files, pids and keys.</dd>
 <dt><code>-k --stop</code> <i>which</i></dt>
@@ -71,7 +71,7 @@ description: "keychain – re-use ssh-agent and/or gpg-agent between logins"
 <dl>
 <dl>
 <dt>all</dt>
-<dd> Kill all agent processes and quit keychain immediately. Prior to keychain-2.5.0, this was the behavior of the bare &#8220;&#8211;stop&#8221; option.</dd>
+<dd> Kill all agent processes and quit keychain immediately. Prior to keychain-2.5.0, this was the behavior of the bare &#8220;--stop&#8221; option.</dd>
 <dt>others</dt>
 <dd> Kill agent processes other than the one keychain is providing. Prior to keychain-2.5.0, keychain would do this automatically. The new behavior requires that you specify it explicitly if you want it.</dd>
 <dt>mine</dt>
@@ -98,7 +98,7 @@ description: "keychain – re-use ssh-agent and/or gpg-agent between logins"
     setenv SHELL /bin/csh
     eval `keychain --eval id_rsa id_dsa 0123ABCD`
 </pre>
-<p> This is equivalent for Bourne shells (including bash and zsh) but doesn&#8217;t use keychain&#8217;s &#8211;eval feature: </p>
+<p> This is equivalent for Bourne shells (including bash and zsh) but doesn&#8217;t use keychain&#8217;s --eval feature: </p>
 <pre><code>
 keychain id_rsa id_dsa 0123ABCD
     [-z "$HOSTNAME"] &amp;&amp;HOSTNAME =`uname - n`

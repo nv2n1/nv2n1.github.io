@@ -66,7 +66,7 @@ description: "texi2html – a Texinfo to HTML converter"
 <dt><code>--version</code></dt>
 <dd> Print version and exit.</dd></dl>
 <h2>FILES</h2>
-<p> Initialisation options are read first from /usr/share/texi2html/texi2html/Config (the exact location being changeable with the &#8211;datadir=dir option to the configure script), then from /etc/texi2html/Config (the exact location being changeable with the &#8211;sysconfdir=dir option to the configure script), then from ./Config, from $HOME/.texi2html/Config, and from any command-line options including &#8211;init-file options; with later settings overriding earlier ones. </p>
+<p> Initialisation options are read first from /usr/share/texi2html/texi2html/Config (the exact location being changeable with the --datadir=dir option to the configure script), then from /etc/texi2html/Config (the exact location being changeable with the --sysconfdir=dir option to the configure script), then from ./Config, from $HOME/.texi2html/Config, and from any command-line options including --init-file options; with later settings overriding earlier ones. </p>
 <p> By default <i>texi2html</i> my creates the following files (foo being the name of the Texinfo file):</p>
 <dl>
 <dt><code>foo_toc.html</code></dt>

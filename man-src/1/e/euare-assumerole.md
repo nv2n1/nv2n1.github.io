@@ -10,10 +10,10 @@ description: "euare-assumerole – Assume an IAM role"
 
 <p> euare-assumerole &#8211; Assume an IAM role</p>
 <h2>SYNOPSIS</h2>
-<p> euare-assumerole [-d SECONDS] [&#8211;session-name PATH] [-c | <code>-s]</code></p>
+<p> euare-assumerole [-d SECONDS] [--session-name PATH] [-c | <code>-s]</code></p>
 <dl>
-<dt>[&#8211;policy-content POLICY_CONTENT | <code>--policy-document</code> FILE]</dt>
-<dd> [&#8211;external-id STR] [&#8211;mfa-serial MFA] [&#8211;mfa-code CODE] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ROLE</dd></dl>
+<dt>[--policy-content POLICY_CONTENT | <code>--policy-document</code> FILE]</dt>
+<dd> [--external-id STR] [--mfa-serial MFA] [--mfa-code CODE] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ROLE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Assume an IAM role</p>
 <h2>DESCRIPTION</h2>

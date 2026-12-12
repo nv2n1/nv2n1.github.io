@@ -45,7 +45,7 @@ description: "memcached_behavior_set – libmemcached Documentation"
 <dd>
 <p> Makes the default hashing algorithm for keys use MD5. The value can be set to either <code>MEMCACHED_HASH_DEFAULT</code>, <code>MEMCACHED_HASH_MD5</code>, <code>MEMCACHED_HASH_CRC</code>, <code>MEMCACHED_HASH_FNV1_64</code>, <code>MEMCACHED_HASH_FNV1A_64</code>, <code>MEMCACHED_HASH_FNV1_32</code>, <code>MEMCACHED_HASH_FNV1A_32</code>, <code>MEMCACHED_HASH_JENKINS</code>, <code>MEMCACHED_HASH_HSIEH</code>, and <code>MEMCACHED_HASH_MURMUR</code>. </p>
 <p> Each hash has it&#8217;s advantages and it&#8217;s weaknesses. If you don&#8217;t know or don&#8217;t care, just go with the default. </p>
-<p> Support for <code>MEMCACHED_HASH_HSIEH</code> is a compile time option that is disabled by default. To enable tests for this hashing algorithm, configure and build libmemcached with the &#8211;enable-hash_hsieh.</p>
+<p> Support for <code>MEMCACHED_HASH_HSIEH</code> is a compile time option that is disabled by default. To enable tests for this hashing algorithm, configure and build libmemcached with the --enable-hash_hsieh.</p>
 </dd><dt><code>MEMCACHED_BEHAVIOR_DISTRIBUTION</code></dt>
 <dd>
 <p> Using this you can enable different means of distributing values to servers. </p>

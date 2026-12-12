@@ -25,7 +25,7 @@ description: "mkfs.btrfs – create a btrfs filesystem"
 <dl>
 <dd>Specify the profile for the metadata block groups. Valid values are <i>raid0</i>, <i>raid1</i>, <i>raid5</i>, <i>raid6</i>, <i>raid10</i>, <i>single</i> or <i>dup</i>, (case does not matter). </dd>
 <p> A single device filesystem will default to <i>DUP</i>, unless a SSD is detected. Then it will default to <i>single</i>. The detection is based on the value of <code>/sys/block/DEV/queue/rotational</code>, where <i>DEV</i> is the short name of the device. </p>
-<p> Note that the rotational status can be arbitrarily set by the underlying block device driver and may not reflect the true status (network block device, memory-backed SCSI devices etc). Use the options <i>&#8211;data/&#8211;metadata</i> to avoid confusion. </p>
+<p> Note that the rotational status can be arbitrarily set by the underlying block device driver and may not reflect the true status (network block device, memory-backed SCSI devices etc). Use the options <i>--data/&#8211;metadata</i> to avoid confusion. </p>
 <p> See <i>DUP PROFILES ON A SINGLE DEVICE</i> for more details.</dl>
 <p> <code>-M|--mixed</code></p>
 <dl>
@@ -39,7 +39,7 @@ description: "mkfs.btrfs – create a btrfs filesystem"
 </dl>
 <p> <code>-l|--leafsize </code><i>&lt;size&gt;</i></p>
 <dl>
-<dd>Alias for &#8211;nodesize. Deprecated.</dd></dl>
+<dd>Alias for --nodesize. Deprecated.</dd></dl>
 <p> <code>-n|--nodesize </code><i>&lt;size&gt;</i></p>
 <dl>
 <dd>Specify the nodesize, the tree block size in which btrfs stores metadata. The default value is 16KiB (16384) or the page size, whichever is bigger. Must be a multiple of the sectorsize and a power of 2, but not larger than 64KiB (65536). Leafsize always equals nodesize and the options are aliases. </dd>
@@ -64,12 +64,12 @@ description: "mkfs.btrfs – create a btrfs filesystem"
 <dd>Populate the toplevel subvolume with files from <i>rootdir</i>. This does not require root permissions to write the new files or to mount the filesystem. </dd>
 <dl>
 <dd> <code>Note</code> <br/>
- This option may enlarge the image or file to ensure it&#8217;s big enough to contain the files from <i>rootdir</i>. Since version 4.14.1 the filesystem size is not minimized. Please see option <i>&#8211;shrink</i> if you need that functionality. </dd>
+ This option may enlarge the image or file to ensure it&#8217;s big enough to contain the files from <i>rootdir</i>. Since version 4.14.1 the filesystem size is not minimized. Please see option <i>--shrink</i> if you need that functionality. </dd>
 </dl>
 </dl>
 <p> <code>--shrink</code></p>
 <dl>
-<dd>Shrink the filesystem to its minimal size, only works with <i>&#8211;rootdir</i> option. </dd>
+<dd>Shrink the filesystem to its minimal size, only works with <i>--rootdir</i> option. </dd>
 <p> If the destination is a regular file, this option will also truncate the file to the minimal size. Otherwise it will reduce the filesystem available space. Extra space will not be usable unless the filesystem is mounted and resized using <i>btrfs filesystem resize</i>. </p>
 <dl>
 <dd> <code>Note</code> <br/>
@@ -86,7 +86,7 @@ description: "mkfs.btrfs – create a btrfs filesystem"
 <dd>Forcibly overwrite the block devices when an existing filesystem is detected. By default, mkfs.btrfs will utilize <i>libblkid</i> to check for any known filesystem on the devices. Alternatively you can use the <code>wipefs</code> utility to clear the devices.</dd></dl>
 <p> <code>-q|--quiet</code></p>
 <dl>
-<dd>Print only error or warning messages. Options &#8211;features or &#8211;help are unaffected.</dd></dl>
+<dd>Print only error or warning messages. Options --features or --help are unaffected.</dd></dl>
 <p> <code>-U|--uuid </code><i>&lt;UUID&gt;</i></p>
 <dl>
 <dd>Create the filesystem with the given <i>UUID</i>. The UUID must not exist on any filesystem currently present.</dd></dl>
@@ -120,7 +120,7 @@ description: "mkfs.btrfs – create a btrfs filesystem"
 <p> <code>mixed-bg</code></p>
 <dl>
 <dd>(kernel support since 2.6.37) </dd>
-<p> mixed data and metadata block groups, also set by option <i>&#8211;mixed</i></dl>
+<p> mixed data and metadata block groups, also set by option <i>--mixed</i></dl>
 <p> <code>extref</code></p>
 <dl>
 <dd>(default since btrfs-progs 3.12, kernel support since 3.7) </dd>

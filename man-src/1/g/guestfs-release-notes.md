@@ -17,10 +17,10 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> Guestfish <i>-N</i> will now generate 1G disks instead of 100M disks by default. </p>
 <p> Virt-resize supports f2fs filesystems (Pino Toscano). </p>
 <p> libguestfs-test-tool now supports bash tab completion (Pino Toscano). </p>
-<p> The <i>&#8211;machine-readable</i> option now supports sending output to files or stdout/stderr. This works uniformly across most OCaml-based virt tools, specifically: virt-builder, virt-builder-repository, virt-dib, virt-get-kernel, virt-resize, virt-sparsify, and virt-v2v (Pino Toscano). </p>
-<p> Virt-builder <i>&#8211;uninstall</i> option now works on SUSE (Sebastian Meyer). </p>
+<p> The <i>--machine-readable</i> option now supports sending output to files or stdout/stderr. This works uniformly across most OCaml-based virt tools, specifically: virt-builder, virt-builder-repository, virt-dib, virt-get-kernel, virt-resize, virt-sparsify, and virt-v2v (Pino Toscano). </p>
+<p> Virt-builder <i>--uninstall</i> option now works on SUSE (Sebastian Meyer). </p>
 <p> Virt-builder now supports Windows. We are not able to ship Windows templates in the public respository for obvious licensing reasons, but if you are an MSDN subscriber you may build your own. See <a rel="nofollow" href="https://rwmj.wordpress.com/2018/09/13/creating-windows-templates-for-virt-builder/">https://rwmj.wordpress.com/2018/09/13/creating-windows-templates-for-virt-builder/</a> </p>
-<p> Many tools now support a <i>&#8211;key</i> option allowing you to pass in decryption keys for filesystems stored in local files on the host rather than having to feed them in over stdin (Pino Toscano). </p>
+<p> Many tools now support a <i>--key</i> option allowing you to pass in decryption keys for filesystems stored in local files on the host rather than having to feed them in over stdin (Pino Toscano). </p>
 <p> <i>virt-v2v and virt-p2v</i> </p>
 <p> New <i>-o rhv-upload</i> mode for directly uploading images to RHV, bypassing the Export Storage Domain (Tomáš Golembiovský, Nir Soffer, Daniel Erez, Pino Toscano). </p>
 <p> New <i>-o openstack</i> mode for directly uploading images to OpenStack and Cinder using OpenStack APIs. </p>
@@ -29,10 +29,10 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> The huge manual has now been split into several smaller documents and is more focused on helping users to accomplish specific v2v tasks. </p>
 <p> Multiple improvements to the OVF metadata when converting to RHV (Tomáš Golembiovský, Pino Toscano, Arik Hadas). </p>
 <p> Virt-v2v can now convert Linux guests with split kernel packages, especially Ubuntu 18.04 (Pino Toscano). </p>
-<p> Virt-v2v old <i>&#8211;password-file</i> option has been replaced by <i>-ip</i> (the old option remains for backwards compatibility). </p>
+<p> Virt-v2v old <i>--password-file</i> option has been replaced by <i>-ip</i> (the old option remains for backwards compatibility). </p>
 <p> Virt-v2v now preserves the VM Generation ID. </p>
-<p> Virt-v2v has a new <i>&#8211;mac</i> option allowing specific NICs to be mapped precisely to networks or bridges on the target. </p>
-<p> New virt-v2v <i>&#8211;print-estimate</i> option to estimate the size of data that virt-v2v will copy. </p>
+<p> Virt-v2v has a new <i>--mac</i> option allowing specific NICs to be mapped precisely to networks or bridges on the target. </p>
+<p> New virt-v2v <i>--print-estimate</i> option to estimate the size of data that virt-v2v will copy. </p>
 <p> Virt-v2v is now usually able to remove open-vm-tools and VMware Tools from the Linux guest during conversion (Pino Toscano). </p>
 <p> Virt-v2v can now support UEFI conversions to RHV (Tomáš Golembiovský). </p>
 <p> Virt-p2v now prefers you to shut down instead of rebooting the machine after conversion has finished (Pino Toscano). </p>
@@ -154,13 +154,13 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1561828">https://bugzilla.redhat.com/1561828</a></dt>
 <dd> RHV tools not properly installed in migrated Windows VM&#8216;s causing boot failure</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1559027">https://bugzilla.redhat.com/1559027</a></dt>
-<dd> virt-v2v does not honor &#8211;network with -o rhv-upload</dd>
+<dd> virt-v2v does not honor --network with -o rhv-upload</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1557273">https://bugzilla.redhat.com/1557273</a></dt>
 <dd> [RFE] Upload images directly to oVirt (virt-v2v -o rhv-upload)</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1544842">https://bugzilla.redhat.com/1544842</a></dt>
 <dd> [RFE] Add libosinfo short-id to virt-inspector output</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1544674">https://bugzilla.redhat.com/1544674</a></dt>
-<dd> virt-inspector &#8211;help differs from manpage</dd>
+<dd> virt-inspector --help differs from manpage</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1544227">https://bugzilla.redhat.com/1544227</a></dt>
 <dd> RFE: recognize the Kali Linux distribution</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1532224">https://bugzilla.redhat.com/1532224</a></dt>
@@ -205,7 +205,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> Virt-v2v <i>-o rhv</i> now supports Windows 2016 Server guest type. </p>
 <p> Virt-v2v <i>-i libvirtxml</i> can now open network disks over http or https. </p>
 <p> Virt-v2v will now give a warning about host passthrough devices (Pino Toscano). </p>
-<p> The virt-v2v <i>&#8211;machine-readable</i> output has been enhanced so it includes <tt>&quot;vcenter-https&quot;</tt>, <tt>&quot;xen-ssh&quot;</tt> and <tt>&quot;in-place&quot;</tt> facts (Pino Toscano). </p>
+<p> The virt-v2v <i>--machine-readable</i> output has been enhanced so it includes <tt>&quot;vcenter-https&quot;</tt>, <tt>&quot;xen-ssh&quot;</tt> and <tt>&quot;in-place&quot;</tt> facts (Pino Toscano). </p>
 <p> <i>Language bindings</i> </p>
 <p> Fix multiple memory leaks and other data corruption problems in the Java bindings (Pino Toscano). </p>
 <p> Perl <tt>%guestfs_introspection</tt> has been dropped. </p>
@@ -262,7 +262,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> Most common code has been moved to the <i>common/</i> subdirectory, with OCaml common code being in <i>common/ml*</i> directories (eg. <i>common/visit</i> and <i>common/mlvisit</i> contain the visitor library in C and OCaml respectively). The <i>mllib</i> directory has been deleted and replaced by <i>common/mltools</i>. </p>
 <p> There is now a lightweight OCaml binding for PCRE, see <i>common/mlpcre</i>. Use of OCaml <tt>&quot;Str&quot;</tt> library has been mostly replaced with PCRE. </p>
 <p> Add more calls to <tt>&quot;udev_settle&quot;</tt> to improve stability of partition code (Dawid Zamirski). </p>
-<p> Run <tt>&quot;udev_settle&quot;</tt> with <i>&#8211;exit-if-exists</i> option, which improves the speed of this command (Pavel Butsykin). </p>
+<p> Run <tt>&quot;udev_settle&quot;</tt> with <i>--exit-if-exists</i> option, which improves the speed of this command (Pavel Butsykin). </p>
 <p> Detect new locations of <code><a href="/docs/linux/man/3-major/">major</a></code>(3), <code><a href="/docs/linux/man/3-minor/">minor</a></code>(3), <code><a href="/docs/linux/man/3-makedev/">makedev</a></code>(3). </p>
 <p> Actions can now be deprecated with no suggested replacement, for APIs such as <tt>&quot;guestfs_wait_ready&quot;</tt> that should simply be removed from client code. </p>
 <p> Use gnulib <tt>&quot;set_nonblocking_flag&quot;</tt> wrapper instead of calling <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2) with <tt>&quot;O_NONBLOCK&quot;</tt> (Eric Blake). Similarly <tt>&quot;set_cloexec_flag&quot;</tt>. </p>
@@ -306,7 +306,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1516094">https://bugzilla.redhat.com/1516094</a></dt>
 <dd> Mere presence of QEMU file locking options breaks NBD (Block protocol &#8216;nbd&#8217; doesn&#8217;t support the option &#8216;locking&#8217;)</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1514756">https://bugzilla.redhat.com/1514756</a></dt>
-<dd> ./configure &#8211;disable-ocaml breaks building common/mlpcre which breaks building daemon</dd>
+<dd> ./configure --disable-ocaml breaks building common/mlpcre which breaks building daemon</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1513884">https://bugzilla.redhat.com/1513884</a></dt>
 <dd> [RFE]Should update some vddk info in v2v man page</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1508874">https://bugzilla.redhat.com/1508874</a></dt>
@@ -412,11 +412,11 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> Virt-tail is a new tool for following (tailing) log files within a guest, similar to the regular <tt>&quot;tail -f&quot;</tt> command. </p>
 <p> <i>New features in existing tools</i> </p>
 <p> Virt-customize, virt-get-kernel, virt-sparsify and virt-sysprep can now handle encrypted guests (Pino Toscano). </p>
-<p> Virt-builder and virt-customize now support <i>&#8211;append-line</i>, which is useful for adding lines to the end of configuration files. </p>
+<p> Virt-builder and virt-customize now support <i>--append-line</i>, which is useful for adding lines to the end of configuration files. </p>
 <p> Virt-resize can now shrink and expand swap partitions (Pino Toscano). </p>
 <p> Virt-resize can now output to non-local disks (Pino Toscano). </p>
 <p> Virt-sysprep has a new operation called <tt>&quot;backup-files&quot;</tt> for removing editor backups, and <tt>&quot;passwd-backups&quot;</tt> for removing <i>/etc/passwd-</i> and similar. </p>
-<p> Virt-dib can now create checksums using the new <i>&#8211;checksum</i> option (Pino Toscano). </p>
+<p> Virt-dib can now create checksums using the new <i>--checksum</i> option (Pino Toscano). </p>
 <p> Virt-dib can now create tgz files. In addition, extended attributes and SELinux labels are preserved in the output tar file (Pino Toscano). </p>
 <p> Virt-dib can now create squashfs files (Pino Toscano). </p>
 <p> Bash tab-completion is now available in every command line tool that is shipped. </p>
@@ -436,7 +436,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> Removing VMware tools from Linux guests should now work reliably (Pino Toscano). </p>
 <p> When converting OVA files, virt-v2v now checks the disk image hash contained in the manifest file, whereas previously it was ignored because of a mistake in the code. In addition, SHA256 hashes are now supported (Tomáš Golembiovský). </p>
 <p> When converting OVA files that contain compressed disk images, we now trust the <tt>&quot;ovf:compression&quot;</tt> attribute from the metadata instead of using content sniffing on the disk image (Tomáš Golembiovský). </p>
-<p> A new flag <i>&#8211;vdsm-compat</i> has been added to <i>-o vdsm</i> mode, allowing more efficient qcow2 images to be generated. </p>
+<p> A new flag <i>--vdsm-compat</i> has been added to <i>-o vdsm</i> mode, allowing more efficient qcow2 images to be generated. </p>
 <p> Since the RHEV product [commercially supported version of oVirt] has now been renamed to RHV, &#8220;RHEV&#8221; was changed to &#8220;RHV&#8221; throughout the tooling. In particular, <i>-o rhev</i> becomes <i>-o rhv</i>, although the old name can be used for backwards compatibility. </p>
 <p> The <tt>&quot;RHEV-APT&quot;</tt> utility is only installed when the output hypervisor is oVirt or RHV. </p>
 <p> A problem with virt-v2v running out of memory when doing an SELinux relabel of the guest filesystem should now be resolved. </p>
@@ -494,7 +494,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> libmagic, the library part of the <tt>&quot;file&quot;</tt> command, is now required at build time (previously optional). </p>
 <p> GCC 7 is now supported. </p>
 <p> &#8220;Silent rules&#8221; are now used for OCaml programs, Java bindings. To show the full command line executed, add <tt>&quot;V=1&quot;</tt> on the make command line (Pino Toscano). </p>
-<p> Slow testing (<tt>&quot;make check-slow&quot;</tt>) now covers: firstboot scripts in Linux guests; v2v conversion of a selection of real Linux guests; the virt-customize <i>&#8211;hostname</i> and <i>&#8211;timezone</i> settings; the <i>&#8211;root-password</i> parameter; that the serial console works in virt-builder guests. </p>
+<p> Slow testing (<tt>&quot;make check-slow&quot;</tt>) now covers: firstboot scripts in Linux guests; v2v conversion of a selection of real Linux guests; the virt-customize <i>--hostname</i> and <i>--timezone</i> settings; the <i>--root-password</i> parameter; that the serial console works in virt-builder guests. </p>
 <p> Large generated C source files, eg. the list of commands found in <i>fish/cmds.c</i> (and many more), have been split into smaller files to speed parallel compilation. </p>
 <p> <tt>&quot;make maintainer-check-extra-dist&quot;</tt> now checks that all generated files are included in the tarball. </p>
 <p> The tests no longer assume that <tt>&quot;.&quot;</tt> is in Perl&#8217;s <tt>@INC</tt>, as it is going to be removed soon (Pino Toscano). </p>
@@ -551,13 +551,13 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1401320">https://bugzilla.redhat.com/1401320</a></dt>
 <dd> RFE: Increate virt-sysprep coverage a bit</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1400205">https://bugzilla.redhat.com/1400205</a></dt>
-<dd> Add &#8211;vdsm-compat=1.1 flag for VDSM</dd>
+<dd> Add --vdsm-compat=1.1 flag for VDSM</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1398070">https://bugzilla.redhat.com/1398070</a></dt>
 <dd> typo error in man page</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1392798">https://bugzilla.redhat.com/1392798</a></dt>
 <dd> secrets from libvirt domains are not read</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1390876">https://bugzilla.redhat.com/1390876</a></dt>
-<dd> &#8220;&#8211;machine-readable&#8221; info should be updated in virt-v2v manual page</dd>
+<dd> &#8220;--machine-readable&#8221; info should be updated in virt-v2v manual page</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1379289">https://bugzilla.redhat.com/1379289</a></dt>
 <dd> RFE: virt-p2v should support mnemonic operations</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1378022">https://bugzilla.redhat.com/1378022</a></dt>
@@ -623,35 +623,35 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> virt-resize will use sparse copying for (old MBR-style) extended partitions. This makes resizing of guests that use extended partitions much faster (Maxim Perevedentsev). </p>
 <p> virt-p2v kernel command line options can now be used to set defaults for GUI configuration. </p>
 <p> The virt-p2v debugging options have been completely removed, simplifying the interface and documentation. Debugging information is now captured fully automatically. </p>
-<p> virt-p2v-make-disk lets you specify an <i>&#8211;arch</i> option, allowing you to build a 32 bit virt-p2v, for compatibility with older systems. </p>
+<p> virt-p2v-make-disk lets you specify an <i>--arch</i> option, allowing you to build a 32 bit virt-p2v, for compatibility with older systems. </p>
 <p> virt-p2v-make-disk no longer requires that you specify an <tt>&quot;os-version&quot;</tt> for the virt-p2v disk. If omitted it will try to choose a suitable <tt>&quot;os-version&quot;</tt> depending on your host system. </p>
-<p> virt-p2v-make-disk and virt-p2v-make-kickstart both gain a new <i>&#8211;install</i> option that allows you to add arbitrary extra packages to the virt-p2v ISO, for customization, additional debugging tools and so on. </p>
+<p> virt-p2v-make-disk and virt-p2v-make-kickstart both gain a new <i>--install</i> option that allows you to add arbitrary extra packages to the virt-p2v ISO, for customization, additional debugging tools and so on. </p>
 <p> virt-v2v will now uninstall Parallels Tools (or the equivalent Virtuozzo Tools) from Linux guests. Also stop the Windows drivers from loading at boot. (Roman Kagan and Pavel Butsykin) </p>
-<p> virt-v2v <i>&#8211;in-place</i> mode has been enhanced to allow the caller to choose whether or not to install certain virtio drivers in the guest (Roman Kagan). </p>
+<p> virt-v2v <i>--in-place</i> mode has been enhanced to allow the caller to choose whether or not to install certain virtio drivers in the guest (Roman Kagan). </p>
 <p> virt-v2v conversion of Windows guests was substantially rewritten and simplified (Roman Kagan). </p>
-<p> virt-v2v <i>&#8211;in-place</i> mode now supports installing virtio-scsi drivers in guests (Roman Kagan). </p>
+<p> virt-v2v <i>--in-place</i> mode now supports installing virtio-scsi drivers in guests (Roman Kagan). </p>
 <p> virt-v2v can now convert SUSE guests and SUSE guests using UEFI (Cédric Bosdonnat and Jim Fehlig). </p>
 <p> virt-v2v can now convert guests to Glance that have multiple disks. Previously it would fail on such guests. </p>
-<p> The virt-v2v <i>&#8211;no-trim</i> and <i>&#8211;vmtype</i> options are now no-ops. They will print a warning but are otherwise ignored. virt-v2v can now generate the OVF vmtype correctly without user intervention. </p>
+<p> The virt-v2v <i>--no-trim</i> and <i>--vmtype</i> options are now no-ops. They will print a warning but are otherwise ignored. virt-v2v can now generate the OVF vmtype correctly without user intervention. </p>
 <p> virt-v2v has now been tested against SUSE Xen as a source hypervisor (Cédric Bosdonnat). </p>
 <p> virt-v2v adds support for SUSE VMDP drivers (Cédric Bosdonnat). </p>
 <p> virt-v2v can convert OVA files containing subfolders, as produced by SUSE Studio (Cédric Bosdonnat). </p>
 <p> virt-v2v sets the OVF <tt>&quot;&lt;Origin&gt;&quot;</tt> element correctly. oVirt has been extended to support more source hypervisors (Shahar Havivi). </p>
 <p> virt-v2v now supports Windows Server 2016 (Tomáš Golembiovský). </p>
-<p> The virt-builder <i>&#8211;list</i> option can now be used to show all templates or a single template (Pino Toscano). </p>
-<p> All OCaml-based tools now use <code><a href="/docs/linux/man/3-getopt_long/">getopt_long</a></code>(3) for option parsing, and <i>&#8211;help</i> output has been improved (Pino Toscano). </p>
-<p> virt-builder and virt-customize <i>&#8211;selinux-relabel</i> option can now fully relabel the guest filesystem at build time, without requiring a lengthy autorelabel at first boot. </p>
-<p> virt-customize <i>&#8211;delete</i> now accepts globs. </p>
-<p> New virt-customize <i>&#8211;uninstall</i> option lets you uninstall packages. </p>
+<p> The virt-builder <i>--list</i> option can now be used to show all templates or a single template (Pino Toscano). </p>
+<p> All OCaml-based tools now use <code><a href="/docs/linux/man/3-getopt_long/">getopt_long</a></code>(3) for option parsing, and <i>--help</i> output has been improved (Pino Toscano). </p>
+<p> virt-builder and virt-customize <i>--selinux-relabel</i> option can now fully relabel the guest filesystem at build time, without requiring a lengthy autorelabel at first boot. </p>
+<p> virt-customize <i>--delete</i> now accepts globs. </p>
+<p> New virt-customize <i>--uninstall</i> option lets you uninstall packages. </p>
 <p> virt-customize can now use <tt>&quot;pvvxsvc&quot;</tt> as an alternative to <tt>&quot;rhsrvany&quot;</tt> for running firstboot scripts in Windows guests (Cédric Bosdonnat). </p>
 <p> virt-customize now uses the strongest hashing scheme for passwords on Arch and Void Linux (Pino Toscano). </p>
-<p> virt-customize <i>&#8211;install</i> now works correctly on Arch (Pino Toscano). </p>
-<p> virt-inspector has new options <i>&#8211;no-applications</i> and <i>&#8211;no-icon</i> to prevent the list of applications and icon from being included in the XML output (Pino Toscano). </p>
-<p> New virt-sysprep <i>&#8211;network</i> option has been added, allowing you to actually use the <i>&#8211;install</i> etc options which were present in virt-sysprep before but did not usually work. Note that the network is still disabled by default. </p>
+<p> virt-customize <i>--install</i> now works correctly on Arch (Pino Toscano). </p>
+<p> virt-inspector has new options <i>--no-applications</i> and <i>--no-icon</i> to prevent the list of applications and icon from being included in the XML output (Pino Toscano). </p>
+<p> New virt-sysprep <i>--network</i> option has been added, allowing you to actually use the <i>--install</i> etc options which were present in virt-sysprep before but did not usually work. Note that the network is still disabled by default. </p>
 <p> virt-sysprep <tt>&quot;fs-uuids&quot;</tt> operation no longer fails on btrfs guests (Maxim Perevedentsev). </p>
 <p> virt-dib can output Docker images (Pino Toscano). </p>
-<p> virt-dib has a new <i>&#8211;drive-format</i> option to allow the user to specify the format of the helper drive (Pino Toscano). </p>
-<p> All OCaml virt tools now have a <i>&#8211;colors</i>/<i>&#8211;colours</i> option which enables coloured output (using ANSI escape sequences) even if the output is not a tty. The default is to check if the output is a tty and disable coloured output if not. This allows coloured output to be consumed by other tools. </p>
+<p> virt-dib has a new <i>--drive-format</i> option to allow the user to specify the format of the helper drive (Pino Toscano). </p>
+<p> All OCaml virt tools now have a <i>--colors</i>/<i>--colours</i> option which enables coloured output (using ANSI escape sequences) even if the output is not a tty. The default is to check if the output is a tty and disable coloured output if not. This allows coloured output to be consumed by other tools. </p>
 <p> <i>Language bindings</i> </p>
 <p> PHP test coverage has been enhanced (Pino Toscano). </p>
 <p> PHP 7 is now supported (Pino Toscano). </p>
@@ -673,7 +673,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> Libosinfo integration was rewritten to deal with the new database format used by osinfo (Pino Toscano). </p>
 <p> <i>Documentation</i> </p>
 <p> New manual page <code><a href="/docs/linux/man/1-guestfs-building/">guestfs-building</a></code>(1) describes how to build libguestfs from source. </p>
-<p> The man pages, tools and tool <i>&#8211;help</i> output is now automatically checked to ensure that all tool options are properly documented, that warning sections are included where necessary, and that every page has a description section. </p>
+<p> The man pages, tools and tool <i>--help</i> output is now automatically checked to ensure that all tool options are properly documented, that warning sections are included where necessary, and that every page has a description section. </p>
 <p> The <code><a href="/docs/linux/man/1-guestfs-testing/">guestfs-testing</a></code>(1) man page has been refreshed and based on a newer libguestfs. </p>
 <p> <i>Architectures and platforms</i> </p>
 <p> virt-customize now works on POWER7 and POWER8 platforms, both big endian and little endian (Xianghua Chen and Hu Zhang).</p>
@@ -751,10 +751,10 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> A safe &#8220;getumask&#8221; function has been added. For recent Linux kernels this uses the newly added <tt>&quot;Umask&quot;</tt> field in <i>/proc/self/status</i>. For older Linux and other Unix, this uses a thread-safe technique involving <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) (thanks: Josh Stone, Jiri Jaburek, Eric Blake). </p>
 <p> Safe <code><a href="/docs/linux/man/2-posix_fadvise/">posix_fadvise</a></code>(2) wrappers have been added, and more hints have been added to the code which may make a minor difference to performance. </p>
 <p> A safe wrapper around <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) has been added which handles <tt>&quot;INTR&quot;</tt> properly. </p>
-<p> <tt>&quot;podwrapper.pl&quot;</tt> (used to generate the manual pages) now stops if any POD error is found. A new script called <tt>&quot;podcheck.pl&quot;</tt> does cross-checking of <i>&#8211;help</i> output, tool options and manual pages. </p>
+<p> <tt>&quot;podwrapper.pl&quot;</tt> (used to generate the manual pages) now stops if any POD error is found. A new script called <tt>&quot;podcheck.pl&quot;</tt> does cross-checking of <i>--help</i> output, tool options and manual pages. </p>
 <p> All version numbers in the library (eg. versions of qemu, versions of libvirt, versions of guest operating systems) are unified in a single file <i>src/version.c</i> (Pino Toscano). </p>
 <p> On Windows guests, virt-customize will use the vendor-neutral path <tt>&quot;C:\Program Files\Guestfs\Firstboot&quot;</tt> to store firstboot scripts. Previously it used <tt>&quot;C:\Program Files\Red Hat\Firstboot&quot;</tt>. This change should be invisible to the scripts themselves. (Cédric Bosdonnat) </p>
-<p> On Linux guests, the firstboot services generated by virt-builder <i>&#8211;firstboot</i> etc have been renamed to <tt>&quot;guestfs-firstboot&quot;</tt> (Pino Toscano). </p>
+<p> On Linux guests, the firstboot services generated by virt-builder <i>--firstboot</i> etc have been renamed to <tt>&quot;guestfs-firstboot&quot;</tt> (Pino Toscano). </p>
 <p> There is now a common <tt>&quot;debug&quot;</tt> function used by all OCaml tools, replacing previous code which did <tt>&quot;if verbose () then printf ...&quot;</tt>. </p>
 <p> virt-p2v copies files it needs over to the virt-v2v conversion server using <code><a href="/docs/linux/man/1-scp/">scp</a></code>(1), instead of trying to send them via the shell session. This should improve reliability and should be a completely transparent to end users. </p>
 <p> All code in <i>mllib</i> is now built into a single <tt>&quot;mllib.cma&quot;</tt> or <tt>&quot;mllib.cmxa&quot;</tt> library. All code in <i>customize</i> is now built into a single <tt>&quot;customize.cma&quot;</tt> or <tt>&quot;customize.cmxa&quot;</tt> library. This simplifies the build of the OCaml tools. </p>
@@ -763,7 +763,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <h3>Bugs fixed</h3>
 <dl>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1364347">https://bugzilla.redhat.com/1364347</a></dt>
-<dd> virt-sparsify &#8211;in-place failed with UEFI system</dd>
+<dd> virt-sparsify --in-place failed with UEFI system</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1362357">https://bugzilla.redhat.com/1362357</a></dt>
 <dd> run_command runs exit handlers when execve fails (e.g. due to missing executable)</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1362354">https://bugzilla.redhat.com/1362354</a></dt>
@@ -771,7 +771,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1359652">https://bugzilla.redhat.com/1359652</a></dt>
 <dd> Fail to inspect Windows ISO file</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1358142">https://bugzilla.redhat.com/1358142</a></dt>
-<dd> Some info will show when convert guest to libvirt by virt-v2v with parameter &#8211;quiet</dd>
+<dd> Some info will show when convert guest to libvirt by virt-v2v with parameter --quiet</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1354335">https://bugzilla.redhat.com/1354335</a></dt>
 <dd> overlay of disk images does not specify the format of the backing file</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1352761">https://bugzilla.redhat.com/1352761</a></dt>
@@ -781,9 +781,9 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1348900">https://bugzilla.redhat.com/1348900</a></dt>
 <dd> virt-p2v should update error prompt when &#8216;Test connection&#8217; with a non-existing user in conversion server</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1345813">https://bugzilla.redhat.com/1345813</a></dt>
-<dd> virt-sysprep &#8211;install always failed to install the packages specified</dd>
+<dd> virt-sysprep --install always failed to install the packages specified</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1345809">https://bugzilla.redhat.com/1345809</a></dt>
-<dd> virt-customize &#8211;truncate-recursive should give an error message when specifying a no-existing path</dd>
+<dd> virt-customize --truncate-recursive should give an error message when specifying a no-existing path</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1343423">https://bugzilla.redhat.com/1343423</a></dt>
 <dd> [RFE]Should give a better description about &#8216;curl error 22&#8217; when failed using ssh identity http url at p2v client</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1343414">https://bugzilla.redhat.com/1343414</a></dt>
@@ -797,7 +797,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1342337">https://bugzilla.redhat.com/1342337</a></dt>
 <dd> Should remind a warning about disk image has a partition when using virt-p2v-make-disk</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1341984">https://bugzilla.redhat.com/1341984</a></dt>
-<dd> virt-get-kernel prompts an &#8216;invalid value&#8217; error when using &#8211;format auto</dd>
+<dd> virt-get-kernel prompts an &#8216;invalid value&#8217; error when using --format auto</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1341564">https://bugzilla.redhat.com/1341564</a></dt>
 <dd> virt-p2v spinner should be hidden when it stops spinning</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1340809">https://bugzilla.redhat.com/1340809</a></dt>
@@ -809,7 +809,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1338083">https://bugzilla.redhat.com/1338083</a></dt>
 <dd> Update UEFI whitelist for official fedora packages</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1337561">https://bugzilla.redhat.com/1337561</a></dt>
-<dd> virt-customize &#8211;ssh-inject not applying correct file permission</dd>
+<dd> virt-customize --ssh-inject not applying correct file permission</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1335671">https://bugzilla.redhat.com/1335671</a></dt>
 <dd> extra quotes around UUID confuses findfs in RHEL (but not in Fedora)</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1332025">https://bugzilla.redhat.com/1332025</a></dt>
@@ -823,7 +823,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1321338">https://bugzilla.redhat.com/1321338</a></dt>
 <dd> [1.33.16] Compilation Error: Unbound value List.sort_uniq in v2v.ml line 988, characters 10-24:</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1317843">https://bugzilla.redhat.com/1317843</a></dt>
-<dd> `virt-builder &#8211;update` fails with: &#8220;dnf -y &#8211;best upgrade: command exited with an error&#8221;</dd>
+<dd> `virt-builder --update` fails with: &#8220;dnf -y --best upgrade: command exited with an error&#8221;</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1316479">https://bugzilla.redhat.com/1316479</a></dt>
 <dd> v2v cmd cannot exit and &#8220;block I/O error in device &#8216;appliance&#8217;: No space left on device (28)&#8221; is printed when specified &#8220;-v -x&#8221;</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1316041">https://bugzilla.redhat.com/1316041</a></dt>
@@ -851,7 +851,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1278878">https://bugzilla.redhat.com/1278878</a></dt>
 <dd> guestfish should be able to handle LVM thin layouts</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1264835">https://bugzilla.redhat.com/1264835</a></dt>
-<dd> ppc64le: virt-customize &#8211;install fail to detect the guest arch</dd>
+<dd> ppc64le: virt-customize --install fail to detect the guest arch</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1264332">https://bugzilla.redhat.com/1264332</a></dt>
 <dd> Test that trimming in virt-v2v doesn&#8217;t regress</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1232192">https://bugzilla.redhat.com/1232192</a></dt>
@@ -861,7 +861,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1227599">https://bugzilla.redhat.com/1227599</a></dt>
 <dd> P2V invalid password prints unexpected end of file waiting for command prompt.</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1224795">https://bugzilla.redhat.com/1224795</a></dt>
-<dd> On Ubuntu, virt-builder &#8211;install and &#8211;update cannot use the network</dd>
+<dd> On Ubuntu, virt-builder --install and --update cannot use the network</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1213324">https://bugzilla.redhat.com/1213324</a></dt>
 <dd> virt-v2v: warning: unknown guest operating system: windows windows 6.3 when converting win8,win8.1,win2012,win2012R2,win10 to rhev</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1203898">https://bugzilla.redhat.com/1203898</a></dt>
@@ -871,11 +871,11 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1167916">https://bugzilla.redhat.com/1167916</a></dt>
 <dd> P2V: invalid conversion server prints unexpected end of file waiting for password prompt.</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1152825">https://bugzilla.redhat.com/1152825</a></dt>
-<dd> virt-rescue &#8211;selinux can not work well, when enable selinux in the command line the value of &#8216;getenforce&#8217; is still Disabled in virt-rescue appliance</dd>
+<dd> virt-rescue --selinux can not work well, when enable selinux in the command line the value of &#8216;getenforce&#8217; is still Disabled in virt-rescue appliance</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1150298">https://bugzilla.redhat.com/1150298</a></dt>
 <dd> ARM 32 bit on Ubuntu: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1089100">https://bugzilla.redhat.com/1089100</a></dt>
-<dd> NetworkManager avc unlink denied for resolv.conf after using &#8211;selinux-relabel</dd>
+<dd> NetworkManager avc unlink denied for resolv.conf after using --selinux-relabel</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/983969">https://bugzilla.redhat.com/983969</a></dt>
 <dd> RFE: virt-sysprep should be SELinux-aware</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/855058">https://bugzilla.redhat.com/855058</a></dt>
@@ -889,16 +889,16 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> The new <code><a href="/docs/linux/man/1-virt-v2v-copy-to-local/">virt-v2v-copy-to-local</a></code>(1) tool is an ancillary tool for <code><a href="/docs/linux/man/1-virt-v2v/">virt-v2v</a></code>(1) allowing you to convert source guests that virt-v2v is unable to access directly. </p>
 <p> <i>New features in existing tools</i> </p>
 <p> Virt-customize knows how to write a random seed to CirrOS (Pino Toscano). </p>
-<p> On Fedora, virt-customize runs <code><a href="/docs/linux/man/8-dnf/">dnf</a></code>(8) with the <i>&#8211;best</i> flag, ensuring it always updates to the latest available packages. </p>
+<p> On Fedora, virt-customize runs <code><a href="/docs/linux/man/8-dnf/">dnf</a></code>(8) with the <i>--best</i> flag, ensuring it always updates to the latest available packages. </p>
 <p> Virt-builder now provides 32 bit Fedora templates. </p>
-<p> Virt-builder and virt-customize <i>&#8211;install</i> option now works on 32 bit Fedora guests. Previously it would try to install 64 bit packages (Jan Sedlák). </p>
+<p> Virt-builder and virt-customize <i>--install</i> option now works on 32 bit Fedora guests. Previously it would try to install 64 bit packages (Jan Sedlák). </p>
 <p> Virt-builder can now fetch cloud images using Simple Streams v1.0 metadata (Pino Toscano). </p>
 <p> Virt-builder can now fetch openSUSE cloud images out of the box (Cédric Bosdonnat). </p>
 <p> Virt-customize will now use stronger (SHA-512) encrypted passwords by default on openSUSE ≥ 11 (Pino Toscano). </p>
 <p> Virt-builder will now correctly handle output filenames containing colon characters (<tt>&quot;:&quot;</tt>), and will create temporary files in the libguestfs cache directory instead of defaulting to <i>/tmp</i> (Pino Toscano). </p>
-<p> Virt-resize has a new <i>&#8211;unknown-filesystems</i> option to control what to do when asked to resize a filesystem that libguestfs doesn&#8217;t know how to resize. </p>
-<p> Virt-v2v now has an <i>&#8211;in-place</i> flag/mode, allowing in-place conversion of guests (Roman Kagan). </p>
-<p> Virt-v2v has a <i>&#8211;compressed</i> option for creating compressed qcow2 output files. </p>
+<p> Virt-resize has a new <i>--unknown-filesystems</i> option to control what to do when asked to resize a filesystem that libguestfs doesn&#8217;t know how to resize. </p>
+<p> Virt-v2v now has an <i>--in-place</i> flag/mode, allowing in-place conversion of guests (Roman Kagan). </p>
+<p> Virt-v2v has a <i>--compressed</i> option for creating compressed qcow2 output files. </p>
 <p> Virt-v2v can now correctly get the VMware datacenter path (dcPath) from libvirt, instead of having to calculate it using an algorithm that occasionally got the wrong answer (Matthias Bolte, Tingting Zheng). </p>
 <p> Virt-v2v now processes RAM sizes correctly for 64 bit guests when running on a 32 bit host. </p>
 <p> <i>Language bindings</i> </p>
@@ -977,7 +977,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> Some effort was put into minimizing the size of the appliance, which reduces temporary disk space and time needed by libguestfs handles. </p>
 <p> The appliance now passes the NIC name to dhcpd, fixing hangs when running the appliance on some distros (Cédric Bosdonnat). </p>
 <p> OCaml <tt>&quot;Guestfs.Errno&quot;</tt> is now generated (Pino Toscano). </p>
-<p> In OCaml tools, common code now handles <i>&#8211;debug-gc</i>, <i>&#8211;verbose</i> and other common options (Roman Kagan, Pino Toscano). </p>
+<p> In OCaml tools, common code now handles <i>--debug-gc</i>, <i>--verbose</i> and other common options (Roman Kagan, Pino Toscano). </p>
 <p> The virt-v2v test harness allows us to boot the test guests at fixed dates in the past, ensuring that Windows reactivation doesn&#8217;t kick in. </p>
 <p> There is a new internal API for reading/writing a subprocess via a pipe from library code. </p>
 <p> Used <tt>&quot;deheader&quot;</tt> program to remove unused <tt>&quot;#include&quot;</tt> directives. </p>
@@ -1001,7 +1001,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1281578">https://bugzilla.redhat.com/1281578</a></dt>
 <dd> virt-inspector returns version 6.3 for win10 images (should return 10.0)</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1281577">https://bugzilla.redhat.com/1281577</a></dt>
-<dd> virt-inspector &#8211;xpath segfault on attribute get</dd>
+<dd> virt-inspector --xpath segfault on attribute get</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1280029">https://bugzilla.redhat.com/1280029</a></dt>
 <dd> libguestfs can run commands with stdin not open (or worse still, connected to arbitrary guest-chosen random devices)</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1279273">https://bugzilla.redhat.com/1279273</a></dt>
@@ -1015,7 +1015,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1277274">https://bugzilla.redhat.com/1277274</a></dt>
 <dd> Document permissions needed for non-admin users to use virt-v2v</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1277122">https://bugzilla.redhat.com/1277122</a></dt>
-<dd> RFE: virt-sparsify: make &#8216;&#8211;in-place&#8217; sparsification safe to abort (gracefully or ungracefully)</dd>
+<dd> RFE: virt-sparsify: make &#8216;--in-place&#8217; sparsification safe to abort (gracefully or ungracefully)</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1277074">https://bugzilla.redhat.com/1277074</a></dt>
 <dd> Virt-p2v client shouldn&#8217;t present the vdsm option because it&#8217;s not usable</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1276540">https://bugzilla.redhat.com/1276540</a></dt>
@@ -1033,7 +1033,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1261436">https://bugzilla.redhat.com/1261436</a></dt>
 <dd> No warning shows when convert a win7 guest with AVG AntiVirus installed</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1260778">https://bugzilla.redhat.com/1260778</a></dt>
-<dd> virt-builder &#8211;ssh-inject doesn&#8217;t set proper permissions on created files</dd>
+<dd> virt-builder --ssh-inject doesn&#8217;t set proper permissions on created files</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1260689">https://bugzilla.redhat.com/1260689</a></dt>
 <dd> RFE: V2V to check and warn user to disable group policy and anti virus on Windows guests</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1260590">https://bugzilla.redhat.com/1260590</a></dt>
@@ -1091,7 +1091,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> <i>New features in existing tools</i> </p>
 <p> <code><a href="/docs/linux/man/1-virt-v2v/">virt-v2v</a></code>(1) <i>-i ova</i> mode can now read a wider range of OVA files, and also unpacked files (directories). </p>
 <p> virt-v2v now securely passes options to curl, so passwords, cookies and so on cannot be seen by users with shell access on the same machine. </p>
-<p> virt-v2v has a new <i>&#8211;password-file</i> option to allow you to securely pass in a password, and to avoid an interactive prompt. </p>
+<p> virt-v2v has a new <i>--password-file</i> option to allow you to securely pass in a password, and to avoid an interactive prompt. </p>
 <p> virt-v2v disables Windows autoreboot, making debugging conversion failures on Windows easier. </p>
 <p> virt-v2v now comes with an extensive external test suite. See <code>virt-v2v-test-harness</code>(1). </p>
 <p> virt-v2v allows virtio drivers to come from any location (Roman Kagan), and drivers can be read directly from the virtio ISO. </p>
@@ -1103,26 +1103,26 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> <code><a href="/docs/linux/man/1-virt-sysprep/">virt-sysprep</a></code>(1) will remove <tt>&quot;/var/spool/mail/username&quot;</tt> for non-root accounts (Hu Tao). </p>
 <p> <code><a href="/docs/linux/man/1-virt-customize/">virt-customize</a></code>(1), <code><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></code>(1) and virt-sysprep have the following new options:</p>
 <dl>
-<dt><i>&#8211;commands-from-file</i></dt>
+<dt><i>--commands-from-file</i></dt>
 <dd> allow long lists of commands to be read from a file instead of from the command line (Pino Toscano)</dd>
-<dt><i>&#8211;copy</i></dt>
+<dt><i>--copy</i></dt>
 <dd> copy files inside the guest (Maros Zatko)</dd>
-<dt><i>&#8211;copy-in</i></dt>
+<dt><i>--copy-in</i></dt>
 <dd> copy host files recursively into the guest (Pino Toscano)</dd>
-<dt><i>&#8211;move</i></dt>
+<dt><i>--move</i></dt>
 <dd> move files inside the guest (Maros Zatko)</dd>
-<dt><i>&#8211;ssh-inject</i></dt>
+<dt><i>--ssh-inject</i></dt>
 <dd> inject SSH keys into a guest (Pino Toscano)</dd>
-<dt><i>&#8211;sm-attach</i></dt>
-<dt><i>&#8211;sm-credentials</i></dt>
-<dt><i>&#8211;sm-register</i></dt>
-<dt><i>&#8211;sm-remove</i></dt>
-<dt><i>&#8211;sm-unregister</i></dt>
+<dt><i>--sm-attach</i></dt>
+<dt><i>--sm-credentials</i></dt>
+<dt><i>--sm-register</i></dt>
+<dt><i>--sm-remove</i></dt>
+<dt><i>--sm-unregister</i></dt>
 <dd> register and unregister a guest from subscription-manager (Pino Toscano)</dd>
-<dt><i>&#8211;touch</i></dt>
+<dt><i>--touch</i></dt>
 <dd> touch a file in the guest (Pino Toscano)</dd>
-<dt><i>&#8211;truncate</i></dt>
-<dt><i>&#8211;truncate-recursive</i></dt>
+<dt><i>--truncate</i></dt>
+<dt><i>--truncate-recursive</i></dt>
 <dd> truncate files (Maros Zatko)</dd></dl>
 <p> Improvements to virt-customize firstboot support. In particular, Windows firstboot should work as well as Linux (Roman Kagan). </p>
 <p> <code><a href="/docs/linux/man/1-virt-df/">virt-df</a></code>(1) can now use PolicyKit, SASL and other authentication methods when getting the list of domains from libvirt. </p>
@@ -1251,7 +1251,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> The translation service has changed from Transifex to Zanata. </p>
 <p> Many more translations are available now, for both library and tools messages and documentation.</p>
 <h3>Internals</h3>
-<p> In all OCaml tools, there are now common <tt>&quot;error&quot;</tt>, <tt>&quot;warning&quot;</tt>, <tt>&quot;info&quot;</tt> functions, and common way to set and get the <i>&#8211;quiet</i>, <i>-x</i> (trace) and <i>-v</i> (verbose) flags, and colour highlighting used consistently. </p>
+<p> In all OCaml tools, there are now common <tt>&quot;error&quot;</tt>, <tt>&quot;warning&quot;</tt>, <tt>&quot;info&quot;</tt> functions, and common way to set and get the <i>--quiet</i>, <i>-x</i> (trace) and <i>-v</i> (verbose) flags, and colour highlighting used consistently. </p>
 <p> <tt>&quot;COMPILE_REGEXP&quot;</tt> macros are used to simplify PCRE constructors and destructors. </p>
 <p> In the generator, <tt>&quot;Pointer&quot;</tt> arguments have finally been implemented. </p>
 <p> Internal identifiers no longer use double and triple underscores (eg. <tt>&quot;guestfs___program_name&quot;</tt>). These identifiers are invalid for C99 and C++ programs, although compilers would accept them. </p>
@@ -1285,9 +1285,9 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1213247">https://bugzilla.redhat.com/1213247</a></dt>
 <dd> virt tools should print the same format of version string</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1212808">https://bugzilla.redhat.com/1212808</a></dt>
-<dd> RFE: virt-builder &#8211;touch</dd>
+<dd> RFE: virt-builder --touch</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1212807">https://bugzilla.redhat.com/1212807</a></dt>
-<dd> virt-builder &#8211;selinux-relabel flag fails on cross-architecture builds</dd>
+<dd> virt-builder --selinux-relabel flag fails on cross-architecture builds</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1212680">https://bugzilla.redhat.com/1212680</a></dt>
 <dd> RFE: virt-inspector xpath query should output a neat format of the query element</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1212152">https://bugzilla.redhat.com/1212152</a></dt>
@@ -1295,11 +1295,11 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1211996">https://bugzilla.redhat.com/1211996</a></dt>
 <dd> virt-inspector gives incorrect arch (ppc64) for ppc64le guest</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1203817">https://bugzilla.redhat.com/1203817</a></dt>
-<dd> RFE: virt-customize &#8211;move and &#8211;copy</dd>
+<dd> RFE: virt-customize --move and --copy</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1201526">https://bugzilla.redhat.com/1201526</a></dt>
 <dd> index-parser can&#8217;t parse systemd mount files properly</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1196101">https://bugzilla.redhat.com/1196101</a></dt>
-<dd> virt-builder &#8211;upload option doesn&#8217;t work to a FAT partition</dd>
+<dd> virt-builder --upload option doesn&#8217;t work to a FAT partition</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1196100">https://bugzilla.redhat.com/1196100</a></dt>
 <dd> virt-builder -x option on its own does not enable tracing</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1195204">https://bugzilla.redhat.com/1195204</a></dt>
@@ -1343,7 +1343,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1169045">https://bugzilla.redhat.com/1169045</a></dt>
 <dd> virt-sparsify: libguestfs error: qemu-img info: &#8216;virtual-size&#8217; is not representable as a 64 bit integer</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1169015">https://bugzilla.redhat.com/1169015</a></dt>
-<dd> virt-resize &#8211;expand fails on ubuntu-14.04.img image (regression)</dd>
+<dd> virt-resize --expand fails on ubuntu-14.04.img image (regression)</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1168144">https://bugzilla.redhat.com/1168144</a></dt>
 <dd> warning: fstrim: fstrim: /sysroot/: FITRIM ioctl failed: Operation not supported (ignored) when convert win2003 guest from xen server</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1167921">https://bugzilla.redhat.com/1167921</a></dt>
@@ -1391,7 +1391,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1156449">https://bugzilla.redhat.com/1156449</a></dt>
 <dd> libguestfs FTBFS on f21 ppc64le</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1156301">https://bugzilla.redhat.com/1156301</a></dt>
-<dd> virt-inspector support adding a remote disk, but in its man page -a URI / &#8211;add URI is missing</dd>
+<dd> virt-inspector support adding a remote disk, but in its man page -a URI / --add URI is missing</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1155121">https://bugzilla.redhat.com/1155121</a></dt>
 <dd> Virt-v2v will fail when using relative path for -i ova</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1153844">https://bugzilla.redhat.com/1153844</a></dt>
@@ -1403,7 +1403,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1151910">https://bugzilla.redhat.com/1151910</a></dt>
 <dd> virt-ls should remove &#8216;/&#8217; in the output when specify the directory name as /etc/</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1151900">https://bugzilla.redhat.com/1151900</a></dt>
-<dd> Should also add a field for directory files when run virt-ls with &#8211;csv option</dd>
+<dd> Should also add a field for directory files when run virt-ls with --csv option</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1151033">https://bugzilla.redhat.com/1151033</a></dt>
 <dd> virt-v2v conversions from VMware vCenter server run slowly</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1146832">https://bugzilla.redhat.com/1146832</a></dt>
@@ -1439,10 +1439,10 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> <code><a href="/docs/linux/man/1-virt-v2v/">virt-v2v</a></code>(1) and <code><a href="/docs/linux/man/1-virt-p2v/">virt-p2v</a></code>(1) are tools for converting from foreign hypervisors (such as VMware or Xen) or physical machines, to KVM. These tools were previously a separate project. The code for both tools has been integrated into the libguestfs tree. As part of the refactoring, virt-p2v has been rewritten (from Ruby, now C), and virt-v2v now uses several modern features of qemu which make it run many times faster than before. <code><a href="/docs/linux/man/1-virt-v2v/">virt-v2v</a></code>(1) can import from: VMware vCenter, VMware OVA files, local disk files, libvirt, RHEL 5 Xen. It can output to: oVirt or Red Hat Enterprise Virtualization (RHEV-M), OpenStack Glance, libvirt, qemu, local disk files. </p>
 <p> <code><a href="/docs/linux/man/1-virt-log/">virt-log</a></code>(1) is a new tool for listing log files from guests. It supports a variety of guests including Linux traditional, Linux using journal, and Windows event log. </p>
 <p> <code><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></code>(1) has a new <tt>&quot;--machine-readable&quot;</tt> option to make it simpler to consume virt-builder from other programs. </p>
-<p> New <code><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></code>(1) and <code><a href="/docs/linux/man/1-virt-customize/">virt-customize</a></code>(1) <i>&#8211;chmod</i> option. </p>
+<p> New <code><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></code>(1) and <code><a href="/docs/linux/man/1-virt-customize/">virt-customize</a></code>(1) <i>--chmod</i> option. </p>
 <p> <code><a href="/docs/linux/man/1-virt-sysprep/">virt-sysprep</a></code>(1) will now remove: systemd journals, anaconda logs, lightdm logs, debian-installer files, apt logs, exim logs, ConsoleKit logs, firewalld logs, grubby logs, proftpd logs, libvirt/libxml logs, and several other log files. The virt-sysprep <tt>&quot;user-account&quot;</tt> operation is now able to remove or keep particular user accounts. (Pino Toscano). </p>
-<p> New <code><a href="/docs/linux/man/1-guestmount/">guestmount</a></code>(1) <i>&#8211;fd</i> option, allowing you to run guestmount captive under another process. </p>
-<p> <code><a href="/docs/linux/man/1-virt-sparsify/">virt-sparsify</a></code>(1) has a new <i>&#8211;tmp</i> option allowing you to precisely control where temporary files are stored. </p>
+<p> New <code><a href="/docs/linux/man/1-guestmount/">guestmount</a></code>(1) <i>--fd</i> option, allowing you to run guestmount captive under another process. </p>
+<p> <code><a href="/docs/linux/man/1-virt-sparsify/">virt-sparsify</a></code>(1) has a new <i>--tmp</i> option allowing you to precisely control where temporary files are stored. </p>
 <p> <code><a href="/docs/linux/man/1-virt-sparsify/">virt-sparsify</a></code>(1) can now write to a block device. </p>
 <p> <code><a href="/docs/linux/man/1-virt-customize/">virt-customize</a></code>(1) and <code><a href="/docs/linux/man/1-virt-sysprep/">virt-sysprep</a></code>(1) now support adding firstboot scripts to Windows guests. </p>
 <p> <code><a href="/docs/linux/man/1-virt-cat/">virt-cat</a></code>(1), <code><a href="/docs/linux/man/1-virt-edit/">virt-edit</a></code>(1), <code><a href="/docs/linux/man/1-virt-ls/">virt-ls</a></code>(1) now support the <i>-m</i> option, allowing you to override automatic inspection of guests and instead specify where to mount partitions (Pino Toscano). </p>
@@ -1495,7 +1495,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> There is now a test for booting the appliance repeatedly. Useful for finding kernel leaks. See: <i>tests/qemu/qemu-boot.c</i> </p>
 <p> There is a test for testing the speed of various qemu features such as virtio-serial uploads and block device writes. See: <i>tests/qemu/qemu-speed-test.c</i> </p>
 <p> GCC warnings are now enabled for OCaml-C bindings in the OCaml virt tools. </p>
-<p> The code for editing files used by <code><a href="/docs/linux/man/1-virt-edit/">virt-edit</a></code>(1), <code><a href="/docs/linux/man/1-guestfish/">guestfish</a></code>(1) <tt>&quot;edit&quot;</tt> command, <code><a href="/docs/linux/man/1-virt-customize/">virt-customize</a></code>(1) <i>&#8211;edit</i> option and more is now shared between all these utilities (thanks Pino Toscano). </p>
+<p> The code for editing files used by <code><a href="/docs/linux/man/1-virt-edit/">virt-edit</a></code>(1), <code><a href="/docs/linux/man/1-guestfish/">guestfish</a></code>(1) <tt>&quot;edit&quot;</tt> command, <code><a href="/docs/linux/man/1-virt-customize/">virt-customize</a></code>(1) <i>--edit</i> option and more is now shared between all these utilities (thanks Pino Toscano). </p>
 <p> The FUSE tests were rewritten in C to ensure finer control over how system calls are tested. </p>
 <p> The <i>update-bugs.sh</i> script has been fixed so it should no longer create an empty <tt>&quot;BUGS&quot;</tt> file if the Bugzilla server is unavailable. </p>
 <p> The <code><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></code>(1) tests now use a stochastic method to ensure much deeper and broader testing. </p>
@@ -1524,7 +1524,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1148355">https://bugzilla.redhat.com/1148355</a></dt>
 <dd> virt-filesystems: incorrect LVM vg name when listing Fedora 21 Alpha Atomic image filesystems</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1148072">https://bugzilla.redhat.com/1148072</a></dt>
-<dd> Option missing &#8211;no-selinux-relabel</dd>
+<dd> Option missing --no-selinux-relabel</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1148012">https://bugzilla.redhat.com/1148012</a></dt>
 <dd> RFE: Allow qemu-bridge-helper to be used to implement guestfs_set_network</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1146815">https://bugzilla.redhat.com/1146815</a></dt>
@@ -1544,7 +1544,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1144201">https://bugzilla.redhat.com/1144201</a></dt>
 <dd> guestfish can not restore terminal&#8217;s output colour when exit guestfish, if the terminal&#8217;s background colour is black then it will make a inconvenient</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1143949">https://bugzilla.redhat.com/1143949</a></dt>
-<dd> virt-customize option &#8216;&#8211;password-crypto&#8217; do not work</dd>
+<dd> virt-customize option &#8216;--password-crypto&#8217; do not work</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1143887">https://bugzilla.redhat.com/1143887</a></dt>
 <dd> Warning shows when converting guests to rhev:chown: changing ownership of '/tmp/v2v.u48xag/*.ovf': Invalid argument</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1143883">https://bugzilla.redhat.com/1143883</a></dt>
@@ -1554,7 +1554,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1142416">https://bugzilla.redhat.com/1142416</a></dt>
 <dd> part-get-name give &#8216;libguestfs: error: part_get_name: parted does not support the machine output (-m)&#8217; error message when run &#8216;part-get-name /dev/sda 1&#8217;</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1142186">https://bugzilla.redhat.com/1142186</a></dt>
-<dd> virt-sysprep option &#8216;&#8211;mount-options&#8217; don&#8217;t work well</dd>
+<dd> virt-sysprep option &#8216;--mount-options&#8217; don&#8217;t work well</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1142158">https://bugzilla.redhat.com/1142158</a></dt>
 <dd> Illegal command &#8216;part-get-name /dev/sda1 1&#8217; cause libguestfs appliance crashed</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1142004">https://bugzilla.redhat.com/1142004</a></dt>
@@ -1566,7 +1566,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1141631">https://bugzilla.redhat.com/1141631</a></dt>
 <dd> [RFE] virt-v2 should support convert a guest to a dir-pool with using pool&#8217;s uuid</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1141157">https://bugzilla.redhat.com/1141157</a></dt>
-<dd> virt-sysprep option &#8216;&#8211;user-accounts&#8217; don&#8217;t work well</dd>
+<dd> virt-sysprep option &#8216;--user-accounts&#8217; don&#8217;t work well</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1141145">https://bugzilla.redhat.com/1141145</a></dt>
 <dd> virt-v2v fails to convert xen pv guests.</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1141113">https://bugzilla.redhat.com/1141113</a></dt>
@@ -1574,9 +1574,9 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1140946">https://bugzilla.redhat.com/1140946</a></dt>
 <dd> qemu-img shows error message for backing file twice</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1140894">https://bugzilla.redhat.com/1140894</a></dt>
-<dd> No error messages output if append &#8216;&#8211;format qcow2&#8217; after &#8216;-a guest.img&#8217;, guest.img is a raw format image file</dd>
+<dd> No error messages output if append &#8216;--format qcow2&#8217; after &#8216;-a guest.img&#8217;, guest.img is a raw format image file</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1140547">https://bugzilla.redhat.com/1140547</a></dt>
-<dd> virt-builder option &#8216;&#8211;format&#8217; don&#8217;t work well</dd>
+<dd> virt-builder option &#8216;--format&#8217; don&#8217;t work well</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1140156">https://bugzilla.redhat.com/1140156</a></dt>
 <dd> RFE: Export to RHEV data domain</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1140050">https://bugzilla.redhat.com/1140050</a></dt>
@@ -1612,7 +1612,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1102447">https://bugzilla.redhat.com/1102447</a></dt>
 <dd> libguestfs 1.27.13 does not build due to libxml library order</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1100498">https://bugzilla.redhat.com/1100498</a></dt>
-<dd> RFE: non-polling mechanism to detect guestmount &#8211;no-fork readiness</dd>
+<dd> RFE: non-polling mechanism to detect guestmount --no-fork readiness</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1099490">https://bugzilla.redhat.com/1099490</a></dt>
 <dd> scrub-file can&#8217;t handle link file</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1099284">https://bugzilla.redhat.com/1099284</a></dt>
@@ -1634,7 +1634,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1085029">https://bugzilla.redhat.com/1085029</a></dt>
 <dd> Ruby tests fail with latest Ruby</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1079210">https://bugzilla.redhat.com/1079210</a></dt>
-<dd> virt-sparsify &#8211;in-place cannot sparsify as much as it should</dd>
+<dd> virt-sparsify --in-place cannot sparsify as much as it should</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1079182">https://bugzilla.redhat.com/1079182</a></dt>
 <dd> virt-df cannot report used disk space of windows guest when updated to 6.5</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1077817">https://bugzilla.redhat.com/1077817</a></dt>
@@ -1650,7 +1650,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> <code><a href="/docs/linux/man/1-virt-customize/">virt-customize</a></code>(1) is a new tool for customizing virtual machine disk images. It lets you install packages, edit configuration files, run scripts, set passwords and so on. <code><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></code>(1) and <code><a href="/docs/linux/man/1-virt-sysprep/">virt-sysprep</a></code>(1) use virt-customize, and command line options across all these tools are now identical. </p>
 <p> <code><a href="/docs/linux/man/1-virt-diff/">virt-diff</a></code>(1) is a new tool for showing the differences between the filesystems of two virtual machines. It is mainly useful when showing what files have been changed between snapshots. </p>
 <p> <code><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></code>(1) has been greatly enhanced. There are many more ways to customize the virtual machine. It can pull templates from multiple repositories. A parallelized internal xzcat implementation speeds up template decompression. Virt-builder uses an optimizing planner to choose the fastest way to build the VM. It is now easier to use virt-builder from other programs. Internationalization support has been added to metadata. More efficient SELinux relabelling of files. Can build guests for multiple architectures. Error messages have been improved. (Pino Toscano) </p>
-<p> <code><a href="/docs/linux/man/1-virt-sparsify/">virt-sparsify</a></code>(1) has a new <i>&#8211;in-place</i> option. This sparsifies an image in place (without copying it) and is also much faster. (Lots of help provided by Paolo Bonzini) </p>
+<p> <code><a href="/docs/linux/man/1-virt-sparsify/">virt-sparsify</a></code>(1) has a new <i>--in-place</i> option. This sparsifies an image in place (without copying it) and is also much faster. (Lots of help provided by Paolo Bonzini) </p>
 <p> <code><a href="/docs/linux/man/1-virt-sysprep/">virt-sysprep</a></code>(1) can delete and scrub files under user control. You can lock user accounts or set random passwords on accounts. Can remove more log files. Can unsubscribe a guest from Red Hat Subscription Manager. New flexible way to enable and disable operations. (Wanlong Gao, Pino Toscano) </p>
 <p> <code><a href="/docs/linux/man/1-virt-win-reg/">virt-win-reg</a></code>(1) allows you to use URIs to specify remote disk images. </p>
 <p> <code><a href="/docs/linux/man/1-virt-format/">virt-format</a></code>(1) can now pass the extra space that it recovers back to the host. </p>
@@ -1712,7 +1712,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dd> This is now a required build dependency, where previously it was (in theory) optional.</dd></dl>
 <h3>Internals</h3>
 <p> PO message extraction rewritten to be more robust. (Pino Toscano) </p>
-<p> <tt>&quot;podwrapper&quot;</tt> gives an error if the <i>&#8211;insert</i> or <i>&#8211;verbatim</i> argument pattern is not found. </p>
+<p> <tt>&quot;podwrapper&quot;</tt> gives an error if the <i>--insert</i> or <i>--verbatim</i> argument pattern is not found. </p>
 <p> Libguestfs now passes the qemu <i>-enable-fips</i> option to enable FIPS, if qemu supports it. </p>
 <p> <tt>&quot;./configure --without-qemu&quot;</tt> can be used if you don&#8217;t want to specify a default hypervisor. </p>
 <p> Copy-on-write [COW] overlays, used for example for read-only drives, are now created through an internal backend API (<tt>&quot;.create_cow_overlay&quot;</tt>). </p>
@@ -1753,7 +1753,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1045033">https://bugzilla.redhat.com/1045033</a></dt>
 <dd> LIBVIRT_DEFAULT_URI=<a href="qemu:///system">qemu:///system</a> breaks libguestfs</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1044585">https://bugzilla.redhat.com/1044585</a></dt>
-<dd> virt-builder network (eg. &#8211;install) doesn&#8217;t work if resolv.conf sets nameserver 127.0.0.1</dd>
+<dd> virt-builder network (eg. --install) doesn&#8217;t work if resolv.conf sets nameserver 127.0.0.1</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1044014">https://bugzilla.redhat.com/1044014</a></dt>
 <dd> When SSSD is installed, libvirt configuration requires authentication, but not clear to user</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1039995">https://bugzilla.redhat.com/1039995</a></dt>
@@ -1796,8 +1796,8 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> <code><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></code>(1) and virt-sysprep can now use URIs to specify a remote disk. </p>
 <p> Use <tt>&quot;guestfish -N filename=type&quot;</tt> to create a named disk image (instead of the default <i>test1.img</i> etc). </p>
 <p> <code><a href="/docs/linux/man/1-virt-sparsify/">virt-sparsify</a></code>(1) now tests if there is enough disk space to complete the operation, instead of possibly running out of space half way through. </p>
-<p> <code><a href="/docs/linux/man/1-virt-format/">virt-format</a></code>(1) and <code><a href="/docs/linux/man/1-virt-make-fs/">virt-make-fs</a></code>(1): new <i>&#8211;label</i> option for setting filesystem label. </p>
-<p> virt-resize <i>&#8211;no-sparse</i> flag can be used to resize on to partitions and other targets that are not zeroed. </p>
+<p> <code><a href="/docs/linux/man/1-virt-format/">virt-format</a></code>(1) and <code><a href="/docs/linux/man/1-virt-make-fs/">virt-make-fs</a></code>(1): new <i>--label</i> option for setting filesystem label. </p>
+<p> virt-resize <i>--no-sparse</i> flag can be used to resize on to partitions and other targets that are not zeroed. </p>
 <p> <i>Language bindings</i> </p>
 <p> New bindings for the Go programming language. </p>
 <p> <i></i><i>API</i><i></i> </p>
@@ -1881,7 +1881,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1000121">https://bugzilla.redhat.com/1000121</a></dt>
 <dd> &#8216;sh&#8217; command before mount causes daemon to segfault</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/998513">https://bugzilla.redhat.com/998513</a></dt>
-<dd> guestfish does not work when you mix &#8211;remote and &#8211;add options</dd>
+<dd> guestfish does not work when you mix --remote and --add options</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/998482">https://bugzilla.redhat.com/998482</a></dt>
 <dd> guestfish remote prints &#8220;libguestfs: error: waitpid (qemu): No child processes&#8221;</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/995711">https://bugzilla.redhat.com/995711</a></dt>
@@ -1909,11 +1909,11 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/975797">https://bugzilla.redhat.com/975797</a></dt>
 <dd> Specifying virtio interface (&#8216;iface&#8217; parameter) breaks the direct backend &#8211; libguestfs hangs</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/975753">https://bugzilla.redhat.com/975753</a></dt>
-<dd> &#8220;virt-resize &#8211;expand&#8221; and &#8220;virt-resize &#8211;resize&#8221; outputs error message for Win2008 32bit OS</dd>
+<dd> &#8220;virt-resize --expand&#8221; and &#8220;virt-resize --resize&#8221; outputs error message for Win2008 32bit OS</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/975412">https://bugzilla.redhat.com/975412</a></dt>
 <dd> inspection: Augeas expressions are broken with augeas &gt;= 0.10</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/974904">https://bugzilla.redhat.com/974904</a></dt>
-<dd> virt-resize &#8211;expand fails on Ubuntu Cloud Image</dd>
+<dd> virt-resize --expand fails on Ubuntu Cloud Image</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/974489">https://bugzilla.redhat.com/974489</a></dt>
 <dd> Regression: Fedora inspection broken by change from guestfs_exists to guestfs_is_file</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/972775">https://bugzilla.redhat.com/972775</a></dt>
@@ -2045,9 +2045,9 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/921040">https://bugzilla.redhat.com/921040</a></dt>
 <dd> &#8220;error: external command failed, see earlier error messages&#8221; message needs to change</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/920225">https://bugzilla.redhat.com/920225</a></dt>
-<dd> libguestfs should use &#8211;output json (if supported) to safely parse the output of qemu-img command</dd>
+<dd> libguestfs should use --output json (if supported) to safely parse the output of qemu-img command</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/916780">https://bugzilla.redhat.com/916780</a></dt>
-<dd> feature request: guestmount &#8211;with-cleanup-pipefd</dd>
+<dd> feature request: guestmount --with-cleanup-pipefd</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/914934">https://bugzilla.redhat.com/914934</a></dt>
 <dd> oom-killer kills guestfsd when tar-in a lot of data</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/914931">https://bugzilla.redhat.com/914931</a></dt>
@@ -2057,7 +2057,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/912499">https://bugzilla.redhat.com/912499</a></dt>
 <dd> Security context on image file gets reset</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/909836">https://bugzilla.redhat.com/909836</a></dt>
-<dd> libguestfs-test-tool &#8211;qemu segfaults</dd>
+<dd> libguestfs-test-tool --qemu segfaults</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/909624">https://bugzilla.redhat.com/909624</a></dt>
 <dd> Unexpected non-tail recursion in recv_from_daemon results in stack overflow in very long-running API calls that send progress messages</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/908322">https://bugzilla.redhat.com/908322</a></dt>
@@ -2118,7 +2118,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> <i>virt tools</i> </p>
 <p> <tt>&quot;guestfish touch 'win:c:
 ew_file'&quot;</tt> now works as expected. </p>
-<p> <tt>&quot;guestfish&quot;</tt> has a new <i>&#8211;network</i> option, which enables the user network in libguestfs. </p>
+<p> <tt>&quot;guestfish&quot;</tt> has a new <i>--network</i> option, which enables the user network in libguestfs. </p>
 <p> You can set <tt>&quot;GUESTFISH_PS1&quot;</tt> to use fancy prompts in <tt>&quot;guestfish&quot;</tt>. </p>
 <p> <tt>&quot;rsync&quot;</tt>, <tt>&quot;ssh&quot;</tt>, <tt>&quot;less&quot;</tt> and <tt>&quot;lrzip&quot;</tt> commands are now available in virt-rescue. In addition, <tt>&quot;rsync&quot;</tt> can be used through the API for doing incremental copies. </p>
 <p> <tt>&quot;virt-sparsify&quot;</tt> uses qcow2 v3 for increased efficiency. </p>
@@ -2135,7 +2135,7 @@ ew_file'&quot;</tt> now works as expected. </p>
 <dt>&bull;</dt>
 <dd> remove process accounting files (Wanlong Gao)</dd>
 <dt>&bull;</dt>
-<dd> new <i>&#8211;firstboot</i> parameter allowing firstboot scripts for customizing guests</dd>
+<dd> new <i>--firstboot</i> parameter allowing firstboot scripts for customizing guests</dd>
 <dt>&bull;</dt>
 <dd> remove HOSTNAME field from <tt>&quot;ifcfg-eth*&quot;</tt> files (Wanlong Gao)</dd>
 <dt>&bull;</dt>
@@ -2145,7 +2145,7 @@ ew_file'&quot;</tt> now works as expected. </p>
 <dt>&bull;</dt>
 <dd> remove crash data generated by kexec-tools (Wanlong Gao)</dd></dl>
 <p> <tt>&quot;virt-make-fs&quot;</tt> can now create virtual floppy disks (VFDs). </p>
-<p> <tt>&quot;guestmount&quot;</tt> has a <i>&#8211;pid-file</i> option, which can be used to avoid a race condition between unmounting the filesystem and using the underlying disk image. </p>
+<p> <tt>&quot;guestmount&quot;</tt> has a <i>--pid-file</i> option, which can be used to avoid a race condition between unmounting the filesystem and using the underlying disk image. </p>
 <p> <i>language bindings</i> </p>
 <p> Full-featured Lua bindings have been added in this release (thanks to Jerome Vuarand for many suggestions). </p>
 <p> In Ruby, optional arguments hash is optional. </p>
@@ -2238,7 +2238,7 @@ guestfs_pop_error_handler(g);</p>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/880801">https://bugzilla.redhat.com/880801</a></dt>
 <dd> virt-df with two -a options displays incorrect disk image name</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/879416">https://bugzilla.redhat.com/879416</a></dt>
-<dd> libguestfs-test-tool pauses when you use &#8211;help option</dd>
+<dd> libguestfs-test-tool pauses when you use --help option</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/876579">https://bugzilla.redhat.com/876579</a></dt>
 <dd> mke2fs API does not apply block device naming translation to journaldevice optarg</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/860235">https://bugzilla.redhat.com/860235</a></dt>
@@ -2266,11 +2266,11 @@ guestfs_pop_error_handler(g);</p>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/852394">https://bugzilla.redhat.com/852394</a></dt>
 <dd> libguestfs inspection limits registries to 100 MiB</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/852194">https://bugzilla.redhat.com/852194</a></dt>
-<dd> virt-sparsify &#8211;compress fails if output is raw format</dd>
+<dd> virt-sparsify --compress fails if output is raw format</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/847881">https://bugzilla.redhat.com/847881</a></dt>
-<dd> RFE: allow extra arguments (like &#8211;exclude) to tar-out</dd>
+<dd> RFE: allow extra arguments (like --exclude) to tar-out</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/847880">https://bugzilla.redhat.com/847880</a></dt>
-<dd> tar-out should allow (or force) &#8211;numeric-owner</dd>
+<dd> tar-out should allow (or force) --numeric-owner</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/845522">https://bugzilla.redhat.com/845522</a></dt>
 <dd> guestfish &#8220;copy-out / localdir&#8221; command fails with &#8220;No such file or directory&#8221;</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/845488">https://bugzilla.redhat.com/845488</a></dt>
@@ -2331,14 +2331,14 @@ guestfs_pop_error_handler(g);</p>
      for all libvirt domains<br/>
    &#8211; virt-df and virt-alignment-scan will display information from all<br/>
      guests even when a disk is inaccessible<br/>
-   &#8211; virt-rescue new &#8211;scratch option to make scratch disks</p>
-<blockquote class="wp-embedded-content" data-secret="PAz0vsR6xK"><p><a href="https://rwmj.wordpress.com/2012/04/26/virt-rescue-scratch/" rel="nofollow noopener" target="_blank">virt-rescue &#8211;scratch</a></p></blockquote>
-<p><iframe loading="lazy" class="wp-embedded-content" sandbox="allow-scripts" security="restricted" style="position: absolute; visibility: hidden;" title="&#8220;virt-rescue &#8211;scratch&#8221; &#8212; Richard WM Jones" src="https://rwmj.wordpress.com/2012/04/26/virt-rescue-scratch/embed/#?secret=pJKIpTylRu#?secret=PAz0vsR6xK" data-secret="PAz0vsR6xK" width="600" height="338" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe><br/>
+   &#8211; virt-rescue new --scratch option to make scratch disks</p>
+<blockquote class="wp-embedded-content" data-secret="PAz0vsR6xK"><p><a href="https://rwmj.wordpress.com/2012/04/26/virt-rescue-scratch/" rel="nofollow noopener" target="_blank">virt-rescue --scratch</a></p></blockquote>
+<p><iframe loading="lazy" class="wp-embedded-content" sandbox="allow-scripts" security="restricted" style="position: absolute; visibility: hidden;" title="&#8220;virt-rescue --scratch&#8221; &#8212; Richard WM Jones" src="https://rwmj.wordpress.com/2012/04/26/virt-rescue-scratch/embed/#?secret=pJKIpTylRu#?secret=PAz0vsR6xK" data-secret="PAz0vsR6xK" width="600" height="338" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe><br/>
    &#8211; virt-make-fs can now be used to create btrfs<br/>
    &#8211; virt-edit preserves permissions, UID, GID and SELinux context<br/>
      when editing files<br/>
    &#8211; guestfish passes the close event over stdout and remote correctly<br/>
-   &#8211; guestfish new &#8216;&#8211;pipe-error&#8217; option lets you detect errors in pipe<br/>
+   &#8211; guestfish new &#8216;--pipe-error&#8217; option lets you detect errors in pipe<br/>
      commands<br/>
    &#8211; guestfish globs now expand device names<br/>
    &#8211; comma and colon characters in filenames now handled correctly by<br/>
@@ -2421,7 +2421,7 @@ guestfs_pop_error_handler(g);</p>
  many<br/>
          strict &#8211;<br/>
      overflow bugs have also been fixed &#8211; use./ configure&#8211; enable &#8211; valgrind &#8211; daemon to use valgrind on the daemon;  many errors have been fixed<br/>
- &#8211; use ./configure &#8211;with-qemu-options to pass extra options to qemu<br/>
+ &#8211; use ./configure --with-qemu-options to pass extra options to qemu<br/>
  &#8211; the daemon now has a growable strings buffer type (DECLARE_STRINGSBUF)<br/>
  &#8211; the &lt;guestfs.h&gt; header file works with C++ and we have a regression<br/>
    test for this<br/>
@@ -2444,7 +2444,7 @@ guestfs_pop_error_handler(g);</p>
  &#8211; appliance now uses &#8216;ip&#8217; instead of &#8216;ifconfig&#8217; and &#8216;netstat&#8217;<br/>
    commands<br/>
  &#8211; several fixes to make parallel builds work properly<br/>
- &#8211; guestfish &#8211;listen now cleans up properly<br/>
+ &#8211; guestfish --listen now cleans up properly<br/>
  &#8211; the BUSY state has been removed<br/>
  &#8211; gettextize has been removed, replaced by a simple Makefile.am<br/>
  &#8211; gettext support now covers virt-resize, virt-sparsify and virt-sysprep<br/>
@@ -2469,7 +2469,7 @@ guestfs_pop_error_handler(g);</p>
  &#8211; 801640 [RFE] the error reported by resize2fs-M need to be more clear<br/>
  &#8211; 801298 Possible null dereference and resource leaks<br/>
  &#8211; 801273 Document for set-pgroup need to be updated<br/>
- &#8211; 798196 virt-resize confuses format and output_format variables; using &#8211;output-format sets the input format<br/>
+ &#8211; 798196 virt-resize confuses format and output_format variables; using --output-format sets the input format<br/>
  &#8211; 797986 virt-resize on Windows XP in sysprep state causes &#8220;UNMOUNTABLE_BOOT_VOLUME&#8221; BSOD<br/>
  &#8211; 796520 [RFE] Prevent user from running some appliance configure commands after appliance boot up<br/>
  &#8211; 790721 multiprovider build error: RuntimeError: link: /tmp/.guestfs-0/kernel /tmp/.guestfs-0/kernel.10139: File exists<br/>
@@ -2523,12 +2523,12 @@ guestfs_pop_error_handler(g);</p>
 </pre>
 <p> <i>virt tools</i> </p>
 <p>   &#8211; New tool virt-format for erasing and making blank disks<br/>
-   &#8211; virt-sparsify new &#8211;compress and -o options to allow for compressed<br/>
+   &#8211; virt-sparsify new --compress and -o options to allow for compressed<br/>
      and different format output<br/>
    &#8211; virt-sparsify can now detect and sparsify .vdi files<br/>
-   &#8211; virt-sysprep no longer requires xmlstarlet; a new virt-inspector &#8211;xpath<br/>
+   &#8211; virt-sysprep no longer requires xmlstarlet; a new virt-inspector --xpath<br/>
      option has been added to replace this functionality<br/>
-   &#8211; virt-rescue has a new &#8211;suggest option which suggests mount commands<br/>
+   &#8211; virt-rescue has a new --suggest option which suggests mount commands<br/>
      for the guest<br/>
    &#8211; virt-resize no longer requires OCaml pcre library</p>
 <p> <i>libguestfs live</i> </p>
@@ -2822,7 +2822,7 @@ line 2
 <p> These release notes only cover the differences from the previous stable/dev branch split (1.8.0). For detailed changelogs, please see the git repository, or the ChangeLog file distributed in the tarball.</p>
 <h3>New features</h3>
 <p> &#8211; libguestfs and tools can be used against live virtual machines.<br/>
-   See the &#8216;guestfish &#8211;live&#8217; and &#8216;guestmount &#8211;live&#8217; options, and (for<br/>
+   See the &#8216;guestfish --live&#8217; and &#8216;guestmount --live&#8217; options, and (for<br/>
    the low-level interface) the new APIs set-attach-method and<br/>
    get-attach-method.<br/>
  &#8211; New virt tools:<br/>
@@ -2835,7 +2835,7 @@ line 2
  &#8211; You can now inspect the install disks and live CDs of many different<br/>
    operating systems.<br/>
  &#8211; guestfish &lt;! cmd which executes a shell cmd and inlines the result.<br/>
- &#8211; guestfish, guestmount, virt-rescue now all support &#8211;ro and &#8211;rw<br/>
+ &#8211; guestfish, guestmount, virt-rescue now all support --ro and --rw<br/>
    options, and the default for this can be chosen via a configuration<br/>
    file (/etc/libguestfs-tools.conf).<br/>
  &#8211; New event API allows more than one callback to be registered for<br/>
@@ -2950,9 +2950,9 @@ line 2
  &#8211; virt-inspector can list applications installed in Windows guests, along<br/>
    with a great deal of information about those applications.<br/>
  &#8211; Add support for inspecting: Linux Mint, Mandriva, FreeBSD.<br/>
- &#8211; guestfish &#8211;rw option (with no effect currently) to make potentially<br/>
+ &#8211; guestfish --rw option (with no effect currently) to make potentially<br/>
    dangerous write access explicit.<br/>
- &#8211; guestfish &#8211;listen &#8211;csh for compatibility with csh, tcsh (thanks<br/>
+ &#8211; guestfish --listen --csh for compatibility with csh, tcsh (thanks<br/>
    Eric Blake).<br/>
  &#8211; The first upstream version that introduced each API function is now<br/>
    documented in guestfs(3).<br/>
@@ -3000,7 +3000,7 @@ line 2
  &#8211; &lt;guestfs.h&gt; does not require XDR headers.<br/>
  &#8211; ocaml xml-light library is no longer required to build (thanks<br/>
    Maxim Koltsov).<br/>
- &#8211; ./configure &#8211;disable-[&#8230;] for each language binding (thanks<br/>
+ &#8211; ./configure --disable-[&#8230;] for each language binding (thanks<br/>
    Maxim Koltsov).<br/>
  &#8211; Old ocaml-viewer program removed (use guestfs-browser instead).<br/>
  &#8211; New C API test type &#8216;InitScratchFS&#8217; makes the tests run a little<br/>
@@ -3032,7 +3032,7 @@ line 2
  &#8211; PHP bindings.<br/>
  &#8211; Progress messages (and progress bars in guestfish and virt-resize)<br/>
    for certain long-running operations.<br/>
- &#8211; virt-df is now much more efficient.  Use &#8216;&#8211;one-per-guest&#8217; to restore<br/>
+ &#8211; virt-df is now much more efficient.  Use &#8216;--one-per-guest&#8217; to restore<br/>
    the old per-guest isolation behaviour.<br/>
  &#8211; guestfish &#8216;copy-in&#8217; and &#8216;copy-out&#8217; commands for copying files and<br/>
    directories recursively in and out of the guest.<br/>
@@ -3047,7 +3047,7 @@ line 2
      bootroot : boot+root<br/>
    bootrootlv : boot and root on LV<br/>
  &#8211; guestfish &#8216;more&#8217; and &#8216;edit&#8217; commands now work with arbitrary files.<br/>
- &#8211; guestfish &#8216;&#8211;echo-keys&#8217; option allows you to echo keys/passphrases<br/>
+ &#8211; guestfish &#8216;--echo-keys&#8217; option allows you to echo keys/passphrases<br/>
    while typing them.<br/>
  &#8211; guestmount now supports -a / -d / -i options, like guestfish.<br/>
  &#8211; Use virtio-serial for communications with the appliance.  This<br/>
@@ -3056,7 +3056,7 @@ line 2
  &#8211; virt-edit &#8216;-e&#8217; option for non-interactive edits to files.<br/>
  &#8211; Ability to capture core dumps from the appliance (thanks Matthew Booth).<br/>
  &#8211; virt-rescue now shuts down cleanly (thanks Matthew Booth).<br/>
- &#8211; virt-rescue now has a &#8211;network option to enable network access.<br/>
+ &#8211; virt-rescue now has a --network option to enable network access.<br/>
  &#8211; virt-resize can now handle guests which use GPT partition table format.<br/>
  &#8211; virt-resize has better support for shrinking guests.<br/>
  &#8211; virt-resize supports qcow2-format guests.<br/>
@@ -3111,7 +3111,7 @@ line 2
 </pre>
 <h3>Bugs fixed</h3>
 <p> &#8211; 646822 libguestfs trace mode should not print long binary strings<br/>
- &#8211; 646821 virt-df should have &#8211;uuid option<br/>
+ &#8211; 646821 virt-df should have --uuid option<br/>
  &#8211; 646432 /dev/mapper paths should not be returned from guestfs_mountpoints<br/>
  &#8211; 643624 libguestfs tools documentation should describe how to quote guest domain names from shell<br/>
  &#8211; 642934 No way to specify disk format when adding a disk to libguestfs<br/>
@@ -3121,7 +3121,7 @@ line 2
  &#8211; 642929 C inspection code should ignore /dev/fd* in /etc/fstab<br/>
  &#8211; 642826 virt-resize converts any other image format to raw without notifying user, instructions do not account for this<br/>
  &#8211; 640961 Document that grub-install might be needed for old Linux guests after virt-resize<br/>
- &#8211; 639986 virt-df &#8211;csv does not properly quote &#8221; in libvirt domain names<br/>
+ &#8211; 639986 virt-df --csv does not properly quote &#8221; in libvirt domain names<br/>
  &#8211; 639405 Interrupted cached appliance creation leaves libguestfs unusable<br/>
  &#8211; 638901 Appliance filename should not contain repository name<br/>
  &#8211; 638899 /dev/mapper paths should not be returned from C inspection APIs<br/>
@@ -3129,7 +3129,7 @@ line 2
  &#8211; 636061 [abrt] guestfish-1.2.11-1.fc12: malloc_consolidate: Process /usr/bin/guestfish was killed by signal 11 (SIGSEGV)<br/>
  &#8211; 635969 glob echo mkfs ext2 /dev/vd[b-t]1 prints garbage<br/>
  &#8211; 634246 guestfs_part_get_parttype returns &#8220;loop&#8221; when run against a partition, LV or filesystem<br/>
- &#8211; 633766 virt-resize &#8211;shrink fails<br/>
+ &#8211; 633766 virt-resize --shrink fails<br/>
  &#8211; 633357 Updates to Spanish translation<br/>
  &#8211; 633096 virt-resize calculates block device size incorrectly, doesn&#8217;t work with qcow2 target<br/>
  &#8211; 629593 Dutch translation added<br/>

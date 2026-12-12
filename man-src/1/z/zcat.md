@@ -33,7 +33,7 @@ description: "gzip, gunzip, zcat – compress or expand files"
 <dt><code>-d --decompress --uncompress</code></dt>
 <dd> Decompress.</dd>
 <dt><code>-f --force</code></dt>
-<dd> Force compression or decompression even if the file has multiple links or the corresponding file already exists, or if the compressed data is read from or written to a terminal. If the input data is not in a format recognized by <i>gzip</i>, and if the option &#8211;stdout is also given, copy the input data without change to the standard output: let <i>zcat</i> behave as <i>cat</i>. If <code>-f</code> is not given, and when not running in the background, <i>gzip</i> prompts to verify whether an existing file should be overwritten.</dd>
+<dd> Force compression or decompression even if the file has multiple links or the corresponding file already exists, or if the compressed data is read from or written to a terminal. If the input data is not in a format recognized by <i>gzip</i>, and if the option --stdout is also given, copy the input data without change to the standard output: let <i>zcat</i> behave as <i>cat</i>. If <code>-f</code> is not given, and when not running in the background, <i>gzip</i> prompts to verify whether an existing file should be overwritten.</dd>
 <dt><code>-h --help</code></dt>
 <dd> Display a help screen and quit.</dd>
 <dt><code>-k --keep</code></dt>
@@ -46,13 +46,13 @@ description: "gzip, gunzip, zcat – compress or expand files"
 &nbsp;&nbsp;&nbsp;&nbsp;uncompressed_name: name of the uncompressed file </p>
 <p> The uncompressed size is given as -1 for files not in gzip format, such as compressed .Z files. To get the uncompressed size for such a file, you can use: </p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;zcat file.Z | wc -c </p>
-<p> In combination with the &#8211;verbose option, the following fields are also displayed: </p>
+<p> In combination with the --verbose option, the following fields are also displayed: </p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;method: compression method<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;crc: the 32-bit CRC of the uncompressed data<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;date&nbsp;&amp;&nbsp;time: timestamp for the uncompressed file </p>
 <p> The compression methods currently supported are deflate, compress, lzh (SCO compress -H) and pack. The crc is given as ffffffff for a file not in gzip format. </p>
-<p> With &#8211;name, the uncompressed name, date and time are those stored within the compress file if present. </p>
-<p> With &#8211;verbose, the size totals and compression ratio for all files is also displayed, unless some sizes are unknown. With &#8211;quiet, the title and totals lines are not displayed.</p>
+<p> With --name, the uncompressed name, date and time are those stored within the compress file if present. </p>
+<p> With --verbose, the size totals and compression ratio for all files is also displayed, unless some sizes are unknown. With --quiet, the title and totals lines are not displayed.</p>
 <dt><code>-L --license</code></dt>
 <dd> Display the <i>gzip</i> license and quit.</dd>
 <dt><code>-n --no-name</code></dt>
@@ -92,7 +92,7 @@ description: "gzip, gunzip, zcat – compress or expand files"
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -c file1 file2&nbsp;&gt;&nbsp;foo.gz </p>
 <p> If you want to recompress concatenated files to get better compression, do: </p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -cd old.gz | gzip&nbsp;&gt;&nbsp;new.gz </p>
-<p> If a compressed file consists of several members, the uncompressed size and CRC reported by the &#8211;list option applies to the last member only. If you need the uncompressed size for all members, you can use: </p>
+<p> If a compressed file consists of several members, the uncompressed size and CRC reported by the --list option applies to the last member only. If you need the uncompressed size for all members, you can use: </p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -cd file.gz | wc -c </p>
 <p> If you wish to create a single archive file with multiple members so that members can later be extracted independently, use an archiver such as tar or zip. GNU tar supports the -z option to invoke gzip transparently. gzip is designed as a complement to tar, not as a replacement.</p>
 <h2>ENVIRONMENT</h2>
@@ -129,12 +129,12 @@ description: "gzip, gunzip, zcat – compress or expand files"
 <dt>&#8212; has <i>xx</i> other links: unchanged</dt>
 <dd> The input file has links; it is left unchanged. See <i><a href="/docs/linux/man/1-ln/">ln</a></i>(1) for more information. Use the <code>-f</code> flag to force compression of multiply-linked files.</dd></dl>
 <h2>CAVEATS</h2>
-<p> When writing compressed data to a tape, it is generally necessary to pad the output with zeroes up to a block boundary. When the data is read and the whole block is passed to <i>gunzip</i> for decompression, <i>gunzip</i> detects that there is extra trailing garbage after the compressed data and emits a warning by default. You can use the &#8211;quiet option to suppress the warning.</p>
+<p> When writing compressed data to a tape, it is generally necessary to pad the output with zeroes up to a block boundary. When the data is read and the whole block is passed to <i>gunzip</i> for decompression, <i>gunzip</i> detects that there is extra trailing garbage after the compressed data and emits a warning by default. You can use the --quiet option to suppress the warning.</p>
 <h2>BUGS</h2>
-<p> The gzip format represents the input size modulo 2^32, so the &#8211;list option reports incorrect uncompressed sizes and compression ratios for uncompressed files 4 GB and larger. To work around this problem, you can use the following command to discover a large uncompressed file&#8217;s true size: </p>
+<p> The gzip format represents the input size modulo 2^32, so the --list option reports incorrect uncompressed sizes and compression ratios for uncompressed files 4 GB and larger. To work around this problem, you can use the following command to discover a large uncompressed file&#8217;s true size: </p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;zcat file.gz | wc -c </p>
-<p> The &#8211;list option reports sizes as -1 and crc as ffffffff if the compressed file is on a non seekable media. </p>
-<p> In some rare cases, the &#8211;best option gives worse compression than the default compression level (-6). On some highly redundant files, <i>compress</i> compresses better than <i>gzip</i>.</p>
+<p> The --list option reports sizes as -1 and crc as ffffffff if the compressed file is on a non seekable media. </p>
+<p> In some rare cases, the --best option gives worse compression than the default compression level (-6). On some highly redundant files, <i>compress</i> compresses better than <i>gzip</i>.</p>
 <h2>COPYRIGHT NOTICE</h2>
 <p> Copyright &#169; 1998-1999, 2001-2002, 2012, 2015-2018 Free Software Foundation, Inc.<br/>
  Copyright &#169; 1992, 1993 Jean-loup Gailly </p>

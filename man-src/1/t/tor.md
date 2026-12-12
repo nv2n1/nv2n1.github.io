@@ -63,14 +63,14 @@ description: "tor – The second-generation onion router"
 <dd> Override the default console log. By default, Tor starts out logging messages at level &quot;notice&quot; and higher to the console. It stops doing so after it parses its configuration, if the configuration tells it to log anywhere else. You can override this behavior with the <code>--hush</code> option, which tells Tor to only send warnings and errors to the console, or with the <code>--quiet</code> option, which tells Tor not to log to the console at all.</dd></dl>
 <p> <code>--keygen</code> [<code>--newpass</code>]</p>
 <dl>
-<dd> Running &quot;tor &#8211;keygen&quot; creates a new ed25519 master identity key for a relay, or only a fresh temporary signing key and certificate, if you already have a master key. Optionally you can encrypt the master identity key with a passphrase: Tor will ask you for one. If you don&#8217;t want to encrypt the master key, just don&#8217;t enter any passphrase when asked. </dd>
-<p> The <code>--newpass</code> option should be used with &#8211;keygen only when you need to add, change, or remove a passphrase on an existing ed25519 master identity key. You will be prompted for the old passphase (if any), and the new passphrase (if any). </p>
+<dd> Running &quot;tor --keygen&quot; creates a new ed25519 master identity key for a relay, or only a fresh temporary signing key and certificate, if you already have a master key. Optionally you can encrypt the master identity key with a passphrase: Tor will ask you for one. If you don&#8217;t want to encrypt the master key, just don&#8217;t enter any passphrase when asked. </dd>
+<p> The <code>--newpass</code> option should be used with --keygen only when you need to add, change, or remove a passphrase on an existing ed25519 master identity key. You will be prompted for the old passphase (if any), and the new passphrase (if any). </p>
 <p> When generating a master key, you will probably want to use <code>--DataDirectory</code> to control where the keys and certificates will be stored, and <code>--SigningKeyLifetime</code> to control their lifetimes. Their behavior is as documented in the server options section below. (You must have write access to the specified DataDirectory.) </p>
 <p> To use the generated files, you must copy them to the DataDirectory/keys directory of your Tor daemon, and make sure that they are owned by the user actually running the Tor daemon on your system.</dl>
 <p> <code>--passphrase-fd</code> <i>FILEDES</i></p>
 <dl>
 <dd> Filedescriptor to read the passphrase from. Note that unlike with the tor-gencert program, the entire file contents are read and used as the passphrase, including any trailing newlines. Default: read from the terminal.</dd></dl>
-<p> Other options can be specified on the command-line in the format &quot;&#8211;option value&quot;, in the format &quot;option value&quot;, or in a configuration file. For instance, you can tell Tor to start listening for SOCKS connections on port 9999 by passing &#8211;SocksPort 9999 or SocksPort 9999 to it on the command line, or by putting &quot;SocksPort 9999&quot; in the configuration file. You will need to quote options with spaces in them: if you want Tor to log all debugging messages to debug.log, you will probably need to say &#8211;Log <i>debug file debug.log</i>. </p>
+<p> Other options can be specified on the command-line in the format &quot;&#8211;option value&quot;, in the format &quot;option value&quot;, or in a configuration file. For instance, you can tell Tor to start listening for SOCKS connections on port 9999 by passing --SocksPort 9999 or SocksPort 9999 to it on the command line, or by putting &quot;SocksPort 9999&quot; in the configuration file. You will need to quote options with spaces in them: if you want Tor to log all debugging messages to debug.log, you will probably need to say --Log <i>debug file debug.log</i>. </p>
 <p> Options on the command line override those in configuration files. See the next section for more information.</p>
 <h2>THE CONFIGURATION FILE FORMAT</h2>
 <p> All configuration options in a configuration are written on a single line by default. They take the form of an option name and a value, or an option name and a quoted value (option value or option &quot;value&quot;). Anything after a # character is treated as a comment. Options are case-insensitive. C-style escaped characters are allowed inside quoted values. To split one configuration entry into multiple lines, use a single backslash character (\) before the end of the line. Comments can be used in such multiline entries, but they must start at the beginning of a line. </p>
@@ -164,7 +164,7 @@ description: "tor – The second-generation onion router"
 <dd> If this option is set to 0, don&#8217;t allow the filesystem group to read and write unix sockets (e.g. ControlSocket). If the option is set to 1, make the control socket readable and writable by the default GID. (Default: 0)</dd></dl>
 <p> <code>HashedControlPassword</code> <i>hashed_password</i></p>
 <dl>
-<dd> Allow connections on the control port if they present the password whose one-way hash is <i>hashed_password</i>. You can compute the hash of a password by running &quot;tor &#8211;hash-password <i>password</i>&quot;. You can provide several acceptable passwords by using more than one HashedControlPassword line.</dd></dl>
+<dd> Allow connections on the control port if they present the password whose one-way hash is <i>hashed_password</i>. You can compute the hash of a password by running &quot;tor --hash-password <i>password</i>&quot;. You can provide several acceptable passwords by using more than one HashedControlPassword line.</dd></dl>
 <p> <code>CookieAuthentication</code> <code>0</code>|<code>1</code></p>
 <dl>
 <dd> If this option is set to 1, allow connections on the control port when the connecting process knows the contents of a file named &quot;control_auth_cookie&quot;, which Tor will create in its data directory. This authentication method should only be used on systems with good filesystem security. (Default: 0)</dd></dl>
@@ -289,7 +289,7 @@ description: "tor – The second-generation onion router"
 <dd> Set how long, after the client has made an anonymized connection to a given port, we will try to make sure that we build circuits to exits that support that port. The maximum value for this option is 1 hour. (Default: 1 hour)</dd></dl>
 <p> <code>RunAsDaemon</code> <code>0</code>|<code>1</code></p>
 <dl>
-<dd> If 1, Tor forks and daemonizes to the background. This option has no effect on Windows; instead you should use the &#8211;service command-line option. (Default: 0)</dd></dl>
+<dd> If 1, Tor forks and daemonizes to the background. This option has no effect on Windows; instead you should use the --service command-line option. (Default: 0)</dd></dl>
 <p> <code>LogTimeGranularity</code> <i>NUM</i></p>
 <dl>
 <dd> Set the resolution of timestamps in Tor&#8217;s logs to NUM milliseconds. NUM must be positive and either a divisor or a multiple of 1 second. Note that this option only controls the granularity written by Tor to a file or console log. Tor does not (for example) &quot;batch up&quot; log messages to affect times logged by a controller, times attached to syslog messages, or the mtime fields on log files. (Default: 1 second)</dd></dl>
@@ -675,7 +675,7 @@ conflicting flags.
 <dd> When this option is set, and Tor is using an exit node that supports the feature, it will try optimistically to send data to the exit node without waiting for the exit node to report whether the connection succeeded. This can save a round-trip time for protocols like HTTP where the client talks first. If OptimisticData is set to <code>auto</code>, Tor will look at the UseOptimisticData parameter in the networkstatus. (Default: auto)</dd></dl>
 <p> <code>Tor2webMode</code> <code>0</code>|<code>1</code></p>
 <dl>
-<dd> When this option is set, Tor connects to hidden services <code>non-anonymously</code>. This option also disables client connections to non-hidden-service hostnames through Tor. It <code>must only</code> be used when running a tor2web Hidden Service web proxy. To enable this option the compile time flag &#8211;enable-tor2web-mode must be specified. Since Tor2webMode is non-anonymous, you can not run an anonymous Hidden Service on a tor version compiled with Tor2webMode. (Default: 0)</dd></dl>
+<dd> When this option is set, Tor connects to hidden services <code>non-anonymously</code>. This option also disables client connections to non-hidden-service hostnames through Tor. It <code>must only</code> be used when running a tor2web Hidden Service web proxy. To enable this option the compile time flag --enable-tor2web-mode must be specified. Since Tor2webMode is non-anonymous, you can not run an anonymous Hidden Service on a tor version compiled with Tor2webMode. (Default: 0)</dd></dl>
 <p> <code>Tor2webRendezvousPoints</code> <i>node</i>,<i>node</i>,<i>&#8230;</i></p>
 <dl>
 <dd> A list of identity fingerprints, nicknames, country codes and address patterns of nodes that are allowed to be used as RPs in HS circuits; any other nodes will not be used as RPs. (Example: Tor2webRendezvousPoints Fastyfasty, ABCD1234CDEF5678ABCD1234CDEF5678ABCD1234, {cc}, 255.254.0.0/8) </dd>
@@ -958,7 +958,7 @@ that it supports NoAdvertise and explicit addresses.
 <dd> For how long should each Ed25519 signing key be valid? Tor uses a permanent master identity key that can be kept offline, and periodically generates new &quot;signing&quot; keys that it uses online. This option configures their lifetime. (Default: 30 days)</dd></dl>
 <p> <code>OfflineMasterKey</code> <code>0</code>|<code>1</code></p>
 <dl>
-<dd> If non-zero, the Tor relay will never generate or load its master secret key. Instead, you&#8217;ll have to use &quot;tor &#8211;keygen&quot; to manage the permanent ed25519 master identity key, as well as the corresponding temporary signing keys and certificates. (Default: 0)</dd></dl>
+<dd> If non-zero, the Tor relay will never generate or load its master secret key. Instead, you&#8217;ll have to use &quot;tor --keygen&quot; to manage the permanent ed25519 master identity key, as well as the corresponding temporary signing keys and certificates. (Default: 0)</dd></dl>
 <h2>DIRECTORY SERVER OPTIONS</h2>
 <p> The following options are useful only for directory servers (that is, if DirPort is non-zero): </p>
 <p> <code>DirPortFrontPage</code> <i>FILENAME</i></p>
@@ -1413,7 +1413,7 @@ TestingEnableTbEmptyEvent 1
 <dd> The public part of a relay&#8217;s Ed25519 permanent identity key.</dd></dl>
 <p> <i>DataDirectory</i><code>/keys/ed25519_master_id_secret_key</code></p>
 <dl>
-<dd> The private part of a relay&#8217;s Ed25519 permanent identity key. This key is used to sign the medium-term ed25519 signing key. This file can be kept offline, or kept encrypted. If so, Tor will not be able to generate new signing keys itself; you&#8217;ll need to use tor &#8211;keygen yourself to do so.</dd></dl>
+<dd> The private part of a relay&#8217;s Ed25519 permanent identity key. This key is used to sign the medium-term ed25519 signing key. This file can be kept offline, or kept encrypted. If so, Tor will not be able to generate new signing keys itself; you&#8217;ll need to use tor --keygen yourself to do so.</dd></dl>
 <p> <i>DataDirectory</i><code>/keys/ed25519_signing_secret_key</code></p>
 <dl>
 <dd> The private and public components of a relay&#8217;s medium-term Ed25519 signing key. This key is authenticated by the Ed25519 master key, in turn authenticates other keys (and router descriptors).</dd></dl>

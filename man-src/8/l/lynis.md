@@ -84,7 +84,7 @@ description: "Lynis – System and security auditing tool"
 <dt><code>--upload</code></dt>
 <dd>Upload data to Lynis Enterprise server.</dd>
 <dt><code>--wait</code></dt>
-<dd>Wait for user to continue. This adds a break after each section (opposed of &#8211;quick).</dd>
+<dd>Wait for user to continue. This adds a break after each section (opposed of --quick).</dd>
 <dt><code>--warnings-only</code></dt>
 <dd>Run quietly, except warnings.</dd></dl>
 <dl>

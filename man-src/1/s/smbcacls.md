@@ -11,7 +11,7 @@ description: "smbcacls – Set or get ACLs on an NT file or directory names"
 <p> smbcacls &#8211; Set or get ACLs on an NT file or directory names </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dd>smbcacls {//server/share} {/filename} [-D|&#8211;delete acl] [-M|&#8211;modify acl] [-a|&#8211;add acl] [-S|&#8211;set acl] [-C|&#8211;chown name] [-G|&#8211;chgrp name] [-I allow|remove|copy] [&#8211;numeric] [-t] [-U username] [-d] [-e] [-m|&#8211;max-protocol LEVEL] [&#8211;query-security-info FLAGS] [&#8211;set-security-info FLAGS] [&#8211;sddl] [&#8211;domain-sid SID] [-x|&#8211;maximum-access]</dd></dl>
+<dd>smbcacls {//server/share} {/filename} [-D|&#8211;delete acl] [-M|&#8211;modify acl] [-a|&#8211;add acl] [-S|&#8211;set acl] [-C|&#8211;chown name] [-G|&#8211;chgrp name] [-I allow|remove|copy] [--numeric] [-t] [-U username] [-d] [-e] [-m|&#8211;max-protocol LEVEL] [--query-security-info FLAGS] [--set-security-info FLAGS] [--sddl] [--domain-sid SID] [-x|&#8211;maximum-access]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This tool is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> The smbcacls program manipulates NT Access Control Lists (ACLs) on SMB file shares. An ACL is comprised zero or more Access Control Entries (ACEs), which define access restrictions for a specific user or group.</p>
@@ -40,7 +40,7 @@ description: "smbcacls – Set or get ACLs on an NT file or directory names"
 <p> -I|&#8211;inherit allow|remove|copy</p>
 <dl>
 <dd> Set or unset the windows &quot;Allow inheritable permissions&quot; check box using the <i>-I</i> option. To set the check box pass allow. To unset the check box pass either remove or copy. Remove will remove all inherited acls. Copy will copy all the inherited acls.</dd></dl>
-<p> &#8211;numeric</p>
+<p> --numeric</p>
 <dl>
 <dd> This option displays all ACL information in numeric format. The default is to convert SIDs to names and ACE types and masks to a readable string format.</dd></dl>
 <p> -m|&#8211;max-protocol PROTOCOL_NAME</p>
@@ -49,16 +49,16 @@ description: "smbcacls – Set or get ACLs on an NT file or directory names"
 <p> -t|&#8211;test-args</p>
 <dl>
 <dd> Don&#8217;t actually do anything, only validate the correctness of the arguments.</dd></dl>
-<p> &#8211;query-security-info FLAGS</p>
+<p> --query-security-info FLAGS</p>
 <dl>
 <dd> The security-info flags for queries.</dd></dl>
-<p> &#8211;set-security-info FLAGS</p>
+<p> --set-security-info FLAGS</p>
 <dl>
 <dd> The security-info flags for queries.</dd></dl>
-<p> &#8211;sddl</p>
+<p> --sddl</p>
 <dl>
 <dd> Output and input acls in sddl format.</dd></dl>
-<p> &#8211;domain-sid SID</p>
+<p> --domain-sid SID</p>
 <dl>
 <dd> SID used for sddl processing.</dd></dl>
 <p> -x|&#8211;maximum-access</p>
@@ -79,7 +79,7 @@ description: "smbcacls – Set or get ACLs on an NT file or directory names"
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd> Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd> Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <p> -N|&#8211;no-pass</p>
@@ -120,7 +120,7 @@ domain   = &lt;value&gt;
 <p> -e|&#8211;encrypt</p>
 <dl>
 <dd> This command line parameter requires the remote server support the UNIX extensions or that the SMB3 protocol has been selected. Requests that the connection be encrypted. Negotiates SMB encryption using either SMB3 or POSIX extensions via GSSAPI. Uses the given credentials for the encryption negotiation (either kerberos or NTLMv1/v2 if given domain/username/password triple. Fails the connection if encryption cannot be negotiated.</dd></dl>
-<p> &#8211;pw-nt-hash</p>
+<p> --pw-nt-hash</p>
 <dl>
 <dd> The supplied password is the NT hash.</dd></dl>
 <p> -n|&#8211;netbiosname &lt;primary NetBIOS name&gt;</p>
@@ -138,7 +138,7 @@ domain   = &lt;value&gt;
 <p> -?|&#8211;help</p>
 <dl>
 <dd> Print a summary of command line options.</dd></dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd> Display brief usage message.</dd></dl>
 <h2>ACL FORMAT</h2>

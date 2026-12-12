@@ -20,15 +20,15 @@ description: "mtx-fonts – ConTeXt Font Database Management"
 <dt><code>--unpack</code></dt>
 <dd> save a tma file in a more readable format</dd>
 <dt><code>--reload</code></dt>
-<dd> generate new font database (use &#8211;force when in doubt)</dd>
+<dd> generate new font database (use --force when in doubt)</dd>
 <dt><code>--reload</code></dt>
-<dd> &#8211;simple:generate luatex-fonts-names.lua (not for context!)</dd>
+<dd> --simple:generate luatex-fonts-names.lua (not for context!)</dd>
 <dt><code>--list</code></dt>
-<dd> &#8211;name: list installed fonts, filter by name [&#8211;pattern]</dd>
+<dd> --name: list installed fonts, filter by name [--pattern]</dd>
 <dt><code>--list</code></dt>
-<dd> &#8211;spec: list installed fonts, filter by spec [&#8211;filter]</dd>
+<dd> --spec: list installed fonts, filter by spec [--filter]</dd>
 <dt><code>--list</code></dt>
-<dd> &#8211;file: list installed fonts, filter by file [&#8211;pattern]</dd>
+<dd> --file: list installed fonts, filter by file [--pattern]</dd>
 <dt><code>--pattern=str</code></dt>
 <dd> filter files using pattern</dd>
 <dt><code>--filter=list</code></dt>

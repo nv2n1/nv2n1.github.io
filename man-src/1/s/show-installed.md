@@ -20,7 +20,7 @@ description: "show-installed – show installed RPM packages and descriptions"
 <dt><code>-f FORMAT, --format=FORMAT</code></dt>
 <dd> yum, kickstart or human; yum gives the result as a yum command line; kickstart the content of a %packages section; &quot;human&quot; readable is default.</dd>
 <dt><code>-i INPUT, --input=INPUT</code></dt>
-<dd> File to read the package list from instead of using the rpmdb. &#8211; for stdin. The file must contain package names only separated by white space (including newlines). rpm -qa &#8211;qf=&#8217;%{name}
+<dd> File to read the package list from instead of using the rpmdb. &#8211; for stdin. The file must contain package names only separated by white space (including newlines). rpm -qa --qf=&#8217;%{name}
 &#8217; produces proper output.</dd>
 <dt><code>-o OUTPUT, --output=OUTPUT</code></dt>
 <dd> File to write the result to. Stdout is used if option is omitted.</dd>

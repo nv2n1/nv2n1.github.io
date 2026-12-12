@@ -14,7 +14,7 @@ description: "guilt-prev – Output name of second topmost applied patch"
 <h2>DESCRIPTION</h2>
 <p> Output name of second topmost applied patch. If linkguilt:guilt-pop[1] is used, this patch will become the topmost patch.</p>
 <h2>OPTIONS</h2>
-<p> -p, &#8211;path</p>
+<p> -p, --path</p>
 <dl>
 <dd> Output full path instead of just patch name.</dd></dl>
 <h2>AUTHOR</h2>

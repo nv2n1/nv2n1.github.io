@@ -35,7 +35,7 @@ description: "anjuta – GNOME Integrated Development Environment"
 <dd> Shut down Anjuta properly, releasing all resources (for debugging).</dd>
 <dt><code>-g, --geometry string</code></dt>
 <dd> Specify the size and location of the main window, using the standard X window geometry syntax: WIDTHxHEIGHT+XOFF+YOFF.</dd>
-<dt>Anjuta supports all the generic GTK options, a full list is available on the Anjuta help screen using &#8211;help-gtk.</dt>
+<dt>Anjuta supports all the generic GTK options, a full list is available on the Anjuta help screen using --help-gtk.</dt>
 </dl>
 <h2>AUTHORS</h2>
 <p> This man page was originally written by Rob Bradford &lt;robster [at] debian.org&gt;, extended by Jens Georg &lt;mail [at] jensgeorg.de&gt;. Anjuta was developed by Kh. Naba Kumar Singh &lt;kh_naba [at] users.sourceforge.net&gt;</p>

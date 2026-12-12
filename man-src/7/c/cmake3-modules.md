@@ -423,7 +423,7 @@ vc110, vc110sp1, vc110sp2, vc110sp3, vc110sp4</pre>
 <h3>CMakeFindFrameworks</h3>
 <p>helper module to find OSX frameworks</p>
 <h3>CMakeFindPackageMode</h3>
-<p>This file is executed by cmake when invoked with &#8211;find-package. It expects that the following variables are set using -D:</p>
+<p>This file is executed by cmake when invoked with --find-package. It expects that the following variables are set using -D:</p>
 <dl>
 <dt><code>NAME</code></dt>
 <dd>name of the package</dd>
@@ -463,7 +463,7 @@ CMAKE_FORCE_CXX_COMPILER (chc12 MetrowerksHicross)</pre>
 <h3>CMakeGraphVizOptions</h3>
 <p>The builtin graphviz support of CMake.</p>
 <h3>Variables specific to the graphviz support</h3>
-<p>CMake can generate graphviz files, showing the dependencies between the targets in a project and also external libraries which are linked against. When CMake is run with the &#8211;graphviz=foo option, it will produce</p>
+<p>CMake can generate graphviz files, showing the dependencies between the targets in a project and also external libraries which are linked against. When CMake is run with the --graphviz=foo option, it will produce</p>
 <dl>
 <dt>&bull;</dt>
 <dd>a foo.dot file showing all dependencies in the project</dd>
@@ -4576,7 +4576,7 @@ target_link_libraries(foo ${OPENSCENEGRAPH_LIBRARIES})</pre>
 <h3>FindOpenThreads</h3>
 <p>OpenThreads is a C++ based threading library. Its largest userbase seems to OpenSceneGraph so you might notice I accept OSGDIR as an environment path. I consider this part of the Findosg* suite used to find OpenSceneGraph components. Each component is separate and you must opt in to each module. </p>
 <p> Locate OpenThreads This module defines OPENTHREADS_LIBRARY OPENTHREADS_FOUND, if false, do not try to link to OpenThreads OPENTHREADS_INCLUDE_DIR, where to find the headers </p>
-<p> $OPENTHREADS_DIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OPENTHREADS_DIR used in building osg. </p>
+<p> $OPENTHREADS_DIR is an environment variable that would correspond to the ./configure --prefix=$OPENTHREADS_DIR used in building osg. </p>
 <p> [CMake 2.8.10]: The CMake variables OPENTHREADS_DIR or OSG_DIR can now be used as well to influence detection, instead of needing to specify an environment variable. </p>
 <p> Created by Eric Wing.</p>
 <h3>FindosgAnimation</h3>
@@ -5350,7 +5350,7 @@ FLAC_LIBRARY
 SPEEX_LIBRARY</pre>
 <p>Typically, you should not use these variables directly, and you should use SDL_SOUND_LIBRARIES which contains SDL_SOUND_LIBRARY and the other audio libraries (if needed) to successfully compile on your system. </p>
 <p> Created by Eric Wing. This module is a bit more complicated than the other FindSDL* family modules. The reason is that SDL_sound can be compiled in a large variety of different ways which are independent of platform. SDL_sound may dynamically link against other 3rd party libraries to get additional codec support, such as Ogg Vorbis, SMPEG, ModPlug, MikMod, FLAC, Speex, and potentially others. Under some circumstances which I don&#8217;t fully understand, there seems to be a requirement that dependent libraries of libraries you use must also be explicitly linked against in order to successfully compile. SDL_sound does not currently have any system in place to know how it was compiled. So this CMake module does the hard work in trying to discover which 3rd party libraries are required for building (if any). This module uses a brute force approach to create a test program that uses SDL_sound, and then tries to build it. If the build fails, it parses the error output for known symbol names to figure out which libraries are needed. </p>
-<p> Responds to the $SDLDIR and $SDLSOUNDDIR environmental variable that would correspond to the ./configure &#8211;prefix=$SDLDIR used in building SDL. </p>
+<p> Responds to the $SDLDIR and $SDLSOUNDDIR environmental variable that would correspond to the ./configure --prefix=$SDLDIR used in building SDL. </p>
 <p> On OSX, this will prefer the Framework version (if found) over others. People will have to manually change the cache values of SDL_LIBRARY to override this selectionor set the CMake environment CMAKE_INCLUDE_PATH to modify the search paths.</p>
 <h3>FindSDL_ttf</h3>
 <p>Locate SDL_ttf library </p>

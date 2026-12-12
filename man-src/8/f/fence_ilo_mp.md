@@ -19,7 +19,7 @@ description: "fence_ilo_mp – Fence agent for HP iLO MP"
 <dt><code>-a, --ip=[ip]</code></dt>
 <dd>IP Address or Hostname <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>-n, --plug=[ip]</code></dt>
-<dd>IP address or hostname of fencing device (together with &#8211;port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
+<dd>IP address or hostname of fencing device (together with --port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>-x, --ssh</code></dt>
 <dd>SSH connection <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>-c, --command-prompt=[prompt]</code></dt>
@@ -91,7 +91,7 @@ description: "fence_ilo_mp – Fence agent for HP iLO MP"
 <dt><code>ipaddr</code></dt>
 <dd>IP Address or Hostname <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>port</code></dt>
-<dd>IP address or hostname of fencing device (together with &#8211;port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
+<dd>IP address or hostname of fencing device (together with --port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>secure</code></dt>
 <dd>SSH connection <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>cmd_prompt</code></dt>

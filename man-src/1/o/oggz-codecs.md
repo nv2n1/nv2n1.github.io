@@ -11,8 +11,8 @@ description: "oggz-codecs — List codecs in one or more Ogg files and their bit
 <p> oggz-codecs &#8212; List codecs in one or more Ogg files and their bitstreams.<br/>
 &nbsp;</p>
 <h2>SYNOPSIS</h2>
-<p> <code>oggz-codecs</code> [-a | &#8211;all ] [-m | &#8211;mime ] [-1 | &#8211;one-per-line] filename &#8230; </p>
-<p> <code>oggz-codecs</code> [-h | &#8211;help ] [-v | &#8211;version ]</p>
+<p> <code>oggz-codecs</code> [-a | --all ] [-m | --mime ] [-1 | --one-per-line] filename &#8230; </p>
+<p> <code>oggz-codecs</code> [-h | --help ] [-v | --version ]</p>
 <h2>Description</h2>
 <p> <code>oggz-codecs</code> displays a list of codecs found in one or more Ogg files and their bitstreams. The default comma-separated output is designed for use in an HTML5 &lt;video&gt; codecs attribute.<br/>
 &nbsp;</p>
@@ -21,17 +21,17 @@ description: "oggz-codecs — List codecs in one or more Ogg files and their bit
 &nbsp;</p>
 <h3>Display options</h3>
 <dl>
-<dt>-a, &#8211;all</dt>
+<dt>-a, --all</dt>
 <dd> Display codec names multiple times if present in multiple tracks.</dd>
-<dt>-m, &#8211;mime</dt>
+<dt>-m, --mime</dt>
 <dd> Display MIME types rather than codec names.</dd>
-<dt>-1, &#8211;one-per-line</dt>
+<dt>-1, --one-per-line</dt>
 <dd> Display one entry per line.</dd></dl>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display usage information and exit.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Output version information and exit.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Conrad Parker May 15, 2008;</p>

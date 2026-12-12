@@ -17,22 +17,22 @@ stg log[options][--][&lt;patches&gt;]
 <p> List the history of the patch stack: the stack log. If one or more patch names are given, limit the list to the log entries that touch the named patches. </p>
 <p> &quot;stg undo&quot; and &quot;stg redo&quot; let you step back and forth in the patch stack. &quot;stg reset&quot; lets you go directly to any state.</p>
 <h2>OPTIONS</h2>
-<p> -b BRANCH, &#8211;branch BRANCH</p>
+<p> -b BRANCH, --branch BRANCH</p>
 <dl>
 <dd> Use BRANCH instead of the default one.</dd></dl>
-<p> -d, &#8211;diff</p>
+<p> -d, --diff</p>
 <dl>
 <dd> Show the refresh diffs.</dd></dl>
-<p> -n NUMBER, &#8211;number NUMBER</p>
+<p> -n NUMBER, --number NUMBER</p>
 <dl>
 <dd> Limit the output to NUMBER commits.</dd></dl>
-<p> -f, &#8211;full</p>
+<p> -f, --full</p>
 <dl>
 <dd> Show the full commit ids.</dd></dl>
-<p> -g, &#8211;graphical</p>
+<p> -g, --graphical</p>
 <dl>
 <dd> Run gitk instead of printing.</dd></dl>
-<p> &#8211;clear</p>
+<p> --clear</p>
 <dl>
 <dd> Clear the log history.</dd></dl>
 <h2>STGIT</h2>

@@ -38,8 +38,8 @@ description: "ip-sentinel – keeps your IP space clean"
 <dt><code>--llmac&nbsp;</code><i>mac</i></dt>
 <dd>Specifies the mac-address which will be used in the link-level headers when answering requests <code>from</code> intruders. Additionally to the values described below, ip-sentinel understands the <i>SAME</i> string, which means that the address from the ARP-header will be used. When not using the <i>FROM</i> or <i>BOTH</i> directions, the assigned value will not have any effect. The default is <i>LOCAL</i>.</dd>
 <dt><code>--poison</code></dt>
-<dd>When an intruder sends a request <code>from</code> a registered ip address and this option is set, ip-sentinel will send ARP replies which are poisoning this ip. When the <i>@!srcmac</i> syntax is used for the questionable ip, the <i>srcmac</i> is used as the is-at mac. Else, the mac specified by the <i>&#8211;mac</i> option is used. </dd>
-<p> This option takes an affect only when <i>&#8211;destination BOTH </i>or<i> FROM</i> is specified.</p>
+<dd>When an intruder sends a request <code>from</code> a registered ip address and this option is set, ip-sentinel will send ARP replies which are poisoning this ip. When the <i>@!srcmac</i> syntax is used for the questionable ip, the <i>srcmac</i> is used as the is-at mac. Else, the mac specified by the <i>--mac</i> option is used. </dd>
+<p> This option takes an affect only when <i>--destination BOTH </i>or<i> FROM</i> is specified.</p>
 <dt><code>--action&nbsp;</code><i>program</i></dt>
 <dd>Execute <code>program</code> when a faked ARP reply will be generated. It will be called with 6 arguments:</dd>
 <dl>
@@ -176,7 +176,7 @@ description: "ip-sentinel – keeps your IP space clean"
 <dd>*@b:b:b:b:b:b ## block MAC b:b:b:b:b:b regardless of the IP </dd>
 <p> This setup will not send ARP-replies for the IPs 192.168.0.{3-255} but when a host tries to use e.g. 169.254.145.213, ip-sentinel will tell that this IP has a MAC of &quot;de:ad:be:ef:00:XX&quot;. </p>
 <p> When an intruder is at &quot;10.0.0.1&quot; and uses the mac &quot;a:a:a:a:a:a:&quot;, a faked reply will be generated. Users at the same ip but another mac will be ignored. </p>
-<p> In opposite, users with ip &quot;10.0.0.2&quot; and mac &quot;1:1:1:1:1:1&quot; will be ignored but intruders with other macs (e.g. &quot;2:2:2:2:2:2&quot;) are getting faked replies. When <i>&#8211;poision</i> is used, ip-sentinel will generate a &quot;10.0.0.2 is at 1:1:1:1:1:1&quot; arp-reply to a broad address.</dl>
+<p> In opposite, users with ip &quot;10.0.0.2&quot; and mac &quot;1:1:1:1:1:1&quot; will be ignored but intruders with other macs (e.g. &quot;2:2:2:2:2:2&quot;) are getting faked replies. When <i>--poision</i> is used, ip-sentinel will generate a &quot;10.0.0.2 is at 1:1:1:1:1:1&quot; arp-reply to a broad address.</dl>
 </dl>
 </dl>
 </dl>

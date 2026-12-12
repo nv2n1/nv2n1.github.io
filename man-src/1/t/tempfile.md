@@ -10,7 +10,7 @@ description: "tempfile – create a temporary file in a safe manner"
 
 <p> tempfile &#8211; create a temporary file in a safe manner </p>
 <h2>SYNOPSIS</h2>
-<p> <code>tempfile</code> [-d DIR] [-p STRING] [-s STRING] [-m MODE] [-n FILE] [&#8211;directory=DIR] [&#8211;prefix=STRING] [&#8211;suffix=STRING] [&#8211;mode=MODE] [&#8211;name=FILE] [&#8211;help] [&#8211;version]</p>
+<p> <code>tempfile</code> [-d DIR] [-p STRING] [-s STRING] [-m MODE] [-n FILE] [--directory=DIR] [--prefix=STRING] [--suffix=STRING] [--mode=MODE] [--name=FILE] [--help] [--version]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>tempfile</code> creates a temporary file in a safe manner. It uses <code><a href="/docs/linux/man/3-mkstemps/">mkstemps</a></code>(3) to choose the name and opens it with O_RDWR | O_CREAT | O_EXCL. The filename is printed on standard output. </p>
 <p> The directory in which to create the file might be searched for in this order:</p>
@@ -18,7 +18,7 @@ description: "tempfile – create a temporary file in a safe manner"
 <dt>a)</dt>
 <dd> In case the environment variable <code>TMPDIR</code> exists and contains the name of an appropriate directory, that is used.</dd>
 <dt>b)</dt>
-<dd> Otherwise, if the <i>&#8211;directory</i> argument is specified and appropriate, it is used.</dd>
+<dd> Otherwise, if the <i>--directory</i> argument is specified and appropriate, it is used.</dd>
 <dt>c)</dt>
 <dd> Otherwise, <i>P_tmpdir</i> (as defined in <i>&lt;stdio.h&gt;</i>) is used when appropriate.</dd>
 <dt>d)</dt>

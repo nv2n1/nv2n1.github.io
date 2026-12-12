@@ -42,7 +42,7 @@ description: "oprofile – a system-wide profiler"
 <dt><code>image-exclude:imagelist</code></dt>
 <dd> Same as image:, but the matching images are excluded. </dd>
 <dt><code>lib-image:imagelist</code></dt>
-<dd> Same as image:, but only for images that are for a particular primary binary image (namely, an application). This only makes sense to use if you&#8217;re using &#8211;separate. This includes kernel modules and the kernel when using &#8211;separate=kernel. </dd>
+<dd> Same as image:, but only for images that are for a particular primary binary image (namely, an application). This only makes sense to use if you&#8217;re using --separate. This includes kernel modules and the kernel when using --separate=kernel. </dd>
 <dt><code>lib-image-exclude:imagelist</code></dt>
 <dd> Same as &lt;option&gt;lib-image:&lt;/option&gt;, but the matching images are excluded. </dd>
 <dt><code>event:eventname</code></dt>

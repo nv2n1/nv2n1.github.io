@@ -85,7 +85,7 @@ description: "darkstat – network statistics gatherer"
 <dd>Creates a file containing the process ID of <i>darkstat</i>. This file will be unlinked upon clean shutdown. As with all pidfiles, if <i>darkstat</i> dies uncleanly, a stale pidfile can be left over. </dd>
 <p> For example, start <i>darkstat</i> with:</p>
 <dl>
-<dd>darkstat -i fxp0 &#8211;chroot /var/run/darkstat &#8211;pidfile darkstat.pid</dd></dl>
+<dd>darkstat -i fxp0 --chroot /var/run/darkstat --pidfile darkstat.pid</dd></dl>
 <p> And stop with:</p>
 <dl>
 <dd>kill `cat /var/run/darkstat/darkstat.pid`</dd></dl>
@@ -131,7 +131,7 @@ description: "darkstat – network statistics gatherer"
 <dd>darkstat -i fxp0 -l 192.168.1.0/255.255.255.0</dd></dl>
 <p> On some systems, we can&#8217;t capture on a &quot;decoded&quot; interface but only on <i>nas0</i> which returns PPPoE encapsulated packets. Do PPPoE decoding, and override the local IP manually since it cannot be automatically detected. Note the /32 netmask:</p>
 <dl>
-<dd>darkstat -i nas0 &#8211;pppoe -l 192.168.1.1/255.255.255.255</dd></dl>
+<dd>darkstat -i nas0 --pppoe -l 192.168.1.1/255.255.255.255</dd></dl>
 <h2>Signals</h2>
 <p>To shut <i>darkstat</i> down cleanly, send a SIGTERM or SIGINT signal to the <i>darkstat</i> parent process. </p>
 <p> Sending the SIGUSR1 signal will cause <i>darkstat</i> to empty out its in-memory database. If an <code>--export</code> file was set, it will first save the database to file. Sending SIGUSR2 will save the database without emptying it.</p>

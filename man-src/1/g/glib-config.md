@@ -10,7 +10,7 @@ description: "glib-config – script to get information about the installed vers
 
 <p> glib-config &#8211; script to get information about the installed version of GLib</p>
 <h2>SYNOPSIS</h2>
-<p> <code>glib-config [--prefix</code><i>[=DIR]</i>] [&#8211;exec-prefix<i>[=DIR]</i>] [&#8211;version] [&#8211;libs] [&#8211;cflags] [LIBRARIES]</p>
+<p> <code>glib-config [--prefix</code><i>[=DIR]</i>] [--exec-prefix<i>[=DIR]</i>] [--version] [--libs] [--cflags] [LIBRARIES]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>glib-config</i> is a tool that is used to configure to determine the compiler and linker flags that should be used to compile and link programs that use <i>GLib</i>. It is also used internally to the .m4 macros for GNU autoconf that are included with <i>GLib</i>.</p>
 <h2>OPTIONS</h2>
@@ -25,9 +25,9 @@ description: "glib-config – script to get information about the installed vers
 <dt><code>--cflags</code></dt>
 <dd> Print the compiler flags that are necessary to compile a <i>GLib</i> program.</dd>
 <dt><code>--prefix=PREFIX</code></dt>
-<dd> If specified, use PREFIX instead of the installation prefix that <i>GLib</i> was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option is also used for the exec prefix if &#8211;exec-prefix was not specified. This option must be specified before any &#8211;libs or &#8211;cflags options.</dd>
+<dd> If specified, use PREFIX instead of the installation prefix that <i>GLib</i> was built with when computing the output for the --cflags and --libs options. This option is also used for the exec prefix if --exec-prefix was not specified. This option must be specified before any --libs or --cflags options.</dd>
 <dt><code>--exec-prefix=PREFIX</code></dt>
-<dd> If specified, use PREFIX instead of the installation exec prefix that <i>GLib</i> was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option must be specified before any &#8211;libs or &#8211;cflags options.</dd></dl>
+<dd> If specified, use PREFIX instead of the installation exec prefix that <i>GLib</i> was built with when computing the output for the --cflags and --libs options. This option must be specified before any --libs or --cflags options.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gtk-config/">gtk-config</a></code>(1), <code><a href="/docs/linux/man/1-gimp/">gimp</a></code>(1), <code>gimptool</code>(1)</p>
 <h2>COPYRIGHT</h2>

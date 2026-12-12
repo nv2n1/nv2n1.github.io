@@ -61,56 +61,56 @@ time = n*i + t + o
 <tr VALIGN=top>
 <td>ar$hrd</td>
 <td>16</td>
-<td>&#8211;arphrd</td>
+<td>--arphrd</td>
 <td>Default is 1 (ARPHRD_ETHER)
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ar$pro</td>
 <td>16</td>
-<td>&#8211;arppro</td>
+<td>--arppro</td>
 <td>Default is 0x0800
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ar$hln</td>
 <td>8</td>
-<td>&#8211;arphln</td>
+<td>--arphln</td>
 <td>Default is 6 (ETH_ALEN)
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ar$pln</td>
 <td>8</td>
-<td>&#8211;arppln</td>
+<td>--arppln</td>
 <td>Default is 4 (IPv4)
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ar$op</td>
 <td>16</td>
-<td>&#8211;arpop</td>
+<td>--arpop</td>
 <td>Default is 1 (ARPOP_REQUEST)
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ar$sha</td>
 <td>48</td>
-<td>&#8211;arpsha</td>
+<td>--arpsha</td>
 <td>Default is interface h/w address
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ar$spa</td>
 <td>32</td>
-<td>&#8211;arpspa</td>
+<td>--arpspa</td>
 <td>Default is interface IP address
 </td>
 </tr>
 <tr VALIGN=top>
 <td>ar$tha</td>
 <td>48</td>
-<td>&#8211;arptha</td>
+<td>--arptha</td>
 <td>Default is zero (00:00:00:00:00:00)
 </td>
 </tr>
@@ -156,21 +156,21 @@ time = n*i + t + o
 <tr VALIGN=top>
 <td>Dest Address</td>
 <td>48</td>
-<td>&#8211;destaddr</td>
+<td>--destaddr</td>
 <td>Default is ff:ff:ff:ff:ff:ff
 </td>
 </tr>
 <tr VALIGN=top>
 <td>Source Address</td>
 <td>48</td>
-<td>&#8211;srcaddr</td>
+<td>--srcaddr</td>
 <td>Default is interface address
 </td>
 </tr>
 <tr VALIGN=top>
 <td>Protocol Type</td>
 <td>16</td>
-<td>&#8211;prototype</td>
+<td>--prototype</td>
 <td>Default is 0x0806
 </td>
 </tr>
@@ -194,17 +194,17 @@ time = n*i + t + o
 <p> Where an option takes a value, that value is specified as a letter in angle brackets. The letter indicates the type of data that is expected:</p>
 <dl>
 <dt><code>&lt;s&gt;</code></dt>
-<dd> A character string, e.g. &#8211;file=hostlist.txt.</dd>
+<dd> A character string, e.g. --file=hostlist.txt.</dd>
 <dt><code>&lt;i&gt;</code></dt>
-<dd> An integer, which can be specified as a decimal number or as a hexadecimal number if preceeded with 0x, e.g. &#8211;arppro=2048 or &#8211;arpro=0x0800.</dd>
+<dd> An integer, which can be specified as a decimal number or as a hexadecimal number if preceeded with 0x, e.g. --arppro=2048 or --arpro=0x0800.</dd>
 <dt><code>&lt;f&gt;</code></dt>
-<dd> A floating point decimal number, e.g. &#8211;backoff=1.5.</dd>
+<dd> A floating point decimal number, e.g. --backoff=1.5.</dd>
 <dt><code>&lt;m&gt;</code></dt>
-<dd> An Ethernet MAC address, which can be specified either in the format 01:23:45:67:89:ab, or as 01-23-45-67-89-ab. The alphabetic hex characters may be either upper or lower case. E.g. &#8211;arpsha=01:23:45:67:89:ab.</dd>
+<dd> An Ethernet MAC address, which can be specified either in the format 01:23:45:67:89:ab, or as 01-23-45-67-89-ab. The alphabetic hex characters may be either upper or lower case. E.g. --arpsha=01:23:45:67:89:ab.</dd>
 <dt><code>&lt;a&gt;</code></dt>
-<dd> An IPv4 address, e.g. &#8211;arpspa=10.0.0.1</dd>
+<dd> An IPv4 address, e.g. --arpspa=10.0.0.1</dd>
 <dt><code>&lt;h&gt;</code></dt>
-<dd> Binary data specified as a hexadecimal string, which should not include a leading 0x. The alphabetic hex characters may be either upper or lower case. E.g. &#8211;padding=aaaaaaaaaaaa</dd>
+<dd> Binary data specified as a hexadecimal string, which should not include a leading 0x. The alphabetic hex characters may be either upper or lower case. E.g. --padding=aaaaaaaaaaaa</dd>
 <dt><code>&lt;x&gt;</code></dt>
 <dd> Something else. See the description of the option for details.</dd>
 <dt><code>--help or -h</code></dt>
@@ -212,20 +212,20 @@ time = n*i + t + o
 <dt><code>--file=&lt;s&gt; or -f &lt;s&gt;</code></dt>
 <dd> Read hostnames or addresses from the specified file instead of from the command line. One name or IP address per line. Use &quot;-&quot; for standard input.</dd>
 <dt><code>--localnet or -l</code></dt>
-<dd> Generate addresses from network interface configuration. Use the network interface IP address and network mask to generate the list of target host addresses. The list will include the network and broadcast addresses, so an interface address of 10.0.0.1 with netmask 255.255.255.0 would generate 256 target hosts from 10.0.0.0 to 10.0.0.255 inclusive. If you use this option, you cannot specify the &#8211;file option or specify any target hosts on the command line. The interface specifications are taken from the interface that arp-scan will use, which can be changed with the &#8211;interface option.</dd>
+<dd> Generate addresses from network interface configuration. Use the network interface IP address and network mask to generate the list of target host addresses. The list will include the network and broadcast addresses, so an interface address of 10.0.0.1 with netmask 255.255.255.0 would generate 256 target hosts from 10.0.0.0 to 10.0.0.255 inclusive. If you use this option, you cannot specify the --file option or specify any target hosts on the command line. The interface specifications are taken from the interface that arp-scan will use, which can be changed with the --interface option.</dd>
 <dt><code>--retry=&lt;i&gt; or -r &lt;i&gt;</code></dt>
 <dd> Set total number of attempts per host to &lt;i&gt;, default=2.</dd>
 <dt><code>--timeout=&lt;i&gt; or -t &lt;i&gt;</code></dt>
-<dd> Set initial per host timeout to &lt;i&gt; ms, default=500. This timeout is for the first packet sent to each host. subsequent timeouts are multiplied by the backoff factor which is set with &#8211;backoff.</dd>
+<dd> Set initial per host timeout to &lt;i&gt; ms, default=500. This timeout is for the first packet sent to each host. subsequent timeouts are multiplied by the backoff factor which is set with --backoff.</dd>
 <dt><code>--interval=&lt;x&gt; or -i &lt;x&gt;</code></dt>
-<dd> Set minimum packet interval to &lt;x&gt;. This controls the outgoing bandwidth usage by limiting the rate at which packets can be sent. The packet interval will be no smaller than this number. If you want to use up to a given bandwidth, then it is easier to use the &#8211;bandwidth option instead. The interval specified is in milliseconds by default, or in microseconds if &quot;u&quot; is appended to the value.</dd>
+<dd> Set minimum packet interval to &lt;x&gt;. This controls the outgoing bandwidth usage by limiting the rate at which packets can be sent. The packet interval will be no smaller than this number. If you want to use up to a given bandwidth, then it is easier to use the --bandwidth option instead. The interval specified is in milliseconds by default, or in microseconds if &quot;u&quot; is appended to the value.</dd>
 <dt><code>--bandwidth=&lt;x&gt; or -B &lt;x&gt;</code></dt>
-<dd> Set desired outbound bandwidth to &lt;x&gt;, default=256000. The value is in bits per second by default. If you append &quot;K&quot; to the value, then the units are kilobits per sec; and if you append &quot;M&quot; to the value, the units are megabits per second. The &quot;K&quot; and &quot;M&quot; suffixes represent the decimal, not binary, multiples. So 64K is 64000, not 65536. You cannot specify both &#8211;interval and &#8211;bandwidth because they are just different ways to change the same underlying parameter.</dd>
+<dd> Set desired outbound bandwidth to &lt;x&gt;, default=256000. The value is in bits per second by default. If you append &quot;K&quot; to the value, then the units are kilobits per sec; and if you append &quot;M&quot; to the value, the units are megabits per second. The &quot;K&quot; and &quot;M&quot; suffixes represent the decimal, not binary, multiples. So 64K is 64000, not 65536. You cannot specify both --interval and --bandwidth because they are just different ways to change the same underlying parameter.</dd>
 <dt><code>--backoff=&lt;f&gt; or -b &lt;f&gt;</code></dt>
 <dd> Set timeout backoff factor to &lt;f&gt;, default=1.50. The per-host timeout is multiplied by this factor after each timeout. So, if the number of retries is 3, the initial per-host timeout is 500ms and the backoff factor is 1.5, then the first timeout will be 500ms, the second 750ms and the third 1125ms.</dd>
 <dt><code>--verbose or -v</code></dt>
 <dd> Display verbose progress messages. Use more than once for greater effect:</dd>
-<dd> 1 &#8211; Display the network address and mask used when the &#8211;localnet option is specified, display any nonzero packet padding, display packets received from unknown hosts, and show when each pass through the list completes.</dd>
+<dd> 1 &#8211; Display the network address and mask used when the --localnet option is specified, display any nonzero packet padding, display packets received from unknown hosts, and show when each pass through the list completes.</dd>
 <dd> 2 &#8211; Show each packet sent and received, when entries are removed from the list, the pcap filter string, and counts of MAC/Vendor mapping entries.</dd>
 <dd> 3 &#8211; Display the host list before scanning starts.</dd>
 <dt><code>--version or -V</code></dt>
@@ -233,7 +233,7 @@ time = n*i + t + o
 <dt><code>--random or -R</code></dt>
 <dd> Randomise the host list. This option randomises the order of the hosts in the host list, so the ARP packets are sent to the hosts in a random order. It uses the Knuth shuffle algorithm.</dd>
 <dt><code>--randomseed=&lt;i&gt;</code></dt>
-<dd> Use &lt;i&gt; to seed the pseudo random number generator. This option seeds the PRNG with the specified number, which can be useful if you want to ensure that the random host list is reproducable. By default, the PRNG is seeded with an unpredictable value. This option is only effective in conjunction with the &#8211;random (-R) option.</dd>
+<dd> Use &lt;i&gt; to seed the pseudo random number generator. This option seeds the PRNG with the specified number, which can be useful if you want to ensure that the random host list is reproducable. By default, the PRNG is seeded with an unpredictable value. This option is only effective in conjunction with the --random (-R) option.</dd>
 <dt><code>--numeric or -N</code></dt>
 <dd> IP addresses only, no hostnames. With this option, all hosts must be specified as IP addresses. Hostnames are not permitted. No DNS lookups will be performed.</dd>
 <dt><code>--snap=&lt;i&gt; or -n &lt;i&gt;</code></dt>
@@ -253,11 +253,11 @@ time = n*i + t + o
 <dt><code>--macfile=&lt;s&gt; or -O &lt;s&gt;</code></dt>
 <dd> Use custom Ethernet MAC to vendor mapping file &lt;s&gt;. If this option is not specified, the default filename is mac-vendor.txt in the current directory. If that is not found, then the file /usr/local/share/arp-scan/mac-vendor.txt is used.</dd>
 <dt><code>--srcaddr=&lt;m&gt; or -S &lt;m&gt;</code></dt>
-<dd> Set the source Ethernet MAC address to &lt;m&gt;. This sets the 48-bit hardware address in the Ethernet frame header for outgoing ARP packets. It does not change the hardware address in the ARP packet, see &#8211;arpsha for details on how to change that address. The default is the Ethernet address of the outgoing interface.</dd>
+<dd> Set the source Ethernet MAC address to &lt;m&gt;. This sets the 48-bit hardware address in the Ethernet frame header for outgoing ARP packets. It does not change the hardware address in the ARP packet, see --arpsha for details on how to change that address. The default is the Ethernet address of the outgoing interface.</dd>
 <dt><code>--destaddr=&lt;m&gt; or -T &lt;m&gt;</code></dt>
 <dd> Send the packets to Ethernet MAC address &lt;m&gt; This sets the 48-bit destination address in the Ethernet frame header. The default is the broadcast address ff:ff:ff:ff:ff:ff. Most operating systems will also respond if the ARP request is sent to their MAC address, or to a multicast address that they are listening on.</dd>
 <dt><code>--arpsha=&lt;m&gt; or -u &lt;m&gt;</code></dt>
-<dd> Use &lt;m&gt; as the ARP source Ethernet address This sets the 48-bit ar$sha field in the ARP packet It does not change the hardware address in the frame header, see &#8211;srcaddr for details on how to change that address. The default is the Ethernet address of the outgoing interface.</dd>
+<dd> Use &lt;m&gt; as the ARP source Ethernet address This sets the 48-bit ar$sha field in the ARP packet It does not change the hardware address in the frame header, see --srcaddr for details on how to change that address. The default is the Ethernet address of the outgoing interface.</dd>
 <dt><code>--arptha=&lt;m&gt; or -w &lt;m&gt;</code></dt>
 <dd> Use &lt;m&gt; as the ARP target Ethernet address This sets the 48-bit ar$tha field in the ARP packet The default is zero, because this field is not used for ARP request packets.</dd>
 <dt><code>--prototype=&lt;i&gt; or -y &lt;i&gt;</code></dt>

@@ -11,7 +11,7 @@ description: "tito – manage RPM based projects using git"
 <h2>Synopsis</h2>
 <p>tito init </p>
 <p> tito tag [OPTIONS] </p>
-<p> tito build &#8211;test &#8211;rpm </p>
+<p> tito build --test --rpm </p>
 <p> tito build [OPTIONS] </p>
 <p> tito release [OPTIONS] TARGET </p>
 <p> tito report</p>
@@ -28,7 +28,7 @@ description: "tito – manage RPM based projects using git"
 <dl>
 <dd>2. Use git to commit changes</dd></dl>
 <dl>
-<dd>3. Build: tito build &#8211;rpm &#8211;test</dd></dl>
+<dd>3. Build: tito build --rpm --test</dd></dl>
 </dl>
 <dl>
 <dd>4. Finalize a release </dd>
@@ -48,43 +48,43 @@ description: "tito – manage RPM based projects using git"
 </dl>
 <h3>tito tag [options]</h3>
 <p>By default, tito will tag by bumping the rpm version (i.e. we bump the Z in X.Y.Z). If you&#8217;d prefer to bump the package release instead (normally should just be used for changes to the spec file or patches applied within it), you can change the tagger class in .tito/tito.props to ReleaseTagger. This will affect all packages in this git branch; if you&#8217;d prefer to do this on a per-package basis you can do so in a package specific tito.props. </p>
-<p> -h, &#8211;help</p>
+<p> -h, --help</p>
 <dl>
 <dd>show this help message and exit</dd></dl>
-<p> &#8211;debug</p>
+<p> --debug</p>
 <dl>
 <dd>print debug messages (can be also set using DEBUG environment variable)</dd></dl>
-<p> &#8211;offline</p>
+<p> --offline</p>
 <dl>
 <dd>do not attempt any remote communication (avoid using this please)</dd></dl>
-<p> -o <i>OUTPUTDIR</i>, &#8211;output=<i>OUTPUTDIR</i></p>
+<p> -o <i>OUTPUTDIR</i>, --output=<i>OUTPUTDIR</i></p>
 <dl>
 <dd>Write temp files, tarballs, and RPMs to <i>OUTPUTDIR</i>. Create sub-directories as needed by <a href="/docs/linux/man/8-rpmbuild/">rpmbuild</a>(8). (default /tmp/tito)</dd></dl>
-<p> &#8211;tag-release</p>
+<p> --tag-release</p>
 <dl>
 <dd>Deprecated, no longer required.</dd></dl>
-<p> &#8211;keep-version</p>
+<p> --keep-version</p>
 <dl>
 <dd>Use spec file version/release exactly as specified in spec file to tag package.</dd></dl>
-<p> &#8211;use-version=<i>USE_VERSION</i></p>
+<p> --use-version=<i>USE_VERSION</i></p>
 <dl>
 <dd>Update the spec file with the specified version.</dd></dl>
-<p> &#8211;use-release=<i>USE_RELEASE</i></p>
+<p> --use-release=<i>USE_RELEASE</i></p>
 <dl>
 <dd>Update the spec file with the specified release.</dd></dl>
-<p> &#8211;no-auto-changelog</p>
+<p> --no-auto-changelog</p>
 <dl>
 <dd>Don&#8217;t automatically create a changelog entry for this tag if none is found</dd></dl>
-<p> &#8211;accept-auto-changelog</p>
+<p> --accept-auto-changelog</p>
 <dl>
 <dd>Automatically accept the generated changelog.</dd></dl>
-<p> &#8211;auto-changelog-message=<i>MESSAGE</i></p>
+<p> --auto-changelog-message=<i>MESSAGE</i></p>
 <dl>
 <dd>Use <i>MESSAGE</i> as the default changelog message for new packages</dd></dl>
-<p> &#8211;changelog=<i>MESSAGE</i></p>
+<p> --changelog=<i>MESSAGE</i></p>
 <dl>
 <dd>Use <i>MESSAGE</i> as the changelog when tagging, this can be specified every time a package is tagged. Useful when needing to generate custom changelogs. This will override the auto generated changelog.</dd></dl>
-<p> -u, &#8211;undo</p>
+<p> -u, --undo</p>
 <dl>
 <dd>Undo the most recent (un-pushed) tag.</dd></dl>
 <dl>
@@ -92,120 +92,120 @@ description: "tito – manage RPM based projects using git"
 <p> Tito will create automatic changelog from git commits. Unless you specify one of auto options, tito will open text editor and allow you to edit the text. Editor is by default. This can be changes by environment variable EDITOR. </p>
 </dl>
 <h3>tito build [options]</h3>
-<p>-h, &#8211;help</p>
+<p>-h, --help</p>
 <dl>
 <dd>show this help message and exit</dd></dl>
-<p> &#8211;debug</p>
+<p> --debug</p>
 <dl>
 <dd>print debug messages (can be also set using DEBUG environment variable)</dd></dl>
-<p> &#8211;offline</p>
+<p> --offline</p>
 <dl>
 <dd>do not attempt any remote communication. Avoid using this please. See OFFLINE section below.</dd></dl>
-<p> -o <i>OUTPUTDIR</i>, &#8211;output=<i>OUTPUTDIR</i></p>
+<p> -o <i>OUTPUTDIR</i>, --output=<i>OUTPUTDIR</i></p>
 <dl>
 <dd>Write temp files, tarballs and RPMs to <i>OUTPUTDIR</i>. (default /tmp/tito)</dd></dl>
-<p> &#8211;tgz</p>
+<p> --tgz</p>
 <dl>
 <dd>Build .tar.gz</dd></dl>
-<p> &#8211;srpm</p>
+<p> --srpm</p>
 <dl>
 <dd>Build srpm</dd></dl>
-<p> &#8211;rpm</p>
+<p> --rpm</p>
 <dl>
 <dd>Build srpm and rpm</dd></dl>
-<p> -i, &#8211;install</p>
+<p> -i, --install</p>
 <dl>
 <dd>Install any binary RPMs being built.</dd></dl>
 <dl>
 <dd> <code>Warning</code>  </dd>
-<p> uses sudo rpm -Uvh &#8211;force </p>
+<p> uses sudo rpm -Uvh --force </p>
 </dl>
-<p> &#8211;no-sudo</p>
+<p> --no-sudo</p>
 <dl>
 <dd>Don&#8217;t escalate privileges when installing. Use when running this command with required privileges.</dd></dl>
-<p> &#8211;dist=<i>DISTTAG</i></p>
+<p> --dist=<i>DISTTAG</i></p>
 <dl>
 <dd>Apply <i>DISTTAG</i> to srpm and/or rpm. (e.g., &quot;.el5&quot;)</dd></dl>
-<p> &#8211;test</p>
+<p> --test</p>
 <dl>
 <dd>use current branch HEAD instead of latest package tag.</dd></dl>
-<p> &#8211;no-cleanup</p>
+<p> --no-cleanup</p>
 <dl>
 <dd>do not clean up temporary build directories/files</dd></dl>
-<p> &#8211;rpmbuild-options=<i>OPTIONS</i></p>
+<p> --rpmbuild-options=<i>OPTIONS</i></p>
 <dl>
 <dd>Pass <i>OPTIONS</i> to rpmbuild.</dd></dl>
-<p> &#8211;builder=<i>BUILDER</i></p>
+<p> --builder=<i>BUILDER</i></p>
 <dl>
 <dd>Override the normal builder by specifying a full class path or one of the pre-configured shortcuts. Only useful if you need to override the default builder for some purpose, such as testing a build via mock.</dd></dl>
-<p> &#8211;arg=<i>BUILDER_ARGS</i></p>
+<p> --arg=<i>BUILDER_ARGS</i></p>
 <dl>
 <dd>Custom arguments specific to a particular builder. (key=value)</dd></dl>
-<p> &#8211;scl=<i>COLLECTION</i></p>
+<p> --scl=<i>COLLECTION</i></p>
 <dl>
 <dd>Build package for software collection. This is mostly useful for building src.rpm, because for rpm you want to define this option for specific tag in tito.props</dd></dl>
-<p> &#8211;quiet</p>
+<p> --quiet</p>
 <dl>
 <dd>Suppress output from the build process.</dd></dl>
-<p> &#8211;verbose</p>
+<p> --verbose</p>
 <dl>
 <dd>Expose more output from the build process.</dd></dl>
 <h3>tito release [options] TARGETS</h3>
 <p>Runs the release targets defined in .tito/releasers.conf. </p>
-<p> -h, &#8211;help</p>
+<p> -h, --help</p>
 <dl>
 <dd>show this help message and exit</dd></dl>
-<p> &#8211;debug</p>
+<p> --debug</p>
 <dl>
 <dd>print debug messages (can be also set using DEBUG environment variable)</dd></dl>
-<p> &#8211;offline</p>
+<p> --offline</p>
 <dl>
 <dd>do not attempt any remote communication. Avoid using this please. See OFFLINE section below.</dd></dl>
-<p> -o <i>OUTPUTDIR</i>, &#8211;output=<i>OUTPUTDIR</i></p>
+<p> -o <i>OUTPUTDIR</i>, --output=<i>OUTPUTDIR</i></p>
 <dl>
 <dd>Write temp files, tarballs and RPMs to <i>OUTPUTDIR</i>. (default /tmp/tito)</dd></dl>
-<p> &#8211;tag=<i>PKGTAG</i></p>
+<p> --tag=<i>PKGTAG</i></p>
 <dl>
 <dd>build a specific tag instead of the latest version (e.g., spacewalk-java-0.4.0-1)</dd></dl>
-<p> &#8211;dry-run</p>
+<p> --dry-run</p>
 <dl>
 <dd>Do not actually commit/push anything during release.</dd></dl>
-<p> &#8211;no-build</p>
+<p> --no-build</p>
 <dl>
 <dd>Do not perform a brew/koji build, only DistGit commit. (only for Koji/DistGit releasers)</dd></dl>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd>Run all release targets defined in .tito/releasers.conf.</dd></dl>
-<p> &#8211;list</p>
+<p> --list</p>
 <dl>
 <dd>List all release targets defined in .tito/releasers.conf.</dd></dl>
-<p> &#8211;all-starting-with=ALL_STARTING_WITH</p>
+<p> --all-starting-with=ALL_STARTING_WITH</p>
 <dl>
-<dd>Run all release targets starting with the given string. (i.e. if you have defined release targets yum-f15 and yum-f14 in releasers.conf, &#8211;all-starting-with=yum will run only these targets, and ignore any others.)</dd></dl>
-<p> &#8211;scratch</p>
+<dd>Run all release targets starting with the given string. (i.e. if you have defined release targets yum-f15 and yum-f14 in releasers.conf, --all-starting-with=yum will run only these targets, and ignore any others.)</dd></dl>
+<p> --scratch</p>
 <dl>
 <dd>Perform a scratch build in Koji. Can be specified using environment variable SCRATCH set to 1 as well.</dd></dl>
-<p> &#8211;yes</p>
+<p> --yes</p>
 <dl>
 <dd>Do not ask to confirm release commits or edit their messages.</dd></dl>
 <h3>tito report [options]</h3>
 <p>Display a report of all packages with differences between HEAD and their most recent tag, as well as a patch for that diff. Used to determine which packages are in need of a rebuild. </p>
-<p> -h, &#8211;help</p>
+<p> -h, --help</p>
 <dl>
 <dd>show this help message and exit</dd></dl>
-<p> &#8211;debug</p>
+<p> --debug</p>
 <dl>
 <dd>print debug messages (can be also set using DEBUG environment variable)</dd></dl>
-<p> &#8211;offline</p>
+<p> --offline</p>
 <dl>
 <dd>do not attempt any remote communication. Avoid using this please. See OFFLINE section below.</dd></dl>
-<p> -o <i>OUTPUTDIR</i>, &#8211;output=<i>OUTPUTDIR</i></p>
+<p> -o <i>OUTPUTDIR</i>, --output=<i>OUTPUTDIR</i></p>
 <dl>
 <dd>Write temp files, tarballs and RPMs to <i>OUTPUTDIR</i>. (default /tmp/tito)</dd></dl>
-<p> &#8211;untagged-diffs</p>
+<p> --untagged-diffs</p>
 <dl>
 <dd>Print out diffs for all packages with changes between their most recent tag and HEAD. Useful for determining which packages are in need of a re-tag.</dd></dl>
-<p> &#8211;untagged-commits</p>
+<p> --untagged-commits</p>
 <dl>
 <dd>Print out the list for all packages with changes between their most recent tag and HEAD. Useful for determining which packages are in need of a re-tag.</dd></dl>
 <h2>Offline</h2>
@@ -213,10 +213,10 @@ description: "tito – manage RPM based projects using git"
 <h2>Examples</h2>
 <p>Build and install a test package from the latest code in current git HEAD</p>
 <dl>
-<dd>tito build &#8211;rpm &#8211;test -i</dd></dl>
+<dd>tito build --rpm --test -i</dd></dl>
 <p> Overriding the default builder to build via mock instead</p>
 <dl>
-<dd>tito build &#8211;builder mock &#8211;arg mock=fedora-15-x86_64 &#8211;rpm</dd></dl>
+<dd>tito build --builder mock --arg mock=fedora-15-x86_64 --rpm</dd></dl>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/5-titorc/">titorc</a>(5) <a href="/docs/linux/man/5-releasers-conf/">releasers.conf</a>(5) <a href="/docs/linux/man/5-tito-props/">tito.props</a>(5) </p>
 <p> /usr/share/doc/tito-*/README.mkd</p>

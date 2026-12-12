@@ -15,39 +15,39 @@ description: "mc – Visual shell for Unix-like systems."
 <p> GNU Midnight Commander is a directory browser/file manager for Unix-like operating systems.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-a, &#8211;stickchars</i></dt>
+<dt><i>-a, --stickchars</i></dt>
 <dd> Disable usage of graphic characters for line drawing.</dd>
-<dt><i>-b, &#8211;nocolor</i></dt>
+<dt><i>-b, --nocolor</i></dt>
 <dd> Force black and white display.</dd>
-<dt><i>-c, &#8211;color</i></dt>
+<dt><i>-c, --color</i></dt>
 <dd> Force color mode, please check the section Colors for more information.</dd>
-<dt><i>-C arg, &#8211;colors=arg</i></dt>
+<dt><i>-C arg, --colors=arg</i></dt>
 <dd> Specify a different color set in the command line. The format of arg is documented in the Colors section.</dd>
-<dt><i>-S arg, &#8211;skin=arg</i></dt>
+<dt><i>-S arg, --skin=arg</i></dt>
 <dd> Specify a name of skin in the command line. Technology of skins is documented in the Skins section.</dd>
-<dt><i>-d, &#8211;nomouse</i></dt>
+<dt><i>-d, --nomouse</i></dt>
 <dd> Disable mouse support.</dd>
-<dt><i>-e [file], &#8211;edit[=file]</i></dt>
+<dt><i>-e [file], --edit[=file]</i></dt>
 <dd> Start the internal editor. If the file is specified, open it on startup. See also <code>mcedit (1)</code>.</dd>
-<dt><i>-f, &#8211;datadir</i></dt>
+<dt><i>-f, --datadir</i></dt>
 <dd> Display the compiled-in search paths for Midnight Commander files.</dd>
-<dt><i>-F, &#8211;datadir-info</i></dt>
+<dt><i>-F, --datadir-info</i></dt>
 <dd> Display extended info about compiled-in paths for Midnight Commander.</dd>
-<dt><i>&#8211;configure-options</i></dt>
+<dt><i>--configure-options</i></dt>
 <dd> Display configure options.</dd>
-<dt><i>-k, &#8211;resetsoft</i></dt>
+<dt><i>-k, --resetsoft</i></dt>
 <dd> Reset softkeys to their default from the termcap/terminfo database. Only useful on HP terminals when the function keys don&#8217;t work.</dd>
-<dt><i>-K file, &#8211;keymap=file</i></dt>
+<dt><i>-K file, --keymap=file</i></dt>
 <dd> Specify a name of keymap file in the command line.</dd>
-<dt><i>&#8211;nokeymap</i></dt>
+<dt><i>--nokeymap</i></dt>
 <dd> Don&#8217;t load key bindings from any file, use default hardcoded keys.</dd>
-<dt><i>-l file, &#8211;ftplog=file</i></dt>
+<dt><i>-l file, --ftplog=file</i></dt>
 <dd> Save the ftpfs dialog with the server in file.</dd>
-<dt><i>-D N, &#8211;debuglevel=N</i></dt>
+<dt><i>-D N, --debuglevel=N</i></dt>
 <dd> Save the debug level for SMB VFS. N is in 0-10 range.</dd>
-<dt><i>-P file, &#8211;printwd=file</i></dt>
+<dt><i>-P file, --printwd=file</i></dt>
 <dd> Print the last working directory to the specified file. This option is not meant to be used directly. Instead, it&#8217;s used from a special shell script that automatically changes the current directory of the shell to the last directory the Midnight Commander was in. Source the file <code>/usr/share/mc/bin/mc.sh</code> (bash and zsh users) or <code>/usr/share/mc/bin/mc.csh</code> (tcsh users) respectively to define <code>mc</code> as an alias to the appropriate shell script.</dd>
-<dt><i>-s, &#8211;slow</i></dt>
+<dt><i>-s, --slow</i></dt>
 <dd> Set alternative mode drawing of frameworks. If the section [Lines] is not filled, the symbol for the pseudographics frame is a space, otherwise the frame characters are taken from following parameters. </dd>
 <p> <code>You can redefine the following variables:</code></p>
 <dt><code>lefttop</code></dt>
@@ -76,21 +76,21 @@ description: "mc – Visual shell for Unix-like systems."
 <dd> thin horizontal line</dd>
 <dt><code>thinvert</code></dt>
 <dd> thin vertical line</dd>
-<dt><i>-t, &#8211;termcap</i></dt>
+<dt><i>-t, --termcap</i></dt>
 <dd> Used only if the code was compiled with Slang and terminfo: it makes the Midnight Commander use the value of the <code>TERMCAP</code> variable for the terminal information instead of the information on the system wide terminal database</dd>
-<dt><i>-u, &#8211;nosubshell</i></dt>
+<dt><i>-u, --nosubshell</i></dt>
 <dd> Disable use of the concurrent shell (only makes sense if the Midnight Commander has been built with concurrent shell support).</dd>
-<dt><i>-U, &#8211;subshell</i></dt>
+<dt><i>-U, --subshell</i></dt>
 <dd> Enable use of the concurrent shell support (only makes sense if the Midnight Commander was built with the subshell support set as an optional feature).</dd>
-<dt><i>-v file, &#8211;view=file</i></dt>
+<dt><i>-v file, --view=file</i></dt>
 <dd> Start the internal viewer to view the specified file. See also <code>mcview (1)</code>.</dd>
-<dt><i>-V, &#8211;version</i></dt>
+<dt><i>-V, --version</i></dt>
 <dd> Display the version of the program.</dd>
-<dt><i>-x, &#8211;xterm</i></dt>
+<dt><i>-x, --xterm</i></dt>
 <dd> Force xterm mode. Used when running on xterm-capable terminals (two screen modes, and able to send mouse escape sequences).</dd>
-<dt><i>-X, &#8211;no-x11</i></dt>
+<dt><i>-X, --no-x11</i></dt>
 <dd> Do not use X11 to get the state of modifiers Alt, Ctrl, Shift</dd>
-<dt><i>-g, &#8211;oldmouse</i></dt>
+<dt><i>-g, --oldmouse</i></dt>
 <dd> Force a &quot;normal tracking&quot; mouse mode. Used when running on xterm-capable terminals (tmux/screen).</dd></dl>
 <p> If specified, the first path name is the directory to show in the selected panel; the second path name is the directory to be shown in the other panel.</p>
 <h2>Overview</h2>

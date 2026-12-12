@@ -9,7 +9,7 @@ description: "sg_read – read multiple blocks of data, optionally with SCSI REA
 
 <p>sg_read &#8211; read multiple blocks of data, optionally with SCSI READ commands</p>
 <h2>Synopsis</h2>
-<p><code>sg_read</code> [<i>blk_sgio=</i>0|1] [<i>bpt=BPT</i>] [<i>bs=BS</i>] [<i>cdbsz=</i>6|10|12|16] <i>count=COUNT</i> [<i>dio=</i>0|1] [<i>dpo=</i>0|1] [<i>fua=</i>0|1] <i>if=IFILE</i> [<i>mmap=</i>0|1] [<i>no_dxfer=</i>0|1] [<i>odir=</i>0|1] [<i>skip=SKIP</i>] [<i>time=TI</i>] [<i>verbose=VERB</i>] [<i>&#8211;help</i>] [<i>&#8211;version</i>]</p>
+<p><code>sg_read</code> [<i>blk_sgio=</i>0|1] [<i>bpt=BPT</i>] [<i>bs=BS</i>] [<i>cdbsz=</i>6|10|12|16] <i>count=COUNT</i> [<i>dio=</i>0|1] [<i>dpo=</i>0|1] [<i>fua=</i>0|1] <i>if=IFILE</i> [<i>mmap=</i>0|1] [<i>no_dxfer=</i>0|1] [<i>odir=</i>0|1] [<i>skip=SKIP</i>] [<i>time=TI</i>] [<i>verbose=VERB</i>] [<i>--help</i>] [<i>--version</i>]</p>
 <h2>Description</h2>
 <p>Read data from a Linux SCSI generic (sg) device, a block device or a normal file with each read command issued to the same offset or logical block address (lba). This can be used to test (or time) disk caching, SCSI (or some other) transport throughput, and/or SCSI command overhead. </p>
 <p> When the <i>COUNT</i> value is positive, then up to <i>BPT</i> blocks are read at a time, until the <i>COUNT</i> is exhausted. Each read operation starts at the same lba which, if <i>SKIP</i> is not given, is the beginning of the file or device. </p>

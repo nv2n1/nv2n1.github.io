@@ -12,7 +12,7 @@ description: "unwrapdiff – demangle word-wrapped patches"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>unwrapdiff</code> [-v] [<i>file</i>&#8230;]</dt>
-<dt> <code>unwrapdiff</code> {[&#8211;help] | [&#8211;version]}</dt></dl>
+<dt> <code>unwrapdiff</code> {[--help] | [--version]}</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>unwrapdiff</code></p>
 <dd>demangles patches that have been word-wrapped, in an attempt to make them useful. </dd>

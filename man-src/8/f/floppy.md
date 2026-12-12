@@ -10,7 +10,7 @@ description: "floppy – format floppy disks"
 <p>floppy &#8211; format floppy disks</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>floppy</code> [[&#8211;createrc&nbsp;&gt;/etc/floppy] | [&#8211;format&nbsp;<i>/dev/fdo</i>] | [&#8211;format&nbsp;<i>A:</i>]]</dt>
+<dt> <code>floppy</code> [[--createrc&nbsp;&gt;/etc/floppy] | [--format&nbsp;<i>/dev/fdo</i>] | [--format&nbsp;<i>A:</i>]]</dt>
 <dt> <code>floppygtk</code></dt></dl>
 <h2>Description</h2>
 <dd>The <code>floppy</code> utility does low-level formatting of floppy disks. <code>floppy</code> uses a simple interface for formatting disks in floppy controller drives and in ATAPI IDE floppy drives, such as LS-120 &quot;Superdisk&quot; drives. ATAPI IDE support requires a patch to the Linux kernel. Without a patched kernel <code>floppy</code> can only format disks in floppy controller drives.</dd>

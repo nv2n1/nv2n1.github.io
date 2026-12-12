@@ -23,7 +23,7 @@ description: "megarc – Configuration file for megatools"
 <pre>$ megadf --username my [at] email.com --password mypass</pre>
 </dd></dl>
 <p> when using the tools. </p>
-<p> Configuration file is read either from the current directory or user&#8217;s home directory. Exceptions are when &#8211;ignore-config-file was passed to the tool, or when explicit path to the config file was given via &#8211;config &lt;path&gt;.</p>
+<p> Configuration file is read either from the current directory or user&#8217;s home directory. Exceptions are when --ignore-config-file was passed to the tool, or when explicit path to the config file was given via --config &lt;path&gt;.</p>
 <h2>Config File Sections</h2>
 <p>All sections are optional.</p>
 <h3>[Login] Section</h3>

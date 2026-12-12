@@ -34,49 +34,49 @@ description: "sepolicy-generate – Generate an initial SELinux policy module te
  This is a helper shell script to compile, install and fix the labeling on your test system. It will also generate a man page based on the installed policy, and compile and build an RPM suitable to be installed on other machines If a generate is possible, this tool will print out all generate paths from the source domain to the target domain </p>
 <h2>Options</h2>
 <dl>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd>Display help message</dd>
-<dt><i>-d, &#8211;domain</i></dt>
+<dt><i>-d, --domain</i></dt>
 <dd>Enter domain type(s) which you will be extending</dd>
-<dt><i>-n, &#8211;name</i></dt>
+<dt><i>-n, --name</i></dt>
 <dd>Specify alternate name of policy. The policy will default to the executable or name specified</dd>
-<dt><i>-p, &#8211;path</i></dt>
+<dt><i>-p, --path</i></dt>
 <dd>Specify the directory to store the created policy files. (Default to current working directory ) optional arguments:</dd>
-<dt><i>-r, &#8211;role</i></dt>
+<dt><i>-r, --role</i></dt>
 <dd>Enter role(s) to which this admin user will transition.</dd>
-<dt><i>-t, &#8211;type</i></dt>
+<dt><i>-t, --type</i></dt>
 <dd>Enter type(s) for which you will generate new definition and rule(s)</dd>
-<dt><i>-u, &#8211;user</i></dt>
+<dt><i>-u, --user</i></dt>
 <dd>SELinux user(s) which will transition to this domain</dd>
-<dt><i>-w, &#8211;writepath</i></dt>
+<dt><i>-w, --writepath</i></dt>
 <dd>Path(s) which the confined processes need to write</dd>
-<dt><i>-a, &#8211;admin</i></dt>
+<dt><i>-a, --admin</i></dt>
 <dd>Domain(s) which the confined admin will administrate</dd>
-<dt><i>&#8211;admin_user </i></dt>
+<dt><i>--admin_user </i></dt>
 <dd>Generate Policy for Administrator Login User Role</dd>
-<dt><i>&#8211;application</i></dt>
+<dt><i>--application</i></dt>
 <dd>Generate Policy for User Application</dd>
-<dt><i>&#8211;cgi</i></dt>
+<dt><i>--cgi</i></dt>
 <dd>Generate Policy for Web Application/Script (CGI)</dd>
-<dt><i>&#8211;confined_admin</i></dt>
+<dt><i>--confined_admin</i></dt>
 <dd>Generate Policy for Confined Root Administrator Role</dd>
-<dt><i>&#8211;customize</i></dt>
+<dt><i>--customize</i></dt>
 <dd>Generate Policy for Existing Domain Type</dd>
-<dt><i>&#8211;dbus</i></dt>
+<dt><i>--dbus</i></dt>
 <dd>Generate Policy for DBUS System Daemon</dd>
-<dt><i>&#8211;desktop_user</i></dt>
+<dt><i>--desktop_user</i></dt>
 <dd>Generate Policy for Desktop Login User Role</dd>
-<dt><i>&#8211;inetd</i></dt>
+<dt><i>--inetd</i></dt>
 <dd>Generate Policy for Internet Services Daemon</dd>
-<dt><i>&#8211;init</i></dt>
+<dt><i>--init</i></dt>
 <dd>Generate Policy for Standard Init Daemon (Default)</dd>
-<dt><i>&#8211;newtype</i></dt>
+<dt><i>--newtype</i></dt>
 <dd>Generate new policy for new types to add to an existing policy.</dd>
-<dt><i>&#8211;sandbox</i></dt>
+<dt><i>--sandbox</i></dt>
 <dd>Generate Policy for Sandbox</dd>
-<dt><i>&#8211;term_user</i></dt>
+<dt><i>--term_user</i></dt>
 <dd>Generate Policy for Minimal Terminal Login User Role</dd>
-<dt><i>&#8211;x_user</i></dt>
+<dt><i>--x_user</i></dt>
 <dd>Generate Policy for Minimal X Windows Login User Role </dd>
 </dl>
 <h2>Example</h2>

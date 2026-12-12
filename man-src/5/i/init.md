@@ -17,7 +17,7 @@ description: "init – Upstart init daemon job configuration"
 <dt><code>$HOME/.init/</code></dt>
 <dd>Deprecated location of user job configuration files (still honoured by User Session Mode).</dd></dl>
 <h2>Description</h2>
-<p>On startup, the Upstart <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon reads its job configuration from files in the <i>/etc/init/</i> directory, and watches for future changes to these files using <code><a href="/docs/linux/man/7-inotify/">inotify</a></code>(7). If Upstart was invoked as a user process with &#8211;user option, it will run in User Session mode. See <code>User Session Mode</code> for further details. To be considered by Upstart, files in this directory must have a recognized suffix and may also be present in sub-directories. There are two recognized suffixes:</p>
+<p>On startup, the Upstart <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon reads its job configuration from files in the <i>/etc/init/</i> directory, and watches for future changes to these files using <code><a href="/docs/linux/man/7-inotify/">inotify</a></code>(7). If Upstart was invoked as a user process with --user option, it will run in User Session mode. See <code>User Session Mode</code> for further details. To be considered by Upstart, files in this directory must have a recognized suffix and may also be present in sub-directories. There are two recognized suffixes:</p>
 <dl>
 <dt>&bull;</dt>
 <dd>Files ending in <i>.conf</i> are called configuration files, or simply &quot;conf files&quot; for short. These are the primary vehicle for specifying a job.</dd>

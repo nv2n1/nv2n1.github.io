@@ -20,7 +20,7 @@ description: "rdiff-backup-statistics – summarize rdiff-backup statistics file
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--begin-time</code><i> time</i></dt>
-<dd> Do not read statistics files older than <i>time</i>. By default, all statistics files will be read. <i>time</i> should be in the same format taken by &#8211;restore-as-of. (See <code>TIME FORMATS</code> in the rdiff-backup man page for details.)</dd>
+<dd> Do not read statistics files older than <i>time</i>. By default, all statistics files will be read. <i>time</i> should be in the same format taken by --restore-as-of. (See <code>TIME FORMATS</code> in the rdiff-backup man page for details.)</dd>
 <dt><code>--end-time</code><i> time</i></dt>
 <dd> Like <code>--begin-time</code> but exclude statistics files later than <i>time</i>.</dd>
 <dt><code>--minimum-ratio</code><i> ratio</i></dt>

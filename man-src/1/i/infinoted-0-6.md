@@ -27,7 +27,7 @@ description: "infinoted – dedicated server for the infinote protocol (e.g. Gob
 <dt><code>-c</code>, <code>--certificate-file</code>=<i>CERTIFICATE-FILE</i></dt>
 <dd>The server&#8217;s certificate</dd>
 <dt><code>--certificate-chain</code></dt>
-<dd>The certificate chain to the root certificate, if not included in the file given in &#8211;certificate-file.</dd>
+<dd>The certificate chain to the root certificate, if not included in the file given in --certificate-file.</dd>
 <dt><code>--create-key</code></dt>
 <dd>Creates a new random private key</dd>
 <dt><code>--create-certificate</code></dt>
@@ -39,7 +39,7 @@ description: "infinoted – dedicated server for the infinote protocol (e.g. Gob
 <dt><code>-r</code>, <code>--root-directory</code>=<i>DIRECTORY</i></dt>
 <dd>A directory to save the document tree into in infinoted-xml format. This is the location where the tree is kept persistently so that it is available again after server restart. Usually, documents are saved in this tree 60 seconds after the last user left the session. In addition to this, when the autosave plugin is enabled, it is possible to save sessions into the tree periodically. The default directory is ~/.infinote.</dd>
 <dt><code>--plugins</code>=<i>PLUGIN</i></dt>
-<dd>Additional plugin to load. Repeat the option on the command-line to specify multiple plugins and semi-colons in the configuration file. Plugin options can be configured in the configuration file (one section for each plugin), or with the &#8211;plugin-parameter option.</dd>
+<dd>Additional plugin to load. Repeat the option on the command-line to specify multiple plugins and semi-colons in the configuration file. Plugin options can be configured in the configuration file (one section for each plugin), or with the --plugin-parameter option.</dd>
 <dt><code>--plugin-parameter</code>=<i>PLUGIN:KEY:VALUE</i></dt>
 <dd>Sets the option KEY for plugin PLUGIN to the given VALUE. Normally, plugin options are specified in the configuration file, but this command line option allows one to set or override plugin options on the command line.</dd>
 <dt><code>-P</code>, <code>--password</code>=<i>PASSWORD</i></dt>

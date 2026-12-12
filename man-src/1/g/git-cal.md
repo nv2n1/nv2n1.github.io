@@ -18,15 +18,15 @@ git - cal git - cal-- period = &lt;1..12, -1.. - 11&gt;
 </code></pre>
 <h3>OPTIONS</h3>
 <dl>
-<dt>&#8211;ansi</dt>
+<dt>--ansi</dt>
 <dd> Display activity using ANSI colors</dd>
-<dt>&#8211;ascii</dt>
+<dt>--ascii</dt>
 <dd> Display activity using ASCII characters instead of ANSI colors.</dd>
-<dt>&#8211;author=&lt;author&gt;</dt>
+<dt>--author=&lt;author&gt;</dt>
 <dd> View commits of a particular author.</dd>
-<dt>&#8211;period|p=&lt;n&gt;</dt>
+<dt>--period|p=&lt;n&gt;</dt>
 <dd> Do not show the entire year:</dd>
-<dt>&#8211;unicode</dt>
+<dt>--unicode</dt>
 <dd> Display activity using unicode characters</dd>
 <dl>
 <dl>
@@ -34,7 +34,7 @@ git - cal git - cal-- period = &lt;1..12, -1.. - 11&gt;
 <dd> Shows only one month (1=Jan .. 12=Dec)</dd>
 <dt>n = -1 to -11</dt>
 <dd> Shows the last n months (and the current month)</dd>
-<dt>&#8211;help|?</dt>
+<dt>--help|?</dt>
 <dd> Print this message.</dd></dl>
 </dl>
 <dl>

@@ -9,7 +9,7 @@ description: "isnsadm – iSNS client utility"
 
 <p>isnsadm &#8211; iSNS client utility</p>
 <h2>Synopsis</h2>
-<p><code>isnsadm</code> [<i>options&#8230;</i>] &#8211;register<i> object&#8230;</i> <code>isnsadm</code> [<code>&#8230;</code>] &#8211;query<i> attr</i>[=<i>value</i>] <code>isnsadm</code> [<code>&#8230;</code>] &#8211;deregister<i> attr=value</i> <code>isnsadm</code> [<code>&#8230;</code>] &#8211;list<i> type attr=value</i> <code>isnsadm</code> [<code>&#8230;</code>] &#8211;dd-register<i> attr=value</i> <code>isnsadm</code> [<code>&#8230;</code>] &#8211;enroll<i> client-name attr=value</i> <code>isnsadm</code> [<code>&#8230;</code>] &#8211;edit-policy<i> attr=value</i> </p>
+<p><code>isnsadm</code> [<i>options&#8230;</i>] --register<i> object&#8230;</i> <code>isnsadm</code> [<code>&#8230;</code>] --query<i> attr</i>[=<i>value</i>] <code>isnsadm</code> [<code>&#8230;</code>] --deregister<i> attr=value</i> <code>isnsadm</code> [<code>&#8230;</code>] --list<i> type attr=value</i> <code>isnsadm</code> [<code>&#8230;</code>] --dd-register<i> attr=value</i> <code>isnsadm</code> [<code>&#8230;</code>] --enroll<i> client-name attr=value</i> <code>isnsadm</code> [<code>&#8230;</code>] --edit-policy<i> attr=value</i> </p>
 <h2>Description</h2>
 <p><code>Isnsadm</code> is a command line utility for interacting with an iSNS server. It operates in one of several modes, which are mutually exclusive. Currently, <code>isnsadm</code> supports registration, query, and deregistration.</p>
 <h2>Options</h2>

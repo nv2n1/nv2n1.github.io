@@ -14,7 +14,7 @@ description: "sane-gphoto2 – SANE backend for gphoto2 supported cameras"
 <h2>Device Names</h2>
 <p>The current version of the backend only allows one camera to be connected. The device name is always &quot;0&quot;.</p>
 <h2>Configuration</h2>
-<p>The contents of the <i>gphoto2.conf</i> specify the characteristics of the camera to be used. Resolutions (high resolution, low resolution, and thumbnail size) are required since they are needed by the sane frontends, but can&#8217;t be obtained through the gphoto2 interface. Valid ports and cameras can be obtained by <i>gphoto2 &#8211;list-cameras</i> and <i>gphoto2 &#8211;list-ports.</i> </p>
+<p>The contents of the <i>gphoto2.conf</i> specify the characteristics of the camera to be used. Resolutions (high resolution, low resolution, and thumbnail size) are required since they are needed by the sane frontends, but can&#8217;t be obtained through the gphoto2 interface. Valid ports and cameras can be obtained by <i>gphoto2 --list-cameras</i> and <i>gphoto2 --list-ports.</i> </p>
 <p> The <code>dumpinquiry</code> line causes some information about the camera to be printed. </p>
 <p> Empty lines and lines starting with a hash mark (#) are ignored. A sample configuration file is shown below: </p>
 <p> The <code>topfolder</code> line specifies the &quot;fixed&quot; part of the file path. For example, on the Kodak DC-240, files are stored in the directory <i>/DCIM/100DC240.</i> The <i>/DCIM</i> portion is constant, but 100DC240 will change and must be read from the camera. In this case, the line would read &quot;topfolder=/DCIM&quot; </p>

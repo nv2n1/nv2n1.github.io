@@ -9,7 +9,7 @@ description: "scsi_start – start one or more SCSI disks"
 
 <p>scsi_start &#8211; start one or more SCSI disks</p>
 <h2>Synopsis</h2>
-<p><code>scsi_start</code> [<i>&#8211;help</i>] [<i>&#8211;verbose</i>] [<i>&#8211;wait</i>] <i>DEVICE</i> [<i>DEVICE</i>]*</p>
+<p><code>scsi_start</code> [<i>--help</i>] [<i>--verbose</i>] [<i>--wait</i>] <i>DEVICE</i> [<i>DEVICE</i>]*</p>
 <h2>Description</h2>
 <p>This bash shell script calls the sg_start utility on each given <i>DEVICE</i>. The purpose is to spin up (start) each given <i>DEVICE</i>.</p>
 <h2>Options</h2>
@@ -22,7 +22,7 @@ description: "scsi_start – start one or more SCSI disks"
 <dt><code>-w</code>, <code>--wait</code></dt>
 <dd>wait for the spin up (start) on each given <i>DEVICE</i> to complete. The default action is to do each start in immediate mode.</dd></dl>
 <h2>Notes</h2>
-<p>If a large number of disks are spun up at the same time (i.e. without the <i>&#8211;wait</i> option) then the power supply may be overloaded.</p>
+<p>If a large number of disks are spun up at the same time (i.e. without the <i>--wait</i> option) then the power supply may be overloaded.</p>
 <h2>Exit Status</h2>
 <p>The exit status of this script is 0 when it is successful. Otherwise the exit status is that of the last sg_start utility called. See the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
 <h2>Authors</h2>

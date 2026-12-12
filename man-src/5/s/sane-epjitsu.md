@@ -24,7 +24,7 @@ description: "sane-epjitsu – SANE backend for Epson-based Fujitsu USB scanners
 <p> <code>resolution</code>,<code>y-resolution</code></p>
 <dl>
 <dd>Controls scan resolution. Setting <code>--resolution</code> also sets <code>--y-resolution, though this behavior is overridden by some frontends.</code></dd></dl>
-<p> Other options will be available based on the capabilities of the scanner. Use <i>&#8216;scanimage &#8211;help&#8217;</i> to get a list. Be aware that some options may appear only when another option has been set, and that advanced options may be hidden by the frontend.</p>
+<p> Other options will be available based on the capabilities of the scanner. Use <i>&#8216;scanimage --help&#8217;</i> to get a list. Be aware that some options may appear only when another option has been set, and that advanced options may be hidden by the frontend.</p>
 <h2>Configuration File</h2>
 <p>The configuration file <i>/etc/sane.d/epjitsu.conf</i> is used to tell the backend how to look for scanners, and provide options controlling the operation of the backend. This file is read each time the frontend asks the backend for a list of scanners, generally only when the frontend starts. If the configuration file is missing, the backend will not work. </p>
 <p> Scanners can be specified in the configuration file in two ways: </p>

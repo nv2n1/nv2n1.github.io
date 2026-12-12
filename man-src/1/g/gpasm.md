@@ -18,17 +18,17 @@ description: "gpasm – GNU PIC assembler"
 <h2>OPTIONS</h2>
 <p> Below is a summary of the <code>gpasm</code> options. <code>gpasm</code> options always supersede any settings in the source code.</p>
 <dl>
-<dt><code>-a FMT,</code> &#8211;hex-format FMT</dt>
+<dt><code>-a FMT,</code> --hex-format FMT</dt>
 <dd> GPASM supports inhx8m, inhx8s, inhx16, and inhx32 hex file formats. This option controls which hex file format is used. The default is inhx32.</dd>
-<dt><code>-c</code>, &#8211;object</dt>
+<dt><code>-c</code>, --object</dt>
 <dd> Output a relocatable object (new COFF format).</dd>
-<dt><code>-C</code>, &#8211;old-coff</dt>
+<dt><code>-C</code>, --old-coff</dt>
 <dd> Output a relocatable object (old COFF format).</dd>
 <dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Output debug messages.</dd>
-<dt><code>-D SYM=VAL,</code> &#8211;define SYM=VAL</dt>
+<dt><code>-D SYM=VAL,</code> --define SYM=VAL</dt>
 <dd> Define SYM with value VAL. This is equivalent to placing &quot;#define SYM VAL&quot; in the source.</dd>
-<dt><code>-e [ON|OFF],</code> &#8211;expand [ON|OFF]</dt>
+<dt><code>-e [ON|OFF],</code> --expand [ON|OFF]</dt>
 <dd> Macro expansion in the listing file is controlled using the EXPAND and NOEXPAND directives. This option can force either directive to be ignored. When &quot;ON&quot; is selected the macros are always expanded regardless of the presence of NOEXPAND. Likewise, &quot;OFF&quot; will force macros not to be expanded.</dd>
 <dt><code>-g</code>, <code>--debug-info</code></dt>
 <dd> Use debug directives for COFF.</dd>
@@ -36,37 +36,37 @@ description: "gpasm – GNU PIC assembler"
 <dd> Show the usage message and exit.</dd>
 <dt><code>-i</code>, <code>--ignore-case</code></dt>
 <dd> All user defined symbols and macros are case sensitive. This option makes them case insensitive.</dd>
-<dt><code>-I DIR,</code> &#8211;include DIR</dt>
+<dt><code>-I DIR,</code> --include DIR</dt>
 <dd> The top level assembly file is passed to gpasm as an argument. This file can contain INCLUDE directives. These directives open the specified file and then its contents are assembled. GPASM searches for these files in the local directory. If the file is not located, the default header path is checked. Finally, all paths specified using this argument are searched.</dd>
 <dt><code>-l[12[ce]|14[ce]|16[ce]]</code>, <code>--list-chips[=([12[ce]|14[ce]|16[ce]])]</code></dt>
 <dd> List supported processors based on various aspects.</dd>
-<dt><code>-L</code>, &#8211;force-list</dt>
+<dt><code>-L</code>, --force-list</dt>
 <dd> Ignore NOLIST directives. This forces gpasm to print every line assembled in the list file output.</dd>
-<dt><code>-m</code>, &#8211;dump</dt>
+<dt><code>-m</code>, --dump</dt>
 <dd> Upon completion of the final pass of assembly, display the contents of instruction memory.</dd>
 <dt><code>--mpasm-compatible</code></dt>
 <dd> This option sets the MPASM compatibility mode.</dd>
-<dt><code>-M</code>, &#8211;deps</dt>
+<dt><code>-M</code>, --deps</dt>
 <dd> Output a dependency file.</dd>
-<dt><code>-n</code>, &#8211;dos</dt>
+<dt><code>-n</code>, --dos</dt>
 <dd> By default, gpasm generates hex files using ISO format. However, some device programmers required a DOS formatted file. This option will cause gpasm to generate a DOS formatted hex file.</dd>
-<dt><code>-o FILE,</code> &#8211;output FILE</dt>
+<dt><code>-o FILE,</code> --output FILE</dt>
 <dd> Alternate name of the output file.</dd>
-<dt><code>-p PROC,</code> &#8211;processor PROC</dt>
+<dt><code>-p PROC,</code> --processor PROC</dt>
 <dd> Select the processor.</dd>
-<dt><code>-P FILE,</code> &#8211;preprocess FILE</dt>
+<dt><code>-P FILE,</code> --preprocess FILE</dt>
 <dd> Write preprocessed asm file to FILE.</dd>
-<dt><code>-q</code>, &#8211;quiet</dt>
+<dt><code>-q</code>, --quiet</dt>
 <dd> Suppress anything sent to standard output.</dd>
-<dt><code>-r RADIX,</code> &#8211;radix RADIX</dt>
+<dt><code>-r RADIX,</code> --radix RADIX</dt>
 <dd> The supported radices are BIN, DEC, OCT, and HEX. The default is HEX.</dd>
-<dt><code>-u</code>, &#8211;absolute</dt>
+<dt><code>-u</code>, --absolute</dt>
 <dd> Use absolute paths.</dd>
-<dt><code>-v</code>, &#8211;version</dt>
+<dt><code>-v</code>, --version</dt>
 <dd> Show the version information and exit.</dd>
-<dt><code>-w [0|1|2],</code> &#8211;warning [0|1|2]</dt>
+<dt><code>-w [0|1|2],</code> --warning [0|1|2]</dt>
 <dd> This option sets the message level. &quot;0&quot; is the default. It will allow all messages, warnings, and errors to be reported. &quot;1&quot; will suppress the messages. &quot;2&quot; will suppress the messages and warnings.</dd>
-<dt><code>-y</code>, &#8211;extended</dt>
+<dt><code>-y</code>, --extended</dt>
 <dd> Enable 18xx extended mode.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gputils/">gputils</a></code>(1)</p>

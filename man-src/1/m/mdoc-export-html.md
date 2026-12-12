@@ -26,7 +26,7 @@ description: "mdoc export-html – Convert mdoc(5) XML to HTML."
 <dd> Write the created files within directory <i>DIRECTORY</i>.</dd>
 <dt><code>--template</code>=<i>FILE</i></dt>
 <dd> An XSLT file to use to generate the created files. </dd>
-<p> If not specified, uses the template produced by <i>&#8211;dump-template</i>. </p>
+<p> If not specified, uses the template produced by <i>--dump-template</i>. </p>
 <p> See the <i>TEMPLATE FORMAT</i> section below for more information.</p>
 <dt><code>--with-profile</code>=<i>PROFILE</i></dt>
 <dd> Only process types and members within the .NET profile <i>PROFILE</i>. May be specified multiple times. If not specified, all types and members, regardless of version, are processed. </dd>
@@ -59,7 +59,7 @@ description: "mdoc export-html – Convert mdoc(5) XML to HTML."
     &lt;Copyright&gt;Documentation Copyright&lt;/Copyright&gt;
   &lt;/Page&gt;
 </pre>
-<p> The generated HTML also makes use of several CSS classes. You can either use the <i>create-default-style</i> named template found within the <i>&#8211;default-template</i> output to generate these classes, or explicitly define the following CSS classes:</p>
+<p> The generated HTML also makes use of several CSS classes. You can either use the <i>create-default-style</i> named template found within the <i>--default-template</i> output to generate these classes, or explicitly define the following CSS classes:</p>
 <dl>
 <dl>
 <dt><i>.CollectionTitle</i></dt>

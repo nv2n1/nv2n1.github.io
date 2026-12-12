@@ -15,14 +15,14 @@ description: "cinder – Client for OpenStack Block Storage API"
 <p> <code>cinder help</code> &lt;command&gt;</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>cinder</code> command line utility interacts with OpenStack Block Storage Service (Cinder). </p>
-<p> In order to use the CLI, you must provide your OpenStack username, password, project (historically called tenant), and auth endpoint. You can use configuration options <i>&#8211;os-username</i>, <i>&#8211;os-password</i>, <i>&#8211;os-tenant-name</i> or <i>&#8211;os-tenant-id</i>, and <i>&#8211;os-auth-url</i> or set corresponding environment variables: </p>
+<p> In order to use the CLI, you must provide your OpenStack username, password, project (historically called tenant), and auth endpoint. You can use configuration options <i>--os-username</i>, <i>--os-password</i>, <i>--os-tenant-name</i> or <i>--os-tenant-id</i>, and <i>--os-auth-url</i> or set corresponding environment variables: </p>
 <pre>
 export OS_USERNAME=user
 export OS_PASSWORD=pass
 export OS_TENANT_NAME=myproject
 export OS_AUTH_URL=<a rel="nofollow" href="http://auth.example.com:5000/v2.0">http://auth.example.com:5000/v2.0</a>
 </pre>
-<p> You can select an API version to use by <i>&#8211;os-volume-api-version</i> option or by setting corresponding environment variable: </p>
+<p> You can select an API version to use by <i>--os-volume-api-version</i> option or by setting corresponding environment variable: </p>
 <pre>
 export OS_VOLUME_API_VERSION=2
 </pre>

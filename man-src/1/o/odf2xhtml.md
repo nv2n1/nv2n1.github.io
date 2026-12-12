@@ -16,7 +16,7 @@ description: "odf2xhtml – Convert ODF to HTML"
 <dd>is a program that will create a webpage (.html) from the input file and will write the webpage to stdout. </dd>
 <p> &quot;Path&quot; is assumed to be an OpenDocument file of text, spreadsheet or presentation type.</p>
 <h2>Options</h2>
-<p> -p, &#8211;plain</p>
+<p> -p, --plain</p>
 <dl>
 <dd> The -p flag will generate HTML without CSS.</dd></dl>
 <h2>Example</h2>

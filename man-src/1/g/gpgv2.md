@@ -27,7 +27,7 @@ description: "gpgv2 – Verify OpenPGP signatures"
 <dt><code>-q</code></dt>
 <dd> Try to be as quiet as possible. </dd>
 <dt><code>--keyring </code><i>file</i></dt>
-<dd> Add <i>file</i> to the list of keyrings. If <i>file</i> begins with a tilde and a slash, these are replaced by the HOME directory. If the filename does not contain a slash, it is assumed to be in the home-directory (&quot;~/.gnupg&quot; if &#8211;homedir is not used). </dd>
+<dd> Add <i>file</i> to the list of keyrings. If <i>file</i> begins with a tilde and a slash, these are replaced by the HOME directory. If the filename does not contain a slash, it is assumed to be in the home-directory (&quot;~/.gnupg&quot; if --homedir is not used). </dd>
 <dt><code>--status-fd </code><i>n</i></dt>
 <dd> Write special status strings to the file descriptor <i>n</i>. See the file DETAILS in the documentation for a listing of them. </dd>
 <dt><code>--logger-fd n</code></dt>

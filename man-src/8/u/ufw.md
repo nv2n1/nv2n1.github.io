@@ -184,7 +184,7 @@ description: "ufw – program for managing a netfilter firewall"
 <p> After creating or editing an application profile, users can run: </p>
 <p>&nbsp;&nbsp;ufw app update&nbsp;&lt;name&gt; </p>
 <p> This command will automatically update the firewall with updated profile information. If specify &#8216;all&#8217; for name, then all the profiles will be updated. To update a profile and add a new rule to the firewall automatically, users can run: </p>
-<p>&nbsp;&nbsp;ufw app update &#8211;add-new&nbsp;&lt;name&gt; </p>
+<p>&nbsp;&nbsp;ufw app update --add-new&nbsp;&lt;name&gt; </p>
 <p> The behavior of the <code>update --add-new</code> command can be configured using: </p>
 <p>&nbsp;&nbsp;ufw app default&nbsp;&lt;policy&gt; </p>
 <p> The default application policy is <code>skip</code>, which means that the <code>update --add-new</code> command will do nothing. Users may also specify a policy of <code>allow</code> or <code>deny</code> so the <code>update --add-new</code> command may automatically update the firewall. <code>WARNING:</code> it may be a security to risk to use a default <code>allow</code> policy for application profiles. Carefully consider the security ramifications before using a default <code>allow</code> policy.</p>

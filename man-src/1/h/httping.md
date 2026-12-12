@@ -131,7 +131,7 @@ description: "httping – measure the latency and throughput of a webserver"
 <dt><code>--slow-log x</code></dt>
 <dd> When the duration is x or more, show ping line in the slow log window (the middle window).</dd>
 <dt><code>--threshold-red x</code></dt>
-<dd> If the measured threshold is higher than x (and -Y is given), then the shown value is colored red. If you also use &#8211;threshold-yellow, then this value must be bigger.</dd>
+<dd> If the measured threshold is higher than x (and -Y is given), then the shown value is colored red. If you also use --threshold-yellow, then this value must be bigger.</dd>
 <dt><code>--threshold-yellow x</code></dt>
 <dd> If the measured threshold is higher than x (and -Y is given), then the shown value is colored yellow.</dd>
 <dt><code>--threshold-show x</code></dt>
@@ -146,7 +146,7 @@ description: "httping – measure the latency and throughput of a webserver"
 <h2>OUTPUT</h2>
 <p> In split mode (-S) something like &quot;time=0.08+24.09+23.17+15.64+0.02=62.98 ms&quot; is shown. The first value is the time it took to resolve the hostname (or &#8216;n/a&#8217; if it did not resolve in this iteration, e.g. in &quot;resolve once&quot; (-r) mode), then the time it took to connect (or -1 for example in persistent connection (-Q, HTTP v1.1), after that the time it took to put the request on the wire, then the time it took for the HTTP server to process the request and send it back and lastly the time it took to close the connection. </p>
 <h2>GRAPH</h2>
-<p> The graph in the ncurses uses colors to encode a meaning. Green: value is less than 1 block. Red: the value did not fit in the graph. Blue: the value was limitted by &#8211;graph-limit. Cyan: no measurement for that point in time. </p>
+<p> The graph in the ncurses uses colors to encode a meaning. Green: value is less than 1 block. Red: the value did not fit in the graph. Blue: the value was limitted by --graph-limit. Cyan: no measurement for that point in time. </p>
 <h2>KEYS</h2>
 <p> Press &lt;CTRL&gt; + &lt;c&gt; to exit the program. It will display a summary of what was measured. In the ncurses gui, press &lt;CTRL&gt; + &lt;l&gt; to forcibly redraw the screen. Press &#8216;H&#8217; to halt the graphs (and again to continue). Press &#8216;q&#8217; to stop the program (&lt;CTRL&gt; + &lt;c&gt; will work too). </p>
 <h2>EXAMPLES</h2>

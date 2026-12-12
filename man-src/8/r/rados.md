@@ -36,7 +36,7 @@ description: "rados – rados object storage utility"
 <dd>Show utilization statistics, including disk usage (bytes) and object counts, over the entire system and broken down by pool.</dd>
 <dt><code>mkpool</code> <i>foo</i></dt>
 <dd>Create a pool with name foo.</dd>
-<dt><code>rmpool</code> <i>foo</i> [ <i>foo</i> &#8211;yes-i-really-really-mean-it ]</dt>
+<dt><code>rmpool</code> <i>foo</i> [ <i>foo</i> --yes-i-really-really-mean-it ]</dt>
 <dd>Delete the pool foo (and all its data)</dd></dl>
 <h2>Pool Specific Commands</h2>
 <dl>
@@ -50,14 +50,14 @@ description: "rados – rados object storage utility"
 <dd>List objects in given pool and write to outfile.</dd>
 <dt><code>lssnap</code></dt>
 <dd>List snapshots for given pool.</dd>
-<dt><code>clonedata</code> <i>srcname</i> <i>dstname</i> &#8211;object-locator <i>key</i></dt>
+<dt><code>clonedata</code> <i>srcname</i> <i>dstname</i> --object-locator <i>key</i></dt>
 <dd>Clone object byte data from <i>srcname</i> to <i>dstname</i>. Both objects must be stored with the locator key <i>key</i> (usually either <i>srcname</i> or <i>dstname</i>). Object attributes and omap keys are not copied or cloned.</dd>
 <dt><code>mksnap</code> <i>foo</i></dt>
 <dd>Create pool snapshot named <i>foo</i>.</dd>
 <dt><code>rmsnap</code> <i>foo</i></dt>
 <dd>Remove pool snapshot named <i>foo</i>.</dd>
 <dt><code>bench</code> <i>seconds</i> <i>mode</i> [ -b <i>objsize</i> ] [ -t <i>threads</i> ]</dt>
-<dd>Benchmark for <i>seconds</i>. The mode can be <i>write</i>, <i>seq</i>, or <i>rand</i>. <i>seq</i> and <i>rand</i> are read benchmarks, either sequential or random. Before running one of the reading benchmarks, run a write benchmark with the <i>&#8211;no-cleanup</i> option. The default object size is 4 MB, and the default number of simulated threads (parallel writes) is 16. </dd>
+<dd>Benchmark for <i>seconds</i>. The mode can be <i>write</i>, <i>seq</i>, or <i>rand</i>. <i>seq</i> and <i>rand</i> are read benchmarks, either sequential or random. Before running one of the reading benchmarks, run a write benchmark with the <i>--no-cleanup</i> option. The default object size is 4 MB, and the default number of simulated threads (parallel writes) is 16. </dd>
 <p> <code>cleanup</code></p>
 <dt><code>listomapkeys</code> <i>name</i></dt>
 <dd>List all the keys stored in the object map of object name.</dd>

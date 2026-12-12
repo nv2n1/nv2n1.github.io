@@ -14,7 +14,7 @@ description: "snmpcmd – options and behaviour common to most of the Net-SNMP c
 <h2>DESCRIPTION</h2>
 <p> This manual page describes the common options for the SNMP commands: <code>snmpbulkget</code>, <code>snmpbulkwalk</code>, <code>snmpdelta</code>, <code>snmpget</code>, <code>snmpgetnext</code>, <code>snmpnetstat</code>, <code>snmpset</code>, <code>snmpstatus</code>, <code>snmptable</code>, <code>snmptest</code>, <code>snmptrap</code>, <code> snmpdf,</code> snmpusm ,<code> snmpwalk .</code> The command line applications use the SNMP protocol to communicate with an SNMP capable network entity, an agent. Individual applications typically (but not necessarily) take additional parameters that are given after the agent specification. These parameters are documented in the manual pages for each application.</p>
 <h2>COMMAND-LINE CONFIG OPTIONS</h2>
-<p> In addition to the options described in this manual page, all of the tokens described in the <i>snmp.conf</i> and other .conf manual pages can be used on the command line of Net-SNMP applications as well by prefixing them with &quot;&#8211;&quot;. EG, specifying <i>&#8211;dontLoadHostConfig=true</i> on the command line will turn of loading of the host specific configuration files. </p>
+<p> In addition to the options described in this manual page, all of the tokens described in the <i>snmp.conf</i> and other .conf manual pages can be used on the command line of Net-SNMP applications as well by prefixing them with &quot;&#8211;&quot;. EG, specifying <i>--dontLoadHostConfig=true</i> on the command line will turn of loading of the host specific configuration files. </p>
 <p> The snmp.conf file settings and the double-dash arguments over-ride the single-dash arguments. So it&#8217;s important to note that if single-dash arguments aren&#8217;t working because you have settings in the <i>snmp.conf</i> file that conflict with them then you&#8217;ll need to use the longer-form double-dash arguments to successfully trump the <i>snmp.conf</i> file settings.</p>
 <h2>Generic Options</h2>
 <p> Thes options control how the Net-SNMP commands behave regardless of what version of SNMP you are using. See further below for options that control specific versions or sub-modules of the SNMP protocol.</p>
@@ -143,7 +143,7 @@ description: "snmpcmd – options and behaviour common to most of the Net-SNMP c
 <dt><i>dtls:hostname:10161</i></dt>
 <dd> Connects using SNMP over DTLS or TLS as documented by the ISMS working group (RFCs not yet published as of this date). This will require (and automatically ensures) that the TSM security model is in use. You&#8217;ll also need to set up trust paths for the certificates presented by the server (see above for descriptions of this).</dd>
 <dt><i>ssh:hostname:22</i></dt>
-<dd> Connects using SNMP over SSH as documented by the ISMS working group (RFCs not yet published as of this date). This will require that the TSM security model is in use (&#8211;defSecurityModel=tsm).</dd>
+<dd> Connects using SNMP over SSH as documented by the ISMS working group (RFCs not yet published as of this date). This will require that the TSM security model is in use (--defSecurityModel=tsm).</dd>
 <dt><i>ipx::00D0B7AAE308</i></dt>
 <dd> perform query using IPX datagrams to node number <i>00D0B7AAE308</i> on the default network, and using the default IPX port of 36879 (900F hexadecimal), as suggested in RFC 1906.</dd>
 <dt><i>ipx:0AE43409:00D0B721C6C0/1161</i></dt>

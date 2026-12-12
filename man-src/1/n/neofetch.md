@@ -10,7 +10,7 @@ description: "Neofetch – A fast, highly customizable system info script"
 
 <p> Neofetch &#8211; A fast, highly customizable system info script </p>
 <h2>SYNOPSIS</h2>
-<p> <code>neofetch</code> <i>func_name &#8211;option &quot;value&quot; &#8211;option &quot;value&quot;</i></p>
+<p> <code>neofetch</code> <i>func_name --option &quot;value&quot; --option &quot;value&quot;</i></p>
 <h2>DESCRIPTION</h2>
 <p> Neofetch is a CLI system information tool written in BASH. Neofetch displays information about your system next to an image, your OS logo, or any ASCII file of your choice. </p>
 <p> NOTE: Every launch flag has a config option.</p>
@@ -28,7 +28,7 @@ description: "Neofetch – A fast, highly customizable system info script"
 &#8217; read <code>-d</code> &quot;&quot; <code>-ra</code> info &lt; &lt;(neofetch memory uptime wm)</dd>
 <dd> info=(&quot;${info[@]##*: }&quot;)</dd>
 <dt><code>--disable</code> infoname</dt>
-<dd> Allows you to disable an info line from appearing in the output. &#8216;infoname&#8217; is the function name from the &#8216;print_info()&#8217; function inside the config file. For example: &#8216;info &quot;Memory&quot; memory&#8217; would be &#8216;&#8211;disable memory&#8217;</dd>
+<dd> Allows you to disable an info line from appearing in the output. &#8216;infoname&#8217; is the function name from the &#8216;print_info()&#8217; function inside the config file. For example: &#8216;info &quot;Memory&quot; memory&#8217; would be &#8216;--disable memory&#8217;</dd>
 <dd> NOTE: You can supply multiple args. eg. &#8216;neofetch <code>--disable</code> cpu gpu&#8217;</dd>
 <dt><code>--package_managers</code> on/off</dt>
 <dd> Hide/Show Package Manager names . (on, tiny, off)</dd>

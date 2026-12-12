@@ -10,10 +10,10 @@ description: "euare-instanceprofilelistforrole – List all instance profiles th
 
 <p> euare-instanceprofilelistforrole &#8211; List all instance profiles that use a role</p>
 <h2>SYNOPSIS</h2>
-<p> euare-instanceprofilelistforrole [&#8211;as-account ACCOUNT] [-U URL]</p>
+<p> euare-instanceprofilelistforrole [--as-account ACCOUNT] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID]</dt>
-<dd> [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ROLE</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID]</dt>
+<dd> [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ROLE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> List all instance profiles that use a role</p>
 <h3>positional arguments:</h3>

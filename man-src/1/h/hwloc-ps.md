@@ -33,7 +33,7 @@ description: "hwloc-ps – List currently-running processes or threads that are 
 <p> By default, hwloc-ps lists only those currently-running processes that are bound. If <code>-t</code> is given, processes that are not bound but contain at least one bound thread are also displayed, as well as all their threads. </p>
 <p> hwloc-ps displays process identifier, command-line and binding. The binding may be reported as objects or cpusets. </p>
 <p> By default, process bindings are restricted to the currently available topology. If some processes are bound to processors that are not available to the current process, they are ignored unless <code>--whole-system</code> is given. </p>
-<p> The output is a plain list. If you wish to annotate the hierarchical topology with processes so as to see how they are actual distributed on the machine, you might want to use lstopo &#8211;ps instead (which also only shows processes that are bound). </p>
+<p> The output is a plain list. If you wish to annotate the hierarchical topology with processes so as to see how they are actual distributed on the machine, you might want to use lstopo --ps instead (which also only shows processes that are bound). </p>
 <p> The <i>-a</i> switch can be used to show <i>all</i> processes, if desired.</p>
 <h2>EXAMPLES</h2>
 <p> If a process is bound, it appears in the default output: </p>
@@ -48,13 +48,13 @@ description: "hwloc-ps – List currently-running processes or threads that are 
 <p>&nbsp;&nbsp;4762<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PU:2</p>
 <p>&nbsp;&nbsp;4765<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PU:1</p>
 <p> To display the binding of already running MPI processes (launched by Open MPI) and append their MPI rank (in MPI_COMM_WORLD) to each line: </p>
-<p>&nbsp;$&nbsp;utils/hwloc-ps &#8211;pid-cmd myscript<br/>
+<p>&nbsp;$&nbsp;utils/hwloc-ps --pid-cmd myscript<br/>
 &nbsp;29093<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>L1dCache:0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>myprogram<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>OMPI_COMM_WORLD_RANK=0</p>
 <p>&nbsp;29094<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>L1dCache:2<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>myprogram<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>OMPI_COMM_WORLD_RANK=1</p>
 <p>&nbsp;29095<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>L1dCache:1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>myprogram<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>OMPI_COMM_WORLD_RANK=2</p>
 <p>&nbsp;29096<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>L1dCache:3<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>myprogram<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>OMPI_COMM_WORLD_RANK=3</p>
 <p> where <code>myscript</code> is a bash script doing: </p>
 <p>&nbsp;#!/bin/sh<br/>
-&nbsp;cat&nbsp;/proc/$1/environ 2&gt;/dev/null | xargs &#8211;null &#8211;max-args=1 echo | grep OMPI_COMM_WORLD_RANK </p>
+&nbsp;cat&nbsp;/proc/$1/environ 2&gt;/dev/null | xargs --null --max-args=1 echo | grep OMPI_COMM_WORLD_RANK </p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/7-hwloc/">hwloc</a>(7), lstopo(1), <a href="/docs/linux/man/1-hwloc-calc/">hwloc-calc</a>(1), <a href="/docs/linux/man/1-hwloc-distrib/">hwloc-distrib</a>(1) </p>

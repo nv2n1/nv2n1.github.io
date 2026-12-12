@@ -87,7 +87,7 @@ function cb(g, event, eh, flags, buf, array)-- g is the guestfs handle
  g:delete_event_callback (eh)
 </pre>
 <h2>EXAMPLE 1: CREATE A DISK IMAGE</h2>
-<p>&#8211;Example showing how to create a disk image.</p>
+<p>--Example showing how to create a disk image.</p>
 <p>  local G = require &#8220;guestfs&#8221;</p>
 <p>    local output = &#8220;disk.img&#8221;</p>
 <p>    local g = G.create()</p>
@@ -119,7 +119,7 @@ function cb(g, event, eh, flags, buf, array)-- g is the guestfs handle
                                                                                                                                                                                   etc / resolv.conf into&#8211; the disk image.g : upload(&#8220;/etc/resolv.conf&#8221;, &#8220;/foo/resolv.conf&#8221;)</p>
 <p>                                                                                                                                                                                                                                  &#8212; Because we wrote to the disk and<br/>
                                                                                                                                                      we want to detect write&#8211; errors,<br/>
-        call g : shutdown.You don&#8217;t need to do this: &#8211;g : close will do it implicitly.g : shutdown()</p>
+        call g : shutdown.You don&#8217;t need to do this: --g : close will do it implicitly.g : shutdown()</p>
 <p>                                                                                               &#8212; Note also that handles are automatically closed if they are<br/>
                                                                                            &#8212; reaped by the garbage collector.You only need to call close<br/>
                                                                                            &#8212; if you want to close the handle right away.g : close()</p>

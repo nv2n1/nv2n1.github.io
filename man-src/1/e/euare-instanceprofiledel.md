@@ -10,10 +10,10 @@ description: "euare-instanceprofiledel – Delete an instance profile"
 
 <p> euare-instanceprofiledel &#8211; Delete an instance profile</p>
 <h2>SYNOPSIS</h2>
-<p> euare-instanceprofiledel [-r] [-p] [&#8211;as-account ACCOUNT] [-U URL]</p>
+<p> euare-instanceprofiledel [-r] [-p] [--as-account ACCOUNT] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] IPROFILE</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] IPROFILE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Delete an instance profile</p>
 <h2>DESCRIPTION</h2>

@@ -19,15 +19,15 @@ description: "gnome-session – Start the GNOME desktop environment"
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><i>&#8211;autostart=DIR</i></dt>
-<dd> Start all applications defined in <i>DIR</i>, instead of starting the applications defined in <code>gnome.session</code>, or via the <i>&#8211;session</i> option. Multiple <i>&#8211;autostart</i> options can be passed.</dd>
-<dt><i>&#8211;session=SESSION</i></dt>
+<dt><i>--autostart=DIR</i></dt>
+<dd> Start all applications defined in <i>DIR</i>, instead of starting the applications defined in <code>gnome.session</code>, or via the <i>--session</i> option. Multiple <i>--autostart</i> options can be passed.</dd>
+<dt><i>--session=SESSION</i></dt>
 <dd> Use the applications defined in <code>SESSION.session</code>. If not specified, <code>gnome.session</code> will be used.</dd>
-<dt><i>&#8211;failsafe</i></dt>
+<dt><i>--failsafe</i></dt>
 <dd> Run in fail-safe mode. User-specified applications will not be started.</dd>
-<dt><i>&#8211;debug</i></dt>
+<dt><i>--debug</i></dt>
 <dd> Enable debugging code.</dd>
-<dt><i>&#8211;whale</i></dt>
+<dt><i>--whale</i></dt>
 <dd> Show the fail whale in a dialog for debugging it.</dd></dl>
 <h2>SESSION DEFINITION</h2>
 <p> Sessions are defined in <code>.session</code> files, that are using a .desktop-like format, with the following keys in the <code>GNOME Session</code> group:</p>
@@ -50,14 +50,14 @@ gnome - settings - daemon;
 <dd> This variable is used by session-manager aware clients to contact gnome-session.</dd></dl>
 <p> <code>DISPLAY</code></p>
 <dl>
-<dd> This variable is set to the X display being used by <i>gnome-session</i>. Note that if the <i>&#8211;display</i> option is used this might be different from the setting of the environment variable when gnome-session is invoked.</dd></dl>
+<dd> This variable is set to the X display being used by <i>gnome-session</i>. Note that if the <i>--display</i> option is used this might be different from the setting of the environment variable when gnome-session is invoked.</dd></dl>
 <h2>FILES</h2>
 <p> <code>$XDG_CONFIG_HOME/config/autostart</code> <code>$XDG_CONFIG_DIRS/config/autostart</code> <code>/usr/share/gnome/autostart</code></p>
 <dl>
 <dd> The applications defined in those directories will be started on login. <i><a href="/docs/linux/man/1-gnome-session-properties/">gnome-session-properties</a>(1)</i> can be used to easily configure them.</dd></dl>
 <p> <code>$XDG_CONFIG_HOME/gnome-session/sessions</code> <code>$XDG_CONFIG_DIRS/gnome-session/sessions</code> <code>$XDG_DATA_DIRS/gnome-session/sessions</code></p>
 <dl>
-<dd> These directories contain the <code>.session</code> files that can be used with the <i>&#8211;session</i> option.</dd></dl>
+<dd> These directories contain the <code>.session</code> files that can be used with the <i>--session</i> option.</dd></dl>
 <p> <code>$XDG_CONFIG_HOME/gnome-session/saved-session</code></p>
 <dl>
 <dd> This directory contains the list of applications of the saved session.</dd></dl>

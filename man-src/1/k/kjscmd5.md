@@ -11,7 +11,7 @@ description: "kjscmd5 – Frameworks KJSEmbed interpreter"
 <p> kjscmd5 &#8211; Frameworks KJSEmbed interpreter </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>kjscmd5</code> [&#8211;help] [[-e] | [&#8211;exec]] [[-i] | [-interactive]] [file]</dt></dl>
+<dt> <code>kjscmd5</code> [--help] [[-e] | [--exec]] [[-i] | [-interactive]] [file]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>kjscmd5</code></p>
 <dd>is a tool for launching KJSEmbed scripts from the command line. It will run the scripts contained in the named <i>file</i> using KJSEmbed. It does not accept &#8211; (stdin) as a <i>file</i>.</dd>

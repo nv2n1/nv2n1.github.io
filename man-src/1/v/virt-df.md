@@ -19,12 +19,12 @@ description: "virt-df – Display free space on virtual filesystems"
 virt - df[--options] - d domname virt - df[--options] - a disk.img[-a disk.img...]
 </code></pre>
 <p> Old style: </p>
-<p>virt &#8211; df[&#8211;options] domname virt &#8211; df[&#8211;options] disk.img[disk.img&#8230;]</p>
+<p>virt &#8211; df[--options] domname virt &#8211; df[--options] disk.img[disk.img&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <tt>&quot;virt-df&quot;</tt> is a command line tool to display free space on virtual machine filesystems. Unlike other tools, it doesn&#8217;t just display the size of disk allocated to a virtual machine, but can look inside disk images to see how much space is really being used. </p>
 <p> If used without any <i>-a</i> or <i>-d</i> arguments, <tt>&quot;virt-df&quot;</tt> checks with libvirt to get a list of all active and inactive guests, and performs a <tt>&quot;df&quot;</tt>-type operation on each one in turn, printing out the results. </p>
 <p> If any <i>-a</i> or <i>-d</i> arguments are specified, <tt>&quot;virt-df&quot;</tt> performs a <tt>&quot;df&quot;</tt>-type operation on either the single named libvirt domain, or on the disk image(s) listed on the command line (which must all belong to a single VM). <code>In this mode (with arguments), </code>&quot;virt-df&quot;<code> will only work for a single guest</code>. If you want to run on multiple guests, then you have to invoke <tt>&quot;virt-df&quot;</tt> multiple times. </p>
-<p> Use the <i>&#8211;csv</i> option to get a format which can be easily parsed by other programs. Other options are similar to the standard <i><a href="/docs/linux/man/1-df/">df</a></i>(1) command.</p>
+<p> Use the <i>--csv</i> option to get a format which can be easily parsed by other programs. Other options are similar to the standard <i><a href="/docs/linux/man/1-df/">df</a></i>(1) command.</p>
 <h2>EXAMPLES</h2>
 <p> Show disk usage for a single libvirt guest called <tt>&quot;F14x64&quot;</tt>. Make the output human-readable: </p>
 <pre>
@@ -54,7 +54,7 @@ virt - df[--options] - d domname virt - df[--options] - a disk.img[-a disk.img..
 <dt><code>-a</code> file</dt>
 <dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
+<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option.</p>
 <dt><code>-a </code><code>URI</code></dt>
 <dt><code>--add </code><code>URI</code></dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
@@ -69,7 +69,7 @@ virt - df[--options] - d domname virt - df[--options] - a disk.img[-a disk.img..
 <dd> Add all the disks from the named libvirt guest. Domain UUIDs can be used instead of names.</dd>
 <dt><code>--format=raw|qcow2|..</code></dt>
 <dt><code>--format</code></dt>
-<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
+<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
  virt-df --format=raw -a disk.img
@@ -83,7 +83,7 @@ virt - df[--options] - d domname virt - df[--options] - a disk.img[-a disk.img..
 <dt><code>-h</code></dt>
 <dt><code>--human-readable</code></dt>
 <dd> Print sizes in human-readable format. </dd>
-<p> You are not allowed to use <i>-h</i> and <i>&#8211;csv</i> at the same time.</p>
+<p> You are not allowed to use <i>-h</i> and <i>--csv</i> at the same time.</p>
 <dt><code>-i</code></dt>
 <dt><code>--inodes</code></dt>
 <dd> Print inodes instead of blocks.</dd>

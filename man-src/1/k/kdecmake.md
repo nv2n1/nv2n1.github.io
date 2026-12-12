@@ -1087,7 +1087,7 @@ Create the handbook from the docbookfile(using meinproc4)<br/>
    PKG_CONFIG_EXECUTABLE    ... pathname of the pkg-config program
    &lt;PREFIX&gt;_FOUND           ... set to 1 if module(s) exist
 </pre>
-<p> For the following variables two sets of values exist; first one is the common one and has the given PREFIX. The second set contains flags which are given out when pkgconfig was called with the &#8216;&#8211;static&#8217; option. </p>
+<p> For the following variables two sets of values exist; first one is the common one and has the given PREFIX. The second set contains flags which are given out when pkgconfig was called with the &#8216;--static&#8217; option. </p>
 <pre>
    &lt;XPREFIX&gt;_LIBRARIES      ... only the libraries (w/o the '-l')
    &lt;XPREFIX&gt;_LIBRARY_DIRS   ... the paths of the libraries (w/o the '-L')
@@ -1845,7 +1845,7 @@ NEPOMUK_ADD_ONTOLOGY_CLASSES(&lt;sources - var&gt;[FAST]
                                                                       [CLASSES&lt;class1&gt;[&lt;class2&gt;...]]
                                                                       [VISIBILITY&lt;visibility - name&gt;])
 </code></pre>
-<p> If FAST is specified the rcgen parameter &#8211;fast will be used which results in resource classes not based on Nepomuk::Resource but on a custom class which does not perform any checks and simply writes the data to Nepomuk (hence the name fast). </p>
+<p> If FAST is specified the rcgen parameter --fast will be used which results in resource classes not based on Nepomuk::Resource but on a custom class which does not perform any checks and simply writes the data to Nepomuk (hence the name fast). </p>
 <p> The optional CLASSES parameter allows to specify the classes to be generated (RDF URIs) in case one does not want all classes in the ontologies to be generated. </p>
 <p> The optional VISIBILITY parameter can only be used in non-fast mode and allows to set the gcc visibility to make the generated classes usable in a publically exported API. The &lt;visibility-name&gt; is used to create the name of the export macro and the export include file. Thus, when using &quot;VISIBILITY foobar&quot; include file &quot;foobar_export.h&quot; needs to define FOOBAR_EXPORT. </p>
 <p> Copyright (c) 2009 Sebastian Trueg &lt;trueg [at] kde.org&gt; </p>

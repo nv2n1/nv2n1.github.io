@@ -19,13 +19,13 @@ git patch - id[--stable | --unstable]
 <p> IOW, you can use this thing to look for likely duplicate commits. </p>
 <p> When dealing with <i>git diff-tree</i> output, it takes advantage of the fact that the patch is prefixed with the object name of the commit, and outputs two 40-byte hexadecimal strings. The first string is the patch ID, and the second string is the commit ID. This can be used to make a mapping from patch ID to commit ID.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;stable</p>
+<p> --stable</p>
 <dl>
 <dd> Use a &quot;stable&quot; sum of hashes as the patch ID. With this option: </dd>
 <dl>
 <dd> &bull; Reordering file diffs that make up a patch does not affect the ID. In particular, two patches produced by comparing the same two trees with two different settings for &quot;-O&lt;orderfile&gt;&quot; result in the same patch ID signature, thereby allowing the computed result to be used as a key to index some meta-information about the change between the two trees;</dd></dl>
 <dl>
-<dd> &bull; Result is different from the value produced by git 1.9 and older or produced when an &quot;unstable&quot; hash (see &#8211;unstable below) is configured &#8211; even when used on a diff output taken without any use of &quot;-O&lt;orderfile&gt;&quot;, thereby making existing databases storing such &quot;unstable&quot; or historical patch-ids unusable. </dd>
+<dd> &bull; Result is different from the value produced by git 1.9 and older or produced when an &quot;unstable&quot; hash (see --unstable below) is configured &#8211; even when used on a diff output taken without any use of &quot;-O&lt;orderfile&gt;&quot;, thereby making existing databases storing such &quot;unstable&quot; or historical patch-ids unusable. </dd>
 <dl>
 <dd>
 <pre>
@@ -34,7 +34,7 @@ This is the default if patchid.stable is set to true.
 </dd></dl>
 </dl>
 </dl>
-<p> &#8211;unstable</p>
+<p> --unstable</p>
 <dl>
 <dd> Use an &quot;unstable&quot; hash as the patch ID. With this option, the result produced is compatible with the patch-id value produced by git 1.9 and older. Users with pre-existing databases storing patch-ids produced by git 1.9 and older (who do not deal with reordered patches) may want to use this option. </dd>
 <dl>

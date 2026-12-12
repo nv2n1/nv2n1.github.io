@@ -68,7 +68,7 @@ description: "amd.conf – Amd configuration file"
 <dt><code>debug_mtab_file</code> (string, default=/tmp/mnttab)</dt>
 <dd>Path to mtab file that is used by Amd to store a list of mounted file systems during debug-mtab mode. This option only applies to systems that store mtab information on disk.</dd>
 <dt><code>debug_options</code> (string, default no debug options)</dt>
-<dd>Same as the <code>-D</code> option to Amd. Specify any debugging options for Amd. Works only if am-utils was configured for debugging using the &#8211;enable-debug option. The &quot;mem&quot; option, as well as all other options, can be turned on via &#8211;enable-debug=mem. Otherwise debugging options are ignored. Options are comma delimited, and can be preceded by the string &quot;no&quot; to negate their meaning. You can get the list of supported debugging options by running Amd -H. Possible values are: </dd>
+<dd>Same as the <code>-D</code> option to Amd. Specify any debugging options for Amd. Works only if am-utils was configured for debugging using the --enable-debug option. The &quot;mem&quot; option, as well as all other options, can be turned on via --enable-debug=mem. Otherwise debugging options are ignored. Options are comma delimited, and can be preceded by the string &quot;no&quot; to negate their meaning. You can get the list of supported debugging options by running Amd -H. Possible values are: </dd>
 <pre><code>all</code> all options
 <code>amq</code> register for amq
 <code>daemon</code> enter daemon mode
@@ -117,7 +117,7 @@ description: "amd.conf – Amd configuration file"
 <dt><code>log_file</code> (string, default=/dev/stderr)</dt>
 <dd>Same as the <code>-l</code> option to Amd. Specify a file name to log Amd events to. If the string <code>/dev/stderr</code> is specified, Amd will send its events to the standard error file descriptor. If the string <code>syslog</code> is given, Amd will record its events with the system logger <code>syslogd</code>(8). The default syslog facility used is LOG_DAEMON. If you wish to change it, append its name to the log file name, delimited by a single colon. For example, if <i>logfile</i> is the string <code>syslog:local7</code> then Amd will log messages via <i><a href="/docs/linux/man/3-syslog/">syslog</a></i>(3) using the LOG_LOCAL7 facility (if it exists on the system). </dd>
 <dt><code>log_options</code> (string, default no logging options)</dt>
-<dd>Same as the <code>-x</code> option to Amd. Specify any logging options for Amd. Options are comma delimited, and can be preceded by the string &quot;no&quot; to negate their meaning. The &quot;debug&quot; logging option is only available if am-utils was configured with &#8211;enable-debug. You can get the list of supported debugging and logging options by running <code>amd</code> <code>-H</code>. Possible values are: </dd>
+<dd>Same as the <code>-x</code> option to Amd. Specify any logging options for Amd. Options are comma delimited, and can be preceded by the string &quot;no&quot; to negate their meaning. The &quot;debug&quot; logging option is only available if am-utils was configured with --enable-debug. You can get the list of supported debugging and logging options by running <code>amd</code> <code>-H</code>. Possible values are: </dd>
 <pre><code>all</code> all messages
 <code>debug</code> debug messages
 <code>error</code> non-fatal system errors

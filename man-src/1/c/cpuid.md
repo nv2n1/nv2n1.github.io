@@ -51,19 +51,19 @@ description: "cpuid – Dump CPUID information for each CPU"
 <h2>OPTIONS</h2>
 <p> <i>cpuid</i> accepts the following command line arguments:</p>
 <dl>
-<dt><i>-1, &#8211;one-cpu</i></dt>
+<dt><i>-1, --one-cpu</i></dt>
 <dd> Display information only for the first CPU. This cuts down on the output on a multiprocessor system, and is useful when certain that all CPUs are identical.</dd>
-<dt><i>-f FILE</i>, &#8211;file=<i>FILE</i></dt>
+<dt><i>-f FILE</i>, --file=<i>FILE</i></dt>
 <dd> Read raw hex information from FILE instead of from executions of the cpuid instruction.</dd>
-<dt><i>-h, -H, &#8211;help</i></dt>
+<dt><i>-h, -H, --help</i></dt>
 <dd> Display help information.</dd>
-<dt><i>-i, &#8211;inst</i></dt>
+<dt><i>-i, --inst</i></dt>
 <dd> Use the CPUID instruction. The information it provides is reliable. It is not necessary to be root to use this option. (This option is the default.)</dd>
-<dt><i>-k, &#8211;kernel</i></dt>
+<dt><i>-k, --kernel</i></dt>
 <dd> Use the CPUID kernel module. The information does not seem to be reliable on all combinations of CPU type and kernel version. Typically, it is necessary to be root to use this option.</dd>
-<dt><i>-r, &#8211;raw</i></dt>
+<dt><i>-r, --raw</i></dt>
 <dd> Display only raw hex information with no decoding.</dd>
-<dt><i>-v, &#8211;version</i></dt>
+<dt><i>-v, --version</i></dt>
 <dd> Display cpuid version.</dd></dl>
 <h2>LIMITATIONS</h2>
 <p> There are numerous cases where there is no way to distinguish between various CPUs in the (synth) information. In some cases, the sizes of caches, number of cores, brand strings, etc., can be used to distinguish multiple CPUs with the same family and model. But there are cases where that information is insufficient. Whenever <i>cpuid</i> is unable to distinguish between multiple CPUs, it will list all known possibilities. </p>

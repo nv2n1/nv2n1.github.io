@@ -19,11 +19,11 @@ description: "supybot-adduser – Adds a user to a Supybot users.conf file"
 <dd> Show version of program.</dd>
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-u</code> NAME, &#8211;username=NAME</dt>
+<dt><code>-u</code> NAME, --username=NAME</dt>
 <dd> Specifies the username to use for the new user.</dd>
-<dt><code>-p</code> PASSWORD, &#8211;password=PASSWORD</dt>
+<dt><code>-p</code> PASSWORD, --password=PASSWORD</dt>
 <dd> Specifies the password to use for the new user.</dd>
-<dt><code>-c</code> CAPABILITY, &#8211;capability=CAPABILITY</dt>
+<dt><code>-c</code> CAPABILITY, --capability=CAPABILITY</dt>
 <dd> Capability the user should have; this option may be given multiple times.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-python/">python</a></i>(1), <i><a href="/docs/linux/man/1-supybot/">supybot</a></i>(1), <i><a href="/docs/linux/man/1-supybot-test/">supybot-test</a></i>(1), <i><a href="/docs/linux/man/1-supybot-botchk/">supybot-botchk</a></i>(1), <i><a href="/docs/linux/man/1-supybot-wizard/">supybot-wizard</a></i>(1), <i><a href="/docs/linux/man/1-supybot-plugin-doc/">supybot-plugin-doc</a></i>(1), <i><a href="/docs/linux/man/1-supybot-plugin-create/">supybot-plugin-create</a></i>(1)</p>

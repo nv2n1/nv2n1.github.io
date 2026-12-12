@@ -20,7 +20,7 @@ description: "memcached_analyze – libmemcached Documentation"
 <h2>DESCRIPTION</h2>
 <p> <code>libmemcached</code> has the ability to query a memcached server (or collection of servers) for their current state. Queries to find state return a <i>memcached_analysis_st</i> structure. You are responsible for freeing this structure. </p>
 <p> <i>memcached_analyze()</i> analyzes useful information based on the provided servers and sets the result to the <i>memcached_analysis_st</i> structure. The return value must be freed by the calling application. </p>
-<p> A command line tool, <code>memstat</code> with the option <i>memstat &#8211;analyze</i>, is provided so that you do not have to write an application to use this method.</p>
+<p> A command line tool, <code>memstat</code> with the option <i>memstat --analyze</i>, is provided so that you do not have to write an application to use this method.</p>
 <h2>RETURN</h2>
 <p> A pointer to the allocated <i>memcached_analysis_st</i> structure on success and a NULL pointer on failure. You may inspect the error detail by checking the <code>memcached_return_t</code> value. </p>
 <p> Any method returning a <i>memcached_analysis_st</i> expects you to free the memory allocated for it.</p>

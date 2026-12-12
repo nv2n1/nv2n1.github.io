@@ -14,19 +14,19 @@ description: "git-reauthor – Rewrite history to change author's identity"
 <h2>DESCRIPTION</h2>
 <p> Lets you replace the author and/or committer identities in commits and tags. </p>
 <p> The command goes through all existing commits and tags in all local branches to selectively modify the identities present in those objects. All the other informations such as dates, messages,.. are preserved. </p>
-<p> You can rewrite all the identities in the commits and tags objects by using the &#8211;all flag, or only replace the identities whose email matches the value of the &#8211;old-email option. It is also possible to limit the rewrite to a certain type of identity: the author or the committer identity. By default, both of them are affected.<br/>
+<p> You can rewrite all the identities in the commits and tags objects by using the --all flag, or only replace the identities whose email matches the value of the --old-email option. It is also possible to limit the rewrite to a certain type of identity: the author or the committer identity. By default, both of them are affected.<br/>
  For each of those identities to update, the command will replace the name and/or email with the new correct values as defined via the options. If the new identity name to set is not defined, the current one will be kept (and vice-versa with the email). </p>
-<p> <code>WARNING!</code> This command rewrites history and as a result you will not able to push your branch to the remote without using the &#8211;force option.<br/>
+<p> <code>WARNING!</code> This command rewrites history and as a result you will not able to push your branch to the remote without using the --force option.<br/>
  See more information with <code>git help filter-branch</code>.</p>
 <h2>OPTIONS</h2>
-<p> -a, &#8211;all</p>
+<p> -a, --all</p>
 <dl>
 <dd>
 <pre>
 Rewrite ALL identities in commits and tags.
 </pre>
 </dd></dl>
-<p> -c, &#8211;use-config</p>
+<p> -c, --use-config</p>
 <dl>
 <dd>
 <pre>
@@ -34,7 +34,7 @@ Define correct values from user Git config
 Values of --correct-email and --correct-name options take precedence over the ones from the config if specified as well
 </pre>
 </dd></dl>
-<p> -e, &#8211;correct-email &lt;<i>email</i>&gt;</p>
+<p> -e, --correct-email &lt;<i>email</i>&gt;</p>
 <dl>
 <dd>
 <pre>
@@ -42,7 +42,7 @@ Define the correct email to set
 Empty email '' is allowed
 </pre>
 </dd></dl>
-<p> -n, &#8211;correct-name &lt;<i>name</i>&gt;</p>
+<p> -n, --correct-name &lt;<i>name</i>&gt;</p>
 <dl>
 <dd>
 <pre>
@@ -50,7 +50,7 @@ Define the correct name to set
 Empty name '' is not allowed
 </pre>
 </dd></dl>
-<p> -o, &#8211;old-email &lt;<i>email</i>&gt;</p>
+<p> -o, --old-email &lt;<i>email</i>&gt;</p>
 <dl>
 <dd>
 <pre>
@@ -58,7 +58,7 @@ Rewrite identities matching old email in commits and tags
 Empty email '' is allowed
 </pre>
 </dd></dl>
-<p> -t, &#8211;type &lt;<i>id</i>&gt;</p>
+<p> -t, --type &lt;<i>id</i>&gt;</p>
 <dl>
 <dd>
 <pre>

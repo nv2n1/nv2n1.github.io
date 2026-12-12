@@ -10,7 +10,7 @@ description: "Museeq – QT GUI for the Museek Daemon"
 
 <p> <code>Museeq</code> &#8211; QT GUI for the Museek Daemon</p>
 <h2>SYNOPSIS</h2>
-<p> <code>museeq</code> [-V] [&#8211;version] [-h] [&#8211;help] [&#8211;no-tray]</p>
+<p> <code>museeq</code> [-V] [--version] [-h] [--help] [--no-tray]</p>
 <h2>DESCRIPTION</h2>
 <p> Museeq is a QT GUI for the Museek Daemon. It provides a standard set of Soulseek / Soulfind features, including Chat Rooms; Private Chat; Transferring files; Searching; Buddies, Banned, Ignored and Trusted users lists; Interests &amp; Recommendations; User info; and Browsing of users&#8217; Shared files. </p>
 <p> Before running museeq, you will need a <i><a href="/docs/linux/man/1-museekd/">museekd</a></i>(1) running, and configured with <i><a href="/docs/linux/man/1-musetup/">musetup</a></i>(1).</p>
@@ -28,7 +28,7 @@ description: "Museeq – QT GUI for the Museek Daemon"
 <p> To run this program the standard way type: </p>
 <p> museeq </p>
 <p> Alternatively, to run museeq without the tray icon </p>
-<p> museeq &#8211;no-tray</p>
+<p> museeq --no-tray</p>
 <h2>FILES</h2>
 <dl>
 <dt>

@@ -18,18 +18,18 @@ description: "pcimodules – List kernel driver modules available for all curren
 <dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>done
 </dd></dl>
 <p> When a PCI device is removed from the system, the Linux kernel will decrement a usage count on PCI driver module. If this count drops to zero (i.e., there are no PCI drivers), then the <code>modprobe -r</code> process that is normally configured to run from cron every few minutes will eventually remove the unneeded module. </p>
-<p> The &#8211;class and &#8211;classmask arguments can be used to limit the search to certain classes of PCI devices. This is useful, for example, to generate a list of ethernet card drivers to be loaded when the kernel has indicated that it is trying to resolve an unknown network interface. </p>
+<p> The --class and --classmask arguments can be used to limit the search to certain classes of PCI devices. This is useful, for example, to generate a list of ethernet card drivers to be loaded when the kernel has indicated that it is trying to resolve an unknown network interface. </p>
 <p> Modules are listed in the order in which the PCI devices are physically arranged so that the computer owner can arrange things like having scsi device 0 be on a controller that is not alphabetically the first scsi controller.</p>
 <h2>Options</h2>
 <dl>
 <dt><code>--class class --classmask mask</code></dt>
 </dl>
-<p> &#8211;class and &#8211;classmask limit the search to PCI cards in particular classes. These arguments are always used together. The arguments to &#8211;class and &#8211;classmask can be given as hexadecimal numbers by prefixing a leading &quot;0x&quot;. Note that the classes used by pcimodules are in &quot;Linux&quot; format, meaning the class value that you see with lspci would be shifted left eight bits, with the new low eight bits programming interface ID. An examples of how to use class and classmask is provided below. <code>--help, -h</code> Print a help message and exit.</p>
+<p> --class and --classmask limit the search to PCI cards in particular classes. These arguments are always used together. The arguments to --class and --classmask can be given as hexadecimal numbers by prefixing a leading &quot;0x&quot;. Note that the classes used by pcimodules are in &quot;Linux&quot; format, meaning the class value that you see with lspci would be shifted left eight bits, with the new low eight bits programming interface ID. An examples of how to use class and classmask is provided below. <code>--help, -h</code> Print a help message and exit.</p>
 <h2>Examples</h2>
 <dl>
 <dt>pcimodules</dt>
 <dd>lists all modules corresponding to currently plugged in PCI devices.</dd>
-<dt>pcimodules &#8211;class 0x20000 &#8211;classmask 0xffff00</dt>
+<dt>pcimodules --class 0x20000 --classmask 0xffff00</dt>
 <dd>lists all modules corresponding to currently plugged in ethernet PCI devices.</dd></dl>
 <h2>Files</h2>
 <dl>

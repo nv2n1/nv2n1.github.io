@@ -9,7 +9,7 @@ description: "sas_disk_blink – blink the LED on a SAS disk"
 
 <p>sas_disk_blink &#8211; blink the LED on a SAS disk</p>
 <h2>Synopsis</h2>
-<p><code>sas_disk_blink</code> [<i>&#8211;help</i>] [<i>&#8211;set NUM</i>] [<i>&#8211;verbose</i>] <i>DEVICE</i></p>
+<p><code>sas_disk_blink</code> [<i>--help</i>] [<i>--set NUM</i>] [<i>--verbose</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>This bash shell script attempts to blink the LED on the SAS disk referred to by <i>DEVICE</i>. By default the LED will blink for 30 seconds. This is meant to help identify which disk corresponds to a given <i>DEVICE</i>. </p>
 <p> The script use the sdparm utility and manipulates the &quot;Ready LED Meaning&quot; (RLM) field in the Protocol specific port mode page in order to blink the LED.</p>

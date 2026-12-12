@@ -20,29 +20,29 @@ git init[-q | --quiet][--bare][--template = &lt;template_directory&gt;]
 <p> This command creates an empty Git repository &#8211; basically a <code>.git</code> directory with subdirectories for <code>objects</code>, <code>refs/heads</code>, <code>refs/tags</code>, and template files. An initial branch without any commits will be created (see the <code>--initial-branch</code> option below for its name). </p>
 <p> If the <code>$GIT_DIR</code> environment variable is set then it specifies a path to use instead of <code>./.git</code> for the base of the repository. </p>
 <p> If the object storage directory is specified via the <code>$GIT_OBJECT_DIRECTORY</code> environment variable then the sha1 directories are created underneath &#8211; otherwise the default <code>$GIT_DIR/objects</code> directory is used. </p>
-<p> Running <i>git init</i> in an existing repository is safe. It will not overwrite things that are already there. The primary reason for rerunning <i>git init</i> is to pick up newly added templates (or to move the repository to another place if &#8211;separate-git-dir is given).</p>
+<p> Running <i>git init</i> in an existing repository is safe. It will not overwrite things that are already there. The primary reason for rerunning <i>git init</i> is to pick up newly added templates (or to move the repository to another place if --separate-git-dir is given).</p>
 <h2>OPTIONS</h2>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Only print error and warning messages; all other output will be suppressed.</dd></dl>
-<p> &#8211;bare</p>
+<p> --bare</p>
 <dl>
 <dd> Create a bare repository. If <code>GIT_DIR</code> environment is not set, it is set to the current working directory.</dd></dl>
-<p> &#8211;object-format=&lt;format&gt;</p>
+<p> --object-format=&lt;format&gt;</p>
 <dl>
 <dd> Specify the given object format (hash algorithm) for the repository. The valid values are <i>sha1</i> and (if enabled) <i>sha256</i>. <i>sha1</i> is the default. </dd>
 <p> THIS OPTION IS EXPERIMENTAL! SHA-256 support is experimental and still in an early stage. A SHA-256 repository will in general not be able to share work with &quot;regular&quot; SHA-1 repositories. It should be assumed that, e.g., Git internal file formats in relation to SHA-256 repositories may change in backwards-incompatible ways. Only use <code>--object-format=sha256</code> for testing purposes.</dl>
-<p> &#8211;template=&lt;template_directory&gt;</p>
+<p> --template=&lt;template_directory&gt;</p>
 <dl>
 <dd> Specify the directory from which templates will be used. (See the &quot;TEMPLATE DIRECTORY&quot; section below.)</dd></dl>
-<p> &#8211;separate-git-dir=&lt;git dir&gt;</p>
+<p> --separate-git-dir=&lt;git dir&gt;</p>
 <dl>
 <dd> Instead of initializing the repository as a directory to either <code>$GIT_DIR</code> or <code>./.git/</code>, create a text file there containing the path to the actual repository. This file acts as filesystem-agnostic Git symbolic link to the repository. </dd>
 <p> If this is reinitialization, the repository will be moved to the specified path.</dl>
-<p> -b &lt;branch-name&gt;, &#8211;initial-branch=&lt;branch-name&gt;</p>
+<p> -b &lt;branch-name&gt;, --initial-branch=&lt;branch-name&gt;</p>
 <dl>
 <dd> Use the specified name for the initial branch in the newly created repository. If not specified, fall back to the default name (currently <code>master</code>, but this is subject to change in the future; the name can be customized via the <code>init.defaultBranch</code> configuration variable).</dd></dl>
-<p> &#8211;shared[=(false|true|umask|group|all|world|everybody|0xxx)]</p>
+<p> --shared[=(false|true|umask|group|all|world|everybody|0xxx)]</p>
 <dl>
 <dd> Specify that the Git repository is to be shared amongst several users. This allows users belonging to the same group to push into that repository. When specified, the config variable &quot;core.sharedRepository&quot; is set so that files and directories under <code>$GIT_DIR</code> are created with the requested permissions. When not specified, Git will use permissions reported by <a href="/docs/linux/man/2-umask/">umask</a>(2). </dd>
 <p> The option can have the following values, defaulting to <i>group</i> if no value is given: </p>

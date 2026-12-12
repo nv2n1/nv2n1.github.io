@@ -11,7 +11,7 @@ description: "dbus-uuidgen – Utility to generate UUIDs"
 <p> dbus-uuidgen &#8211; Utility to generate UUIDs </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>dbus-uuidgen</code> [&#8211;version] [&#8211;ensure&nbsp;[<i>=FILENAME</i>]] [&#8211;get&nbsp;[<i>=FILENAME</i>]]</dt>
+<dt> <code>dbus-uuidgen</code> [--version] [--ensure&nbsp;[<i>=FILENAME</i>]] [--get&nbsp;[<i>=FILENAME</i>]]</dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <dd>The <code>dbus-uuidgen</code> command generates or reads a universally unique ID. </dd>
@@ -27,7 +27,7 @@ description: "dbus-uuidgen – Utility to generate UUIDs"
 <p> This will ensure that /var/lib/dbus/machine-id exists and has the uuid in it. It won&#8217;t overwrite an existing uuid, since this id should remain fixed for a single machine until the next reboot at least. </p>
 <p> The important properties of the machine UUID are that 1) it remains unchanged until the next reboot and 2) it is different for any two running instances of the OS kernel. That is, if two processes see the same UUID, they should also see the same shared memory, UNIX domain sockets, local X displays, localhost.localdomain resolution, process IDs, and so forth. </p>
 <p> If you run <code>dbus-uuidgen</code> with no options it just prints a new uuid made up out of thin air. </p>
-<p> If you run it with &#8211;get, it prints the machine UUID by default, or the UUID in the specified file if you specify a file. </p>
+<p> If you run it with --get, it prints the machine UUID by default, or the UUID in the specified file if you specify a file. </p>
 <p> If you try to change an existing machine-id on a running system, it will probably result in bad things happening. Don&#8217;t try to change this file. Also, don&#8217;t make it the same on two different systems; it needs to be different anytime there are two different kernels running. </p>
 <p> The UUID should be different on two different virtual machines, because there are two different kernels.</p>
 <h2>OPTIONS</h2>

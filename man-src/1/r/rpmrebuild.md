@@ -32,7 +32,7 @@ description: "rpmrebuild – a tool to build an rpm package from an installed pa
 <dt><code>-d, --directory</code>=&lt;<i>directory</i>&gt;</dt>
 <dd> rpm package result will be written in <i>directory</i>.</dd>
 <dt><code>-e, --edit-spec</code></dt>
-<dd> alias to &#8211;edit-whole.</dd>
+<dd> alias to --edit-whole.</dd>
 <dt><code>-f, --filter</code>=&lt;<i>command</i>&gt;</dt>
 <dd> alias for <code>--change-spec-whole</code></dd>
 <dt><code>-h, --help</code></dt>
@@ -150,7 +150,7 @@ description: "rpmrebuild – a tool to build an rpm package from an installed pa
 </dl>
 <p> For example, if command line looks like:</p>
 <dl>
-<dd> rpmrebuild &#8211;change-files=&quot;pgm1 a b c&quot; &#8211;change-spec-pre=&quot;pgm2 bb&quot; pkg</dd></dl>
+<dd> rpmrebuild --change-files=&quot;pgm1 a b c&quot; --change-spec-pre=&quot;pgm2 bb&quot; pkg</dd></dl>
 <p> Then include file should be written like:</p>
 <dl>
 <dd> change-files pgm1 a b c<br/>

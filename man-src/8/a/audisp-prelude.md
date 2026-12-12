@@ -20,7 +20,7 @@ description: "audisp-prelude – plugin for IDMEF alerts"
 <h2>Installation</h2>
 <p>This sensor has to be registered with the prelude-manager before it will work properly. If the prelude-manager is on the same host as the sensor, you will need to open two windows to register. If not, you will have to adjust this example to fit your environment. </p>
 <p> In one window, type: </p>
-<p> prelude-admin register auditd &quot;idmef:w&quot; localhost &#8211;uid 0 &#8211;gid 0 </p>
+<p> prelude-admin register auditd &quot;idmef:w&quot; localhost --uid 0 --gid 0 </p>
 <p> In another, type: </p>
 <p> prelude-admin registration-server prelude-manager </p>
 <p> Follow the on-screen instructions to complete the registration.</p>

@@ -9,7 +9,7 @@ description: "test – Purge the NewsCache to SpoolSize (newscache.conf paramete
 
 <p>test &#8211; Purge the NewsCache to SpoolSize (newscache.conf parameter).</p>
 <h2>Synopsis</h2>
-<p><code>newscacheclean </code> [<i>-h</i>] [<i>-s</i>] [<i>-p</i>] [<i>&#8211;version</i>] [<i>-c config-file</i>]</p>
+<p><code>newscacheclean </code> [<i>-h</i>] [<i>-s</i>] [<i>-p</i>] [<i>--version</i>] [<i>-c config-file</i>]</p>
 <h2>Description</h2>
 <p>The <code>newscacheclean</code> command purges the Cache from NewsCache to the SpoolSize parameter specified in the newscache.conf file. The program newscacheclean walks through the directory tree of SpoolDirectory (newscache.conf parameter) and adds every newsgroup db and every articel file into the purge list. Every outdated external article is also inserted. Then the purge list is sorted by access time. The purge removes first all outdated external articles and then one article or newsgroup database after the other until SpoolSize (newscache.conf parameter) is reached. </p>
 <h2>Options</h2>

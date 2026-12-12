@@ -13,19 +13,19 @@ description: "cargo-check – Check the current project"
 <p> cargo check [OPTIONS]</p>
 <h2>DESCRIPTION</h2>
 <p> Check a local package and all of its dependencies. </p>
-<p> If the &#8211;package argument is given, then SPEC is a package id specification which indicates which package should be checked. If it is not given, then the current package is checked. For more information on SPEC and its format, see the &quot;cargo help pkgid&quot; command. </p>
-<p> Compilation can be configured via the use of profiles which are configured in the manifest. The default profile for this command is dev, but passing the &#8211;release flag will use the release profile instead.</p>
+<p> If the --package argument is given, then SPEC is a package id specification which indicates which package should be checked. If it is not given, then the current package is checked. For more information on SPEC and its format, see the &quot;cargo help pkgid&quot; command. </p>
+<p> Compilation can be configured via the use of profiles which are configured in the manifest. The default profile for this command is dev, but passing the --release flag will use the release profile instead.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>-p </code>SPEC, &#8211;package SPEC &#8230;</dt>
+<dt><code>-p </code>SPEC, --package SPEC &#8230;</dt>
 <dd> Package to check.</dd>
 <dl>
 </dl>
-<dt><code>-j </code>IN, &#8211;jobs IN</dt>
+<dt><code>-j </code>IN, --jobs IN</dt>
 <dd> Number of parallel jobs, defaults to # of CPUs.</dd>
 <dl>
 </dl>

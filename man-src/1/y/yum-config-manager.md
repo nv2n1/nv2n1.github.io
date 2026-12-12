@@ -13,20 +13,20 @@ description: "yum-config-manager – manage yum configuration options and yum re
 <p> <code>yum-config-manager</code> [options] [section &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>yum-config-manager</code> is a program that can manage main yum configuration options, toggle which repositories are enabled or disabled, and add new repositories. </p>
-<p> Unless &#8211;add-repo is used, the program will output the current configuration of the selected sections, and optionally save it back to the corresponding files. </p>
+<p> Unless --add-repo is used, the program will output the current configuration of the selected sections, and optionally save it back to the corresponding files. </p>
 <p> By default, if no positional arguments are specified, the program will select the [main] section and each enabled repository. You can override this by specifying your own list of sections as arguments (these may also include disabled repositories). A section can either be main or a repoid. </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h, --help</code></dt>
 <dd> Display a help message, and then quit.</dd>
 <dt><code>--setopt=option=value</code></dt>
-<dd> Set any config option in yum config or repo files. For options in the global config just use: &#8211;setopt=option=value for repo options use: &#8211;setopt=repoid.option=value. The latter form accepts wildcards in repoid that will be expanded to the selected sections. If repoid contains no wildcard, it will automatically be selected; this is useful if you are addressing a disabled repo, in which case you don&#8217;t have to additionally pass it as an argument.</dd>
+<dd> Set any config option in yum config or repo files. For options in the global config just use: --setopt=option=value for repo options use: --setopt=repoid.option=value. The latter form accepts wildcards in repoid that will be expanded to the selected sections. If repoid contains no wildcard, it will automatically be selected; this is useful if you are addressing a disabled repo, in which case you don&#8217;t have to additionally pass it as an argument.</dd>
 <dt><code>--save</code></dt>
-<dd> Save the current options (useful with &#8211;setopt).</dd>
+<dd> Save the current options (useful with --setopt).</dd>
 <dt><code>--enable</code></dt>
-<dd> Enable the specified repos (automatically saves). To enable all repositories run &quot;yum-config-manager &#8211;enable \*&quot;.</dd>
+<dd> Enable the specified repos (automatically saves). To enable all repositories run &quot;yum-config-manager --enable \*&quot;.</dd>
 <dt><code>--disable</code></dt>
-<dd> Disable the specified repos (automatically saves). To disable all repositories run &quot;yum-config-manager &#8211;disable \*&quot;.</dd>
+<dd> Disable the specified repos (automatically saves). To disable all repositories run &quot;yum-config-manager --disable \*&quot;.</dd>
 <dt><code>--add-repo=ADDREPO</code></dt>
 <dd> Add (and enable) the repo from the specified file or url.</dd></dl>
 <h2>ADDITIONAL OPTIONS</h2>

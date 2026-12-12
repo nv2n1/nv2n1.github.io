@@ -96,7 +96,7 @@ description: "flatpak-run – Run an application or open a shell in a runtime"
 <dd> Use this runtime instead of the one that is specified in the application metadata. This is a full tuple, like for example org.freedesktop.Sdk/x86_64/1.2, but partial tuples are allowed. Any empty or missing parts are filled in with the corresponding values specified by the app.</dd></dl>
 <p> <code>--runtime-version=VERSION</code></p>
 <dl>
-<dd> Use this version of the runtime instead of the one that is specified in the application metadata. This overrides any version specified with the &#8211;runtime option.</dd></dl>
+<dd> Use this version of the runtime instead of the one that is specified in the application metadata. This overrides any version specified with the --runtime option.</dd></dl>
 <p> <code>--share=SUBSYSTEM</code></p>
 <dl>
 <dd> Share a subsystem with the host session. This overrides the Context section from the application metadata. SUBSYSTEM must be one of: network, ipc. This option can be used multiple times.</dd></dl>
@@ -130,7 +130,7 @@ description: "flatpak-run – Run an application or open a shell in a runtime"
 <dd> Remove access to the specified subset of the filesystem from the application. This overrides to the Context section from the application metadata. FILESYSTEM can be one of: home, host, xdg-desktop, xdg-documents, xdg-download, xdg-music, xdg-pictures, xdg-public-share, xdg-templates, xdg-videos, an absolute path, or a homedir-relative path like ~/dir. This option can be used multiple times.</dd></dl>
 <p> <code>--add-policy=SUBSYSTEM.KEY=VALUE</code></p>
 <dl>
-<dd> Add generic policy option. For example, &quot;&#8211;add-policy=subsystem.key=v1 &#8211;add-policy=subsystem.key=v2&quot; would map to this metadata: </dd>
+<dd> Add generic policy option. For example, &quot;&#8211;add-policy=subsystem.key=v1 --add-policy=subsystem.key=v2&quot; would map to this metadata: </dd>
 <dl>
 <dd>
 <pre><code>
@@ -168,17 +168,17 @@ v2;
 <dd> If the application doesn&#8217;t have access to the real homedir, make the (homedir-relative) path FILENAME a bind mount to the corresponding path in the per-application directory, allowing that location to be used for persistent data. This overrides to the Context section from the application metadata. This option can be used multiple times.</dd></dl>
 <p> <code>--no-session-bus</code></p>
 <dl>
-<dd> Run this instance without the filtered access to the session dbus connection. Note, this is the default when run with &#8211;sandbox.</dd></dl>
+<dd> Run this instance without the filtered access to the session dbus connection. Note, this is the default when run with --sandbox.</dd></dl>
 <p> <code>--session-bus</code></p>
 <dl>
-<dd> Allow filtered access to the session dbus connection. This is the default, except when run with &#8211;sandbox. </dd>
+<dd> Allow filtered access to the session dbus connection. This is the default, except when run with --sandbox. </dd>
 <p> Isandbox mode, even if you allow access to the session bus the sandbox cannot talk to or own the application ids (org.the.App.*) on the bus (unless explicitly added), only names in the .Sandbox subset (org.the.App.Sandbox.*).</dl>
 <p> <code>--no-a11y-bus</code></p>
 <dl>
-<dd> Run this instance without the access to the accessibility bus. Note, this is the default when run with &#8211;sandbox.</dd></dl>
+<dd> Run this instance without the access to the accessibility bus. Note, this is the default when run with --sandbox.</dd></dl>
 <p> <code>--a11y-bus</code></p>
 <dl>
-<dd> Allow access to the accessibility bus. This is the default, except when run with &#8211;sandbox.</dd></dl>
+<dd> Allow access to the accessibility bus. This is the default, except when run with --sandbox.</dd></dl>
 <p> <code>--sandbox</code></p>
 <dl>
 <dd> Run the application in sandboxed mode, which means dropping all the extra permissions it would otherwise have, as well as access to the session/system/a11y busses and document portal.</dd></dl>
@@ -193,10 +193,10 @@ v2;
 <dd> Kill the entire sandbox when the launching process dies.</dd></dl>
 <p> <code>--parent-pid=PID</code></p>
 <dl>
-<dd> Specifies the pid of the &quot;parent&quot; flatpak, used by &#8211;parent-expose-pids.</dd></dl>
+<dd> Specifies the pid of the &quot;parent&quot; flatpak, used by --parent-expose-pids.</dd></dl>
 <p> <code>--parent-expose-pids</code></p>
 <dl>
-<dd> Make the processes of the new sandbox visible in the sandbox of the parent flatpak, as defined by &#8211;parent-pid.</dd></dl>
+<dd> Make the processes of the new sandbox visible in the sandbox of the parent flatpak, as defined by --parent-pid.</dd></dl>
 <p> <code>--file-forwarding</code></p>
 <dl>
 <dd> If this option is specified, the remaining arguments are scanned, and all arguments that are enclosed between a pair of &#8216;@@&#8217; arguments are interpreted as file paths, exported in the document store, and passed to the command in the form of the resulting document path. Arguments between &#8216;@@u&#8217; and &#8216;@@&#8217; are considered uris, and any file: uris are exported. The exports are non-persistent and with read and write permissions for the application.</dd></dl>

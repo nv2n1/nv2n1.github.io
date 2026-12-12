@@ -10,7 +10,7 @@ description: "sbverify – UEFI secure boot verification tool"
 
 <p> sbverify &#8211; UEFI secure boot verification tool </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sbverify</code> [<i>options</i>] <i>&#8211;cert &lt;certfile&gt; &lt;efi-boot-image&gt;</i></p>
+<p> <code>sbverify</code> [<i>options</i>] <i>--cert &lt;certfile&gt; &lt;efi-boot-image&gt;</i></p>
 <h2>DESCRIPTION</h2>
 <p> Verify a UEFI secure boot image.</p>
 <h2>OPTIONS</h2>

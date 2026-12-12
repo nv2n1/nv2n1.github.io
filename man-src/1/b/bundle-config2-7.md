@@ -132,7 +132,7 @@ description: "bundle-config – Set bundler configuration options"
 <dt>&bull;</dt>
 <dd><code>only_update_to_newer_versions</code> (<code>BUNDLE_ONLY_UPDATE_TO_NEWER_VERSIONS</code>): During <code>bundle update</code>, only resolve to newer versions of the gems in the lockfile.</dd>
 <dt>&bull;</dt>
-<dd><code>path</code> (<code>BUNDLE_PATH</code>): The location on disk where all gems in your bundle will be located regardless of <code>$GEM_HOME</code> or <code>$GEM_PATH</code> values. Bundle gems not found in this location will be installed by <code>bundle install</code>. Defaults to <code>Gem.dir</code>. When &#8211;deployment is used, defaults to vendor/bundle.</dd>
+<dd><code>path</code> (<code>BUNDLE_PATH</code>): The location on disk where all gems in your bundle will be located regardless of <code>$GEM_HOME</code> or <code>$GEM_PATH</code> values. Bundle gems not found in this location will be installed by <code>bundle install</code>. Defaults to <code>Gem.dir</code>. When --deployment is used, defaults to vendor/bundle.</dd>
 <dt>&bull;</dt>
 <dd><code>path.system</code> (<code>BUNDLE_PATH__SYSTEM</code>): Whether Bundler will install gems into the default system path (<code>Gem.dir</code>).</dd>
 <dt>&bull;</dt>

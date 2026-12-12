@@ -10,7 +10,7 @@ description: "amrmtape – remove a tape from the Amanda database"
 <p>amrmtape &#8211; remove a tape from the Amanda database</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amrmtape</code> [&#8211;changer&nbsp;<i>changer-name</i>] [&#8211;cleanup] [&#8211;dryrun] [-n] [&#8211;erase] [&#8211;keep-label] [&#8211;quiet] [-q] [&#8211;verbose] [-v] <i>config</i> <i>label</i></dt></dl>
+<dt> <code>amrmtape</code> [--changer&nbsp;<i>changer-name</i>] [--cleanup] [--dryrun] [-n] [--erase] [--keep-label] [--quiet] [-q] [--verbose] [-v] <i>config</i> <i>label</i></dt></dl>
 <h2>Description</h2>
 <p><code>Amrmtape</code></p>
 <dd>invalidates the contents of an existing backup tape in the configuration database. This is meant as a recovery mechanism when a good backup is damaged either by faulty hardware or user error, e.g. the tape is eaten by the drive or is overwritten. </dd>

@@ -123,7 +123,7 @@ db-password = Gr8DNS!</pre>
 <dt><code>wildcard-recursion</code> = <i>number of ancestor levels</i></dt>
 <dd>Allow the server to look in ancestor zones for wildcard matches. This specifies how many levels to scan up before giving up. Use &#8216;0&#8217; (the default) to switch this off, a positive number to specify how many levels and &#8216;-1&#8217; for infinite. [Caveat: Using this feature in the current release 1.2.8 will affect performance if you have deeply nested zones and search many levels. You have been warned, if you need to do this then increase the number of &#8216;servers&#8217;]</dd>
 <dt><code>debug-&lt;module&gt;</code> = <i>&lt;debug level&gt;</i></dt>
-<dd>Switches on module based debug for the module in question. The debug level sets the volume and detail of messages produced. See output of &#8211;dump-config option for modules available.</dd></dl>
+<dd>Switches on module based debug for the module in question. The debug level sets the volume and detail of messages produced. See output of --dump-config option for modules available.</dd></dl>
 <h2>Security</h2>
 <p>The <i>mydns.conf</i> file should be readable only by the root user (uid=0) since it typically contains a username and password allowing access to your database.</p>
 <h2>Files</h2>

@@ -9,7 +9,7 @@ description: "scsi_ready – do SCSI TEST UNIT READY on devices"
 
 <p>scsi_ready &#8211; do SCSI TEST UNIT READY on devices</p>
 <h2>Synopsis</h2>
-<p><code>scsi_ready</code> [<i>&#8211;brief</i>] [<i>&#8211;help</i>] [<i>&#8211;verbose</i>] <i>DEVICE</i> [<i>DEVICE</i>]*</p>
+<p><code>scsi_ready</code> [<i>--brief</i>] [<i>--help</i>] [<i>--verbose</i>] <i>DEVICE</i> [<i>DEVICE</i>]*</p>
 <h2>Description</h2>
 <p>This bash shell script calls the sg_turs utility on each given <i>DEVICE</i>. This will send a SCSI TEST UNIT READY command to each <i>DEVICE</i>. Disks, tape drives and DVD/BD players amongst others may respond to this SCSI command.</p>
 <h2>Options</h2>

@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongswan_pki-pub/"
 description: "pki –pub – Extract a public key from a private key or certificate"
 ---
 
-<p>pki &#8211;pub &#8211; Extract a public key from a private key or certificate</p>
+<p>pki --pub &#8211; Extract a public key from a private key or certificate</p>
 <h2>Synopsis</h2>
 <p>[<code>--in</code> <i>file</i>|<i></i><code>--keyid</code> <i>hex</i>] [ <code>--type </code><i>type</i> ] [ <code>--outform </code><i>encoding</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>
@@ -30,8 +30,8 @@ description: "pki –pub – Extract a public key from a private key or certific
 <dd>Encoding of the extracted public key. One of <i>der</i> (ASN.1 DER), <i>pem</i> (Base64 PEM), <i>dnskey</i> (RFC 3110 DNS key), or <i>sshkey</i> (RFC 4253 SSH key), defaults to <i>der</i>.</dd></dl>
 <h2>Examples</h2>
 <p>Extract the public key from an RSA private key: </p>
-<p>&nbsp;&nbsp;pki &#8211;pub &#8211;in key.der&nbsp;&gt;&nbsp;pub.der </p>
+<p>&nbsp;&nbsp;pki --pub --in key.der&nbsp;&gt;&nbsp;pub.der </p>
 <p> Extract the public key from an X.509 certificate: </p>
-<p>&nbsp;&nbsp;pki &#8211;pub &#8211;in cert.der &#8211;type x509&nbsp;&gt;&nbsp;pub.der </p>
+<p>&nbsp;&nbsp;pki --pub --in cert.der --type x509&nbsp;&gt;&nbsp;pub.der </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-pki/">pki</a></code>(1)</p>

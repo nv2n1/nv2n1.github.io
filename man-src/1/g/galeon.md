@@ -91,7 +91,7 @@ description: "Galeon – gecko-based GNOME web browser"
 <dt><code>-c, --close</code></dt>
 <dd> Close all Galeon windows</dd>
 <dt><code>-q, --quit</code></dt>
-<dd> Same as &#8211;close, but exits server mode too</dd></dl>
+<dd> Same as --close, but exits server mode too</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Marco Pesenti Gritti, Remco de Jong, Ricardo Fern�ndez Pascual, Nate Case, Bob Phan, Matt Aubury, Joshua Horvath, Yanko Kaneti, Philip Langdale and Matthew Mueller.</p>
 <h2>REPORTING BUGS</h2>

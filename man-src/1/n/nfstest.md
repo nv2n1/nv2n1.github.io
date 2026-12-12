@@ -212,7 +212,7 @@ a. Install the rpm as root:<br/>
 <p>All manual pages are available<br/>
 $&nbsp;man nfstest </p>
 <p>Run tests:<br/>
-$&nbsp;nfstest_pnfs &#8211;help </p>
+$&nbsp;nfstest_pnfs --help </p>
 <p>b. Untar the tarball:<br/>
 Get the latest tarball from&nbsp;<a rel="nofollow" href="http://wiki.linux-nfs.org/wiki/index.php/NFStest">http://wiki.linux-nfs.org/wiki/index.php/NFStest</a> </p>
 <p>$&nbsp;tar -zxvf NFStest-2.1.tar.gz </p>
@@ -221,14 +221,14 @@ environment variable:<br/>
 $&nbsp;cd NFStest-2.1<br/>
 $&nbsp;export PYTHONPATH=$PWD<br/>
 $&nbsp;cd test<br/>
-$&nbsp;./nfstest_pnfs &#8211;help </p>
+$&nbsp;./nfstest_pnfs --help </p>
 <p>Or install to standard python site-packages and executable directories:<br/>
 $&nbsp;cd&nbsp;~/NFStest-2.1<br/>
 $&nbsp;sudo python setup.py install </p>
 <p>All manual pages are available<br/>
 $&nbsp;man nfstest </p>
 <p>Run tests:<br/>
-$&nbsp;nfstest_pnfs &#8211;help </p>
+$&nbsp;nfstest_pnfs --help </p>
 <p>c. Clone the git repository:<br/>
 $&nbsp;cd&nbsp;~<br/>
 $&nbsp;git clone&nbsp;<a href="git://git.linux-nfs.org/projects/mora/nfstest.git">git://git.linux-nfs.org/projects/mora/nfstest.git</a> </p>
@@ -237,76 +237,76 @@ environment variable:<br/>
 $&nbsp;cd nfstest<br/>
 $&nbsp;export PYTHONPATH=$PWD<br/>
 $&nbsp;cd test<br/>
-$&nbsp;./nfstest_pnfs &#8211;help </p>
+$&nbsp;./nfstest_pnfs --help </p>
 <p>Or install to standard python site-packages and executable directories:<br/>
 $&nbsp;cd&nbsp;~/nfstest<br/>
 $&nbsp;sudo python setup.py install </p>
 <p>All manual pages are available<br/>
 $&nbsp;man nfstest </p>
 <p>Run tests:<br/>
-$&nbsp;nfstest_pnfs &#8211;help </p>
+$&nbsp;nfstest_pnfs --help </p>
 <p> 2. Make sure user running the tests can run commands using &#8216;sudo&#8217; without<br/>
 the need for a password. </p>
 <p> 3. Make sure user running the tests can run commands remotely using &#8216;ssh&#8217;<br/>
 without the need for a password. This is only needed for tests which<br/>
 require multiple clients. </p>
-<p> 4. Create the mount point specified by the &#8211;mtpoint (default: /mnt/t) option<br/>
+<p> 4. Create the mount point specified by the --mtpoint (default: /mnt/t) option<br/>
 on all the clients.<br/>
 $&nbsp;sudo mkdir&nbsp;/mnt/t<br/>
 $&nbsp;sudo chmod 777&nbsp;/mnt/t</p>
 <h2>EXAMPLES</h2>
-<p> The only required option is &#8211;server<br/>
- $ nfstest_pnfs &#8211;server 192.168.0.11 </p>
-<p> Required options are &#8211;server and &#8211;client<br/>
- $ nfstest_cache &#8211;server 192.168.0.11 &#8211;client 192.168.0.20 </p>
-<p> Testing with different values of &#8211;acmin and &#8211;acmax (this takes a long time)<br/>
- $ nfstest_cache &#8211;server 192.168.0.11 &#8211;client 192.168.0.20 &#8211;acmin 10,20 &#8211;acmax 20,30,60,80 </p>
-<p> The only required option is &#8211;server but only the basic delegation tests will be run. In order to run the recall tests the &#8211;client option must be used<br/>
- $ nfstest_delegation &#8211;server 192.168.0.11 &#8211;client 192.168.0.20 </p>
-<p> The only required option is &#8211;server<br/>
- $ nfstest_dio &#8211;server 192.168.0.11 </p>
-<p> The only required option is &#8211;server<br/>
- $ nfstest_interop &#8211;server 192.168.0.11 </p>
-<p> The only required option is &#8211;server but use the &#8211;client option to run the conflicting lock tests<br/>
- $ nfstest_lock &#8211;server 192.168.0.11 &#8211;client 192.168.0.20 </p>
-<p> The only required option is &#8211;server<br/>
- $ nfstest_posix &#8211;server 192.168.0.11 </p>
-<p> The only required option is &#8211;server<br/>
- $ nfstest_alloc &#8211;server 192.168.0.11 </p>
-<p> The only required option is &#8211;server<br/>
- $ nfstest_sparse &#8211;server 192.168.0.11 </p>
-<p> The only required option is &#8211;datadir (-d)<br/>
+<p> The only required option is --server<br/>
+ $ nfstest_pnfs --server 192.168.0.11 </p>
+<p> Required options are --server and --client<br/>
+ $ nfstest_cache --server 192.168.0.11 --client 192.168.0.20 </p>
+<p> Testing with different values of --acmin and --acmax (this takes a long time)<br/>
+ $ nfstest_cache --server 192.168.0.11 --client 192.168.0.20 --acmin 10,20 --acmax 20,30,60,80 </p>
+<p> The only required option is --server but only the basic delegation tests will be run. In order to run the recall tests the --client option must be used<br/>
+ $ nfstest_delegation --server 192.168.0.11 --client 192.168.0.20 </p>
+<p> The only required option is --server<br/>
+ $ nfstest_dio --server 192.168.0.11 </p>
+<p> The only required option is --server<br/>
+ $ nfstest_interop --server 192.168.0.11 </p>
+<p> The only required option is --server but use the --client option to run the conflicting lock tests<br/>
+ $ nfstest_lock --server 192.168.0.11 --client 192.168.0.20 </p>
+<p> The only required option is --server<br/>
+ $ nfstest_posix --server 192.168.0.11 </p>
+<p> The only required option is --server<br/>
+ $ nfstest_alloc --server 192.168.0.11 </p>
+<p> The only required option is --server<br/>
+ $ nfstest_sparse --server 192.168.0.11 </p>
+<p> The only required option is --datadir (-d)<br/>
  $ nfstest_io -d /mnt/t/data -v all -n 10 -r 3600 </p>
 <p> Display all the NFS packets in the trace file<br/>
  $ nfstest_pkt /tmp/trace.cap </p>
-<p> Display all packets for the file name given The only required option is &#8211;path (-p)<br/>
+<p> Display all packets for the file name given The only required option is --path (-p)<br/>
  $ nfstest_file -p f00000001 /tmp/trace.cap </p>
 <p> Search the packet trace for XID inconsistencies<br/>
  $ nfstest_xid /tmp/trace.cap</p>
 <h2>USEFUL OPTIONS</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> All tests have this option to display usage information and options available</dd>
-<dt>&#8211;createlog</dt>
+<dt>--createlog</dt>
 <dd> Create log file when specified</dd>
-<dt>&#8211;keeptraces</dt>
+<dt>--keeptraces</dt>
 <dd> Do not remove any trace files at the end of execution</dd>
-<dt>-v, &#8211;verbose &lt;none|opts|info|debug|all|intbitmask&gt;</dt>
+<dt>-v, --verbose &lt;none|opts|info|debug|all|intbitmask&gt;</dt>
 <dd> Verbose level for info/debug messages </dd>
 <p> Example:<br/>
-&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11 &#8211;verbose all<br/>
-&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11 &#8211;verbose 0x0F</p>
-<dt>&#8211;runtest &lt;[^]testname1[,testname2[,&#8230;]]&gt;</dt>
+&nbsp;$&nbsp;nfstest_posix --server 192.168.0.11 --verbose all<br/>
+&nbsp;$&nbsp;nfstest_posix --server 192.168.0.11 --verbose 0x0F</p>
+<dt>--runtest &lt;[^]testname1[,testname2[,&#8230;]]&gt;</dt>
 <dd> Comma separated list of tests to run, if the first character on the list is &#8216;^&#8217; then run all the tests except the ones listed. </dd>
 <p> Example:<br/>
 &nbsp;Run only the access, chdir, creat and fcntl tests<br/>
-&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11 &#8211;runtest access,chdir,creat,fcntl </p>
+&nbsp;$&nbsp;nfstest_posix --server 192.168.0.11 --runtest access,chdir,creat,fcntl </p>
 <p>&nbsp;Run all the tests except for open and chmod<br/>
-&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11 &#8211;runtest&nbsp;^open,chmod</p>
-<dt>&#8211;tverbose &lt;group|normal|verbose&gt;</dt>
+&nbsp;$&nbsp;nfstest_posix --server 192.168.0.11 --runtest&nbsp;^open,chmod</p>
+<dt>--tverbose &lt;group|normal|verbose&gt;</dt>
 <dd> Verbose level for test messages (default: normal) When tverbose=group, only the test groups are displayed as PASS if all the tests in the group passed, otherwise it will FAIL. In some of the tests tverbose could be &#8216;verbose&#8217; for a greater level of verbosity in which a particular test have many sub-tests (&gt;100) </dd>
 <p> Example:<br/>
-&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11<br/>
+&nbsp;$&nbsp;nfstest_posix --server 192.168.0.11<br/>
 &nbsp;***&nbsp;Verify POSIX API access()&nbsp;on NFSv4<br/>
 &nbsp;&nbsp;PASS: access &#8211; file access allowed with mode F_OK<br/>
 &nbsp;&nbsp;PASS: access &#8211; file access not allowed with mode F_OK for a non-existent file<br/>
@@ -314,15 +314,15 @@ $&nbsp;sudo chmod 777&nbsp;/mnt/t</p>
 &nbsp;&nbsp;PASS: access &#8211; file access allowed with mode W_OK for file with permissions 0777<br/>
 &nbsp;&nbsp;PASS: access &#8211; file access allowed with mode X_OK for file with permissions 0777<br/>
 &nbsp;&nbsp;&#8230; </p>
-<p>&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11 &#8211;tverbose group<br/>
+<p>&nbsp;$&nbsp;nfstest_posix --server 192.168.0.11 --tverbose group<br/>
 &nbsp;&nbsp;PASS: Verify POSIX API access()&nbsp;on NFSv4&nbsp;(58 passed, 0 failed)</p>
-<dt>&#8211;bugmsgs &lt;filename&gt;</dt>
+<dt>--bugmsgs &lt;filename&gt;</dt>
 <dd> File containing test messages to mark as bugs if they failed. When at least one of the tests fails the exit code is set to 1. When this option is specified, all known bugs are not counted as failures so the whole test execution is not failed. If the known bugs actually passed, using this option will fail the test to let the user know that the bug has been fixed.</dd>
-<dt>&#8211;ignore</dt>
+<dt>--ignore</dt>
 <dd> Ignore all bugs given by bugmsgs. If this option is specified all failures given by bugmsgs are ignored. On the other hand, if a test passes which is marked as a bug, using this option the test will not failed as when using the bugmsgs option alone.</dd>
-<dt>&#8211;nfsdebug &lt;flags&gt;</dt>
+<dt>--nfsdebug &lt;flags&gt;</dt>
 <dd> Set NFS kernel debug flags and save log messages. Use any of the valid flags given for module &#8216;nfs&#8217; on command &#8216;rpcdebug&#8217;.</dd>
-<dt>&#8211;rpcdebug &lt;flags&gt;</dt>
+<dt>--rpcdebug &lt;flags&gt;</dt>
 <dd> Set RPC kernel debug flags and save log messages. Use any of the valid flags given for module &#8216;rpc&#8217; on command &#8216;rpcdebug&#8217;.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-nfstest_alloc/">nfstest_alloc</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_cache/">nfstest_cache</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_delegation/">nfstest_delegation</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_dio/">nfstest_dio</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_file/">nfstest_file</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_interop/">nfstest_interop</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_io/">nfstest_io</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_lock/">nfstest_lock</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_pkt/">nfstest_pkt</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_pnfs/">nfstest_pnfs</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_posix/">nfstest_posix</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_sparse/">nfstest_sparse</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_xid/">nfstest_xid</a>(1)</code> </p>

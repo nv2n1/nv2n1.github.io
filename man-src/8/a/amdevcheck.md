@@ -10,7 +10,7 @@ description: "amdevcheck – Validate an Amanda device and volume."
 <p>amdevcheck &#8211; Validate an Amanda device and volume.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amdevcheck</code> [&#8211;label] [-properties&nbsp;<i>list</i>] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> [<i>device-name</i>]</dt></dl>
+<dt> <code>amdevcheck</code> [--label] [-properties&nbsp;<i>list</i>] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> [<i>device-name</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>Amdevcheck</code></p>
 <dd>provides a way to check that a particular Amanda device is accessible, whether or not it contains a volume, and whether or not that volume is labeled. Some devices can&#8217;t distinguish between all of these cases; a missing volume and an unlabeled volume might generate the same error code, for example. In those cases, this tool reports all possible causes of the error. Optionally this tools lists the properties for the device. </dd>
@@ -22,10 +22,10 @@ description: "amdevcheck – Validate an Amanda device and volume."
 <p> <i>device</i></p>
 <dl>
 <dd>Amanda device to use. This option overrides any tapedev configuration specified in the configuration file.</dd></dl>
-<p> <i>&#8211;label</i></p>
+<p> <i>--label</i></p>
 <dl>
 <dd>Get the device&#8217;s label. If this option is given, the usual check output is omitted, and the label of the loaded volume is printed to stdout. Returns with error if the label is not found.</dd></dl>
-<p> <i>&#8211;properties [list]</i></p>
+<p> <i>--properties [list]</i></p>
 <dl>
 <dd>List device properties. If this option is given, the usual check output is omitted, and property values are printed to stdout, one per line, as a property name, followed by &#8216;=&#8217;, followed by the property value. Returns with error if properties are not available. </dd>
 <p> If <i>list</i> is given, it is treated as a comma-separated list of properties to display. If it is omitted, all supported properties are displayed.</dl>

@@ -27,13 +27,13 @@ description: "tesseract – command-line OCR engine"
 <dl>
 <dd> Instruction to sent output data to standard output</dd></dl>
 <h2>OPTIONS</h2>
-<p> <i>&#8211;tessdata-dir /path</i></p>
+<p> <i>--tessdata-dir /path</i></p>
 <dl>
 <dd> Specify the location of tessdata path</dd></dl>
-<p> <i>&#8211;user-words /path/to/file</i></p>
+<p> <i>--user-words /path/to/file</i></p>
 <dl>
 <dd> Specify the location of user words file</dd></dl>
-<p> <i>&#8211;user-patterns /path/to/file specify</i></p>
+<p> <i>--user-patterns /path/to/file specify</i></p>
 <dl>
 <dd> The location of user patterns file</dd></dl>
 <p> <i>-c configvar=value</i></p>
@@ -75,10 +75,10 @@ description: "tesseract – command-line OCR engine"
 <p> <i>-v</i></p>
 <dl>
 <dd> Returns the current version of the <a href="/docs/linux/man/1-tesseract/">tesseract</a>(1) executable.</dd></dl>
-<p> <i>&#8211;list-langs</i></p>
+<p> <i>--list-langs</i></p>
 <dl>
-<dd> list available languages for tesseract engine. Can be used with &#8211;tessdata-dir.</dd></dl>
-<p> <i>&#8211;print-parameters</i></p>
+<dd> list available languages for tesseract engine. Can be used with --tessdata-dir.</dd></dl>
+<p> <i>--print-parameters</i></p>
 <dl>
 <dd> print tesseract parameters to the stdout.</dd></dl>
 <h2>LANGUAGES</h2>

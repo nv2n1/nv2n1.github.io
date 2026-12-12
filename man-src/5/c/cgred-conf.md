@@ -17,7 +17,7 @@ description: "cgred.conf – libcgroup configuration file"
 <dt><code>NODAEMON</code></dt>
 <dd>if it is equal to &quot;&#8211;nodamon&quot; then run cgred in non-daemon mode</dd>
 <dt><code>LOG</code></dt>
-<dd>define the verbosity of logging. Accepted values are &#8216;-v&#8217;, &#8216;-vv&#8217;, &#8216;-q&#8217; and &#8216;&#8211;nolog&#8217;.</dd></dl>
+<dd>define the verbosity of logging. Accepted values are &#8216;-v&#8217;, &#8216;-vv&#8217;, &#8216;-q&#8217; and &#8216;--nolog&#8217;.</dd></dl>
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/cgred.conf</code></dt>

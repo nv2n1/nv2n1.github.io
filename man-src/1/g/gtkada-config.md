@@ -10,7 +10,7 @@ description: "gtkada-config – script to get information about the installed ve
 
 <p> gtkada-config &#8211; script to get information about the installed version of GTKADA</p>
 <h2>SYNOPSIS</h2>
-<p> <code>gtkada-config</code> [&#8211;prefix<i>[=DIR]</i>] [&#8211;version] [&#8211;libs] [&#8211;cflags] [&#8211;static]</p>
+<p> <code>gtkada-config</code> [--prefix<i>[=DIR]</i>] [--version] [--libs] [--cflags] [--static]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>gtkada-config</i> is a tool that is used to configure to determine the compiler and linker flags that should be used to compile and link programs that use <i>GTKADA</i>.</p>
 <h2>OPTIONS</h2>
@@ -25,7 +25,7 @@ description: "gtkada-config – script to get information about the installed ve
 <dt><code>--static</code></dt>
 <dd> Print the flags that are necessary to statically build a <i>GTKADA</i> program.</dd>
 <dt><code>--prefix=PREFIX</code></dt>
-<dd> If specified, use PREFIX instead of the installation prefix that <i>GTKADA</i> was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option must be specified before any &#8211;libs or &#8211;cflags options.</dd></dl>
+<dd> If specified, use PREFIX instead of the installation prefix that <i>GTKADA</i> was built with when computing the output for the --cflags and --libs options. This option must be specified before any --libs or --cflags options.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gate/">gate</a></code>(1), <code>dgate</code>(1), <code><a href="/docs/linux/man/1-glade/">glade</a></code>(1)</p>
 <h2>COPYRIGHT FOR THIS MAN PAGE</h2>

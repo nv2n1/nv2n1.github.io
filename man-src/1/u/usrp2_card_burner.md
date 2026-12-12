@@ -16,20 +16,20 @@ description: "usrp2_card_burner – USRP N-Series FPGA/Firmware Burner"
 <h2>OPTIONS</h2>
 <dl>
 <dt>Raw device path:</dt>
-<dd> &#8211;addr=<i>&quot;Address&quot;</i> (default: 192.168.10.2)</dd>
+<dd> --addr=<i>&quot;Address&quot;</i> (default: 192.168.10.2)</dd>
 <dt>This help information:</dt>
-<dd> &#8211;help</dd>
+<dd> --help</dd>
 <dt>Firmware Filepath:</dt>
-<dd> &#8211;fw=<i>&quot;filepath&quot;</i></dd>
+<dd> --fw=<i>&quot;filepath&quot;</i></dd>
 <dt>FPGA Filepath:</dt>
-<dd> &#8211;fpga=<i>&quot;filepath&quot;</i></dd>
+<dd> --fpga=<i>&quot;filepath&quot;</i></dd>
 <dt>List all USRP devices without burning</dt>
-<dd> &#8211;list</dd>
+<dd> --list</dd>
 <dt>Override safety check</dt>
-<dd> &#8211;force</dd></dl>
+<dd> --force</dd></dl>
 <h2>EXAMPLES</h2>
 <h3>Standard burning procedure</h3>
-<p> usrp2_card_burner &#8211;dev=/dev/sdd1 &#8211;fw=usrp2_fw.bin &#8211;fpga=usrp2_fpga.bin</p>
+<p> usrp2_card_burner --dev=/dev/sdd1 --fw=usrp2_fw.bin --fpga=usrp2_fpga.bin</p>
 <h2>SEE ALSO</h2>
 <p> UHD documentation: <code><a rel="nofollow" href="http://files.ettus.com/uhd_docs/manual/html/index.html">http://files.ettus.com/uhd_docs/manual/html/index.html</a></code> </p>
 <p> GR-UHD documentation: <code><a rel="nofollow" href="http://gnuradio.org/doc/doxygen/page_uhd.html">http://gnuradio.org/doc/doxygen/page_uhd.html</a></code> </p>

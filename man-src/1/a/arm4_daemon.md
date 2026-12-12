@@ -10,15 +10,15 @@ description: "arm4_daemon – ARM 4 collection agent"
 
 <p> arm4_daemon &#8211; ARM 4 collection agent</p>
 <h2>SYNOPSIS</h2>
-<p> <code>arm4_daemon</code> <i>&#8211;help|-h</i><br/>
- <code>arm4_daemon</code> <i>&#8211;version|-V</i><br/>
- <code>arm4_daemon</code> [<i>&#8211;verbose|-v</i>] [<i>&#8211;debug|-d</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>&#8211;config|-C config_file</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>&#8211;stats|-s</i>]&nbsp;[<i>&#8211;off|-o</i>]</p>
+<p> <code>arm4_daemon</code> <i>--help|-h</i><br/>
+ <code>arm4_daemon</code> <i>--version|-V</i><br/>
+ <code>arm4_daemon</code> [<i>--verbose|-v</i>] [<i>--debug|-d</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>--config|-C config_file</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>--stats|-s</i>]&nbsp;[<i>--off|-o</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>arm4_daemon</code> program collects <i>ARM 4</i> measurement data from the <i>ARM 4</i> libraries and saves the measurements in a local database. While there will normally be many instances of the instrumented applications, there will typically be only one instance of the <code>arm4_daemon</code> running at a time.</p>
 <h2>CONFIGURATION</h2>
-<p> Configuration options are set in the configuration file. The default configuration is <i>/etc/arm4.conf</i>, although this can be overridden using the <i>&#8211;config</i> command line option. See <code>arm4.conf</code>(5) for more information.</p>
+<p> Configuration options are set in the configuration file. The default configuration is <i>/etc/arm4.conf</i>, although this can be overridden using the <i>--config</i> command line option. See <code>arm4.conf</code>(5) for more information.</p>
 <h2>DATAFILES</h2>
 <p> The <code>arm4_daemon</code> program uses the Berkeley database to store transaction information. Rather than a single file, this database uses separate files fore each database table. For simplicity, all database files are stored in a single directory. Therefore specifying a database or database archive location is really specifying the directory in which the files are stored. The default location for the database files is <i>/var/lib/arm4/data</i>. For backup files, a time stamped directory is created under <i>/var/lib/arm4/data/backup</i>. Each of these directories can be changed using the <i>arm4.conf</i> configuration file.</p>
 <h2>OPTIONS</h2>

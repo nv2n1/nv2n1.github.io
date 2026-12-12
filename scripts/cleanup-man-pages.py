@@ -7,6 +7,9 @@ import re
 import sys
 
 CODE_OR_PRE_RE = re.compile(r"(<(?:code|pre)(?:\s[^>]*)?>)(.*?)(</(?:code|pre)>)", re.S | re.I)
+PROSE_FLAG_ENDASH_RE = re.compile(
+    r"(?:(?<=^)|(?<=[\s(\[‘'\"\\>])|(?<=&#8216;)|(?<=&#8220;))(?:&#8211;|\u2013)(?=[a-zA-Z][a-zA-Z0-9_-]*)"
+)
 ROFF_ITALIC_RE = re.compile(r"<i>,([^<\n]+?)/</i>")
 EMPTY_DT_DD_RE = re.compile(r"<dt>\s*</dt>|<dd>\s*</dd>", re.I)
 BR_RE = re.compile(r"<br\s*/?>", re.I)
@@ -56,6 +59,7 @@ def clean_file(path):
     front, body = parts[1], parts[2]
 
     new_body = CODE_OR_PRE_RE.sub(fix_code_endashes, body)
+    new_body = PROSE_FLAG_ENDASH_RE.sub("--", new_body)
     new_body = ROFF_ITALIC_RE.sub(r"<i>\1</i>", new_body)
     new_body = EMPTY_DT_DD_RE.sub("", new_body)
     new_body = BR_RE.sub("<br/>", new_body)

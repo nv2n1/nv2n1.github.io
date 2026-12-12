@@ -11,17 +11,17 @@ description: "ipsec_spi – manage IPSEC Security Associations"
 <h2>Synopsis</h2>
 <p>Note: In the following,</p>
 <dl>
-<dt> <code>&lt;SA&gt;</code> <i>means:</i> &#8211;af <i>(inet | inet6)</i> &#8211;edst <i>daddr</i> &#8211;spi <i>spi</i> &#8211;proto <i>proto</i> <i>OR</i> &#8211;said <i>said,</i></dt>
-<dd><code>&lt;life&gt;</code> <i>means:</i> &#8211;life <i>(soft | hard)</i> allocations | <i>bytes</i> | <i>addtime</i> | <i>usetime</i> | <i>packets</i> | [value&#8230;] <code>&lt;SA&gt;</code> &#8211;src <i>src</i> &#8211;ah <i>(hmac-md5-96 | hmac-sha1-96)</i> [&#8211;replay_window&nbsp;<i>replayw</i>] [<i>&lt;life&gt;</i>] &#8211;authkey <i>akey</i></dd>
-<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> &#8211;src <i>src</i> &#8211;esp <i>(3des | 3des-md5-96 | 3des-sha1-96)</i> [&#8211;replay_window&nbsp;<i>replayw</i>] [<i>&lt;life&gt;</i>] &#8211;enckey <i>ekey</i></dd>
-<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> &#8211;src <i>src</i> &#8211;esp [&#8211;replay_window&nbsp;<i>replayw</i>] [<i>&lt;life&gt;</i>] &#8211;enckey <i>ekey</i> &#8211;authkey <i>akey</i></dd>
-<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> &#8211;src <i>src</i> &#8211;comp <i>deflate</i></dd>
-<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> &#8211;ip4 &#8211;src <i>encap-src</i> &#8211;dst <i>encap-dst</i></dd>
-<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> &#8211;ip6 &#8211;src <i>encap-src</i> &#8211;dst <i>encap-dst</i></dd>
-<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> &#8211;del</dd>
-<dd><i>ipsec</i> <i>spi</i> &#8211;help</dd>
-<dd><i>ipsec</i> <i>spi</i> &#8211;version</dd>
-<dd><i>ipsec</i> <i>spi</i> &#8211;clear</dd>
+<dt> <code>&lt;SA&gt;</code> <i>means:</i> --af <i>(inet | inet6)</i> --edst <i>daddr</i> --spi <i>spi</i> --proto <i>proto</i> <i>OR</i> --said <i>said,</i></dt>
+<dd><code>&lt;life&gt;</code> <i>means:</i> --life <i>(soft | hard)</i> allocations | <i>bytes</i> | <i>addtime</i> | <i>usetime</i> | <i>packets</i> | [value&#8230;] <code>&lt;SA&gt;</code> --src <i>src</i> --ah <i>(hmac-md5-96 | hmac-sha1-96)</i> [--replay_window&nbsp;<i>replayw</i>] [<i>&lt;life&gt;</i>] --authkey <i>akey</i></dd>
+<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> --src <i>src</i> --esp <i>(3des | 3des-md5-96 | 3des-sha1-96)</i> [--replay_window&nbsp;<i>replayw</i>] [<i>&lt;life&gt;</i>] --enckey <i>ekey</i></dd>
+<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> --src <i>src</i> --esp [--replay_window&nbsp;<i>replayw</i>] [<i>&lt;life&gt;</i>] --enckey <i>ekey</i> --authkey <i>akey</i></dd>
+<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> --src <i>src</i> --comp <i>deflate</i></dd>
+<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> --ip4 --src <i>encap-src</i> --dst <i>encap-dst</i></dd>
+<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> --ip6 --src <i>encap-src</i> --dst <i>encap-dst</i></dd>
+<dd><i>ipsec</i> <i>spi</i> <i>&lt;SA&gt;</i> --del</dd>
+<dd><i>ipsec</i> <i>spi</i> --help</dd>
+<dd><i>ipsec</i> <i>spi</i> --version</dd>
+<dd><i>ipsec</i> <i>spi</i> --clear</dd>
 <dd>
 <h2>Description</h2>
 <p><i>Spi</i></p>

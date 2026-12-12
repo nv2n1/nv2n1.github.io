@@ -15,8 +15,8 @@ description: "chvt – change foreground virtual terminal"
 <p> The command <code>chvt</code> <i>N</i> makes <i>/dev/ttyN</i> the foreground terminal. (The corresponding screen is created if it did not exist yet. To get rid of unused VTs, use <code><a href="/docs/linux/man/1-deallocvt/">deallocvt</a></code>(1).) The key combination (Ctrl-)LeftAlt-F<i>N</i> (with <i>N</i> in the range 1-12) usually has a similar effect.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-V, &#8211;version</i></dt>
+<dt><i>-V, --version</i></dt>
 <dd> print program version and exit.</dd>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd> show this text and exit. </dd>
 </dl>

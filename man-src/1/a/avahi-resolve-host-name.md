@@ -18,8 +18,8 @@ description: "avahi-resolve – Resolve one or more mDNS/DNS host name(s) to IP 
 <p> Resolve one or more mDNS/DNS host name(s) to IP address(es) (and vice versa) using the Avahi daemon.</p>
 <h2>OPTIONS</h2>
 <p> When passing -n, specify one or more fully qualified mDNS/DNS host name(s) (e.g. &quot;foo.local&quot;) to resolve into IP addresses on the command line. When passing -a, specify one or more IP address to resolve into host names. </p>
-<p> avahi-resolve-host-name is equivalent to avahi-resolve &#8211;name. </p>
-<p> avahi-resolve-address is equivalent to avahi-resolve &#8211;address.</p>
+<p> avahi-resolve-host-name is equivalent to avahi-resolve --name. </p>
+<p> avahi-resolve-address is equivalent to avahi-resolve --address.</p>
 <dl>
 <dt><code>-n | --name</code></dt>
 <dd> Translate one or more fully qualified host names into addresses.</dd>

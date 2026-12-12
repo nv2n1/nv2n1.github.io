@@ -10,7 +10,7 @@ description: "include_server.py – conservative approximation of include depend
 
 <p> include_server.py &#8211; conservative approximation of include dependencies for C/C++</p>
 <h2>SYNOPSIS</h2>
-<p> <code>include_server</code> &#8211;port <i>INCLUDE_SERVER_PORT [OPTIONS]</i></p>
+<p> <code>include_server</code> --port <i>INCLUDE_SERVER_PORT [OPTIONS]</i></p>
 <h2>DESCRIPTION</h2>
 <p> include_server.py starts an include server process. This process answers queries from <code><a href="/docs/linux/man/1-distcc/">distcc</a></code>(1) clients about what files to include in C/C++ compilations. The include_server.py command itself terminates as soon as the include server has been spawned. </p>
 <p> The INCLUDE_SERVER_PORT argument is the name of a socket used for all communication between distcc clients and the include server. The <code><a href="/docs/linux/man/1-pump/">pump</a></code>(1) command is responsible for creating the socket location, for passing it to this script, and for passing it to all distcc clients via the environment variable named INCLUDE_SERVER_PORT. </p>
@@ -44,7 +44,7 @@ description: "include_server.py – conservative approximation of include depend
 <dd> Print elapsed, user, and system time to stderr.</dd>
 <dt><code>--unsafe_absolute_includes </code></dt>
 <dd> Do preprocessing on the compilation server even if includes of absolute filepaths are encountered. Normally the include-server will fall back on local preprocessing if it detects any absolute includes. Thus, this flag is useful for preventing such fallbacks when the absolute includes are a false alarm, either because the absolute include is discarded during preprocessing or because the absolutely included file exists on the compilation servers.</dd>
-<dd> More precisely, with &#8211;unsafe_absolute_includes absolute includes are ignored for the purposes of gathering the include closure. Using this option may lead to incorrect results because (1) the header may actually be included on the compilation server and it may not be the same as on the client, (2) the include directives of the header are not further analyzed.</dd>
+<dd> More precisely, with --unsafe_absolute_includes absolute includes are ignored for the purposes of gathering the include closure. Using this option may lead to incorrect results because (1) the header may actually be included on the compilation server and it may not be the same as on the client, (2) the include directives of the header are not further analyzed.</dd>
 <dd> The option is useful for compiling code that has such hardcoded absolute locations of header files inside conditional directives (e.g. &quot;#ifdef&quot;) that render the includes irrelevant. More precisely, these includes must be eliminated during preprocessing for the actual configuration. Then the question of existence of the header file is moot and the remote compilation is sound. This is often the case if such includes are meant for unusual configurations different from the actual configuration.</dd>
 <dt><code>-v, --verify</code></dt>
 <dd> Verify that files in CPP closure are contained in closure calculated by include processor.</dd>
@@ -64,16 +64,16 @@ description: "include_server.py – conservative approximation of include depend
 <dl>
 <dt><code>Warning: Filepath must be relative but isn&#8217;t</code></dt>
 <dd> The include server does not accept absolute filepaths, such as /usr/include/stdio.h, in include directives, because there is no guarantee that this header on the compilation server machine will be the same as that on the client. The include server gives up analyzing the include closure. The distcc client cannot use pump-mode.</dd>
-<dd> To overcome this problem in a not always reliable way, set the environment variable INCLUDE_SERVER_ARGS=&#8217;&#8211;unsafe_absolute_includes&#8217; when invoking the pump script to pass the &#8211;unsafe_absolute_includes option to the include server.</dd></dl>
+<dd> To overcome this problem in a not always reliable way, set the environment variable INCLUDE_SERVER_ARGS=&#8217;&#8211;unsafe_absolute_includes&#8217; when invoking the pump script to pass the --unsafe_absolute_includes option to the include server.</dd></dl>
 <dl>
 <dt><code>Warning: Absolute filepath &#8230; was IGNORED</code></dt>
-<dd> The &#8211;unsafe_absolute_includes is in use. This situation happens under the same circumstances as when &quot;Filepath must be relative but isn&#8217;t&quot; is issued, but in this case the include will provide an answer to the distcc client.</dd></dl>
+<dd> The --unsafe_absolute_includes is in use. This situation happens under the same circumstances as when &quot;Filepath must be relative but isn&#8217;t&quot; is issued, but in this case the include will provide an answer to the distcc client.</dd></dl>
 <dl>
 <dt><code>Warning: Path &#8216;/PATH/FILE&#8217; changed/came into existence/no longer exists</code></dt>
 <dd> These warnings are issued when using stat reset triggers. Because /PATH/FILE changed, the include server clears its caches; the new version of the file (or the lack of it) renders the include analysis invalid. This message can usually be ignored; it does signify a somewhat precarious use of files by the build system. It is recommended to fix the build system so that files are not rewritten.</dd></dl>
 <dl>
 <dt><code>Warning: For translation unit &#8230;, lookup of file &#8230; resolved to &#8230; whose realpath is &#8230;</code></dt>
-<dd> This warning occurs with &#8211;path_observation_re when a new realpath matching a source or header file is observed. </dd>
+<dd> This warning occurs with --path_observation_re when a new realpath matching a source or header file is observed. </dd>
 </dl>
 <h2>DISTCC DISCREPANCY SYMPTOMS</h2>
 <p> The interactions between the build system, distcc, and the include server is somewhat complex. When a distcc commands receives a failing compilation from the remote server it retries the compilation locally. This section discusses the causes of discrepancies between remote and local compilation. These are flagged by the demotion message: </p>

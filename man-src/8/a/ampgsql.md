@@ -48,7 +48,7 @@ description: "ampgsql – Amanda Application to interface with PostgreSQL"
 <dd>For restore command only, the data is recoved in that directory. Must be a unix path.</dd></dl>
 <p> GNUTAR-PATH</p>
 <dl>
-<dd>Path to the GNU tar executable. This option only has an effect during restore. The default is set when Amanda is built by the &#8211;with-gnutar configure option.</dd></dl>
+<dd>Path to the GNU tar executable. This option only has an effect during restore. The default is set when Amanda is built by the --with-gnutar configure option.</dd></dl>
 <p> HOST</p>
 <dl>
 <dd>Host to connect to. If it starts with &quot;/&quot; it will be interepreted as a directory that holds the socket file. PostgreSQL defaults to /tmp.</dd></dl>
@@ -66,10 +66,10 @@ description: "ampgsql – Amanda Application to interface with PostgreSQL"
 <dd>Path to the psql binary. If not specified, the PATH environment variable will be searched.</dd></dl>
 <p> STATEDIR</p>
 <dl>
-<dd>Directory for saving state about backups already made. The default is set when Amanda is built by the &#8211;with-gnutar-listdir configure option.</dd></dl>
+<dd>Directory for saving state about backups already made. The default is set when Amanda is built by the --with-gnutar-listdir configure option.</dd></dl>
 <p> TMPDIR</p>
 <dl>
-<dd>Directory to use for temporary files during the backup process. It should have enough space to store a complete copy of the database. The default is set when Amanda is built by the &#8211;with-tmpdir configure option.</dd></dl>
+<dd>Directory to use for temporary files during the backup process. It should have enough space to store a complete copy of the database. The default is set when Amanda is built by the --with-tmpdir configure option.</dd></dl>
 <p> USER</p>
 <dl>
 <dd>User to connect as. It must be a superuser.</dd></dl>

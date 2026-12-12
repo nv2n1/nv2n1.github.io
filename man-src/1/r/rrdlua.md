@@ -36,14 +36,14 @@ description: "RRDLua – Lua binding for RRDTool"
 <pre>
     rrd.update (&quot;mydemo.rrd&quot;, &quot;--template&quot;, &quot;in:out&quot;, &quot;N:12:13&quot;)
 </pre>
-<p> Note that &#8211;template=in:out is also valid.</p>
+<p> Note that --template=in:out is also valid.</p>
 <h3>Using with Lua 5.1</h3>
 <p> Start your programs with: </p>
 <pre><code>
 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -package.cpath = '/usr/local/rrdtool-1.3.2/lib/lua/5.1/?.so;'..package.cpath
                                                                                                                   require 'rrd' -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
 </code></pre>
-<p> OBS: If you configured with &#8211;enable-lua-site-install, you don&#8217;t need to set package.cpath like above.</p>
+<p> OBS: If you configured with --enable-lua-site-install, you don&#8217;t need to set package.cpath like above.</p>
 <h3>Using with Lua 5.0</h3>
 <p> The Lua binding for RRDtool needs the Lua module compat-5.1 to work with Lua 5.0. Some Linux distros, like Ubuntu gutsy and hardy, have it already integrated in Lua 5.0 -dev packages, so you just have to require it: </p>
 <pre>

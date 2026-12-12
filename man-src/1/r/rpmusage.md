@@ -59,17 +59,17 @@ description: "rpmusage – display rpm packages last use"
 <dt><code>-clear-cache</code></dt>
 <dd> to remove cache file. Can be used with -use-cache to write a new cache.</dd>
 <dt><code>-exclude</code></dt>
-<dd> this option will specify the packages to exclude from the output. Can be used as &#8216;&#8211;exclude pac1 &#8211;exclude pac2&#8217; or &#8216;&#8211;exclude &#8220;pac1, pac2&#8221;&#8217;</dd>
+<dd> this option will specify the packages to exclude from the output. Can be used as &#8216;--exclude pac1 --exclude pac2&#8217; or &#8216;--exclude &#8220;pac1, pac2&#8221;&#8217;</dd>
 <dt><code>-install-time</code></dt>
 <dd> install-time is a filter on the period from the package installation date to now (in days). if set positive, it only allow packages installed before x days. if set negative, it only allow packages installed since x days.</dd>
 <dt><code>-access-time</code></dt>
 <dd> access-time is designed to filter packages which have not been used since x days. </dd>
 <p> be careful : this option will slow the program</p>
 <dt><code>-fullalgo</code></dt>
-<dd> for a small list of packages, rpmusage use a different quicker methode : rpm -e &#8211;test </dd>
+<dd> for a small list of packages, rpmusage use a different quicker methode : rpm -e --test </dd>
 <p> this option can be used to force the use of the full algo</p>
 <dt><code>-package</code></dt>
-<dd> search if the given package(s) is(are) orphaned. Can be used as &#8216;&#8211;package pac1 &#8211;package pac2&#8217; or &#8216;&#8211;package &#8220;pac1, pac2&#8221;&#8217;</dd>
+<dd> search if the given package(s) is(are) orphaned. Can be used as &#8216;--package pac1 --package pac2&#8217; or &#8216;--package &#8220;pac1, pac2&#8221;&#8217;</dd>
 <dt><code>-all</code></dt>
 <dd> apply on all installed packages. The output should be interpreted. For example lilo or grub are orphaned packages, but are necessary to boot &#8230; </dd>
 <p> the &#8220;-install-time&#8221; and &#8220;-access-time&#8221; options may be useful to filter the list</p>
@@ -101,7 +101,7 @@ description: "rpmusage – display rpm packages last use"
 <p> display all packages in access date order </p>
 <p> rpmusage.pl | sort -k 2 -n </p>
 <p> only ask for perl packages </p>
-<p> rpmusage.pl &#8211;guess-perl | sort -k 2 -n </p>
+<p> rpmusage.pl --guess-perl | sort -k 2 -n </p>
 <p> to read the output : &#8220;python-pexpect 97 on /usr/share/doc/python-pexpect&#8221; means the package was last used 97 days ago and the more recently used file was the /usr/share/doc/python-pexpect file</p>
 <h2>FILES</h2>
 <p> /tmp/rpmorphan.cache : cache file to store rpm query. The cache file is common to all rpmorphan tools</p>

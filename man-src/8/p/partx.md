@@ -15,7 +15,7 @@ description: "partx – tell the kernel about the presence and numbering of on-d
 <p>Given a device or disk-image, <code>partx</code> tries to parse the partition table and list its contents. It can also tell the kernel to add or remove partitions from its bookkeeping. </p>
 <p> The <i>disk</i> argument is optional when a <i>partition</i> argument is provided. To force scanning a partition as if it were a whole disk (for example to list nested subpartitions), use the argument &quot;-&quot; (hyphen-minus). For example:</p>
 <dl>
-<dd>partx &#8211;show &#8211; /dev/sda3
+<dd>partx --show &#8211; /dev/sda3
 </dd></dl>
 <p> This will see sda3 as a whole-disk rather than as a partition. </p>
 <p> <code>partx is not an fdisk program</code> &#8211; adding and removing partitions does not change the disk, it just tells the kernel about the presence and numbering of on-disk partitions.</p>
@@ -92,22 +92,22 @@ description: "partx – tell the kernel about the presence and numbering of on-d
 <dl>
 <dd>enables libblkid debug output.</dd></dl>
 <h2>Example</h2>
-<p>partx &#8211;show /dev/sdb3, partx &#8211;show &#8211;nr 3 /dev/sdb, partx &#8211;show /dev/sdb3 /dev/sdb</p>
+<p>partx --show /dev/sdb3, partx --show --nr 3 /dev/sdb, partx --show /dev/sdb3 /dev/sdb</p>
 <dl>
 <dd>All three commands list partition 3 of /dev/sdb.</dd></dl>
-<p> partx &#8211;show &#8211; /dev/sdb3</p>
+<p> partx --show &#8211; /dev/sdb3</p>
 <dl>
 <dd>Lists all subpartitions on <i>/dev/sdb3</i> (the device is used as whole-disk).</dd></dl>
-<p> partx -o START -g &#8211;nr 5 /dev/sdb</p>
+<p> partx -o START -g --nr 5 /dev/sdb</p>
 <dl>
 <dd>Prints the start sector of partition 5 on <i>/dev/sdb</i> without header.</dd></dl>
 <p> partx -o SECTORS,SIZE /dev/sda5 /dev/sda</p>
 <dl>
 <dd>Lists the length in sectors and human-readable size of partition 5 on <i>/dev/sda</i>.</dd></dl>
-<p> partx &#8211;add &#8211;nr 3:5 /dev/sdd</p>
+<p> partx --add --nr 3:5 /dev/sdd</p>
 <dl>
 <dd>Adds all available partitions from 3 to 5 (inclusive) on <i>/dev/sdd</i>.</dd></dl>
-<p> partx -d &#8211;nr :-1 /dev/sdd</p>
+<p> partx -d --nr :-1 /dev/sdd</p>
 <dl>
 <dd>Removes the last partition on <i>/dev/sdd</i>.</dd></dl>
 <h2>Authors</h2>

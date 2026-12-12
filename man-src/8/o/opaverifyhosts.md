@@ -13,7 +13,7 @@ description: "opaverifyhosts Verifies basic node configuration and performance b
  [-h <i>hosts</i>] [-T <i>timelimit</i>] [ <i>test</i>&#8230;]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-k</dt>
 <dd>At start and end of verification, kills any existing hostverify or xhpl jobs on the hosts. </dd>

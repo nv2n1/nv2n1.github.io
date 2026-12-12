@@ -22,9 +22,9 @@ description: "fontimage – produce a font thumbnail image"
 <dt><code>--height num</code></dt>
 <dd> Specifies the height of the output image. If this is omitted the image will be as high as necessary to display the text.</dd>
 <dt><code>--pixelsize num</code></dt>
-<dd> Specifies the pixelsize used to display the text. This argument may be specified multiple times and each refers to any &#8211;text lines that follow it.</dd>
+<dd> Specifies the pixelsize used to display the text. This argument may be specified multiple times and each refers to any --text lines that follow it.</dd>
 <dt><code>--text string</code></dt>
-<dd> Specifies a line of text to be displayed. The string must be in UTF-8. This argument may be specified multiple times to provide several lines of text. If no &#8211;text arguments are supplied <i>fontimage</i> will examine the font, looking for various scripts it knows about, and will try to display something appropriate for each.</dd>
+<dd> Specifies a line of text to be displayed. The string must be in UTF-8. This argument may be specified multiple times to provide several lines of text. If no --text arguments are supplied <i>fontimage</i> will examine the font, looking for various scripts it knows about, and will try to display something appropriate for each.</dd>
 <dt><code>-o outfile</code></dt>
 <dd> Specifies the output filename for the image. The type of image will be determined by the file&#8217;s extension. Currently only &quot;.bmp&quot; and &quot;.png&quot; are recognized. If omitted <i>fontimage</i> will choose an output name based on the font&#8217;s fontname field.</dd>
 <dt><code>--usage</code></dt>

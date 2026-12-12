@@ -23,7 +23,7 @@ description: "dh_pypy – calculates PyPy dependencies, adds maintainer scripts 
 <dt>&bull;</dt>
 <dd> install files to the standard locations,</dd>
 <dt>&bull;</dt>
-<dd> add <i>pypy</i> to dh&#8217;s &#8211;with option, or:</dd>
+<dd> add <i>pypy</i> to dh&#8217;s --with option, or:</dd>
 <dt>&bull;</dt>
 <dd> call <code>dh_pypy</code> in the <i>binary-*</i> target,</dd></dl>
 <h3>NOTES</h3>
@@ -37,9 +37,9 @@ description: "dh_pypy – calculates PyPy dependencies, adds maintainer scripts 
 <dd> If the <i>pypy-bar</i> source package ships with a <i>debian/pypy-bar.pydist</i> file (and uses dh_pypy), this file will be included in the binary package as <i>/usr/share/dh-python/dist/pypy/pypy-bar</i>. During the build of <i>pypy-foo</i>, dh_pypy will then find and use the file. </dd>
 <p> Both files have the same format described in <i>/usr/share/doc/dh-python/README.PyDist</i>. If all you want is to generate versioned dependencies (and assuming that the <i>pypy-bar</i> package provides the <i>pybar</i> Python module), in most cases it will be sufficient to put the line <code>pybar pypy-bar; PEP386</code> into either of the above files.</dl>
 <h3>private dirs</h3>
-<p> <i>/usr/share/foo</i>, <i>/usr/share/games/foo</i>, <i>/usr/lib/foo</i> and <i>/usr/lib/games/foo</i> private directories are scanned for Python files by default (where <i>foo</i> is binary package name). If your package is shipping Python files in some other directory, add another dh_pypy call in debian/rules with directory name as an argument &#8211; you can use different set of options in this call. If you need to change options for a private directory that is checked by default, invoke dh_pypy with &#8211;skip-private option and add another call with a path to this directory and new options.</p>
+<p> <i>/usr/share/foo</i>, <i>/usr/share/games/foo</i>, <i>/usr/lib/foo</i> and <i>/usr/lib/games/foo</i> private directories are scanned for Python files by default (where <i>foo</i> is binary package name). If your package is shipping Python files in some other directory, add another dh_pypy call in debian/rules with directory name as an argument &#8211; you can use different set of options in this call. If you need to change options for a private directory that is checked by default, invoke dh_pypy with --skip-private option and add another call with a path to this directory and new options.</p>
 <h3>debug packages</h3>
-<p> In binary packages which name ends with <i>-dbg</i>, all files in <i>/usr/lib/pypy/dist-packages/</i> directory that have extensions different than <i>so</i> or <i>h</i> are removed by default. Use &#8211;no-dbg-cleaning option to disable this feature.</p>
+<p> In binary packages which name ends with <i>-dbg</i>, all files in <i>/usr/lib/pypy/dist-packages/</i> directory that have extensions different than <i>so</i> or <i>h</i> are removed by default. Use --no-dbg-cleaning option to disable this feature.</p>
 <h3>overriding supported / default PyPy versions</h3>
 <p> If you want to override system&#8217;s list of supported PyPy versions or the default one (f.e. to build a package that includes symlinks for older version of PyPy or compile .py files only for given interpreter version), you can do that via <i>DEBPYPY_SUPPORTED</i> and/or <i>DEBPYPY_DEFAULT</i> env. variables.</p>
 <h2>OPTIONS</h2>
@@ -52,7 +52,7 @@ description: "dh_pypy – calculates PyPy dependencies, adds maintainer scripts 
 <dd> disable guessing dependencies</dd>
 <dt><code>--no-dbg-cleaning</code></dt>
 <dd> do not remove any files from debug packages </dd>
-<p> &#8211;no-ext-rename do not add magic tags nor multiarch tuples to extension file names</p>
+<p> --no-ext-rename do not add magic tags nor multiarch tuples to extension file names</p>
 <dt><code>--no-shebang-rewrite</code></dt>
 <dd> do not rewrite shebangs</dd>
 <dt><code>--skip-private</code></dt>
@@ -72,7 +72,7 @@ description: "dh_pypy – calculates PyPy dependencies, adds maintainer scripts 
 <dt><code>-X</code><i>&nbsp;REGEXPR</i>,<code>&nbsp;--exclude=</code><i>REGEXPR</i></dt>
 <dd> exclude items that match given REGEXPR. You may use this option multiple times to build up a list of things to exclude.</dd>
 <dt><code>--compile-all</code></dt>
-<dd> compile all files from given private directory in postinst/rtupdate not just the ones provided by the package (i.e. do not pass the &#8211;package parameter to py3compile/py3clean)</dd>
+<dd> compile all files from given private directory in postinst/rtupdate not just the ones provided by the package (i.e. do not pass the --package parameter to py3compile/py3clean)</dd>
 <dt><code>--accept-upstream-versions</code></dt>
 <dd> accept upstream versions while translating Python dependencies into Debian ones</dd>
 <dt><code>--depends=</code><i>DEPENDS</i></dt>

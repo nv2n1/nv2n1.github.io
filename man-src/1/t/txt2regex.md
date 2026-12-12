@@ -11,11 +11,11 @@ description: "txt2regex – a Regular Expression Wizard, written with bash2 buil
 <p> txt2regex &#8211; a Regular Expression Wizard, written with bash2 builtins</p>
 <h2>SYNOPSIS</h2>
 <p> <code>txt2regex</code> </p>
-<p> <code>txt2regex</code> &#8211;nocolor|&#8211;whitebg </p>
-<p> <code>txt2regex</code> &#8211;all|&#8211;prog &lt;p1,p2,&#8230;,pN&gt; </p>
-<p> <code>txt2regex</code> &#8211;showmeta|&#8211;showinfo &lt;program&gt; </p>
-<p> <code>txt2regex</code> &#8211;make &lt;target&gt; </p>
-<p> <code>txt2regex</code> &#8211;history &lt;value&gt; </p>
+<p> <code>txt2regex</code> --nocolor|&#8211;whitebg </p>
+<p> <code>txt2regex</code> --all|&#8211;prog &lt;p1,p2,&#8230;,pN&gt; </p>
+<p> <code>txt2regex</code> --showmeta|&#8211;showinfo &lt;program&gt; </p>
+<p> <code>txt2regex</code> --make &lt;target&gt; </p>
+<p> <code>txt2regex</code> --history &lt;value&gt; </p>
 <h2>DESCRIPTION</h2>
 <p> <code>txt2regex</code> is a Regular Expression &quot;wizard&quot;, all written with bash2 builtins, that converts human sentences to regexes. </p>
 <p> With a simple interactive interface, you just answer to questions and build your own regex for a large variety of programs, like awk, emacs, grep, perl, php, procmail, python, sed and vim. There are more than 20 supported programs. </p>
@@ -47,12 +47,12 @@ description: "txt2regex – a Regular Expression Wizard, written with bash2 buil
 <p> By default, all options are turned OFF. Just call it with no options to launch the default interactive interface. </p>
 <h2>DETAILS</h2>
 <p> <code>--all</code> is cool but requires lots of lines (~35) </p>
-<p> <code>--nocolor</code> is strong, so it kills &#8211;whitebg </p>
+<p> <code>--nocolor</code> is strong, so it kills --whitebg </p>
 <p> <code>--showmeta</code> rules, try it </p>
-<p> <code>--showinfo</code> uses reverse video output, &#8211;nocolor turns it off </p>
+<p> <code>--showinfo</code> uses reverse video output, --nocolor turns it off </p>
 <p> <code>--history</code> is getting useful, stay tunned </p>
 <p> <code>--make</code> is a remedy for headaches </p>
-<p> <code>--prog</code> is nice to use your favorite programs, mix it with &#8211;make and &#8211;history </p>
+<p> <code>--prog</code> is nice to use your favorite programs, mix it with --make and --history </p>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>Calling the program on the default interactive interface</dt>

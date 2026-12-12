@@ -17,11 +17,11 @@ description: "webcheckout – check out repositories referenced on a web page"
 <p> If the optional destdir parameter is specified, VCS programs will be asked to check out repositories into that directory. If there are multiple repositories to check out, each will be checked out into a separate subdirectory of the destdir.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-a, &#8211;auth</dt>
+<dt>-a, --auth</dt>
 <dd> Prefer authenticated repositories. By default, webcheckout will use anonymous repositories when possible. If you have an account that allows you to use authenticated repositories, you might want to use this option.</dd>
-<dt>&#8211;no-act, -n</dt>
+<dt>--no-act, -n</dt>
 <dd> Do not actually check anything out, just print out the commands that would be run to check out the repositories.</dd>
-<dt>&#8211;quiet, -q</dt>
+<dt>--quiet, -q</dt>
 <dd> Quiet mode. Do not print out the commands being run. (The VCS commands may still be noisy however.)</dd></dl>
 <h2>PREREQUISITES</h2>
 <p> To use this program you will need lots of VCS programs installed, obviously. It also depends on the perl LWP and HTML::Parser modules. </p>

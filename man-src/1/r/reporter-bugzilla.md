@@ -136,10 +136,10 @@ EVENT=report_Bugzilla analyzer=Python
 <p> -w</p>
 <dl>
 <dd> Add bugzilla user to CC list [of bug with this ID]. Applicable only with -t.</dd></dl>
-<p> -h, &#8211;duphash DUPHASH</p>
+<p> -h, --duphash DUPHASH</p>
 <dl>
 <dd> Search in Bugzilla by abrt&#8217;s DUPHASH and print BUG_ID.</dd></dl>
-<p> -g, &#8211;group GROUP</p>
+<p> -g, --group GROUP</p>
 <dl>
 <dd> When creating a new ticket restrict access to this group only.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>

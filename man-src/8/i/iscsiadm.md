@@ -48,7 +48,7 @@ description: "iscsiadm – open-iscsi administration utility"
 <p> The available drivers/iscsi_transports are tcp (software iSCSI over TCP/IP), iser (software iSCSI over InfiniBand), or qla4xxx (Qlogic 4XXXX HBAs). The hwaddress is the MAC address or for software iSCSI it may be the special value &quot;default&quot; which directs the initiator to not bind the session to a specific hardware resource and instead allow the network or InfiniBand layer to decide what to do. There is no need to create an iface config with the default behavior. If you do not specify an iface, then the default behavior is used. </p>
 <p> As mentioned above there is a special iface name default. There are three others &#8212; cxgb3i, bnx2i and iser, which does not bind the session to a specific card, but will bind the session to the cxgb3i, bnx2i or iser transport. These are experimental and the use is not supported as a stable interface yet. </p>
 <p> In discovery mode multiple interfaces can be specified by passing in multiple -I/&#8211;interface instances. For example, </p>
-<p> &quot;iscsiadm -m discoverydb -t st -p ip:port -I iface0 -I iface2 &#8211;discover&quot; </p>
+<p> &quot;iscsiadm -m discoverydb -t st -p ip:port -I iface0 -I iface2 --discover&quot; </p>
 <p> Will direct iscsiadm to setup the node db to create records which will create sessions through the two intefaces passed in. </p>
 <p> In node mode, only a single interface is supported in each call to iscsiadm.</p>
 <dd>This option is valid for discovery, node and iface mode. </dd>
@@ -76,7 +76,7 @@ description: "iscsiadm – open-iscsi administration utility"
 <dd>This option is valid for all modes except fw. Delete should not be used on a running session. If it is iscsiadm will stop the session and then delete the record.</dd>
 <dd><i>new</i> creates a new database record for a given object. In node mode, the <i>recid</i> is the target name and portal (IP:port). In iface mode, the <i>recid</i> is the iface name. In discovery mode, the <i>recid</i> is the portal and discovery type.</dd>
 <dd>In session mode, the <i>new</i> operation logs in a new session using the same node database and iface information as the specified session.</dd>
-<dd>In discovery mode, if the <i>recid</i> and new operation is passed in, but the <i>&#8211;discover</i> argument is not, then iscsiadm will only create a discovery record (it will not perform discovery). If the <i>&#8211;discover</i> argument is passed in with the portal and discovery type, then iscsiadm will create the discovery record if needed, and it will create records for portals returned by the target that do not yet have a node DB record.</dd>
+<dd>In discovery mode, if the <i>recid</i> and new operation is passed in, but the <i>--discover</i> argument is not, then iscsiadm will only create a discovery record (it will not perform discovery). If the <i>--discover</i> argument is passed in with the portal and discovery type, then iscsiadm will create the discovery record if needed, and it will create records for portals returned by the target that do not yet have a node DB record.</dd>
 <dd><i>delete</i> deletes a specified <i>recid</i>. In discovery mode, if iscsiadm is performing discovery it will delete records for portals that are no longer returned.</dd>
 <dd><i>update</i> will update the <i>recid</i> with <i>name</i> to the specified <i>value</i>. In discovery mode, if iscsiadm is performing discovery the <i>recid</i>, <i>name</i> and <i>value</i> arguments are not needed. The update operation will operate on the portals returned by the target, and will update the node records with info from the config file and command line.</dd>
 <dd><i>show</i> is the default behaviour for node, discovery and iface mode. It is also used when there are no commands passed into session mode and a running sid is passed in. <i>name</i> and <i>value</i> are currently ignored when used with <i>show</i>.</dd>
@@ -90,14 +90,14 @@ description: "iscsiadm – open-iscsi administration utility"
 <dd>IPv6 addresses can be specified as [ddd.ddd.ddd.ddd]:port or ddd.ddd.ddd.ddd.</dd>
 <dd>Hostnames can also be used for the ip argument. </dd>
 <dd>This option is only valid for discovery, or for node operations with the <i>new</i> operator.</dd>
-<dd>This should be used along with &#8211;target in node mode, to specify what the open-iscsi docs refer to as a node or node record. Note: open-iscsi&#8217;s use of the word node, does not match the iSCSI RFC&#8217;s iSCSI Node term. </dd>
+<dd>This should be used along with --target in node mode, to specify what the open-iscsi docs refer to as a node or node record. Note: open-iscsi&#8217;s use of the word node, does not match the iSCSI RFC&#8217;s iSCSI Node term. </dd>
 <dt><code>-P</code>, <code>--print=</code><i>printlevel</i></dt>
 <dd>If in node mode print nodes in tree format. If in session mode print sessions in tree format. If in discovery mode print the nodes in tree format. </dd>
 <dt><code>-T</code>, <code>--targetname=</code><i>targetname</i></dt>
 <dd>Use target <i>targetname</i>.</dd>
-<dd>This should be used along with &#8211;portal in node mode, to specify what the open-iscsi docs refer to as a node or node record. Note: open-iscsi&#8217;s use of the word node, does not match the iSCSI RFC&#8217;s iSCSI Node term. </dd>
+<dd>This should be used along with --portal in node mode, to specify what the open-iscsi docs refer to as a node or node record. Note: open-iscsi&#8217;s use of the word node, does not match the iSCSI RFC&#8217;s iSCSI Node term. </dd>
 <dt><code>-r</code>, <code>--sid=</code><i>sid | sysfsdir</i></dt>
-<dd>Use session ID <i>sid</i>. The sid of a session can be found from running iscsiadm in session mode with the &#8211;info argument. </dd>
+<dd>Use session ID <i>sid</i>. The sid of a session can be found from running iscsiadm in session mode with the --info argument. </dd>
 <p> Instead of sid, a sysfs path containing the session can be used. For example using one of the following: /sys/devices/platform/hostH/sessionS/targetH:B:I/H:B:I:L, /sys/devices/platform/hostH/sessionS/targetH:B:I, or /sys/devices/platform/hostH/sessionS, for the sysfsdir argument would result in the session with sid S to be used.</p>
 <dd><i>sid | sysfsdir</i> is only required for session mode. </dd>
 <dt><code>-R</code>, <code>--rescan</code></dt>

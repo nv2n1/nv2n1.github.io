@@ -53,7 +53,7 @@ description: "numactl – Control NUMA policy for processes or shared memory"
 <dt><code>--all, -a</code></dt>
 <dd>Unset default cpuset awareness, so user can use all possible CPUs/nodes for following policy settings.</dd>
 <dt><code>--interleave=nodes, -i nodes</code></dt>
-<dd>Set a memory interleave policy. Memory will be allocated using round robin on <i>nodes.</i> When memory cannot be allocated on the current interleave target fall back to other nodes. Multiple nodes may be specified on &#8211;interleave, &#8211;membind and &#8211;cpunodebind.</dd>
+<dd>Set a memory interleave policy. Memory will be allocated using round robin on <i>nodes.</i> When memory cannot be allocated on the current interleave target fall back to other nodes. Multiple nodes may be specified on --interleave, --membind and --cpunodebind.</dd>
 <dt><code>--membind=nodes, -m nodes</code></dt>
 <dd>Only allocate memory from nodes. Allocation will fail when there is not enough memory available on these nodes. <i>nodes</i> may be specified as noted above.</dd>
 <dt><code>--cpunodebind=nodes, -N nodes</code></dt>
@@ -69,15 +69,15 @@ description: "numactl – Control NUMA policy for processes or shared memory"
 <dt><code>--hardware, -H</code></dt>
 <dd>Show inventory of available nodes on the system.</dd>
 <dt>Numactl can set up policy for a SYSV shared memory segment or a file in shmfs/hugetlbfs.</dt>
-<dd>&nbsp; This policy is persistent and will be used by all mappings from that shared memory. The order of options matters here. The specification must at least include either of <i>&#8211;shm, </i> <i>&#8211;shmid, </i> <i>&#8211;file</i> to specify the shared memory segment or file and a memory policy like described above ( <i>&#8211;interleave, </i> <i>&#8211;localalloc, </i> <i>&#8211;preferred,</i> <i>&#8211;membind</i> ).</dd>
+<dd>&nbsp; This policy is persistent and will be used by all mappings from that shared memory. The order of options matters here. The specification must at least include either of <i>--shm, </i> <i>--shmid, </i> <i>--file</i> to specify the shared memory segment or file and a memory policy like described above ( <i>--interleave, </i> <i>--localalloc, </i> <i>--preferred,</i> <i>--membind</i> ).</dd>
 <dt><code>--huge</code></dt>
-<dd>When creating a SYSV shared memory segment use huge pages. Only valid before &#8211;shmid or &#8211;shm</dd>
+<dd>When creating a SYSV shared memory segment use huge pages. Only valid before --shmid or --shm</dd>
 <dt><code>--offset</code></dt>
 <dd>Specify offset into the shared memory segment. Default 0. Valid units are <i>m</i> (for MB), <i>g </i> (for GB), <i>k </i> (for KB), otherwise it specifies bytes.</dd>
 <dt><code>--strict</code></dt>
 <dd>Give an error when a page in the policied area in the shared memory segment already was faulted in with a conflicting policy. Default is to silently ignore this.</dd>
 <dt><code>--shmmode shmmode</code></dt>
-<dd>Only valid before &#8211;shmid or &#8211;shm When creating a shared memory segment set it to numeric mode <i>shmmode.</i></dd>
+<dd>Only valid before --shmid or --shm When creating a shared memory segment set it to numeric mode <i>shmmode.</i></dd>
 <dt><code>--length length</code></dt>
 <dd>Apply policy to <i>length </i> range in the shared memory segment or make the segment length long Default is to use the remaining length Required when a shared memory segment is created and specifies the length of the new segment then. Valid units are <i>m</i> (for MB), <i>g </i> (for GB), <i>k </i> (for KB), otherwise it specifies bytes.</dd>
 <dt><code>--shmid id</code></dt>
@@ -123,19 +123,19 @@ description: "numactl – Control NUMA policy for processes or shared memory"
 </table>
 </dd></dl>
 <h2>Examples</h2>
-<p>numactl &#8211;physcpubind=+0-4,8-12 myapplic arguments Run myapplic on cpus 0-4 and 8-12 of the current cpuset. </p>
-<p> numactl &#8211;interleave=all bigdatabase arguments Run big database with its memory interleaved on all CPUs. </p>
-<p> numactl &#8211;cpunodebind=0 &#8211;membind=0,1 process Run process on node 0 with memory allocated on node 0 and 1. </p>
-<p> numactl &#8211;cpunodebind=0 &#8211;membind=0,1 &#8212; process -l Run process as above, but with an option (-l) that would be confused with a numactl option. </p>
-<p> numactl &#8211;cpunodebind=netdev:eth0 &#8211;membind=netdev:eth0 network-server Run network-server on the node of network device eth0 with its memory also in the same node. </p>
-<p> numactl &#8211;preferred=1 numactl &#8211;show Set preferred node 1 and show the resulting state. </p>
-<p> numactl &#8211;interleave=all &#8211;shm /tmp/shmkey Interleave all of the sysv shared memory region specified by /tmp/shmkey over all nodes. </p>
+<p>numactl --physcpubind=+0-4,8-12 myapplic arguments Run myapplic on cpus 0-4 and 8-12 of the current cpuset. </p>
+<p> numactl --interleave=all bigdatabase arguments Run big database with its memory interleaved on all CPUs. </p>
+<p> numactl --cpunodebind=0 --membind=0,1 process Run process on node 0 with memory allocated on node 0 and 1. </p>
+<p> numactl --cpunodebind=0 --membind=0,1 &#8212; process -l Run process as above, but with an option (-l) that would be confused with a numactl option. </p>
+<p> numactl --cpunodebind=netdev:eth0 --membind=netdev:eth0 network-server Run network-server on the node of network device eth0 with its memory also in the same node. </p>
+<p> numactl --preferred=1 numactl --show Set preferred node 1 and show the resulting state. </p>
+<p> numactl --interleave=all --shm /tmp/shmkey Interleave all of the sysv shared memory region specified by /tmp/shmkey over all nodes. </p>
 <p> Place a tmpfs file on 2 nodes:<br/>
-&nbsp;&nbsp;numactl &#8211;membind=2 dd if=/dev/zero of=/dev/shm/A bs=1M count=1024<br/>
-&nbsp;&nbsp;numactl &#8211;membind=3 dd if=/dev/zero of=/dev/shm/A seek=1024 bs=1M count=1024 </p>
-<p> numactl &#8211;localalloc /dev/shm/file Reset the policy for the shared memory file <i>file</i> to the default localalloc policy.</p>
+&nbsp;&nbsp;numactl --membind=2 dd if=/dev/zero of=/dev/shm/A bs=1M count=1024<br/>
+&nbsp;&nbsp;numactl --membind=3 dd if=/dev/zero of=/dev/shm/A seek=1024 bs=1M count=1024 </p>
+<p> numactl --localalloc /dev/shm/file Reset the policy for the shared memory file <i>file</i> to the default localalloc policy.</p>
 <h2>Notes</h2>
-<p>Requires an NUMA policy aware kernel. Command is not executed using a shell. If you want to use shell metacharacters in the child use sh -c as wrapper. Setting policy for a hugetlbfs file does currently not work because it cannot be extended by truncate. Shared memory segments larger than numactl&#8217;s address space cannot be completely policied. This could be a problem on 32bit architectures. Changing it piece by piece may work. The old <i>&#8211;cpubind</i> which accepts node numbers, not cpu numbers, is deprecated and replaced with the new <i>&#8211;cpunodebind</i> and <i>&#8211;physcpubind</i> options. </p>
+<p>Requires an NUMA policy aware kernel. Command is not executed using a shell. If you want to use shell metacharacters in the child use sh -c as wrapper. Setting policy for a hugetlbfs file does currently not work because it cannot be extended by truncate. Shared memory segments larger than numactl&#8217;s address space cannot be completely policied. This could be a problem on 32bit architectures. Changing it piece by piece may work. The old <i>--cpubind</i> which accepts node numbers, not cpu numbers, is deprecated and replaced with the new <i>--cpunodebind</i> and <i>--physcpubind</i> options. </p>
 <h2>Files</h2>
 <p><i>/proc/cpuinfo</i> for the listing of active CPUs. See <i><a href="/docs/linux/man/5-proc/">proc</a>(5)</i> for details. </p>
 <p> <i>/sys/devices/system/node/node*/numastat</i> for NUMA memory hit statistics.</p>

@@ -10,9 +10,9 @@ description: "stty – change and print terminal line settings"
 
 <p> stty &#8211; change and print terminal line settings </p>
 <h2>SYNOPSIS</h2>
-<p> <code>stty</code> [<i>-F DEVICE | &#8211;file=DEVICE</i>] [<i>SETTING</i>]&#8230;<br/>
- <code>stty</code> [<i>-F DEVICE | &#8211;file=DEVICE</i>] [<i>-a|&#8211;all</i>]<br/>
- <code>stty</code> [<i>-F DEVICE | &#8211;file=DEVICE</i>] [<i>-g|&#8211;save</i>]</p>
+<p> <code>stty</code> [<i>-F DEVICE | --file=DEVICE</i>] [<i>SETTING</i>]&#8230;<br/>
+ <code>stty</code> [<i>-F DEVICE | --file=DEVICE</i>] [<i>-a|&#8211;all</i>]<br/>
+ <code>stty</code> [<i>-F DEVICE | --file=DEVICE</i>] [<i>-g|&#8211;save</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Print or change terminal characteristics. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>

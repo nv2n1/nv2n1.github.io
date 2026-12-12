@@ -221,7 +221,7 @@ Id User Host Dbase Time Cmd Query or State-- -- -- -- -- -- -- - -- -- -- - -- -
 <dt>Mike Wexler &lt;mwexler [at] tias.com&gt;</dt>
 <dd> Suggested that we don&#8217;t mangle (normalize) whitespace in query info by default.</dd>
 <dt>Mark Zweifel &lt;markez [at] yahoo-inc.com&gt;</dt>
-<dd> Make the &#8211;idle command-line argument negatable.</dd>
+<dd> Make the --idle command-line argument negatable.</dd>
 <dt>Axel Schwenke &lt;schwenke [at] jobpilot.de&gt;</dt>
 <dd> Noticed the inccorect formula for query cache hit percentages in version 1.2.</dd>
 <dt>Steven Roussey &lt;sroussey [at] network54.com&gt;</dt>

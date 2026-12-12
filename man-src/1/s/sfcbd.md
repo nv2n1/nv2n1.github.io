@@ -104,7 +104,7 @@ description: "sfcbd – Small-Footprint CIM Broker (sfcb)"
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print help message and exit.</dd>
 <dt><code>-k</code>, <code>--color-trace</code></dt>
-<dd> -k, &#8211;color-trace Color the trace output of each process</dd>
+<dd> -k, --color-trace Color the trace output of each process</dd>
 <dt><code>-s</code>, <code>--collect-stats</code></dt>
 <dd> Turn on runtime statistics collecting. If enabled then various sfcbd runtime statistics will be written to <i>./sfcbStat</i>. Default is no statistics are collected.</dd>
 <dt><code>-t</code>, <code>--trace-components</code>=<i>NUM</i></dt>
@@ -166,7 +166,7 @@ description: "sfcbd – Small-Footprint CIM Broker (sfcb)"
 <dt><code>traceLevel</code></dt>
 <dd> Specify the trace level for sfcb. Can be overriden by setting environment variable SFCB_TRACE_LEVEL. Default:<i>0</i>.</dd>
 <dt><code>traceMask</code></dt>
-<dd> Specify the trace mask for sfcb. Can be overriden by the command line option &#8211;trace-components. Default: <i>0</i>.</dd>
+<dd> Specify the trace mask for sfcb. Can be overriden by the command line option --trace-components. Default: <i>0</i>.</dd>
 <dt><code>traceFile</code></dt>
 <dd> Specify the trace file for sfcb. Can be overriden by setting environment variable SFCB_TRACE_FILE. Default: <i>stderr</i>.</dd></dl>
 <h2>ENVIRONMENT</h2>

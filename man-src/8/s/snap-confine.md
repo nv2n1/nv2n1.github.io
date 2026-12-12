@@ -9,12 +9,12 @@ description: "snap-confine – internal tool for confining snappy applications"
 
 <p>snap-confine &#8211; internal tool for confining snappy applications</p>
 <h2>Synopsis</h2>
-<p>snap-confine [&#8211;classic] [&#8211;base BASE] SECURITY_TAG COMMAND [&#8230;ARGUMENTS]</p>
+<p>snap-confine [--classic] [--base BASE] SECURITY_TAG COMMAND [&#8230;ARGUMENTS]</p>
 <h2>Description</h2>
 <p>The <i>snap-confine</i> is a program used internally by <i>snapd</i> to construct the execution environment for snap applications.</p>
 <h2>Options</h2>
-<p>The <i>snap-confine</i> program accepts two options: <i>&#8211;classic</i> requests the so-called _classic_ _confinement_ in which applications are not confined at all (like in classic systems, hence the name). This disables the use of a dedicated, per-snap mount namespace. The <i>snapd</i> service generates permissive apparmor and seccomp profiles that allow everything. </p>
-<p> <i>&#8211;base BASE</i> directs snap-confine to use the given base snap as the root filesystem. If omitted it defaults to the <i>core</i> snap. This is derived from snap meta-data by <i>snapd</i> when starting the application process.</p>
+<p>The <i>snap-confine</i> program accepts two options: <i>--classic</i> requests the so-called _classic_ _confinement_ in which applications are not confined at all (like in classic systems, hence the name). This disables the use of a dedicated, per-snap mount namespace. The <i>snapd</i> service generates permissive apparmor and seccomp profiles that allow everything. </p>
+<p> <i>--base BASE</i> directs snap-confine to use the given base snap as the root filesystem. If omitted it defaults to the <i>core</i> snap. This is derived from snap meta-data by <i>snapd</i> when starting the application process.</p>
 <h2>Features</h2>
 <h3>Apparmor profiles</h3>
 <p><i>snap-confine</i> switches to the apparmor profile <i>$SECURITY_TAG</i>. The profile is <code>mandatory</code> and <i>snap-confine</i> will refuse to run without it. </p>
@@ -50,7 +50,7 @@ description: "snap-confine – internal tool for confining snappy applications"
 <p> <i>/var/lib/snapd/seccomp/bpf/*.bin</i>: Compiled seccomp bpf profile programs. </p>
 <p> <i>/run/snapd/ns/</i>: Directory used to keep shared mount namespaces. </p>
 <p> <i>snap-confine</i> internally converts this directory to a private bind mount. Semantically the behavior is identical to the following mount commands: </p>
-<p> mount &#8211;bind /run/snapd/ns /run/snapd/ns mount &#8211;make-private /run/snapd/ns </p>
+<p> mount --bind /run/snapd/ns /run/snapd/ns mount --make-private /run/snapd/ns </p>
 <p> <i>/run/snapd/ns/.lock</i>: A <i><a href="/docs/linux/man/2-flock/">flock</a>(2)</i>-based lock file acquired to create and convert <i>/run/snapd/ns/</i> to a private bind mount. </p>
 <p> <i>/run/snapd/ns/$SNAP_NAME.lock</i>: A <i><a href="/docs/linux/man/2-flock/">flock</a>(2)</i>-based lock file acquired to create or join the mount namespace represented as <i>/run/snaps/ns/$SNAP_NAME.mnt</i>. </p>
 <p> <i>/run/snapd/ns/$SNAP_NAME.mnt</i>: This file can be either:</p>

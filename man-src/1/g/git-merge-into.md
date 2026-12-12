@@ -10,7 +10,7 @@ description: "git-merge-into – Merge one branch into another"
 
 <p> <code>git-merge-into</code> &#8211; Merge one branch into another</p>
 <h2>SYNOPSIS</h2>
-<p> <code>git merge-into</code> [src] &lt;dest&gt; [&#8211;ff-only]</p>
+<p> <code>git merge-into</code> [src] &lt;dest&gt; [--ff-only]</p>
 <h2>DESCRIPTION</h2>
 <p> Merge one branch into another, and keep yourself on current branch. If src branch not given, it will merge current one to dest.</p>
 <h2>OPTIONS</h2>
@@ -18,7 +18,7 @@ description: "git-merge-into – Merge one branch into another"
 <p> The name of the branch will be merged into. If this not given, use current branch as default. </p>
 <p> &lt;dest&gt; </p>
 <p> The name of the branch to merge into. </p>
-<p> &#8211;ff-only </p>
+<p> --ff-only </p>
 <p> Refuse to merge and exit with a non-zero status unless the current HEAD is already up-to-date or the merge can be resolved as a fast-forward.</p>
 <h2>EXAMPLES</h2>
 <p> Assume the following history exists and the current branch is src:</p>

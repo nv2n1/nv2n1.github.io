@@ -25,7 +25,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Start playback.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -34,7 +34,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Pause playback.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -43,15 +43,15 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Stop playback.</dd></dl>
 <dl>
-<dd> -n | &#8211;tracks</dd></dl>
+<dd> -n | --tracks</dd></dl>
 <dl>
 <dd> Number of tracks after which to stop playback.</dd></dl>
 <dl>
-<dd> -t | &#8211;time</dd></dl>
+<dd> -t | --time</dd></dl>
 <dl>
 <dd> Duration after which to stop playback.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -60,7 +60,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Toggle playback.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -69,7 +69,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Seek to a relative or absolute position.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -78,15 +78,15 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Display playback status, either continuously or once.</dd></dl>
 <dl>
-<dd> -r | &#8211;refresh</dd></dl>
+<dd> -r | --refresh</dd></dl>
 <dl>
 <dd> Delay between each refresh of the status. If 0, the status is only printed once (default).</dd></dl>
 <dl>
-<dd> -f | &#8211;format</dd></dl>
+<dd> -f | --format</dd></dl>
 <dl>
 <dd> Format string used to display status.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -95,7 +95,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Jump to previous song.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -104,7 +104,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Jump to next song.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -113,11 +113,11 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Jump to the first media maching the pattern.</dd></dl>
 <dl>
-<dd> -b | &#8211;backward</dd></dl>
+<dd> -b | --backward</dd></dl>
 <dl>
 <dd> Jump backward to the first media matching the pattern</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -126,7 +126,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Display all the properties for all media matching the pattern.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -135,23 +135,23 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Search and print all media matching the pattern. Search can be restricted to a collection or a playlist by using the corresponding flag.</dd></dl>
 <dl>
-<dd> -p | &#8211;playlist</dd></dl>
+<dd> -p | --playlist</dd></dl>
 <dl>
 <dd> Search in the given playlist.</dd></dl>
 <dl>
-<dd> -c | &#8211;collection</dd></dl>
+<dd> -c | --collection</dd></dl>
 <dl>
 <dd> Search in the given collection.</dd></dl>
 <dl>
-<dd> -o | &#8211;order</dd></dl>
+<dd> -o | --order</dd></dl>
 <dl>
 <dd> List of properties to order by (prefix by &#8216;-&#8216; for reverse ordering).</dd></dl>
 <dl>
-<dd> -l | &#8211;columns</dd></dl>
+<dd> -l | --columns</dd></dl>
 <dl>
 <dd> List of properties to use as columns.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -160,11 +160,11 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> List the contents of a playlist (the active playlist by default). If a pattern is provided, contents are further filtered and only the matching media are displayed.</dd></dl>
 <dl>
-<dd> -p | &#8211;playlist</dd></dl>
+<dd> -p | --playlist</dd></dl>
 <dl>
 <dd> List the given playlist.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -173,35 +173,35 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Add the matching media or files to a playlist.</dd></dl>
 <dl>
-<dd> -f | &#8211;file</dd></dl>
+<dd> -f | --file</dd></dl>
 <dl>
 <dd> Treat the arguments as file paths instead of a pattern.</dd></dl>
 <dl>
-<dd> -P | &#8211;pls</dd></dl>
+<dd> -P | --pls</dd></dl>
 <dl>
-<dd> Treat the files as playlist files (implies &#8211;file.)</dd></dl>
+<dd> Treat the files as playlist files (implies --file.)</dd></dl>
 <dl>
-<dd> -t | &#8211;pattern</dd></dl>
+<dd> -t | --pattern</dd></dl>
 <dl>
 <dd> Force treating arguments as pattern.</dd></dl>
 <dl>
-<dd> -N | &#8211;non-recursive</dd></dl>
+<dd> -N | --non-recursive</dd></dl>
 <dl>
 <dd> Do not add directories recursively.</dd></dl>
 <dl>
-<dd> -p | &#8211;playlist</dd></dl>
+<dd> -p | --playlist</dd></dl>
 <dl>
 <dd> Add to the given playlist.</dd></dl>
 <dl>
-<dd> -n | &#8211;next</dd></dl>
+<dd> -n | --next</dd></dl>
 <dl>
 <dd> Add after the current track.</dd></dl>
 <dl>
-<dd> -a | &#8211;at</dd></dl>
+<dd> -a | --at</dd></dl>
 <dl>
 <dd> Add media at a given position in the playlist, or at a given offset from the current track.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -210,11 +210,11 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Remove the matching media from a playlist.</dd></dl>
 <dl>
-<dd> -p | &#8211;playlist</dd></dl>
+<dd> -p | --playlist</dd></dl>
 <dl>
 <dd> Remove from the given playlist, instead of the active playlist.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -223,19 +223,19 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Move entries inside a playlist.</dd></dl>
 <dl>
-<dd> -p | &#8211;playlist</dd></dl>
+<dd> -p | --playlist</dd></dl>
 <dl>
 <dd> Playlist to act on.</dd></dl>
 <dl>
-<dd> -n | &#8211;next</dd></dl>
+<dd> -n | --next</dd></dl>
 <dl>
 <dd> Move the matching tracks after the current track.</dd></dl>
 <dl>
-<dd> -a | &#8211;at</dd></dl>
+<dd> -a | --at</dd></dl>
 <dl>
 <dd> Move the matching tracks by an offset or to a position.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -244,7 +244,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Exit the shell-like interface.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -253,11 +253,11 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> List all commands, or help on one command.</dd></dl>
 <dl>
-<dd> -a | &#8211;alias</dd></dl>
+<dd> -a | --alias</dd></dl>
 <dl>
 <dd> List aliases, or alias definition.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <h2>PLAYLIST COMMANDS</h2>
@@ -267,11 +267,11 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> List all playlists.</dd></dl>
 <dl>
-<dd> -a | &#8211;all</dd></dl>
+<dd> -a | --all</dd></dl>
 <dl>
 <dd> Include hidden playlists.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -280,7 +280,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> No description</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -289,7 +289,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Change the active playlist.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -298,11 +298,11 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Change the active playlist.</dd></dl>
 <dl>
-<dd> -p | &#8211;playlist</dd></dl>
+<dd> -p | --playlist</dd></dl>
 <dl>
 <dd> Copy the content of the playlist into the new playlist.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -311,15 +311,15 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Rename a playlist. By default, rename the active playlist.</dd></dl>
 <dl>
-<dd> -f | &#8211;force</dd></dl>
+<dd> -f | --force</dd></dl>
 <dl>
 <dd> Force the rename of the collection, overwrite an existing collection if needed.</dd></dl>
 <dl>
-<dd> -p | &#8211;playlist</dd></dl>
+<dd> -p | --playlist</dd></dl>
 <dl>
 <dd> Rename the given playlist.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -328,7 +328,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Remove the given playlist.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -337,7 +337,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Clear a playlist. By default, clear the active playlist.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -346,7 +346,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Shuffle a playlist. By default, shuffle the active playlist.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -355,11 +355,11 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Sort a playlist. By default, sort the active playlist.</dd></dl>
 <dl>
-<dd> -o | &#8211;order</dd></dl>
+<dd> -o | --order</dd></dl>
 <dl>
 <dd> List of properties to sort by (prefix by &#8216;-&#8216; for reverse sorting).</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -368,23 +368,23 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Configure a playlist by changing its type, attributes, etc. By default, configure the active playlist.</dd></dl>
 <dl>
-<dd> -t | &#8211;type</dd></dl>
+<dd> -t | --type</dd></dl>
 <dl>
 <dd> Change the type of the playlist: list, queue, pshuffle.</dd></dl>
 <dl>
-<dd> -s | &#8211;history</dd></dl>
+<dd> -s | --history</dd></dl>
 <dl>
 <dd> Size of the history of played tracks (for queue, pshuffle).</dd></dl>
 <dl>
-<dd> -u | &#8211;upcoming</dd></dl>
+<dd> -u | --upcoming</dd></dl>
 <dl>
 <dd> Number of upcoming tracks to maintain (for pshuffle).</dd></dl>
 <dl>
-<dd> -i | &#8211;input</dd></dl>
+<dd> -i | --input</dd></dl>
 <dl>
 <dd> Input collection for the playlist (for pshuffle). Default to &#8216;All Media&#8217;.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <h2>COLLECTION COMMANDS</h2>
@@ -394,7 +394,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> List all collections.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -403,7 +403,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> No description</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -412,7 +412,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Display a human-readable description of a collection.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -421,19 +421,19 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Create a new collection. If pattern is provided, it is used to define the collection. Otherwise, the new collection contains the whole media library.</dd></dl>
 <dl>
-<dd> -f | &#8211;force</dd></dl>
+<dd> -f | --force</dd></dl>
 <dl>
 <dd> Force creating of the collection, overwrite an existing collection if needed.</dd></dl>
 <dl>
-<dd> -c | &#8211;collection</dd></dl>
+<dd> -c | --collection</dd></dl>
 <dl>
 <dd> Copy an existing collection to the new one.</dd></dl>
 <dl>
-<dd> -e | &#8211;empty</dd></dl>
+<dd> -e | --empty</dd></dl>
 <dl>
 <dd> Initialize an empty collection.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -442,11 +442,11 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Rename a collection.</dd></dl>
 <dl>
-<dd> -f | &#8211;force</dd></dl>
+<dd> -f | --force</dd></dl>
 <dl>
 <dd> Force renaming of the collection, overwrite an existing collection if needed.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -455,7 +455,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Remove a collection.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -464,7 +464,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Get or set attributes for the given collection. If no attribute name is provided, list all attributes. If only an attribute name is provided, display the value of the attribute. If both attribute name and value are provided, set the new value of the attribute.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <h2>SERVER COMMANDS</h2>
@@ -474,11 +474,11 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Import new files into the media library. By default, directories are imported recursively.</dd></dl>
 <dl>
-<dd> -N | &#8211;non-recursive</dd></dl>
+<dd> -N | --non-recursive</dd></dl>
 <dl>
 <dd> Do not import directories recursively.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -487,7 +487,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> No description</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -496,7 +496,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Remove the matching media from the media library.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -505,7 +505,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Rehash the media matched by the pattern, or the whole media library if no pattern is provided</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -514,7 +514,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Get or set configuration values. If no name or value is provided, list all configuration values. If only a name is provided, display the content of the corresponding configuration value. If both name and a value are provided, set the new content of the configuration value.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -522,26 +522,26 @@ description: "nycli – New Korving CLI"
 </dl>
 <dl>
 <dd> Get or set properties for a given media. If no name or value is provided, list all properties. If only a name is provided, display the value of the property. If both a name and a value are provided, set the new value of the property. </dd>
-<p> By default, set operations use client specific source and list, display operations use source-preference. Use the &#8211;source option to override this behaviour. </p>
-<p> By default, the value will be used to determine whether it should be saved as a string or an integer. Use the &#8211;int or &#8211;string flag to override this behaviour.</dl>
+<p> By default, set operations use client specific source and list, display operations use source-preference. Use the --source option to override this behaviour. </p>
+<p> By default, the value will be used to determine whether it should be saved as a string or an integer. Use the --int or --string flag to override this behaviour.</dl>
 <dl>
-<dd> -i | &#8211;int</dd></dl>
+<dd> -i | --int</dd></dl>
 <dl>
 <dd> Force the value to be treated as integer.</dd></dl>
 <dl>
-<dd> -s | &#8211;string</dd></dl>
+<dd> -s | --string</dd></dl>
 <dl>
 <dd> Force the value to be treated as a string.</dd></dl>
 <dl>
-<dd> -D | &#8211;delete</dd></dl>
+<dd> -D | --delete</dd></dl>
 <dl>
 <dd> Delete the selected property.</dd></dl>
 <dl>
-<dd> -S | &#8211;source</dd></dl>
+<dd> -S | --source</dd></dl>
 <dl>
 <dd> Property source.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -550,20 +550,20 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> List the plugins loaded in the server.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
 <dt><code>server volume</code> [-c &lt;name&gt;] [value]</dt>
 </dl>
 <dl>
-<dd> Get or set the audio volume (in a range of 0-100). If a value is provided, set the new value of the volume. Otherwise, display the current volume. By default, the command applies to all audio channels. Use the &#8211;channel flag to override this behaviour.</dd></dl>
+<dd> Get or set the audio volume (in a range of 0-100). If a value is provided, set the new value of the volume. Otherwise, display the current volume. By default, the command applies to all audio channels. Use the --channel flag to override this behaviour.</dd></dl>
 <dl>
-<dd> -c | &#8211;channel</dd></dl>
+<dd> -c | --channel</dd></dl>
 <dl>
 <dd> Get or set the volume only for one channel.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -572,7 +572,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Display statistics about the server: uptime, version, size of the medialib, etc</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -581,7 +581,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Force the saving of collections to the disk (otherwise only performed on shutdown)</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -590,7 +590,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> Shutdown the server.</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <h2>ALIASES</h2>
@@ -604,7 +604,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> add -f -P $@</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -613,7 +613,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> status -f $1</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -622,7 +622,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> server shutdown</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -631,7 +631,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> server volume 0</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -640,7 +640,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> seek 0</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -649,7 +649,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> list</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -658,7 +658,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> exit</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -667,7 +667,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> playlist clear</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <dl>
@@ -676,7 +676,7 @@ description: "nycli – New Korving CLI"
 <dl>
 <dd> stop ; playlist clear ; add $@ ; play</dd></dl>
 <dl>
-<dd> -h | &#8211;help</dd></dl>
+<dd> -h | --help</dd></dl>
 <dl>
 <dd> Display command help.</dd></dl>
 <h3>EXPANSION</h3>

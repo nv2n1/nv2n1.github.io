@@ -24,14 +24,14 @@ description: "gtk-gnutella – A Gnutella client for Gtk+"
 <dd> Tell <i>gtk-gnutella</i> to output a list of variables describing compile-time configuration information that was gathered when the program was built.</dd>
 <dt><code>--daemonize</code></dt>
 <dd> This options causes <i>gtk-gnutella</i> to become a daemon. It detaches from the terminal (if started from one) and forks itself into the background. It also changes it working directory to the root directory i.e., &quot;/&quot; so that it doesn&#8217;t block a mount point for example. This is mainly meant for headless mode but you can also use it if the Gtk+ GUI is enabled. </dd>
-<p> For example, if you do not start gtk-gnutella from a terminal but from a window manager menu, there&#8217;s little reason to not daemonize gtk-gnutella. Thus you might want to add the &#8211;daemonize option in this case. </p>
+<p> For example, if you do not start gtk-gnutella from a terminal but from a window manager menu, there&#8217;s little reason to not daemonize gtk-gnutella. Thus you might want to add the --daemonize option in this case. </p>
 <p> Please note that when <i>gtk-gnutella</i> is started as a daemon all output which is normally send to the standard output and standard error output (usually your terminal or a common log file such as ~/.xsession-errors), is sent to /dev/null. The options <code>--log-stderr</code> and <code>--log-stdout</code> can be used to redirect log output in this case.</p>
 <dt><code>--exec-on-crash </code><i>path</i></dt>
 <dd> Execute command specified in <i>path</i> when <i>gtk-gnutella</i> crashes.</dd>
 <dt><code>--geometry</code></dt>
 <dd> This option can be used to force the main window of the GUI to a certain location on your screen and/or give it certain dimensions. </dd>
 <p> For example, the following would position the window in the lower right corner with a width of 800 pixels and a height of 600 pixels: </p>
-<p>&nbsp;gtk-gnutella &#8211;geometry 800&#215;600-0-0 </p>
+<p>&nbsp;gtk-gnutella --geometry 800&#215;600-0-0 </p>
 <p> Note that none of this can be guaranteed, your window manager has the last word on this. This option is a traditional command-line switch supported by most X11 applications.</p>
 <dt><code>--minimized</code></dt>
 <dd> Launches <i>gtk-gnutella</i> with a minimized main window. Recommended when starting <i>gtk-gnutella in</i> the background on login.</dd>
@@ -39,7 +39,7 @@ description: "gtk-gnutella – A Gnutella client for Gtk+"
 <dd> Show a summary of all supported options.</dd>
 <dt><code>--log-stderr, --log-stdout</code></dt>
 <dd> These options allow you to log everything which is written to stderr respectively stdout to some files. A typical use would look like this: </dd>
-<p>gtk-gnutella &#8211;daemonize&nbsp;&nbsp;\<br/>
+<p>gtk-gnutella --daemonize&nbsp;&nbsp;\<br/>
 &nbsp;&nbsp;&#8211;log-stderr&nbsp;~/logs/gtkg.stderr&nbsp;\<br/>
 &nbsp;&nbsp;&#8211;log-stdout&nbsp;~/logs/gtkg.stdout </p>
 <p> Redirecting these log messages also works without <code>--daemonize.</code> Of course, log files can become large and you might want to archive them or delete them periodically. After moving or deleting the log files, you can send <i>gtk-gnutella</i> a SIGHUP signal to create new log files.</p>
@@ -58,7 +58,7 @@ description: "gtk-gnutella – A Gnutella client for Gtk+"
 <dt><code>--ping</code></dt>
 <dd> This option allows you to check whether <i>gtk-gnutella</i> is currently running. This option returns with a success code when <i>gtk-gnutella</i> is already running, and with a failure code when it is not. </dd>
 <p> This allows you to use the following code to start <i>gtk-gnutella </i> from a cron job or window manager menu and avoid starting it twice: </p>
-<p>&nbsp;gtk-gnutella &#8211;ping || gtk-gnutella</p>
+<p>&nbsp;gtk-gnutella --ping || gtk-gnutella</p>
 <dt><code>--restart-on-crash</code></dt>
 <dd> Asks <i>gtk-gnutella</i> to auto-restart itself after crashing on a platform where core dumps are allowed. </dd>
 <p> Regardless of core dumping options, <code>--no-restart</code> will always prevent a restart whilst <code>--restart-on-crash</code> will always request one if possible. It is not allowed to supply both options at the same time.</p>

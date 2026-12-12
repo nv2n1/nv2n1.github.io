@@ -12,7 +12,7 @@ description: "opauploadall (Linux) Copies one or more files from a group of host
 <p>opauploadall [-rp] [-f <i>hostfile</i>] [-d <i>upload_dir</i>] [-h &#8216;<i>hosts</i>&#8216;] [-u <i>user</i>] <i>source_file</i>&#8230; <i>dest_file</i></p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text.</dd>
 <dt>-p</dt>
 <dd>Performs copy in parallel on all hosts.</dd>

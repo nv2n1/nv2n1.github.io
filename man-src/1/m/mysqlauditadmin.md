@@ -47,37 +47,37 @@ description: "mysqlauditadmin – Maintain the audit log"
 <p>OPTIONS </p>
 <p> <code>mysqlauditadmin</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;audit-log-name=&lt;AUDIT_LOG_FILE&gt; </dd>
+<dd> &bull; --audit-log-name=&lt;AUDIT_LOG_FILE&gt; </dd>
 <p> Full path and file name for the audit log file. Used by the <code>--file-stats</code> option, and the <i>copy</i> command.</dl>
 <dl>
-<dd> &bull; &#8211;copy-to=&lt;COPY_DESTINATION&gt; </dd>
+<dd> &bull; --copy-to=&lt;COPY_DESTINATION&gt; </dd>
 <p> The location to copy the specified audit log file. The path must be locally accessible for the current user.</dl>
 <dl>
-<dd> &bull; &#8211;file-stats </dd>
+<dd> &bull; --file-stats </dd>
 <p> Display the audit log file statistics.</dl>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;remote-login=&lt;REMOTE_LOGIN&gt; </dd>
+<dd> &bull; --remote-login=&lt;REMOTE_LOGIN&gt; </dd>
 <p> User name and host to be used for the remote login, for copying log files. It is defined using the following format: &lt;<i>user</i>&gt;:&lt;<i>host or IP</i>&gt;. Usage will prompt for the password.</dl>
 <dl>
-<dd> &bull; &#8211;server=&lt;SERVER&gt; </dd>
+<dd> &bull; --server=&lt;SERVER&gt; </dd>
 <p> Connection information for the server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;show-options </dd>
+<dd> &bull; --show-options </dd>
 <p> Display the audit log system variables.</dl>
 <dl>
-<dd> &bull; &#8211;value=&lt;VALUE&gt; </dd>
+<dd> &bull; --value=&lt;VALUE&gt; </dd>
 <p> Value used to set variables based on the specified commands, such as <i>policy</i> and <i>rotate_on_size</i>.</dl>
 <dl>
-<dd> &bull; &#8211;server1=&lt;source&gt; </dd>
+<dd> &bull; --server1=&lt;source&gt; </dd>
 <p> Connection information for the first server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> This utility is available as of μ 1.2.0. </p>
@@ -128,7 +128,7 @@ shell &gt; mysqlauditadmin&#8211; file &#8211; stats&#8211; audit &#8211; log &#
 <dl>
 <dd>
 shell &gt; mysqlauditadmin&#8211; show &#8211; options&#8211; server = root[at] localhost : 3310 policy \<br/>
-    &#8211;value = QUERIES<br/>
+    --value = QUERIES<br/>
 #<br/>
 #Showing options before command.<br/>
 #<br/>

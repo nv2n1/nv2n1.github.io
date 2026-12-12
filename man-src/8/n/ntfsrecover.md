@@ -36,7 +36,7 @@ description: "ntfsrecover – Recover updates committed by Windows on an NTFS vo
 <dd>Sync the file system by applying the committed actions which have not been synced previously. This is the default option, used when none of the options -n, -f, -r, -p and -u are present. </dd>
 <p> The option -s can be repeated to request applying the committed actions mentioned in the obsolete restart page. This is useful for testing the situations where the latest restart page cannot be read though it can actually be read.</p>
 <dt><code>-t</code>, <code>--transactions</code> <code>COUNT</code></dt>
-<dd>Display the transaction parameters when examining the log file with one of the options &#8211;forward, &#8211;backward or &#8211;range.</dd>
+<dd>Display the transaction parameters when examining the log file with one of the options --forward, --backward or --range.</dd>
 <dt><code>-u</code>, <code>--undo</code> <code>COUNT</code></dt>
 <dd>Undo COUNT transaction sets, thus resetting the file system to some checkpoint in the past, a transaction set being all transactions between two consecutive checkpoints. As a few actions are not undoable, this is not always possible.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>

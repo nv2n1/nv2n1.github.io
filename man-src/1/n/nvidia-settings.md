@@ -62,9 +62,9 @@ description: "nvidia-settings – configure the NVIDIA graphics driver"
 <p>&nbsp;&nbsp;{DISPLAY}/{attribute name}[{display devices}] </p>
 <p> This queries the current value of the attribute {attribute name} on the X Display {DISPLAY}. The syntax is the same as that for the <code>&#8216;--assign&#8217;</code> option, without &#8216;= <code>{value}&#8217;</code> ; specify <code>&#8216;-q screens&#8217;, &#8216;-q gpus&#8217;, &#8216;-q framelocks&#8217;, &#8216;-q fans&#8217;</code> , &#8216;-q thermalsensors&#8217;, &#8216;-q svps&#8217;, or &#8216;-q dpys&#8217; to query a list of X screens, GPUs, Frame Lock devices, Visual Computing Systems, Devices, Fans, Thermal Sensors, 3D Vision Pro Transceivers, or Display Devices, respectively, that are present on the X Display {DISPLAY}. Specify <code>&#8216;-q all&#8217;</code> to query all attributes.</p>
 <dt><code>-t, --terse</code></dt>
-<dd> When querying attribute values with the &#8216;&#8211;query&#8217; command line option, only print the current value, rather than the more verbose description of the attribute, its valid values, and its current value.</dd>
+<dd> When querying attribute values with the &#8216;--query&#8217; command line option, only print the current value, rather than the more verbose description of the attribute, its valid values, and its current value.</dd>
 <dt><code>-d, --display-device-string</code></dt>
-<dd> When printing attribute values in response to the &#8216;&#8211;query&#8217; option, if the attribute value is a display device mask, print the value as a list of display devices (e.g., &quot;CRT-0, DFP-0&quot;), rather than a hexadecimal bit mask (e.g., 0x00010001).</dd>
+<dd> When printing attribute values in response to the &#8216;--query&#8217; option, if the attribute value is a display device mask, print the value as a list of display devices (e.g., &quot;CRT-0, DFP-0&quot;), rather than a hexadecimal bit mask (e.g., 0x00010001).</dd>
 <dt><code>-g, --glxinfo</code></dt>
 <dd> Print GLX Information for the X display and exit.</dd>
 <dt><code>-E, --eglinfo</code></dt>
@@ -78,8 +78,8 @@ description: "nvidia-settings – configure the NVIDIA graphics driver"
 <p>&nbsp;&nbsp;&#8211;page=&quot;GPU 0 &#8211;&nbsp;(Quadro 6000), PowerMizer&quot; </p>
 <p> The first page with a name matching the <i>PAGE</i> argument will be used. By default, the &quot;System Information&quot; page is displayed.</p>
 <dt><code>-L, --list-targets-only</code></dt>
-<dd> When performing an attribute query (from the &#8216;&#8211;query&#8217; command line option) or an attribute assignment (from the &#8216;&#8211;assign&#8217; command line option or when loading an ~/.nvidia-settings-rc file), nvidia-settings identifies one or more targets on which to query/assign the attribute. </dd>
-<p> The &#8216;&#8211;list-targets-only&#8217; option will cause nvidia-settings to list the targets on which the query/assign operation would have been performed, without actually performing the operation(s), and exit.</p>
+<dd> When performing an attribute query (from the &#8216;--query&#8217; command line option) or an attribute assignment (from the &#8216;--assign&#8217; command line option or when loading an ~/.nvidia-settings-rc file), nvidia-settings identifies one or more targets on which to query/assign the attribute. </dd>
+<p> The &#8216;--list-targets-only&#8217; option will cause nvidia-settings to list the targets on which the query/assign operation would have been performed, without actually performing the operation(s), and exit.</p>
 <dt><code>-w, --write-config, --no-write-config</code></dt>
 <dd> Save the configuration file on exit (enabled by default).</dd>
 <dt><code>-i, --use-gtk2</code></dt>
@@ -118,7 +118,7 @@ description: "nvidia-settings – configure the NVIDIA graphics driver"
 <p> The NVIDIA X driver does not preserve values set with <code>nvidia-settings</code> between runs of the X server (or even between logging in and logging out of X, with <code><a href="/docs/linux/man/1-xdm/">xdm</a></code>(1), <code>gdm,</code> or <code>kdm</code> ). This is intentional, because different users may have different preferences, thus these settings are stored on a per-user basis in a configuration file stored in the user&#8217;s home directory. </p>
 <p> The configuration file is named <i>~/.nvidia-settings-rc</i>. You can specify a different configuration file name with the <code>--config</code> command line option. </p>
 <p> After you have run <code>nvidia-settings</code> once and have generated a configuration file, you can then run: </p>
-<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; nvidia-settings &#8211;load-config-only </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; nvidia-settings --load-config-only </p>
 <p> at any time in the future to upload these settings to the X server again. For example, you might place the above command in your <i>~/.xinitrc</i> file so that your settings are applied automatically when you log in to X. </p>
 <p> Your <i>.xinitrc</i> file, which controls what X applications should be started when you log into X (or startx), might look something like this: </p>
 <pre>

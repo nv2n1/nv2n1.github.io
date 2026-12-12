@@ -13,7 +13,7 @@ description: "modprobe – Add and remove modules from the Linux Kernel"
 <dt> <code>modprobe</code> [<code>-v</code>] [<code>-V</code>] [<code>-C&nbsp;</code><i>config-file</i>] [<code>-n</code>] [<code>-i</code>] [<code>-q</code>] [<code>-b</code>] [<i>modulename</i>] [<i>module parameters</i>&#8230;]</dt>
 <dt> <code>modprobe</code> [-r] [<code>-v</code>] [<code>-n</code>] [<code>-i</code>] [<i>modulename</i>&#8230;]</dt>
 <dt> <code>modprobe</code> [-c]</dt>
-<dt> <code>modprobe</code> [&#8211;dump-modversions] [<i>filename</i>]</dt></dl>
+<dt> <code>modprobe</code> [--dump-modversions] [<i>filename</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>modprobe</code></p>
 <dd>intelligently adds or removes a module from the Linux kernel: note that for convenience, there is no difference between _ and &#8211; in module names (automatic underscore conversion is performed). <code>modprobe</code> looks in the module directory /lib/modules/`uname -r` for all the modules and other files, except for the optional configuration files in the /etc/modprobe.d directory (see <code><a href="/docs/linux/man/5-modprobe-d/">modprobe.d</a></code>(5)). <code>modprobe</code> will also use module options specified on the kernel command line in the form of &lt;module&gt;.&lt;option&gt; and blacklists in the form of modprobe.blacklist=&lt;module&gt;. </dd>

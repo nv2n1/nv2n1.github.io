@@ -24,7 +24,7 @@ description: "bochsrc – Configuration file for Bochs."
 <p> Example:<br/>
 &nbsp;&nbsp;config_interface: textconfig </p>
 <dt><i>display_library:</i></dt>
-<dd>The display library is the code that displays the Bochs VGA screen. Bochs has a selection of about 10 different display library implementations for different platforms. If you run configure with multiple &#8211;with-* options, the display_library command lets you choose which one you want to run with. If you do not write a display_library line, Bochs will choose a default for you. </dd>
+<dd>The display library is the code that displays the Bochs VGA screen. Bochs has a selection of about 10 different display library implementations for different platforms. If you run configure with multiple --with-* options, the display_library command lets you choose which one you want to run with. If you do not write a display_library line, Bochs will choose a default for you. </dd>
 <p> The choices are:<br/>
 &nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X windows interface, cross platform<br/>
 &nbsp;&nbsp;win32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;native win32 libraries<br/>
@@ -68,7 +68,7 @@ description: "bochsrc – Configuration file for Bochs."
 <p> brand_string: </p>
 <p> Set the CPUID vendor string returned by CPUID(0x80000002 .. 0x80000004). This should be at most a forty-eight-character ASCII string. </p>
 <p> ips: </p>
-<p> Emulated Instructions Per Second. This is the number of IPS that Bochs is capable of running on your machine. You can recompile Bochs with &#8211;enable-show-ips option enabled, to find your workstation&#8217;s capability. Measured IPS value will then be logged into your log file or status bar (if supported by the gui). </p>
+<p> Emulated Instructions Per Second. This is the number of IPS that Bochs is capable of running on your machine. You can recompile Bochs with --enable-show-ips option enabled, to find your workstation&#8217;s capability. Measured IPS value will then be logged into your log file or status bar (if supported by the gui). </p>
 <p> IPS is used to calibrate many time-dependent events within the bochs simulation. For example, changing IPS affects the frequency of VGA updates, the duration of time before a key starts to autorepeat, and the measurement of BogoMips and other benchmarks. </p>
 <p> Example Specifications[1]<br/>
 &nbsp;Bochs Machine/Compiler&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mips<br/>

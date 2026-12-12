@@ -31,7 +31,7 @@ description: "cgrulesengd – control group rules daemon"
 <dt><code>-d|--debug</code></dt>
 <dd>Equivalent to &#8216;-nvvvf -&#8216;, i.e. don&#8217;t fork the daemon, display all log messages and write them to the standard output.</dd>
 <dt><code>-u &lt;user&gt;|--socket-user=&lt;user&gt;</code></dt>
-<dd><code>-g &lt;group&gt;|--socket-group=&lt;group&gt;</code> Set the owner of cgrulesengd socket. Assumes that <code>cgexec</code> runs with proper suid permissions so it can write to the socket when <code>cgexec</code> &#8211;sticky is used. </dd>
+<dd><code>-g &lt;group&gt;|--socket-group=&lt;group&gt;</code> Set the owner of cgrulesengd socket. Assumes that <code>cgexec</code> runs with proper suid permissions so it can write to the socket when <code>cgexec</code> --sticky is used. </dd>
 </dl>
 <h2>Environment Variables</h2>
 <dl>

@@ -43,7 +43,7 @@ description: "lvmdump — create lvm2 information dumps for diagnostic purposes"
 <dt><code>-s</code></dt>
 <dd>Gather system info and context. Currently, this encompasses info gathered by calling lsblk command and various systemd info and context: overall state of systemd units present in the system, more detailed status of units controlling LVM functionality and the content of systemd journal for current boot.</dd>
 <dt><code>-u</code></dt>
-<dd>Gather udev info and context: /etc/udev/udev.conf file, udev daemon version (output of &#8216;udevadm info &#8211;version&#8217; command), udev rules currently used in the system (content of /lib/udev/rules.d and /etc/udev/rules.d directory), list of files in /lib/udev directory and dump of current udev database content (the output of &#8216;udevadm info &#8211;export-db&#8217; command).</dd></dl>
+<dd>Gather udev info and context: /etc/udev/udev.conf file, udev daemon version (output of &#8216;udevadm info --version&#8217; command), udev rules currently used in the system (content of /lib/udev/rules.d and /etc/udev/rules.d directory), list of files in /lib/udev directory and dump of current udev database content (the output of &#8216;udevadm info --export-db&#8217; command).</dd></dl>
 <h2>Environment Variables</h2>
 <dl>
 <dt><code>LVM_BINARY</code></dt>

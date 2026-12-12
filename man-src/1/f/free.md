@@ -45,15 +45,15 @@ description: "free – Display amount of free and used memory in the system"
 <dt><code>--pebi</code></dt>
 <dd> Display the amount of memory in pebibytes.</dd>
 <dt><code>--kilo</code></dt>
-<dd> Display the amount of memory in kilobytes. Implies &#8211;si.</dd>
+<dd> Display the amount of memory in kilobytes. Implies --si.</dd>
 <dt><code>--mega</code></dt>
-<dd> Display the amount of memory in megabytes. Implies &#8211;si.</dd>
+<dd> Display the amount of memory in megabytes. Implies --si.</dd>
 <dt><code>--giga</code></dt>
-<dd> Display the amount of memory in gigabytes. Implies &#8211;si.</dd>
+<dd> Display the amount of memory in gigabytes. Implies --si.</dd>
 <dt><code>--tera</code></dt>
-<dd> Display the amount of memory in terabytes. Implies &#8211;si.</dd>
+<dd> Display the amount of memory in terabytes. Implies --si.</dd>
 <dt><code>--peta</code></dt>
-<dd> Display the amount of memory in petabytes. Implies &#8211;si.</dd>
+<dd> Display the amount of memory in petabytes. Implies --si.</dd>
 <dt><code>-h</code>, <code>--human</code></dt>
 <dd> Show all output fields automatically scaled to shortest three digit unit and display the units of print out. Following units are used. </dd>
 <pre>

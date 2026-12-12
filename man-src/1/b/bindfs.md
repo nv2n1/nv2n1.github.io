@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-bindfs/"
 description: "bindfs – mount –bind in user-space"
 ---
 
-<p> bindfs &#8211; mount &#8211;bind in user-space </p>
+<p> bindfs &#8211; mount --bind in user-space </p>
 <h2>SYNOPSIS</h2>
 <p> <code>bindfs</code> [<i>options</i>]<i> dir mountpoint </p>
 <p> </i></p>
@@ -26,7 +26,7 @@ description: "bindfs – mount –bind in user-space"
 <dd> Makes all files owned by the specified group. Also causes chgrp on the mounted filesystem to always fail. </dd>
 <dt><code>-p, --perms=</code><i>permissions</i>, -o perms=&#8230;</dt>
 <dd> Takes a comma- or colon-separated list of chmod-like permission specifications to be applied to the permission bits in order. See <code>PERMISSION SPECIFICATION</code> below for details. </dd>
-<p> This only affects how the permission bits of existing files are altered when shown in the mounted directory. You can use &#8211;create-with-perms to change the permissions newly created files get in the source directory. </p>
+<p> This only affects how the permission bits of existing files are altered when shown in the mounted directory. You can use --create-with-perms to change the permissions newly created files get in the source directory. </p>
 <dt><code>-m, --mirror=</code><i>users</i>, -o mirror=&#8230;</dt>
 <dd> Takes a comma- or colon-separated list of users who will see themselves as the owners of all files. Users who are not listed here will still be able to access the mount if the permissions otherwise allow them to. </dd>
 <p> You can also give a group name prefixed with an &#8216;@&#8217; to mirror all members of a group. This will not change which group the files are shown to have. </p>
@@ -39,27 +39,27 @@ description: "bindfs – mount –bind in user-space"
 <p> New files and directories are created so they are owned by the mounter. bindfs can let this happen (the default for normal users), or it can try to change the owner to the uid/gid of the process that wants to create the file (the default for root). It is also possible to have bindfs try to change the owner to a particular user or group. </p>
 <dl>
 <dt><code>--create-as-user, -o create-as-user</code></dt>
-<dd> Tries to change the owner and group of new files and directories to the uid and gid of the caller. This can work only if the mounter is root. It is also the default behavior (mimicing mount &#8211;bind) if the mounter is root. </dd>
+<dd> Tries to change the owner and group of new files and directories to the uid and gid of the caller. This can work only if the mounter is root. It is also the default behavior (mimicing mount --bind) if the mounter is root. </dd>
 <dt><code>--create-as-mounter, -o create-as-mounter</code></dt>
 <dd> All new files and directories will be owned by the mounter. This is the default behavior for non-root mounters. </dd>
 <dt><code>--create-for-user=</code><i>user</i>, -o create-for-user=&#8230;</dt>
-<dd> Tries to change the owner of new files and directories to the user specified here. This can work only if the mounter is root. This option overrides the &#8211;create-as-user and &#8211;create-as-mounter options. </dd>
+<dd> Tries to change the owner of new files and directories to the user specified here. This can work only if the mounter is root. This option overrides the --create-as-user and --create-as-mounter options. </dd>
 <dt><code>--create-for-group=</code><i>group</i>, -o create-for-group=&#8230;</dt>
-<dd> Tries to change the owning group of new files and directories to the group specified here. This can work only if the mounter is root. This option overrides the &#8211;create-as-user and &#8211;create-as-mounter options. </dd>
+<dd> Tries to change the owning group of new files and directories to the group specified here. This can work only if the mounter is root. This option overrides the --create-as-user and --create-as-mounter options. </dd>
 <dt><code>--create-with-perms=</code><i>permissions</i>, -o create-with-perms=&#8230;</dt>
-<dd> Works like &#8211;perms but is applied to the permission bits of new files get in the source directory. Normally the permissions of new files depend on the creating process&#8217;s preferences and umask. This option can be used to modify those permissions or override them completely. See <code>PERMISSION SPECIFICATION</code> below for details. </dd>
+<dd> Works like --perms but is applied to the permission bits of new files get in the source directory. Normally the permissions of new files depend on the creating process&#8217;s preferences and umask. This option can be used to modify those permissions or override them completely. See <code>PERMISSION SPECIFICATION</code> below for details. </dd>
 </dl>
 <h2>CHMOD POLICY</h2>
 <p> Chmod calls are forwarded to the source directory by default. This may cause unexpected behaviour if bindfs is altering permission bits. Note that regardless of the options given below, if the <code>-u</code> and <code>-g</code> options are given then chown and chgrp respectively will always fail. </p>
 <dl>
 <dt><code>--chmod-normal, -o chmod-normal</code></dt>
-<dd> Tries to chmod the underlying file. This will succeed if the user has the appropriate mirrored permissions to chmod the mirrored file AND the mounter has enough permissions to chmod the real file. This is the default (in order to behave like mount &#8211;bind by default). </dd>
+<dd> Tries to chmod the underlying file. This will succeed if the user has the appropriate mirrored permissions to chmod the mirrored file AND the mounter has enough permissions to chmod the real file. This is the default (in order to behave like mount --bind by default). </dd>
 <dt><code>--chmod-ignore, -o chmod-ignore</code></dt>
 <dd> Lets chmod succeed (if the user has enough mirrored permissions) but actually does nothing. </dd>
 <dt><code>--chmod-deny, -o chmod-deny</code></dt>
 <dd> Has chmod always fail with a &#8216;permission denied&#8217; error. </dd>
 <dt><code>--chmod-allow-x, -o chmod-allow-x</code></dt>
-<dd> Allows setting and clearing the executable attribute on files (but not directories). When used with &#8211;chmod-ignore, chmods will only affect execute bits on files and changes to other bits are discarded. With &#8211;chmod-deny, all chmods that would change any bits except excecute bits on files will still fail with a &#8216;permission denied&#8217;. This option does nothing with &#8211;chmod-normal. </dd>
+<dd> Allows setting and clearing the executable attribute on files (but not directories). When used with --chmod-ignore, chmods will only affect execute bits on files and changes to other bits are discarded. With --chmod-deny, all chmods that would change any bits except excecute bits on files will still fail with a &#8216;permission denied&#8217;. This option does nothing with --chmod-normal. </dd>
 </dl>
 <h2>XATTR POLICY</h2>
 <p> Extended attributes are mirrored by default, though not all underlying file systems support xattrs. </p>

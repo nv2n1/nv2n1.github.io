@@ -44,7 +44,7 @@ description: "a2x – A toolchain manager for AsciiDoc (converts Asciidoc text f
 <dd> Use admonition or navigation icon images in output documents. The default behavior is to use text in place of icons.</dd></dl>
 <p> <code>--icons-dir</code>=<i>PATH</i></p>
 <dl>
-<dd> A path (relative to output files) containing admonition and navigation icons. Defaults to images/icons. The <i>&#8211;icons</i> option is implicit if this option is used.</dd></dl>
+<dd> A path (relative to output files) containing admonition and navigation icons. Defaults to images/icons. The <i>--icons</i> option is implicit if this option is used.</dd></dl>
 <p> <code>-k, --keep-artifacts</code></p>
 <dl>
 <dd> Do not delete temporary build files.</dd></dl>
@@ -84,7 +84,7 @@ description: "a2x – A toolchain manager for AsciiDoc (converts Asciidoc text f
 <dd> Override the built-in XSL stylesheet with the custom XSL stylesheet <i>XSL_FILE</i>.</dd></dl>
 <p> <code>--fop</code></p>
 <dl>
-<dd> Use FOP to generate PDFs. The default behavior is to use <i><a href="/docs/linux/man/1-dblatex/">dblatex</a>(1)</i>. The <i>&#8211;fop</i> option is implicit if this option is used.</dd></dl>
+<dd> Use FOP to generate PDFs. The default behavior is to use <i><a href="/docs/linux/man/1-dblatex/">dblatex</a>(1)</i>. The <i>--fop</i> option is implicit if this option is used.</dd></dl>
 <p> <code>--fop-opts</code>=<i>FOP_OPTS</i></p>
 <dl>
 <dd> Additional <i>fop(1)</i> options. If this option is specified FOP is used to generate PDFs. This option may be specified more than once.</dd></dl>
@@ -93,7 +93,7 @@ description: "a2x – A toolchain manager for AsciiDoc (converts Asciidoc text f
 <dd> Additional <i><a href="/docs/linux/man/1-dblatex/">dblatex</a>(1)</i> options. This option may be specified more than once.</dd></dl>
 <p> <code>--backend-opts</code>=<i>BACKEND_OPTS</i></p>
 <dl>
-<dd> Options for the backend plugin specified by the <i>&#8211;backend</i> option. This option may be specified more than once.</dd></dl>
+<dd> Options for the backend plugin specified by the <i>--backend</i> option. This option may be specified more than once.</dd></dl>
 <p> Options can also be set in the AsciiDoc source file. If <i>SOURCE_FILE</i> contains a comment line beginning with <code>// a2x:</code> then the remainder of the line will be treated as <i>a2x</i> command-line options. For example: </p>
 <dl>
 <dd>
@@ -178,7 +178,7 @@ description: "a2x – A toolchain manager for AsciiDoc (converts Asciidoc text f
 <p> a2x -f pdf doc/source-highlight-filter.txt</p>
 <dl>
 <dd> Generates doc/source-highlight-filter.pdf file.</dd></dl>
-<p> a2x -f xhtml -D ../doc &#8211;icons -r ../images/ team.txt</p>
+<p> a2x -f xhtml -D ../doc --icons -r ../images/ team.txt</p>
 <dl>
 <dd> Creates HTML file ../doc/team.html, uses admonition icons and recursively searches the ../images/ directory for any missing resources.</dd></dl>
 <p> a2x -f manpage doc/asciidoc.1.txt</p>
@@ -223,7 +223,7 @@ description: "a2x – A toolchain manager for AsciiDoc (converts Asciidoc text f
 <dd> 3. </dd>
 <p> a2x.conf from the AsciiDoc $HOME/.asciidoc configuration directory.</dl>
 <dl>
-<dd> 4. The <i>CONF_FILE</i> specified in the <i>&#8211;conf-file</i> option.</dd></dl>
+<dd> 4. The <i>CONF_FILE</i> specified in the <i>--conf-file</i> option.</dd></dl>
 <p> Here are the default configuration file option values: </p>
 <dl>
 <dd>

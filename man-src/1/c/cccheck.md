@@ -17,13 +17,13 @@ description: "cccheck – Perform static code contracts verification for CLR ass
 <p> Currently only Contract.Assume() and Contract.Assert() methods are supported. Only non-null analysis is supported, the consecutive analyses are in development. An error message will be shown if cccheck is unable to process all or some of the methods of specified assembly.</p>
 <h2>CONFIGURATION OPTIONS</h2>
 <dl>
-<dt><i>&#8211;assembly &lt;assembly-name&gt;</i></dt>
+<dt><i>--assembly &lt;assembly-name&gt;</i></dt>
 <dd> The assembly to perform static verification.</dd>
-<dt><i>&#8211;debug</i></dt>
+<dt><i>--debug</i></dt>
 <dd> Shows debug information about process of proving the assertions. It shows four layers of abstraction, raw layer, stack layer, heap layer, and substituted expression level.</dd>
-<dt><i>&#8211;method=&lt;method-name-substring&gt;</i></dt>
+<dt><i>--method=&lt;method-name-substring&gt;</i></dt>
 <dd> String for finding method. It filters all methods in assembly where method name has this parameter as a substring.</dd>
-<dt><i>&#8211;help</i></dt>
+<dt><i>--help</i></dt>
 <dd> Show help for cccheck, listing configuration options. </dd>
 </dl>
 <h2>EXAMPLES</h2>

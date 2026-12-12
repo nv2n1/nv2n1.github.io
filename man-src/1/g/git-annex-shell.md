@@ -39,7 +39,7 @@ description: "git-annex-shell – Restricted login shell for git-annex only SSH 
 <h2>OPTIONS</h2>
 <p> Most options are the same as in git-annex. The ones specific to git-annex-shell are: </p>
 <dl>
-<dt>&#8211;uuid=UUID</dt>
+<dt>--uuid=UUID</dt>
 <dd> git-annex uses this to specify the UUID of the repository it was expecting git-annex-shell to access, as a sanity check.</dd>
 <dt>&#8212; fields=val fields=val.. &#8212;</dt>
 <dd> Additional fields may be specified this way, to retain compatability with past versions of git-annex-shell (that ignore these, but would choke on new dashed options).</dd>

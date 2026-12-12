@@ -14,60 +14,60 @@ description: "airodump-ng – a wireless packet capture tool for aircrack-ng"
 <p><code>airodump-ng</code> is used for packet capturing of raw 802.11 frames for the intent of using them with aircrack-ng. If you have a GPS receiver connected to the computer, airodump-ng is capable of logging the coordinates of the found access points. Additionally, airodump-ng writes out a text file containing the details of all access points and clients seen.</p>
 <h2>Options</h2>
 <dl>
-<dt><i>-H, &#8211;help</i></dt>
+<dt><i>-H, --help</i></dt>
 <dd>Shows the help screen.</dd>
-<dt><i>-i, &#8211;ivs</i></dt>
-<dd>It only saves IVs (only useful for cracking). If this option is specified, you have to give a dump prefix (&#8211;write option)</dd>
-<dt><i>-g, &#8211;gpsd</i></dt>
+<dt><i>-i, --ivs</i></dt>
+<dd>It only saves IVs (only useful for cracking). If this option is specified, you have to give a dump prefix (--write option)</dd>
+<dt><i>-g, --gpsd</i></dt>
 <dd>Indicate that airodump-ng should try to use GPSd to get coordinates.</dd>
-<dt><i>-w &lt;prefix&gt;, &#8211;write &lt;prefix&gt;</i></dt>
+<dt><i>-w &lt;prefix&gt;, --write &lt;prefix&gt;</i></dt>
 <dd>Is the dump file prefix to use. If this option is not given, it will only show data on the screen. Beside this file a CSV file with the same filename as the capture will be created.</dd>
-<dt><i>-e, &#8211;beacons</i></dt>
+<dt><i>-e, --beacons</i></dt>
 <dd>It will record all beacons into the cap file. By default it only records one beacon for each network.</dd>
-<dt><i>-u &lt;secs&gt;, &#8211;update &lt;secs&gt;</i></dt>
+<dt><i>-u &lt;secs&gt;, --update &lt;secs&gt;</i></dt>
 <dd>Delay &lt;secs&gt; seconds delay between display updates (default: 1 second). Useful for slow CPU.</dd>
-<dt><i>&#8211;showack</i></dt>
+<dt><i>--showack</i></dt>
 <dd>Prints ACK/CTS/RTS statistics. Helps in debugging and general injection optimization. It is indication if you inject, inject too fast, reach the AP, the frames are valid encrypted frames. Allows one to detect &quot;hidden&quot; stations, which are too far away to capture high bitrate frames, as ACK frames are sent at 1Mbps.</dd>
 <dt><i>-h</i></dt>
-<dd>Hides known stations for &#8211;showack.</dd>
-<dt><i>&#8211;berlin &lt;secs&gt;</i></dt>
+<dd>Hides known stations for --showack.</dd>
+<dt><i>--berlin &lt;secs&gt;</i></dt>
 <dd>Time before removing the AP/client from the screen when no more packets are received (Default: 120 seconds). See airodump-ng source for the history behind this option ;).</dd>
-<dt><i>-c &lt;channel&gt;[,&lt;channel&gt;[,&#8230;]], &#8211;channel &lt;channel&gt;[,&lt;channel&gt;[,&#8230;]]</i></dt>
+<dt><i>-c &lt;channel&gt;[,&lt;channel&gt;[,&#8230;]], --channel &lt;channel&gt;[,&lt;channel&gt;[,&#8230;]]</i></dt>
 <dd>Indicate the channel(s) to listen to. By default airodump-ng hop on all 2.4GHz channels.</dd>
-<dt><i>-b &lt;abg&gt;, &#8211;band &lt;abg&gt;</i></dt>
-<dd>Indicate the band on which airodump-ng should hop. It can be a combination of &#8216;a&#8217;, &#8216;b&#8217; and &#8216;g&#8217; letters (&#8216;b&#8217; and &#8216;g&#8217; uses 2.4GHz and &#8216;a&#8217; uses 5GHz). Incompatible with &#8211;channel option.</dd>
-<dt><i>-s &lt;method&gt;, &#8211;cswitch &lt;method&gt;</i></dt>
+<dt><i>-b &lt;abg&gt;, --band &lt;abg&gt;</i></dt>
+<dd>Indicate the band on which airodump-ng should hop. It can be a combination of &#8216;a&#8217;, &#8216;b&#8217; and &#8216;g&#8217; letters (&#8216;b&#8217; and &#8216;g&#8217; uses 2.4GHz and &#8216;a&#8217; uses 5GHz). Incompatible with --channel option.</dd>
+<dt><i>-s &lt;method&gt;, --cswitch &lt;method&gt;</i></dt>
 <dd>Defines the way airodump-ng sets the channels when using more than one card. Valid values: 0 (FIFO, default value), 1 (Round Robin) or 2 (Hop on last).</dd>
 <dt><i>-r &lt;file&gt;</i></dt>
 <dd>Reads packet from a file.</dd>
 <dt><i>-x &lt;msecs&gt;</i></dt>
 <dd>Active Scanning Simulation (send probe requests and parse the probe responses).</dd>
-<dt><i>-M, &#8211;manufacturer</i></dt>
+<dt><i>-M, --manufacturer</i></dt>
 <dd>Display a manufacturer column with the information obtained from the IEEE OUI list. See <a href="/docs/linux/man/8-airodump-ng-oui-update/">airodump-ng-oui-update</a>(8)</dd>
-<dt><i>-U, &#8211;uptime</i></dt>
+<dt><i>-U, --uptime</i></dt>
 <dd>Display APs uptime obtained from its beacon timestamp.</dd>
-<dt><i>-W, &#8211;wps</i></dt>
+<dt><i>-W, --wps</i></dt>
 <dd>Display a WPS column with WPS version, config method(s), AP Setup Locked obtained from APs beacon or probe response (if any).</dd>
-<dt><i>&#8211;output-format &lt;formats&gt;</i></dt>
-<dd>Define the formats to use (separated by a comma). Possible values are: pcap, ivs, csv, gps, kismet, netxml. The default values are: pcap, csv, kismet, kismet-newcore. &#8216;pcap&#8217; is for recording a capture in pcap format, &#8216;ivs&#8217; is for ivs format (it is a shortcut for &#8211;ivs). &#8216;csv&#8217; will create an airodump-ng CSV file, &#8216;kismet&#8217; will create a kismet csv file and &#8216;kismet-newcore&#8217; will create the kismet netxml file. &#8216;gps&#8217; is a shortcut for &#8211;gps.<br/>
+<dt><i>--output-format &lt;formats&gt;</i></dt>
+<dd>Define the formats to use (separated by a comma). Possible values are: pcap, ivs, csv, gps, kismet, netxml. The default values are: pcap, csv, kismet, kismet-newcore. &#8216;pcap&#8217; is for recording a capture in pcap format, &#8216;ivs&#8217; is for ivs format (it is a shortcut for --ivs). &#8216;csv&#8217; will create an airodump-ng CSV file, &#8216;kismet&#8217; will create a kismet csv file and &#8216;kismet-newcore&#8217; will create the kismet netxml file. &#8216;gps&#8217; is a shortcut for --gps.<br/>
  Theses values can be combined with the exception of ivs and pcap.</dd>
-<dt><i>-I &lt;seconds&gt;, &#8211;write-interval &lt;seconds&gt;</i></dt>
+<dt><i>-I &lt;seconds&gt;, --write-interval &lt;seconds&gt;</i></dt>
 <dd>Output file(s) write interval for CSV, Kismet CSV and Kismet NetXML in seconds (minimum: 1 second). By default: 5 seconds. Note that an interval too small might slow down airodump-ng.</dd>
-<dt><i>&#8211;ignore-negative-one</i></dt>
+<dt><i>--ignore-negative-one</i></dt>
 <dd>Removes the message that says &#8216;fixed channel &lt;interface&gt;: -1&#8217;.</dd></dl>
 <p> <code>Filter options:</code></p>
 <dl>
-<dt><i>-t &lt;OPN|WEP|WPA|WPA1|WPA2&gt;, &#8211;encrypt &lt;OPN|WEP|WPA|WPA1|WPA2&gt;</i></dt>
+<dt><i>-t &lt;OPN|WEP|WPA|WPA1|WPA2&gt;, --encrypt &lt;OPN|WEP|WPA|WPA1|WPA2&gt;</i></dt>
 <dd>It will only show networks matching the given encryption. May be specified more than once: &#8216;-t OPN -t WPA2&#8217;</dd>
-<dt><i>-d &lt;bssid&gt;, &#8211;bssid &lt;bssid&gt;</i></dt>
+<dt><i>-d &lt;bssid&gt;, --bssid &lt;bssid&gt;</i></dt>
 <dd>It will only show networks, matching the given bssid.</dd>
-<dt><i>-m &lt;mask&gt;, &#8211;netmask &lt;mask&gt;</i></dt>
-<dd>It will only show networks, matching the given bssid ^ netmask combination. Need &#8211;bssid (or -d) to be specified.</dd>
+<dt><i>-m &lt;mask&gt;, --netmask &lt;mask&gt;</i></dt>
+<dd>It will only show networks, matching the given bssid ^ netmask combination. Need --bssid (or -d) to be specified.</dd>
 <dt><i>-a</i></dt>
 <dd>It will only show associated clients.</dd>
-<dt><i>-N, &#8211;essid</i></dt>
+<dt><i>-N, --essid</i></dt>
 <dd>Filter APs by ESSID. Can be used several times to match a set of ESSID.</dd>
-<dt><i>-R, &#8211;essid-regex</i></dt>
+<dt><i>-R, --essid-regex</i></dt>
 <dd>Filter APs by ESSID using a regular expression.</dd></dl>
 <h2>Interaction</h2>
 <p><code>airodump-ng</code> can receive and interpret key strokes while running. The following list describes the currently assigned keys and supposed actions:</p>
@@ -94,7 +94,7 @@ description: "airodump-ng – a wireless packet capture tool for aircrack-ng"
 <dd>Select the AP after the currently marked AP if available</dd></dl>
 <p> If an AP is selected or marked, all the connected stations will also be selected or marked with the same color as the corresponding Access Point.</p>
 <h2>Examples</h2>
-<p><code>airodump-ng</code> &#8211;band bg ath0 </p>
+<p><code>airodump-ng</code> --band bg ath0 </p>
 <p> Here is an example screenshot: </p>
 <p> &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;<br/>
  CH 9 ][ Elapsed: 1 min ][ 2007-04-26 17:41 ][ BAT: 2 hours 10 mins ][ WPA handshake: 00:14:6C:7E:40:80 </p>
@@ -132,7 +132,7 @@ description: "airodump-ng – a wireless packet capture tool for aircrack-ng"
 <dt><i>AUTH</i></dt>
 <dd>The authentication protocol used. One of MGT (WPA/WPA2 using a separate authentication server), SKA (shared key for WEP), PSK (pre-shared key for WPA/WPA2), or OPN (open for WEP).</dd>
 <dt><i>WPS</i></dt>
-<dd>This is only displayed when &#8211;wps (or -W) is specified. If the AP supports WPS, the first field of the column indicates version supported. The second field indicates WPS config methods (can be more than one method, separated by comma): USB = USB method, ETHER = Ethernet, LAB = Label, DISP = Display, EXTNFC = External NFC, INTNFC = Internal NFC, NFCINTF = NFC Interface, PBC = Push Button, KPAD = Keypad. Locked is displayed when AP setup is locked.</dd>
+<dd>This is only displayed when --wps (or -W) is specified. If the AP supports WPS, the first field of the column indicates version supported. The second field indicates WPS config methods (can be more than one method, separated by comma): USB = USB method, ETHER = Ethernet, LAB = Label, DISP = Display, EXTNFC = External NFC, INTNFC = Internal NFC, NFCINTF = NFC Interface, PBC = Push Button, KPAD = Keypad. Locked is displayed when AP setup is locked.</dd>
 <dt><i>ESSID</i></dt>
 <dd>The so-called &quot;SSID&quot;, which can be empty if SSID hiding is activated. In this case, airodump-ng will try to recover the SSID from probe responses and association requests.</dd>
 <dt><i>STATION</i></dt>

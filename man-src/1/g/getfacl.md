@@ -46,33 +46,33 @@ description: "getfacl – get file access control lists"
 <p> Process with search access to a file (i.e., processes with read access to the containing directory of a file) are also granted read access to the file&#8217;s ACLs. This is analogous to the permissions required for accessing the file mode. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-a, &#8211;access</i></dt>
+<dt><i>-a, --access</i></dt>
 <dd> Display the file access control list.</dd>
-<dt><i>-d, &#8211;default</i></dt>
+<dt><i>-d, --default</i></dt>
 <dd> Display the default access control list.</dd>
-<dt><i>-c, &#8211;omit-header</i></dt>
+<dt><i>-c, --omit-header</i></dt>
 <dd> Do not display the comment header (the first three lines of each file&#8217;s output).</dd>
-<dt><i>-e, &#8211;all-effective</i></dt>
+<dt><i>-e, --all-effective</i></dt>
 <dd> Print all effective rights comments, even if identical to the rights defined by the ACL entry.</dd>
-<dt><i>-E, &#8211;no-effective</i></dt>
+<dt><i>-E, --no-effective</i></dt>
 <dd> Do not print effective rights comments.</dd>
-<dt><i>-s, &#8211;skip-base</i></dt>
+<dt><i>-s, --skip-base</i></dt>
 <dd> Skip files that only have the base ACL entries (owner, group, others).</dd>
-<dt><i>-R, &#8211;recursive</i></dt>
+<dt><i>-R, --recursive</i></dt>
 <dd> List the ACLs of all files and directories recursively.</dd>
-<dt><i>-L, &#8211;logical</i></dt>
+<dt><i>-L, --logical</i></dt>
 <dd> Logical walk, follow symbolic links to directories. The default behavior is to follow symbolic link arguments, and skip symbolic links encountered in subdirectories. Only effective in combination with -R.</dd>
-<dt><i>-P, &#8211;physical</i></dt>
+<dt><i>-P, --physical</i></dt>
 <dd> Physical walk, do not follow symbolic links to directories. This also skips symbolic link arguments. Only effective in combination with -R.</dd>
-<dt><i>-t, &#8211;tabular</i></dt>
+<dt><i>-t, --tabular</i></dt>
 <dd> Use an alternative tabular output format. The ACL and the default ACL are displayed side by side. Permissions that are ineffective due to the ACL mask entry are displayed capitalized. The entry tag names for the ACL_USER_OBJ and ACL_GROUP_OBJ entries are also displayed in capital letters, which helps in spotting those entries.</dd>
-<dt><i>-p, &#8211;absolute-names</i></dt>
+<dt><i>-p, --absolute-names</i></dt>
 <dd> Do not strip leading slash characters (`/&#8217;). The default behavior is to strip leading slash characters.</dd>
-<dt><i>-n, &#8211;numeric</i></dt>
+<dt><i>-n, --numeric</i></dt>
 <dd> List numeric user and group IDs</dd>
-<dt><i>-v, &#8211;version</i></dt>
+<dt><i>-v, --version</i></dt>
 <dd> Print the version of getfacl and exit.</dd>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd> Print help explaining the command line options.</dd>
 <dt><i>&#8212;</i></dt>
 <dd> End of command line options. All remaining parameters are interpreted as file names, even if they start with a dash character.</dd>

@@ -82,14 +82,14 @@ To export the first image of this split WIM to a new or existing WIM file
 <p> The above example creates &quot;new.wim&quot; with the same compression type as &quot;boot.wim&quot;. If you wish to change the compression type, specify <code>--compress</code>=<i>TYPE</i>; for example:</p>
 <dl>
 <dd>
-<p> wimlib-imagex export boot.wim 2 new.wim &#8211;compress=LZX</dd></dl>
+<p> wimlib-imagex export boot.wim 2 new.wim --compress=LZX</dd></dl>
 <p> Export &quot;ESD to WIM&quot; &#8212; that is, solid WIM to non-solid WIM:</p>
 <dl>
 <dd>
-<p> wimlib-imagex export install.esd all install.wim &#8211;compress=LZX</dd></dl>
+<p> wimlib-imagex export install.esd all install.wim --compress=LZX</dd></dl>
 <p> Export &quot;WIM to ESD&quot; &#8212; that is, non-solid WIM to solid WIM:</p>
 <dl>
 <dd>
-<p> wimlib-imagex export install.wim all install.esd &#8211;solid</dd></dl>
+<p> wimlib-imagex export install.wim all install.esd --solid</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-wimlib-imagex/">wimlib-imagex</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-info/">wimlib-imagex-info</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-optimize/">wimlib-imagex-optimize</a></code>(1) </p>

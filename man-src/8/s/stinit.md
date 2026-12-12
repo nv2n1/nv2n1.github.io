@@ -24,7 +24,7 @@ description: "stinit – initialize SCSI magnetic tape drives"
 <dd>Rewind every device being initialized.</dd>
 <dt><i>-v</i></dt>
 <dd>The more -v options (currently up to two), the more verbose output.</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd>Print the program version.</dd></dl>
 <h2>The Devices Being Initialized</h2>
 <p>If the program is started without arguments, it tries to find all accessible SCSI tape devices and the device files for the different modes of the devices. The tape drives are searched in the scanning order of the kernel and searching is stopped at the first non-existing tape. All of the found devices are initialized if a matching description is found from the parameter file. Note that a mode for a device is not initialized if the corresponding device file is not found even if a matching description for the mode exists. The non-rewind device is preferred over the auto-rewind device for each mode. If the directory <i>/dev/tapes</i> is found, the devfs filesystem is assumed to be mounted on /dev. Otherwise, the directories <i>/dev/scsi</i> and <i>/dev</i> are scanned for device files. </p>

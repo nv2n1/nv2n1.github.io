@@ -24,7 +24,7 @@ memcached_st *memc= memcached(config_string, strlen(config_string);
 <p> In the above code you create a <code>memcached_st</code> object with three server by making use of <code>memcached_create()</code>.</p>
 <h2>CREATING A POOL OF SERVERS</h2>
 <p> Creating a pool of Servers: </p>
-<p>const char *config_string = &#8220;&#8211;SERVER=host10.example.com &#8211;SERVER=host11.example.com &#8211;SERVER=host10.example.com&#8221;;<br/>
+<p>const char *config_string = &#8220;--SERVER=host10.example.com --SERVER=host11.example.com --SERVER=host10.example.com&#8221;;<br/>
 memcached_pool_st *pool = memcached_pool(config_string, strlen(config_string));<br/>
 memcached_return_t rc;<br/>
 memcached_st *memc = memcached_pool_pop(pool, false, &amp;rc);<br/>

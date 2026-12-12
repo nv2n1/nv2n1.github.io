@@ -11,8 +11,8 @@ description: "funcd – deaemon for the Fedora Universal Network Controller"
 <p> <code>funcd</code> &#8211; deaemon for the Fedora Universal Network Controller</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>funcd [&#8211;daemon]</dt>
-<dt>funcd &#8211;list-modules</dt>
+<dt>funcd [--daemon]</dt>
+<dt>funcd --list-modules</dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> funcd registers itself to a certificate server (certmaster) listed in /etc/certmaster/minion.conf and takes orders from the command line func when that program is run from that certificate server. </p>

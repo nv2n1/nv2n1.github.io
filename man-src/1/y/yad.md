@@ -169,7 +169,7 @@ description: "yad – display GTK+ dialogs in shell scripts"
 <p> File with days details must be in following format:</p>
 <dl>
 <dd> &lt;date&gt; &lt;description&gt;</dd></dl>
-<p> <i>date</i> field is date in format, specified with <i>&#8211;date-format</i> option. <i>description</i> is a string with date details, which may include Pango markup. </p>
+<p> <i>date</i> field is date in format, specified with <i>--date-format</i> option. <i>description</i> is a string with date details, which may include Pango markup. </p>
 <h3>Color selection options</h3>
 <dl>
 <dt><code>--init-color=</code><i>COLOR</i></dt>
@@ -235,7 +235,7 @@ description: "yad – display GTK+ dialogs in shell scripts"
 <dt><code>--sort-by-name</code></dt>
 <dd> Use field Name instead of filename for sorting items.</dd>
 <dt><code>--descend</code></dt>
-<dd> Sort items in descending order. If data reads from stdin this option is useless without <i>&#8211;sort-by-name</i>.</dd>
+<dd> Sort items in descending order. If data reads from stdin this option is useless without <i>--sort-by-name</i>.</dd>
 <dt><code>--listen</code></dt>
 <dd> Read data from stdin. Data must be in order &#8211; <i>Name</i>, <i>Tooltip</i>, <i>Icon</i>, <i>Command</i>, <i>InTerm</i> separated by newline. <i>InTerm</i> is a case insensitive boolean constant (<i>TRUE</i> or <i>FALSE</i>).</dd>
 <dt><code>--item-width</code></dt>
@@ -397,9 +397,9 @@ description: "yad – display GTK+ dialogs in shell scripts"
 <dt><code>--ellipsize-cols=</code><i>LIST</i></dt>
 <dd> Set the list of ellipsized columns. <i>LIST</i> must be a string of numbers separated by comma.</dd>
 <dt><code>--dclick-action=</code><i>CMD</i></dt>
-<dd> Set the <i>CMD</i> as a double-click command. When user double-clicked on row, <i>CMD</i> will be launched with values of all columns as an arguments. By default double-click selects row and act as <i>OK</i> button for simple lists, set the checkbox if <i>&#8211;checklist</i> specified and do nothing when list run with <i>&#8211;multiple</i> option. When double-click specified <i>Enter</i> acts as a double-click and <i>Ctrl+Enter</i> acts as an <i>OK</i> button. <i>CMD</i> may contain a special character `%s&#8217; for setting a position for arguments. By default arguments will be concatenated to the end of <i>CMD</i>. If <i>CMD</i> starts with <i>@</i>, its output will replace values of current row. This option doesn&#8217;t work with <i>&#8211;editable</i>.</dd>
+<dd> Set the <i>CMD</i> as a double-click command. When user double-clicked on row, <i>CMD</i> will be launched with values of all columns as an arguments. By default double-click selects row and act as <i>OK</i> button for simple lists, set the checkbox if <i>--checklist</i> specified and do nothing when list run with <i>--multiple</i> option. When double-click specified <i>Enter</i> acts as a double-click and <i>Ctrl+Enter</i> acts as an <i>OK</i> button. <i>CMD</i> may contain a special character `%s&#8217; for setting a position for arguments. By default arguments will be concatenated to the end of <i>CMD</i>. If <i>CMD</i> starts with <i>@</i>, its output will replace values of current row. This option doesn&#8217;t work with <i>--editable</i>.</dd>
 <dt><code>--select-action=</code><i>CMD</i></dt>
-<dd> Set the <i>CMD</i> as a action when selection is changed. <i>CMD</i> will be launched with values of all columns as an arguments. <i>CMD</i> may contain a special character `%s&#8217; for setting a position for arguments. By default arguments will be concatenated to the end of <i>CMD</i>. This option doesn&#8217;t work with <i>&#8211;multiple</i>.</dd>
+<dd> Set the <i>CMD</i> as a action when selection is changed. <i>CMD</i> will be launched with values of all columns as an arguments. <i>CMD</i> may contain a special character `%s&#8217; for setting a position for arguments. By default arguments will be concatenated to the end of <i>CMD</i>. This option doesn&#8217;t work with <i>--multiple</i>.</dd>
 <dt><code>--add-action=</code><i>CMD</i></dt>
 <dd> Set the <i>CMD</i> as a action when new row is added from a context menu. Command launched without any additional arguments. Output of this command sets the new row values.</dd>
 <dt><code>--regex-search</code></dt>
@@ -441,7 +441,7 @@ description: "yad – display GTK+ dialogs in shell scripts"
 <h3>Notification options</h3>
 <dl>
 <dt><code>--command=</code><i>CMD</i></dt>
-<dd> Set the command running when clicked on the icon. Default action is <i>quit</i> if <i>&#8211;listen</i> not specified.</dd>
+<dd> Set the command running when clicked on the icon. Default action is <i>quit</i> if <i>--listen</i> not specified.</dd>
 <dt><code>--listen</code></dt>
 <dd> Listen for commands on stdin. See <code>NOTIFICATION</code> section.</dd>
 <dt><code>--separator=</code><i>STRING</i></dt>
@@ -487,7 +487,7 @@ description: "yad – display GTK+ dialogs in shell scripts"
 <dd> Set the font for printing text. <i>FONTNAME</i> is a string with font representation in the form <i>&quot;[FAMILY-LIST] [STYLE-OPTIONS] [SIZE]&quot;</i>. This option works only for <i>TEXT</i> type. </dd>
 </dl>
 <h3>Progress options</h3>
-<p> When the &#8211;progress option is used, yad reads lines of progress data from stdin. When the lines begin with <i>#</i> the text after <i>#</i> is displayed in the progress bar label. Numeric values treats like a persents for progress bar.</p>
+<p> When the --progress option is used, yad reads lines of progress data from stdin. When the lines begin with <i>#</i> the text after <i>#</i> is displayed in the progress bar label. Numeric values treats like a persents for progress bar.</p>
 <dl>
 <dt><code>--progress-text=</code><i>TEXT</i></dt>
 <dd> Set text in progress bar to <i>TEXT</i>.</dd>
@@ -603,7 +603,7 @@ description: "yad – display GTK+ dialogs in shell scripts"
 </dl>
 <p> Also the standard GTK+ options are accepted. </p>
 <h2>NOTEBOOK and PANED</h2>
-<p> Notebook is a complex dialog which swallow other dialogs in his tabs. Dialogs identifies by unique key (integer) and must be runs in a special plug mode (&#8211;plug option). Following example runs notebook dialog with two tabs, first has a simple text and second is an entry dialog. </p>
+<p> Notebook is a complex dialog which swallow other dialogs in his tabs. Dialogs identifies by unique key (integer) and must be runs in a special plug mode (--plug option). Following example runs notebook dialog with two tabs, first has a simple text and second is an entry dialog. </p>
 <pre><code>
 #!/ bin / sh
 yad-- plug = 12345 --tabnum = 1 --text = "first tab with text" &amp; &gt; res1 &amp;
@@ -624,7 +624,7 @@ yad-- plug = 12345 --tabnum = 1 --text = "first tab with text" &amp; &gt; res1 &
 <dt><code>action:COMMAND</code></dt>
 <dd> Specify the command running when click on the icon. Special string <i>&quot;quit&quot;</i> exit the program.</dd>
 <dt><code>menu:STRING</code></dt>
-<dd> Set popup menu for notification icon. STRING must be in form <i>name1[!action1[!icon1]]|name2[!action2[!icon2]]&#8230;</i>. Empty name add separator to menu. Separator character for values (e.g. `|&#8217;) sets with &#8211;separator argument. Separator character for menu items (e.g. `!&#8217;) sets with &#8211;item-separator argument.</dd>
+<dd> Set popup menu for notification icon. STRING must be in form <i>name1[!action1[!icon1]]|name2[!action2[!icon2]]&#8230;</i>. Empty name add separator to menu. Separator character for values (e.g. `|&#8217;) sets with --separator argument. Separator character for menu items (e.g. `!&#8217;) sets with --item-separator argument.</dd>
 <dt><code>quit</code></dt>
 <dd> Exit the program. Middle click on icon also send <i>quit</i> command. </dd>
 </dl>
@@ -898,28 +898,28 @@ yad-- plug = 12345 --tabnum = 1 --text = "first tab with text" &amp; &gt; res1 &
 <h2>EXAMPLES</h2>
 <p> Display a file selector with the title <i>Select a file to remove</i>. The file selected is returned on standard output.</p>
 <dl>
-<dd> yad &#8211;title=&quot;Select a file to remove&quot; &#8211;file-selection</dd></dl>
+<dd> yad --title=&quot;Select a file to remove&quot; --file-selection</dd></dl>
 <p> Display a text entry dialog with the title <i>Select Host</i> and the text <i>Select the host you would like to flood-ping</i>. The entered text is returned on standard output.</p>
 <dl>
-<dd> yad &#8211;title &quot;Select Host&quot; &#8211;entry &#8211;text &quot;Select the host you would like to flood-ping&quot;</dd></dl>
+<dd> yad --title &quot;Select Host&quot; --entry --text &quot;Select the host you would like to flood-ping&quot;</dd></dl>
 <p> Display a dialog, asking <i>Microsoft Windows has been found! Would you like to remove it?</i>. The return code will be 0 (true in shell) if <i>YES</i> is selected, and 1 (false) if <i>NO</i> is selected.</p>
 <dl>
-<dd> yad &#8211;image &quot;dialog-question&quot; &#8211;title &quot;Alert&quot; &#8211;button=gtk-yes:0 &#8211;button=gtk-no:1 &#8211;text &quot;Microsoft Windows has been found! Would you like to remove it?&quot;</dd></dl>
+<dd> yad --image &quot;dialog-question&quot; --title &quot;Alert&quot; --button=gtk-yes:0 --button=gtk-no:1 --text &quot;Microsoft Windows has been found! Would you like to remove it?&quot;</dd></dl>
 <p> Show the search results in a list dialog with the title <i>Search Results</i> and the text <i>Finding all header files&#8230;</i>.</p>
 <dl>
-<dd> find . -name &#8216;*.h&#8217; | yad &#8211;list &#8211;title &quot;Search Results&quot; &#8211;text &quot;Finding all header files..&quot; &#8211;column &quot;Files&quot;</dd></dl>
+<dd> find . -name &#8216;*.h&#8217; | yad --list --title &quot;Search Results&quot; --text &quot;Finding all header files..&quot; --column &quot;Files&quot;</dd></dl>
 <p> Show an icon in the notification area</p>
 <dl>
-<dd> yad &#8211;notification &#8211;image=update.png &#8211;text &quot;System update necessary!&quot; &#8211;command &quot;xterm -e apt-get upgrade&quot;</dd></dl>
+<dd> yad --notification --image=update.png --text &quot;System update necessary!&quot; --command &quot;xterm -e apt-get upgrade&quot;</dd></dl>
 <p> Display a weekly shopping list in a check list dialog with <i>Apples</i> and <i>Oranges</i> pre selected</p>
 <dl>
-<dd> yad &#8211;list &#8211;checklist &#8211;column &quot;Buy&quot; &#8211;column &quot;Item&quot; TRUE Apples TRUE Oranges FALSE Pears FALSE Toothpaste</dd></dl>
+<dd> yad --list --checklist --column &quot;Buy&quot; --column &quot;Item&quot; TRUE Apples TRUE Oranges FALSE Pears FALSE Toothpaste</dd></dl>
 <p> Display a progress dialog while searching for all the postscript files in your home directory</p>
 <dl>
-<dd> find $HOME -name &#8216;*.ps&#8217; | yad &#8211;progress &#8211;pulsate</dd></dl>
+<dd> find $HOME -name &#8216;*.ps&#8217; | yad --progress --pulsate</dd></dl>
 <p> Display a box with all of the installed desktop applications</p>
 <dl>
-<dd> yad &#8211;icons &#8211;read-dir=/usr/share/applications </dd>
+<dd> yad --icons --read-dir=/usr/share/applications </dd>
 </dl>
 <h2>DEVELOPMENT</h2>
 <p> There are some developers features providing with YAD.</p>

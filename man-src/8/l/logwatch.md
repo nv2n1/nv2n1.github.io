@@ -25,7 +25,7 @@ description: "logwatch – system log analyzer and reporter"
 <dt><code>--range</code> range</dt>
 <dd>You can specify a date-range to process. Common ranges are <i>Yesterday, Today, All,</i> and <i>Help.</i> Additional options are listed when invoked with the <i>Help</i> parameter.</dd>
 <dt><code>--archives</code></dt>
-<dd>Each log-file-group has basic logfiles (i.e. /var/log/messages) as well as archives (i.e. /var/log/messages.? or /var/log/messages.?.gz). When used with &quot;&#8211;range all&quot;, this option will make Logwatch search through the archives in addition to the regular logfiles. For other values of &#8211;range, Logwatch will search the appropriate archived logs.</dd>
+<dd>Each log-file-group has basic logfiles (i.e. /var/log/messages) as well as archives (i.e. /var/log/messages.? or /var/log/messages.?.gz). When used with &quot;&#8211;range all&quot;, this option will make Logwatch search through the archives in addition to the regular logfiles. For other values of --range, Logwatch will search the appropriate archived logs.</dd>
 <dt><code>--debug</code> level</dt>
 <dd>For debugging purposes. <i>level</i> can range from 0 to 100. This will <i>really</i> clutter up your output. You probably don&#8217;t want to use this.</dd>
 <dt><code>--filename</code> file-name</dt>
@@ -45,7 +45,7 @@ description: "logwatch – system log analyzer and reporter"
 <dt><code>--usage</code></dt>
 <dd>Displays usage information</dd>
 <dt><code>--help</code></dt>
-<dd>same as &#8211;usage.</dd></dl>
+<dd>same as --usage.</dd></dl>
 <h2>Files</h2>
 <dl>
 <dt>/usr/share/logwatch/</dt>

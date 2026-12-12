@@ -10,10 +10,10 @@ description: "euform-cancel-update-stack – Cancel a stack update that is curre
 
 <p> euform-cancel-update-stack &#8211; Cancel a stack update that is currently running</p>
 <h2>SYNOPSIS</h2>
-<p> euform-cancel-update-stack [&#8211;show-empty-fields] [-U URL]</p>
+<p> euform-cancel-update-stack [--show-empty-fields] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] STACK</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] STACK</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Cancel a stack update that is currently running</p>
 <h3>positional arguments:</h3>

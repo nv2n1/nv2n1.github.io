@@ -9,11 +9,11 @@ description: "apt-clone – manual page for apt-clone 0.2"
 
 <p>apt-clone &#8211; manual page for apt-clone 0.2</p>
 <h2>Description</h2>
-<p>usage: apt-clone [-h] [&#8211;debug] {info,clone,restore,restore-new-distro} &#8230; Clone/restore package info of a debian based system or chroot environment.</p>
+<p>usage: apt-clone [-h] [--debug] {info,clone,restore,restore-new-distro} &#8230; Clone/restore package info of a debian based system or chroot environment.</p>
 <h3>optional arguments:</h3>
 <dl>
 <dt><code>-h</code>, <code>--help</code></dt>
-<dd>show help message for apt-clone. Alternatively &#8211;help will output command specific help for any of the {info,clone,restore,restore-new-distro} commands.</dd>
+<dd>show help message for apt-clone. Alternatively --help will output command specific help for any of the {info,clone,restore,restore-new-distro} commands.</dd>
 <dt><code>--debug</code></dt>
 <dd>enable debug output</dd></dl>
 <h3>Commands:</h3>

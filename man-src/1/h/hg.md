@@ -204,8 +204,8 @@ hg archive project.tar.gz -X &quot;.hg*&quot;
 <dl>
 <dt>Note</dt>
 <dd> backout cannot be used to fix either an unwanted or incorrect merge. </dd>
-<p> By default, the pending changeset will have one parent, maintaining a linear history. With &#8211;merge, the pending changeset will instead have two parents: the old parent of the working directory and a new child of REV that simply undoes REV. </p>
-<p> Before version 1.7, the behavior without &#8211;merge was equivalent to specifying &#8211;merge followed by <code>hg update --clean .</code>: to cancel the merge and leave the child of REV as a head to be merged separately. </p>
+<p> By default, the pending changeset will have one parent, maintaining a linear history. With --merge, the pending changeset will instead have two parents: the old parent of the working directory and a new child of REV that simply undoes REV. </p>
+<p> Before version 1.7, the behavior without --merge was equivalent to specifying --merge followed by <code>hg update --clean .</code>: to cancel the merge and leave the child of REV as a head to be merged separately. </p>
 <p> See <code>hg help dates</code>: for a list of formats valid for -d/&#8211;date. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
@@ -256,7 +256,7 @@ hg bisect --skip 23
 </pre>
 <dt>&bull;</dt>
 <dd> skip all revisions that do not touch directories <code>foo</code> or <code>bar</code> </dd>
-<p> hg bisect &#8211;skip &#8216;!( file(&quot;path:foo&quot;) &amp; file(&quot;path:bar&quot;) )&#8217;</p>
+<p> hg bisect --skip &#8216;!( file(&quot;path:foo&quot;) &amp; file(&quot;path:bar&quot;) )&#8217;</p>
 <dt>&bull;</dt>
 <dd> forget the current bisection: </dd>
 <pre>
@@ -353,9 +353,9 @@ hg branches [-ac]
 <dt><code>-c, --closed</code></dt>
 <dd> show normal and closed branches</dd></dl>
 <h3>bundle</h3>
-<p>hg bundle[-f][-t TYPE][-a][-r REV]&#8230;[&#8211;base REV]&#8230; FILE[DEST]</p>
+<p>hg bundle[-f][-t TYPE][-a][-r REV]&#8230;[--base REV]&#8230; FILE[DEST]</p>
 <p> Generate a compressed changegroup file collecting changesets not known to be in another repository. </p>
-<p> If you omit the destination repository, then hg assumes the destination will have all the nodes you specify with &#8211;base parameters. To create a bundle containing all changesets, use -a/&#8211;all (or &#8211;base null). </p>
+<p> If you omit the destination repository, then hg assumes the destination will have all the nodes you specify with --base parameters. To create a bundle containing all changesets, use -a/&#8211;all (or --base null). </p>
 <p> You can change compression method with the -t/&#8211;type option. The available compression methods are: none, bzip2, and gzip (by default, bundles are compressed using bzip2). </p>
 <p> The bundle file can then be transferred using conventional means and applied to another repository with the unbundle or pull command. This is useful when direct push and pull are not available or when exporting an entire repository is undesirable. </p>
 <p> Applying bundles preserves all changeset contents including permissions, copy/rename information, and revision history. </p>
@@ -414,10 +414,10 @@ hg cat [OPTION]... FILE...
 <p> If no destination directory name is specified, it defaults to the basename of the source. </p>
 <p> The location of the source is added to the new repository&#8217;s <code>.hg/hgrc</code> file, as the default to be used for future pulls. </p>
 <p> Only local paths and <code>ssh://</code> URLs are supported as destinations. For <code>ssh://</code> destinations, no working directory or <code>.hg/hgrc</code> will be created on the remote side. </p>
-<p> To pull only a subset of changesets, specify one or more revisions identifiers with -r/&#8211;rev or branches with -b/&#8211;branch. The resulting clone will contain only the specified changesets and their ancestors. These options (or &#8216;clone src#rev dest&#8217;) imply &#8211;pull, even for local source repositories. Note that specifying a tag will include the tagged changeset but not the changeset containing the tag. </p>
+<p> To pull only a subset of changesets, specify one or more revisions identifiers with -r/&#8211;rev or branches with -b/&#8211;branch. The resulting clone will contain only the specified changesets and their ancestors. These options (or &#8216;clone src#rev dest&#8217;) imply --pull, even for local source repositories. Note that specifying a tag will include the tagged changeset but not the changeset containing the tag. </p>
 <p> If the source repository has a bookmark called &#8216;@&#8217; set, that revision will be checked out in the new repository by default. </p>
 <p> To check out a particular version, use -u/&#8211;update, or -U/&#8211;noupdate to create a clone with no working directory. </p>
-<p> For efficiency, hardlinks are used for cloning whenever the source and destination are on the same filesystem (note this applies only to the repository data, not to the working directory). Some filesystems, such as AFS, implement hardlinking incorrectly, but do not report errors. In these cases, use the &#8211;pull option to avoid hardlinking. </p>
+<p> For efficiency, hardlinks are used for cloning whenever the source and destination are on the same filesystem (note this applies only to the repository data, not to the working directory). Some filesystems, such as AFS, implement hardlinking incorrectly, but do not report errors. In these cases, use the --pull option to avoid hardlinking. </p>
 <p> In some cases, you can clone repositories and the working directory using full hardlinks with </p>
 <pre>
 $ cp -al REPO REPOCLONE
@@ -501,7 +501,7 @@ hg clone <a rel="nofollow" href="http://selenic.com/hg#stable">http://selenic.co
 <p> If a list of files is omitted, all changes reported by <code>hg status</code>: will be committed. </p>
 <p> If you are committing the result of a merge, do not provide any filenames or -I/-X filters. </p>
 <p> If no commit message is specified, Mercurial starts your configured editor where you can enter a message. In case your commit fails, you will find a backup of your message in <code>.hg/last-message.txt</code>. </p>
-<p> The &#8211;amend flag can be used to amend the parent of the working directory with a new commit that contains the changes in the parent in addition to those currently reported by <code>hg status</code>:, if there are any. The old commit is stored in a backup bundle in <code>.hg/strip-backup</code> (see <code>hg help bundle</code>: and <code>hg help unbundle</code>: on how to restore it). </p>
+<p> The --amend flag can be used to amend the parent of the working directory with a new commit that contains the changes in the parent in addition to those currently reported by <code>hg status</code>:, if there are any. The old commit is stored in a backup bundle in <code>.hg/strip-backup</code> (see <code>hg help bundle</code>: and <code>hg help unbundle</code>: on how to restore it). </p>
 <p> Message, user and date are taken from the amended commit unless specified. When a message isn&#8217;t specified on the command line, the editor will open with the message of the amended commit. </p>
 <p> It is not possible to amend public changesets (see <code>hg help phases</code>:) or changesets that have children. </p>
 <p> See <code>hg help dates</code>: for a list of formats valid for -d/&#8211;date. </p>
@@ -656,7 +656,7 @@ hg diff -r 9353^2:9353  # compare against the second parent
 <p> zero-padded changeset revision number </p>
 <p> Without the -a/&#8211;text option, export will avoid generating diffs of files it detects as binary. With -a, export will generate a diff anyway, probably with undesirable results. </p>
 <p> Use the -g/&#8211;git option to generate diffs in the git extended diff format. See <code>hg help diffs</code>: for more information. </p>
-<p> With the &#8211;switch-parent option, the diff will be against the second parent. It can be useful to review a merge. </p>
+<p> With the --switch-parent option, the diff will be against the second parent. It can be useful to review a merge. </p>
 <p> Examples:</p>
 </dd><dt>&bull;</dt>
 <dd> use export and import to transplant a bugfix to the current branch: </dd>
@@ -716,7 +716,7 @@ hg forget &quot;set:hgignore()&quot;
 <p>hg graft[OPTION]&#8230;[-r] REV&#8230;</p>
 <p> This command uses Mercurial&#8217;s merge logic to copy individual changes from other branches without merging branches in the history graph. This is sometimes known as &#8216;backporting&#8217; or &#8216;cherry-picking&#8217;. By default, graft will copy user, date, and description from the source changesets. </p>
 <p> Changesets that are ancestors of the current revision, that have already been grafted, or that are merges will be skipped. </p>
-<p> If &#8211;log is specified, log messages will have a comment appended of the form: </p>
+<p> If --log is specified, log messages will have a comment appended of the form: </p>
 <pre>
 (grafted from CHANGESETHASH)
 </pre>
@@ -772,7 +772,7 @@ hg log --debug -r tip
 <p>hg grep[OPTION]&#8230; PATTERN[FILE]&#8230;</p>
 <p> Search revisions of files for a regular expression. </p>
 <p> This command behaves differently than Unix grep. It only accepts Python/Perl regexps. It searches repository history, not the working directory. It always prints the revision number in which a match appears. </p>
-<p> By default, grep only prints output for the first revision of a file in which it finds a match. To get it to print every revision that contains a change in match status (&quot;-&quot; for a match that becomes a non-match, or &quot;+&quot; for a non-match that becomes a match), use the &#8211;all flag. </p>
+<p> By default, grep only prints output for the first revision of a file in which it finds a match. To get it to print every revision that contains a change in match status (&quot;-&quot; for a match that becomes a non-match, or &quot;+&quot; for a non-match that becomes a match), use the --all flag. </p>
 <p> Returns 0 if a match is found, 1 otherwise. </p>
 <p> Options:</p>
 <dl>
@@ -883,12 +883,12 @@ hg id -r tip <a rel="nofollow" href="http://selenic.com/hg/">http://selenic.com/
 <pre>
 hg import [OPTION]... PATCH...
 </pre>
-<p> Import a list of patches and commit them individually (unless &#8211;no-commit is specified). </p>
+<p> Import a list of patches and commit them individually (unless --no-commit is specified). </p>
 <p> If there are outstanding changes in the working directory, import will abort unless given the -f/&#8211;force flag. </p>
 <p> You can import a patch straight from a mail message. Even patches as attachments work (to use the body part, it must have type text/plain or text/x-patch). From and Subject headers of email message are used as default committer and commit message. All text/plain body parts before first diff are added to commit message. </p>
 <p> If the imported patch was generated by <code>hg export</code>:, user and description from patch override values from message headers and body. Values given on command line with -m/&#8211;message and -u/&#8211;user override these. </p>
-<p> If &#8211;exact is specified, import will set the working directory to the parent of each patch before applying it, and will abort if the resulting changeset has a different ID than the one recorded in the patch. This may happen due to character set problems or other deficiencies in the text patch format. </p>
-<p> Use &#8211;bypass to apply and commit patches directly to the repository, not touching the working directory. Without &#8211;exact, patches will be applied on top of the working directory parent revision. </p>
+<p> If --exact is specified, import will set the working directory to the parent of each patch before applying it, and will abort if the resulting changeset has a different ID than the one recorded in the patch. This may happen due to character set problems or other deficiencies in the text patch format. </p>
+<p> Use --bypass to apply and commit patches directly to the repository, not touching the working directory. Without --exact, patches will be applied on top of the working directory parent revision. </p>
 <p> With -s/&#8211;similarity, hg will attempt to discover renames and copies in the patch in the same way as <code>hg addremove</code>:. </p>
 <p> To read a patch from standard input, use &quot;-&quot; as the patch name. If a URL is specified, the patch will be downloaded from it. See <code>hg help dates</code>: for a list of formats valid for -d/&#8211;date. </p>
 <p> Examples:</p>
@@ -930,7 +930,7 @@ hg import --exact proposed-fix.patch
 <dt><code>--exact</code></dt>
 <dd> apply patch to the nodes from which it was generated</dd>
 <dt><code>--import-branch</code></dt>
-<dd> use any branch information in patch (implied by &#8211;exact)</dd>
+<dd> use any branch information in patch (implied by --exact)</dd>
 <dt><code>-m, --message</code></dt>
 <dd> use text as commit message</dd>
 <dt><code>-l, --logfile</code></dt>
@@ -943,9 +943,9 @@ hg import --exact proposed-fix.patch
 <dd> guess renamed files by similarity (0&lt;=s&lt;=100) </dd>
 <p> aliases: patch</dl>
 <h3>incoming</h3>
-<p>hg incoming[-p][-n][-M][-f][-r REV]&#8230;[&#8211;bundle FILENAME][SOURCE]</p>
+<p>hg incoming[-p][-n][-M][-f][-r REV]&#8230;[--bundle FILENAME][SOURCE]</p>
 <p> Show new changesets found in the specified path/URL or the default pull location. These are the changesets that would have been pulled if a pull at the time you issued this command. </p>
-<p> For remote repository, using &#8211;bundle avoids downloading the changesets twice if the incoming is followed by a pull. </p>
+<p> For remote repository, using --bundle avoids downloading the changesets twice if the incoming is followed by a pull. </p>
 <p> See pull for valid source format details. </p>
 <p> Returns 0 if there are incoming changes, 1 otherwise. </p>
 <p> Options:</p>
@@ -988,7 +988,7 @@ hg import --exact proposed-fix.patch
 <dd> recurse into subrepositories </dd>
 <p> aliases: in</dl>
 <h3>init</h3>
-<p>hg init[-e CMD][&#8211;remotecmd CMD][DEST]</p>
+<p>hg init[-e CMD][--remotecmd CMD][DEST]</p>
 <p> Initialize a new repository in the given directory. If the given directory does not exist, it will be created. </p>
 <p> If no directory is given, the current directory is used. </p>
 <p> It is possible to specify an <code>ssh://</code> URL as the destination. See <code>hg help urls</code>: for more information. </p>
@@ -1023,14 +1023,14 @@ hg import --exact proposed-fix.patch
 <h3>log</h3>
 <p>hg log[OPTION]&#8230;[FILE]</p>
 <p> Print the revision history of the specified files or the entire project. </p>
-<p> If no revision range is specified, the default is <code>tip:0</code> unless &#8211;follow is set, in which case the working directory parent is used as the starting revision. </p>
-<p> File history is shown without following rename or copy history of files. Use -f/&#8211;follow with a filename to follow history across renames and copies. &#8211;follow without a filename will only show ancestors or descendants of the starting revision. </p>
+<p> If no revision range is specified, the default is <code>tip:0</code> unless --follow is set, in which case the working directory parent is used as the starting revision. </p>
+<p> File history is shown without following rename or copy history of files. Use -f/&#8211;follow with a filename to follow history across renames and copies. --follow without a filename will only show ancestors or descendants of the starting revision. </p>
 <p> By default this command prints revision number and changeset id, tags, non-trivial parents, user, date and time, and a summary for each commit. When the -v/&#8211;verbose switch is used, the list of changed files and full commit message are shown.</p>
 <dl>
 <dt>Note</dt>
 <dd> log -p/&#8211;patch may generate unexpected diff output for merge changesets, as it will only compare the merge changeset against its first parent. Also, only files different from BOTH parents will appear in files:.</dd>
 <dt>Note</dt>
-<dd> for performance reasons, log FILE may omit duplicate changes made on branches and will not show deletions. To see all changes including duplicates and deletions, use the &#8211;removed switch. </dd>
+<dd> for performance reasons, log FILE may omit duplicate changes made on branches and will not show deletions. To see all changes including duplicates and deletions, use the --removed switch. </dd>
 <p> Some examples:</p>
 <dt>&bull;</dt>
 <dd> changesets with full descriptions and file lists: </dd>
@@ -1134,8 +1134,8 @@ hg log -r &quot;last(tagged())::&quot; --template &quot;{desc|firstline}
 hg manifest [-r REV]
 </pre>
 <p> Print a list of version controlled files for the given revision. If no revision is given, the first parent of the working directory is used, or the null revision if no revision is checked out. </p>
-<p> With -v, print file permissions, symlink and executable bits. With &#8211;debug, print file revision hashes. </p>
-<p> If option &#8211;all is specified, the list of all files from all revisions is printed. This includes deleted and renamed files. </p>
+<p> With -v, print file permissions, symlink and executable bits. With --debug, print file revision hashes. </p>
+<p> If option --all is specified, the list of all files from all revisions is printed. This includes deleted and renamed files. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
@@ -1206,7 +1206,7 @@ hg manifest [-r REV]
 <p> aliases: out</dl>
 <h3>parents</h3>
 <p>hg parents[-r REV][FILE]</p>
-<p> Print the working directory&#8217;s parent revisions. If a revision is given via -r/&#8211;rev, the parent of that revision will be printed. If a file argument is given, the revision in which the file was last changed (before the working directory revision or the argument to &#8211;rev if given) is printed. </p>
+<p> Print the working directory&#8217;s parent revisions. If a revision is given via -r/&#8211;rev, the parent of that revision will be printed. If a file argument is given, the revision in which the file was last changed (before the working directory revision or the argument to --rev if given) is printed. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
@@ -1248,7 +1248,7 @@ public &lt; draft &lt; secret
 <dt><code>-r, --rev</code></dt>
 <dd> target revision</dd></dl>
 <h3>pull</h3>
-<p>hg pull[-u][-f][-r REV]&#8230;[-e CMD][&#8211;remotecmd CMD][SOURCE]</p>
+<p>hg pull[-u][-f][-r REV]&#8230;[-e CMD][--remotecmd CMD][SOURCE]</p>
 <p> Pull changes from a remote repository to a local one. </p>
 <p> This finds all changes from the repository at the specified path or URL and adds them to a local repository (the current one unless -R is specified). By default, this does not update the copy of the project in the working directory. </p>
 <p> Use <code>hg incoming</code>: if you want to see what would have been added by a pull at the time you issued this command. If you then decide to add those changes to the repository, you should use <code>hg pull -r X</code>: where <code>X</code> is the last changeset listed by <code>hg incoming</code>:. </p>
@@ -1273,11 +1273,11 @@ public &lt; draft &lt; secret
 <dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd></dl>
 <h3>push</h3>
-<p>hg push[-f][-r REV]&#8230;[-e CMD][&#8211;remotecmd CMD][DEST]</p>
+<p>hg push[-f][-r REV]&#8230;[-e CMD][--remotecmd CMD][DEST]</p>
 <p> Push changesets from the local repository to the specified destination. </p>
 <p> This operation is symmetrical to pull: it is identical to a pull in the destination repository from the current one. </p>
 <p> By default, push will not allow creation of new heads at the destination, since multiple heads would make it unclear which head to use. In this situation, it is recommended to pull and merge before pushing. </p>
-<p> Use &#8211;new-branch if you want to allow push to create a new named branch that is not present at the destination. This allows you to only create a new branch without forcing other changes. </p>
+<p> Use --new-branch if you want to allow push to create a new named branch that is not present at the destination. This allows you to only create a new branch without forcing other changes. </p>
 <p> Use -f/&#8211;force to override the default behavior and push all changesets on all branches. </p>
 <p> If -r/&#8211;rev is used, the specified revision and all its ancestors will be pushed to the remote repository. </p>
 <p> If -B/&#8211;bookmark is used, the specified bookmarked revision, its ancestors, and the bookmark will be pushed to the remote repository. </p>
@@ -1389,7 +1389,7 @@ hg remove [OPTION]... FILE...
 </tr>
 </table>
 <p></center> </p>
-<p> Note that remove never deletes files in Added [A] state from the working directory, not even if option &#8211;force is specified. </p>
+<p> Note that remove never deletes files in Added [A] state from the working directory, not even if option --force is specified. </p>
 <p> Returns 0 on success, 1 if any warnings encountered. </p>
 <p> Options:</p>
 <dl>
@@ -1462,7 +1462,7 @@ hg rename [OPTION]... SOURCE... DEST
 <dd> To check out earlier revisions, you should use <code>hg update REV</code>:. To cancel an uncommitted merge (and lose your changes), use <code>hg update --clean .</code>:. </dd>
 <p> With no revision specified, revert the specified files or directories to the contents they had in the parent of the working directory. This restores the contents of files to an unmodified state and unschedules adds, removes, copies, and renames. If the working directory has two parents, you must explicitly specify a revision. </p>
 <p> Using the -r/&#8211;rev or -d/&#8211;date options, revert the given files or directories to their states as of a specific revision. Because revert does not change the working directory parents, this will cause these files to appear modified. This can be helpful to &quot;back out&quot; some or all of an earlier change. See <code>hg backout</code>: for a related method. </p>
-<p> Modified files are saved with a .orig suffix before reverting. To disable these backups, use &#8211;no-backup. </p>
+<p> Modified files are saved with a .orig suffix before reverting. To disable these backups, use --no-backup. </p>
 <p> See <code>hg help dates</code>: for a list of formats valid for -d/&#8211;date. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
@@ -1498,7 +1498,7 @@ hg rollback
 <dd> push (with this repository as the destination)</dd>
 <dt>&bull;</dt>
 <dd> unbundle </dd>
-<p> To avoid permanent data loss, rollback will refuse to rollback a commit transaction if it isn&#8217;t checked out. Use &#8211;force to override this protection. </p>
+<p> To avoid permanent data loss, rollback will refuse to rollback a commit transaction if it isn&#8217;t checked out. Use --force to override this protection. </p>
 <p> This command is not intended for use on public repositories. Once changes are visible for pull by other users, rolling a transaction back locally is ineffective (someone else may already have pulled the changes). Furthermore, a race is possible with readers of the repository; for example an in-progress pull from the repository may fail if a rollback is performed. </p>
 <p> Returns 0 on success, 1 if no rollback data is available. </p>
 <p> Options:</p>
@@ -1562,7 +1562,7 @@ hg serve [OPTION]...
 <p> With no arguments, print names and values of all config items. </p>
 <p> With one argument of the form section.name, print just the value of that config item. </p>
 <p> With multiple arguments, print names and values of all config items with matching section names. </p>
-<p> With &#8211;debug, the source (filename and line number) is printed for each config item. </p>
+<p> With --debug, the source (filename and line number) is printed for each config item. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
@@ -1576,7 +1576,7 @@ hg serve [OPTION]...
 <dl>
 <dt>Note</dt>
 <dd> status may appear to disagree with diff if permissions have changed or a merge has occurred. The standard diff format does not report permission changes and diff only reports changes relative to one merge parent. </dd>
-<p> If one revision is given, it is used as the base revision. If two revisions are given, the differences between them are shown. The &#8211;change option can also be used as a shortcut to list the changed files of a revision from its first parent. </p>
+<p> If one revision is given, it is used as the base revision. If two revisions are given, the differences between them are shown. The --change option can also be used as a shortcut to list the changed files of a revision from its first parent. </p>
 <p> The codes used to show the status of files are: </p>
 <pre>
 M = modified
@@ -1644,7 +1644,7 @@ hg status -an0
 hg summary [--remote]
 </pre>
 <p> This generates a brief summary of the working directory state, including parents, branch, commit status, and available updates. </p>
-<p> With the &#8211;remote option, this will check the default paths for incoming and outgoing changes. This can be time-consuming. </p>
+<p> With the --remote option, this will check the default paths for incoming and outgoing changes. This can be time-consuming. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
@@ -1818,7 +1818,7 @@ hg version
 <dd> creation or deletion of empty files </dd>
 <p> Mercurial also supports the extended diff format from the git VCS which addresses these limitations. The git diff format is not produced by default because a few widespread tools still do not understand this format. </p>
 <p> This means that when generating diffs from a Mercurial repository (e.g. with <code>hg export</code>:), you should be careful about things like file copies and renames or other things mentioned above, because when applying a standard diff to a different repository, this extra information is lost. Mercurial&#8217;s internal operations (like push and pull) are not affected by this, because they use an internal binary format for communicating changes. </p>
-<p> To make Mercurial produce the git extended diff format, use the &#8211;git option available for many commands, or set &#8216;git = True&#8217; in the [diff] section of your configuration file. You do not need to set this option when importing diffs in this format or using them in the mq extension.</dl>
+<p> To make Mercurial produce the git extended diff format, use the --git option available for many commands, or set &#8216;git = True&#8217; in the [diff] section of your configuration file. You do not need to set this option when importing diffs in this format or using them in the mq extension.</dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>
 <dt><code>HG</code></dt>
@@ -1827,9 +1827,9 @@ hg version
 <dd> This is the name of the editor to run when committing. See EDITOR. </dd>
 <p> (deprecated, use configuration file)</p>
 <dt><code>HGENCODING</code></dt>
-<dd> This overrides the default locale setting detected by Mercurial. This setting is used to convert data including usernames, changeset descriptions, tag names, and branches. This setting can be overridden with the &#8211;encoding command-line option.</dd>
+<dd> This overrides the default locale setting detected by Mercurial. This setting is used to convert data including usernames, changeset descriptions, tag names, and branches. This setting can be overridden with the --encoding command-line option.</dd>
 <dt><code>HGENCODINGMODE</code></dt>
-<dd> This sets Mercurial&#8217;s behavior for handling unknown characters while transcoding user input. The default is &quot;strict&quot;, which causes Mercurial to abort if it can&#8217;t map a character. Other settings include &quot;replace&quot;, which replaces unknown characters, and &quot;ignore&quot;, which drops them. This setting can be overridden with the &#8211;encodingmode command-line option.</dd>
+<dd> This sets Mercurial&#8217;s behavior for handling unknown characters while transcoding user input. The default is &quot;strict&quot;, which causes Mercurial to abort if it can&#8217;t map a character. Other settings include &quot;replace&quot;, which replaces unknown characters, and &quot;ignore&quot;, which drops them. This setting can be overridden with the --encodingmode command-line option.</dd>
 <dt><code>HGENCODINGAMBIGUOUS</code></dt>
 <dd> This sets Mercurial&#8217;s behavior for handling characters with &quot;ambiguous&quot; widths like accented Latin characters with East Asian fonts. By default, Mercurial assumes ambiguous characters are narrow, set this variable to &quot;wide&quot; if such characters cause formatting problems.</dd>
 <dt><code>HGMERGE</code></dt>
@@ -2351,7 +2351,7 @@ syntax: regexp
 <p> Mercurial uses these rules when deciding which merge tool to use:</p>
 <dl>
 <dt>1.</dt>
-<dd> If a tool has been specified with the &#8211;tool option to merge or resolve, it is used. If it is the name of a tool in the merge-tools configuration, its configuration is used. Otherwise the specified tool must be executable by the shell.</dd>
+<dd> If a tool has been specified with the --tool option to merge or resolve, it is used. If it is the name of a tool in the merge-tools configuration, its configuration is used. Otherwise the specified tool must be executable by the shell.</dd>
 <dt>2.</dt>
 <dd> If the <code>HGMERGE</code> environment variable is present, its value is used and must be executable by the shell.</dd>
 <dt>3.</dt>
@@ -2840,7 +2840,7 @@ path/to/nested = <a rel="nofollow" href="https://example.com/nested/repo/path">h
 <h3>Remapping Subrepositories Sources</h3>
 <p> A subrepository source location may change during a project life, invalidating references stored in the parent repository history. To fix this, rewriting rules can be defined in parent repository <code>hgrc</code> file or in Mercurial configuration. See the <code>[subpaths]</code> section in <a href="/docs/linux/man/5-hgrc/">hgrc</a>(5) for more details.</p>
 <h2>TEMPLATE USAGE</h2>
-<p> Mercurial allows you to customize output of commands through templates. You can either pass in a template from the command line, via the &#8211;template option, or select an existing template-style (&#8211;style). </p>
+<p> Mercurial allows you to customize output of commands through templates. You can either pass in a template from the command line, via the --template option, or select an existing template-style (--style). </p>
 <p> You can customize output for any &quot;log-like&quot; command: log, outgoing, incoming, tip, parents, heads and glog. </p>
 <p> Four styles are packaged with Mercurial: default (the style used when no explicit preference is passed), compact, changelog, and xml. Usage: </p>
 <pre>
@@ -2877,7 +2877,7 @@ b56ce7b07c52de7d5fd79fb89701ea538af65746
 <dt><code>file_copies</code></dt>
 <dd> List of strings. Files copied in this changeset with their sources.</dd>
 <dt><code>file_copies_switch</code></dt>
-<dd> List of strings. Like &quot;file_copies&quot; but displayed only if the &#8211;copied switch is set.</dd>
+<dd> List of strings. Like &quot;file_copies&quot; but displayed only if the --copied switch is set.</dd>
 <dt><code>file_dels</code></dt>
 <dd> List of strings. Files removed by this changeset.</dd>
 <dt><code>file_mods</code></dt>
@@ -3001,7 +3001,7 @@ $ hg tip --template &quot;{date|isodate}
 <p> Some sample command line templates:</p>
 <dt>&bull;</dt>
 <dd> Format lists, e.g. files: </dd>
-<p>$ hg log &#8211; r 0 &#8211;template &#8220;files:
+<p>$ hg log &#8211; r 0 --template &#8220;files:
 {files % &#8216;  {file}
 &#8217;}&#8221;</p>
 <dt>&bull;</dt>
@@ -3023,7 +3023,7 @@ $ hg log -r 0 --template &quot;{fill(desc, '30')}&quot;
 </pre>
 <dt>&bull;</dt>
 <dd> Use a conditional to test for the default branch: </dd>
-<p>$ hg log -r 0 &#8211;template &#8220;{ifeq(branch, &#8216;default&#8217;, &#8216;on the main branch&#8217;,<br/>
+<p>$ hg log -r 0 --template &#8220;{ifeq(branch, &#8216;default&#8217;, &#8216;on the main branch&#8217;,<br/>
 &#8216;on branch {branch}&#8217;)<br/>
 }<br/>
  &#8221;</p>
@@ -3033,7 +3033,7 @@ $ hg log -r 0 --template &quot;{fill(desc, '30')}&quot;
 &#8217;)}&#8221;</p>
 <dt>&bull;</dt>
 <dd> Label the output for use with the color extension: </dd>
-<p>$ hg log &#8211; r 0 &#8211;template &#8220;{label(&#8216;changeset.{phase}&#8217;, node|short)}
+<p>$ hg log &#8211; r 0 --template &#8220;{label(&#8216;changeset.{phase}&#8217;, node|short)}
 &#8221;</p>
 <dt>&bull;</dt>
 <dd> Invert the firstline filter, i.e. everything but the first line: </dd>
@@ -3071,7 +3071,7 @@ Host *.mylocalnetwork.example.com
 Host *
   Compression yes
 </pre>
-<p> Alternatively specify &quot;ssh -C&quot; as your ssh command in your configuration file or with the &#8211;ssh command line option. </p>
+<p> Alternatively specify &quot;ssh -C&quot; as your ssh command in your configuration file or with the --ssh command line option. </p>
 <p> These URLs can all be stored in your configuration file with path aliases under the [paths] section like so: </p>
 <pre>
 [paths]
@@ -3381,7 +3381,7 @@ Changeset commit comment. Bug 1234.
 <h3>Commands</h3>
 <h3>children</h3>
 <p>hg children[-r REV][FILE]</p>
-<p> Print the children of the working directory&#8217;s revisions. If a revision is given via -r/&#8211;rev, the children of that revision will be printed. If a file argument is given, revision in which the file was last changed (after the working directory revision or the argument to &#8211;rev if given) is printed. </p>
+<p> Print the children of the working directory&#8217;s revisions. If a revision is given via -r/&#8211;rev, the children of that revision will be printed. If a file argument is given, revision in which the file was last changed (after the working directory revision or the argument to --rev if given) is printed. </p>
 <p> Options:</p>
 <dl>
 <dt><code>-r, --rev</code></dt>
@@ -3394,9 +3394,9 @@ Changeset commit comment. Bug 1234.
 <p> command to display statistics about repository history</p>
 <h3>Commands</h3>
 <h3>churn</h3>
-<p>hg churn[-d DATE][-r REV][&#8211;aliases FILE][FILE]</p>
-<p> This command will display a histogram representing the number of changed lines or revisions, grouped according to the given template. The default template will group changes by author. The &#8211;dateformat option may be used to group the results by date instead. </p>
-<p> Statistics are based on the number of changed lines, or alternatively the number of matching revisions if the &#8211;changesets option is specified. </p>
+<p>hg churn[-d DATE][-r REV][--aliases FILE][FILE]</p>
+<p> This command will display a histogram representing the number of changed lines or revisions, grouped according to the given template. The default template will group changes by author. The --dateformat option may be used to group the results by date instead. </p>
+<p> Statistics are based on the number of changed lines, or alternatively the number of matching revisions if the --changesets option is specified. </p>
 <p> Examples: </p>
 <pre>
 # display count of changed lines for every committer
@@ -3412,7 +3412,7 @@ hg churn -f '%Y' -s
 <pre>
 &lt;alias email&gt; = &lt;actual email&gt;
 </pre>
-<p> Such a file may be specified with the &#8211;aliases option, otherwise a .hgchurn file will be looked for in the working directory root. </p>
+<p> Such a file may be specified with the --aliases option, otherwise a .hgchurn file will be looked for in the working directory root. </p>
 <p> Options:</p>
 <dl>
 <dt><code>-r, --rev</code></dt>
@@ -3520,11 +3520,11 @@ mode = terminfo
 <dd> Subversion [svn] (history on branches is not preserved) </dd>
 <p> If no revision is given, all revisions will be converted. Otherwise, convert will only import up to the named revision (given in a format understood by the source). </p>
 <p> If no destination directory name is specified, it defaults to the basename of the source with <code>-hg</code> appended. If the destination repository doesn&#8217;t exist, it will be created. </p>
-<p> By default, all sources except Mercurial will use &#8211;branchsort. Mercurial uses &#8211;sourcesort to preserve original revision numbers order. Sort modes have the following effects:</p>
+<p> By default, all sources except Mercurial will use --branchsort. Mercurial uses --sourcesort to preserve original revision numbers order. Sort modes have the following effects:</p>
 <dt><code>--branchsort</code></dt>
 <dd> convert from parent to child revision when possible, which means branches are usually converted one after the other. It generates more compact repositories.</dd>
 <dt><code>--datesort</code></dt>
-<dd> sort revisions by date. Converted repositories have good-looking changelogs but are often an order of magnitude larger than the same ones generated by &#8211;branchsort.</dd>
+<dd> sort revisions by date. Converted repositories have good-looking changelogs but are often an order of magnitude larger than the same ones generated by --branchsort.</dd>
 <dt><code>--sourcesort</code></dt>
 <dd> try to preserve source revisions order, only supported by Mercurial sources.</dd>
 <dt><code>--closesort</code></dt>
@@ -3617,7 +3617,7 @@ original_branch_name new_branch_name
 <dd> preserve branch names. The default is True. </dd>
 <p> Options:</p>
 <dt><code>--authors</code></dt>
-<dd> username mapping filename (DEPRECATED, use &#8211;authormap instead)</dd>
+<dd> username mapping filename (DEPRECATED, use --authormap instead)</dd>
 <dt><code>-s, --source-type</code></dt>
 <dd> source repository type</dd>
 <dt><code>-d, --dest-type</code></dt>
@@ -3703,7 +3703,7 @@ $parent is an alias for $parent1.
 <p> The extdiff extension will look in your [diff-tools] and [merge-tools] sections for diff tool arguments, when none are specified in [extdiff]. </p>
 <p>[extdiff] kdiff3 =<br/>
     [diff &#8211;<br/>
-        tools] kdiff3.diffargs = &#8211;L1 &#8216;$plabel1&#8217; &#8211;L2 &#8216;$clabel&#8217; $parent $child</p>
+        tools] kdiff3.diffargs = --L1 &#8216;$plabel1&#8217; --L2 &#8216;$clabel&#8217; $parent $child</p>
 <p> You can use -I/-X and list of file or directory names like normal <code>hg diff</code>: command. The extdiff extension makes snapshots of only needed files, so running the external diff program will actually be pretty fast (at least faster than having to compare the entire tree).</p>
 <h3>Commands</h3>
 <h3>extdiff</h3>
@@ -3750,7 +3750,7 @@ hg fetch [SOURCE]
 </pre>
 <p> This finds all changes from the repository at the specified path or URL and adds them to the local repository. </p>
 <p> If the pulled changes add a new branch head, the head is automatically merged, and the result of the merge is committed. Otherwise, the working directory is updated to include the new changes. </p>
-<p> When a merge is needed, the working directory is first updated to the newly pulled changes. Local changes are then merged into the pulled changes. To switch the merge order, use &#8211;switch-parent. </p>
+<p> When a merge is needed, the working directory is first updated to the newly pulled changes. Local changes are then merged into the pulled changes. To switch the merge order, use --switch-parent. </p>
 <p> See <code>hg help dates</code>: for a list of formats valid for -d/&#8211;date. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
@@ -3812,7 +3812,7 @@ hg sigs
 <p> list signed changesets</p>
 <h3>graphlog</h3>
 <p> command to view revision graphs from a shell </p>
-<p> This extension adds a &#8211;graph option to the incoming, outgoing and log commands. When this options is given, an ASCII representation of the revision graph is also shown.</p>
+<p> This extension adds a --graph option to the incoming, outgoing and log commands. When this options is given, an ASCII representation of the revision graph is also shown.</p>
 <h3>Commands</h3>
 <h3>glog</h3>
 <p>hg glog[OPTION]&#8230;[FILE]</p>
@@ -3994,7 +3994,7 @@ o  0   d8d2fcd0e319   2009-04-27 18:04 -0500   durin42
 </pre>
 <p> Note that <code>histedit</code> does <i>not</i> remove any revisions (even its own temporary ones) until after it has completed all the editing operations, so it will probably perform several strip operations when it&#8217;s done. For the above example, it had to run strip twice. Strip can be slow depending on a variety of factors, so you might need to be a little patient. You can choose to keep the original revisions by passing the <code>--keep</code> flag. </p>
 <p> The <code>edit</code> operation will drop you back to a command prompt, allowing you to edit files freely, or even use <code>hg record</code> to commit some changes as a separate commit. When you&#8217;re done, any remaining uncommitted changes will be committed as well. When done, run <code>hg histedit --continue</code> to finish this step. You&#8217;ll be prompted for a new commit message, but the default commit message will be the original message for the <code>edit</code> ed revision. </p>
-<p> The <code>message</code> operation will give you a chance to revise a commit message without changing the contents. It&#8217;s a shortcut for doing <code>edit</code> immediately followed by <i>hg histedit &#8211;continue`</i>. </p>
+<p> The <code>message</code> operation will give you a chance to revise a commit message without changing the contents. It&#8217;s a shortcut for doing <code>edit</code> immediately followed by <i>hg histedit --continue`</i>. </p>
 <p> If <code>histedit</code> encounters a conflict when moving a revision (while handling <code>pick</code> or <code>fold</code>), it&#8217;ll stop in a similar manner to <code>edit</code> with the difference that it won&#8217;t prompt you for a commit message when done. If you decide at this point that you don&#8217;t like how much work it will be to rearrange history, or that you made a mistake, you can use <code>hg histedit --abort</code> to abandon the new changes you have made and return to the state before you attempted to edit your history. </p>
 <p> If we clone the histedit-ed example repository above and add four more changes, such that we have the following history: </p>
 <pre>
@@ -4155,23 +4155,23 @@ i = ignored (not tracked)
 <p> track large binary files </p>
 <p> Large binary files tend to be not very compressible, not very diffable, and not at all mergeable. Such files are not handled efficiently by Mercurial&#8217;s storage format (revlog), which is based on compressed binary deltas; storing large binary files as regular Mercurial files wastes bandwidth and disk space and increases Mercurial&#8217;s memory usage. The largefiles extension addresses these problems by adding a centralized client-server layer on top of Mercurial: largefiles live in a <i>central store</i> out on the network somewhere, and you only fetch the revisions that you need when you need them. </p>
 <p> largefiles works by maintaining a &quot;standin file&quot; in .hglf/ for each largefile. The standins are small (41 bytes: an SHA-1 hash plus newline) and are tracked by Mercurial. Largefile revisions are identified by the SHA-1 hash of their contents, which is written to the standin. largefiles uses that revision ID to get/put largefile revisions from/to the central store. This saves both disk space and bandwidth, since you don&#8217;t need to retrieve all historical revisions of large files when you clone or pull. </p>
-<p> To start a new repository or add new large binary files, just add &#8211;large to your <code>hg add</code>: command. For example: </p>
+<p> To start a new repository or add new large binary files, just add --large to your <code>hg add</code>: command. For example: </p>
 <pre>
 $ dd if=/dev/urandom of=randomdata count=2000
 $ hg add --large randomdata
 $ hg commit -m 'add randomdata as a largefile'
 </pre>
 <p> When you push a changeset that adds/modifies largefiles to a remote repository, its largefile revisions will be uploaded along with it. Note that the remote Mercurial must also have the largefiles extension enabled for this to work. </p>
-<p> When you pull a changeset that affects largefiles from a remote repository, the largefiles for the changeset will by default not be pulled down. However, when you update to such a revision, any largefiles needed by that revision are downloaded and cached (if they have never been downloaded before). One way to pull largefiles when pulling is thus to use &#8211;update, which will update your working copy to the latest pulled revision (and thereby downloading any new largefiles). </p>
-<p> If you want to pull largefiles you don&#8217;t need for update yet, then you can use pull with the <i>&#8211;lfrev</i> option or the <code>hg lfpull</code>: command. </p>
-<p> If you know you are pulling from a non-default location and want to download all the largefiles that correspond to the new changesets at the same time, then you can pull with <i>&#8211;lfrev &quot;pulled()&quot;</i>. </p>
-<p> If you just want to ensure that you will have the largefiles needed to merge or rebase with new heads that you are pulling, then you can pull with <i>&#8211;lfrev &quot;head(pulled())&quot;</i> flag to pre-emptively download any largefiles that are new in the heads you are pulling. </p>
+<p> When you pull a changeset that affects largefiles from a remote repository, the largefiles for the changeset will by default not be pulled down. However, when you update to such a revision, any largefiles needed by that revision are downloaded and cached (if they have never been downloaded before). One way to pull largefiles when pulling is thus to use --update, which will update your working copy to the latest pulled revision (and thereby downloading any new largefiles). </p>
+<p> If you want to pull largefiles you don&#8217;t need for update yet, then you can use pull with the <i>--lfrev</i> option or the <code>hg lfpull</code>: command. </p>
+<p> If you know you are pulling from a non-default location and want to download all the largefiles that correspond to the new changesets at the same time, then you can pull with <i>--lfrev &quot;pulled()&quot;</i>. </p>
+<p> If you just want to ensure that you will have the largefiles needed to merge or rebase with new heads that you are pulling, then you can pull with <i>--lfrev &quot;head(pulled())&quot;</i> flag to pre-emptively download any largefiles that are new in the heads you are pulling. </p>
 <p> Keep in mind that network access may now be required to update to changesets that you have not previously updated to. The nature of the largefiles extension means that updating is no longer guaranteed to be a local-only operation. </p>
 <p> If you already have large files tracked by Mercurial without the largefiles extension, you will need to convert your repository in order to benefit from largefiles. This is done with the <code>hg lfconvert</code>: command: </p>
 <pre>
 $ hg lfconvert --size 10 oldrepo newrepo
 </pre>
-<p> In repositories that already have largefiles in them, any new file over 10MB will automatically be added as a largefile. To change this threshold, set <code>largefiles.minsize</code> in your Mercurial config file to the minimum size in megabytes to track as a largefile, or use the &#8211;lfsize option to the add command (also in megabytes): </p>
+<p> In repositories that already have largefiles in them, any new file over 10MB will automatically be added as a largefile. To change this threshold, set <code>largefiles.minsize</code> in your Mercurial config file to the minimum size in megabytes to track as a largefile, or use the --lfsize option to the add command (also in megabytes): </p>
 <pre>
 [largefiles]
 minsize = 2
@@ -4187,15 +4187,15 @@ patterns =
   content/audio/*
 </pre>
 <p> Files that match one of these patterns will be added as largefiles regardless of their size. </p>
-<p> The <code>largefiles.minsize</code> and <code>largefiles.patterns</code> config options will be ignored for any repositories not already containing a largefile. To add the first largefile to a repository, you must explicitly do so with the &#8211;large flag passed to the <code>hg add</code>: command.</p>
+<p> The <code>largefiles.minsize</code> and <code>largefiles.patterns</code> config options will be ignored for any repositories not already containing a largefile. To add the first largefile to a repository, you must explicitly do so with the --large flag passed to the <code>hg add</code>: command.</p>
 <h3>Commands</h3>
 <h3>lfconvert</h3>
 <pre>
 hg lfconvert SOURCE DEST [FILE ...]
 </pre>
-<p> Convert repository SOURCE to a new repository DEST, identical to SOURCE except that certain files will be converted as largefiles: specifically, any file that matches any PATTERN <i>or</i> whose size is above the minimum size threshold is converted as a largefile. The size used to determine whether or not to track a file as a largefile is the size of the first version of the file. The minimum size can be specified either with &#8211;size or in configuration as <code>largefiles.size</code>. </p>
+<p> Convert repository SOURCE to a new repository DEST, identical to SOURCE except that certain files will be converted as largefiles: specifically, any file that matches any PATTERN <i>or</i> whose size is above the minimum size threshold is converted as a largefile. The size used to determine whether or not to track a file as a largefile is the size of the first version of the file. The minimum size can be specified either with --size or in configuration as <code>largefiles.size</code>. </p>
 <p> After running this command you will need to make sure that largefiles is enabled anywhere you intend to push the new repository. </p>
-<p> Use &#8211;to-normal to convert largefiles back to normal files; after this, the DEST repository can be used without largefiles at all. </p>
+<p> Use --to-normal to convert largefiles back to normal files; after this, the DEST repository can be used without largefiles at all. </p>
 <p> Options:</p>
 <dl>
 <dt><code>-s, --size</code></dt>
@@ -4203,7 +4203,7 @@ hg lfconvert SOURCE DEST [FILE ...]
 <dt><code>--to-normal</code></dt>
 <dd> convert from a largefiles repo to a normal repo</dd></dl>
 <h3>lfpull</h3>
-<p>hg lfpull &#8211; r REV&#8230;[-e CMD][&#8211;remotecmd CMD][SOURCE]</p>
+<p>hg lfpull &#8211; r REV&#8230;[-e CMD][--remotecmd CMD][SOURCE]</p>
 <p> Pull largefiles that are referenced from local changesets but missing locally, pulling from a remote repository to the local cache. </p>
 <p> If SOURCE is omitted, the &#8216;default&#8217; path will be used. See <code>hg help urls</code>: for more information. </p>
 <p> Some examples:</p>
@@ -4258,7 +4258,7 @@ secret = True
 [mq]
 keepchanges = True
 </pre>
-<p> make them behave as if &#8211;keep-changes were passed, and non-conflicting local changes will be tolerated and preserved. If incompatible options such as -f/&#8211;force or &#8211;exact are passed, this setting is ignored.</p>
+<p> make them behave as if --keep-changes were passed, and non-conflicting local changes will be tolerated and preserved. If incompatible options such as -f/&#8211;force or --exact are passed, this setting is ignored.</p>
 <h3>Commands</h3>
 <h3>qapplied</h3>
 <p>hg qapplied[-1][-s][PATCH]</p>
@@ -4362,7 +4362,7 @@ keepchanges = True
 <h3>qfinish</h3>
 <p>hg qfinish[-a][REV]&#8230;</p>
 <p> Finishes the specified revisions (corresponding to applied patches) by moving them out of mq control into regular repository history. </p>
-<p> Accepts a revision range or the -a/&#8211;applied option. If &#8211;applied is specified, all applied mq revisions are removed from mq control. Otherwise, the given revisions must be at the base of the stack of applied patches. </p>
+<p> Accepts a revision range or the -a/&#8211;applied option. If --applied is specified, all applied mq revisions are removed from mq control. Otherwise, the given revisions must be at the base of the stack of applied patches. </p>
 <p> This can be especially useful if your changes have been applied to an upstream repository, or if you are about to push your changes to upstream. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
@@ -4425,8 +4425,8 @@ hg qheader [PATCH]
 <p> The patch will have the same name as its source file unless you give it a new one with -n/&#8211;name. </p>
 <p> You can register an existing patch inside the patch directory with the -e/&#8211;existing flag. </p>
 <p> With -f/&#8211;force, an existing patch of the same name will be overwritten. </p>
-<p> An existing changeset may be placed under mq control with -r/&#8211;rev (e.g. qimport &#8211;rev tip -n patch will place tip under mq control). With -g/&#8211;git, patches imported with &#8211;rev will use the git diff format. See the diffs help topic for information on why this is important for preserving rename/copy information and permission changes. Use <code>hg qfinish</code>: to remove changesets from mq control. </p>
-<p> To import a patch from standard input, pass &#8211; as the patch file. When importing from standard input, a patch name must be specified using the &#8211;name flag. </p>
+<p> An existing changeset may be placed under mq control with -r/&#8211;rev (e.g. qimport --rev tip -n patch will place tip under mq control). With -g/&#8211;git, patches imported with --rev will use the git diff format. See the diffs help topic for information on why this is important for preserving rename/copy information and permission changes. Use <code>hg qfinish</code>: to remove changesets from mq control. </p>
+<p> To import a patch from standard input, pass &#8211; as the patch file. When importing from standard input, a patch name must be specified using the --name flag. </p>
 <p> To import an existing patch while renaming it: </p>
 <pre>
 hg qimport -e existing-patch -n new-name
@@ -4499,7 +4499,7 @@ hg qnext [-s]
 <h3>qpop</h3>
 <p>hg qpop[-a][-f][PATCH | INDEX]</p>
 <p> Without argument, pops off the top of the patch stack. If given a patch name, keeps popping off patches until the named patch is at the top of the stack. </p>
-<p> By default, abort if the working directory contains uncommitted changes. With &#8211;keep-changes, abort only if the uncommitted files overlap with patched files. With -f/&#8211;force, backup and discard changes made to such files. </p>
+<p> By default, abort if the working directory contains uncommitted changes. With --keep-changes, abort only if the uncommitted files overlap with patched files. With -f/&#8211;force, backup and discard changes made to such files. </p>
 <p> Return 0 on success. </p>
 <p> Options:</p>
 <dl>
@@ -4523,8 +4523,8 @@ hg qprev [-s]
 <dt><code>-s, --summary</code></dt>
 <dd> print first line of patch header</dd></dl>
 <h3>qpush</h3>
-<p>hg qpush[-f][-l][-a][&#8211;move][PATCH | INDEX]</p>
-<p> By default, abort if the working directory contains uncommitted changes. With &#8211;keep-changes, abort only if the uncommitted files overlap with patched files. With -f/&#8211;force, backup and patch over uncommitted changes. </p>
+<p>hg qpush[-f][-l][-a][--move][PATCH | INDEX]</p>
+<p> By default, abort if the working directory contains uncommitted changes. With --keep-changes, abort only if the uncommitted files overlap with patched files. With -f/&#8211;force, backup and patch over uncommitted changes. </p>
 <p> Return 0 on success. </p>
 <p> Options:</p>
 <dl>
@@ -4549,9 +4549,9 @@ hg qprev [-s]
 <h3>qqueue</h3>
 <p>hg qqueue[OPTION][QUEUE]</p>
 <p> Supports switching between different patch queues, as well as creating new patch queues and deleting existing ones. </p>
-<p> Omitting a queue name or specifying -l/&#8211;list will show you the registered queues &#8211; by default the &quot;normal&quot; patches queue is registered. The currently active queue will be marked with &quot;(active)&quot;. Specifying &#8211;active will print only the name of the active queue. </p>
+<p> Omitting a queue name or specifying -l/&#8211;list will show you the registered queues &#8211; by default the &quot;normal&quot; patches queue is registered. The currently active queue will be marked with &quot;(active)&quot;. Specifying --active will print only the name of the active queue. </p>
 <p> To create a new queue, use -c/&#8211;create. The queue is automatically made active, except in the case where there are applied patches from the currently active queue in the repository. Then the queue will only be created and switching will fail. </p>
-<p> To delete an existing queue, use &#8211;delete. You cannot delete the currently active queue. </p>
+<p> To delete an existing queue, use --delete. You cannot delete the currently active queue. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
@@ -4642,7 +4642,7 @@ qselect stable
 <p> This activates the &quot;stable&quot; guard. mq will skip foo.patch (because it has a negative match) but push bar.patch (because it has a positive match). </p>
 <p> With no arguments, prints the currently active guards. With one argument, sets the active guard. </p>
 <p> Use -n/&#8211;none to deactivate guards (no other arguments needed). When no guards are active, patches with positive guards are skipped and patches with negative guards are pushed. </p>
-<p> qselect can change the guards on applied patches. It does not pop guarded patches by default. Use &#8211;pop to pop back to the last applied patch that is not guarded. Use &#8211;reapply (which implies &#8211;pop) to push back to the current patch afterwards, but skip guarded patches. </p>
+<p> qselect can change the guards on applied patches. It does not pop guarded patches by default. Use --pop to pop back to the last applied patch that is not guarded. Use --reapply (which implies --pop) to push back to the current patch afterwards, but skip guarded patches. </p>
 <p> Use -s/&#8211;series to print a list of all guards in the series file (no other arguments needed). Use -v for more information. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
@@ -4686,10 +4686,10 @@ hg qtop [-s]
 <dd> print first line of patch header</dd></dl>
 <h3>strip</h3>
 <p>hg strip[-k][-f][-n][-B bookmark][-r] REV&#8230;</p>
-<p> The strip command removes the specified changesets and all their descendants. If the working directory has uncommitted changes, the operation is aborted unless the &#8211;force flag is supplied, in which case changes will be discarded. </p>
+<p> The strip command removes the specified changesets and all their descendants. If the working directory has uncommitted changes, the operation is aborted unless the --force flag is supplied, in which case changes will be discarded. </p>
 <p> If a parent of the working directory is stripped, then the working directory will automatically be updated to the most recent available ancestor of the stripped parent after the operation completes. </p>
 <p> Any stripped changesets are stored in <code>.hg/strip-backup</code> as a bundle (see <code>hg help bundle</code>: and <code>hg help unbundle</code>:). They can be restored by running <code>hg unbundle .hg/strip-backup/BUNDLE</code>:, where BUNDLE is the bundle file created by the strip. Note that the local revision numbers will in general be different after the restore. </p>
-<p> Use the &#8211;no-backup option to discard the backup bundle once the operation completes. </p>
+<p> Use the --no-backup option to discard the backup bundle once the operation completes. </p>
 <p> Strip is not a history-rewriting operation and can be used on changesets in the public phase. But if the stripped changesets have been pushed to a remote repository you will likely pull them again. </p>
 <p> Return 0 on success. </p>
 <p> Options:</p>
@@ -4811,7 +4811,7 @@ attend = annotate, cat, diff, export, glog, log, qdiff
 <p> Setting pager.attend to an empty value will cause all commands to be paged. </p>
 <p> If pager.attend is present, pager.ignore will be ignored. </p>
 <p> To ignore global commands like <code>hg version</code>: or <code>hg help</code>:, you have to specify them in your user configuration file. </p>
-<p> The &#8211;pager=&#8230; option can also be used to control when the pager is used. Use a boolean value like yes, no, on, off, or use auto for normal behavior.</p>
+<p> The --pager=&#8230; option can also be used to control when the pager is used. Use a boolean value like yes, no, on, off, or use auto for normal behavior.</p>
 <h3>patchbomb</h3>
 <p> command to send changesets as (a series of) patch emails </p>
 <p> The series is started off with a &quot;[PATCH 0 of N]&quot; introduction, which describes the series as a whole. </p>
@@ -4838,10 +4838,10 @@ attend = annotate, cat, diff, export, glog, log, qdiff
 <p> Each patch email has a Subject line of &quot;[PATCH M of N] &#8230;&quot;, using the first line of the changeset description as the subject text. The message contains two or three parts. First, the changeset description. </p>
 <p> With the -d/&#8211;diffstat option, if the diffstat program is installed, the result of running diffstat on the patch is inserted. </p>
 <p> Finally, the patch itself, as generated by <code>hg export</code>:. </p>
-<p> With the -d/&#8211;diffstat or &#8211;confirm options, you will be presented with a final summary of all messages and asked for confirmation before the messages are sent. </p>
-<p> By default the patch is included as text in the email body for easy reviewing. Using the -a/&#8211;attach option will instead create an attachment for the patch. With -i/&#8211;inline an inline attachment will be created. You can include a patch both as text in the email body and as a regular or an inline attachment by combining the -a/&#8211;attach or -i/&#8211;inline with the &#8211;body option. </p>
+<p> With the -d/&#8211;diffstat or --confirm options, you will be presented with a final summary of all messages and asked for confirmation before the messages are sent. </p>
+<p> By default the patch is included as text in the email body for easy reviewing. Using the -a/&#8211;attach option will instead create an attachment for the patch. With -i/&#8211;inline an inline attachment will be created. You can include a patch both as text in the email body and as a regular or an inline attachment by combining the -a/&#8211;attach or -i/&#8211;inline with the --body option. </p>
 <p> With -o/&#8211;outgoing, emails will be generated for patches not found in the destination repository (or only those which are ancestors of the specified revisions if any are provided) </p>
-<p> With -b/&#8211;bundle, changesets are selected as for &#8211;outgoing, but a single email containing a binary Mercurial bundle as an attachment will be sent. </p>
+<p> With -b/&#8211;bundle, changesets are selected as for --outgoing, but a single email containing a binary Mercurial bundle as an attachment will be sent. </p>
 <p> With -m/&#8211;mbox, instead of previewing each patchbomb message in a pager or sending the messages directly, it will create a UNIX mailbox file with the patch emails. This mailbox file can be previewed with any mail user agent which supports UNIX mbox files. </p>
 <p> With -n/&#8211;test, all steps will run, but mail will not be sent. You will be prompted for an email recipient address, a subject and an introductory message describing the patches of your patchbomb. Then when all is done, patchbomb messages are displayed. If the PAGER environment variable is set, your pager will be fired up once for each patchbomb message, so you can verify everything is alright. </p>
 <p> In case email sending fails, you will find a backup of your series introductory message in <code>.hg/last-email.txt</code>. </p>
@@ -4960,11 +4960,11 @@ hg email -o -m mbox &amp;&amp;    # generate an mbox file ...
 <dt>&bull;</dt>
 <dd> Modified and unmodified tracked files</dd>
 <dt>&bull;</dt>
-<dd> Ignored files (unless &#8211;all is specified)</dd>
+<dd> Ignored files (unless --all is specified)</dd>
 <dt>&bull;</dt>
 <dd> New files added to the repository (with <code>hg add</code>:) </dd>
 <p> If directories are given on the command line, only files in these directories are considered. </p>
-<p> Be careful with purge, as you could irreversibly delete some files you forgot to add to the repository. If you only want to print the list of files that this program would delete, use the &#8211;print option. </p>
+<p> Be careful with purge, as you could irreversibly delete some files you forgot to add to the repository. If you only want to print the list of files that this program would delete, use the --print option. </p>
 <p> Options:</p>
 <dt><code>-a, --abort-on-err</code></dt>
 <dd> abort if an error occurs</dd>
@@ -4994,7 +4994,7 @@ hg email -o -m mbox &amp;&amp;    # generate an mbox file ...
 <p> For advanced usage, a third way is available through the <code>--rev</code> option. It allows you to specify an arbitrary set of changesets to rebase. Descendants of revs you specify with this option are not automatically included in the rebase. </p>
 <p> By default, rebase recreates the changesets in the source branch as descendants of dest and then destroys the originals. Use <code>--keep</code> to preserve the original source changesets. Some changesets in the source branch (e.g. merges from the destination branch) may be dropped if they no longer contribute any change. </p>
 <p> One result of the rules for selecting the destination changeset and source branch is that, unlike <code>merge</code>, rebase will do nothing if you are at the latest (tipmost) head of a named branch with two heads. You need to explicitly specify source and/or destination (or <code>update</code> to the other head, if it&#8217;s the head of the intended source branch). </p>
-<p> If a rebase is interrupted to manually resolve a merge, it can be continued with &#8211;continue/-c or aborted with &#8211;abort/-a. </p>
+<p> If a rebase is interrupted to manually resolve a merge, it can be continued with --continue/-c or aborted with --abort/-a. </p>
 <p> Returns 0 on success, 1 if nothing to rebase. </p>
 <p> Options:</p>
 <dl>
@@ -5090,7 +5090,7 @@ hg relink [ORIGIN]
 </pre>
 <p> When repositories are cloned locally, their data files will be hardlinked so that they only use the space of a single repository. </p>
 <p> Unfortunately, subsequent pulls into either repository will break hardlinks for any files touched by the new changesets, even if both repositories end up pulling the same changes. </p>
-<p> Similarly, passing &#8211;rev to &quot;hg clone&quot; will fail to use any hardlinks, falling back to a complete copy of the source repository. </p>
+<p> Similarly, passing --rev to &quot;hg clone&quot; will fail to use any hardlinks, falling back to a complete copy of the source repository. </p>
 <p> This command lets you recreate those hardlinks and reclaim that wasted space. </p>
 <p> This repository will be relinked to share space with ORIGIN, which must be on the same local disk. If ORIGIN is omitted, looks for &quot;default-relink&quot;, then &quot;default&quot;, in [paths]. </p>
 <p> Do not attempt any read operations on this repository while the command is running. (Both repositories will be locked against writes.)</p>
@@ -5142,12 +5142,12 @@ hg unshare
 <p>hg transplant[-s REPO][-b BRANCH[-a]][-p REV][-m REV][REV]&#8230;</p>
 <p> Selected changesets will be applied on top of the current working directory with the log of the original changeset. The changesets are copied and will thus appear twice in the history with different identities. </p>
 <p> Consider using the graft command if everything is inside the same repository &#8211; it will use merges and will usually give a better result. Use the rebase extension if the changesets are unpublished and you want to move them instead of copying them. </p>
-<p> If &#8211;log is specified, log messages will have a comment appended of the form: </p>
+<p> If --log is specified, log messages will have a comment appended of the form: </p>
 <pre>
 (transplanted from CHANGESETHASH)
 </pre>
-<p> You can rewrite the changelog message with the &#8211;filter option. Its argument will be invoked with the current changelog message as $1 and the patch as $2. </p>
-<p> &#8211;source/-s specifies another repository to use for selecting changesets, just as if it temporarily had been pulled. If &#8211;branch/-b is specified, these revisions will be used as heads when deciding which changsets to transplant, just as if only these revisions had been pulled. If &#8211;all/-a is specified, all the revisions up to the heads specified with &#8211;branch will be transplanted. </p>
+<p> You can rewrite the changelog message with the --filter option. Its argument will be invoked with the current changelog message as $1 and the patch as $2. </p>
+<p> --source/-s specifies another repository to use for selecting changesets, just as if it temporarily had been pulled. If --branch/-b is specified, these revisions will be used as heads when deciding which changsets to transplant, just as if only these revisions had been pulled. If --all/-a is specified, all the revisions up to the heads specified with --branch will be transplanted. </p>
 <p> Example:</p>
 <dl>
 <dt>&bull;</dt>
@@ -5165,7 +5165,7 @@ hg transplant --branch REV --all
 <dt><code>-b, --branch</code></dt>
 <dd> use this source changeset as head</dd>
 <dt><code>-a, --all</code></dt>
-<dd> pull all changesets up to the &#8211;branch revisions</dd>
+<dd> pull all changesets up to the --branch revisions</dd>
 <dt><code>-p, --prune</code></dt>
 <dd> skip over REV</dd>
 <dt><code>-m, --merge</code></dt>

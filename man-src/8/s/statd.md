@@ -89,7 +89,7 @@ description: "rpc.statd – NSM service daemon"
 <h2>Environment</h2>
 <dl>
 <dt><code>RPC_STATD_NO_NOTIFY=</code></dt>
-<dd>If set to a positive integer, has the same effect as <i>&#8211;no-notify</i>.</dd></dl>
+<dd>If set to a positive integer, has the same effect as <i>--no-notify</i>.</dd></dl>
 <h2>Files</h2>
 <dl>
 <dt><i>/var/lib/nfs/statd/sm</i></dt>

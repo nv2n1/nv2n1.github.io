@@ -51,9 +51,9 @@ description: "rdfind – finds duplicate files"
 <dd> sleeps X milliseconds between reading each file, to reduce load. Default is 0 (no sleep). Note that only a few values are supported at present: 0,1-5,10,25,50,100 milliseconds.</dd>
 <dt>-n, -dryrun true|(false)</dt>
 <dd> displays what should have been done, don&#8217;t actually delete or link anything.</dd>
-<dt>-h, -help, &#8211;help</dt>
+<dt>-h, -help, --help</dt>
 <dd> displays brief help message.</dd>
-<dt>-v, -version, &#8211;version</dt>
+<dt>-v, -version, --version</dt>
 <dd> displays version number.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

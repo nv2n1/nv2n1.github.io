@@ -10,10 +10,10 @@ description: "euare-grouplistpolicies – List one or all policies attached to a
 
 <p> euare-grouplistpolicies &#8211; List one or all policies attached to a group</p>
 <h2>SYNOPSIS</h2>
-<p> euare-grouplistpolicies [-p POLICY] [-v] [&#8211;pretty-print]</p>
+<p> euare-grouplistpolicies [-p POLICY] [-v] [--pretty-print]</p>
 <dl>
-<dt>[&#8211;as-account ACCOUNT] [-U URL]</dt>
-<dd> [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] GROUP</dd></dl>
+<dt>[--as-account ACCOUNT] [-U URL]</dt>
+<dd> [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] GROUP</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> List one or all policies attached to a group</p>
 <h3>positional arguments:</h3>

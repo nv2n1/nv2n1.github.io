@@ -9,18 +9,18 @@ description: "sg_modes – reads mode pages with SCSI MODE SENSE command"
 
 <p>sg_modes &#8211; reads mode pages with SCSI MODE SENSE command</p>
 <h2>Synopsis</h2>
-<p><code>sg_modes</code> [<i>&#8211;all</i>] [<i>&#8211;control=PC</i>] [<i>&#8211;dbd</i>] [<i>&#8211;dbout</i>] [<i>&#8211;examine</i>] [<i>&#8211;flexible</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;list</i>] [<i>&#8211;llbaa</i>] [<i>&#8211;maxlen=LEN</i>] [<i>&#8211;page=PG[,SPG]</i>] [<i>&#8211;raw</i>] [<i>-R</i>] [<i>&#8211;six</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] [<i>DEVICE</i>] </p>
+<p><code>sg_modes</code> [<i>--all</i>] [<i>--control=PC</i>] [<i>--dbd</i>] [<i>--dbout</i>] [<i>--examine</i>] [<i>--flexible</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--list</i>] [<i>--llbaa</i>] [<i>--maxlen=LEN</i>] [<i>--page=PG[,SPG]</i>] [<i>--raw</i>] [<i>-R</i>] [<i>--six</i>] [<i>--verbose</i>] [<i>--version</i>] [<i>DEVICE</i>] </p>
 <p> <code>sg_modes</code> [<i>-6</i>] [<i>-a</i>] [<i>-A</i>] [<i>-c=PC</i>] [<i>-d</i>] [<i>-D</i>] [<i>-e</i>] [<i>-f</i>] [<i>-h</i>] [<i>-H</i>] [<i>-l</i>] [<i>-L</i>] [<i>-m=LEN</i>] [<i>-p=PG[,SPG]</i>] [<i>-r</i>] [<i>-subp=SPG</i>] [<i>-v</i>] [<i>-V</i>] [<i>-?</i>] [<i>DEVICE</i>]</p>
 <h2>Description</h2>
 <p>This utility sends a MODE SENSE SCSI command to the <i>DEVICE</i> and outputs the response. There is a 6 byte and 10 byte (cdb) variant of the MODE SENSE command, this utility defaults to the 10 byte variant. </p>
 <p> This utility decodes mode page headers and block descriptors but outputs the contents of each mode page in hex. It also has no facility to change the mode page contents or block descriptor data. Mode page contents are decoded and can be changed by the <code>sdparm</code> utility. </p>
 <p> This utility supports two command line syntaxes, the preferred one is shown first in the synopsis and explained in this section. A later section on the old command line syntax outlines the second group of options. </p>
-<p> If no page is given (and <i>&#8211;list</i> is not selected) then <i>&#8211;all</i> is assumed. The <i>&#8211;all</i> option requests all mode pages (but not subpages) in a single response.</p>
+<p> If no page is given (and <i>--list</i> is not selected) then <i>--all</i> is assumed. The <i>--all</i> option requests all mode pages (but not subpages) in a single response.</p>
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
 <dt><code>-a</code>, <code>--all</code></dt>
-<dd>output all the mode pages reported by the <i>DEVICE</i>. This is what the page code 63 (0x3f) is defined to do. When used once, mode subpages are not fetched. When used twice (e.g. &#8216;-aa&#8217;), all mode pages and subpages are requested which is equivalent to &#8216;&#8211;page=63,255&#8217;.</dd>
+<dd>output all the mode pages reported by the <i>DEVICE</i>. This is what the page code 63 (0x3f) is defined to do. When used once, mode subpages are not fetched. When used twice (e.g. &#8216;-aa&#8217;), all mode pages and subpages are requested which is equivalent to &#8216;--page=63,255&#8217;.</dd>
 <dt><code>-c</code>, <code>--control</code>=<i>PC</i></dt>
 <dd><i>PC</i> is the page control value. Up to four different versions of each page are held by the device: </dd>
 <p>&nbsp;&nbsp;<code>0</code>&nbsp;: current values&nbsp;(i.e. those active at present) </p>
@@ -41,9 +41,9 @@ description: "sg_modes – reads mode pages with SCSI MODE SENSE command"
 <dt><code>-H</code>, <code>--hex</code></dt>
 <dd>The default action is to decode known mode page numbers (and subpage numbers) into text. When this option is used once, the response is output in hexadecimal. When this option is used twice, mode page numbers and page control values are output in hex.</dd>
 <dt><code>-l</code>, <code>--list</code></dt>
-<dd>lists all common page and subpage codes and their names that are found in the command set that matches the peripheral type of the given <i>DEVICE</i>. If no <i>DEVICE</i> and no <i>&#8211;page=PG</i> is given then the common page and subpage codes and their names are listed for SBC (e.g. a disk). If no <i>DEVICE</i> is given and a <i>&#8211;page=PG</i> is given then the common page and subpage codes and their names are listed for the command set whose peripheral device type matches the value given to <i>PG</i>. For example &#8216;sg_mode &#8211;list &#8211;page=1&#8217; lists the command mode pages and subpages for tape devices. Additionally if a sub_page_code is given then it is interpreted as a transport identifier and command transport specific mode page codes and their names are listed following the main mode page list. Other options are ignored.</dd>
+<dd>lists all common page and subpage codes and their names that are found in the command set that matches the peripheral type of the given <i>DEVICE</i>. If no <i>DEVICE</i> and no <i>--page=PG</i> is given then the common page and subpage codes and their names are listed for SBC (e.g. a disk). If no <i>DEVICE</i> is given and a <i>--page=PG</i> is given then the common page and subpage codes and their names are listed for the command set whose peripheral device type matches the value given to <i>PG</i>. For example &#8216;sg_mode --list --page=1&#8217; lists the command mode pages and subpages for tape devices. Additionally if a sub_page_code is given then it is interpreted as a transport identifier and command transport specific mode page codes and their names are listed following the main mode page list. Other options are ignored.</dd>
 <dt><code>-L</code>, <code>--llbaa</code></dt>
-<dd>set the Long LBA Accepted (LLBAA) bit in the MODE SENSE (10) cdb. This bit is not defined in the MODE SENSE (6) cdb so setting the &#8216;-L&#8217; and &#8216;&#8211;six&#8217; options is reported as an error. When set the <i>DEVICE</i> may respond with 16 byte block descriptors as indicated by the &#8216;LongLBA&#8217; field in the response. In most cases setting this option is not needed.</dd>
+<dd>set the Long LBA Accepted (LLBAA) bit in the MODE SENSE (10) cdb. This bit is not defined in the MODE SENSE (6) cdb so setting the &#8216;-L&#8217; and &#8216;--six&#8217; options is reported as an error. When set the <i>DEVICE</i> may respond with 16 byte block descriptors as indicated by the &#8216;LongLBA&#8217; field in the response. In most cases setting this option is not needed.</dd>
 <dt><code>-m</code>, <code>--maxlen</code>=<i>LEN</i></dt>
 <dd>The <i>LEN</i> argument is the maximum response length in bytes. It is the &#8216;allocation length&#8217; field in the cdb. When not given (or <i>LEN</i> is zero) then the allocation length field is set to 4096 for MODE SENSE (10) or 252 for MODE SENSE (6). The <i>LEN</i> argument must be non-negative and no greater than 65535 for MODE SENSE (10) and not greater than 255 for MODE SENSE (6).</dd>
 <dt><code>-O</code>, <code>--old</code></dt>
@@ -63,20 +63,20 @@ description: "sg_modes – reads mode pages with SCSI MODE SENSE command"
 <dt><code>-V</code>, <code>--version</code></dt>
 <dd>print out version string then exit.</dd></dl>
 <h2>Notes</h2>
-<p>If the normal sg_modes utility fails with &quot;illegal command operation code&quot; then try the &#8216;&#8211;six&#8217; (or &#8216;-6&#8217;) option. </p>
+<p>If the normal sg_modes utility fails with &quot;illegal command operation code&quot; then try the &#8216;--six&#8217; (or &#8216;-6&#8217;) option. </p>
 <p> This utility performs a SCSI INQUIRY command to determine the peripheral type of the device (e.g. 0 -&gt; Direct Access Device (disk)) prior to sending a MODE SENSE command. This helps in decoding the block descriptor and mode pages. </p>
 <p> In the 2.4 series of Linux kernels the <i>DEVICE</i> must be a SCSI generic (sg) device. In the 2.6 series block devices (e.g. SCSI disks and DVD drives) can also be specified. For example &quot;sg_modes -a /dev/sda&quot; will work in the 2.6 series kernels.</p>
 <h2>Exit Status</h2>
 <p>The exit status of sg_modes is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
 <h2>Older Command Line Options</h2>
-<p>The options in this section were the only ones available prior to sg3_utils version 1.23 . In sg3_utils version 1.23 and later these older options can be selected by either setting the SG3_UTILS_OLD_OPTS environment variable or using &#8216;&#8211;old&#8217; (or &#8216;-O) as the first option.</p>
+<p>The options in this section were the only ones available prior to sg3_utils version 1.23 . In sg3_utils version 1.23 and later these older options can be selected by either setting the SG3_UTILS_OLD_OPTS environment variable or using &#8216;--old&#8217; (or &#8216;-O) as the first option.</p>
 <dl>
 <dt><code>-6</code></dt>
-<dd>by default this utility sends a 10 byte MODE SENSE command to the <i>DEVICE</i>. This parameter forces the use of 6 byte MODE SENSE commands. See <i>&#8211;six</i> in the main description.</dd>
+<dd>by default this utility sends a 10 byte MODE SENSE command to the <i>DEVICE</i>. This parameter forces the use of 6 byte MODE SENSE commands. See <i>--six</i> in the main description.</dd>
 <dt><code>-a</code></dt>
-<dd>see <i>&#8211;all</i> in the main description.</dd>
+<dd>see <i>--all</i> in the main description.</dd>
 <dt><code>-A</code></dt>
-<dd>output all the mode pages and subpages supported by the <i>DEVICE</i>. Same as &#8216;&#8211;all &#8211;all&#8217; in the new syntax.</dd>
+<dd>output all the mode pages and subpages supported by the <i>DEVICE</i>. Same as &#8216;--all --all&#8217; in the new syntax.</dd>
 <dt><code>-c</code>=<i>PC</i></dt>
 <dd><i>PC</i> is the page control value. See <code>--control</code>=<i>PC</i> in the main description.</dd>
 <dt><code>-d</code></dt>

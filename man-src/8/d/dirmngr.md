@@ -90,7 +90,7 @@ description: "dirmngr – CRL and OCSP daemon"
 <dd>Set the timeout for the DNS resolver to N seconds. The default are 30 seconds. </dd>
 <dt><code>--connect-timeout </code><i>n</i></dt>
 <dt><code>--connect-quick-timeout </code><i>n</i></dt>
-<dd>Set the timeout for HTTP and generic TCP connection attempts to N seconds. The value set with the quick variant is used when the &#8211;quick option has been given to certain Assuan commands. The quick value is capped at the value of the regular connect timeout. The default values are 15 and 2 seconds. Note that the timeout values are for each connection attempt; the connection code will attempt to connect all addresses listed for a server. </dd>
+<dd>Set the timeout for HTTP and generic TCP connection attempts to N seconds. The value set with the quick variant is used when the --quick option has been given to certain Assuan commands. The quick value is capped at the value of the regular connect timeout. The default values are 15 and 2 seconds. Note that the timeout values are for each connection attempt; the connection code will attempt to connect all addresses listed for a server. </dd>
 <dt><code>--listen-backlog </code><i>n</i></dt>
 <dd>Set the size of the queue for pending connections. The default is 64. </dd>
 <dt><code>--allow-version-check</code></dt>
@@ -192,10 +192,10 @@ description: "dirmngr – CRL and OCSP daemon"
 <pre> gpg-connect-agent --dirmngr 'help keyserver' /bye</pre>
 </dd></dl>
 <h2>Files</h2>
-<p>Dirmngr makes use of several directories when running in daemon mode: There are a few configuration files whih control the operation of dirmngr. By default they may all be found in the current home directory (see: [option &#8211;homedir]). </p>
+<p>Dirmngr makes use of several directories when running in daemon mode: There are a few configuration files whih control the operation of dirmngr. By default they may all be found in the current home directory (see: [option --homedir]). </p>
 <dl>
 <dt><code>dirmngr.conf</code></dt>
-<dd>This is the standard configuration file read by <code>dirmngr</code> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This file is also read after a <code>SIGHUP</code> however not all options will actually have an effect. This default name may be changed on the command line (see: [option &#8211;options]). You should backup this file. </dd>
+<dd>This is the standard configuration file read by <code>dirmngr</code> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This file is also read after a <code>SIGHUP</code> however not all options will actually have an effect. This default name may be changed on the command line (see: [option --options]). You should backup this file. </dd>
 <dt><code>/etc/gnupg/trusted-certs</code></dt>
 <dd>This directory should be filled with certificates of Root CAs you are trusting in checking the CRLs and signing OCSP Responses. </dd>
 <p> Usually these are the same certificates you use with the applications making use of dirmngr. It is expected that each of these certificate files contain exactly one DER encoded certificate in a file with the suffix &#8216;<i>.crt</i>&#8216; or &#8216;<i>.der</i>&#8216;. <code>dirmngr</code> reads those certificates on startup and when given a SIGHUP. Certificates which are not readable or do not make up a proper X.509 certificate are ignored; see the log file for details. </p>

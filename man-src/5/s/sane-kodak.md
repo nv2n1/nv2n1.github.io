@@ -32,7 +32,7 @@ description: "sane-kodak – SANE backend for big Kodak flatbed and ADF scanners
 <p> <code>--page-width</code>, <code>--page-height</code></p>
 <dl>
 <dd>Sets paper size. Used by scanner to determine centering of scan coordinates when using the ADF (Automatic Document Feeder) and to detect double feed errors.</dd></dl>
-<p> Other options will be available based on the capabilities of the scanner. Use <i>scanimage &#8211;help</i> to get a list, but be aware that some options may be settable only when another option has been set, and that advanced options may be hidden by some frontend programs.</p>
+<p> Other options will be available based on the capabilities of the scanner. Use <i>scanimage --help</i> to get a list, but be aware that some options may be settable only when another option has been set, and that advanced options may be hidden by some frontend programs.</p>
 <h2>Configuration File</h2>
 <p>The configuration file <i>kodak.conf</i> is used to tell the backend how to look for scanners, and provide options controlling the operation of the backend. This file is read each time the frontend asks the backend for a list of scanners, generally only when the frontend starts. If the configuration file is missing, the backend will use a set of compiled defaults, which are identical to the default configuration file shipped with SANE. </p>
 <p> Scanners can be specified in the configuration file in 2 ways: </p>

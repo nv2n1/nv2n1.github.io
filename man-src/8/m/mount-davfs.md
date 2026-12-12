@@ -171,7 +171,7 @@ description: "mount.davfs – Mount a WebDAV resource in a directory"
 <dl>
 <dd><code>mount.davfs -o uid=otto,gid=users,mode=775 <a rel="nofollow" href="http://linux.org.ar/repos/">http://linux.org.ar/repos/</a> /dav</code></dd></dl>
 <h2>Bugs</h2>
-<p><code>davfs2</code> does not support links. A <code>davfs2</code> file system cannot be moved with <i>mount &#8211;move</i>. </p>
+<p><code>davfs2</code> does not support links. A <code>davfs2</code> file system cannot be moved with <i>mount --move</i>. </p>
 <h2>Authors</h2>
 <p>This man page was written by Luciano Bello &lt;luciano [at] linux.org.ar&gt; for Debian, for version 0.2.3 of davfs2. </p>
 <p> It has been updated for this version by Werner Baumann &lt;werner.baumann [at] onlinhome.de&gt;. </p>

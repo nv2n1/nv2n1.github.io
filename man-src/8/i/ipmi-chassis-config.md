@@ -94,7 +94,7 @@ description: "ipmi-chassis-config – configure chassis fields"
 <dt><code>-L</code>, <code>--listsections</code></dt>
 <dd>List available sections for checkout. Some sections in the list may not be checked out by default and may require verbosity to be increased.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
-<dd>Output verbose information. When used with &#8211;checkout, additional uncommon sections and/or fields will be shown.</dd>
+<dd>Output verbose information. When used with --checkout, additional uncommon sections and/or fields will be shown.</dd>
 <dt><code>-vv</code></dt>
 <dd>Output very verbose information. Output additional detailed information about what fields can and cannot be checked out, and sometimes the reason why. Sometimes output fields that are identified as unsupported on the motherboard.</dd></dl>
 <h2>Hostranged Options</h2>
@@ -112,9 +112,9 @@ description: "ipmi-chassis-config – configure chassis fields"
 <dd>Always prefix output, even if only one host is specified or communicating in-band. This option is primarily useful for scripting purposes. Option will be ignored if specified with the <code>-C</code> option.</dd></dl>
 <h2>General Use</h2>
 <p>Most users of will want to: </p>
-<p> A) Run with &#8211;checkout to get a copy of the current configuration and store it in a file. The standard output can be redirected to a file or a file can be specified with the &#8211;filename option. </p>
+<p> A) Run with --checkout to get a copy of the current configuration and store it in a file. The standard output can be redirected to a file or a file can be specified with the --filename option. </p>
 <p> B) Edit the configuration file with an editor. </p>
-<p> C) Commit the configuration back using the &#8211;commit option and specifying the configuration file with the &#8211;filename option. The configuration can be committed to multiple hosts in parallel via the hostrange support. </p>
+<p> C) Commit the configuration back using the --commit option and specifying the configuration file with the --filename option. The configuration can be committed to multiple hosts in parallel via the hostrange support. </p>
 <p> Although not typically necessarily, some motherboards do not store configuration values in non-volatile memory. Therefore, after system reboots, some configuration values may have changed. The user may wish to run configuration tools on each boot to ensure configuration values remain.</p>
 <h2>Ipmi-Chassis-Config Special Case Configuration Information</h2>
 <p>The <code>Chassis_Front_Panel_Buttons:Enable_Standby_Button_For_Entering_Standy,</code> <code>Chassis_Front_Panel_Buttons:Enable_Diagnostic_Interrupt_Button</code> <code>Chassis_Front_Panel_Buttons:Enable_Reset_Button,</code> and <code>Chassis_Front_Panel_Buttons:Enable_Power_Off_Button_For_Power_Off_Only</code> fields may not be able to be checked out on some IPMI systems, therefore the checked out value may be blank. Some of these fields may be disableable, while some are not. The <code>Chassis_Power_Conf:Power_Control_Interval</code> field cannot be checked out. Therefore the checked out value will always be blank.</p>

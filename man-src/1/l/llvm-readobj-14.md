@@ -18,15 +18,15 @@ description: "llvm-readobj – LLVM Object Reader"
 <p> <code>llvm-readelf</code> is an alias for the <code>llvm-readobj</code> tool with a slightly different command-line interface and output that is GNU compatible. Following is a list of differences between <code>llvm-readelf</code> and <code>llvm-readobj</code>:</p>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>llvm-readelf</code> uses <i>GNU</i> for the <i>&#8211;elf-output-style</i> option by default. <code>llvm-readobj</code> uses <i>LLVM</i>.</dd>
+<dd> <code>llvm-readelf</code> uses <i>GNU</i> for the <i>--elf-output-style</i> option by default. <code>llvm-readobj</code> uses <i>LLVM</i>.</dd>
 <dt>&bull;</dt>
 <dd> <code>llvm-readelf</code> allows single-letter grouped flags (e.g. <code>llvm-readelf -SW</code> is the same as <code>llvm-readelf -S -W</code>). <code>llvm-readobj</code> does not allow grouping.</dd>
 <dt>&bull;</dt>
-<dd> <code>llvm-readelf</code> provides <i>-s</i> as an alias for <i>&#8211;symbols</i>, for GNU <code>readelf</code> compatibility, whereas it is an alias for <i>&#8211;section-headers</i> in <code>llvm-readobj</code>.</dd>
+<dd> <code>llvm-readelf</code> provides <i>-s</i> as an alias for <i>--symbols</i>, for GNU <code>readelf</code> compatibility, whereas it is an alias for <i>--section-headers</i> in <code>llvm-readobj</code>.</dd>
 <dt>&bull;</dt>
-<dd> <code>llvm-readobj</code> provides <code>-t</code> as an alias for <i>&#8211;symbols</i>. <code>llvm-readelf</code> does not.</dd>
+<dd> <code>llvm-readobj</code> provides <code>-t</code> as an alias for <i>--symbols</i>. <code>llvm-readelf</code> does not.</dd>
 <dt>&bull;</dt>
-<dd> <code>llvm-readobj</code> provides <code>--sr</code>, <code>--sd</code>, <code>--st</code> and <code>--dt</code> as aliases for <i>&#8211;section-relocations</i>, <i>&#8211;section-data</i>, <i>&#8211;section-symbols</i> and <i>&#8211;dyn-symbols</i> respectively. <code>llvm-readelf</code> does not provide these aliases, to avoid conflicting with grouped flags.</dd></dl>
+<dd> <code>llvm-readobj</code> provides <code>--sr</code>, <code>--sd</code>, <code>--st</code> and <code>--dt</code> as aliases for <i>--section-relocations</i>, <i>--section-data</i>, <i>--section-symbols</i> and <i>--dyn-symbols</i> respectively. <code>llvm-readelf</code> does not provide these aliases, to avoid conflicting with grouped flags.</dd></dl>
 <h2>GENERAL AND MULTI-FORMAT OPTIONS</h2>
 <p> These options are applicable to more than one file format, or are unrelated to file formats.</p>
 <dl>
@@ -35,11 +35,11 @@ description: "llvm-readobj – LLVM Object Reader"
 <dt><code>--addrsig</code></dt>
 <dd> Display the address-significance table.</dd>
 <dt><code>--expand-relocs</code></dt>
-<dd> When used with <i>&#8211;relocs</i>, display each relocation in an expanded multi-line format.</dd>
+<dd> When used with <i>--relocs</i>, display each relocation in an expanded multi-line format.</dd>
 <dt><code>--file-header, -h</code></dt>
 <dd> Display file headers.</dd>
 <dt><code>--headers, -e</code></dt>
-<dd> Equivalent to setting: <i>&#8211;file-header</i>, <i>&#8211;program-headers</i>, and <i>&#8211;sections</i>.</dd>
+<dd> Equivalent to setting: <i>--file-header</i>, <i>--program-headers</i>, and <i>--sections</i>.</dd>
 <dt><code>--help</code></dt>
 <dd> Display a summary of command line options.</dd>
 <dt><code>--hex-dump=&lt;section[,section,&#8230;]&gt;, -x</code></dt>
@@ -51,11 +51,11 @@ description: "llvm-readobj – LLVM Object Reader"
 <dt><code>--sections, --section-headers, -S</code></dt>
 <dd> Display all sections.</dd>
 <dt><code>--section-data, --sd</code></dt>
-<dd> When used with <i>&#8211;sections</i>, display section data for each section shown. This option has no effect for GNU style output.</dd>
+<dd> When used with <i>--sections</i>, display section data for each section shown. This option has no effect for GNU style output.</dd>
 <dt><code>--section-relocations, --sr</code></dt>
-<dd> When used with <i>&#8211;sections</i>, display relocations for each section shown. This option has no effect for GNU style output.</dd>
+<dd> When used with <i>--sections</i>, display relocations for each section shown. This option has no effect for GNU style output.</dd>
 <dt><code>--section-symbols, --st</code></dt>
-<dd> When used with <i>&#8211;sections</i>, display symbols for each section shown. This option has no effect for GNU style output.</dd>
+<dd> When used with <i>--sections</i>, display symbols for each section shown. This option has no effect for GNU style output.</dd>
 <dt><code>--stackmap</code></dt>
 <dd> Display contents of the stackmap section.</dd>
 <dt><code>--string-dump=&lt;section[,section,&#8230;]&gt;, -p</code></dt>
@@ -106,7 +106,7 @@ description: "llvm-readobj – LLVM Object Reader"
 <dt><code>--notes, -n</code></dt>
 <dd> Display all notes.</dd>
 <dt><code>--pretty-print</code></dt>
-<dd> When used with <i>&#8211;elf-output-style</i>, JSON output will be formatted in a more readable format.</dd>
+<dd> When used with <i>--elf-output-style</i>, JSON output will be formatted in a more readable format.</dd>
 <dt><code>--program-headers, --segments, -l</code></dt>
 <dd> Display the program headers.</dd>
 <dt><code>--raw-relr</code></dt>

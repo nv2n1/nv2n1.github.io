@@ -33,11 +33,11 @@ description: "ipa-backup – Back up an IPA master"
 <dt><code>--logs</code></dt>
 <dd> Include the IPA service log files in the backup.</dd>
 <dt><code>--online</code></dt>
-<dd> Perform the backup on-line. Requires the &#8211;data option.</dd>
+<dd> Perform the backup on-line. Requires the --data option.</dd>
 <dt><code>--v</code>, <code>--verbose</code></dt>
 <dd> Print debugging information</dd>
 <dt><code>-d</code>, <code>--debug</code></dt>
-<dd> Alias for &#8211;verbose</dd>
+<dd> Alias for --verbose</dd>
 <dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Output only errors</dd>
 <dt><code>--log-file</code>=<i>FILE</i></dt>

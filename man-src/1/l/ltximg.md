@@ -107,7 +107,7 @@ description: "ltximg – LaTeX environments to image and standalone files"
 <dt><code>--deltenv</code>=<i>env1,env2,&#8230;</i></dt>
 <dd> Delete environments in <i>output</i> file.</dd></dl>
 <h2>EXAMPLE</h2>
-<p> <code>ltximg</code> &#8211;latex -e -p &#8211;subenv -o test-out.ltx test-in.ltx </p>
+<p> <code>ltximg</code> --latex -e -p --subenv -o test-out.ltx test-in.ltx </p>
 <p> Create a <tt>&quot;./images&quot;</tt> directory (if it doesn&#8217;t exist) with all extracted environments converted to <tt>&quot;.pdf&quot;</tt>, <tt>&quot;.eps&quot;</tt>, <tt>&quot;.png&quot;</tt> and <i>standalone</i> files, a file <i>test-in-fig-all.ltx</i> with all extracted environments and the file <i>test-out.ltx</i> with all environments converted to <tt>&quot;\includegraphics&quot;</tt> using <tt>&quot;latex&gt;dvips&gt;ps2pdf&quot;</tt> and <i>preview</i> package for <i>test-in.ltx</i> and <tt>&quot;pdflatex&quot;</tt> for <i>test-out.ltx</i>.</p>
 <h2>DOCUMENTATION</h2>
 <p> For full documentation use: </p>

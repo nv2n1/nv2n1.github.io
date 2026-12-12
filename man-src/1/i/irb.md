@@ -68,7 +68,7 @@ description: "irb – Interactive Ruby Shell"
 <dt><code>--prompt-mode </code><i>mode</i></dt>
 <dd> Switch prompt mode. Pre-defined prompt modes are `default&#8217;, `simple&#8217;, `xmp&#8217; and `inf-ruby&#8217;. </dd>
 <dt><code>--inf-ruby-mode</code></dt>
-<dd> Uses prompt appropriate for inf-ruby-mode on emacs. Suppresses &#8211;multiline and &#8211;singleline. </dd>
+<dd> Uses prompt appropriate for inf-ruby-mode on emacs. Suppresses --multiline and --singleline. </dd>
 <dt><code>--simple-prompt</code></dt>
 <dd> Makes prompts simple. </dd>
 <dt><code>--noprompt</code></dt>

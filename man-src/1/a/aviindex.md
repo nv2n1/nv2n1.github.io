@@ -25,7 +25,7 @@ description: "aviindex – Write and read text files describing the index of an 
 <dt>*</dt>
 <dd> The library which handles AVI files in <a href="/docs/linux/man/1-transcode/">transcode</a>(1) can read such index files and use this file to rebuild the index instead of scanning through the whole AVI file over and over again. Reading the index from the index file is <code>much</code> faster than scanning through the AVI.</dd>
 <dt>*</dt>
-<dd> It can be used as a seeking file. When given to transcode via the &#8211;nav_seek switch, transcode will use the file to seek directly to the position you specified via -c. This also works for multiple -c ranges.</dd>
+<dd> It can be used as a seeking file. When given to transcode via the --nav_seek switch, transcode will use the file to seek directly to the position you specified via -c. This also works for multiple -c ranges.</dd>
 <dt>*</dt>
 <dd> Its nice to have for debugging.</dd></dl>
 </dl>

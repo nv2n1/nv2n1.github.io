@@ -93,7 +93,7 @@ description: "gerbv – Gerber Viewer"
 <p> The other ways selectable are and, or, xor and invert. They map directly to corresponding functions in GTK. In GTK they are described as: &quot;For colored images, only GDK_COPY, GDK_XOR and GDK_INVERT are generally useful. For bitmaps, GDK_AND and GDK_OR are also useful.&quot; </p>
 <h2>PROJECTS</h2>
 <p> gerbv can also handle projects. A project consist of bunch of loaded layers with their resp. color and the background color. The easiest way to create a project is to load all files you want into the layer you want, set all the colors etc and do a &quot;Save Project As&#8230;&quot;. </p>
-<p> You load a project either from the menu bar or by using the commandline switches -p or &#8211;project. </p>
+<p> You load a project either from the menu bar or by using the commandline switches -p or --project. </p>
 <p> Currently there is a limit in that the project file must be in the same directory as the gerber files to be loaded. </p>
 <h2>SCHEME</h2>
 <p> The project files are simple Scheme programs that is interpreted by a built in Scheme interpreter. The Scheme interpreter is TinyScheme and needs a Scheme program called init.scm to initialize itself. The search path for init.scm is (in the following order) /usr/share/gerbv/scheme, the directory with the executable gerbv, the directory gerbv was invoked from and finally according to the environment variable GERBV_SCHEMEINIT. </p>
@@ -106,7 +106,7 @@ description: "gerbv – Gerber Viewer"
         ...
 </pre>
 <p> These are the same tools (T01 etc.) that are used in the Drill file. A standard practice with Eagle is to create an empty Tools file, run the CAM processor, and the error report tells you which tools you &quot;forgot&quot;. Then you put these tools into the file and rerun the CAM processor. </p>
-<p> You load a tool file by using the commandline switches -t or &#8211;tools. The file can have any name you wish, but Eagle expects the file type to be &quot;.drl&quot;, so it makes sense to keep it this way. Some board houses are still using CAM software from DOS era, so you may want to excercise caution before going beyond the 8.3 naming convention. </p>
+<p> You load a tool file by using the commandline switches -t or --tools. The file can have any name you wish, but Eagle expects the file type to be &quot;.drl&quot;, so it makes sense to keep it this way. Some board houses are still using CAM software from DOS era, so you may want to excercise caution before going beyond the 8.3 naming convention. </p>
 <p> When <i>gerbv</i> reads the Tools file it also checks that there are no duplicate definitions of tools. This does happen from time to time as you edit the file by hand, especially if you, during design, add or remove parts from the board and then have to add new tools into the Tools file. The duplicate tools are a very serious error which will stop (HOLD) your board until you fix the Tools file and maybe the Excellon file. <i>gerbv</i> will detect duplicate tools if they are present, and will exit immediately to indicate such a fatal error in a very obvious way. A message will also be printed to standard error. </p>
 <p> If your Excellon file does not contain tool definitions then <i>gerbv</i> will preconfigure the tools by deriving the diameter of the drill bit from the tool number. This is probably not what you want, and you will see warnings printed on the console. </p>
 <h2>ENVIRONMENT</h2>

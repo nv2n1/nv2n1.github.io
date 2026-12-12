@@ -149,7 +149,7 @@ description: "perlhack – How to hack on Perl"
 <p> <i>Commit message</i> </p>
 <p> As you craft each patch you intend to submit to the Perl core, it&#8217;s important to write a good commit message. This is especially important if your submission will consist of a series of commits. </p>
 <p> The first line of the commit message should be a short description without a period. It should be no longer than the subject line of an email, 50 characters being a good rule of thumb. </p>
-<p> A lot of Git tools (Gitweb, GitHub, git log &#8211;pretty=oneline, &#8230;) will only display the first line (cut off at 50 characters) when presenting commit summaries. </p>
+<p> A lot of Git tools (Gitweb, GitHub, git log --pretty=oneline, &#8230;) will only display the first line (cut off at 50 characters) when presenting commit summaries. </p>
 <p> The commit message should include a description of the problem that the patch corrects or new functionality that the patch adds. </p>
 <p> As a general rule of thumb, your commit message should help a programmer who knows the Perl core quickly understand what you were trying to do, how you were trying to do it, and why the change matters to Perl.</p>
 <dl>

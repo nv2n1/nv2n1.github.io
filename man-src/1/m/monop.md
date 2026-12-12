@@ -10,24 +10,24 @@ description: "monop, monop2 – Mono Class Outline Viewer"
 
 <p> monop, monop2 &#8211; Mono Class Outline Viewer</p>
 <h2>SYNOPSIS</h2>
-<p> <code>monop</code> [-r:assembly] [&#8211;search] class</p>
+<p> <code>monop</code> [-r:assembly] [--search] class</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><i>-r:assembly</i></dt>
 <dd> Specifies the assembly to use for looking up the type</dd>
 <dt><i>-a</i></dt>
 <dd> Renders all of the types in the specified assembly.</dd>
-<dt><i>&#8211;search, -s, -k</i></dt>
+<dt><i>--search, -s, -k</i></dt>
 <dd> Searches through all known assemblies for types containing `class&#8217;.</dd>
-<dt><i>&#8211;refs</i></dt>
+<dt><i>--refs</i></dt>
 <dd> Prints a list of the referenced assemblies for an assembly. Requires an assembly to be specified with -r:assembly.</dd>
-<dt><i>&#8211;filter-obsolete, -f</i></dt>
+<dt><i>--filter-obsolete, -f</i></dt>
 <dd> Do not show obsolete types and members.</dd>
-<dt><i>&#8211;declared-only, -d</i></dt>
+<dt><i>--declared-only, -d</i></dt>
 <dd> Only show members declared in the type.</dd>
-<dt><i>&#8211;private, -p</i></dt>
+<dt><i>--private, -p</i></dt>
 <dd> Show private members.</dd>
-<dt><i>&#8211;runtime-version</i></dt>
+<dt><i>--runtime-version</i></dt>
 <dd> Print runtime version.</dd>
 <dt><i>-xa</i></dt>
 <dd> Sets the lookup path to the Xamarin.Android directory. This will load both the mscorlib from there, and search assemblies in that directory.</dd>

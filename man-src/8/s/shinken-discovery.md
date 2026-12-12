@@ -20,11 +20,11 @@ description: "shinken-discovery – Shinken discovery command"
 <dd>Show the version and exit</dd>
 <dl>
 </dl>
-<dt><code>-c </code>CONFIGFILE, &#8211;cfg-input CONFIGGILE</dt>
+<dt><code>-c </code>CONFIGFILE, --cfg-input CONFIGGILE</dt>
 <dd>Discovery configuration file</dd>
 <dl>
 </dl>
-<dt><code>-o </code>OUTPUT_PATH, &#8211;dir-output OUTPUT_PATH</dt>
+<dt><code>-o </code>OUTPUT_PATH, --dir-output OUTPUT_PATH</dt>
 <dd>Directory output for results</dd>
 <dl>
 </dl>

@@ -17,15 +17,15 @@ description: "geocpset – adds control points based on geometric position"
 <dl>
 <dt> <code>geocpset</code> <i>-o output.pto</i> <i>input.pto</i></dt>
 </dl>
-<p> If the <i>&#8211;output/-o</i> switch is missing then the suffix &#8220;_geo&#8221; is added to the filename. </p>
+<p> If the <i>--output/-o</i> switch is missing then the suffix &#8220;_geo&#8221; is added to the filename. </p>
 <p> The indented workflow is</p>
 <dl>
 <dt>#1 First create project file</dt>
 <dd> pto_gen -o project.pto *.jpg</dd>
 <dt>#2 Then assign rough positions to images</dt>
-<dd> pto_var &#8211;set y=i*20-40,p=0,r=0 -o project.pto project.pto</dd>
+<dd> pto_var --set y=i*20-40,p=0,r=0 -o project.pto project.pto</dd>
 <dt>#3 Now run a &quot;normal&quot; control point detector, e.g. only on overlapping images</dt>
-<dd> cpfind &#8211;prealigned -o project.pto project.pto</dd>
+<dd> cpfind --prealigned -o project.pto project.pto</dd>
 <dt>#4 And finally connect all unconnected images</dt>
 <dd> geocpset -o project.pto project.pto</dd></dl>
 <h2>OPTIONS</h2>
