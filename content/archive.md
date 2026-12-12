@@ -6,7 +6,7 @@ url: /archive/
 
 ## Archive
 
-1360 posts from 2010 to 2026.
+1362 posts from 2010 to 2026.
 
 ### By category
 
@@ -19,7 +19,7 @@ See [all authors](/authors/).
 ### By year
 
 <ul class="posts">
-  <li><a href="/archive/2026/">2026</a> (19)</li>
+  <li><a href="/archive/2026/">2026</a> (20)</li>
   <li><a href="/archive/2025/">2025</a> (4)</li>
   <li><a href="/archive/2024/">2024</a> (16)</li>
   <li><a href="/archive/2023/">2023</a> (29)</li>
