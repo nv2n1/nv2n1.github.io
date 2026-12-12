@@ -63,7 +63,7 @@ Every category is a learning topic inside an academy and learning path.
 ### Topics
 
 - [Model Fundamentals](/category/model-fundamentals/) (2)
-- [CLI + AI Integration](/category/cli-ai-integration/) (2)
+- [CLI + AI Integration](/category/cli-ai-integration/) (3)
 
 ## [Web3 & Crypto Academy](/web3-crypto-academy/)
 

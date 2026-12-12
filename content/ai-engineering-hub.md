@@ -19,10 +19,11 @@ LLM basics, model selection, API routing, cost optimization
 
 ### [CLI + AI Integration](/category/cli-ai-integration/)
 
-OpenClaw, chaining CLI tools with LLMs, agentic workflows
+Coding agents, chaining CLI tools with LLMs, agentic workflows
 
 - [How I Transformed My Blog into a Structured Learning Platform Using OpenClaw and LLM](/how-i-transformed-my-blog-into-a-structured-learning-platform-using-openclaw-and-llm/)
 - [Multi-Agent Topic/Tag System with OpenClaw](/multi-agent-topic-tag-system-with-openclaw/)
+- [Claude Code vs OpenCode vs Claude Desktop vs Google Antigravity](/claude-code-vs-opencode-vs-claude-desktop-vs-google-antigravity/)
 
 ### Prompt Engineering
 
