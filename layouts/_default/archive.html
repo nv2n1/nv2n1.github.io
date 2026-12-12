@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $groups := $posts.GroupByDate "2006" }}
+{{ $newest := (index $posts.ByDate.Reverse 0).Date.Format "2006" }}
+{{ $oldest := (index $posts.ByDate 0).Date.Format "2006" }}
+<h1>{{ .Title }}</h1>
+
+<p>{{ len $posts }} posts from {{ $oldest }} to {{ $newest }}.</p>
+
+<h2>By category</h2>
+<p>See <a href="/categories/">all categories</a>, organized by academy and learning path.</p>
+
+<h2>By author</h2>
+<p>See <a href="/authors/">all authors</a>.</p>
+
+<h2>By year</h2>
+<ul class="posts">
+  {{ range $groups }}
+  <li><a href="/archive/{{ .Key }}/">{{ .Key }}</a> ({{ len .Pages }})</li>
+  {{ end }}
+</ul>
+{{ end }}

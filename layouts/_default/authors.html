@@ -1,0 +1,10 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+
+<ul class="posts">
+  {{ range site.Taxonomies.authors.ByCount }}
+  {{ $name := index hugo.Data.authors .Name | default .Name }}
+  <li><a href="/author/{{ .Name }}/">{{ $name }}</a> ({{ .Count }})</li>
+  {{ end }}
+</ul>
+{{ end }}

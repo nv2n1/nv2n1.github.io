@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Generate category pages, redirect stubs, and the categories index from
-_data/topics.yml and the current post tags.
+"""Validate category and author front matter against data/topics.yml and data/authors.yml.
+
+Category, author, and archive index pages are rendered dynamically by Hugo
+templates (layouts/_default/categories.html, authors.html, archive.html,
+archive-year.html), so no static markdown regeneration is needed.
 
 Usage: python3 scripts/gen-category-pages.py
 """
@@ -8,112 +11,44 @@ Usage: python3 scripts/gen-category-pages.py
 import collections
 import glob
 import os
-import re
+import sys
 
-import yaml  # pip: pyyaml
-
-
-def post_count_by_category():
-    counts = collections.Counter()
-    for path in glob.glob('_posts/*.md'):
-        with open(path, encoding='utf-8') as f:
-            m = re.search(r'^categories: \[([a-z0-9-]+)', f.read(), re.M)
-        if m:
-            counts[m.group(1)] += 1
-    return counts
-
-
-def category_page(cat, meta, parents, n):
-    title = meta['title']
-    lines = [
-        '---',
-        'layout: home',
-        f'title: "{title}"',
-        f'category: {cat}',
-        f'permalink: /category/{cat}/',
-        '---',
-        '',
-        f'# {title}',
-        '',
-        'Part of ' + ' > '.join(f'[{p["title"]}]({p["url"]})' for p in parents) + '.',
-        '',
-        f'{n} posts.',
-        '',
-        '{% assign posts = site.categories[page.category] | sort: date | reverse %}',
-        '<ul class="posts">',
-        '{% for post in posts %}',
-        '  <li><time>{{ post.date | date: "%b %-d, %Y" }}</time> <a href="{{ post.url }}">{{ post.title | escape }}</a></li>',
-        '{% endfor %}',
-        '</ul>',
-        '',
-    ]
-    with open(f'category/{cat}.md', 'w', encoding='utf-8') as f:
-        f.write('\n'.join(lines))
-
-
-def redirect_page(old_slug, title, target):
-    lines = [
-        '---',
-        'layout: redirect',
-        f'title: "{title}"',
-        f'permalink: /category/{old_slug}/',
-        f'redirect_to: {target}',
-        '---',
-        '',
-    ]
-    with open(f'category/{old_slug}.md', 'w', encoding='utf-8') as f:
-        f.write('\n'.join(lines))
-
-
-REDIRECTS = {
-    'languages-frameworks': ('Languages & Frameworks', '/category/programming-languages/'),
-    'object-oriented-programming': ('Object-Oriented Programming', '/category/programming-languages/'),
-    'functional-programming': ('Functional Programming', '/category/programming-languages/'),
-    'code-optimization': ('Code Optimization', '/category/algorithms-data-structures/'),
-    'design-patterns-architecture': ('Design Patterns & Architecture', '/category/software-design/'),
-    'development-best-practices': ('Development Best Practices', '/category/software-design/'),
-    'systems-architecture': ('Systems Architecture', '/advanced-systems-path/'),
-    'scripting-utilities': ('Scripting & Utilities', '/category/shell-scripting/'),
-    'security-cryptography-2': ('Security & Cryptography', '/security-cryptography-path/'),
-    'blockchain-cryptocurrency': ('Blockchain & Cryptocurrency', '/web3-crypto-academy/'),
-    'ai-engineering': ('AI Engineering', '/ai-engineering-hub/'),
-    'linux-systems-administration': ('Linux Systems Administration', '/linux-sysadmin-path/'),
-    'linux-system-configuration': ('Linux System Configuration', '/linux-essentials-path/'),
-    'system-administration-cloud': ('System Administration & Cloud', '/linux-sysadmin-path/'),
-}
+import yaml
 
 
 def main():
-    with open('_data/topics.yml', encoding='utf-8') as f:
+    with open("data/topics.yml", encoding="utf-8") as f:
         topics = yaml.safe_load(f)
-    counts = post_count_by_category()
+    with open("data/authors.yml", encoding="utf-8") as f:
+        authors = yaml.safe_load(f) or {}
 
-    # every category must exist in the map, and have a parent
-    for cat in counts:
-        assert cat in topics['categories'], f'category not in topics.yml: {cat}'
+    cat_counts = collections.Counter()
+    author_counts = collections.Counter()
+    errors = 0
 
-    os.makedirs('category', exist_ok=True)
-
-    # category pages for categories with posts
-    for cat, meta in topics['categories'].items():
-        n = counts.get(cat, 0)
-        if n == 0:
+    for path in sorted(glob.glob("content/posts/*.md")):
+        if os.path.basename(path) == "_index.md":
             continue
-        parents = []
-        path = topics['paths'].get(meta.get('path'))
-        if path:
-            parents.append(topics['academies'][path['academy']])
-            parents.append(path)
-        else:
-            parents.append(topics['academies'][meta['academy']])
-        category_page(cat, meta, parents, n)
-        print(f'category/{cat}.md  ({n} posts)')
+        with open(path, encoding="utf-8") as f:
+            txt = f.read()
+        parts = txt.split("---", 2)
+        if len(parts) < 3:
+            continue
+        fm = yaml.safe_load(parts[1]) or {}
+        for cat in fm.get("categories") or []:
+            cat_counts[cat] += 1
+            if cat not in topics.get("categories", {}):
+                print(f"ERROR: unknown category '{cat}' in {path}", file=sys.stderr)
+                errors += 1
+        for author in fm.get("authors") or []:
+            author_counts[author] += 1
+            if author not in authors:
+                print(f"ERROR: unknown author '{author}' in {path}", file=sys.stderr)
+                errors += 1
 
-    # redirects for retired category slugs
-    for old, (title, target) in REDIRECTS.items():
-        redirect_page(old, title, target)
-        print(f'category/{old}.md -> {target}')
+    print(f"Validated {sum(cat_counts.values())} category tags across {len(cat_counts)} categories and {len(author_counts)} authors.")
+    return 1 if errors else 0
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    sys.exit(main())
