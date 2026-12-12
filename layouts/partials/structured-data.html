@@ -1,0 +1,57 @@
+{{- $p := .page -}}
+{{- if eq $p.Section "posts" -}}
+  {{- $cat := "" }}{{ with $p.Params.categories }}{{ $cat = index . 0 }}{{ end -}}
+  {{- $topic := index hugo.Data.topics.categories $cat -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" ("/" | absURL)) -}}
+  {{- $pos := 2 -}}
+  {{- if $topic -}}
+    {{- $pathMeta := "" -}}
+    {{- with $topic.path }}{{ $pathMeta = index hugo.Data.topics.paths . }}{{ end -}}
+    {{- $academyRef := $topic.academy -}}
+    {{- with $pathMeta }}{{ $academyRef = .academy }}{{ end -}}
+    {{- $academyMeta := index hugo.Data.topics.academies $academyRef -}}
+    {{- if $academyMeta -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" $academyMeta.title "item" ($academyMeta.url | absURL)) -}}
+      {{- $pos = add $pos 1 -}}
+    {{- end -}}
+    {{- with $pathMeta -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .title "item" (.url | absURL)) -}}
+      {{- $pos = add $pos 1 -}}
+    {{- end -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" $topic.title "item" (printf "/category/%s/" $cat | absURL)) -}}
+    {{- $pos = add $pos 1 -}}
+  {{- else if $cat -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" ($cat | humanize) "item" (printf "/category/%s/" $cat | absURL)) -}}
+    {{- $pos = add $pos 1 -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" $p.Title "item" .canonical) -}}
+  {{- $authorName := $p.Params.author | default "SysTutorials" -}}
+  {{- $article := dict
+    "@type" "TechArticle"
+    "headline" $p.Title
+    "description" .description
+    "url" .canonical
+    "datePublished" ($p.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" ($p.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "author" (dict "@type" "Person" "name" $authorName)
+    "publisher" (dict "@type" "Organization" "name" $p.Site.Title "logo" (dict "@type" "ImageObject" "url" ("/logo.png" | absURL)))
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .canonical)
+  -}}
+  {{- $breadcrumb := dict "@type" "BreadcrumbList" "itemListElement" $crumbs -}}
+  {{- $graph := dict "@context" "https://schema.org" "@graph" (slice $article $breadcrumb) -}}
+<script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
+{{- else if $p.IsHome -}}
+  {{- $site := dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" $p.Site.Title
+    "url" ($p.Site.BaseURL)
+    "description" $p.Site.Params.description
+    "potentialAction" (dict
+      "@type" "SearchAction"
+      "target" (printf "%s?q={search_term_string}" ("/search/" | absURL))
+      "query-input" "required name=search_term_string"
+    )
+  -}}
+<script type="application/ld+json">{{ $site | jsonify | safeJS }}</script>
+{{- end -}}

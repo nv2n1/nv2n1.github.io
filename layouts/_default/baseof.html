@@ -5,14 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ template "pageTitle" . }}</title>
-  {{ with .Params.canonical }}<link rel="canonical" href="{{ . | absURL }}">{{ else }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
-  <meta name="description" content="{{ .Params.description | default .Site.Params.description }}">
-  <meta property="og:site_name" content="{{ .Site.Title }}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ template "pageTitle" . }}">
-  <meta property="og:url" content="{{ with .Params.canonical }}{{ . | absURL }}{{ else }}{{ .Permalink }}{{ end }}">
-  <meta property="og:description" content="{{ .Params.description | default .Site.Params.description }}">
-  <meta property="og:image" content="{{ "/logo.png" | absURL }}">
+{{ partial "head-meta.html" . }}
   <style>
     :root {
       color-scheme: light;

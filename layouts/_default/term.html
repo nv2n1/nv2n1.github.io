@@ -16,7 +16,7 @@
 <p>{{ len .Pages }} posts.</p>
 {{ else }}
 {{ $name := index hugo.Data.authors $term | default $term }}
-<h2 id="{{ $name | urlize }}">"{{ $name }}"</h2>
+<h1 id="{{ $name | urlize }}">{{ $name }}</h1>
 
 <p>{{ len .Pages }} posts.</p>
 {{ end }}
